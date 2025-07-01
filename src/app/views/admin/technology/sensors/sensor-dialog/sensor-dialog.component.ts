@@ -40,6 +40,8 @@ export class SensorDialogComponent extends Base implements OnInit {
 
   showSensorCode: boolean = false;
 
+  showSensorId: boolean = false;
+
   sensorTypes: any[];
 
   networks: any[];
@@ -230,6 +232,9 @@ export class SensorDialogComponent extends Base implements OnInit {
 
     // Check if the selected sensor type is 'MONNIT_PIR'
     this.showSensorCode = selectedSensorTypeName === 'MONNIT_PIR';
+
+    // Check if the selected sensor type is 'MS_PIR'
+    this.showSensorId= selectedSensorTypeName === 'MS_PIR';
 
     if (!this.showSensorCode) {
       this.SensorCode = '';

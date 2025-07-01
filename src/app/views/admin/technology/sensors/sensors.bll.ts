@@ -166,7 +166,7 @@ export class SensorsBll extends BaseBll {
           this.sensorTypes = sensorTypes;
 
           this.filteredSensorTypes = sensorTypes.filter(option =>
-            ['VUAI_SENSOR', 'MONNIT_PIR', 'OCCUPANCY_SENSOR', 'XOVIS_SENSOR'].includes(option.sensorTypeName)
+            ['VUAI_SENSOR', 'MONNIT_PIR', 'OCCUPANCY_SENSOR', 'XOVIS_SENSOR', 'MS_PIR'].includes(option.sensorTypeName)
           );
 
           this.sensorTypesSubject.next(sensorTypes);
