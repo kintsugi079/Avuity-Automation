@@ -512,6 +512,8 @@ export class MapService extends Base {
         featureType = 'occupancy';
       } else if (layer.SensorTypeName == "MONNIT_PIR") {
         featureType = 'pir';
+      } else if (layer.SensorTypeName == "MS_PIR") {
+        featureType = 'pir';
       } else if (layer.SensorTypeName == "XOVIS_SENSOR") {
         featureType = 'occupancy';
       } else {

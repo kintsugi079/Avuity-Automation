@@ -65,7 +65,7 @@
         <mat-select [(ngModel)]="SensorTypeId" placeholder="Select Sensor Type" disableRipple
           class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
           <ng-container *ngFor="let option of sensorTypes;">
-            <mat-option *ngIf="['VUAI_SENSOR'].includes(option.sensorTypeName)" [value]="option.SensorTypeId">
+            <mat-option *ngIf="['VUAI_SENSOR', 'MS_PIR'].includes(option.sensorTypeName)" [value]="option.SensorTypeId">
               {{option.sensorTypeName}}
             </mat-option>
           </ng-container>
