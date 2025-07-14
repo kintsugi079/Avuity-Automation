@@ -428,3 +428,78 @@
     </div>
   </div>
 </ion-content>
+
+
+
+<ion-content *ngIf="gateway?.gatewayType === 'mspir'">
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+      <section>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway ID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="GatewayId"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Network ID</p>
+          <mat-select [(ngModel)]="NetworkId" disableRipple placeholder="Select Network"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of networks;">
+              <mat-option [value]="option.NetworkId">
+                {{option.networkName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!Channel">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+       
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway Name</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="GatewayName"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Switch and Port</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="SwitchandPort"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Mapped</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="IsMapped">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Monitored?</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="Monitored">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Down</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="IsDown">
+          </ion-toggle>
+        </div>
+      </section>
+
+      <div align="end" class="pt-4">
+        <ng-container>
+          <div class="flex space-x-2 items-center justify-end">
+            <button mat-stroked-button (click)="onCancel()">
+              Cancel
+            </button>
+            <button mat-flat-button color="primary" (click)="onUpdatePir()">
+              Update
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</ion-content>
