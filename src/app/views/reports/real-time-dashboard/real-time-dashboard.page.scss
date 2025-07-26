@@ -1,0 +1,34 @@
+ion-popover {
+    --width: 450px;
+}
+
+ion-progress-bar {
+    position: fixed;
+}
+
+ion-accordion-group {
+    padding: 0%;
+
+    ion-accordion {
+        padding: 0%;
+        border-width: 1px;
+        border-radius: 0.125rem /* 2px */;
+        --tw-border-opacity: 1;
+        border-color: rgb(229 231 235 / var(--tw-border-opacity));
+        width: 100%;
+
+        .ion-accordion-toggle-icon {
+            font-size: 20px;
+            color: gray;
+        }
+    }
+}
+
+li {
+    list-style-type: disc;
+    pointer-events: auto;
+}
+
+ion-content {
+    --ion-background-color: #f0f2f5;
+}

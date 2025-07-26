@@ -1,0 +1,22 @@
+<p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
+  {{label}} {{required ? '*' : ''}}
+</p>
+<mat-select multiple [formControl]="model" placeholder="{{placeholder}}" [style.height]="height"
+  (selectionChange)="onChange($event)"
+  class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[1px] text-sm">
+  <mat-select-trigger>
+    {{selectionTxt}}
+    <span *ngIf="count > 1 && count < options?.length" class="options-count">
+      (+{{count - 1}} {{count == 2 ? 'other' : 'others'}})
+    </span>
+  </mat-select-trigger>
+  <mat-select-all *ngIf="showSelectAllOption" [model]="model" [options]="ids"></mat-select-all>
+  <mat-option *ngFor="let option of options" [value]="getValue(option)" [disabled]="isOptionDisabled(option)"
+    style="background: white;">
+    {{getOptionTxt(option)}}
+  </mat-option>
+</mat-select>
+
+<mat-hint *ngIf="required && !count">
+  <span class="field-hint">* Required</span>
+</mat-hint>

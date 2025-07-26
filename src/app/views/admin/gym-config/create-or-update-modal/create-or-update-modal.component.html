@@ -1,0 +1,44 @@
+<h3>{{isEditFlow ? 'Edit' : 'Create'}} Configuration</h3>
+
+<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+
+<div class="content">
+
+  <div class="field">
+    <ng-container *ngIf="isEditFlow">
+      <p class="text-gray-800 font-medium text-sm py-1">Map</p>
+      <div class="relative rounded-md shadow-sm">
+        <input disabled type="text" [value]="displayName"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+    </ng-container>
+    <ng-container *ngIf="!isEditFlow">
+      <single-select [options]="bll.maps" [(model)]="mapId" label="Map *" placeholder="Select Map" labelKey="mapName"
+        valueKey="MapId">
+      </single-select>
+    </ng-container>
+  </div>
+  <div class="flex flex-row mt-4">
+    <div class="w-1/2">
+      <color-picker required [(color)]="bgColor" label="Background Color"></color-picker>
+    </div>
+    <div class="w-1/2">
+      <color-picker required [(color)]="fontColor" label="Font Color"></color-picker>
+    </div>
+  </div>
+  <div class="field">
+    <p class="text-gray-800 font-medium text-sm py-1">Header Preview</p>
+    <div class="card-title h-[55px] rounded-md border border-gray-300" [ngStyle]="headerStyle">
+      <span>{{previewText}}</span>
+    </div>
+  </div>
+
+  <div class="actions flex flex-row flex-grow items-center">
+    <span class="flex-grow"></span>
+    <button mat-stroked-button style="margin-right: 12px;" (click)="cancel()">
+      Cancel
+    </button>
+    <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+      Save
+    </button>
+  </div>

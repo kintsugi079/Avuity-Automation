@@ -1,0 +1,79 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+  <form [formGroup]="form">
+
+    <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <p class="text-gray-800 font-medium text-sm py-1">User Role *</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="name" autoFocus
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint *ngIf="showHint('name')">
+          <span class="field-hint">* Required</span>
+        </mat-hint>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Role Description</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="description" placeholder="Write Description..."
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4 mb-[16px]" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-multi-select [model]="getControl('locations')" [options]="listBll.locations"
+          label="Restrict certain configuration to location(s)" placeholder="Select Locations" valueKey="LocationId"
+          labelKey="locationName" optionLabel>
+        </mat-multi-select>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn" *ngIf="role.hierarchy!='5'">
+        <mat-single-select [model]="getControl('hierarchy')" [options]="listBll.hierarchyOptions" label="Role Hierarchy"
+          placeholder="Select Hierarchy" valueKey="value" labelKey="label" optionLabel>
+        </mat-single-select>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn" *ngIf="role.hierarchy=='5'">
+        <p class="text-gray-800 font-medium text-sm py-1">Role Hierarchy</p>
+        <div class="relative rounded-md shadow-sm">
+          {{role.hierarchy}}
+        </div>
+      </div>
+    </div>
+
+
+
+    <access-tree *ngIf="!isCreationFlow" [model]="get('accessList')" (change)="onAccessChange($event)"></access-tree>
+
+  </form>
+
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

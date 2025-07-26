@@ -1,0 +1,157 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Firmware Management
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+
+  <div class="content w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+    <!--Content-->
+    <!-- Firmware Types -->
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex h-9 space-x-2">
+        <span>Firmware Management</span>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-1')">
+          <div class="mr-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltipSection1 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-1')" role="tooltip"
+            class="z-10 -mt-8 w-[450px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded border border-[#e0e0e0]">
+            <p class="text-base font-bold text-gray-800 py-1">Firmware Management<br></p>
+            <div class="w-full text-sm font-normal text-gray-800 pb-1">
+              <br>Use this view to manage sensor and gateway firmware versions. Select the firmware type row from the
+              top table to view the firmware options for that type in the bottom table. Add firmware types when
+              needed. Add firmware versions for any given type when needed. Before adding a firmware version, you
+              have to select a firmware type to add it to.
+              <ul>
+                <li>Sensor firmware types do not have a Client.</li>
+
+                <li>Gateway firmware types only have a Client. There should be only one Gateway Firmware Type record
+                  per client.
+                </li>
+              </ul>
+              In order to use the Firmware Deployment feature, you will use this view to create the firmware version
+              to select in the deployment process.
+              <br><br>
+              This view does not include uploading the actual firmware file to the server. After (or before)
+              creating the required records here, work with the development team to upload the file. The file must
+              exist in the location designated in the Firmware Location record for the deployment step to be
+              successful.<br>
+            </div>
+          </div>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+
+      <div class="flex w-full mt-10">
+        <div class="flex flex-col">
+          <span style="margin: auto 0;">Firmware Types:</span>
+          <span class="flex-grow"></span>
+          <span class="pt-8 pb-3">
+            Click a firmware type below to view the firmwares available for that type.
+          </span>
+        </div>
+        <span class="flex-grow"></span>
+        <button [disabled]="!canCreate" mat-icon-button color="primary" (click)="createFirmwareType()"
+          matTooltipPosition="above" matTooltip="{{canCreate ? 'Create Firmware Type' : ''}}">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+
+      <section class="type-table">
+        <table class="w-full" mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+
+          <!-- Firmware Type Id Column -->
+          <ng-container matColumnDef="id" sticky>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Firmware Type Id </th>
+            <td mat-cell *matCellDef="let type"> {{type.FirmwareTypeId}} </td>
+          </ng-container>
+
+          <!-- Firmware Type Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Firmware Type </th>
+            <td mat-cell *matCellDef="let type"> {{type.FirmwareType}} </td>
+          </ng-container>
+
+          <!-- Client Column -->
+          <ng-container matColumnDef="client">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Client </th>
+            <td mat-cell *matCellDef="let type"> {{type.ClientId}} </td>
+          </ng-container>
+
+          <!-- Device Type Column -->
+          <ng-container matColumnDef="device">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Device Type </th>
+            <td mat-cell *matCellDef="let type"> {{type.DeviceType}} </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let type; let i = index">
+
+              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+                (click)="editFirmwareType($event, type)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button [disabled]="!canDelete" id="delete-{{i}}" mat-icon-button color="warn" class="small-icon-button"
+                (click)="presentPopover($event, type)">
+                <mat-icon>delete</mat-icon>
+              </button>
+
+              <ion-popover trigger="delete-{{i}}" [isOpen]="type.isOpen" (didDismiss)="type.isOpen = false" side="left"
+                alignment="start">
+                <ng-template>
+                  <ion-content class="ion-padding">
+                    Are you sure you want to delete this?
+                    <div class="popover-actions">
+                      <button mat-icon-button color="normal" class="small-icon-button" (click)="closePopover(type)">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                      <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteFirmwareType(type)">
+                        <mat-icon>done</mat-icon>
+                      </button>
+                    </div>
+                  </ion-content>
+                </ng-template>
+              </ion-popover>
+
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="select(row)"
+            [class.highlight]="isSelected(row)">
+          </tr>
+        </table>
+
+        <div *ngIf="isLoading && !count" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && !count"></no-data-found>
+      </section>
+
+      <div [hidden]="!hasSelection" class="mt-6">
+        <firmwares id="firmwares"></firmwares>
+      </div>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+<app-modal-panel *ngIf="openModal" [backdropDismiss]="false" (close)="onModalDismissed($event)">
+  <app-edit-firmware-type-modal [data]="modalData"></app-edit-firmware-type-modal>
+</app-modal-panel>

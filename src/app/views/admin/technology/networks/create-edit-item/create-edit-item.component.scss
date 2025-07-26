@@ -1,0 +1,18 @@
+.mat-dialog-content {
+  display: flex !important;
+  overflow-x: hidden;
+  min-height: 200px;
+}
+
+mat-select {
+  display: flex;
+  height: 2rem /* 32px */;
+  padding-left: 0.75rem /* 12px */;
+  padding-right: 0.75rem /* 12px */;
+}
+
+.mat-select-trigger {
+  margin-top: 7px;
+  margin-left: 10px;
+  width: calc(100% - 20px);
+}

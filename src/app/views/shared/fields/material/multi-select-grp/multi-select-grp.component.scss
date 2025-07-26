@@ -1,0 +1,72 @@
+::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+    transform: translateY(0%) !important;
+    max-width: 24px !important;
+}
+
+::ng-deep .mat-select-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid;
+    margin: 0 8px !important;
+}
+
+.wrapper {
+    border: 2px solid rgb(209, 213, 219);
+    border-radius: 0.375rem;
+    min-height: 28px;
+}
+
+.arrow {
+    margin-bottom: -2px;
+    cursor: pointer;
+}
+
+.cross {
+    opacity: 0.5;
+}
+
+input {
+    border: none !important;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    height: 22px;
+    padding-left: 4px;
+}
+
+.focus-ring {
+    border: 2px solid var(--primary);
+}
+
+::ng-deep .mat-chip-list-wrapper {
+    padding-left: 2px;
+    padding-right: 0;
+    margin: 0 !important;
+}
+
+.mat-chip {
+    font-size: 12px;
+    min-height: 22px;
+    padding: 0 8px 0 12px !important;
+}
+
+.mat-option {
+    // font-size: 14px;
+
+    .mat-icon {
+        margin-right: 0;
+        width: 16px !important;
+        height: 16px !important;
+        line-height: 16px !important;
+        color: var(--primary);
+    }
+
+    .material-icons {
+        font-size: 16px !important;
+    }
+}
+
+.mat-option:nth-child(1) {
+    border-bottom: 1px solid #e0e0e0;
+}

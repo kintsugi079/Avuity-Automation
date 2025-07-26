@@ -1,0 +1,125 @@
+.mat-dialog-content {
+  display: flex !important;
+  overflow-x: hidden;
+}
+
+mat-select {
+  display: flex;
+  height: 2rem /* 32px */;
+  padding-left: 0.75rem /* 12px */;
+  padding-right: 0.75rem /* 12px */;
+}
+
+.custom-segment {
+  width: 200px;
+}
+
+.field {
+  width: 100%;
+  min-height: 80px;
+}
+
+textarea {
+  min-height: 48px !important;
+  max-height: 300px !important;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.box {
+  width: 130px;
+  height: 130px;
+}
+
+.image-preview {
+  @extend .box;
+  background-color: #eaeaea;
+}
+
+.drop-zone {
+  @extend .box;
+  border: 2px dashed lightgrey;
+  background-color: #eaeaea;
+  cursor: pointer;
+}
+
+.drop-zone:hover {
+  opacity: 0.75;
+}
+
+.add-icon {
+  color: gray;
+}
+
+.delete-btn {
+  height: 36px;
+  margin-left: 12px;
+}
+
+.initials-avatar {
+  // background: red;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: white;
+  text-align: center;
+  padding-top: 7px;
+}
+
+.initials-avatar2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  color: white;
+  font-size: xx-large;
+}
+
+::ng-deep.mat-ink-bar {
+  background-color: var(--primary) !important;
+}
+
+.mat-drawer.mat-drawer-end {
+  position: fixed !important;
+  top: 112px !important;
+}
+
+:host ::ng-deep .custom-spinner circle {
+  stroke: #1e90ff;
+}
+
+::ng-deep .days-btn.ng-star-inserted.on-selected {
+  background: var(--primary) !important;
+}
+
+.primary-svg path {
+  fill: var(--primary);
+}
+
+ion-radio {
+  --border-radius: 4px;
+  --inner-border-radius: 100%;
+}
+
+ion-radio.ios::part(container) {
+  width: 20px;
+  height: 20px;
+
+  border: 2px solid #ddd;
+  border-radius: 100%;
+}
+
+ion-toggle {
+  zoom: 0.6;
+}
+
+::ng-deep.mat-tab-label.mat-tab-label-active {
+  background-color: #e5e5e5;
+  opacity: 1;
+}

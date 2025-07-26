@@ -1,0 +1,227 @@
+<ion-progress-bar *ngIf="!isMobileDevice && ((isLoading$ | async))" type="indeterminate"></ion-progress-bar>
+
+<div *ngIf="!isMobileDevice && showMembersView && !(isLoading$ | async)">
+  <!-- view members -->
+  <div class="relative z-10" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+    <div class="fixed inset-0"></div>
+    <div class="fixed inset-0 overflow-hidden">
+      <div class="absolute inset-0 overflow-hidden">
+        <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+          <div class="pointer-events-auto w-screen max-w-md">
+            <div class="flex h-full flex-col overflow-y-scroll bg-white py-6 shadow-xl">
+              <div class="px-4 sm:px-6">
+                <div class="flex items-start justify-between">
+                  <h2 class="text-lg font-medium text-gray-900" id="slide-over-title">{{groupName}}</h2>
+                  <div class="ml-3 flex h-7 items-center">
+                    <button (click)="closeMembersView()" type="button"
+                      class="rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                      <span class="sr-only">Close panel</span>
+                      <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="relative mt-3 flex-1 px-4 sm:px-6 overflow-scroll">
+                <h2 class="text-sm text-gray-900">Members</h2>
+                <div *ngIf="members.length<1" class="pt-2 pb-4 justify-items-center">
+                  <span class="text-gray-500 text-xs font-bold "> No members found.</span>
+                </div>
+                <ul role="list" class="mt-2 divide-y divide-gray-200 ">
+                  <li class="flex items-center justify-between py-3 border-b border-gray-200" *ngFor="let m of members">
+                    <div class="flex items-center">
+                      <ion-avatar *ngIf="m.picture===null"
+                        class="flex justify-center items-center text-white bg-gray-300 h-10 w-10 " slot="start">
+                        {{ m.firstName[0] + m.lastName[0] | uppercase }}
+                      </ion-avatar>
+                      <ion-avatar *ngIf="m.picture!=null" slot="start">
+                        <img class=" h-10 w-10 self-center" [src]="baseUrl + m.picture" />
+                      </ion-avatar>
+                      <p class="ml-4 text-sm font-medium text-gray-900">{{m.firstName}}</p>
+                    </div>
+                    <button type="button"
+                      class="ml-6 rounded-md bg-white text-sm font-medium text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                      (click)="removeMember(m)">Remove</button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<div *ngIf="!isMobileDevice && !(isLoading$ | async)"
+  class="bg-white h-full w-full p-4 flex flex-col gap-y-4 overflow-y-scroll">
+
+  <div class="rounded-md bg-white p-4 border-2 border-gray-100 h-auto">
+    <!--Header-->
+    <div class="flex flex-row w-full items-center justify-between pb-2">
+      <span class="text-lg font-semibold text-gray-700">Groups</span>
+      <button type="submit"
+        class="inline-flex items-center py-2.5 px-3 ml-2 text-sm font-medium text-white bg-primary rounded-lg border border-primary hover:bg-primary"
+        (click)="createGroup()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+          class="w-5 h-5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg> {{'Community.groups.create-group'|translate}}
+      </button>
+    </div>
+    <!--Header-->
+
+    <!--Group Card-->
+    <div class="grid grid-cols-3 grid-flow-row gap-4">
+      <div *ngFor="let group of (groups$|async)" class="relative rounded-md bg-white p-4 border-2 border-gray-100">
+        <div class="relative w-full items-center justify-between pb-2 pt-1">
+          <div class="flex flex-col">
+            <span class="text-sm text-gray-700 font-semibold ">Group Name</span>
+            <span class="text-xl text-gray-700 font-normal ">{{group.GroupName}}</span>
+          </div>
+          <button (click)="editGroup(group)" type="submit"
+            class="absolute top-0 right-0 flex flex-row items-center py-1 px-2 ml-2 text-xs gap-2 rounded-md text-white bg-primary border border-primary hover:bg-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+            </svg>
+            Edit Group
+          </button>
+        </div>
+
+        <div>
+          <span class="text-sm text-gray-700 font-semibold " (click)="showMembers(group)">Members</span>
+          <div *ngIf="group.members.length<1" class="pt-2 pb-4 justify-items-center">
+            <span class="text-gray-500 text-xs font-bold "> No members found.</span>
+          </div>
+
+          <div class="w-full" *ngIf="group.members.length>0">
+            <div class="flex flex-row mt-1 mb-3 ml-2 w-full" >
+              <div class="w-7"  *ngFor="let member of group.members | slice:0:5; let i=index">
+                <ion-avatar *ngIf="$any(member).picture===null"
+              class="initials-avatar" slot="start">
+                {{ $any(member).firstName[0] + $any(member).lastName[0] | uppercase }}
+              </ion-avatar>
+              <ion-avatar slot="start" *ngIf="$any(member).picture != null "
+              class="initials-avatar">
+                <img class="h-9 w-9" [src]="baseUrl + member['picture']" />
+              </ion-avatar>
+              </div>
+              <div class="w-full flex items-center ml-3">
+                <button (click)="showMembers(group)" *ngIf="group.members.length>5"
+                  class="text-gray-800 font-light text-xs my-2"> +{{group.members.length-5}} members</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--Group Card-->
+
+    <!-- no data found container -->
+    <div class="text-gray-400 text-center pt-[14rem]" *ngIf="(groups$|async).length<1">
+      <ion-icon class="text-gray-400 text-4xl" src="./../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+      <div>
+        <ion-label class="text-sm"> No Groups Found</ion-label>
+      </div>
+    </div>
+    <!-- no data found container -->
+
+    <!-- <div class="flex flex-row">
+      <label for="simple-search" class="sr-only">Search</label>
+      <div class="relative w-5/6">
+          <div class="flex absolute inset-y-0 left-0 items-center pl-3 pointer-events-none">
+              <svg aria-hidden="true" class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path></svg>
+          </div>
+          <input type="text" id="simple-search" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary focus:border-primary block w-full pl-10 p-2.5  " placeholder="Search" required>
+      </div>
+    </div> -->
+  </div>
+
+</div>
+
+<div *ngIf="isMobileDevice">
+  <!-- LOADER CONTENT -->
+
+  <div class="p-4" *ngIf="(isLoading$ | async)">
+    <div *ngFor="let l of [1,2,3,4,5]" class="bg-white shadow-sm rounded-xl p-4 mt-4">
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+    </div>
+  </div>
+
+  <!-- LOADER CONTENT -->
+  <div *ngIf=" !(isLoading$ | async)">
+
+
+    <!--Group Card-->
+    <div class="grid grid-cols-1 grid-flow-row gap-4 my-2 mx-3 ">
+      <div *ngFor="let group of (groups$|async)"
+        class="relative rounded-md bg-white p-4 border-2 border-gray-100 shadow-sm">
+        <div class="relative w-full items-center justify-between pb-2 pt-1">
+          <div class="flex flex-col">
+            <span class="text-sm text-gray-700 font-semibold ">{{ 'Community.groups.group-name' |
+              translate}}</span>
+            <span class="text-xl text-gray-700 font-normal ">{{group.GroupName}}</span>
+          </div>
+          <button (click)="editGroup(group)" type="submit"
+            class="absolute top-0 right-0 flex flex-row items-center py-1.5 px-3 ml-2 text-sm gap-2 rounded-md text-white bg-primary border border-primary hover:bg-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+            </svg>
+            {{ 'Community.groups.card.buttons.edit' | translate}}
+          </button>
+        </div>
+
+        <div>
+          <span class="text-sm text-gray-700 font-semibold " (click)="viewGroupMembers(group)">{{
+            'Community.groups.card.members' | translate}}</span>
+          <div *ngIf="group.members.length<1" class="pt-2 pb-4 justify-items-center">
+            <span class="text-gray-500 text-xs font-bold "> {{ 'Community.groups.popup.messages.no-members' |
+              translate}}</span>
+          </div>
+
+          <div class="w-full" *ngIf="group.members.length>0">
+            <div class="flex flex-row mt-1 mb-3 ml-2 w-full">
+              <div class="w-7" *ngFor="let member of group.members | slice:0:5; let i=index">
+                <ion-avatar *ngIf="$any(member).picture===null" class="initials-avatar" slot="start">
+                  {{ $any(member).firstName[0] + $any(member).lastName[0] | uppercase }}
+                </ion-avatar>
+                <ion-avatar slot="start" *ngIf="$any(member).picture != null " class="initials-avatar">
+                  <img class="h-9 w-9" [src]="baseUrl + member['picture']" />
+                </ion-avatar>
+              </div>
+              <div class="w-full flex items-center ml-2">
+                <button (click)="viewGroupMembers(group)" *ngIf="group.members.length>5"
+                  class="text-gray-800 text-xs font-light my-2 cursor-pointer"> +{{group.members.length-5}}
+                  {{'General.members' | translate}}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--Group Card-->
+
+    <!-- no data found container -->
+    <div class="text-gray-400 text-center pt-[14rem]" *ngIf="(groups$|async).length<1">
+      <ion-icon class="text-gray-400 text-4xl" src="./../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+      <div>
+        <ion-label class="text-sm"> {{ 'Community.groups.messages.no-groups-found' | translate}}</ion-label>
+      </div>
+    </div>
+    <!-- no data found container -->
+
+
+  </div>
+</div>

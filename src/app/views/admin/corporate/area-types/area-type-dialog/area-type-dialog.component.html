@@ -1,0 +1,125 @@
+<h1 mat-dialog-title>{{title}}</h1>
+
+<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+
+<input #fileInput title="" class="gone file-input" type="file" [multiple]="false" accept="{{acceptTypes}}"
+  (change)="selectFiles($event)">
+
+<mat-dialog-content class="flex-col">
+  <ng-container *ngIf="isViewOnly">
+    <div class="field">
+      <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
+      <div class="relative rounded-md shadow-sm">
+        <input [disabled]="isViewOnly" type="text" [ngModel]="categoryDisplayName"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <mat-hint *ngIf="!category">
+        <span class="field-hint">* Required</span>
+      </mat-hint>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="!isViewOnly">
+    <div class="field">
+      <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
+      <mat-select [(ngModel)]="category" disableRipple autoFocus [delay]="0"
+        class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+        <ng-container *ngFor="let option of areaCategories; last as last">
+          <mat-option [value]="option.id">
+            {{option.name}} - {{option.description}}
+          </mat-option>
+          <mat-divider *ngIf="!last"></mat-divider>
+        </ng-container>
+      </mat-select>
+      <mat-hint *ngIf="!category">
+        <span class="field-hint">* Required</span>
+      </mat-hint>
+    </div>
+  </ng-container>
+
+  <div class="field">
+    <p class="text-gray-800 font-medium text-sm py-1">Area Type Name</p>
+    <div class="relative rounded-md shadow-sm">
+      <input [disabled]="isViewOnly" type="text" [(ngModel)]="name"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+    <mat-hint *ngIf="!name">
+      <span class="field-hint">* Required</span>
+    </mat-hint>
+  </div>
+  <div>
+    <p class="text-gray-800 font-medium text-sm py-1">Area Type Description</p>
+    <div class="relative rounded-md shadow-sm">
+      <textarea [disabled]="isViewOnly" [(ngModel)]="description"
+        class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </textarea>
+    </div>
+    <mat-hint [class.invisible]="description">
+      <span class="field-hint">* Required</span>
+    </mat-hint>
+  </div>
+  <div class="mb-4">
+    <p class="text-gray-800 font-medium text-sm py-1 group-by">Use In Capacity</p>
+    <ion-segment class="custom-segment" [(ngModel)]="useInCapacity">
+      <ion-segment-button value="1" class="p-1" [class.cursor-default]="isViewOnly"
+        [disabled]="isViewOnly && useInCapacity == 0">
+        <ion-label class="text-gray-500" [class.text-primary]="useInCapacity == 1">
+          Yes
+        </ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="0" class="p-1" [class.cursor-default]="isViewOnly"
+        [disabled]="isViewOnly && useInCapacity == 1">
+        <ion-label class="text-gray-500" [class.text-primary]="useInCapacity == 0">
+          No
+        </ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+  <div *ngIf="!isCreationFlow" class="field">
+    <p class="text-gray-800 font-medium text-sm py-1">Use In Capacity (%)</p>
+    <div class="relative rounded-md shadow-sm">
+      <input disabled type="text" [ngModel]="useInCapacityPct"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+  </div>
+  <div class="field">
+    <p class="text-gray-800 font-medium text-sm py-1">Yellow Timeout (minutes)</p>
+    <div class="relative rounded-md shadow-sm">
+      <input [disabled]="isViewOnly" type="text" numberInput [(ngModel)]="timeout"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+  </div>
+  <div class="mb-4">
+    <p class="text-gray-800 font-medium text-sm py-1">Image</p>
+    <div class="flex flex-row space-x-4">
+      <div *ngIf="!isViewOnly" class="relative rounded-md shadow-sm drop-zone flex items-center justify-center"
+        [class.drop-indicator]="dropIndicator" (drop)="onDropFile($event)" (dragover)="onDragOverFile($event)"
+        (dragleave)="onDragLeaveFile($event)" (click)="addImage($event)">
+        <mat-icon class="add-icon">add</mat-icon>
+      </div>
+      <div class="relative rounded-md shadow-sm image-preview">
+        <div class="image w-full h-full flex items-center justify-center">
+          <img *ngIf="hasImage" [src]="image" />
+        </div>
+      </div>
+      <button *ngIf="!isViewOnly" [disabled]="!hasImage" mat-stroked-button color="warn" class="delete-btn"
+        (click)="clearImage()">
+        Clear
+      </button>
+    </div>
+    <mat-hint *ngIf="!isViewOnly" class="py-1">
+      <span class="field-hint">{{'Maximum ' + maxSize + ' KB'}}</span>
+    </mat-hint>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" mat-flat-button color="primary" cdkFocusInitial (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

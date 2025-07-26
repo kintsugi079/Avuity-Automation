@@ -1,0 +1,163 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+  <form [formGroup]="form">
+
+    <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <p class="text-gray-800 font-medium text-sm py-1">Group Name</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="name"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint *ngIf="showHint('name')">
+          <span class="field-hint">* Required</span>
+        </mat-hint>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-single-select required [model]="getControl('locationId')" [options]="bll.locations" label="Location"
+          placeholder="Select Location" valueKey="LocationId" labelKey="locationName"
+          (modelChange)="bll.onLocationChanged($event)">
+        </mat-single-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-single-select [disabled]="!bll.location" required [model]="getControl('buildingId')"
+          [options]="bll.buildings" label="Building" placeholder="Select Building" valueKey="BuildingId"
+          labelKey="buildingName" (modelChange)="bll.onBuildingChanged($event)">
+        </mat-single-select>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-single-select [disabled]="!bll.building" required [model]="getControl('floorId')" [options]="bll.floors"
+          label="Floor" placeholder="Select Floor" valueKey="FloorId" labelKey="floorName"
+          (modelChange)="bll.onFloorChanged($event)">
+        </mat-single-select>
+      </div>
+
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <weekdays required label="Weekdays" [model]="getControl('weekDays')" [dateRange]="bll.dateRange"
+          (error)="bll.onWeekdaySelectionError($event)">
+        </weekdays>
+      </div>
+    </div>
+  </form>
+
+  <section class="table-container mt-4">
+    <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+
+      <!-- Checkbox Column -->
+      <ng-container matColumnDef="select" sticky>
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let row">
+          <mat-checkbox [disabled]="isOperationRunning || isViewOnly" color="primary" (click)="$event.stopPropagation()"
+            (change)="toggle(row)" [checked]="isSelected(row)">
+          </mat-checkbox>
+        </td>
+      </ng-container>
+
+      <!-- Index Column -->
+      <ng-container matColumnDef="index" sticky>
+        <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
+        <td mat-cell *matCellDef="let i = index" class="center-text"> {{rowIndex(i)}} </td>
+      </ng-container>
+
+      <!-- Area Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Name </th>
+        <td mat-cell *matCellDef="let a">
+          <ng-container *ngTemplateOutlet="cellText; context: {value: a.AreaName, filter: nameFilter}"></ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Area Type Column -->
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Type </th>
+        <td mat-cell *matCellDef="let a">
+          <ng-container *ngTemplateOutlet="cellText; context: {value: a.areaTypeName, filter: typeFilter}">
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Header row first group -->
+      <ng-container matColumnDef="header-select" sticky>
+        <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+          <mat-checkbox [disabled]="isOperationRunning || isViewOnly" color="primary"
+            (change)="$event ? toggleAllRows() : null" [checked]="!isLoading && isAllSelected()">
+          </mat-checkbox>
+        </th>
+      </ng-container>
+
+      <ng-container matColumnDef="header-index" sticky>
+        <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text">
+          <mat-icon class="search-icon">search</mat-icon>
+        </th>
+      </ng-container>
+
+      <ng-container matColumnDef="header-name">
+        <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+          <input type="search" matInput [formControl]="nameFilter" placeholder="Search by Area Name"
+            class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+        </th>
+      </ng-container>
+
+      <ng-container matColumnDef="header-type">
+        <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+          <input type="search" matInput [formControl]="typeFilter" placeholder="Search by Area Type"
+            class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+        </th>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns;"></tr>
+      <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="toggle(row)"
+        [class.highlight]="isSelected(row)"></tr>
+    </table>
+
+    <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+      <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+    </div>
+
+    <no-data-found *ngIf="!isLoading && (totalCount == 0 || !bll.floor)"></no-data-found>
+  </section>
+
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" mat-flat-button color="primary" cdkFocusInitial (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

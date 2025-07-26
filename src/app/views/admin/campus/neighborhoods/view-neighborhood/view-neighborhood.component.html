@@ -1,0 +1,65 @@
+<h1 mat-dialog-title>{{neighborhoodData?.neighborhoodName}}</h1>
+<ion-progress-bar *ngIf="isLoading && !neighborhood" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content>
+  <div *ngIf="!isLoading && neighborhood" class="flex flex-col w-full space-y-2">
+    <section>
+      <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            ID
+          </th>
+          <td class="px-6 py-4 border">
+            {{neighborhood.id}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Building
+          </th>
+          <td class="px-6 py-4 border">
+            {{neighborhood?.buildingName}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Neighborhood Name
+          </th>
+          <td class="px-6 py-4 border">
+            {{neighborhood?.neighborhoodName}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Directory Listing
+          </th>
+          <td class="px-6 py-4 border">
+            {{neighborhood.directoryListing ? neighborhood.directoryListing : '(not set)'}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Max Occupancy
+          </th>
+          <td class="px-6 py-4 border">
+            {{neighborhood?.maxAllowableOccupancy}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Areas
+          </th>
+          <td class="px-6 py-4 border">
+            {{getAreasString()}}
+          </td>
+        </tr>
+      </table>
+    </section>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+    Cancel
+  </button>
+</mat-dialog-actions>

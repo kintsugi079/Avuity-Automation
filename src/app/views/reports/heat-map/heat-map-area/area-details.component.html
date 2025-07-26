@@ -1,0 +1,135 @@
+<ion-content>
+  <div class="p-1 shadow-lg bg-gray-50">
+    <div class="text-lg py-1 px-[10px] font-semibold">
+      {{selectedArea.areaName}}
+    </div>
+    <div class="relative w-full">
+      <div class="absolute inset-0 flex items-center" aria-hidden="true">
+        <div class="w-full border-t border-gray-300"></div>
+      </div>
+      <div class="relative hidden justify-center">
+        <span class="bg-white text-sm text-gray-500">-</span>
+      </div>
+    </div>
+    <table class="flex flex-col w-full" *ngIf="selectedArea">
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt=""></td>
+        <td class="text-xs">{{selectedArea.time}}%</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-between items-center p-1 px-[10px]">
+        <td class="flex flex-row text-xs">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/average-hours.svg" alt="">
+          <span class="px-2">Avg. Hours / Day</span>
+        </td>
+        <td class="text-xs">{{selectedArea.avgHrs}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="flex flex-row text-xs">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/average-people.svg" alt="">
+          <span class="px-2">Avg. People / Peak</span>
+        </td>
+        <td class="text-xs">{{selectedArea.avgCapacity}} / {{selectedArea.peakOccupancy}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="flex flex-row text-xs">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/capacity.svg" alt="">
+          <span class="px-2">Capacity</span>
+        </td>
+        <td class="text-xs">{{selectedArea.capacity}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/average-occupancy.svg" alt=""></td>
+        <td class="text-xs">{{selectedArea.avgOccupancy}}%</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/sound.svg" alt=""></td>
+        <td class="text-xs">{{selectedArea.sound}} dB</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/light.svg" alt=""></td>
+        <td class="text-xs">{{selectedArea.light}} lux</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/temperature.svg" alt="">
+        </td>
+        <td class="text-xs">{{selectedArea.temp}} {{tempInF?'°F':'°C'}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/humidity.svg" alt=""></td>
+        <td class="text-xs">{{selectedArea.humidity}} %</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+    </table>
+  </div>
+</ion-content>

@@ -1,0 +1,338 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Sensors
+    </ion-label>
+    <span class="flex-grow"></span>
+    <button *ngIf="bll?.exporting" mat-flat-button color="warn" (click)="cancelExport()">
+      Cancel Export
+    </button>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <!--Content-->
+
+    <!-- Down Sensors -->
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex space-x-2 items-center pb-4">
+        <div class="flex space-x-2 items-center pb-4 justify-end">
+          <button *ngIf="canUpdate" (click)="createSensor()" mat-flat-button autofocus color="primary">
+            <span>Create Sensor</span>
+          </button>
+          <button *ngIf="canUpdate" (click)="uploadSensor()" mat-flat-button autofocus color="primary">
+            <span>Bulk Sensor Upload</span>
+          </button>
+        </div>
+        <span class="flex-grow"></span>
+        <div class="export-columns">
+          <multi-select [disabled]="isOperationRunning" [options]="exportColumns" allSelectedText="All Columns"
+            [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
+          </multi-select>
+        </div>
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+          <span class="mr-[16px]">Export</span>
+          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-select-arrow"></div>
+          </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item (click)="onExport('csv')">
+            <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+            <span class="ml-4">CSV</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onExport('xlsx')">
+            <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+            <span class="ml-4">Excel 2007+</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <section class="table-container">
+        <table aria-describedby="" mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)">
+
+          <!-- Index Column -->
+          <ng-container matColumnDef="index" sticky>
+            <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
+            <td mat-cell *matCellDef="let i = index" class="center-text"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Sensor ID Column -->
+          <ng-container matColumnDef="SensorId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Id </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {filter: SensorIdFilter}"></ng-container>
+              {{ a.SensorId }}
+            </td>
+          </ng-container>
+
+          <!-- Sensor Name Column -->
+          <ng-container matColumnDef="sensorName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Name </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {filter: sensorNameFilter}"></ng-container>
+              {{ a.sensorName ? a.sensorName : '(not set)' }}
+            </td>
+          </ng-container>
+
+          <!-- IP Column -->
+          <ng-container matColumnDef="ip">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> IP </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {filter: ipFilter}"></ng-container>
+              {{ a.ip ? a.ip : '(not set)' }}
+            </td>
+          </ng-container>
+
+          <!-- IsMonitored Column -->
+          <ng-container matColumnDef="isMonitored">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Monitored? </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {filter: isMonitoredFilter}"></ng-container>
+              {{ a.isMonitored }}
+            </td>
+          </ng-container>
+
+          <!-- IsMapped Column -->
+          <ng-container matColumnDef="isMapped">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Mapped? </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {filter: isMappedFilter}"></ng-container>
+              {{ a.isMapped }}
+            </td>
+          </ng-container>
+
+          <!-- Area Column -->
+          <ng-container matColumnDef="area">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Area </th>
+            <td mat-cell *matCellDef="let a"> {{ a.area ? a.area : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Sensor Type Column -->
+          <ng-container matColumnDef="sensorTypeName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Type </th>
+            <td mat-cell *matCellDef="let a"> {{ a.sensorTypeName ? a.sensorTypeName : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Network Column -->
+          <ng-container matColumnDef="network">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Network </th>
+            <td mat-cell *matCellDef="let a"> {{ a.network ? a.network : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Network Column -->
+          <ng-container matColumnDef="lastLogTs">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Last Log Ts </th>
+            <td mat-cell *matCellDef="let a"> {{ a.lastLogTs ? a.lastLogTs : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Signal Column -->
+          <ng-container matColumnDef="signalLvl">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Signal </th>
+            <td mat-cell *matCellDef="let a"> <img *ngIf="a.signalLvl; else notSet"
+                [src]="'./../assets/icons/signal/' + signalLevelImage(a.signalLvl)" alt="Signal Level" />
+              <ng-template #notSet>
+                (not set)
+              </ng-template>
+            </td>
+          </ng-container>
+
+          <!-- Battery Column -->
+          <ng-container matColumnDef="batteryLvl">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Battery </th>
+            <td mat-cell *matCellDef="let a"> {{ a.batteryLvl ? a.batteryLvl+'%' : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Firmware Column -->
+          <ng-container matColumnDef="firmware">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Firmware </th>
+            <td mat-cell *matCellDef="let a"> {{ a.firmware ? a.firmware : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Mode Column -->
+          <ng-container matColumnDef="mode">
+            <th mat-header-cell *matHeaderCellDef> Mode </th>
+            <td mat-cell *matCellDef="let a"> {{ a.mode ? a.mode : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Action Column -->
+          <ng-container matColumnDef="actions" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let a">
+
+              <button mat-icon-button color="primary" class="small-icon-button" (click)="viewSensor(a, $event)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <button mat-icon-button color="primary" class="small-icon-button" (click)="editSensor(a, $event)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteSensor(a, $event)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="header-index" sticky>
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text">
+              <mat-icon class="search-icon">search</mat-icon>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-SensorId">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="SensorIdFilter" placeholder="Search by Sensor Id"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-sensorName">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="sensorNameFilter" placeholder="Search by Name"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-ip">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="ipFilter" placeholder="Search by IP"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-isMonitored">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <ion-select [formControl]="isMonitoredFilter" [value]="bll.selectedMonitor"
+                [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.isMonitored"
+                  [value]="option.key">
+                  {{ option.value }}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-isMapped">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <ion-select [formControl]="isMappedFilter" [value]="bll.selectedMap" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.isMapped" [value]="option.key">
+                  {{ option.value }}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-area">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="areaFilter" placeholder="Search by Area"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-sensorTypeName">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <ion-select [formControl]="sensorTypeNameFilter" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-l"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.filteredSensorTypes"
+                  [value]="option.SensorTypeId">
+                  {{ option.sensorTypeName }}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-network">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <ion-select [formControl]="networkFilter" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-l"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" value="">Select Network</ion-select-option>
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.networks"
+                  value="{{option.NetworkId}}">
+                  {{option.networkName}}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-lastLogTs">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-signalLvl">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-batteryLvl">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <ion-select [formControl]="batteryLvlFilter" [value]="bll.selectedBatteryValue"
+                [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.battery" [value]="option.key">
+                  {{ option.value }}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-firmware">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-mode">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="modeFilter" placeholder="Search by Mode"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-actions" sticky>
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

@@ -1,0 +1,39 @@
+ion-icon {
+  pointer-events: none;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.inner-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.bg-navbar-background {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.refresh-map-button {
+  z-index: 2;
+  position: relative;
+}
+
+.ep-menu {
+  top: 10px;
+  right: 10px;
+}
+
+.ep-menu-mbl {
+  margin-top: 64px;
+  right: 16px;
+}
+
+.mat-menu-item {
+  padding-right: 0;
+}
+
+.small-icon {
+  color: var(--primary);
+}

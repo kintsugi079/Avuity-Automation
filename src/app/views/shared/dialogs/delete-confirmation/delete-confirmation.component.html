@@ -1,0 +1,15 @@
+<h1 mat-dialog-title>{{ data.title }}</h1>
+
+<mat-dialog-content style="text-align: left">
+  <div [innerHtml]="data.question"></div>
+  <p class="message">{{ data.message }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button cdkFocusInitial (click)="confirmSelection(false)">
+    {{ data.negativeButtonText }}
+  </button>
+  <button mat-flat-button color="warn" (click)="confirmSelection(true)">
+    {{ data.positiveButtonText }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,1046 @@
+<ion-header>
+  <div class="header flex items-center justify-between w-full">
+   
+    <div class="h-2/3 w-full flex items-center" style="border-bottom: 1px solid #eeeeee;">
+      <img src='/assets/logos/avuity-logo2.png' alt="Avuity" style="height: 50px; margin: 10px 20px;"/>
+    </div>
+  
+  </div> 
+</ion-header>
+
+<ion-content>
+
+  <div class="page-container row-fluid">    
+  <div class="w-3/4">
+    <h2>VuSpace REST API</h2>
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Reports</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div style="text-align:right">Get API Access Token in your profile page.</div>
+        <mat-accordion>
+          <!-- Example API Card -->
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Occupancy By Area
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/report-occupancy-by-area/v2</p>
+            <p><b>Description:</b> This method provides calculated area occupancy, or in and out
+              counts, calculated on a 15 minutes interval over a defined time frame.</p>
+            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
+            <p><b>Pagination:</b> In case of pagination, use the link under “next” of “_links” section of the current API result.</p>
+            <p><b>Input Parameters:</b></p>
+            <table class="table table-hover">
+              <tbody>
+                  <tr>
+                      <td>access-token<span style="color: red">*</span>
+                      </td>
+                      <td>string</td>
+                      <td>Pass into the request as HTTP Bearer Authentication security token to
+                          authenticate the access; can be set on the user profile in VuSpace by an
+                          administrator level user</td>
+                  </tr>
+                  <tr>
+                      <td >startTs<span style="color: red">*</span></td>
+                      <td>string</td>
+                      <td>Local start date timestamp for search period; format "2017-08-16
+                          11:00:00"</td>
+                  </tr>
+                  <tr>
+                      <td >endTs<span style="color: red">*</span></td>
+                      <td>string</td>
+                      <td>Local end date timestamp for search period; format "2017-08-16 11:00:00"
+                      </td>
+                  </tr>
+                  <tr>
+                      <td >locationName</td>
+                      <td>string</td>
+                      <td>Location/campus name to filter data</td>
+                  </tr>
+                  <tr>
+                      <td>buildingName</td>
+                      <td>string</td>
+                      <td>Building name to filter data</td>
+                  </tr>
+                  <tr>
+                      <td>floorName</td>
+                      <td>string</td>
+                      <td>Floor name to filter data</td>
+                  </tr>
+                  <tr>
+                      <td>areaName</td>
+                      <td>string</td>
+                      <td>Area name to filter data</td>
+                  </tr>
+                  <tr>
+                      <td>areaCategory</td>
+                      <td>string</td>
+                      <td>Area category name to filter data</td>
+                  </tr>
+                  <tr>
+                      <td>areaTypeName</td>
+                      <td>string</td>
+                      <td>Area type name to filter data</td>
+                  </tr>
+              </tbody>
+            </table>
+            <p><span style="color: red">* required fields</span></p>
+            <p><b>Example Call:</b><br>
+                <i>Using Bearer Authentication Token</i>
+            </p>
+            <pre>https://{{org}}.avuity.com/VuSpace/api/report-occupancy-by-area/v2?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]</pre>
+            <p><b>Example Output</b></p>
+            <pre>{{'
+{
+    "items": [
+        {
+            "startTs": "2022-01-01 08:00:00",
+            "endTs": "2022-01-01 08:15:00",
+            "locationName": "USA - Purchase NY",
+            "locationSpaceId": null,
+            "buildingName": "Purchase Building 4",
+            "buildingSpaceId": null,
+            "floorName": "L2B4",
+            "floorSpaceId": null,
+            "areaName": "L2B4_52",
+            "areaSpaceId": null,
+            "areaTypeName": "Meeting Room",
+            "occupancy": "2",
+            "capacity": "5",
+            "inCount": "0",
+            "outCount": "0",
+            "areaCategory": "MEETING",
+            "businessDivision": null,
+            "departmentName": null,
+            "lux": "0",
+            "dBs": "35",
+            "humidity": "16",
+            "neighborhoodId": null,
+            "neighborhoodName": null,
+            "temperature": "20",
+            "utilization": "35",
+            "maxOccupancy": "3",
+            "minOccupancy": "2"
+        },
+        {
+            "startTs": "2022-01-01 08:00:00",
+            "endTs": "2022-01-01 08:15:00",
+            "locationName": "USA - Purchase NY",
+            "locationSpaceId": null,
+            "buildingName": "Purchase Building 4",
+            "buildingSpaceId": null,
+            "floorName": "L2B4",
+            "floorSpaceId": null,
+            "areaName": "L2B4_52",
+            "areaSpaceId": null,
+            "areaTypeName": "Conference Room",
+            "occupancy": "1",
+            "capacity": "6",
+            "inCount": "0",
+            "outCount": "0",
+            "areaCategory": "MEETING",
+            "businessDivision": null,
+            "departmentName": null,
+            "lux": "30",
+            "dBs": "40",
+            "humidity": "30",
+            "neighborhoodId": 3,
+            "neighborhoodName": "3-500QQQQ",
+            "temperature": "21",
+            "utilization": "50",
+            "maxOccupancy": "1",
+            "minOccupancy": "1"
+        }
+    ],
+    "_links": {
+        "self": {
+            "href": "https://'}}{{org}}{{'.avuity.com/api/report-occupancy-by-area/v2?page=1&uid=67d2cadf99ba3&per-page=5000"
+        },
+        "next": {
+            "href": "https://'}}{{org}}{{'.avuity.com/api/report-occupancy-by-area/v2?page=2&uid=67d2cadf99ba3&per-page=5000"
+        },
+        "last": {
+            "href": "https://'}}{{org}}{{'.avuity.com/api/report-occupancy-by-area/v2?page=8&uid=67d2cadf99ba3&per-page=5000"
+        }
+    },
+    "_meta": {
+        "totalCount": "39813",
+        "pageCount": 8,
+        "currentPage": 1,
+        "perPage": 5000
+    }
+}
+
+
+"temperature" is in Celsius. String type 3 char
+"lux" is in Lumen. String type 3 char
+"dBs" is in Decibel. String type 3 char
+"humidity" is in percent. String type 3 char
+'
+              }}
+              </pre>
+          </mat-expansion-panel>
+
+         
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Raw Message Log
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/occupancy-sensor-log/index</p>
+            <p><b>Description:</b> This method provides access to the raw sensor messages sent by
+              the sensor.</p>
+            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+            <p><b>Input Parameters:</b></p>
+            <table class="table table-hover">
+              <tbody>
+                  <tr>
+                      <td>access-token<span style="color: red">*</span>
+                      </td>
+                      <td>string</td>
+                      <td>Pass into the request as HTTP Bearer Authentication security token to
+                          authenticate the access; can be set on the user profile in VuSpace by an
+                          administrator level user</td>
+                  </tr>
+                  <tr>
+                      <td>startTs<span style="color: red">*</span></td>
+                      <td>string</td>
+                      <td>Local start date timestamp for search period; format "2017-08-16
+                          11:00:00"</td>
+                  </tr>
+                  <tr>
+                      <td>endTs<span style="color: red">*</span></td>
+                      <td>string</td>
+                      <td>Local end date timestamp for search period; format "2017-08-16 11:00:00"
+                      </td>
+                  </tr>
+                  <tr>
+                      <td>SensorId</td>
+                      <td>string</td>
+                      <td>Sensor ID to filter data</td>
+                  </tr>
+
+              </tbody>
+            </table>
+            <p><span style="color: red">* required fields</span></p>
+            <p><b>Example Call:</b><br>
+                <i>Using Bearer Authentication Token</i>
+            </p>
+            <pre>https://{{org}}{{'.avuity.com/VuSpace/api/occupancy-sensor-log/index?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]&amp;SensorId=\<sensorid\>'}}</pre>
+            <p><b>Example Output</b></p>
+            <pre>{{'
+{
+    "items": [
+        {
+            "SensorId": "BA:BA:BA:00:62:87",
+            "inCount": 0,
+            "outCount": 0,
+            "occupancy": 0,
+            "temp": 54,
+            "battery": null,
+            "dBs": 8,
+            "coordinates": "",
+            "ts": "2020-11-06 00:00:04",
+            "humidity": null,
+            "status": null,
+            "lux": null,
+            "firmware": 200115,
+            "ip": "180.11.1.107"
+        },
+        {
+            "SensorId": "BA:BA:BA:00:61:33",
+            "inCount": 0,
+            "outCount": 0,
+            "occupancy": 0,
+            "temp": 56,
+            "battery": null,
+            "dBs": 12,
+            "coordinates": "[]",
+            "ts": "2020-11-06 00:00:05",
+            "humidity": null,
+            "status": null,
+            "lux": null,
+            "firmware": null,
+            "ip": null
+        },
+        {
+            "SensorId": "ba:ba:ea:01:02:05",
+            "inCount": 0,
+            "outCount": 0,
+            "occupancy": 0,
+            "temp": 22,
+            "battery": 100,
+            "dBs": 49,
+            "coordinates": "[]",
+            "ts": "2020-11-06 00:00:09",
+            "humidity": 35,
+            "status": 0,
+            "lux": 2,
+            "firmware": 5131,
+            "ip": "180.11.1.33"
+        },
+        {
+            "SensorId": "ba:ba:ea:01:02:61",
+            "inCount": 0,
+            "outCount": 0,
+            "occupancy": 0,
+            "temp": 22,
+            "battery": 100,
+            "dBs": 49,
+            "coordinates": "[]",
+            "ts": "2020-11-06 00:00:15",
+            "humidity": 35,
+            "status": 0,
+            "lux": 28,
+            "firmware": 5131,
+            "ip": "180.11.1.33"
+        },
+        {
+            "SensorId": "BA:BA:BA:00:61:33",
+            "inCount": 0,
+            "outCount": 0,
+            "occupancy": 0,
+            "temp": 56,
+            "battery": null,
+            "dBs": 11,
+            "coordinates": "[]",
+            "ts": "2020-11-06 00:00:17",
+            "humidity": null,
+            "status": null,
+            "lux": null,
+            "firmware": null,
+            "ip": null
+        },
+        {
+            "SensorId": "BA:BA:BA:00:00:08",
+            "inCount": 0,
+            "outCount": 0,
+            "occupancy": 0,
+            "temp": 49,
+            "battery": null,
+            "dBs": 0,
+            "coordinates": "",
+            "ts": "2020-11-06 00:00:18",
+            "humidity": null,
+            "status": null,
+            "lux": null,
+            "firmware": 200801,
+            "ip": "180.11.1.49"
+        }
+    ]
+}'
+              }}
+              </pre>
+          </mat-expansion-panel>
+
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Real Time Occupancy By Area
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET
+              https://{{org}}.avuity.com/VuSpace/api/real-time-occupancy/get-by-floor</p>
+          <p><b>Description:</b> This method provides real time occupancy for an area.</p>
+          <p><b>Rate Limit:</b> This API call can be called 6x / min. (1x every 10 secs.)</p>
+          <p><b>Input Parameters:</b></p>
+          <table class="table table-hover">
+              <tbody>
+                  <tr>
+                      <td>access-token<span style="color: red">*</span>
+                      </td>
+                      <td>string</td>
+                      <td>Pass into the request as HTTP Bearer Authentication security token to
+                          authenticate the access; can be set on the user profile in VuSpace by an
+                          administrator level user</td>
+                  </tr>
+                  <tr>
+                      <td>floorName<span style="color: red">*</span>
+                      </td>
+                      <td>string</td>
+                      <td>Floor name to filter data</td>
+                  </tr>
+                  <tr>
+                      <td>buildingName<span style="color: red">*</span>
+                      </td>
+                      <td>string</td>
+                      <td>Building name to filter data</td>
+                  </tr>
+              </tbody>
+          </table>
+          <p><span style="color: red">* required fields</span></p>
+          <p><b>Example Call:</b><br>
+              <i>Using Bearer Authentication Token</i>
+          </p>
+          <pre>https://{{org}}.avuity.com/VuSpace/api/real-time-occupancy/get-by-floor</pre>
+          <p><b>Example Output</b></p>
+          <pre>{{'
+{
+  "statusCode": 200,
+  "message": "Success",
+  "items": [
+      {
+          "areaName": "3-10001",
+          "areaSpaceId": null,
+          "capacity": 1,
+          "occupancy": 1,
+          "categoryName": "WKSTN",
+          "areaTypeName": "Work Station",
+          "floorName": "Floor_105",
+          "floorSpaceId": null,
+          "buildingName": "Chicago B02",
+          "buildingSpaceId": "TestBLSpaceID",
+          "locationName": "USA - Chicago IL",
+          "locationSpaceId": null
+      },
+      {
+          "areaName": "3-10002",
+          "areaSpaceId": null,
+          "capacity": 1,
+          "occupancy": 0,
+          "categoryName": "WKSTN",
+          "areaTypeName": "Work Station",
+          "floorName": "Floor_105",
+          "floorSpaceId": null,
+          "buildingName": "Chicago B02",
+          "buildingSpaceId": "TestBLSpaceID",
+          "locationName": "USA - Chicago IL",
+          "locationSpaceId": null
+      },
+      ...
+  ]
+}'
+              }}
+            </pre>
+          </mat-expansion-panel>
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Get All Floors
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/get-floors</p>
+            <p><b>Description:</b> This method provides list of floor data.</p>
+            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
+            <p><b>Input Parameters:</b></p>
+            <table class="table table-hover">
+                <tbody>
+                    <tr>
+                        <td>access-token<span style="color: red">*</span>
+                        </td>
+                        <td>string</td>
+                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                            authenticate the access; can be set on the user profile in VuSpace by an
+                            administrator level user</td>
+                    </tr>
+                    <tr>
+                        <td>locationName</td>
+                        <td>string</td>
+                        <td>Location/campus name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>buildingName</td>
+                        <td>string</td>
+                        <td>Building name to filter data</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><span style="color: red">* required fields</span></p>
+            <p><b>Example Call:</b><br>
+                <i>Using Bearer Authentication Token</i>
+            </p>
+            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/get-floors</pre>
+            <p><b>Example Output</b></p>
+            <pre>{{'
+{
+  "items": [
+                {
+                    "floorName": "L1B4",
+                    "floorSpaceId": null,
+                    "buildingName": "Purchase Building 4",
+                    "buildingSpaceId": null,
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null
+                },
+                {
+                    "floorName": "L2B4",
+                    "floorSpaceId": null,
+                    "buildingName": "Purchase Building 4",
+                    "buildingSpaceId": null,
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null
+                },
+                {
+                    "floorName": "L3B4",
+                    "floorSpaceId": null,
+                    "buildingName": "Purchase Building 4",
+                    "buildingSpaceId": null,
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null
+                }
+            ]
+}'
+              }}
+            </pre>
+          </mat-expansion-panel>
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Get All Sensors
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/sensors</p>
+            <p><b>Description:</b> This method provides list of sensor data.</p>
+            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+            <p><b>Input Parameters:</b></p>
+            <table class="table table-hover">
+                <tbody>
+                    <tr>
+                        <td>access-token<span style="color: red">*</span>
+                        </td>
+                        <td>string</td>
+                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                            authenticate the access; can be set on the user profile in VuSpace by an
+                            administrator level user</td>
+                    </tr>
+                    <tr>
+                        <td>sensorType</td>
+                        <td>string</td>
+                        <td>Sensor type name to filter data [ MONNIT_PIR, OCCUPANCY_SENSOR,
+                            VUAI_SENSOR ]</td>
+                    </tr>
+                    <tr>
+                        <td>locationName</td>
+                        <td>string</td>
+                        <td>Location name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>buildingName</td>
+                        <td>string</td>
+                        <td>Building name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>floorName</td>
+                        <td>string</td>
+                        <td>Floor name to filter data</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><span style="color: red">* required fields</span></p>
+            <p><b>Example Call:</b><br>
+                <i>Using Bearer Authentication Token</i>
+            </p>
+            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/sensors</pre>
+            <p><b>Example Output</b></p>
+          <pre>{{'
+{
+  "items": [
+                {
+                    "SensorId": "157524",
+                    "sensorType": "MONNIT_PIR",
+                    "signalLvl": 100,
+                    "batteryLvl": 92,
+                    "temperature": null,
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null,
+                    "buildingName": "Purchase Building 3",
+                    "buildingSpaceId": null,
+                    "floorName": "L1B3",
+                    "floorSpaceId": null,
+                    "areaName": "L1B3 Phone Booth 2",
+                    "areaSpaceId": null,
+                    "lastLogTs": "2019-09-19 16:53:27"
+                },
+                {
+                    "SensorId": "BA:BA:BA:00:10:83",
+                    "sensorType": "OCCUPANCY_SENSOR",
+                    "signalLvl": null,
+                    "batteryLvl": null,
+                    "temperature": 45,
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null,
+                    "buildingName": "Purchase Building 3",
+                    "buildingSpaceId": null,
+                    "floorName": "L1B3",
+                    "floorSpaceId": null,
+                    "areaName": "L1B3 Phone Booth 2",
+                    "areaSpaceId": null,
+                    "lastLogTs": "2019-09-19 20:07:14"
+                },
+                {
+                    "SensorId": "ba:02:00:00:00:11",
+                    "sensorType": "VUAI_SENSOR",
+                    "signalLvl": null,
+                    "batteryLvl": 100,
+                    "temperature": 23,
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null,
+                    "buildingName": "Purchase Building 3",
+                    "buildingSpaceId": null,
+                    "floorName": "L1B3",
+                    "floorSpaceId": null,
+                    "areaName": "areaZone 01, areaZone 02, areaZone 03, areaZone 04",
+                    "areaSpaceId": "areaZone 01, areaZone 02, areaZone 03, areaZone 04",
+                    "lastLogTs": "2019-09-19 23:49:09"
+                }
+            ]
+}
+
+"temperature" is a device temperature in Celsius.
+"lastLogTs" is last log timestamp in UTC.
+Sensor type MONNIT_PIR do not have temperature value.
+Sensor type OCCUPANCY_SENSOR do not have signalLvl, and batteryLvl values.
+Sensor type VUAI_SENSOR do not have signalLvl value.
+Sensor with multiple areas will have comma separated value for "areaName"
+'
+              }}
+            </pre>
+          </mat-expansion-panel>
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Get All Gateways
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/gateways</p>
+            <p><b>Description:</b> This method provides list of gateway data.</p>
+            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+            <p><b>Input Parameters:</b></p>
+            <table class="table table-hover">
+                <tbody>
+                    <tr>
+                        <td>access-token<span style="color: red">*</span>
+                        </td>
+                        <td>string</td>
+                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                            authenticate the access; can be set on the user profile in VuSpace by an
+                            administrator level user</td>
+                    </tr>
+                    <tr>
+                        <td>gatewayType</td>
+                        <td>string</td>
+                        <td>Gateway type name to filter data [ pir, vuai ]</td>
+                    </tr>
+                    <tr>
+                        <td>locationName</td>
+                        <td>string</td>
+                        <td>Location name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>buildingName</td>
+                        <td>string</td>
+                        <td>Building name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>floorName</td>
+                        <td>string</td>
+                        <td>Floor name to filter data</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><span style="color: red">* required fields</span></p>
+            <p><b>Example Call:</b><br>
+                <i>Using Bearer Authentication Token</i>
+            </p>
+            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/gateways</pre>
+            <p><b>Example Output</b></p>
+          <pre>{{'
+{
+  "items": [
+                {
+                    "GatewayId": 985129,
+                    "ip": null,
+                    "gatewayType": "pir",
+                    "networkName": "Purchase - B3 PIR",
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null,
+                    "buildingName": "Purchase Building 3",
+                    "buildingSpaceId": null,
+                    "floorName": "L1B3",
+                    "floorSpaceId": null,
+                    "lastLogTs": "2024-01-19 17:00:18"
+                },
+                {
+                    "GatewayId": 992760,
+                    "ip": null,
+                    "gatewayType": "pir",
+                    "networkName": "Purchase - B3 PIR",
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null,
+                    "buildingName": "Purchase Building 3",
+                    "buildingSpaceId": null,
+                    "floorName": "L1B3",
+                    "floorSpaceId": null,
+                    "lastLogTs": "2024-01-19 17:00:03"
+                },
+                {
+                    "GatewayId": 920566,
+                    "ip": null,
+                    "gatewayType": "pir",
+                    "networkName": "Purchase - B5 PIR",
+                    "locationName": "USA - Purchase NY",
+                    "locationSpaceId": null,
+                    "buildingName": "Purchase Building 5",
+                    "buildingSpaceId": null,
+                    "floorName": "L1B5",
+                    "floorSpaceId": null,
+                    "lastLogTs": "2024-01-19 16:59:21"
+                }
+            ]
+}
+
+"lastLogTs" is last log timestamp in UTC.
+'
+              }}
+            </pre>
+          </mat-expansion-panel>
+
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Get Area booking utilization data
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/report-area-utilization/get
+            </p>
+            <p><b>Description:</b> This method provides area booking utilization data.</p>
+            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+            <p><b>Input Parameters:</b></p>
+            <table class="table table-hover">
+                <tbody>
+                    <tr>
+                        <td>access-token<span style="color: red">*</span>
+                        </td>
+                        <td>string</td>
+                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                            authenticate the access; can be set on the user profile in VuSpace by an
+                            administrator level user</td>
+                    </tr>
+                    <tr>
+                        <td>startTs<span style="color: red">*</span></td>
+                        <td>string</td>
+                        <td>Format: eg. 2021-01-01 08:00:00</td>
+                    </tr>
+                    <tr>
+                        <td>endTs<span style="color: red">*</span></td>
+                        <td>string</td>
+                        <td>Format: eg. 2021-01-01 17:59:59</td>
+                    </tr>
+                    <tr>
+                        <td>floorName</td>
+                        <td>string</td>
+                        <td>Floor name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>buildingName</td>
+                        <td>string</td>
+                        <td>Building name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>locationName</td>
+                        <td>string</td>
+                        <td>Location/campus name to filter data</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><span style="color: red">* required fields</span></p>
+            <p><b>Example Call:</b><br>
+                <i>Using Bearer Authentication Token</i>
+            </p>
+            <pre>https://{{org}}.avuity.com/VuSpace/api/report-area-utilization/get?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]</pre>
+            <p><b>Example Output</b></p>
+          <pre>{{'
+{
+  "items": [
+              {
+                  "startTs": "2024-04-10 08:00:00",
+                  "endTs": "2024-04-10 17:00:00",
+                  "bookedTime": "2023-04-08 11:02:23",
+                  "unbookedTime": "2024-04-10 08:37:47",
+                  "username": "emp1239@demo.com",
+                  "areaName": "5-2F.c",
+                  "areaSpaceId": "5-2F.c",
+                  "areaTypeName": "Work Station",
+                  "neighborhoodName": "5-200",
+                  "floorName": "Floor 10",
+                  "floorSpaceId": null,
+                  "buildingName": "USA - Chicago IL",
+                  "buildingSpaceId": null,
+                  "locationName": "USA - Chicago IL",
+                  "locationSpaceId": null,
+                  "checkedIn": "Yes",
+                  "checkInTime": "2024-04-10 08:05:07",
+                  "status": "cancelled"
+              },
+              {
+                  "startTs": "2024-04-30 08:00:00",
+                  "endTs": "2024-04-30 17:00:00",
+                  "bookedTime": "2024-04-25 09:22:54",
+                  "unbookedTime": "2024-04-10 08:41:33",
+                  "username": "emp2343@demo.com",
+                  "areaName": "109",
+                  "areaSpaceId": "5-2F.c",
+                  "areaTypeName": "Work Station",
+                  "neighborhoodName": null,
+                  "floorName": "Floor 07",
+                  "floorSpaceId": null,
+                  "buildingName": "Mexico City",
+                  "buildingSpaceId": null,
+                  "locationName": "Mexico - Mexico City",
+                  "locationSpaceId": null,
+                  "checkedIn": "No",
+                  "checkInTime": null,
+                  "status": "cancelled"
+              }
+            ]
+}
+
+"startTs", "endTs", "bookedTime", and "checkInTime" are in location timeZone.
+'
+              }}
+            </pre>
+          </mat-expansion-panel>
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Occupancy By Area (HOURLY)
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET
+              https://{{org}}.avuity.com/VuSpace/api2/report-hourly-occupancy-by-area/data</p>
+            <p><b>Description:</b> This method provides calculated hourly data over a defined time
+                frame.</p>
+            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
+            <p><b>Input Parameters:</b></p>
+            <table class="table table-hover">
+                <tbody>
+                    <tr>
+                        <td>access-token<span style="color: red">*</span>
+                        </td>
+                        <td>string</td>
+                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                            authenticate the access; can be set on the user profile in VuSpace by an
+                            administrator level user</td>
+                    </tr>
+                    <tr>
+                        <td>startDate<span style="color: red">*</span>
+                        </td>
+                        <td>string</td>
+                        <td>Local start date for search period; format "2024-02-01"</td>
+                    </tr>
+                    <tr>
+                        <td>endDate<span style="color: red">*</span></td>
+                        <td>string</td>
+                        <td>Local end date for search period; format "2024-02-01"</td>
+                    </tr>
+                    <tr>
+                        <td>locationName</td>
+                        <td>string</td>
+                        <td>Location/campus name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>buildingName</td>
+                        <td>string</td>
+                        <td>Building name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>floorName</td>
+                        <td>string</td>
+                        <td>Floor name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>areaName</td>
+                        <td>string</td>
+                        <td>Area name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>areaCategory</td>
+                        <td>string</td>
+                        <td>Area category name to filter data</td>
+                    </tr>
+                    <tr>
+                        <td>areaTypeName</td>
+                        <td>string</td>
+                        <td>Area type name to filter data</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><span style="color: red">* required fields</span></p>
+            <p><b>Example Call:</b><br>
+                <i>Using Bearer Authentication Token</i>
+            </p>
+            <pre>https://{{org}}.avuity.com/VuSpace/api2/report-hourly-occupancy-by-area/data?startDate=[yyyy-mm-dd]&amp;endDate=[yyyy-mm-dd]</pre>
+            <p><b>Example Output</b></p>
+            <pre>{{'
+{
+  "items": [
+                {
+                    "date": "2024-02-01",
+                    "hour_of_day": "0",
+                    "locationName": "New York",
+                    "locationSpaceId": null,
+                    "buildingName": "NYOI",
+                    "buildingSpaceId": null,
+                    "floorName": "21",
+                    "floorSpaceId": "21",
+                    "areaName": "21161",
+                    "areaSpaceId": null,
+                    "areaTypeName": "Training Room",
+                    "areaCapacity": "36",
+                    "areaCategory": "Training",
+                    "businessDivision": null,
+                    "departmentName": null,
+                    "neighborhoodId": null,
+                    "neighborhoodName": null,
+                    "temperature": null,
+                    "capacity": "5",
+                    "utilization": "0",
+                    "avg_people": "0"
+                },
+                {
+                    "date": "2024-02-01",
+                    "hour_of_day": "0",
+                    "locationName": "New York",
+                    "locationSpaceId": null,
+                    "buildingName": "NYOI",
+                    "buildingSpaceId": null,
+                    "floorName": "21",
+                    "floorSpaceId": "21",
+                    "areaName": "21079.1",
+                    "areaSpaceId": null,
+                    "areaTypeName": "Open Collaboration Lounge",
+                    "areaCapacity": "3",
+                    "areaCategory": "Free Address",
+                    "businessDivision": null,
+                    "departmentName": null,
+                    "neighborhoodId": null,
+                    "neighborhoodName": null,
+                    "temperature": null,
+                    "capacity": "1",
+                    "utilization": "0",
+                    "avg_people": "0"
+                }
+            ]
+}'
+              }}
+            </pre>
+          </mat-expansion-panel>
+
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                User Activity Log
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api2/user-logs/data</p>
+            <p><b>Description:</b> This API provides user's activity log over a defined time frame.
+            </p>
+            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+            <p><b>Pagination:</b> In case of pagination, use the link under “next” of “_links” section of the current API result.</p>
+            <p><b>Input Parameters:</b></p>
+            <table class="table table-hover">
+                <tbody>
+                    <tr>
+                        <td>access-token<span style="color: red">*</span>
+                        </td>
+                        <td>string</td>
+                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                            authenticate the access; can be set on the user profile in VuSpace by an
+                            administrator level user</td>
+                    </tr>
+                    <tr>
+                        <td>startTime</td>
+                        <td>string</td>
+                        <td>Local start date for search period; format "2024-05-14 21:01:00"</td>
+                    </tr>
+                    <tr>
+                        <td>endTime</td>
+                        <td>string</td>
+                        <td>Local end date for search period; format "2024-05-15 21:01:00"</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><span style="color: red">* required fields</span></p>
+            <p><b>Example Call:</b><br>
+                <i>Using Bearer Authentication Token</i>
+            </p>
+            <pre>https://{{org}}.avuity.com/api2/user-logs/data</pre>
+            <p><b>Example Output</b></p>
+          <pre>{{'
+{
+
+  "items": [
+              {
+                "dateTime": "2024-05-14 21:00:44",
+                "name": "dev dev",
+                "email": "dev123@avuity.com",
+                "action": "user/login",
+                "data": "dev123@avuity.com"
+              },
+              {
+                  "dateTime": "2024-05-15 14:08:24",
+                  "name": "Bradley McKain",
+                  "email": "BMcKain@avuity.com",
+                  "action": "user/login",
+                  "data": "BMcKain@avuity.com"
+              },
+              {
+                  "dateTime": "2024-05-15 14:25:09",
+                  "name": "dev dev",
+                  "email": "dev123@avuity.com",
+                  "action": "area/delete",
+                  "data": "CONFERENCE5"
+              },
+              {
+                  "dateTime": "2024-05-15 14:27:33",
+                  "name": "dev dev",
+                  "email": "dev123@avuity.com",
+                  "action": "mapview/layer/update",
+                  "data": "{\"LayerId\":1526,\"MapId\":9,\"layerName\":\"WKSTN21\",\"layerType\":\"polygon\",\"layerIcon\":null}"
+              }
+            ],
+  "_links": {
+        "self": {
+            "href": "https://'}}{{org}}{{'.avuity.com/VuSpace/api2/user-logs/data?access-token=d4745a9ae6cf6b1ce6bb90ae8343bf80&limit=10&page=2&startTime=2021-01-01+08%3A00%3A00&endTime=2024-01-03+17%3A00%3A00&per-page=10"
+        },
+        "first": {
+            "href": "https://'}}{{org}}{{'.avuity.com/VuSpace/api2/user-logs/data?access-token=d4745a9ae6cf6b1ce6bb90ae8343bf80&limit=10&page=1&startTime=2021-01-01+08%3A00%3A00&endTime=2024-01-03+17%3A00%3A00&per-page=10"
+        },
+        "prev": {
+            "href": "https://'}}{{org}}{{'.avuity.com/VuSpace/api2/user-logs/data?access-token=d4745a9ae6cf6b1ce6bb90ae8343bf80&limit=10&page=1&startTime=2021-01-01+08%3A00%3A00&endTime=2024-01-03+17%3A00%3A00&per-page=10"
+        },
+        "next": {
+            "href": "https://'}}{{org}}{{'.avuity.com/VuSpace/api2/user-logs/data?access-token=d4745a9ae6cf6b1ce6bb90ae8343bf80&limit=10&page=3&startTime=2021-01-01+08%3A00%3A00&endTime=2024-01-03+17%3A00%3A00&per-page=10"
+        },
+        "last": {
+            "href": "https://'}}{{org}}{{'.avuity.com/VuSpace/api2/user-logs/data?access-token=d4745a9ae6cf6b1ce6bb90ae8343bf80&limit=10&page=35&startTime=2021-01-01+08%3A00%3A00&endTime=2024-01-03+17%3A00%3A00&per-page=10"
+        }
+    },
+    "_meta": {
+        "totalCount": "3490",
+        "pageCount": 35,
+        "currentPage": 2,
+        "perPage": 2000
+    }
+}'
+              }}
+            </pre>
+          </mat-expansion-panel>
+
+        </mat-accordion>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  </div>
+
+</ion-content>

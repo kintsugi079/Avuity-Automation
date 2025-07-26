@@ -1,0 +1,71 @@
+import { Component, Input } from '@angular/core';
+import { PopoverController } from '@ionic/angular';
+import { StorageService } from '../../../../services/storage/storage.service';
+import { celsiusToFahrenheit, isNumeric } from '../../../../utils/utils';
+import { layer } from '../current-occupancy.model';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  standalone: false,
+  selector: 'app-area-detail',
+  templateUrl: './area-detail.component.html',
+  styleUrls: ['./area-detail.component.scss']
+})
+export class AreaDetailComponent {
+
+  @Input() layer!: layer;
+
+  @Input() tempInF!: boolean;
+
+  get areaName(): string {
+    return this.layer.data?.areaName;
+  }
+
+  get occupancy(): number {
+    return this.layer.occupancy || 0;
+  }
+
+  get temperatureText(): string {
+    const temp = this.layer.temperature || 0;
+    if (!isNumeric(temp)) {
+      return temp;
+    }
+    if (!this.tempInF) {
+      return `${temp} °C`;
+    }
+    const tempF = temp ? celsiusToFahrenheit(+temp) : temp;
+    return `${tempF} °F`;
+  }
+
+  get humidity(): number {
+    return this.layer.humidity || 0;
+  }
+
+  get sound(): number {
+    return this.layer.sound || 0;
+  }
+
+  get light(): number {
+    return this.layer.light || 0;
+  }
+
+  get sensorStatus(): number {
+    return this.layer.sensorStatus;
+  }
+
+  get sensorStatusMessage(): string {
+    if (this.layer.data?.is_sensor_down) {
+      return 'Down';
+    }
+    return this.layer.sensorStatusMessage;
+  }
+
+  constructor(private popover: PopoverController, private storage: StorageService) {
+    // Do nothing
+  }
+
+  closePopover(): void {
+    this.popover.dismiss();
+  }
+
+}

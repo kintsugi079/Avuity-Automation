@@ -1,0 +1,18 @@
+.mat-dialog-content {
+    display: flex !important;
+    overflow-x: hidden;
+}
+
+.field {
+    width: 100%;
+    min-height: 80px;
+}
+
+.field:last-child {
+    margin-bottom: 16px;
+}
+
+textarea {
+    min-height: 48px !important;
+    max-height: 300px !important;
+}

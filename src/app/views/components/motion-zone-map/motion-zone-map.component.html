@@ -1,0 +1,43 @@
+<div *ngIf="MOTIONZONE_MAP_DEBUG_ENABLED">
+  <p class="text-gray-800 font-medium text-sm py-1 group-by">Motionzone Map Debug</p>
+  <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="motionZoneMapDebug">
+  </ion-toggle>
+</div>
+<div *ngIf="motionZoneMapDebug">
+  <div class="relative rounded-md shadow-sm">
+    <input type="text" [(ngModel)]="coordinateInput"
+      class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+  </div>
+  <mat-hint>
+    <span>
+      eg. [{{'{'}}"x": 260, "y": 316{{'}'}}, {{"{"}}"x": 424, "y": 464{{'}'}}]
+    </span>
+  </mat-hint>
+  <div class="pt-2">
+    <ng-container>
+      <div class="flex space-x-2 items-center justify-start">
+        <button mat-flat-button color="primary" (click)="applyCoordinates()">
+          Set Coordinate
+        </button>
+        <button mat-flat-button color="primary" (click)="clearCoordinate()">
+          Clear Coordinate
+        </button>
+      </div>
+    </ng-container>
+    <div class="inOutText">
+
+    </div>
+  </div>
+</div>
+
+<div *ngIf="imageCapturedAt" class="flex space-x-2 items-center pb-4">
+  <p class="text-gray-800 font-medium text-sm py-1 group-by">Image Captured at - {{imageCapturedAt}}</p>
+  <span class="flex-grow"></span>
+  <button mat-flat-button color="primary" (click)="onPurgeImage()">
+    Purge Image
+  </button>
+</div>
+<ion-card>
+  <div [id]="mapId" style="width: 100%;height: 600px;">
+  </div>
+</ion-card>

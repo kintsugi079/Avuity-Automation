@@ -1,0 +1,88 @@
+::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+    transform: translateY(0%) !important;
+}
+
+::ng-deep .mat-select-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid;
+    margin: 0 8px !important;
+}
+
+ion-item {
+    --padding-start: 12px !important;
+}
+
+.form-field {
+    min-width: 100px;
+    cursor: pointer;
+}
+
+.trigger-disabled {
+    opacity: 0.35;
+}
+
+.placeholder {
+    opacity: 0.35;
+}
+
+.trigger-text {
+    min-width: 16px;
+    font-size: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    padding-left: 20px;
+}
+
+.selection-text {
+    max-width: 90%;
+}
+
+.selected-item {
+    --ion-item-background: #cacaca;
+}
+
+.option-text {
+    font-size: 16px;
+}
+
+.item.sc-ion-label-ios-h,
+.item .sc-ion-label-ios-h {
+    padding-left: 12px !important;
+}
+
+ion-popover {
+    --max-height: 280px;
+    --min-width: 260px;
+}
+
+ion-radio::part(container) {
+    width: 30px;
+    height: 30px;
+    border-width: 0px;
+}
+
+ion-radio::part(mark) {
+    background: none;
+    transition: none;
+    transform: none;
+    border-radius: 0;
+}
+
+ion-radio.radio-checked::part(container) {
+    background: transparent;
+    border-color: transparent;
+}
+
+ion-radio.radio-checked::part(mark) {
+    width: 8px;
+    height: 13px;
+
+    border-width: 0px 2px 2px 0px;
+    border-style: solid;
+    border-color: var(--ion-color-primary);
+    transform: rotate(45deg);
+}

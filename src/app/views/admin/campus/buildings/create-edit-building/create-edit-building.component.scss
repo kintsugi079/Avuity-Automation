@@ -1,0 +1,29 @@
+.mat-dialog-content {
+  display: flex !important;
+  overflow-x: hidden;
+  min-height: 200px;
+}
+
+mat-select {
+  display: flex;
+  height: 2rem /* 32px */;
+  padding-left: 0.75rem /* 12px */;
+  padding-right: 0.75rem /* 12px */;
+}
+
+ion-radio {
+  --border-radius: 4px;
+  --inner-border-radius: 100%;
+}
+
+ion-radio.ios::part(container) {
+  width: 20px;
+  height: 20px;
+
+  border: 2px solid #ddd;
+  border-radius: 100%;
+}
+
+ion-toggle {
+  zoom: 0.6;
+}

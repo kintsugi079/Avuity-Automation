@@ -1,0 +1,35 @@
+<tour-step-template>
+    <ng-template let-step="step">
+        <mat-card (click)="stopEvent($event)">
+            <mat-card-title>
+                <div class="flex flex-row items-center justify-between">
+                    <div class="text-lg">{{ step.title }}</div>
+                    <button mat-icon-button class="text-gray-500" matTooltip="Keyboard shortcuts"
+                        matTooltipPosition="left" (click)="showHotkeys()">
+                        <mat-icon>keyboard</mat-icon>
+                    </button>
+                </div>
+            </mat-card-title>
+
+            <mat-card-content>
+                {{ step.content }}
+            </mat-card-content>
+
+            <mat-card-actions class="flex flex-row w-full items-center gap-x-1 !pb-2" [align]="'end'">
+                <ng-container *ngIf="hasNext(step)">
+                    <button mat-stroked-button (click)="end()">
+                        Skip
+                    </button>
+                    <div class="text-base text-gray-500 mr-2">{{ getStep(step) }}</div>
+                </ng-container>
+                <span class="flex-grow"></span>
+                <button mat-stroked-button class="prev" [disabled]="!hasPrev(step)" (click)="prev()">
+                    Back
+                </button>
+                <button mat-flat-button color="primary" (click)="hasNext(step) ? next() : end()">
+                    {{ hasNext(step) ? 'Next' : 'Done' }}
+                </button>
+            </mat-card-actions>
+        </mat-card>
+    </ng-template>
+</tour-step-template>

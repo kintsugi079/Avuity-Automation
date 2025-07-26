@@ -1,0 +1,173 @@
+<mat-card class="card">
+  <mat-card-title>{{state.isNewSurvey ? 'New Survey' : 'Survey'}}</mat-card-title>
+  <mat-card-content>
+    <ng-container *ngTemplateOutlet="state.isInitial ? loadingTemp 
+      : state.isNewSurvey ? surveyTemp 
+      : state.isSuccess ? successTemp 
+      : state.isAlreadyDone ? warnTemp 
+      : state.isError ? errorTemp : loadingTemp">
+    </ng-container>
+  </mat-card-content>
+  <ng-container *ngIf="state.isNewSurvey">
+    <mat-divider inset></mat-divider>
+    <mat-card-actions class="flex w-full items-center my-[16px]">
+      <span class="flex-grow"></span>
+      <button [disabled]="!canReset" mat-stroked-button color="warn" (click)="reset()">Reset</button>
+      <button [disabled]="!canSave" mat-flat-button color="primary" (click)="submit()">Submit</button>
+    </mat-card-actions>
+  </ng-container>
+  <mat-card-footer>
+    <mat-progress-bar *ngIf="isOperationRunning" mode="indeterminate"></mat-progress-bar>
+  </mat-card-footer>
+</mat-card>
+
+<ng-template #loadingTemp>
+  <div class="w-full p-3">
+    <ion-skeleton-text [animated]="isLoading" class="skeleton"></ion-skeleton-text>
+  </div>
+</ng-template>
+
+<ng-template #errorTemp>
+  <div class="flex flex-col w-full items-center justify-center h-[200px]">
+    <mat-icon color="warn" class="icon-lg">error</mat-icon>
+    <span class="text-lg mt-2">Not found</span>
+  </div>
+</ng-template>
+
+<ng-template #warnTemp>
+  <div class="flex flex-col w-full items-center justify-center h-[200px]">
+    <mat-icon color="warn" class="icon-lg">warning</mat-icon>
+    <span class="text-lg mt-2">{{state.message}}</span>
+  </div>
+</ng-template>
+
+<ng-template #successTemp>
+  <div class="flex flex-col w-full items-center justify-center h-[200px]">
+    <mat-icon color="primary" class="icon-lg">check_circle</mat-icon>
+    <span class="text-lg mt-2">Survey successfully submitted</span>
+  </div>
+</ng-template>
+
+<ng-template #surveyTemp>
+
+  <mat-stepper orientation="vertical" #stepper>
+
+    <mat-step [stepControl]="getFormGroup(0)">
+      <form [formGroup]="getFormGroup(0)">
+        <ng-template matStepLabel>
+          <ng-container *ngTemplateOutlet="stepHeader; context: {index: 0}"></ng-container>
+        </ng-template>
+        <div class="flex field items-center">
+          <mat-radio-group color="primary" formControlName="control" class="radio-group">
+            <mat-radio-button value="1">1</mat-radio-button>
+            <mat-radio-button value="2">2</mat-radio-button>
+            <mat-radio-button value="3">3</mat-radio-button>
+            <mat-radio-button value="4">4</mat-radio-button>
+            <mat-radio-button value="5">5</mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <div class="flex flex-row justify-between w-full">
+          <span class="justify-start">Very Dirty</span>
+          <span class="justify-end">Very Clean</span>
+        </div>
+        <ng-container *ngTemplateOutlet="stepActions; context: {index: 0}"></ng-container>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="getFormGroup(1)">
+      <form [formGroup]="getFormGroup(1)">
+        <ng-template matStepLabel>
+          <ng-container *ngTemplateOutlet="stepHeader; context: {index: 1}"></ng-container>
+        </ng-template>
+        <div class="flex field items-center">
+          <mat-radio-group color="primary" formControlName="control" class="radio-group">
+            <mat-radio-button value="Yes">Yes</mat-radio-button>
+            <mat-radio-button value="No">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <ng-container *ngTemplateOutlet="stepActions"></ng-container>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="getFormGroup(2)">
+      <form [formGroup]="getFormGroup(2)">
+        <ng-template matStepLabel>
+          <ng-container *ngTemplateOutlet="stepHeader; context: {index: 2}"></ng-container>
+        </ng-template>
+        <div class="flex items-center my-6">
+          <ion-datetime formControlName="control" [isDateEnabled]="isFutureDate" #datetime1></ion-datetime>
+        </div>
+        <ng-container *ngTemplateOutlet="stepActions"></ng-container>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="getFormGroup(3)">
+      <form [formGroup]="getFormGroup(3)">
+        <ng-template matStepLabel>
+          <ng-container *ngTemplateOutlet="stepHeader; context: {index: 3}"></ng-container>
+        </ng-template>
+        <div class="flex field items-center">
+          <mat-radio-group color="primary" formControlName="control" class="radio-group">
+            <mat-radio-button value="Yes">Yes</mat-radio-button>
+            <mat-radio-button value="No">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <div *ngIf="needDetail()" class="relative rounded-md shadow-sm w-full mb-6">
+          <textarea placeholder="Please explain" formControlName="detail"
+            class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </textarea>
+        </div>
+        <ng-container *ngTemplateOutlet="stepActions"></ng-container>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="getFormGroup(4)">
+      <form [formGroup]="getFormGroup(4)">
+        <ng-template matStepLabel>
+          <ng-container *ngTemplateOutlet="stepHeader; context: {index: 4}"></ng-container>
+        </ng-template>
+        <div class="flex items-center my-6">
+          <ion-datetime formControlName="control" [isDateEnabled]="isFutureDate" #datetime2></ion-datetime>
+        </div>
+        <ng-container *ngTemplateOutlet="stepActions"></ng-container>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="getFormGroup(5)">
+      <form [formGroup]="getFormGroup(5)">
+        <ng-template matStepLabel>
+          <ng-container *ngTemplateOutlet="stepHeader; context: {index: 5}"></ng-container>
+        </ng-template>
+        <div class="flex field items-center w-full my-4">
+          <div class="relative rounded-md shadow-sm w-full">
+            <textarea formControlName="control" placeholder="Write your comments here"
+              class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            </textarea>
+          </div>
+        </div>
+        <ng-container *ngTemplateOutlet="stepActions; context: {index: 5}"></ng-container>
+      </form>
+    </mat-step>
+  </mat-stepper>
+</ng-template>
+
+<ng-template #stepHeader let-index="index">
+  <ng-container *ngIf="showAnswer(index); else elseBlock">
+    <div class="flex flex-col w-full h-full">
+      <span>{{getQuestion(index)}}</span>
+      <span class="text-teal-500 line-clamp-2">
+        {{getAnswer(index)}}
+      </span>
+    </div>
+  </ng-container>
+  <ng-template #elseBlock>
+    {{getQuestion(index)}}
+  </ng-template>
+</ng-template>
+
+<ng-template #stepActions let-index="index">
+  <div class="flex flex-row space-x-2 mt-2" [class.mt-6]="index == 0">
+    <button *ngIf="index != 0" mat-stroked-button (click)="stepper.previous()">Previous</button>
+    <button *ngIf="index != 5" mat-flat-button color="primary" (click)="stepper.next()">Next</button>
+  </div>
+</ng-template>

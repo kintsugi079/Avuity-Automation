@@ -1,0 +1,56 @@
+<p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
+  {{label}} {{required ? '*' : ''}}
+</p>
+
+<div class="wrapper" [class.focus-ring]="focused">
+  <mat-chip-grid #chipList>
+    <mat-chip-row [disabled]="disabled" *ngFor="let option of selection" color="primary" selected (removed)="remove(option)"
+      (click)="inputField.focus()" (focus)="onFocus()" (blur)="onBlur()">
+      {{option.name}}
+      <button matChipRemove (focus)="onFocus()" (blur)="onBlur()">
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip-row>
+
+    <div class="flex flex-row flex-grow h-full items-center">
+      <input #inputField type="text" matInput placeholder="{{placeholder}}" [formControl]="inputControl"
+        [matAutocomplete]="auto" [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+        (focus)="onFocus()" (blur)="onBlur()">
+      <button *ngIf="canClear" mat-icon-button class="cross small-icon-button" (click)="clearField()">
+        <mat-icon>clear</mat-icon>
+      </button>
+      <div class="mat-select-arrow-wrapper arrow float-right" [class.disabled]="disabled" (click)="inputField.focus()">
+        <div class="mat-select-arrow"></div>
+      </div>
+    </div>
+  </mat-chip-grid>
+</div>
+
+<mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+  <mat-option *ngIf="!hideVoidOption">-- None --</mat-option>
+  <mat-optgroup *ngFor="let group of filteredGroups">
+
+    <mat-checkbox [disabled]="isGroupDisabled(group)" color="primary" (click)="$event.stopPropagation()"
+      [checked]="isGroupChecked(group)" [indeterminate]="isGroupPartiallySelected(group)"
+      (change)="toggleGroupSelection($event, group)">
+      <span [innerHTML]="group.name | highlight: filterTxt | domSanitizer"></span>
+    </mat-checkbox>
+
+    <mat-option [disabled]="isOptionDisabled(option)" *ngFor="let option of group.options" [value]="option"
+      [class.highlight]="isSelected(option)">
+      <ng-container *ngIf="isOptionDisabled(option); else elseBlock">
+        {{option.name}} (disabled)
+      </ng-container>
+      <ng-template #elseBlock>
+        <div class="flex flex-row w-full items-center justify-between">
+          <span [innerHTML]="option.name | highlight: filterTxt | domSanitizer"></span>
+          <mat-icon *ngIf="isSelected(option)" class="float-right">check</mat-icon>
+        </div>
+      </ng-template>
+    </mat-option>
+  </mat-optgroup>
+</mat-autocomplete>
+
+<mat-hint *ngIf="required && !selection.length">
+  <span class="field-hint">* Required</span>
+</mat-hint>

@@ -1,0 +1,43 @@
+<h1 mat-dialog-title>{{title}}</h1>
+
+<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content class="flex-col">
+  <div class="field">
+    <p class="text-gray-800 font-medium text-sm py-1">Category Name</p>
+    <div class="relative rounded-md shadow-sm">
+      <input [disabled]="isViewOnly" type="text" id="nameField" [(ngModel)]="name"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+    <mat-hint class="py-1" [class.invisible]="name">
+      <span class="field-hint">* Required</span>
+    </mat-hint>
+  </div>
+  <div class="mb-4">
+    <p class="text-gray-800 font-medium text-sm py-1">Category Description</p>
+    <div class="relative rounded-md shadow-sm">
+      <textarea [disabled]="isViewOnly" [(ngModel)]="description"
+        class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </textarea>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <ng-container *ngIf="isViewOnly">
+    <button mat-stroked-button mat-dialog-close>
+      Cancel
+    </button>
+    <button [disabled]="!canSave" mat-flat-button color="primary" cdkFocusInitial (click)="onEdit()">
+      Edit
+    </button>
+  </ng-container>
+  <ng-container *ngIf="!isViewOnly">
+    <button mat-stroked-button mat-dialog-close>
+      Cancel
+    </button>
+    <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+      Save
+    </button>
+  </ng-container>
+</mat-dialog-actions>

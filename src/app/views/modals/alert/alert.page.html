@@ -1,0 +1,134 @@
+<ion-header class="pt-safe-top bg-primary">
+  <!-- <mat-spinner color="primary" class="custom-spinner" *ngIf="(isLoading$ | async)" diameter="20">
+  </mat-spinner> -->
+  <div id="header" class="flex w-[100%] h-12 bg-primary">
+    <div class="flex justify-between p-2 items-center w-[100%]">
+      <label class="text-white font-bold text-lg">
+        Notifications
+      </label>
+      <button (click)="closeModal()" style="float: right; " aria-label="close">
+        <ion-icon class="text-white font-bold" size="large"
+         src="./../../../../assets/icon/svg/close-outline.svg"></ion-icon>
+      </button>
+    </div>
+  </div>
+</ion-header>
+<ion-content>
+  <div *ngIf="(isLoading$ | async)" class="w-full h-32 flex flex-col items-center justify-center p-4 gap-y-2">
+    <p class="font-normal text-lg text-gray-800">
+      Fetching Notifications
+    </p>
+    <!-- <ion-spinner class="w-8 h-8" name="crescent" type="indeterminate" color="primary"></ion-spinner> -->
+    <mat-spinner color="primary" class="custom-spinner" *ngIf="(isLoading$ | async)" diameter="25">
+    </mat-spinner>
+  </div>
+  <div class="w-[100%] h-full flex p-2 justify-center"
+    [ngStyle]="{'align-items': (bll.alerts.length > 0) ? 'start' : 'center'}">
+    <ion-list class="flex-1 flex-col flex-wrap w-full" *ngIf="!(isLoading$ | async) && (bll.alerts.length > 0 )">
+      <ng-container *ngFor="let item of bll.alerts; let i = index">
+        <ng-container *ngIf="item.type === 'request_received' ; then requestReceived"></ng-container>
+        <ng-container *ngIf="item.type === 'request_accepted' ; then requestAccepted"></ng-container>
+        <ng-container *ngIf="item.type === 'group_booking' ; then groupBooking"></ng-container>
+        <ng-container *ngIf="item.type === 'accepted' ; then accepted"></ng-container>
+        <ng-template #requestReceived>
+          <ion-item>
+            <div class="profile-header">
+              <ion-avatar *ngIf="item.picture === null && item.firstName && item.lastName" slot="start">
+                <div style="background-color: lightgrey;" class="initials-avatar">
+                  {{ (item.firstName[0] + item.lastName[0]) | uppercase }}
+                </div>
+              </ion-avatar>
+              <ion-avatar *ngIf="item.picture !== null" slot="start">
+                <img class="w-10 h-10" aria-label="Profile Image" [src]="baseUrl + item.picture" />
+              </ion-avatar>
+            </div>
+            <ion-label class="text-gray-800 text-base font-medium px-1">
+              <p class="whitespace-normal">{{item.firstName}} {{item.lastName}} requested to follow you.</p>
+            </ion-label>
+            <ion-note>
+              <button type="button"
+                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary"
+                (click)="bll.followRequest('accept', item.UserId,i)">
+                Accept
+              </button>
+              <button type="button"
+                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary ml-1"
+                (click)="bll.followRequest('reject', item.UserId,i)">
+                Reject
+              </button>
+            </ion-note>
+          </ion-item>
+        </ng-template>
+        <ng-template #requestAccepted>
+          <ion-item>
+            <div class="flex flex-row justify-start items-center gap-x-8 h-20">
+              <ion-avatar *ngIf="item.picture === null && item.firstName && item.lastName" slot="start">
+                <div style="background-color: lightgrey;" class="initials-avatar">
+                  {{ (item.firstName[0] + item.lastName[0]) | uppercase }}
+                </div>
+              </ion-avatar>
+              <ion-avatar *ngIf="item.picture != null" slot="start">
+                <img class="w-10 h-10" aria-label="Profile Image" [src]="baseUrl + item.picture" />
+              </ion-avatar>
+            </div>
+            <ion-label class="text-gray-800 text-base font-medium px-2">
+              <p class="whitespace-normal">{{item.firstName}} {{item.lastName}} has accepted your follow request.</p>
+            </ion-label>
+          </ion-item>
+        </ng-template>
+        <ng-template #groupBooking>
+          <ion-item>
+            <ion-label>
+              <p class="whitespace-normal">{{item.count}} out of {{item.total}} members of {{item.GroupName}} have
+                booked on {{item.dateTime}}.
+              </p>
+              <div class="chip-container">
+                <ion-chip class="bg-primary-background-light rounded-md">
+                  <ion-icon class="text-primary" src="./../../../../assets/icon/svg/location.svg"></ion-icon>
+                  <ion-label class="text-primary">{{item.locationName}} </ion-label>
+                </ion-chip>
+                <ion-chip class="bg-primary-background-light rounded-md">
+                  <ion-icon class="text-primary" src="./../../../../assets/icon/svg/business.svg"></ion-icon>
+                  <ion-label class="text-primary">{{item.buildingName}} </ion-label>
+                </ion-chip>
+                <ion-chip class="bg-primary-background-light rounded-md">
+                  <ion-icon class="text-primary" src="./../../../../assets/icon/svg/layers.svg"></ion-icon>
+                  <ion-label class="text-primary">{{item.floorName}} </ion-label>
+                </ion-chip>
+              </div>
+            </ion-label>
+            <ion-note>
+              <button style="--background-hover: transparent; --background-hover-opacity: 0;" fill="solid"
+                (click)="bll.navigateToMap(item)"
+                class="text-primary"><span class="text-white font-medium text-base">Reserve</span>
+              </button>
+            </ion-note>
+          </ion-item>
+        </ng-template>
+        <ng-template #accepted>
+          <ion-item>
+            <div class="profile-header">
+              <ion-avatar *ngIf="item.picture === null && item.firstName && item.lastName" slot="start">
+                <div style="background-color: lightgrey;" class="initials-avatar">
+                  {{ (item.firstName[0] + item.lastName[0]) | uppercase }}
+                </div>
+              </ion-avatar>
+              <ion-avatar *ngIf="item.picture !== null" slot="start">
+                <img class="w-10 h-10" aria-label="Profile Image" [src]="baseUrl + item.picture" />
+              </ion-avatar>
+            </div>
+            <ion-label class="text-gray-800 text-base font-medium px-1">
+              <p class="whitespace-normal">{{item.firstName}} {{item.lastName}} has started following you.</p>
+            </ion-label>
+          </ion-item>
+        </ng-template>
+      </ng-container>
+    </ion-list>
+    <div class="data-not-found-container" *ngIf="!(isLoading$ | async) && bll.alerts.length < 1">
+      <ion-icon src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+      <div>
+        <ion-label class="title"> No Data Found </ion-label>
+      </div>
+    </div>
+  </div>
+</ion-content>

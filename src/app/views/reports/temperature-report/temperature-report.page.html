@@ -1,0 +1,625 @@
+<ion-progress-bar *ngIf="(isLoading$|async) " type="indeterminate"></ion-progress-bar>
+<ion-progress-bar type="indeterminate"
+  *ngIf="(isDaytimeTempLoading$|async) || (isNighttimeTempLoading$|async) || (isTableLoading$|async) || (isResponseLoading$|async) || (isScatterPlotChartsFetched$|async)">
+</ion-progress-bar>
+<ion-header>
+  <!--Header-->
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Temperature Report</ion-label>
+  </div>
+  <!--Header-->
+</ion-header>
+
+<ion-content>
+  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll" (scroll)="adjustDatePickerPosition($event)">
+
+    <!-- Region: Temperature Alerts -->
+    <div class="rounded-md bg-white shadow-lg m-4 mb-0">
+      <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-2 pl-8 py-3">
+        <ion-label class="text-md text-black">Temperature Alerts</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_alerts')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_temp_alerts')">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+
+          <div *ngIf="tooltip_temp_alerts == 1" role="tooltip"
+            (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_alerts')"
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_temp_alerts')" style="width: 30rem;"
+            class="z-10 -mt-8 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded-md">
+            <p class="text-base font-bold text-gray-800 pb-1">Temperature Alert Dashboard <br></p>
+            <span class="text-sm font-normal text-gray-800 pb-1">
+              Temperature Alerts Dashboard - This dashboard shows you information regarding the temperature alerts that
+              are setup in the system:
+              <br>
+              <ul class="px-5 py-3">
+                <li><strong>Past Week</strong> - this shows the count of temperature alerts that have been triggered in
+                  the past week </li>
+                <li><strong>Most Recent Alerts </strong> - this shows the 5 most recent alerts. The name of the alert
+                  and time it was triggered is listed
+                  along
+                  the y-axis. For each alert:
+                  <ul class="px-5 pt-2">
+                    <li style="list-style-type: circle;">
+                      The blue bar is showing the ideal temperature that was selected in the alert setup.
+                    </li>
+                    <li style="list-style-type: circle;">The red bar is showing the average temperature of the most
+                      recent alert instance for the alert.
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+              If no temperature alerts are setup in the system this section will be blank
+            </span>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
+
+      </div>
+
+      <div class="w-full flex justify-between">
+        <div class="w-[40%] flex flex-col items-center">
+          <div class="flex m-4 justify-items-center">
+            <ion-icon src="./../../../../assets/icon/svg/thermometer-outline.svg" color="primary"
+              class="text-2xl"></ion-icon>
+            <ion-label><strong> Past Week</strong></ion-label>
+          </div>
+          <ion-label class="text-9xl text-[#134d97] flex items-center p-2">
+            {{bll.PastWeekAlertCount}}
+          </ion-label>
+        </div>
+        <div class="w-[60%] flex flex-col items-center" style="height: auto;">
+          <ion-label style="margin: 1rem; width: 100%;"><strong>Most Recent Alerts</strong></ion-label>
+          <div class="recent-alerts resize_chart flex justify-center">
+            <div id="temp_alert_chart" class="w-full h-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- EndRegion:  Temperature Alerts -->
+
+    <!-- Region: Temperature Report -->
+    <div class="rounded-md bg-white shadow-lg m-4 mb-0">
+      <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-2 pl-8 py-3">
+        <ion-label class="text-md text-black">Temperature Report</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_report')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_temp_report')">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+
+          <div *ngIf="tooltip_temp_report == 1" role="tooltip"
+            (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_report')"
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_temp_report')" style="width: 30rem;"
+            class="z-10 -mt-8 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Temperature Report <br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Use the filter below to define what date range, weekdays, buildings and floors you would like to view the
+              temperature report for. You will also select your cold and hot temperature thresholds - this is the key to
+              the temperature report as this report is meant to help you find areas where the temperature is going
+              outside your ideal range during the date range you have selected. The results for daytime and nighttime
+              temperatures will display separately and will be described in more detail below.
+            </p>
+          </div>
+
+        </div>
+        <!--Code Block for white tooltip ends-->
+
+      </div>
+      <div class="w-full h-auto flex flex-col p-4 rounded-sm">
+
+        <div class="w-full h-full flex px-2">
+          <div class="w-full flex flex-col gap-x-1 gap-y-2">
+            <div class="flex flex-row space-x-2">
+              <div class="w-1/4">
+                <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+                <ion-select [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
+                  [interfaceOptions]="{size: 'cover'}" color="primary"
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
+                    {{location.locationName}}</ion-select-option>
+                </ion-select>
+              </div>
+              <div class="w-1/4">
+                <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+                <ion-select [multiple]="true" (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
+                  [attr.disabled]="(!bll.location || bll.location === '' || bll.location === undefined)"
+                  [interfaceOptions]="{size: 'cover'}"
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
+                    {{building.buildingName}}
+                  </ion-select-option>
+                </ion-select>
+              </div>
+              <div class="w-1/4">
+                <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
+                <ion-select [multiple]="true" [(ngModel)]="bll.selectedFloors"
+                  [disabled]="!bll.selectedBuilding || bll.selectedBuilding.length==0"
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  [interfaceOptions]="{size: 'cover'}" label-placement="floating">
+                  <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
+                    {{floor.floorName}}
+                  </ion-select-option>
+                </ion-select>
+              </div>
+            </div>
+            <div class="flex w-full pt-4 pb-8 items-end">
+              <p class="mr-16 flex  text-gray-800 font-medium text-sm pt-4 pb-3">Temperature Thresholds:</p>
+              <div class="flex flex-row items-center justify-start space-x-2">
+                <div>
+                  <label class="block text-sm font-medium text-gray-800 py-1">Cold</label>
+                  <div class="relative mt-1 w-20 rounded-md shadow-sm">
+                    <input type="text" [(ngModel)]="bll.coldTemp"
+                      class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary text-sm">
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+                      <span class="text-gray-500 sm:text-sm" id="price-currency">{{tempInF?'°F':'°C'}}</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-800 py-1">Hot</label>
+                  <div class="relative w-20 mt-1 rounded-md shadow-sm">
+                    <input type="text" [(ngModel)]="bll.hotTemp"
+                      class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+                      <span class="text-gray-500 sm:text-sm" id="price-currency">{{tempInF?'°F':'°C'}}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="w-full h-full flex flex-col px-2">
+          <div class="w-full flex items-center gap-x-2">
+            <div class="w-1/4">
+              <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
+
+              <input id="date-picker" type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)" drops="up"
+                [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false" [(ngModel)]="bll.dateSelection"
+                [alwaysShowCalendars]="true" [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges"
+                [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom Range' }"
+                [linkedCalendars]="true" (click)="adjustDatePickerPosition($event)" (blur)="afterBlurDatePicker($event)"
+                class=" w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4"
+                placeholder="Select date..." />
+              <ion-text color="danger" *ngIf="datePickerError">
+                <div class="text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
+                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
+                    color="danger" size="small"></ion-icon>
+                  <span>Invalid date range</span>
+                </div>
+              </ion-text>
+            </div>
+            <div class="w-2/5" class="field">
+              <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+              <div class="flex flex-row text-center justify-start h-8 gap-x-0.5">
+                <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+                  [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                  [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+                  class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+                  <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <button (click)="onSearch()"
+              class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+              size="large" [disabled]="(isLoading$|async) 
+              || (isResponseLoading$|async) 
+              || (isDaytimeTempLoading$|async) 
+              || (isNighttimeTempLoading$|async) 
+              || (isTableLoading$|async) 
+              || (isScatterPlotChartsFetched$|async) 
+              || bll.weekdays?.length == 0 
+              || !bll.location 
+              || bll.selectedFloors?.length == 0 
+              || !bll.selectedBuilding
+              || datePickerError">
+              <span class="text-white text-xl font-medium">Search</span>
+              <ion-spinner *ngIf="(isResponseLoading$|async)" name="crescent" type="indeterminate"
+                class="text-white ml-2 flex justify-center" size="small"> </ion-spinner>
+              <ion-icon *ngIf="!(isResponseLoading$|async)" class="text-white ml-2" size="small"
+                src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- EndRegion:  Temperature Report -->
+
+
+    <!-- Region: Temperature calender - canvas -->
+
+    <div class="rounded-md bg-white shadow-lg m-4 mb-0" [class.invisible]="!temp_calendar_chart">
+      <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-2 pl-8 py-3">
+        <ion-label class="text-md text-black">Temperature Calendar</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_calendar')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_temp_calendar')">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+
+          <div *ngIf="tooltip_temp_calendar == 1" role="tooltip"
+            (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_calendar')"
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_temp_calendar')" style="width: 30rem;"
+            class="z-10 -mt-8 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Temperature Calendar <br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Based on the filter selections above, this calendar shows how many areas in the Location / Building /
+              Floor(s) selected reported a temperature outside the threshold values during the date range. Click on a
+              day to view the temperature details for those areas in the scatter plots below.
+            </p>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
+
+      </div>
+
+      <div class="w-full text-center px-8">
+        <div class="resize_chart resize_cal_chart mt-4 object-contain">
+          <div id="temp_calendar_chart" style="height:570px;width:100%;"></div>
+        </div>
+        <div class="flex items-center justify-center w-full">
+          <span
+            style="background-color: red;border:1px solid red;height:20px;width:20px;border-radius:35px;display: inline-block;"></span>
+          <span style="margin-left:5px;font-size: 12px;">Count of Areas that crossed a threshold</span>
+        </div>
+        <label style="font-size: 14px;font-weight: 500; line-height: 4rem">
+          Click on a day to view details in scatter plot below</label>
+
+      </div>
+    </div>
+    <!-- EndRegion:  Temperature calender- canvas -->
+
+    <!-- Region: Daytime Temperature - canvas -->
+
+    <div class="rounded-md bg-white shadow-lg m-4 mb-0" [hidden]="!dt_temp_chart">
+      <div class="flex flex-row items-center border-b-2 border-[#EDEDED] pr-[1.5rem] pl-8 py-3">
+        <ion-label class="text-md text-black">Daytime Temperature</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0 flex grow" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_dt_temp')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_dt_temp')">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip_dt_temp == 1" role="tooltip" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_dt_temp')"
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_dt_temp')" style="width: 30rem;"
+            class="z-10 -mt-8 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Daytime Temperature <br></p>
+            <span class="text-sm font-normal text-gray-800 pb-1">
+              <ul class="px-5 py-3">
+                <li class="py-1">
+                  Daytime temperatures are plotted from 7am - 7pm. The selected day’s temperature information will be
+                  grouped and plotted by every 15 min. slot from 7am to 7pm.
+                </li>
+                <li class="py-1">The cold and hot thresholds selected in the filter will be indicated on the graph by
+                  the green
+                  shaded background.</li>
+                <li class="py-1">
+                  The dots plotted per 15 mins. represent areas that broke the designated thresholds at some point on
+                  the selected day during the daytime range of 7am - 7pm. The dots will group areas by average
+                  temperature ranges indicated by the color legend. The size of the dots will indicate the number of
+                  areas - the bigger the dot, the larger the number of areas in that temperature range. If you hover on
+                  a dot, you can view the details for the dot and click the link to view the individual areas that are
+                  included in the count.
+                </li>
+                <li class="py-1">The black line is the average temperature for all areas and not just the ones that
+                  broke the
+                  thresholds selected.</li>
+                <li class="py-1">The turquoise and red lines indicate the average minimum and maximum outdoor daytime
+                  temperatures
+                  for the city where the buildings are located for the selected day.</li>
+              </ul>
+            </span>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
+        <div class="space-x-2 float-right py-4 px-2">
+          <ion-label class="text-sm border-2 text-[#85EFEF] border-[#85EFEF] bg-[#E3FFFF] rounded-md px-3 py-1">
+            &lt;= {{tempInF?'62°F':'17°C'}} </ion-label>
+          <ion-label class="text-sm border-2 text-[#56ACFC] border-[#56ACFC] bg-[#BFE0FF] rounded-md px-3 py-1">
+            {{tempInF?'63 - 67°F':'18 - 19°C'}}</ion-label>
+          <ion-label class="text-sm border-2 text-[#1DD06D] border-[#1DD06D] bg-[#ABFFD1] rounded-md px-3 py-1">
+            {{tempInF?'68 - 76°F':'20 - 24°C'}}</ion-label>
+          <ion-label class="text-sm border-2 text-[#FFD75D] border-[#FFD75D] bg-[#ffedb8] rounded-md px-3 py-1">
+            {{tempInF?'77 - 81 °F':'25 - 27°C'}}</ion-label>
+          <ion-label class="text-sm border-2 text-[#EBA235] border-[#EBA235] bg-[#FFD861] rounded-md px-3 py-1">
+            {{tempInF?'82 - 86 °F':'28 - 30°C'}}</ion-label>
+          <ion-label class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">
+            &gt;= {{tempInF?'87°F':'30°C'}}</ion-label>
+        </div>
+
+      </div>
+
+      <div class="resize_chart">
+        <div *ngIf="!dt_temp_chart || (isDaytimeTempLoading$|async)"
+          class="h-96 w-full flex justify-center items-center">
+          <div class="border-t-transparent border-solid animate-spin  rounded-full border-primary border-4 h-10 w-10">
+          </div>
+        </div>
+        <div [hidden]="!dt_temp_chart || (isDaytimeTempLoading$|async)" style="text-align:center w-full">
+          <div *ngIf="bll.noDataDaytimeTemperature" class="h-96 w-full flex justify-center items-center">
+            <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
+          </div>
+          <div [hidden]="bll.noDataDaytimeTemperature">
+            <div id="dt_temp_chart" style="height:400px;width:100%"></div>
+          </div>
+        </div>
+        <!-- <div id="dt_temp_chart" style="height:inherit; width: inherit"></div> -->
+      </div>
+
+    </div>
+    <!-- EndRegion:  Daytime Temperature- canvas -->
+
+    <!-- Region: Nightime Temperature - canvas -->
+
+    <div class="rounded-md bg-white shadow-lg m-4 mb-0" [hidden]="!nt_temp_chart">
+      <div class="flex flex-row items-center border-b-2 border-[#EDEDED] pr-[1.5rem] pl-8 py-3">
+        <ion-label class="text-md text-black"> Nighttime Temperature </ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0 flex grow" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_nt_temp')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_nt_temp')">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip_nt_temp == 1" role="tooltip" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_nt_temp')"
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_nt_temp')" style="width: 30rem;"
+            class="z-10 -mt-8 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Nighttime Temperature <br> </p>
+            <span class="text-sm font-normal text-gray-800 pb-1">
+              <ul class="px-5 py-3">
+                <li class="py-1">
+                  Nighttime temperatures are plotted from 7pm - 7am. The selected day’s temperature information will be
+                  grouped and plotted by every 15 min. slot from 7pm to 7am.</li>
+                <li class="py-1">The cold and hot thresholds selected in the filter will be indicated on the graph by
+                  the green
+                  shaded background.</li>
+                <li class="py-1">
+                  The dots plotted per 15 mins. represent areas that broke the designated thresholds at some point on
+                  the selected day during the nighttime range of 7pm - 7am. The dots will group areas by average
+                  temperature ranges indicated by the color legend. The size of the dots will indicate the number of
+                  areas - the bigger the dot, the larger the number of areas in that temperature range. If you hover on
+                  a dot, you can view the details for the dot and click the link to view the individual areas that are
+                  included in the count.</li>
+                <li class="py-1">The black line is the average temperature for all areas and not just the ones that
+                  broke the
+                  thresholds selected.</li>
+              </ul>
+            </span>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
+        <div class="space-x-2 float-right py-4 px-2">
+          <ion-label class="text-sm border-2 text-[#85EFEF] border-[#85EFEF] bg-[#E3FFFF] rounded-md px-3 py-1">
+            &lt;= {{tempInF?'62°F':'17°C'}} </ion-label>
+          <ion-label class="text-sm border-2 text-[#56ACFC] border-[#56ACFC] bg-[#BFE0FF] rounded-md px-3 py-1">
+            {{tempInF?'63 - 67°F':'18 - 19°C'}}</ion-label>
+          <ion-label class="text-sm border-2 text-[#1DD06D] border-[#1DD06D] bg-[#ABFFD1] rounded-md px-3 py-1">
+            {{tempInF?'68 - 76°F':'20 - 24°C'}}</ion-label>
+          <ion-label class="text-sm border-2 text-[#FFD75D] border-[#FFD75D] bg-[#ffedb8] rounded-md px-3 py-1">
+            {{tempInF?'77 - 81 °F':'25 - 27°C'}}</ion-label>
+          <ion-label class="text-sm border-2 text-[#EBA235] border-[#EBA235] bg-[#FFD861] rounded-md px-3 py-1">
+            82-86°F</ion-label>
+          <ion-label class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">
+            >=87°F</ion-label>
+        </div>
+
+      </div>
+      <div class="resize_chart">
+        <div *ngIf="!nt_temp_chart || (isNighttimeTempLoading$|async)"
+          class="h-96 w-full flex justify-center items-center">
+          <div class="border-t-transparent border-solid animate-spin  rounded-full border-primary border-4 h-10 w-10">
+          </div>
+        </div>
+        <div [hidden]="!nt_temp_chart || (isNighttimeTempLoading$|async)" style="text-align:center w-full">
+          <div *ngIf="bll.noDataNighttimeTemperature" class="h-96 w-full flex justify-center items-center">
+            <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
+          </div>
+          <div [hidden]="bll.noDataNighttimeTemperature">
+            <div id="nt_temp_chart" style="height:400px;width:100%"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- EndRegion:  Nightime Temperature- canvas -->
+
+
+    <!--Region: temperature - table  -->
+
+    <div [hidden]="!show_temp_tbl" class="pl-8 m-4 mb-0 shadow-xl border-b-2 border-[#EDEDED] bg-white">
+      <div class="flex  px-2 py-3 ">
+        <div class="flex flex-row items-center w-full space-x-1">
+          <ion-label class="text-md text-black">Temperature</ion-label>
+          <!--Code Block for white tooltip starts-->
+          <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_tbl')"
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_temp_tbl')">
+            <div class="mr-2 cursor-pointer">
+              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+            </div>
+
+            <div role="tooltip" *ngIf="tooltip_temp_tbl === 1"
+              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_tbl')"
+              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_temp_tbl')" style="width: 30rem;"
+              class="z-10 absolute -left-[14px] -mt-8  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50  p-2 rounded">
+              <p class="text-base font-bold text-gray-800 pb-1">Temperature Details (by location, building, and floor)
+              </p>
+              <span class="text-sm font-normal text-gray-800 pb-1">
+
+                This table displays the data for the Areas that broke one of the thresholds down to the floor level. It
+                shows you the following data points per location / building / floor:<br>
+                <ul class="px-5 py-3">
+                  <li>
+                    <strong># Areas </strong>- Total number of areas in that location, building, or floor
+                  </li>
+                  <li>
+                    <strong>Avg. Daytime ({{tempInF?'°F':'°C'}}) </strong>- Overall average daytime temperature across
+                    all areas from 7am -
+                    7pm
+                  </li>
+                  <li>
+                    <strong>Avg. Nighttime ({{tempInF?'°F':'°C'}}) </strong>- Overall average nighttime temperature
+                    across all areas from
+                    7pm - 7am
+                  </li>
+                  <li>
+                    <strong>Area Count < Threshold (Hrs.) </strong>- The number of areas that broke the lower threshold
+                        and the duration of time that those areas stayed below the threshold.
+
+                  </li>
+                  <li>
+                    <strong>Area Count > Threshold (Hrs.) </strong>- The number of areas that broke the upper threshold
+                    and the duration of time that those areas stayed above the threshold.
+                  </li>
+                  <li>
+                    <strong>Avg. Humidity (%) </strong>- The average humidity across all areas
+                  </li>
+                </ul>
+              </span>
+            </div>
+          </div>
+          <!--Code Block for white tooltip ends-->
+        </div>
+
+      </div>
+      <ion-progress-bar style="width: 97%;"
+        *ngIf=" (isNighttimeTempLoading$|async) || (isTableLoading$|async) || (isResponseLoading$|async) "
+        type="indeterminate"></ion-progress-bar>
+      <table mat-table [dataSource]="tableData" multiTemplateDataRows style="width: 97%;">
+        <ng-container [matColumnDef]="column" *ngFor="let column of columnsToDisplay;index as i">
+          <th mat-header-cell *matHeaderCellDef class="text-gray-900 bg-gray-200">
+            {{setTableHeaders(column,'Location')}} </th>
+          <td mat-cell *matCellDef="let element" class="cursor-pointer" style="padding-left: 12px;">
+            <div class="flex flex-row justify-start space-x-1">
+              <div [hidden]="i!==0">
+                <ion-icon [hidden]=" element?.expanded" slot="end"
+                  src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
+                <ion-icon [hidden]=" !element?.expanded" slot="end"
+                  src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
+              </div>
+              <div>
+                {{element[column]}}
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="expandedDetail">
+          <td mat-cell *matCellDef="let element" [attr.colspan]="columnsToDisplay.length">
+            <div class="example-element-detail" [@detailExpand]="element?.expanded" *ngIf="element?.expanded">
+              <div style="width: 100%;">
+
+                <table mat-table [dataSource]="element.children" multiTemplateDataRows style="width: 100%;">
+                  <ng-container matColumnDef="{{innerColumn}}"
+                    *ngFor="let innerColumn of innerDisplayedColumns; index as building ">
+                    <td mat-cell *matCellDef="let children" class="cursor-pointer" style="padding-left: 12px;">
+                      <div class="flex flex-row justify-start space-x-1">
+                        <div [hidden]="building!==0" class="pl-3">
+                          <ion-icon [hidden]=" children?.expanded" slot="end"
+                            src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
+                          <ion-icon [hidden]=" !children?.expanded" slot="end"
+                            src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
+                        </div>
+                        <div>
+                          {{children[innerColumn]}}
+                        </div>
+                      </div>
+                      <!-- <div [hidden]="building!==0"nclass="pl-4">
+                        <ion-icon [hidden]=" children?.expanded" slot="end" name="chevron-forward-outline" ></ion-icon>
+                        <ion-icon [hidden]=" !children?.expanded" slot="end" name="chevron-down-outline" ></ion-icon>
+                        <label class="pl-2">{{children[innerColumn]}}</label>
+                      </div>
+                      <label [hidden]="building==0">
+                        {{children[innerColumn]}}
+                      </label> -->
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="expandedExpandedDetail">
+                    <td mat-cell *matCellDef="let children" [attr.colspan]="innerInnerDisplayedColumns.length">
+                      <div class="example-element-detail" [@detailExpand]="children?.expanded"
+                        *ngIf="children?.expanded">
+                        <div style="width: 100%;">
+
+                          <table style="width: 100%;" #inneTables mat-table [dataSource]="children?.children">
+                            <ng-container matColumnDef="{{col}}"
+                              *ngFor="let col of innerInnerDisplayedColumns;index as floor">
+                              <td mat-cell *matCellDef="let comment" style="padding-left: 12px;">
+                                <div [hidden]="floor==0">
+                                  {{comment[col]}}
+                                </div>
+                                <div [hidden]="floor!=0" class="pl-10">
+                                  {{comment[col]}}
+                                </div>
+                                <div *ngIf="col == 'Show Floor Map'"
+                                  class="gap-x-2 flex flex-row items-center justify-center">
+                                  <div (click)="navigateToHeatMap(comment)" class="cursor-pointer">
+                                    <ion-icon class="text-primary cursor-pointer"
+                                      src="./../../../../assets/icon/svg/location-outline.svg" size="large"></ion-icon>
+                                  </div>
+                                </div>
+                              </td>
+                            </ng-container>
+                            <tr mat-row *matRowDef="let comment; columns: innerInnerDisplayedColumns;">
+                            </tr>
+                          </table>
+                        </div>
+                      </div>
+                    </td>
+                  </ng-container>
+
+                  <tr mat-row *matRowDef="let children; columns: innerDisplayedColumns;"
+                    [class.example-element-row]="children.comments?.length"
+                    [class.example-expanded-row]="children?.expanded" (click)="children.expanded = !children?.expanded">
+                  </tr>
+                  <tr mat-row *matRowDef="let row; columns: ['expandedExpandedDetail']" class="example-detail-row">
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+        <tr mat-row *matRowDef="let element; columns: columnsToDisplay;"
+          [class.example-element-row]="element.children?.length" [class.example-expanded-row]="element?.expanded"
+          (click)="element.expanded = !element?.expanded">
+        </tr>
+        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+      </table>
+    </div>
+    <!--EndRegion: temperature - table  -->
+
+    <!--Content-->
+  </div>
+</ion-content>

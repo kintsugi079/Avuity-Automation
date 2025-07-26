@@ -1,0 +1,51 @@
+<p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
+  {{label}} {{required ? '*' : ''}}
+  <ng-container *ngIf="fileName">
+    ({{fileName}})
+  </ng-container>
+</p>
+<div class="flex flex-row space-x-4">
+  <div *ngIf="!readonly" class="relative rounded-md shadow-sm drop-zone flex items-center justify-center"
+    [class.drop-indicator]="dropIndicator" (drop)="onDropFile($event)" (dragover)="onDragOverFile($event)"
+    (dragleave)="onDragLeaveFile($event)" (click)="add($event)">
+    <mat-icon class="add-icon">add</mat-icon>
+  </div>
+  <div class="relative rounded-md shadow-sm image-preview">
+    <div class="image w-full h-full flex items-center justify-center">
+      <auth-img *ngIf="showAuthImage; else noAuth" [url]="image" hideError></auth-img>
+      <ng-template #noAuth>
+        <img [src]="image" alt="" />
+      </ng-template>
+    </div>
+  </div>
+  <button *ngIf="!readonly" [disabled]="!hasData" mat-stroked-button color="warn" class="delete-btn" (click)="clear()">
+    Clear
+  </button>
+</div>
+
+<input #fileInput title="" class="gone file-input" type="file" [multiple]="false" [accept]="accept"
+  (change)="selectFiles($event)">
+
+<ng-container *ngIf="!readonly">
+  <mat-hint *ngIf="maxSize; else dimensionHint" class="py-1">
+    <span class="field-hint">
+      Maximum {{maxSize}} KB
+    </span>
+  </mat-hint>
+
+  <ng-template #dimensionHint>
+    <ng-container *ngIf="maxWidth && maxHeight; else requiredHint">
+      <mat-hint class="py-1">
+        <span class="field-hint">
+          Maximum {{maxWidth}}px x {{maxHeight}}px
+        </span>
+      </mat-hint>
+    </ng-container>
+  </ng-template>
+
+  <ng-template #requiredHint>
+    <mat-hint *ngIf="required && !hasData">
+      <span class="field-hint">* Required</span>
+    </mat-hint>
+  </ng-template>
+</ng-container>

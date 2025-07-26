@@ -1,0 +1,22 @@
+mat-select {
+    display: flex;
+    height: 2rem /* 32px */;
+    padding-left: 0.75rem /* 12px */;
+    padding-right: 4px;
+}
+
+mat-option {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.mat-icon {
+    color: #666;
+}
+
+.option-id {
+    opacity: 0.65;
+}
+
+.options-count {
+    font-size: 0.8em;
+}

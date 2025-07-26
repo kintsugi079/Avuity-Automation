@@ -1,0 +1,13 @@
+<ion-content>
+  <div class="h-full flex bg-[#FFFFFF] flex-col overflow-scroll">
+    
+      <div style="width:100%;" *ngIf="mapData">
+        <floor-map [mapId]="'floor-map'" 
+                   [floorId]="selectedFloor" 
+                   [params]="params"
+                   [mapData]="mapData"
+                   (onInitMap)="onInitFloorMap($event)"></floor-map>
+      </div>
+    
+  </div>    
+</ion-content>

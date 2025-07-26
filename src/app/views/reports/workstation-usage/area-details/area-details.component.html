@@ -1,0 +1,46 @@
+<ion-content>
+  <div class="p-1 shadow-lg bg-gray-50">
+    <div class="flex flex-row justify-between">
+      <div class="text-lg py-2 px-[10px] font-semibold">
+        {{area.name}}
+      </div>
+      <button mat-icon-button (click)="closePopover()">
+        <mat-icon class="icon">clear</mat-icon>
+      </button>
+    </div>
+    <mat-divider></mat-divider>
+    <table class="flex flex-col w-full">
+      <tr class="flex justify-between items-center p-2 px-[10px]">
+        <td class="flex flex-row text-sm">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt="">
+          <span class="px-2">Active Hrs</span>
+        </td>
+        <td class="text-sm">{{area.activeHrs}}</td>
+      </tr>
+      <mat-divider></mat-divider>
+      <tr class="flex justify-between items-center p-2 px-[10px]">
+        <td class="flex flex-row text-sm">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt="">
+          <span class="px-2">Passive Hrs</span>
+        </td>
+        <td class="text-sm">{{area.passiveHrs}}</td>
+      </tr>
+      <mat-divider></mat-divider>
+      <tr class="flex justify-between items-center p-2 px-[10px]">
+        <td class="flex flex-row text-sm">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt="">
+          <span class="px-2">Total Hrs</span>
+        </td>
+        <td class="text-sm">{{area.totalHrs}}</td>
+      </tr>
+      <mat-divider></mat-divider>
+      <tr class="flex justify-between items-center p-2 px-[10px]">
+        <td class="flex flex-row text-sm">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/calendar-clear-outline.svg" alt="">
+          <span class="px-2">Avg. days per week used</span>
+        </td>
+        <td class="text-sm">{{area.daysUsedPerWeek}}</td>
+      </tr>
+    </table>
+  </div>
+</ion-content>

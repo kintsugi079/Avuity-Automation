@@ -1,0 +1,50 @@
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { DirectivesModule } from '../../../../../directives/directives.module';
+import { AuthImageModule } from '../../../../../views/shared/auth-image/auth-image.module';
+import { ChangeConfirmationModule } from '../../../../../views/shared/dialogs/change-confirmation/change-confirmation.module';
+import { MatMultiSelectGrpModule } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
+import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSingleSelectModule } from '../../../../../views/shared/fields/material/single-select/single-select.module';
+import { MatTimeRangeModule } from '../../../../../views/shared/fields/material/time-range/time-range.module';
+import { AreaDialogModule } from '../../../corporate/areas/area-dialog/area-dialog.module';
+import { MapDialogModule } from '../map-dialog/map-dialog.module';
+import { FloorConfigComponent } from './floor-config/floor-config.component';
+import { MapRoutingModule } from './map-routing.module';
+import { MapPage } from './map.page';
+import { MaterialModule } from './material.module';
+import { PopupComponent } from './popup/popup.component';
+import { SensorImageComponent } from './sensor-image/sensor-image.component';
+import { SensorMapComponent } from './sensor-map/sensor-map.component';
+
+import 'ol-ext/dist/ol-ext.css';
+import 'ol/ol.css';
+
+@NgModule({
+  declarations: [
+    FloorConfigComponent,
+    SensorImageComponent,
+    SensorMapComponent,
+    PopupComponent,
+    MapPage
+  ],
+  imports: [
+    CommonModule,
+    IonicModule,
+    ReactiveFormsModule,
+    MaterialModule,
+    MatSingleSelectModule,
+    MatSearchSelectModule,
+    MatMultiSelectGrpModule,
+    MatTimeRangeModule,
+    AuthImageModule,
+    AreaDialogModule,
+    MapDialogModule,
+    ChangeConfirmationModule,
+    DirectivesModule,
+    MapRoutingModule
+  ]
+})
+export class MapModule { }

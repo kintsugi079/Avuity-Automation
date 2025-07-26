@@ -1,0 +1,296 @@
+<ion-header>
+  <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
+    <label *ngIf="!editAreaId" class="text-gray-700 font-semibold pt-1">{{ 'Reserve-popup.header.new-booking' | translate}}</label>
+    <label *ngIf="editAreaId" class="text-gray-700 font-semibold pt-1">{{ 'Reserve-popup.header.edit-booking' | translate}}</label>
+    <button (click)="closeModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</ion-header>
+
+<ion-content>
+
+  <ion-progress-bar *ngIf="(isLoading$ | async)" type="indeterminate"></ion-progress-bar>
+  <div *ngIf="!(isLoading$ | async)" class="mt-1">
+    <div class="grid grid-cols-4 justify-items-start bg-primary-background-light px-4 py-1">
+      <div class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/location-outline.svg" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-all">{{ 'General.location' | translate}}</ion-label>
+      </div>
+      <div class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/business-outline.svg" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-all">{{ 'General.building' | translate}}</ion-label>
+      </div>
+      <div class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/layers-outline.svg" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-all">{{ 'General.floor' | translate}}</ion-label>
+      </div>
+      <div class="flex items-center gap-1">
+        <div class="bg-primary rounded-full p-2">
+          <svg width="15" height="15" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M13.4167 2.91667C13.5714 2.91667 13.7197 2.85521 13.8291 2.74581C13.9385 2.63642 14 2.48804 14 2.33333V0.583333C14 0.428624 13.9385 0.280251 13.8291 0.170854C13.7197 0.0614582 13.5714 0 13.4167 0L11.6667 0C11.512 0 11.3636 0.0614582 11.2542 0.170854C11.1448 0.280251 11.0833 0.428624 11.0833 0.583333V1.16667H8.45833V0.583333C8.45833 0.428624 8.39687 0.280251 8.28748 0.170854C8.17808 0.0614582 8.02971 0 7.875 0L6.125 0C5.97029 0 5.82192 0.0614582 5.71252 0.170854C5.60312 0.280251 5.54167 0.428624 5.54167 0.583333V1.16667H2.91667V0.583333C2.91667 0.428624 2.85521 0.280251 2.74581 0.170854C2.63642 0.0614582 2.48804 0 2.33333 0L0.583333 0C0.428624 0 0.280251 0.0614582 0.170854 0.170854C0.0614582 0.280251 0 0.428624 0 0.583333L0 2.33333C0 2.48804 0.0614582 2.63642 0.170854 2.74581C0.280251 2.85521 0.428624 2.91667 0.583333 2.91667H1.16667V5.54167H0.583333C0.428624 5.54167 0.280251 5.60312 0.170854 5.71252C0.0614582 5.82192 0 5.97029 0 6.125L0 7.875C0 8.02971 0.0614582 8.17808 0.170854 8.28748C0.280251 8.39687 0.428624 8.45833 0.583333 8.45833H1.16667V11.0833H0.583333C0.428624 11.0833 0.280251 11.1448 0.170854 11.2542C0.0614582 11.3636 0 11.512 0 11.6667L0 13.4167C0 13.5714 0.0614582 13.7197 0.170854 13.8291C0.280251 13.9385 0.428624 14 0.583333 14H2.33333C2.48804 14 2.63642 13.9385 2.74581 13.8291C2.85521 13.7197 2.91667 13.5714 2.91667 13.4167V12.8333H5.54167V13.4167C5.54167 13.5714 5.60312 13.7197 5.71252 13.8291C5.82192 13.9385 5.97029 14 6.125 14H7.875C8.02971 14 8.17808 13.9385 8.28748 13.8291C8.39687 13.7197 8.45833 13.5714 8.45833 13.4167V12.8333H11.0833V13.4167C11.0833 13.5714 11.1448 13.7197 11.2542 13.8291C11.3636 13.9385 11.512 14 11.6667 14H13.4167C13.5714 14 13.7197 13.9385 13.8291 13.8291C13.9385 13.7197 14 13.5714 14 13.4167V11.6667C14 11.512 13.9385 11.3636 13.8291 11.2542C13.7197 11.1448 13.5714 11.0833 13.4167 11.0833H12.8333V8.45833H13.4167C13.5714 8.45833 13.7197 8.39687 13.8291 8.28748C13.9385 8.17808 14 8.02971 14 7.875V6.125C14 5.97029 13.9385 5.82192 13.8291 5.71252C13.7197 5.60312 13.5714 5.54167 13.4167 5.54167H12.8333V2.91667H13.4167ZM6.125 0.583333H7.875V2.33333H6.125V0.583333ZM0.583333 2.33333V0.583333H2.33333V2.33333H0.583333ZM0.583333 7.875V6.125H2.33333V7.875H0.583333ZM2.33333 13.4167H0.583333V11.6667H2.33333V13.4167ZM7.875 13.4167H6.125V11.6667H7.875V13.4167ZM11.0833 11.6667V12.25H8.45833V11.6667C8.45833 11.512 8.39687 11.3636 8.28748 11.2542C8.17808 11.1448 8.02971 11.0833 7.875 11.0833H6.125C5.97029 11.0833 5.82192 11.1448 5.71252 11.2542C5.60312 11.3636 5.54167 11.512 5.54167 11.6667V12.25H2.91667V11.6667C2.91667 11.512 2.85521 11.3636 2.74581 11.2542C2.63642 11.1448 2.48804 11.0833 2.33333 11.0833H1.75V8.45833H2.33333C2.48804 8.45833 2.63642 8.39687 2.74581 8.28748C2.85521 8.17808 2.91667 8.02971 2.91667 7.875V6.125C2.91667 5.97029 2.85521 5.82192 2.74581 5.71252C2.63642 5.60312 2.48804 5.54167 2.33333 5.54167H1.75V2.91667H2.33333C2.48804 2.91667 2.63642 2.85521 2.74581 2.74581C2.85521 2.63642 2.91667 2.48804 2.91667 2.33333V1.75H5.54167V2.33333C5.54167 2.48804 5.60312 2.63642 5.71252 2.74581C5.82192 2.85521 5.97029 2.91667 6.125 2.91667H7.875C8.02971 2.91667 8.17808 2.85521 8.28748 2.74581C8.39687 2.63642 8.45833 2.48804 8.45833 2.33333V1.75H11.0833V2.33333C11.0833 2.48804 11.1448 2.63642 11.2542 2.74581C11.3636 2.85521 11.512 2.91667 11.6667 2.91667H12.25V5.54167H11.6667C11.512 5.54167 11.3636 5.60312 11.2542 5.71252C11.1448 5.82192 11.0833 5.97029 11.0833 6.125V7.875C11.0833 8.02971 11.1448 8.17808 11.2542 8.28748C11.3636 8.39687 11.512 8.45833 11.6667 8.45833H12.25V11.0833H11.6667C11.512 11.0833 11.3636 11.1448 11.2542 11.2542C11.1448 11.3636 11.0833 11.512 11.0833 11.6667ZM13.4167 11.6667V13.4167H11.6667V11.6667H13.4167ZM13.4167 6.125V7.875H11.6667V6.125H13.4167ZM11.6667 2.33333V0.583333H13.4167V2.33333H11.6667Z"
+              fill="white" />
+          </svg>
+        </div>
+
+        <!-- <ion-icon name="desktop-outline" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon> -->
+        <ion-label class="text-black text-xs break-all">{{ 'General.area' | translate}}</ion-label>
+      </div>
+    </div>
+    <div class="grid grid-cols-4 justify-items-start bg-white px-5 py-2 mt-1 gap-1">
+      <ion-label class="text-black text-xs">{{(areaDetails$ | async).locationName}}</ion-label>
+      <ion-label class="text-black text-xs">{{(areaDetails$ | async).buildingName}}</ion-label>
+      <ion-label class="text-black text-xs">{{(areaDetails$ | async).floorName}}</ion-label>
+      <ion-label class="text-black text-xs">{{(areaDetails$ | async).areaName}}</ion-label>
+    </div>
+    <div class="grid grid-cols-4 justify-items-start bg-primary-background-light px-4 py-1">
+      <div class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/cube-outline.svg" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-keep">{{ 'General.areatype' | translate}}</ion-label>
+      </div>
+      <div class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/people-outline.svg" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-keep">{{ 'General.capacity' | translate}}</ion-label>
+      </div>
+      <div *ngIf="(areaDetails$ | async).amenities?.length>0" class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/desktop-outline.svg" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-keep">{{ 'General.amenities' | translate}}</ion-label>
+      </div>     
+    </div>
+    <div class="grid grid-cols-4 justify-items-start bg-white px-5 py-2 mt-1 gap-1">
+      <ion-label class="text-black text-xs">{{(areaDetails$ | async).areaTypeName}}</ion-label>
+      <ion-label class="text-black text-xs">{{(areaDetails$ | async).capacity}}</ion-label>
+      <ng-container  *ngIf="(areaDetails$ | async).amenities?.length>0" >
+      <ion-label class=" {{isMobileDevice ? 'w-48' : 'w-64'}} text-black text-xs ">
+        <span *ngFor="let amenity of (areaDetails$ | async).amenities; let i = index"  >
+          {{amenity.Name}}<span *ngIf="i !== (areaDetails$ | async).amenities?.length-1">, </span> 
+        </span>
+      </ion-label>
+      </ng-container>
+    </div>
+    <div *ngIf="organizer" class="p-2">
+      <span class="pl-2 text-gray-700 text-sm font-semibold"> {{ 'General.organizer' | translate}}: </span>
+      <ion-label class="pl-1 text-primary text-sm">{{organizer.username}}</ion-label>
+    </div>
+
+    <ion-label *ngIf="editAreaId" class="text-black text-sm font-semibold ml-4 pb-2">{{ 'Reserve-popup.header.previous-booking' | translate}}</ion-label>
+    <div *ngIf="editAreaId" class="grid grid-cols-4 justify-items-start bg-primary-background-light px-4 py-1">
+      <div class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/location-outline.svg" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-all">{{ 'General.location' | translate}}</ion-label>
+      </div>
+      <div class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/business-outline.svg"class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-all">{{ 'General.building' | translate}}</ion-label>
+      </div>
+      <div class="flex items-center gap-1">
+        <ion-icon src="./../../../../assets/icon/svg/layers-outline.svg" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon>
+        <ion-label class="text-black text-xs break-all">{{ 'General.floor' | translate}}</ion-label>
+      </div>
+      <div class="flex items-center gap-1">
+        <div class="bg-primary rounded-full p-2">
+          <svg width="15" height="15" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M13.4167 2.91667C13.5714 2.91667 13.7197 2.85521 13.8291 2.74581C13.9385 2.63642 14 2.48804 14 2.33333V0.583333C14 0.428624 13.9385 0.280251 13.8291 0.170854C13.7197 0.0614582 13.5714 0 13.4167 0L11.6667 0C11.512 0 11.3636 0.0614582 11.2542 0.170854C11.1448 0.280251 11.0833 0.428624 11.0833 0.583333V1.16667H8.45833V0.583333C8.45833 0.428624 8.39687 0.280251 8.28748 0.170854C8.17808 0.0614582 8.02971 0 7.875 0L6.125 0C5.97029 0 5.82192 0.0614582 5.71252 0.170854C5.60312 0.280251 5.54167 0.428624 5.54167 0.583333V1.16667H2.91667V0.583333C2.91667 0.428624 2.85521 0.280251 2.74581 0.170854C2.63642 0.0614582 2.48804 0 2.33333 0L0.583333 0C0.428624 0 0.280251 0.0614582 0.170854 0.170854C0.0614582 0.280251 0 0.428624 0 0.583333L0 2.33333C0 2.48804 0.0614582 2.63642 0.170854 2.74581C0.280251 2.85521 0.428624 2.91667 0.583333 2.91667H1.16667V5.54167H0.583333C0.428624 5.54167 0.280251 5.60312 0.170854 5.71252C0.0614582 5.82192 0 5.97029 0 6.125L0 7.875C0 8.02971 0.0614582 8.17808 0.170854 8.28748C0.280251 8.39687 0.428624 8.45833 0.583333 8.45833H1.16667V11.0833H0.583333C0.428624 11.0833 0.280251 11.1448 0.170854 11.2542C0.0614582 11.3636 0 11.512 0 11.6667L0 13.4167C0 13.5714 0.0614582 13.7197 0.170854 13.8291C0.280251 13.9385 0.428624 14 0.583333 14H2.33333C2.48804 14 2.63642 13.9385 2.74581 13.8291C2.85521 13.7197 2.91667 13.5714 2.91667 13.4167V12.8333H5.54167V13.4167C5.54167 13.5714 5.60312 13.7197 5.71252 13.8291C5.82192 13.9385 5.97029 14 6.125 14H7.875C8.02971 14 8.17808 13.9385 8.28748 13.8291C8.39687 13.7197 8.45833 13.5714 8.45833 13.4167V12.8333H11.0833V13.4167C11.0833 13.5714 11.1448 13.7197 11.2542 13.8291C11.3636 13.9385 11.512 14 11.6667 14H13.4167C13.5714 14 13.7197 13.9385 13.8291 13.8291C13.9385 13.7197 14 13.5714 14 13.4167V11.6667C14 11.512 13.9385 11.3636 13.8291 11.2542C13.7197 11.1448 13.5714 11.0833 13.4167 11.0833H12.8333V8.45833H13.4167C13.5714 8.45833 13.7197 8.39687 13.8291 8.28748C13.9385 8.17808 14 8.02971 14 7.875V6.125C14 5.97029 13.9385 5.82192 13.8291 5.71252C13.7197 5.60312 13.5714 5.54167 13.4167 5.54167H12.8333V2.91667H13.4167ZM6.125 0.583333H7.875V2.33333H6.125V0.583333ZM0.583333 2.33333V0.583333H2.33333V2.33333H0.583333ZM0.583333 7.875V6.125H2.33333V7.875H0.583333ZM2.33333 13.4167H0.583333V11.6667H2.33333V13.4167ZM7.875 13.4167H6.125V11.6667H7.875V13.4167ZM11.0833 11.6667V12.25H8.45833V11.6667C8.45833 11.512 8.39687 11.3636 8.28748 11.2542C8.17808 11.1448 8.02971 11.0833 7.875 11.0833H6.125C5.97029 11.0833 5.82192 11.1448 5.71252 11.2542C5.60312 11.3636 5.54167 11.512 5.54167 11.6667V12.25H2.91667V11.6667C2.91667 11.512 2.85521 11.3636 2.74581 11.2542C2.63642 11.1448 2.48804 11.0833 2.33333 11.0833H1.75V8.45833H2.33333C2.48804 8.45833 2.63642 8.39687 2.74581 8.28748C2.85521 8.17808 2.91667 8.02971 2.91667 7.875V6.125C2.91667 5.97029 2.85521 5.82192 2.74581 5.71252C2.63642 5.60312 2.48804 5.54167 2.33333 5.54167H1.75V2.91667H2.33333C2.48804 2.91667 2.63642 2.85521 2.74581 2.74581C2.85521 2.63642 2.91667 2.48804 2.91667 2.33333V1.75H5.54167V2.33333C5.54167 2.48804 5.60312 2.63642 5.71252 2.74581C5.82192 2.85521 5.97029 2.91667 6.125 2.91667H7.875C8.02971 2.91667 8.17808 2.85521 8.28748 2.74581C8.39687 2.63642 8.45833 2.48804 8.45833 2.33333V1.75H11.0833V2.33333C11.0833 2.48804 11.1448 2.63642 11.2542 2.74581C11.3636 2.85521 11.512 2.91667 11.6667 2.91667H12.25V5.54167H11.6667C11.512 5.54167 11.3636 5.60312 11.2542 5.71252C11.1448 5.82192 11.0833 5.97029 11.0833 6.125V7.875C11.0833 8.02971 11.1448 8.17808 11.2542 8.28748C11.3636 8.39687 11.512 8.45833 11.6667 8.45833H12.25V11.0833H11.6667C11.512 11.0833 11.3636 11.1448 11.2542 11.2542C11.1448 11.3636 11.0833 11.512 11.0833 11.6667ZM13.4167 11.6667V13.4167H11.6667V11.6667H13.4167ZM13.4167 6.125V7.875H11.6667V6.125H13.4167ZM11.6667 2.33333V0.583333H13.4167V2.33333H11.6667Z"
+              fill="white" />
+          </svg>
+        </div>
+
+        <!-- <ion-icon name="desktop-outline" class="text-white bg-primary rounded-full border-primary border-2 p-1"
+          size="small"></ion-icon> -->
+        <ion-label class="text-black text-xs break-all">{{ 'General.area' | translate}}</ion-label>
+      </div>
+    </div>
+    <div *ngIf="(editAreaDetails$ | async) && editAreaId"
+      class="grid grid-cols-4 justify-items-start bg-white px-5 py-2 mt-1 gap-1">
+      <ion-label class="text-black text-xs  py-2 w-full">{{(editAreaDetails$ | async).locationName}}</ion-label>
+      <ion-label class="text-black text-xs  py-2 w-full">{{(editAreaDetails$ | async).buildingName}}</ion-label>
+      <ion-label class="text-black text-xs  py-2 w-full">{{(editAreaDetails$ | async).floorName}}</ion-label>
+      <ion-label class="text-black text-xs  py-2 w-full">{{(editAreaDetails$ | async).areaName}}</ion-label>
+    </div>
+    <div class=" flex flex-row items-center mt-4 px-4 space-x-2">
+      <ion-label class="text-black text-sm font-semibold">{{ 'Reserve-popup.calendar.booking-dates' | translate}}</ion-label>
+
+      <!--Code Block for white tooltip starts-->
+      <div class="relative md:mt-0" (mouseover)="tooltip_Date = 1" (mouseout)="tooltip_Date = 0">
+        <div class="mr-2 cursor-pointer">
+          <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="w-5 h-5 text-primary">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+          </svg>
+        </div>
+        <div *ngIf="tooltip_Date == 1" role="tooltip"
+          class="z-10 -mt-8 w-36 absolute transition duration-150 ease-in-out left-0 ml-8 shadow-lg bg-white p-2 rounded">
+          <p class="text-sm font-bold text-gray-800 pb-1">{{ 'Reserve-popup.calendar.info' | translate}}</p>
+        </div>
+      </div>
+      <!--Code Block for white tooltip ends-->
+    </div>
+    <div>
+      <ion-progress-bar *ngIf="(isCalendarLoading$ | async)" type="indeterminate"></ion-progress-bar>
+      <div  [hidden]="isCalendarLoading$ | async" class="border-2 rounded-sm border-gray-50">
+        <mat-calendar
+           [style.height.px]="300"
+           class="custom-calendar"
+           *ngIf="calendarKey > 0"
+           (viewChanged)="onMonthChanged($event)"
+           (selectedChange)="onDateSelected($event)"
+           [dateClass]="dateClass">
+        </mat-calendar>
+      </div>
+    </div>
+    <div class="mt-2">
+      <div class=" flex flex-row items-center mt-4 px-4 space-x-2">
+        <ion-label class="text-black text-sm font-semibold">{{ 'Reserve-popup.time.booking-time' | translate}}</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseover)="tooltip_Time = 1" (mouseout)="tooltip_Time = 0">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Time-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip_Time == 1" role="tooltip"
+            class="z-10 -mt-8 w-64 absolute transition duration-150 ease-in-out left-0 ml-8 shadow-lg bg-white p-2 rounded">
+            <p class="text-sm font-bold text-gray-800 pb-1">{{ 'Reserve-popup.time.info' | translate}}</p>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
+      </div>
+      <div class="flex flex-col">
+        <div class="grid grid-cols-2  justify-items-center">
+          <ion-item id="click-trigger-start" lines="none">
+            <mat-spinner color="primary" class="custom-spinner" *ngIf="(isResLoading == true)" diameter="20">
+            </mat-spinner>
+            <div
+              class="{{isMobileDevice ? 'custom-form-field-reserve flex w-28 items-center h-8 pt-6 px-1' : 'custom-form-field-reserve flex w-48 items-center h-8 pt-6 px-1'}}">
+              <mat-form-field appearance="fill" class="px-1">
+                <mat-label>{{ 'General.start-time' | translate}}</mat-label>
+                <div class="flex justify-between items-center w-full h-full">
+                  <mat-select class="mat-selects" [(ngModel)]="startTime" (selectionChange)="timeChange()"
+                    [disabled]="isResLoading || sDates?.length < 1 || disableBooking">
+                    <ng-container *ngFor="let time of timeValuesStart">
+                      <mat-option [value]="time.timeValue" [disabled]="time.disabled">
+                        {{time.timeValue}}
+                      </mat-option>
+                    </ng-container>
+                  </mat-select>
+                  <div *ngIf="!isMobileDevice" class="flex items-center justify-center w-8 h-full p-1">
+                    <ion-icon src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
+                  </div>
+                </div>
+              </mat-form-field>
+            </div>
+            <div *ngIf="isMobileDevice" class="flex items-center justify-center w-8 h-full p-1">
+              <ion-icon src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
+            </div>
+          </ion-item>
+          <ion-item id="click-trigger-end" lines="none">
+            <mat-spinner color="primary" class="custom-spinner" *ngIf="(isResLoading == true)" diameter="20">
+            </mat-spinner>
+            <div
+              class="{{isMobileDevice ? 'custom-form-field-reserve flex w-28 items-center h-8 pt-6 px-1' : 'custom-form-field-reserve flex w-48 items-center h-8 pt-6 px-1'}}">
+              <mat-form-field appearance="fill" class="px-1">
+                <mat-label>{{ 'General.end-time' | translate}}</mat-label>
+                <div class="flex justify-between items-center w-full h-full">
+                  <mat-select class="mat-selects" [(ngModel)]="endTime" (selectionChange)="timeChange()"
+                    [disabled]="isResLoading == true || sDates?.length < 1 || disableBooking">
+                    <ng-container *ngFor="let time of timeValuesEnd">
+                      <mat-option [value]="time.timeValue" [disabled]="time.disabled || time.timeValue==startTime">
+                        {{time.timeValue}}
+                      </mat-option>
+                    </ng-container>
+                  </mat-select>
+                  <div *ngIf="!isMobileDevice" class="flex items-center justify-center w-8 h-full p-1">
+                    <ion-icon  src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
+                  </div>
+                </div>
+              </mat-form-field>
+            </div>
+            <div *ngIf="isMobileDevice" class="flex items-center justify-center w-8 h-full p-1">
+              <ion-icon  src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
+            </div>
+          </ion-item>
+        </div>
+        <ion-text color="danger" *ngIf="timeError">
+          <div class="text-xs flex items-center align-center gap-x-2 pt-2">
+            <ion-icon class="text-xs ml-3"  src="./../../../../assets/icon/svg/alert-circle-outline.svg" color="danger" size="small"></ion-icon>
+            <span>{{ 'Reserve-popup.time.errors.time-error' | translate}}</span>
+          </div>
+        </ion-text>
+        <ion-text color="danger" *ngIf="timeSlotError">
+          <div class="text-xs flex items-center align-center gap-x-2 pt-2">
+            <ion-icon class="text-xs ml-3"  src="./../../../../assets/icon/svg/alert-circle-outline.svg" color="danger" size="small"></ion-icon>
+            <span>{{ 'Reserve-popup.time.errors.timeslot-error' | translate}}</span>
+          </div>
+        </ion-text>
+        <ion-text color="primary" *ngIf="timeAdjusted">
+          <div class="text-sm font-bold text-red-600 flex items-center align-center gap-x-2 pt-2 mx-4">
+            <span class="align-center">⚠️ TIME ADJUSTED! The selected time is not available. Displaying the next available time.</span>
+          </div>
+        </ion-text>
+        
+      </div>
+      <div *ngIf="!(isLoading$ | async)" class="flex justify-around items-center px-2 py-2 mt-1">
+        <div class="{{isMobileDevice ? 'bg-green-500 h-3 w-6 rounded-md' : 'bg-green-500 h-3 w-14 rounded-md'}}">
+        </div>
+        <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-sm text-gray-400'}}">
+          {{ 'Date-picker.user-booked' | translate}}
+        </span>
+        <div class="{{isMobileDevice ? 'ml-1 bg-red-500 h-3 w-6 rounded-md' : 'ml-1 bg-red-500 h-3 w-14 rounded-md'}}">
+        </div>
+        <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-sm text-gray-400'}}">
+          {{ 'Date-picker.no-availability' | translate}}
+        </span>
+        <div
+          class="{{isMobileDevice ? 'ml-1 bg-gray-500 h-3 w-6 rounded-md' : 'ml-1 bg-gray-500 h-3 w-14 rounded-md'}}">
+        </div>
+        <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-sm text-gray-400'}}">
+          {{ 'Date-picker.blocked-by-admin' | translate}}
+        </span>
+      </div>
+      <div class="flex">
+        <div *ngIf="bll.bookingLimitDateCount">
+          <ion-chip class="bg-primary-background-light">{{ 'Date-picker.floor-bookable-days' | translate}}: {{bll.bookingLimitDateCount}}</ion-chip>
+        </div>
+        <div *ngIf="bll.advanceBookingDateCount">
+          <ion-chip class="bg-primary-background-light">{{ 'Date-picker.min-advance-days' | translate}}: {{bll.advanceBookingDateCount}}</ion-chip>
+        </div>
+        <div *ngIf="bll.weeklyLimit">
+          <ion-chip class="bg-primary-background-light">{{ 'Date-picker.weekly-limit' | translate}}: {{bll.weeklyLimit}}</ion-chip>
+        </div>   
+      </div>
+     
+
+
+    </div>
+  </div>
+</ion-content>
+<ion-footer class="pb-safe-bottom p-2">
+  <button *ngIf="!editAreaId" class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50"
+    [disabled]="(isLoading$ | async) || timeError || timeSlotError || sDates?.length < 1 || !startTime || !endTime || isResLoading || disableBooking || bll.calendarError"
+    (click)="reserveSlot()" expand='block'>
+    {{ 'Reserve-popup.button.confirm-booking'| translate}}
+  </button>
+  <button *ngIf="editAreaId" class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50 "
+    [disabled]="(isLoading$ | async) || timeError || timeSlotError || sDates?.length < 1 || !startTime || !endTime || isResLoading || disableBooking || bll.calendarError"
+    (click)="reserveSlot()" expand='block'>
+    {{ 'Reserve-popup.button.update-booking'| translate}}
+  </button>
+</ion-footer>

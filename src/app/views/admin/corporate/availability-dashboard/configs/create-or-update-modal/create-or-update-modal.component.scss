@@ -1,0 +1,50 @@
+.content {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 600px;
+}
+
+.actions {
+    height: 80px;
+}
+
+.field {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.box {
+    width: 130px;
+    height: 130px;
+}
+
+.image-preview {
+    @extend .box;
+    background-color: #eaeaea;
+}
+
+.drop-zone {
+    @extend .box;
+    border: 2px dashed lightgrey;
+    background-color: #eaeaea;
+    cursor: pointer;
+}
+
+.drop-zone:hover {
+    opacity: 0.75;
+}
+
+.add-icon {
+    color: gray;
+}
+
+.group-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.delete-btn {
+    height: 36px;
+    margin-left: 12px;
+}

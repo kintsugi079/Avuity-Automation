@@ -1,0 +1,52 @@
+.building-table {
+  border: 1px solid #cccccc;
+  border-collapse: collapse;
+  width: 100%;
+
+  th {
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid #cccccc;
+  }
+
+  td {
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid #cccccc;
+  }
+}
+
+mat-grid-tile {
+  border: 10px solid white;
+}
+
+.location-performance-panel {
+  padding-bottom: 150px;
+}
+
+::-webkit-scrollbar {
+  width: 0.5em;
+  height: 0.5em;
+}
+
+::ng-deep .gm-style div[aria-hidden="true"] {
+  background-color: #393939 !important;
+  color: #fff !important;
+  padding: 5px 10px;
+  margin-left: 20px;
+  border-radius: 9px;
+}
+
+.legends {
+  ion-label {
+    padding: 2px 6px;
+    text-align: center !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+}
+
+::ng-deep .map-container {
+  width: 100% !important;
+  height: 380px !important;
+}

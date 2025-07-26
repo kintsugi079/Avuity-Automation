@@ -1,0 +1,35 @@
+ion-popover {
+    --width: 450px;
+}
+
+ion-accordion-group {
+    padding: 0%;
+
+    ion-accordion {
+        padding: 0%;
+
+        // border-bottom: rgb(229 231 235 / var(--tw-border-opacity));
+        //     border-width: 1px;
+        //     border-radius: 0.125rem/* 2px */;
+        //     --tw-border-opacity: 1;
+        // border-color: rgb(229 231 235 / var(--tw-border-opacity));
+        // width: 100%;
+        .ion-accordion-toggle-icon {
+            font-size: 20px;
+            color: gray;
+        }
+    }
+}
+
+li {
+    list-style-type: disc;
+    pointer-events: auto;
+}
+
+.resize_chart {
+    height: 500px;
+}
+::ng-deep .map-container {
+    width: 100% !important;
+    height: 400px !important;
+}

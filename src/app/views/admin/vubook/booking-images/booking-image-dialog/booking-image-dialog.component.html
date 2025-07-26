@@ -1,0 +1,75 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+  <form [formGroup]="form">
+
+    <div class="flex flex-row space-x-2 field-row" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-search-select [model]="getControl('locationId')" [options]="bll.assets?.locations" label="Location"
+          placeholder="Select Location" valueKey="locationId" labelKey="locationName"
+          (modelChange)="bll.onLocationChanged($event)" optionLabel>
+        </mat-search-select>
+      </div>
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-search-select [model]="getControl('buildingId')" [options]="bll.assets?.buildings" label="Building"
+          placeholder="Select Building" valueKey="buildingId" labelKey="buildingName"
+          (modelChange)="bll.onBuildingChanged($event)" optionLabel>
+        </mat-search-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-2 field-row" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-search-select [model]="getControl('floorId')" [options]="bll.assets?.floors" label="Floor"
+          placeholder="Select Floor" valueKey="floorId" labelKey="floorName" (modelChange)="bll.onFloorChanged($event)"
+          optionLabel>
+        </mat-search-select>
+      </div>
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-search-select [model]="getControl('areaId')" [options]="bll.assets?.areas" label="Area"
+          [placeholder]="bll.assets?.areas?.length > 0 ? 'Select Area' : 'No Areas'" valueKey="AreaId"
+          labelKey="areaName" optionLabel>
+        </mat-search-select>
+      </div>
+    </div>
+
+    <div class="mb-[16px]">
+      <img-file required auth [readonly]="isViewOnly" [src]="getImage('logoImage')" [control]="getControl('logoImage')"
+        [validation]="logoFileValidation" [box]="imageBox" [busy]="busy" label="Logo Image"
+        (load)="onLoad($event, 'logoImage')">
+      </img-file>
+    </div>
+
+    <div class="mb-[16px]">
+      <img-file required auth [readonly]="isViewOnly" [src]="getImage('bgImage')" [control]="getControl('bgImage')"
+        [validation]="bgImageFileValidation" [box]="imageBox" [busy]="busy" label="Background Image"
+        (load)="onLoad($event, 'bgImage')">
+      </img-file>
+    </div>
+
+  </form>
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

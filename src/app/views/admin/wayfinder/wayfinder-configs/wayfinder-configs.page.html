@@ -1,0 +1,224 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800 single-line">
+      {{pageTitle}}
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <!--Content-->
+
+    <!-- Wayfinder Configurations -->
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex space-x-2 items-center pb-4">
+        <span class="flex-grow"></span>
+        <button [disabled]="!canCreate" mat-flat-button color="primary" (click)="cloneConfig()">
+          Clone
+        </button>
+        <button [disabled]="!canCreate" mat-flat-button color="primary" (click)="createConfig()">
+          Create
+        </button>
+      </div>
+
+      <section class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+
+          <!-- Index Column -->
+          <ng-container matColumnDef="index" sticky>
+            <th mat-header-cell *matHeaderCellDef> No. </th>
+            <td mat-cell *matCellDef="let i = index"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Map Column -->
+          <ng-container matColumnDef="mapId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Map </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.mapId, filter: mapFilter}"></ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Logo Column -->
+          <ng-container matColumnDef="logo">
+            <th mat-header-cell *matHeaderCellDef> Logo </th>
+            <td mat-cell *matCellDef="let a">
+              <auth-img [url]="a.logo" [classes]="'h-6'" hideError></auth-img>
+            </td>
+          </ng-container>
+
+          <!-- Background Color Column -->
+          <ng-container matColumnDef="bgColor">
+            <th mat-header-cell *matHeaderCellDef> Background Color </th>
+            <td mat-cell *matCellDef="let a">
+              <div class="color-box" [style.background-color]="a.bgColor"></div>
+            </td>
+          </ng-container>
+
+          <!-- Button Color Column -->
+          <ng-container matColumnDef="buttonColor">
+            <th mat-header-cell *matHeaderCellDef> Button Color </th>
+            <td mat-cell *matCellDef="let a">
+              <div class="color-box" [style.background-color]="a.buttonColor"></div>
+            </td>
+          </ng-container>
+
+          <!-- Font Color Column -->
+          <ng-container matColumnDef="fontColor">
+            <th mat-header-cell *matHeaderCellDef> Font Color </th>
+            <td mat-cell *matCellDef="let a">
+              <div class="color-box" [style.background-color]="a.fontColor"></div>
+            </td>
+          </ng-container>
+
+          <!-- Show Reservable Room Buttons Column -->
+          <ng-container matColumnDef="showResRooms">
+            <th mat-header-cell *matHeaderCellDef> Show Reservable Room Buttons </th>
+            <td mat-cell *matCellDef="let a">
+              <div *ngIf="a.showResRooms == '1'" class="green box">Yes</div>
+              <div *ngIf="a.showResRooms == '0'" class="red box">No</div>
+            </td>
+          </ng-container>
+
+          <!-- Show Capacity Buttons Column -->
+          <ng-container matColumnDef="showCapacity">
+            <th mat-header-cell *matHeaderCellDef> Show Capacity Buttons </th>
+            <td mat-cell *matCellDef="let a">
+              <div *ngIf="a.showCapacity == '1'" class="green box">Yes</div>
+              <div *ngIf="a.showCapacity == '0'" class="red box">No</div>
+            </td>
+          </ng-container>
+
+          <!-- Show Amenity Buttons Column -->
+          <ng-container matColumnDef="showAmenities">
+            <th mat-header-cell *matHeaderCellDef> Show Amenity Buttons </th>
+            <td mat-cell *matCellDef="let a">
+              <div *ngIf="a.showAmenities == '1'" class="green box">Yes</div>
+              <div *ngIf="a.showAmenities == '0'" class="red box">No</div>
+            </td>
+          </ng-container>
+
+          <!-- Show Area Type Buttons Column -->
+          <ng-container matColumnDef="showAreaTypes">
+            <th mat-header-cell *matHeaderCellDef> Show Area Type Buttons </th>
+            <td mat-cell *matCellDef="let a">
+              <div *ngIf="a.showAreaTypes == '1'" class="green box">Yes</div>
+              <div *ngIf="a.showAreaTypes == '0'" class="red box">No</div>
+            </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let a">
+
+              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+                (click)="viewConfig(a, $event)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+                (click)="editConfig(a, $event)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button [disabled]="!canDelete" mat-icon-button color="warn" class="small-icon-button"
+                (click)="deleteConfig(a, $event)">
+                <mat-icon>delete</mat-icon>
+              </button>
+
+            </td>
+          </ng-container>
+
+          <!-- Header row first group -->
+          <ng-container matColumnDef="header-index" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <mat-icon class="search-icon">search</mat-icon>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-mapId">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="mapFilter" placeholder="Search by Map"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-logo">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-bgColor">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-buttonColor">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-fontColor">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-showResRooms">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-showCapacity">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-showAmenities">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-showAreaTypes">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

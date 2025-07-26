@@ -1,0 +1,110 @@
+:host {
+  max-height: 100vh;
+  --content-height: calc(100vh - 52px - 16px - 56px * 2 - 13px);
+}
+
+.content {
+  overflow-x: hidden;
+}
+
+.mat-header-cell ion-select {
+  color: #888 !important;
+}
+
+.search-icon {
+  opacity: 0.4;
+  margin: 4px 0 0 0;
+}
+
+.table-container {
+  border: 1px solid #e0e0e0;
+  border-bottom: none;
+  height: var(--content-height);
+  overflow: auto;
+
+  .mat-table {
+    width: 100%;
+
+    .mat-column-select,
+    .mat-column-id {
+      min-width: 72px;
+    }
+
+    .mat-column-category,
+    .mat-column-name {
+      flex: 0 0 35% !important;
+      width: 35% !important;
+    }
+
+    .mat-column-description {
+      flex: 0 0 45% !important;
+      width: 45% !important;
+    }
+
+    th {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      white-space: nowrap;
+    }
+
+    td button {
+      margin: 0 -1px;
+    }
+
+    td.mat-column-star {
+      width: 96px;
+      padding: 0 12px !important;
+    }
+
+    .mat-cell,
+    .mat-header-cell {
+      padding-right: 8px;
+      &:not(:last-child) {
+        border-right: 1px solid rgba(0, 0, 0, 0.12);
+      }
+      &:not(:nth-child(1)) {
+        padding: 0 8px;
+      }
+    }
+  }
+}
+
+ion-progress-bar {
+  position: fixed;
+}
+
+ion-icon {
+  pointer-events: none;
+}
+
+.box {
+  width: 36px;
+  text-align: center;
+  padding: 4px 0;
+  margin: 0 auto;
+  color: white;
+  font-size: 12px;
+}
+
+.green {
+  background-color: rgba(102, 189, 120, 1);
+}
+
+.red {
+  background-color: rgba(240, 80, 80, 1);
+}
+
+mat-select {
+  display: flex !important;
+  height: 2rem /* 32px */ !important;
+  padding-left: 0.75rem /* 12px */ !important;
+  padding-right: 0.75rem /* 12px */ !important;
+}
+
+::ng-deep .mat-button-focus-overlay {
+  display: none;
+}

@@ -1,0 +1,14 @@
+<p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
+  {{label}} {{required ? '*' : ''}}
+</p>
+<div class="flex flex-row text-center justify-start h-8 pt-[1px] gap-x-0.5">
+  <div *ngFor="let day of weekdayList" (click)="toggle(day)" class="w-10 h-7 day" [ngStyle]="getStyle(day)">
+    <span class="text-gray-700 font-normal text-center text-sm">
+      {{day.label}}
+    </span>
+  </div>
+</div>
+
+<mat-hint *ngIf="required && !selection.length">
+  <span class="field-hint">* Required</span>
+</mat-hint>

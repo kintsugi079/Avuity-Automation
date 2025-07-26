@@ -1,0 +1,146 @@
+.search-section {
+  padding: 10x;
+}
+
+.leftcorner {
+  background-color:transparent;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+
+  .floor-title {
+    font-size: 12px;
+    color: var(--font-color);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .floor-label {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--font-color);
+    margin-bottom: 4px;
+  }
+
+  .location-label {
+    font-size: 14px;
+    color: var(--font-color);
+  }
+
+}
+
+
+.fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.clear-selection-button {
+  margin-left: 8px;
+  color: var(--button-color);
+}
+
+.footer-with-logo 
+{
+  position: fixed;
+  bottom: 0px;
+  width: 25%;
+  div{
+    color: #474141;
+    font-size: 14px;
+  }
+}
+
+.select-multiple{
+  border: none;
+  background: transparent;
+  padding: 0px;
+}
+// Material form field customizations
+::ng-deep {
+  .mat-form-field {
+    width: 100%;
+    background-color: transparent;
+    border-radius: 4px;
+    padding: 5px;
+    height: 50px;
+  }
+
+  .mat-form-field-appearance-outline {
+    .mat-form-field-outline {
+      color: #e0e0e0;
+    }
+
+    .mat-form-field-outline-thick {
+      color: #2196f3;
+    }
+  }
+
+  .mat-select-value, mat-label, .mat-input-element, ion-item {
+    color: var(--font-color) !important;
+  }
+
+  .mat-option {
+    color: var(--font-color) !important;
+  }
+
+  .mat-form-field-wrapper {
+    padding-bottom: 0px;
+  }
+
+  .mat-icon{
+      color: var(--button-color);
+  }
+
+  img-file{
+    display: inline-grid;
+    .image>:first-child{
+      bottom: 0px;
+      position: absolute;
+    }
+    
+    .image-preview{
+      background-color: transparent !important;
+      auth-img{
+        bottom: 0px;
+        position: absolute;
+      }
+    }
+    
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-infix {
+    padding: 0.5em 0 0.5em 0 !important;
+  }
+
+  .mat-form-field-appearance-outline .mat-form-field-wrapper {
+    margin: 0 0;
+} 
+  .mat-form-field-appearance-outline .mat-form-field-outline{
+    color: var(--button-color);
+  }
+
+  .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick{
+    color: var(--button-color);
+  }
+
+  .mat-form-field.mat-focused.mat-primary .mat-select-arrow {
+    color: var(--button-color);
+  }
+  .mat-select-arrow{
+    color: var(--button-color);
+  }
+  
+  .mat-form-field-appearance-outline .mat-form-field-label {
+    top: 1em;
+    margin-top: 0.25em;
+  }
+
+  .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label, .mat-form-field-appearance-outline.mat-form-field-can-float .mat-input-server:focus + .mat-form-field-label-wrapper .mat-form-field-label {
+    transform: translateY(-1.35em) scale(0.75);
+    width: 133.3333333333%;
+}
+}

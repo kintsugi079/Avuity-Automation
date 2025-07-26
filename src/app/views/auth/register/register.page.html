@@ -1,0 +1,243 @@
+<div class="bg-white h-full px-5" *ngIf="isMobileDevice">
+  <div class="pt-16">
+    <ion-icon src="./../../../../assets/icon/svg/chevron-back-outline.svg"
+      class="h-4 w-4 p-2 border-gray-200 rounded-full border-2 text-primary " (click)="backToLogin()"></ion-icon>
+  </div>
+  <div class="flex flex-col gap-2 -translate-y-3">
+    <div class="flex flex-col ">
+      <form [formGroup]="form" (submit)="onRegister()">
+        <div class="flex flex-row gap-x-4">
+          <div class="flex flex-col">
+            <label class="block text-base font-medium text-gray-800 pt-3">{{'General.first-name'|translate}}</label>
+            <div class="mt-1 border-gray-100 border-2 rounded-md">
+              <input formControlName="firstName" type="text"
+                class=" px-2 py-1 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-400"
+                placeholder="{{'Auth.form.enter-first-name'|translate}}">
+            </div>
+            <ion-text color="danger" class="text-sm"
+              [hidden]="form.controls.firstName.valid || form.controls.firstName.untouched || isLoading">
+              <span>{{'Auth.form.first-name-required'|translate}}</span>
+            </ion-text>
+          </div>
+          <div class="flex flex-col">
+            <label class="block text-base font-medium text-gray-800 pt-3">{{'General.last-name'|translate}}</label>
+            <div class="mt-1 border-gray-100 border-2 rounded-md">
+              <input formControlName="lastName" type="text"
+                class=" px-2 py-1 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-400"
+                placeholder="{{'Auth.form.enter-last-name'|translate}}">
+            </div>
+            <ion-text color="danger" class="text-sm"
+              [hidden]="form.controls.lastName.valid || form.controls.lastName.untouched || isLoading">
+              <span>{{'Auth.form.last-name-required'|translate}}</span>
+            </ion-text>
+          </div>
+        </div>
+        <label class="block text-base font-medium text-gray-800 pt-3">{{'General.username'|translate}}</label>
+        <div class="mt-1 border-gray-100 border-2 rounded-md">
+          <input formControlName="username" type="text"
+            class=" px-2 py-1 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-400"
+            placeholder="{{'Auth.form.enter-username'|translate}}">
+        </div>
+        <ion-text color="danger" class="text-sm"
+          [hidden]="!form.controls.username.errors?.required || form.controls.username.untouched || isLoading">
+          <span>{{'Auth.form.username-required'|translate}}</span> <br />
+        </ion-text>
+
+        <label class="block text-base font-medium text-gray-800 pt-3">{{'General.email'|translate}}</label>
+        <div class="mt-1 border-gray-100 border-2 rounded-md">
+          <input formControlName="email" type="email"
+            class=" px-2 py-1 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-400"
+            placeholder="{{'Auth.form.enter-email'|translate}}">
+        </div>
+        <ion-text color="danger" class="text-sm"
+          [hidden]="!form.controls.email.errors?.required || form.controls.email.untouched || isLoading">
+          <span>{{'Auth.form.email-is-required'|translate}}</span> <br />
+        </ion-text>
+        <ion-text color="danger" class="text-sm"
+          [hidden]="!form.controls.email.errors?.email || form.controls.email.untouched || isLoading">
+          <span>{{'Auth.form.email-not-valid'|translate}}</span> <br />
+        </ion-text>
+
+        <label class="block text-base font-medium text-gray-800 pt-3">{{'Auth.form.password'|translate}}</label>
+        <div class="mt-1 border-gray-100 border-2 rounded-md">
+          <input formControlName="password" type="password"
+            class="px-2 py-1 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-400"
+            placeholder="{{'Auth.form.enter-password'|translate}}">
+        </div>
+        <ion-text color="danger" class="text-sm"
+          [hidden]="!form.controls.password.errors?.required || form.controls.password.untouched || isLoading">
+          <span>{{'Auth.form.password-required'|translate}}</span>
+        </ion-text>
+        <ion-text color="danger" class="text-sm"
+          [hidden]="!form.controls.password.errors?.pattern || form.controls.password.untouched || isLoading">
+          <span>{{'Auth.form.password-error'|translate}}</span>
+        </ion-text>
+
+
+        <label class="block text-base font-medium text-gray-800 pt-3">{{'Auth.form.confirm-password'|translate}}</label>
+        <div class="mt-1 border-gray-100 border-2 rounded-md">
+          <input formControlName="confirmPassword" type="password"
+            class="px-2 py-1 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-400"
+            placeholder="{{'Auth.form.confirm-password'|translate}}">
+        </div>
+        <ion-text color="danger" class="text-sm"
+          [hidden]=" !form.controls.confirmPassword.errors?.required || form.controls.confirmPassword.untouched || isLoading">
+          <span>{{'Auth.form.confirm-required'|translate}}</span>
+        </ion-text>
+        <ion-text color="danger" class="text-sm" [hidden]="!form.hasError('passwordsNotEqual') || isLoading">
+          <span>{{'Auth.form.passwords-must-match'|translate}}</span>
+        </ion-text>
+
+
+        <label class="block text-base font-medium text-gray-800 pt-3">{{'Auth.form.organization'|translate}}</label>
+        <div class="mt-1 border-gray-100 border-2 rounded-md">
+          <input formControlName="organization" type="text"
+            class="px-2 py-1 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-400"
+            placeholder="{{'Auth.form.enter-organization'|translate}}">
+        </div>
+        <ion-text color="danger" class="text-sm"
+          [hidden]="form.controls.organization.valid || form.controls.organization.untouched || isLoading">
+          <span>{{'Auth.form.organization-required'|translate}}</span>
+        </ion-text>
+
+        <button [disabled]="form.invalid || isLoading" type="submit"
+          class="text-white disabled:contrast-50 bg-primary w-full py-2 rounded-lg text-base mt-6">
+          {{'Auth.buttons.register-now'|translate}}</button>
+
+      </form>
+    </div>
+    <div class="flex flex-col gap-y-4">
+      <div class="flex flex-row items-center justify-center gap-1">
+        <label class="text-gray-800 text-base font-semibold ">{{'Auth.buttons.have-account'|translate}}</label>
+        <a class="font-semibold text-primary" (click)=" backToLogin()">{{'Auth.buttons.sign-in'|translate}}</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="flex bg-white h-screen w-screen" *ngIf="!isMobileDevice">
+  <div class="flex-1 flex flex-row py-4 sm:px-6 ">
+    <div class="mx-auto w-5/6 h-fit">
+      <h2 class="text-3xl font-extrabold text-gray-900 translate-y-4">Register Now</h2>
+      <div class="mt-8 space-y-6 -translate-y-8">
+        <div class="space-y-14">
+          <form [formGroup]="form" class="space-y-4" (submit)="onRegister()">
+            <div class="space-y-1">
+              <div>
+                <label class="block text-base font-medium text-gray-700 mt-20"> Username </label>
+                <div class="mt-1">
+                  <input formControlName="username" type="text" required
+                    class="h-8 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-lg text-gray-700">
+                </div>
+                <ion-text color="danger" class="text-xs"
+                  [hidden]="!form.controls.username.errors?.required || form.controls.username.untouched || isLoading">
+                  <span>Username is required</span> <br />
+                </ion-text>
+              </div>
+              <div class="flex flex-row gap-x-3 w-full">
+                <div class="w-1/2">
+                  <label class="block text-base font-medium text-gray-700 mt-3"> First Name </label>
+                  <div class="mt-1">
+                    <input formControlName="firstName" type="text" required
+                      class="h-8 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-lg text-gray-700">
+                  </div>
+                  <ion-text color="danger" class="text-xs"
+                    [hidden]="form.controls.firstName.valid || form.controls.firstName.untouched || isLoading">
+                    <span>First name is required</span>
+                  </ion-text>
+                </div>
+                <div class="w-1/2">
+                  <label class="block text-base font-medium text-gray-700 mt-3"> Last Name </label>
+                  <div class="mt-1">
+                    <input formControlName="lastName" type="text" required
+                      class=" h-8 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-lg text-gray-700">
+                  </div>
+                  <ion-text color="danger" class="text-xs"
+                    [hidden]="form.controls.lastName.valid || form.controls.lastName.untouched || isLoading">
+                    <span>Last name is required</span>
+                  </ion-text>
+                </div>
+              </div>
+              <div>
+                <label class="block text-base font-medium text-gray-700 mt-3"> Email </label>
+                <div class="mt-1">
+                  <input formControlName="email" type="email" required
+                    class="h-8 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-lg text-gray-700">
+                </div>
+                <ion-text color="danger" class="text-xs"
+                  [hidden]="!form.controls.email.errors?.required || form.controls.email.untouched || isLoading">
+                  <span>Email is required</span> <br />
+                </ion-text>
+                <ion-text color="danger" class="text-xs"
+                  [hidden]="!form.controls.email.errors?.email || form.controls.email.untouched || isLoading">
+                  <span>Email is not valid</span> <br />
+                </ion-text>
+              </div>
+              <div class="flex flex-row gap-x-3 w-full">
+                <div class="w-1/2">
+                  <label class="block text-base font-medium text-gray-700 mt-3"> Password </label>
+                  <div class="mt-1">
+                    <input formControlName="password" type="password" required
+                      class="h-8 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-lg text-gray-700">
+                  </div>
+                  <ion-text color="danger" class="text-xs"
+                    [hidden]="!form.controls.password.errors?.required || form.controls.password.untouched || isLoading">
+                    <span>Password is required</span>
+                  </ion-text>
+                  <ion-text color="danger" class="text-xs"
+                    [hidden]="!form.controls.password.errors?.pattern || form.controls.password.untouched || isLoading">
+                    <span>Use of both uppercase and lowercase letters combined with numbers, special characters, and a
+                      minimum length of at least ten (10) characters OR a minimum length of sixteen (16) characters
+                      without any complexity requirements.</span>
+                  </ion-text>
+                </div>
+                <div class="w-1/2">
+                  <label class="block text-base font-medium text-gray-700 mt-3"> Confirm Password </label>
+                  <div class="mt-1">
+                    <input formControlName="confirmPassword" type="password" required
+                      class="h-8 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-lg text-gray-700">
+                  </div>
+                  <ion-text color="danger" class="text-xs"
+                    [hidden]=" !form.controls.confirmPassword.errors?.required || form.controls.confirmPassword.untouched || isLoading">
+                    <span>Confirmation is required</span>
+                  </ion-text>
+                  <ion-text color="danger" class="text-xs" [hidden]="!form.hasError('passwordsNotEqual') || isLoading">
+                    <span>Passwords must match</span>
+                  </ion-text>
+                </div>
+              </div>
+              <!-- <div>
+                <label class="block text-base font-medium text-gray-700 mt-3"> Organization </label>
+                <div class="mt-1">
+                  <input formControlName="organization" type="text" required class="h-8 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-lg text-gray-700" >
+                </div>
+                <ion-text color="danger" class="text-xs"
+                  [hidden]="form.controls.organization.valid || form.controls.organization.untouched || isLoading">
+                  <span >Organization is required</span>
+                </ion-text>
+              </div> -->
+            </div>
+            <div class="flex flex-col gap-y-16 mt-3">
+              <button [disabled]="form.invalid || isLoading" type="submit"
+                class="text-white border-primary border-x border-y bg-primary w-full py-2 rounded-md text-sm  disabled:contrast-75">
+                Register Now
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="flex flex-row items-center justify-center gap-x-1">
+          <label class="text-gray-800 text-sm font-semibold ">Already have an account?</label>
+          <label class="font-semibold text-primary" (click)=" backToLogin()">Sign In</label>
+        </div>
+        <div class="flex items-center justify-center gap-x-2">
+          <ion-icon src="./../../../../assets/icon/svg/help-circle-outline.svg" class="text-primary"
+            size="large"></ion-icon>
+          <label class="text-primary text-base font-semibold " (click)="openContactSupport()">Contact Support</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hidden lg:block relative w-0 flex-1 px-20">
+    <img class="absolute inset-0 h-full w-full object-cover" src="/assets/login-images/login.png" alt="">
+  </div>
+</div>

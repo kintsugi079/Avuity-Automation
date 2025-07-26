@@ -1,0 +1,142 @@
+<div class="w-full h-1 bg-white pt-safe-top">
+  <ion-progress-bar *ngIf="!isMobileDevice && ((isLoading$ | async))" type="indeterminate"></ion-progress-bar>
+</div>
+<div class="flex h-full flex-col w-full gap-x-1 bg-white p-4">
+  <div *ngIf="isMobileDevice">
+    <!--Location and Building Filters-->
+    <ion-header>
+      <div [formGroup]="calendarForm" novalidate
+        class="flex flex-col rounded-sm items-stretch divide-y-2 bg-[#F4F4F4]/20 m-2">
+        <ion-select [interfaceOptions]="{size: 'cover'}" color="primary"
+          class="rounded-sm h-8 w-full shadow-sm border-gray-300 bg-[#E5E5E5]" interface="popover"
+          (ionChange)="LocationChange($event)" formControlName="locationId"
+          placeholder="{{'General.select-location'|translate}}" >
+          <ion-select-option *ngFor="let location of bll.locationList" value="{{location.locationId}}">
+            {{location.locationName}}</ion-select-option>
+        </ion-select>
+
+        <ion-select [interfaceOptions]="{size: 'cover'}"
+          class="rounded-sm h-8 w-full shadow-sm border-gray-300 bg-[#E5E5E5] mt-2" interface="popover"
+          [attr.disabled]="!bll.selectedLocation || bll.selectedLocation==='' || bll.selectedLocation === undefined"
+          (ionChange)="BuildingChange($event)" formControlName="buildingId"
+          placeholder="{{'General.select-building'|translate}}">
+          <ion-select-option *ngFor="let building of bll.buildingList" value="{{building.buildingId}}">
+            {{building.buildingName}}</ion-select-option>
+        </ion-select>
+      </div>
+
+    </ion-header>
+
+    <!--Location and Building Filters-->
+    <!--Month Header-->
+    <div class="flex flex-row items-center mx-2 justify-between my-3">
+      <ion-button (click)="gotoPrev()" size="small" color="transparent" class="px-2">
+        <ion-icon color="primary" src="./../../../assets/icon/svg/chevron-back-outline.svg"></ion-icon>
+      </ion-button>
+      <span (click)="OpenCalendarModal(selectedVal)"
+        class="text-black font-medium text-sm"><strong>{{month}}</strong></span>
+      <ion-button (click)="gotoNext()" size="small" color="transparent" class="px-2">
+        <ion-icon color="primary" src="./../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
+      </ion-button>
+    </div>
+    <!--Month Header-->
+    <!--View Toggle-->
+    <div class="flex rounded-sm justify-between items-stretch divide-x-2 bg-[#EFEFF0] m-2">
+      <ion-segment style="width: '-webkit-fill-available';" (ionChange)="ChangeView()" class="custom-segment w-fit"
+        [(ngModel)]="selectedVal">
+        <ion-segment-button value="Month">
+          <ion-label>{{'Calendar.view.month'|translate}}</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="Week">
+          <ion-label>{{'Calendar.view.week'|translate}}</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="Day">
+          <ion-label>{{'Calendar.view.day'|translate}}</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+    <!--View Toggle-->
+    <div class="absolute z-50 bg-white w-full h-full pr-2" *ngIf="(isLoading$ | async)">
+      <div class="flex justify-center gap-x-2 mt-4 w-[93%]">
+        <ion-spinner name="crescent" type="indeterminate" color="primary"></ion-spinner>
+        <span class="text-base text-gray-800">{{ 'General.fetching-data' | translate}}</span>
+      </div>
+      <div *ngFor="let l of [1,2,3,4,5,6,7]" class="bg-white shadow-sm rounded-xl mt-4 w-[93%]">
+        <ion-skeleton-text animated></ion-skeleton-text>
+        <ion-skeleton-text animated></ion-skeleton-text>
+        <ion-skeleton-text animated></ion-skeleton-text>
+        <ion-skeleton-text animated></ion-skeleton-text>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="!isMobileDevice" class="flex flex-row bg-[#ECECFB] py-0.5 justify-between items-center border rounded-sm">
+    <div class="flex flex-row items-center mx-2">
+      <span (click)="OpenCalendarModal(selectedVal)"
+        class="text-black w-36 font-medium text-sm"><strong>{{month}}</strong></span>
+      <div>
+        <ion-button (click)="gotoPrev()" size="small" color="trasparent" class="px-2">
+          <ion-icon src="./../../../assets/icon/svg/chevron-back-outline.svg"></ion-icon>
+        </ion-button>
+
+        <ion-button (click)="gotoNext()" size="small" color="trasparent" class="px-2">
+
+          <ion-icon src="./../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+    <div class="flex flex-row justify-items-stretch items-center px-1 gap-x-2">
+      <div class="flex items-center gap-1 flex-wrap justify-center">
+        <button (click)="gotoDay()" size="small" color="light"
+          class="w-24 h-7 border-2 rounded-sm shadow-sm border-gray-300 bg-[#F6F6F9] text-base font-medium">
+          <span class="text-gray-800 font-normal text-base text-center">Today</span>
+        </button>
+
+        <ion-select [selectedText]="selectedVal" (ionChange)="ChangeView()" [(ngModel)]="selectedVal"
+          [ngModelOptions]="{standalone: true}" color="primary"
+          class="border-2 rounded-sm w-24 h-7 shadow-sm border-gray-300 bg-[#F6F6F9]" interface="popover"
+          placeholder="Month" label-placement="floating">
+          <ion-select-option value="Month"> Month </ion-select-option>
+          <ion-select-option value="Week"> Week </ion-select-option>
+          <ion-select-option value="Day"> Day </ion-select-option>
+        </ion-select>
+      </div>
+      <form [formGroup]="calendarForm" novalidate class="flex items-center gap-1 justify-center flex-wrap">
+        <ion-select #selectLocation [interfaceOptions]="{size: 'cover'}" color="primary"
+          class="border-2 rounded-sm w-64 h-7 shadow-sm border-gray-300 bg-[#F6F6F9]" interface="popover"
+          (ionChange)="LocationChange($event)" formControlName="locationId" placeholder='Select Location' label-placement="floating">
+          <ion-select-option *ngFor="let location of bll.locationList" value="{{location.locationId}}">
+            {{location.locationName}}</ion-select-option>
+        </ion-select>
+
+        <ion-select #selectBuilding [interfaceOptions]="{size: 'cover'}"
+          class="border-2 rounded-sm w-64 h-7 shadow-sm border-gray-300 bg-[#F6F6F9]" interface="popover"
+          [attr.disabled]="!bll.selectedLocation || bll.selectedLocation===''" (ionChange)="BuildingChange($event)"
+          formControlName="buildingId" placeholder="Select Building" label-placement="floating">
+          <ion-select-option *ngFor="let building of bll.buildingList" value="{{building.buildingId}}">
+            {{building.buildingName}}</ion-select-option>
+        </ion-select>
+      </form>
+    </div>
+  </div>
+  <div class="w-full h-10 flex justify-end items-center gap-2 px-1">
+
+    <div class="flex h-5 flex-row items-center">
+      <div class="w-2 h-2 bg-primary rounded-full"> </div>
+      <span class="w-auto h-5 px-2 text-xs font-medium text-black mt-1"> {{ 'Calendar.legends.my-bookings' | translate}}
+      </span>
+    </div>
+    <div class="flex flex-row items-center">
+      <div class="w-2 h-2 dark-class rounded-full"> </div>
+      <span class="w-auto h-5 px-2 text-xs font-medium mt-1 text-black"> {{ 'Calendar.legends.community-bookings' |
+        translate}} </span>
+    </div>
+  </div>
+  <div *ngIf="bll.isLoaded && (isCalendarInit$ | async)" class="w-full h-full flex">
+    <!--Calendar-->
+    <full-calendar style="width: 100%; display: flex; justify-content: center;" *ngIf="bll.calendarOptions" #calendar
+      [options]="bll.calendarOptions">
+    </full-calendar>
+    <router-outlet></router-outlet>
+    <!--Calendar-->
+  </div>
+</div>

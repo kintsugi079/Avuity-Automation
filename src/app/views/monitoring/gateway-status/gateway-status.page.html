@@ -1,0 +1,185 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800 single-line">
+      Gateway Status
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <!--Content-->
+
+    <!-- Area Types -->
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+
+      <div class="flex space-x-2 items-center pb-4">
+        <div>
+          <button mat-flat-button autofocus color="primary" (click)="updateGateway()">
+            <span>Update Gateway</span>
+          </button>
+        </div>
+        <span class="flex-grow"></span>
+        <div class="export-columns">
+          <multi-select [options]="exportColumns" allSelectedText="All Columns" [model]="headers"
+            placeholder="Select Columns" labelKey="name" valueKey="key">
+          </multi-select>
+        </div>
+
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+          <span class="mr-[16px]">Export</span>
+          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-select-arrow"></div>
+          </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item (click)="onExport('csv')">
+            <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+            <span class="ml-4">CSV</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onExport('xlsx')">
+            <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+            <span class="ml-4">Excel 2007+</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <section class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+
+          <!-- Search Column -->
+          <ng-container matColumnDef="header-id">
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <mat-icon class="search-icon">search</mat-icon>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-select">
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="search-GatewayID">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="justify-start">
+              <input type="search" matInput placeholder="Search by Gateway ID"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary"
+                [(ngModel)]="searchGateway" (input)="filter()">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-NetworkID">
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-Location/Building/Floor">
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-LastMessage">
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-LastLog" sticky>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <!-- Id Column -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
+            <td mat-cell *matCellDef="let i = index" class="center-text"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Select Column -->
+          <ng-container matColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions" class="center-text">
+              <mat-checkbox color="primary"
+                [checked]="!(filterData?.length == 0) && (selectedGatewayList?.length == filterData?.length)"
+                (change)="selectAllGateways($event)">
+              </mat-checkbox>
+            </th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let row;" class="center-text">
+              <mat-checkbox color="primary"
+                [checked]="allGatewaysSelected || selectedGatewayList.includes(row.GatewayID)" [aria-label]="row"
+                (change)="selectGateway($event)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <!-- Gateway ID Column -->
+          <ng-container matColumnDef="GatewayID">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Gateway ID
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <a href="{{baseUrl}}/gateways/view-gateway/{{element.GatewayID}}">
+                <span class="cursor-pointer hover:text-primary hover:underline underline-offset-4"
+                  (click)="viewGateway(element, $event)">
+                  {{element.GatewayID}}
+                </span>
+              </a>
+            </td>
+          </ng-container>
+
+          <!-- Network ID Column -->
+          <ng-container matColumnDef="NetworkID">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Network ID
+            </th>
+            <td mat-cell *matCellDef="let element"> {{element.NetworkID}} </td>
+          </ng-container>
+
+          <!-- Location/ Building/ Floor Column -->
+          <ng-container matColumnDef="Location/Building/Floor">
+            <th mat-header-cell *matHeaderCellDef>
+              Location / Building / Floor
+            </th>
+            <td mat-cell *matCellDef="let element"> {{element['Location/Building/Floor']}} </td>
+          </ng-container>
+
+          <!-- Last Message Column -->
+          <ng-container matColumnDef="LastMessage">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Last Message
+            </th>
+            <td mat-cell *matCellDef="let element"> {{element.LastMessage}} </td>
+          </ng-container>
+
+          <!-- Last Log Column -->
+          <ng-container matColumnDef="LastLog">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>
+              Last Log
+            </th>
+            <td mat-cell *matCellDef="let element"> {{element.LastLog}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-header-row *matHeaderRowDef="searchHeaderColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let element; columns: displayedColumns;"
+            [class.example-element-row]="element.children?.length" [class.example-expanded-row]="element?.expanded">
+          </tr>
+        </table>
+
+        <div *ngIf="isLoading && !bll.dataSource?.length" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="!bll.dataSource" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>

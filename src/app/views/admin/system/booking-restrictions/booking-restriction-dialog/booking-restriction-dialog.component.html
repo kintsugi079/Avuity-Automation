@@ -1,0 +1,92 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+  <form [formGroup]="form">
+
+    <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <p class="text-gray-800 font-medium text-sm py-1">Booking Restriction Name *</p>
+        <div class="relative rounded-md shadow-sm">
+          <input id="focusField" type="text" formControlName="name" autoFocus autocomplete="off"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint *ngIf="showHint('name')">
+          <span class="field-hint">* Required</span>
+        </mat-hint>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Booking Days Limit per Week</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="weeklyLimit" numberInput
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-multi-select-grp required [control]="getControl('floors')" [model]="get('floors')"
+          [groups]="listBll.floorOptions" label="Allowed Building/Floors for Booking" placeholder="Add Floor">
+        </mat-multi-select-grp>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-search-multi-select [control]="getControl('areaGroups')" [model]="get('areaGroups')"
+          [options]="bll.areaGroups" [placeholder]="bll.areaGroups?.length ? 'Select Area Groups' : 'No Area Groups'"
+          label="Allowed Floors/Area Groups for Booking">
+        </mat-search-multi-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4 items-center" [class.column]="singleColumn">
+      <div class="field checkbox flex items-center" [class.field-full]="singleColumn">
+        <mat-checkbox color="primary" formControlName="allowOtherSite" class="sm:text-sm">
+          Allow Booking at Other Sites/Floors
+        </mat-checkbox>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn">
+        <weekdays label="Weekdays" [model]="getControl('weekdays')" numberValue></weekdays>
+      </div>
+    </div>
+
+  </form>
+
+  <ng-container *ngIf="isEditFlow">
+    <mat-divider></mat-divider>
+    <div class="flex flex-row w-full space-x-12 mt-6" [class.column]="singleColumn" [class.space-y-12]="singleColumn">
+      <div class="w-1/2" [class.field-full]="singleColumn">
+        <search-users [bll]="bll"></search-users>
+      </div>
+      <div class="w-1/2" [class.field-full]="singleColumn">
+        <current-users [bll]="bll"></current-users>
+      </div>
+    </div>
+  </ng-container>
+
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

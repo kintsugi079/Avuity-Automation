@@ -1,0 +1,170 @@
+<ion-progress-bar *ngIf="(bll.isLoading$|async) || (bll.isResponseLoading$|async)" type="indeterminate"></ion-progress-bar>
+<ion-header>
+  <!--Header-->
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Unassigned Sensors</ion-label>
+    <div class="relative md:mt-0" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
+      <div class="mr-2 cursor-pointer">
+        <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+        </svg>
+      </div>
+      <div *ngIf="showToolTip" role="tooltip" class="z-10 -mt-8 w-80 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+        <p class="text-base font-bold text-gray-800 pb-1">Unassigned Sensors<br></p>
+        <p class="text-sm font-normal text-gray-800 pb-1">
+          This report is meant to catch the error condition where a sensor has been pinned to a location on a floor plan, but the sensor is not assigned to a 
+          specific area AND there is no motion zone associated to the sensor that is assigned to a specific area. So the sensor has been pinned on a map, 
+          but unassigned to any area. This report will show where the sensor should be located and what the current sensor image is - hopefully helping to 
+          determine what needs to be done to correct the sensor setup and get it assigned to an area.<br></p>
+      </div>
+    </div>
+  </div>
+  <!--Header-->
+</ion-header>
+
+<ion-content>
+  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.sensorList.length>0">
+      <p class="text-gray-800 font-medium text-sm py-1">Filter Results By</p>
+      
+      <div class="flex flex-row space-x-2" style="margin-top: 15px;">
+            
+        <div style="width: 14.5rem;">
+          <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+          <ion-select [(ngModel)]="bll.selectedLocation" (ionChange)="bll.onLocationChanged()"
+            [interfaceOptions]="{size: 'cover'}" color="primary"  placeholder="Select Location"
+            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+            <ion-select-option *ngFor="let location of bll.assets?.locations"
+              value="{{location.locationId}}">
+              {{location.locationName}}</ion-select-option>
+          </ion-select>
+        </div>
+
+        <div style="width: 14.5rem;">
+          <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+          <ion-select (ionChange)="bll.onBuildingChanged()" 
+                      [(ngModel)]="bll.selectedBuilding"
+                      [interfaceOptions]="{size: 'cover'}"
+                      class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" 
+                      interface="popover" label-placement="floating">
+            <ion-select-option *ngFor="let building of bll.assets?.buildings"
+              value="{{ building.buildingId}}">
+              {{building.buildingName}}
+            </ion-select-option>
+          </ion-select>
+        </div>
+
+        <div style="width: 14.5rem;">
+          <p class="text-gray-800 font-medium text-sm py-1" [ngStyle]="{color:bll.selectedBuilding=='0'?'#CCC':''}">Floor</p>
+          <ion-select (ionChange)="bll.onFloorChanged()" 
+                      [(ngModel)]="bll.selectedFloor" 
+                      [disabled]="bll.selectedBuilding=='0'"
+                      [interfaceOptions]="{size: 'cover'}" 
+                      [ngStyle]="{color:bll.selectedBuilding=='0'?'#CCC':''}"
+                      class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" 
+                      interface="popover" label-placement="floating">
+            <ion-select-option *ngFor="let floor of bll.assets?.floors"
+              value="{{ floor.floorId}}">
+              {{floor.floorName}}
+            </ion-select-option>
+          </ion-select>
+        </div>
+
+        <div style="width: 13.5rem;">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Type</p>
+          <ion-select [(ngModel)]="bll.sensorType" 
+                      (ionChange)="bll.filterSensor()"
+                      [interfaceOptions]="{size: 'cover'}" 
+                      color="primary" 
+                      placeholder="Sensor Type"
+                      class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white padding-left-15" 
+                      interface="popover" label-placement="floating">
+              <ion-select-option *ngFor="let name of (bll.sensorTypeNames)" value="{{name}}">{{name}}</ion-select-option>
+          </ion-select>
+        </div>
+
+        <div style="width: 14.5rem;">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor</p>
+          <ion-input #searchSensor 
+                    (ionChange)="clearInput($event, 'searchSensor')" 
+                    (click)="openSelectSensorIdPopUp($event)"  
+                    [clearInput]="true" 
+                    [(ngModel)]="bll.sensorId" 
+                    placeholder="Select Sensor" 
+                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white p-2 padding-left-15"></ion-input>
+       
+          <ion-select *ngIf="false" [(ngModel)]="bll.sensorId"
+            [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Sensor"
+            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+              
+          </ion-select>
+        </div>
+
+      </div>  
+
+    </div>   
+
+
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.sensorList.length>0">
+
+      <mat-paginator #paginator 
+                    (page)="bll.handlePageEvent($event)"
+                    [pageSize]="bll.sensorPaging.perPage"
+                    [pageSizeOptions]="[10, 25, 50, 100]"
+                    [pageIndex]="bll.sensorPaging.currentPage"
+                    [length]="bll.sensorPaging.totalCount"
+                    ></mat-paginator>
+
+      <table *ngFor="let sensor of bll.getSensors()" class="table">
+        <tr>
+            <td><strong>Sensor ID</strong></td>
+            <td><strong>Type</strong></td>
+            <td><strong>Status</strong></td>
+            <td><strong>Mode</strong></td>
+        </tr>
+        <tr>
+          <td>{{sensor.SensorId}}</td>
+          <td>{{sensor.sensorTypeName}}</td>
+          <td>{{bll.getStatus(sensor.sensorStatus)}}</td>
+          <td>{{bll.getMode(sensor.SensorId)}}</td>
+        </tr>   
+        <tr>
+          <td colspan="6" style="padding:0px">
+              <table>
+                <tr>
+                  <td style="width:calc(50% - 120px);">
+                      <h3 style="margin-left: 15px;">{{ bll.getImage(sensor.SensorId)}}</h3>
+                      <div style="width:calc(100% - 20px);">
+                          <motion-zone-map  [sensorId]="sensor.SensorId" 
+                                            [areaId]="sensor.AreaId"
+                                            [viewOnly]="true"
+                                            (onLoadSensorConfig)="onLoadSensorConfig($event)"></motion-zone-map>
+                      </div>   
+                  </td>      
+                  <td style="vertical-align: top;width:50%;margin-left: 15px;">
+                      <h3 style="margin-left: 15px;">Location on Map</h3>
+                      <div style="width:calc(100% - 30px);">
+                        <floor-map 
+                                  [title]="bll.getBuilding(sensor.FloorId)" 
+                                  [mapId]="'floor-map-'+sensor.SensorId" 
+                                  [floorId]="sensor.FloorId" 
+                                  [areaId]="sensor.AreaId?sensor.AreaId:'-1'"
+                                  [sensorZones]="[{SensorId:sensor.SensorId}]"></floor-map>
+                      </div>
+                  </td>
+                </tr> 
+              </table>     
+          </td>
+        </tr>  
+      </table>     
+      <mat-paginator
+                    (page)="bll.handlePageEvent($event)"
+                    [pageSize]="bll.sensorPaging.perPage"
+                    [pageSizeOptions]="[10, 25, 50, 100]"
+                    [pageIndex]="bll.sensorPaging.currentPage"
+                    [length]="bll.sensorPaging.totalCount"
+                    ></mat-paginator>
+    </div>                
+  </div>  
+</ion-content>

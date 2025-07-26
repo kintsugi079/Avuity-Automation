@@ -1,0 +1,268 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Down Sensors
+    </ion-label>
+    <span class="flex-grow"></span>
+    <button *ngIf="bll.exporting" mat-flat-button color="warn" (click)="cancelExport()">
+      Cancel Export
+    </button>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <!--Content-->
+
+    <!-- Down Sensors -->
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex space-x-2 items-center pb-4">
+        <div>
+          <button *ngIf="canUpdate" (click)="updateSensor()" mat-flat-button autofocus color="primary">
+            <span>Update Sensors</span>
+          </button>
+        </div>
+        <span class="flex-grow"></span>
+        <div class="export-columns">
+          <multi-select [disabled]="isOperationRunning" [options]="exportColumns" allSelectedText="All Columns"
+            [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
+          </multi-select>
+        </div>
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+          <span class="mr-[16px]">Export</span>
+          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-select-arrow"></div>
+          </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item (click)="onExport('csv')">
+            <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+            <span class="ml-4">CSV</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onExport('xlsx')">
+            <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+            <span class="ml-4">Excel 2007+</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <section class="table-container">
+        <table aria-describedby="" *ngIf="showTable" mat-table [dataSource]="dataSource" matSort
+          (matSortChange)="onSort($event)">
+
+          <!-- Index Column -->
+          <ng-container matColumnDef="index" sticky>
+            <th mat-header-cell *matHeaderCellDef [class.center-text]="viewTabletSettings"> No. </th>
+            <td mat-cell *matCellDef="let i = index" [class.center-text]="viewTabletSettings"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Checkbox Column -->
+          <ng-container *ngIf="viewTabletSettings" matColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <mat-checkbox [disabled]="isOperationRunning" color="primary" (click)="$event.stopPropagation()"
+                (change)="toggle(row)" [checked]="isSelected(row)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <!-- Sensor ID Column -->
+          <ng-container matColumnDef="sensorId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Id </th>
+            <td mat-cell *matCellDef="let a">
+              <a href="{{baseUrl}}/sensors/view-sensor/{{a.sensorId}}">
+                <span (click)="viewSensor(a, $event)"
+                  class="cursor-pointer hover:text-primary hover:underline underline-offset-4">
+                  <ng-container
+                    *ngTemplateOutlet="cellText; context: {value: a.sensorId, filter: sensorIdFilter}"></ng-container>
+                </span>
+              </a>
+            </td>
+          </ng-container>
+
+          <!-- Sensor Name Column -->
+          <ng-container matColumnDef="sensorName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Name </th>
+            <td mat-cell *matCellDef="let a"> {{ a.sensorName ? a.sensorName : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- IP Address Column -->
+          <ng-container matColumnDef="ip">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> IP Address </th>
+            <td mat-cell *matCellDef="let a"> {{ a.ip ? a.ip : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Network Name Column -->
+          <ng-container matColumnDef="networkName">
+            <th mat-header-cell *matHeaderCellDef> Network Name </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container
+                *ngTemplateOutlet="cellText; context: {value: a.networkName, filter: networkNameFilter}"></ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Firmware Version Column -->
+          <ng-container matColumnDef="firmware">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Firmware Version </th>
+            <td mat-cell *matCellDef="let a"> {{ a.firmware ? a.firmware : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Battery Life Column -->
+          <ng-container matColumnDef="batteryLvl">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Battery Life </th>
+            <td mat-cell *matCellDef="let a"><img [src]="getImageUrl(a.batteryLvl)" /></td>
+          </ng-container>
+
+          <!-- Sensor Type Column -->
+          <ng-container matColumnDef="sensorType">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Type </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container
+                *ngTemplateOutlet="cellText; context: {value: a.sensorType, filter: sensorTypeFilter}"></ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef class="center-text"> Status </th>
+            <td mat-cell *matCellDef="let a" class="center-text">
+              <ion-select [interfaceOptions]="{size: 'cover'}" [value]="a.selectedStatus"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let value of a.status" [value]="value"> {{ value
+                  }}
+                </ion-select-option>
+              </ion-select>
+            </td>
+          </ng-container>
+
+          <!-- Most Recent Note Column -->
+          <ng-container matColumnDef="sensorNote">
+            <th mat-header-cell *matHeaderCellDef> Most Recent Note </th>
+            <td mat-cell *matCellDef="let a"> {{ a.sensorNote ? a.sensorNote : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Last Log Column -->
+          <ng-container matColumnDef="lastLogTs">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Last Log </th>
+            <td mat-cell *matCellDef="let a"> {{a.lastLogTs}} </td>
+          </ng-container>
+
+          <!-- Timestamp Column -->
+          <ng-container matColumnDef="updatedTs">
+            <th mat-header-cell *matHeaderCellDef> Timestamp </th>
+            <td mat-cell *matCellDef="let a"> {{ getTimestamp(a.updatedTs) }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="header-index" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" [class.center-text]="viewTabletSettings">
+              <mat-icon class="search-icon">search</mat-icon>
+            </th>
+          </ng-container>
+
+          <!-- Header row first group -->
+          <ng-container *ngIf="viewTabletSettings" matColumnDef="header-select" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <mat-checkbox [disabled]="isOperationRunning" color="primary" (change)="$event ? toggleAllRows() : null"
+                [checked]="!isLoading && isAllSelected()">
+              </mat-checkbox>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-sensorId">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="sensorIdFilter" placeholder="Search by Sensor Id"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-sensorName">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-ip">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-networkName">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="networkNameFilter" placeholder="Search by Network"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-firmware">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-batteryLvl">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-sensorType">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <ion-select [formControl]="sensorTypeFilter" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.sensorTypes"
+                  value="{{option.SensorTypeId}}">
+                  {{option.sensorTypeName}}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-status">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-sensorNote">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-lastLogTs">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-updatedTs">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

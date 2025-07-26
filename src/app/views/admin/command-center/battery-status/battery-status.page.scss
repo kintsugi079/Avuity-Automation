@@ -1,0 +1,96 @@
+.mat-table {
+  width: 100%;
+}
+
+.mat-table td,
+.mat-table th {
+  padding: 10px;
+}
+
+td.mat-cell,
+th.mat-header-cell {
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 10px !important;
+}
+
+td.mat-cell:first-child,
+th.mat-header-cell:first-child {
+  padding-left: 10px !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mat-table td,
+th {
+  padding: 15px;
+}
+
+.mat-table th {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mat-table th > span {
+  margin-left: 5px;
+}
+
+.mat-table button > div {
+  height: 24px;
+  float: right;
+  margin-top: 7px;
+}
+
+.red {
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  background-color: rgba(240, 80, 80, 1);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+div.ng-star-inserted {
+  margin: 0px 0px 0px 5px !important;
+}
+
+.yellow {
+  width: 100%;
+  padding: 10px;
+  background-color: yellow;
+  text-align: center;
+  color: #000000;
+  cursor: pointer;
+}
+
+.gray {
+  width: calc(100% - 5px);
+  padding: 10px;
+  background-color: rgb(145, 145, 141);
+  text-align: center;
+  color: #000000;
+  cursor: pointer;
+}
+
+.green {
+  width: 100%;
+  padding: 10px;
+  background-color: rgb(14, 212, 3);
+  text-align: center;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.no-pointer {
+  cursor: unset;
+}
+
+.na {
+  padding: 10px;
+  text-align: center;
+}
+
+div > .mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  float: right;
+}

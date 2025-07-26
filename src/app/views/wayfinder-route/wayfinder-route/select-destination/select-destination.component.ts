@@ -1,0 +1,82 @@
+import { Component,Input, OnInit } from '@angular/core';
+import { ModalController } from '@ionic/angular';
+import { Observable } from 'rxjs';
+import { WayFinderRouteBll } from './../wayfinder-route.bll';
+import { DeviceService } from '../../../../services/device/device.service';
+import { FormGroup,FormBuilder } from '@angular/forms';
+
+
+@Component({
+  standalone:false,
+  selector: 'app-select-destination',
+  templateUrl: './select-destination.component.html',
+  styleUrls: ['./select-destination.component.scss']
+})
+export class SelectDestinationComponent implements OnInit {
+
+   @Input() buildingId: number;
+   @Input() buildingName: number;
+   @Input() floorId;
+
+  areas$: Observable<[]>;
+  isLoading$: Observable<boolean>;
+  isAreaLoading$: Observable<boolean>;
+  showPreference:boolean = false
+  selectedPreference = 'elevator';
+  searchTerm = '';
+  selectedOption: any;
+  allFloors
+  area
+  floor
+  selectedFloorText
+  areaFloorName
+  isMobileDevice:boolean
+  searchText
+  form!: FormGroup;
+
+  
+
+  constructor(
+    public bll: WayFinderRouteBll,
+    private modal: ModalController,
+    private device: DeviceService,
+    private formBuilder: FormBuilder
+  ) {
+    this.isMobileDevice = this.device.isMobile()
+    this.createForm()
+   }
+   createForm(){
+    this.form = this.formBuilder.group({
+      searchText: ['']
+    });
+  }
+
+  ngOnInit() {
+    this.areas$ = this.bll.allAreas$
+    this.isLoading$ = this.bll.isLoading$
+    this.isAreaLoading$ = this.bll.isAreaLoading$
+    this.bll.getAreas(this.buildingId)
+  }
+
+  onAreaChanged(area){
+    this.area = area
+    this.areaFloorName = area.floorName
+    if(this.floorId != area.FloorId)
+    this.showPreference = true
+    else
+    this.showPreference = false
+  }
+  
+  closeModal(sendData){
+    if(sendData){
+      if(this.showPreference){
+        this.modal.dismiss({areaId:this.area.AreaId, areaName:this.area.areaName, preference:this.selectedPreference,floorId:this.floorId})
+      }else{
+        this.modal.dismiss({areaId:this.area.AreaId, areaName:this.area.areaName,floorId:this.floorId })
+      }
+    }else{
+      this.modal.dismiss()
+    }   
+  }
+
+}

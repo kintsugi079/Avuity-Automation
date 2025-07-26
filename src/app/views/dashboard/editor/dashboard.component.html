@@ -1,0 +1,3 @@
+<ng-container *ngIf="config?.type == View.LinearLayout">
+    <linear-layout [config]="config" (drop)="drop($event)" cdkScrollable></linear-layout>
+</ng-container>

@@ -1,0 +1,154 @@
+<div class="flex space-x-2 items-center pb-4">
+  <span>Users {{totalCount > 0 ? '(' + totalCount + ')' : '' }}</span>
+  <mat-icon class="help-icon" color="primary" matTooltip="Search users by typing at least 3-character keyword. This search
+  will apply on email, username, first name and last name of users. 
+  Already added users are excluded from the search result." matTooltipPosition="above">help</mat-icon>
+  <span class="flex-grow"></span>
+  <button [disabled]="!hasSelection" mat-flat-button color="primary" (click)="addUsers()">
+    Add Users
+  </button>
+</div>
+
+<section class="table-container">
+  <table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+
+    <!-- Checkbox Column -->
+    <ng-container matColumnDef="select" sticky>
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let row">
+        <mat-checkbox [disabled]="isOperationRunning" color="primary" (click)="$event.stopPropagation()"
+          (change)="toggle(row)" [checked]="isSelected(row)">
+        </mat-checkbox>
+      </td>
+    </ng-container>
+
+    <!-- Index Column -->
+    <ng-container matColumnDef="index" sticky>
+      <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
+      <td mat-cell *matCellDef="let i = dataIndex" class="center-text"> {{rowIndex(i)}} </td>
+    </ng-container>
+
+    <!-- User Email Column -->
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef> User Email </th>
+      <td mat-cell *matCellDef="let a">
+        <ng-container *ngTemplateOutlet="cellText; context: {value: a.email, field:'email'}"></ng-container>
+      </td>
+    </ng-container>
+
+     <!-- User Email Column -->
+     <ng-container matColumnDef="dept">
+      <th mat-header-cell *matHeaderCellDef> Department </th>
+      <td mat-cell *matCellDef="let a">
+        <ng-container *ngTemplateOutlet="cellText; context: {value: a.department, field:'department'}"></ng-container>
+      </td>
+     </ng-container>
+
+    <!-- Expand Column -->
+    <ng-container matColumnDef="expand" stickyEnd>
+      <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+      <td mat-cell *matCellDef="let row">
+        <button mat-icon-button (click)="expand(row, $event)">
+          <mat-icon *ngIf="expandedRow === row">keyboard_arrow_up</mat-icon>
+          <mat-icon *ngIf="expandedRow !== row">keyboard_arrow_down</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+    <ng-container matColumnDef="expandedDetail">
+      <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumns.length">
+        <div class="row-detail flex flex-row items-center"
+          [@detailExpand]="row == expandedRow ? 'expanded' : 'collapsed'">
+
+          <div class="w-full ml-24 text-gray-700">
+            <div class="font-medium text-base">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: getFullName(row), field:'email'}">
+              </ng-container>
+            </div>
+            <div *ngIf="row.username != row.email" class="font-small pt-1">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: row.username, field:'email'}"></ng-container>
+            </div>
+          </div>
+
+        </div>
+      </td>
+    </ng-container>
+
+    <!-- Header row first group -->
+    <ng-container matColumnDef="header-select" sticky>
+      <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+        <mat-checkbox [disabled]="isOperationRunning" color="primary" (change)="$event ? toggleAllRows() : null"
+          [checked]="!isLoading && isAllSelected()">
+        </mat-checkbox>
+      </th>
+    </ng-container>
+
+    <ng-container matColumnDef="header-index" sticky>
+      <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text">
+        <mat-icon class="search-icon">search</mat-icon>
+      </th>
+    </ng-container>
+
+    <ng-container matColumnDef="header-email">
+      <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+        <input type="search" matInput [formControl]="userFilter" placeholder="Search by email"
+          class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+      </th>
+    </ng-container>
+
+    <ng-container matColumnDef="header-dept">
+      <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+        <input type="search" matInput [formControl]="deptFilter" placeholder="Search by department"
+          class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+      </th>
+    </ng-container>
+
+    <ng-container matColumnDef="header-star" stickyEnd>
+      <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+        <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+          (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filter' : ''}}" matTooltipPosition="above">
+          <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+        </button>
+      </th>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns;"></tr>
+    <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="expand(row)" class="element-row"
+      [class.expanded-row]="expandedRow === row" [class.highlight]="isSelected(row)">
+    </tr>
+    <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
+  </table>
+
+  <div *ngIf="isLoading" class="w-full p-3">
+    <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+  </div>
+
+  <no-data-found *ngIf="!isLoading && !totalCount && hasFilter" [message]="'No results found'" hideImage>
+  </no-data-found>
+</section>
+
+<ng-template #cellText let-value="value" let-field="field">
+  <ng-container *ngVar="filter as txt">
+    
+    <ng-container *ngIf="field === 'email'; else elseBlock">
+      <ng-container *ngIf="userFilter.value;">
+        <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+      </ng-container>
+      <ng-container *ngIf="!userFilter.value;">
+        {{value}}
+      </ng-container>
+    </ng-container>
+    
+    <ng-template #elseBlock>
+      <ng-container *ngIf="deptFilter.value">
+        <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+      </ng-container>
+      <ng-container *ngIf="!deptFilter.value">
+        {{value}}
+      </ng-container>
+    </ng-template>
+
+  </ng-container>
+</ng-template>

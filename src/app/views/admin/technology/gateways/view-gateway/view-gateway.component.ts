@@ -1,0 +1,285 @@
+import { DatePipe } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { Sort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { ActivatedRoute, Router } from '@angular/router';
+import Map from 'ol/Map';
+import { take } from 'rxjs';
+import { BasePage } from '../../../../../commons/base.page';
+import { MapService } from '../../../../../services/map/map.service';
+import { DeleteConfirmationComponent } from '../../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { GatewayDialogComponent } from '../gateway-dialog/gateway-dialog.component';
+import { GatewaysBll } from '../gateways.bll';
+import { Gateway, GatewayVM, MapData, Note } from '../gateways.model';
+import { ViewGatewayBll } from './view-gateway.bll';
+
+@Component({
+  standalone: false,
+  selector: 'app-view-gateway',
+  templateUrl: './view-gateway.component.html',
+  styleUrls: ['./view-gateway.component.scss'],
+  providers: [GatewaysBll, ViewGatewayBll]
+})
+export class ViewGatewayComponent extends BasePage implements OnInit {
+
+  id: string | null = null;
+
+  isLoading: boolean;
+
+  gateway: Gateway;
+
+  map: Map;
+
+  mapData: MapData;
+
+  hasMap: boolean = true;
+
+  notes: Note[] = [];
+
+  dataSourceNotes: MatTableDataSource<any>;
+
+  get gatewayData(): Gateway {
+    return this.gateway;
+  }
+
+  get allowed(): boolean {
+    return true;
+  }
+
+  innerDisplayedColumns = [
+    'note',
+    'ts',
+    'star'
+  ];
+
+  constructor(
+    public bll: ViewGatewayBll,
+    private route: ActivatedRoute,
+    private router: Router,
+    private dialog: MatDialog,
+    public gatewaysBll: GatewaysBll,
+    private mapService: MapService,
+    private datePipe: DatePipe
+  ) {
+    super(bll);
+  }
+
+  ngOnInit() {
+
+    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.gateway$.subscribe(res => {
+      if (res) {
+        this.gateway = res[0];
+      }
+    }));
+
+    this.addSubscription(this.bll.map$.subscribe(res => {
+      if (res && res.length > 0) {
+
+        this.hasMap = true;
+
+        this.mapData = res[0];
+
+        const id: string = 'gateway-map';
+        this.map = this.mapService.generateMap(this.mapData, id);
+
+        const layerInfoArray: any[] = [];
+
+        const layerInfo: any = {
+          data: {
+            LayerId: this.mapData.LayerId,
+            layerName: this.mapData.layerName,
+            layerType: this.mapData.layerType,
+            layerIcon: this.mapData.layerIcon,
+            layerLatLng: this.mapData.layerLatLng,
+            layerBounds: this.mapData.layerBounds
+          }
+        };
+
+        layerInfoArray.push(layerInfo);
+
+        const features = this.mapService.createFeatures(layerInfoArray);
+        this.map.getLayers().extend([features]);
+      }
+      else {
+        this.hasMap = false;
+      }
+    }));
+
+    this.addSubscription(this.bll.notes$.subscribe(res => {
+      this.dataSourceNotes = new MatTableDataSource(res);
+    }));
+
+    this.id = this.route.snapshot.paramMap.get('id');
+    this.bll.getGateway(this.id);
+  }
+
+  onSortChange(sort: Sort): void {
+    this.dataSourceNotes.data = this.dataSourceNotes.data.sort((a: any, b: any) => {
+      const direction = sort.direction;
+      if (sort.active == 'note' && direction) {
+        const x = a.note;
+        const y = b.note;
+        if (direction == 'desc') {
+          return x > y ? -1 : 1;
+        } else {
+          return x > y ? 1 : -1;
+        }
+      } else {
+        const x = a.ts;
+        const y = b.ts;
+        if (direction == 'desc') {
+          return x > y ? -1 : 1;
+        } else {
+          return x > y ? 1 : -1;
+        }
+      }
+    });
+  }
+
+  private openDialog(data: any): void {
+    const dialog = this.dialog.open(GatewayDialogComponent, {
+      data: data,
+      width: '520px',
+      disableClose: true
+    });
+    dialog.afterClosed()
+      .pipe(take(1))
+      .subscribe((result: GatewayVM) => {
+        if (!result) {
+          return;
+        }
+        this.bll.getNotes(data.gateway.GatewayId);
+      });
+  }
+
+  createNote(GatewayId: string) {
+    const data = { gateway: { GatewayId }, flow: 'create note' };
+    this.openDialog(data);
+  }
+
+  editNote(note: Note) {
+    const GatewayId = note.GatewayId;
+    const data = { gateway: { GatewayId }, note, flow: 'update note' };
+    this.openDialog(data);
+  }
+
+  deleteNote(note: Note): void {
+    const dialogId = 'delete-confirmation-dialog';
+    let dialogRef = this.dialog.getDialogById(dialogId);
+    if (dialogRef) {
+      return;
+    }
+    const data: any = {
+      title: 'Delete Note',
+      question: `Are you sure you want to delete note <strong>${note.note}<strong>?`,
+      message: 'Once it will be deleted it can not be restored.',
+      positiveButtonText: 'Delete',
+      negativeButtonText: 'Cancel'
+    };
+    dialogRef = this.dialog.open(DeleteConfirmationComponent, {
+      id: dialogId,
+      width: '520px',
+      data: data
+    });
+    dialogRef.afterClosed()
+      .pipe(take(1))
+      .subscribe(result => {
+        if (!result) {
+          return;
+        }
+        this.bll.deleteNote(note.id, note.GatewayId);
+      });
+  }
+
+  deleteGateway(gateway: Gateway, event?: any) {
+    const dialogId = 'delete-confirmation-dialog';
+    let dialogRef = this.dialog.getDialogById(dialogId);
+    if (dialogRef) {
+      return;
+    }
+    const data: any = {
+      title: 'Delete Gateway',
+      question: `Are you sure you want to delete gateway id <strong>${gateway.GatewayId}<strong>?`,
+      message: 'Once it is deleted it can not be restored',
+      positiveButtonText: 'Delete',
+      negativeButtonText: 'Cancel'
+    };
+
+    dialogRef = this.dialog.open(DeleteConfirmationComponent, {
+      id: dialogId,
+      width: '520px',
+      data: data
+    });
+
+    dialogRef.afterClosed()
+      .pipe(take(1))
+      .subscribe(result => {
+        if (!result) {
+          return;
+        }
+        this.gatewaysBll.deleteGateway(gateway, () => {
+          this.bll.toast.showSnackbar({ message: 'Deleted successfully', panelClass: 'success' });
+          this.router.navigate(['/gateways']);
+        });
+      });
+
+  }
+
+  getTimestamp(utcDateString: string | null | undefined): string | null {
+    if (!utcDateString) {
+      // Handle null or empty input
+      return '';
+    }
+
+    // Convert the non-ISO format string to ISO format
+    const isoDateString = utcDateString.replace(' ', 'T') + 'Z';
+
+    // Create a Date object from the ISO string
+    const utcDate = new Date(isoDateString);
+
+    // Check if the date is valid
+    if (isNaN(utcDate.getTime())) {
+      return '';
+    }
+
+    // Format the local date and time
+    const localDateString = this.datePipe.transform(utcDate, 'MMM d, yyyy, hh:mm a');
+
+    return localDateString;
+  }
+
+  resetSensor(id: string) {
+    this.bll.resetSensor(id);
+  }
+
+  reclaimSensor(id: string) {
+    this.bll.reclaimSensor(id);
+  }
+
+  onCancel() {
+    this.router.navigate(['/gateways']);
+  }
+
+  onUpdate(gatewayId: string) {
+    this.router.navigate(['/gateways/edit-gateway', gatewayId]);
+  }
+
+  signalLevelImage(signalVal: string): string | undefined {
+    let level = Number(signalVal ?? 0);
+    if (level <= 100 && level > 75) {
+      return 'signal_full.png';
+    } else if (level <= 75 && level > 50) {
+      return 'signal_3.png';
+    } else if (level <= 50 && level > 25) {
+      return 'signal_2.png';
+    } else if (level <= 25 && level > 0) {
+      return 'signal_1.png';
+    } else if (level == 0) {
+      return 'signal_none.png';
+    }
+    return undefined;
+  }
+
+}

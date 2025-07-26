@@ -1,0 +1,66 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+  <form [formGroup]="form">
+    <div class="flex flex-row space-x-4">
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Notification Description</p>
+        <div class="relative rounded-md shadow-sm">
+          <input autocomplete="off" id="focusField" type="text" formControlName="description" autoFocus
+            placeholder="Write Description..."
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Notification Interval (min)</p>
+        <div class="relative rounded-md shadow-sm">
+          <input autocomplete="off" type="text" numberInput formControlName="interval"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+    <div class="field field-full mb-[8px]">
+      <p class="text-gray-800 font-medium text-sm py-1">Users (comma separated emails) *</p>
+      <input formControlName="emails" type="text"
+      class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">  
+      <ng-container *ngIf="form.controls.emails.invalid  && (form.controls.emails.touched || form.controls.emails.dirty)">
+        <mat-error class="py-1">
+          * User(s) should be comma separated list of valid emails.
+        </mat-error>
+      </ng-container>
+    </div>
+  </form>
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

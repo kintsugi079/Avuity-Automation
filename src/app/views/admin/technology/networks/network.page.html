@@ -1,0 +1,119 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Networks
+    </ion-label>
+    <span class="flex-grow"></span>
+  </div>
+  <ion-progress-bar *ngIf="isLoading" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+
+      <div class="flex space-x-2 items-center pb-4">
+        <span class="flex-grow"></span>
+        <button mat-flat-button color="primary" (click)="createNetwork()">
+          Create Network
+        </button>
+      </div>
+
+      <section class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)">
+
+          <ng-container matColumnDef="NetworkId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Network Id </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container
+                *ngTemplateOutlet="cellText; context: {value: a.NetworkId, filter: nameFilter}"></ng-container>
+            </td>
+            <td mat-cell *matCellDef="let a"> {{a.NetworkId}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="networkName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Network Name </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container
+                *ngTemplateOutlet="cellText; context: {value: a.networkName, filter: nameFilter}"></ng-container>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="floorName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Floor </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container
+                *ngTemplateOutlet="cellText; context: {value: a.floorName, filter: nameFilter}"></ng-container>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let a">
+
+              <button mat-icon-button color="primary" class="small-icon-button" (click)="viewNetwork(a, $event)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <button mat-icon-button color="primary" class="small-icon-button" (click)="editNetwork(a, $event)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteNetwork(a, $event)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="search-NetworkId" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="idFilter" placeholder="Search by Network ID"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="search-networkName">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="nameFilter" placeholder="Search by Network Name"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="search-Floor" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="floorFilter" placeholder="Search by Floor"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="search-actions" sticky>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="searchColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <span class="flex-grow"></span>
+        <pager [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+          (page)="handlePageEvent($event)">
+        </pager>
+
+      </section>
+    </div>
+  </div>
+</ion-content>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

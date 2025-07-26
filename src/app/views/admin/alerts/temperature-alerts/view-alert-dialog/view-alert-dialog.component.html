@@ -1,0 +1,128 @@
+<h1 mat-dialog-title>Temperature Alert - {{title}}</h1>
+
+<mat-dialog-content>
+  <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner>
+  <div *ngIf="!isLoading" class="flex flex-col bg-white p-4 rounded-md border-2 border-[#EDEDED]">
+    <div class="flex flex-row space-x-2">
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Title of Alert</p>
+        <div class="relative rounded-md shadow-sm">
+          <input disabled type="text" [value]="title"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Ideal Temperature ({{tempUnit}})</p>
+        <div class="relative rounded-md shadow-sm">
+          <input disabled type="text" [value]="idealTemp"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+            <div class="vl"></div>
+            <span class="text-gray-500 sm:text-sm">{{tempUnit}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Temperature Change ({{tempUnit}})</p>
+        <div class="relative rounded-md shadow-sm">
+          <input disabled type="text" [value]="tempChange"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+            <div class="vl"></div>
+            <span class="text-gray-500 sm:text-sm">{{tempUnit}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-row mt-2 space-x-2">
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+        <div class="relative rounded-md shadow-sm">
+          <input disabled type="text" [value]="location"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+        <div class="relative rounded-md shadow-sm">
+          <input disabled type="text" [value]="building"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Floor(s)</p>
+        <div class="relative rounded-md shadow-sm">
+          <input disabled type="text" [value]="floors"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-row mt-2 space-x-2">
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Start Time</p>
+        <div class="relative rounded-md shadow-sm">
+          <input disabled type="text" [value]="startTime"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">End Time</p>
+        <div class="relative rounded-md shadow-sm">
+          <input disabled type="text" [value]="endTime"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+        <div class="flex flex-row text-center justify-start h-8 pt-[4px] gap-x-0.5">
+          <button disabled *ngFor="let day of bll.weekdayList" [ngStyle]="getToggleButtonStyle(day)"
+            class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+            <span class="text-gray-700 font-normal text-center text-sm">{{day.label}}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <div *ngIf="selectedAreaCount" class="el-badge">
+        <span class="text-gray-800 font-medium text-sm py-1">Selected Areas</span>
+        <sup class="el-badge__content is-fixed">{{selectedAreaCount}}</sup>
+      </div>
+
+      <section *ngIf="selectedAreaCount" class="area-table mt-2">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z1 w-full">
+
+          <!-- Floor Column -->
+          <ng-container matColumnDef="floor">
+            <th mat-header-cell *matHeaderCellDef> Floor </th>
+            <td mat-cell *matCellDef="let area"> {{getFloorName(area.FloorId)}} </td>
+          </ng-container>
+
+          <!-- Area Column -->
+          <ng-container matColumnDef="area">
+            <th mat-header-cell *matHeaderCellDef> Area </th>
+            <td mat-cell *matCellDef="let area"> {{area.areaName}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </section>
+
+    </div>
+
+    <div class="mt-4">
+      <p class="text-gray-800 font-medium text-sm py-1">Email Recipients</p>
+      <div class="relative rounded-md shadow-sm">
+        <input disabled type="text" [value]="emails" autocomplete="off" placeholder="Enter comma separated emails"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-flat-button color="primary" mat-dialog-close cdkFocusInitial>OK</button>
+</mat-dialog-actions>

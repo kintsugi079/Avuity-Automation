@@ -1,0 +1,880 @@
+<div *ngIf="isMobileDevice" class="bg-primary-background w-full h-full">
+  <ion-header>
+    <!-- HEADER -->
+
+    <div class="h-56 bg-primary px-4" [ngStyle]="{'padding-block': (alertCount != '0') ? '20px' : '48px'}">
+      <div class="flex items-center justify-between text-white" *ngIf="!(isLoading$ | async) && recentBookings">
+        <div class="flex flex-col">
+          <span class="text-lg">{{'Home.header.message.pt1' | translate}} <strong>{{(userName$|async)}}</strong></span>
+          <span class="text-sm">{{'Home.header.message.pt2' | translate}}
+            <strong>{{recentBookings?.length}} {{'Home.header.message.pt3' | translate}}</strong>
+          </span>
+        </div>
+        <div class="flex gap-x-3 items-center">
+          <div [ngStyle]="{'margin-bottom': (alertCount != '0') ? '21px' : ''}" id="alertDiv" (click)="openAlerts()">
+            <ion-badge color="danger" class="-my-3 mx-2" *ngIf="alertCount != '0'">
+              {{alertCount}}
+            </ion-badge>
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M16.0279 6.94397C16.0279 3.66121 13.3667 1 10.0839 1C6.80116 1 4.13995 3.66121 4.13995 6.94397C4.13995 13.8786 1.16797 15.8599 1.16797 15.8599H18.9999C18.9999 15.8599 16.0279 13.8786 16.0279 6.94397"
+                stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M13.1201 18.8105C12.5022 20.0436 11.3637 20.8026 10.1321 20.8026C8.90048 20.8026 7.76203 20.0436 7.14404 18.8105"
+                stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div *ngIf="isScanSpace" (click)="scan()">
+            <svg width="22" height="24" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M7.5 4.5V7.5H4.5V4.5H7.5ZM9 3H3V9H9V3ZM7.5 12.5V15.5H4.5V12.5H7.5ZM9 11H3V17H9V11ZM15.5 4.5V7.5H12.5V4.5H15.5ZM17 3H11V9H17V3ZM11 11H12.5V12.5H11V11ZM12.5 12.5H14V14H12.5V12.5ZM14 11H15.5V12.5H14V11ZM11 14H12.5V15.5H11V14ZM12.5 15.5H14V17H12.5V15.5ZM14 14H15.5V15.5H14V14ZM15.5 12.5H17V14H15.5V12.5ZM15.5 15.5H17V17H15.5V15.5ZM20 5H18V2H15V0H20V5ZM20 20V15H18V18H15V20H20ZM0 20H5V18H2V15H0V20ZM0 0V5H2V2H5V0H0Z"
+                fill="white" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4">
+        <div *ngIf="!(isLoading$ | async)">
+          <ion-segment class="custom-segment w-fit" [(ngModel)]="selectedSegment">
+            <ion-segment-button value="bookings" class="w-fit p-1">
+              <ion-label class="{{selectedSegment === 'bookings' ? 'text-primary' : 'text-white'}}">
+                {{'Home.header.card.bookings' | translate}}
+              </ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="favorites" class="w-fit p-1">
+              <ion-label class="{{selectedSegment === 'favorites' ? 'text-primary' : 'text-white'}}">
+                {{'Home.header.card.favorites' | translate}}
+              </ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </div>
+        <div *ngIf="(isLoading$ | async)">
+          <div class="flex justify-start gap-x-2">
+            <ion-spinner name="crescent" type="indeterminate" color="light"></ion-spinner>
+            <span class="text-sm text-white">{{'General.fetching-records' | translate}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDER -->
+    <div class="relative -top-[4.2rem]">
+      <!-- BOOKINGS -->
+      <div class="overflow-x-auto pb-4"
+        *ngIf="!(isLoading$ | async) && recentBookings && selectedSegment === 'bookings'">
+        <div class="flex gap-2 px-4" *ngIf="recentBookings?.length">
+          <div *ngFor="let b of recentBookings" class="min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
+            <div class="flex justify-between">
+              <div class="flex items-center gap-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="text-xs text-gray-600">
+                  {{dmts.translateMonth(b.startDateTime | date:'MMM')}} {{ b.startDateTime | date: 'dd, YYYY'}} ({{
+                  dmts.translateDay(b.startDateTime | date:'EEE')}})
+                </span>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-col">
+              <div class="flex flex-row items-center justify-between">
+                <span class="text-gray-700">{{b.areaName}}</span>
+                <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon>
+              </div>
+              <div class="flex gap-2">
+                <span class="text-sm text-gray-500">
+                  {{ $any(b).buildingName }}, {{ $any(b).floorName }}
+                </span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="flex items-center gap-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-gray-600 font-semibold text-sm">
+                  {{b.startDateTime | date: 'hh:mm a'}} - {{b.endDateTime | date: 'hh:mm a'}}
+                </span>
+              </div>
+              <div class="flex items-center text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-xs" (click)="navigateToMapFromBookings(b)">{{'General.view'|translate}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-2 px-4" *ngIf="!recentBookings?.length">
+          <div class="h-24 rounded-xl bg-white py-2 px-4 shadow-lg">
+            <div class="flex flex-col items-center justify-center h-full">
+              <span class="text-gray-500 text-xs font-bold">
+                {{'Home.messages.no-recent-found'|translate}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- BOOKINGS -->
+
+      <!-- FAVORITES -->
+      <div class="overflow-x-auto pb-4" *ngIf="!(isLoading$ | async) && selectedSegment === 'favorites'">
+        <div class="flex gap-2 px-4" *ngIf="(home$ | async).favorites.length > 0">
+          <div *ngFor="let f of favorites" class=" min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
+
+            <div class="mt-2 grid">
+              <div class="flex justify-between">
+                <span class="text-gray-700 font-medium">{{ $any(f).areaName }}</span>
+                <ion-icon src="./../../../assets/icon/svg/heart.svg" class="h-6 w-6 text-primary"
+                  (click)="removeFavorite(f.AreaId)"></ion-icon>
+              </div>
+
+              <div class="flex">
+                <span class="text-xs text-gray-700 pb-1">
+                  {{ $any(f).buildingName }}, {{ $any(f).floorName }}</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-row items-center justify-between">
+              <div class="flex items-center justify-start">
+                <button (click)="reserveFavorite(f)" size="small"
+                  class="bg-primary rounded-md text-sm font-normal text-white p-1">
+                  {{'General-admission.buttons.book-now'|translate}}
+                </button>
+              </div>
+              <div class="flex items-center text-primary justify-end">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-xs" (click)="navigateToMapFromFavorites(f)">
+                  {{'General.view'|translate}}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 px-4" *ngIf="(home$ | async).favorites.length < 1">
+          <div class="h-24 rounded-xl bg-white py-2 px-4 shadow-lg">
+            <div class="flex flex-col items-center justify-center h-full">
+              <span class="text-gray-500 text-xs font-bold">
+                {{'Home.messages.no-favorite-found'|translate}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- FAVORITES -->
+    </div>
+    <!-- SLIDER -->
+
+    <!-- HEADER -->
+  </ion-header>
+
+  <!-- CONTENT -->
+  <ion-content class="-translate-y-20 ">
+    <div *ngIf="!(isLoading$ | async)">
+      <div class="bg-primary-background pb-80">
+        <div class="p-4 ">
+          <div class="mt-2" *ngFor="let date of (datesList$ | async)">
+            <!--date-->
+            <span class="text-sm text-gray-700 font-semibold">
+              {{dmts.translateMonth(date | date:'MMM')}} {{ date | date: 'dd, YYYY'}} ({{ dmts.translateDay(date |
+              date:'EEE')}})
+            </span>
+            <!--date-->
+
+            <!--My Bookings card-->
+            <div *ngFor="let booking of (allBookings$|async)">
+              <div *ngIf="(booking.startDateTime | date: 'YYYY-MM-dd') === date">
+                <div class="bg-white shadow-sm rounded-xl p-4 mt-4" (click)="bookingInfo(booking)">
+                  <div class="flex flex-row items-center justify-between">
+                    <span class="text-gray-700 font-normal px-2">
+                      <strong>{{$any(booking).areaName}}</strong>
+                    </span>
+                    <mat-icon *ngIf="booking.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon>
+                  </div>
+
+                  <div class="flex">
+                    <ion-chip class="bg-primary-background-light rounded-md">
+                      <ion-icon class="text-primary" src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
+                      <ion-label class="text-primary">{{$any(booking).buildingName}}</ion-label>
+                    </ion-chip>
+                    <ion-chip class="bg-primary-background-light rounded-md">
+                      <ion-icon class="text-primary" src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+                      <ion-label class="text-primary">{{$any(booking).floorName}}</ion-label>
+                    </ion-chip>
+                  </div>
+
+                  <div class="flex items-center m-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none"
+                      viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="pl-1 text-gray-600 font-semibold text-sm">
+                      {{$any(booking).startDateTime | date: 'hh:mm a'}} -
+                      {{$any(booking).endDateTime | date: 'hh:mm a'}}
+                    </span>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <!--My Bookings card-->
+            <!-- General Admissions card-->
+            <div>
+              <div *ngFor="let g of (generalAdmissions$|async)">
+                <div *ngIf="g.date === date">
+                  <div class="bg-white shadow-sm rounded-xl p-4 mt-4" (click)="bookingInfo(g)">
+                    <div class="flex flex-row items-center justify-between">
+                      <span class="text-gray-700 font-normal px-2">
+                        <strong>{{g.floorName}}</strong>
+                      </span>
+                      <mat-icon *ngIf="g.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon>
+                    </div>
+                    <div class="mt-2 gap-x-2">
+                      <div class="flex items-center justify-between">
+                        <div class="grid pl-2">
+                          <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg> -->
+                          <span class="text-xs text-gray-700 pb-1">
+                            {{'General.general-admission'|translate}}
+                          </span>
+                          <div class="-ml-2 flex">
+                            <ion-chip class="bg-primary-background-light rounded-md">
+                              <ion-icon class="text-primary"
+                                src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
+                              <ion-label class="text-primary">{{g.buildingName}}</ion-label>
+                            </ion-chip>
+                            <ion-chip class="bg-primary-background-light rounded-md">
+                              <ion-icon class="text-primary"
+                                src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+                              <ion-label class="text-primary">{{g.floorName}}</ion-label>
+                            </ion-chip>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--General Admission card-->
+
+            <!--Feed cards-->
+
+            <div *ngFor="let feed of (communityFeed$|async).feed|keyvalue">
+              <div *ngIf="feed.key==date">
+                <!--Individuals-->
+                <div *ngFor="let groupId of $any(feed.value)|keyvalue">
+                  <div *ngIf="groupId.key === 'no_group'">
+                    <div *ngFor="let i of groupId.value|keyvalue">
+                      <div class="bg-white shadow-sm rounded-xl p-4 mt-4">
+                        <div class="flex flex-row items-center">
+                          <ion-avatar
+                            class="flex justify-center items-center bg-gray-300 h-8 w-8 font-semibold mr-2 ml-0 self-center text-white"
+                            slot="start" *ngIf="$any(i).value.picture == null">
+                            {{ $any(i).value.firstName[0] + $any(i).value.lastName[0] |
+                            uppercase }}
+                          </ion-avatar>
+                          <ion-avatar slot="start" *ngIf="$any(i).value.picture != null">
+                            <img class="h-10 w-10 self-center" [src]="baseUrl + $any(i).value['picture']" />
+                          </ion-avatar>
+                          <span class="text-gray-700 font-normal px-2">{{$any(i).value['firstName']}}
+                            {{$any(i).value['lastName']}}</span>
+                        </div>
+                        <span *ngIf="!$any(i).value.AreaId" class="font-normal text-xs text-gray-600">
+                          {{'General.general-admission'|translate}}
+                        </span>
+                        <div class="flex flex-row justify-between items-center">
+                          <div class="w-3/5">
+                            <ion-chip class="bg-primary-background-light rounded-md">
+                              <ion-icon class="text-primary"
+                                src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
+                              <ion-label class="text-primary">{{$any(i).value['buildingName']}}</ion-label>
+                            </ion-chip>
+                            <ion-chip class="bg-primary-background-light rounded-md">
+                              <ion-icon class="text-primary"
+                                src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+                              <ion-label class="text-primary">{{$any(i).value['floorName']}}</ion-label>
+                            </ion-chip>
+                          </div>
+                          <div *ngIf="!$any(i).value.AreaId" class="flex items-end">
+                            <button type="button"
+                              class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary"
+                              (click)="navigateToMap(feed.key,$any(i).value)">
+                              {{'General.reserve-slot'|translate}}
+                            </button>
+                          </div>
+                        </div>
+                        <div *ngIf="$any(i).value.AreaId" class="mt-2 gap-x-2">
+                          <div class="flex flex-row justify-between">
+
+                            <div class="flex items-center text-gray-600 m-2 w-3/5">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12
+                                  8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                              </svg>
+                              <span class="text-gray-600 font-semibold text-sm ml-1">
+                                {{$any(i).value.StartTs | date: 'hh:mm a'}} - {{$any(i).value.EndTs | date: 'hh:mm a'}}
+                              </span>
+                            </div>
+                            <div class="flex items-end">
+                              <button type="button"
+                                class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary"
+                                (click)="navigateToMap(feed.key,$any(i).value)">
+                                {{'General.reserve-slot'|translate}}
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--Individuals-->
+
+                  <!--Groups-->
+                  <div *ngIf="groupId.key !== 'no_group'">
+                    <div *ngFor="let g of (communityGroups$ | async)|keyvalue">
+                      <div *ngIf="groupId.key === g.value['GroupId']">
+                        <div class="bg-white shadow-sm rounded-xl p-4 mt-4">
+                          <div class="flex">
+                            <span class="text-gray-700 font-semibold text-lg">{{g.value['GroupName']}}</span>
+                          </div>
+                          <div *ngFor="let d of (uniqueFeed$|async) | keyvalue" class="flex">
+                            <div *ngIf="d.key===date" class="flex">
+                              <div *ngFor="let gid of d.value|keyvalue" class="flex">
+                                <div *ngIf="gid.key== groupId.key" class="flex">
+                                  <div>
+                                    <p class="text-sm text-gray-500 mb-1">
+                                      {{gid.value.length}} {{'Home.feed.group-description.pt1'|translate}}
+                                      {{g.value['totalMembers']}} {{'Home.feed.group-description.pt2'|translate}}
+                                      {{g.value['GroupName']}} {{'Home.feed.group-description.pt3'|translate}}
+                                    </p>
+                                    <div class="flex ml-5 items-center">
+                                      <div class="flex mb-0"
+                                        *ngFor="let p of (gid.value|keyvalue) | slice:0:5; let i=index">
+                                        <ion-avatar
+                                          class="flex justify-center items-center bg-gray-300 h-9 w-9 self-center -ml-5 text-white"
+                                          slot="start" *ngIf="$any(p).value.picture == null">
+                                          {{ $any(p).value.firstName[0] +
+                                          $any(p).value.lastName[0] | uppercase }}
+                                        </ion-avatar>
+                                        <ion-avatar class="mt-3 -ml-5" slot="start"
+                                          *ngIf="$any(p).value.picture != null">
+                                          <img class="h-9 w-9 self-center" [src]="baseUrl + $any(p).value['picture']" />
+                                        </ion-avatar>
+                                      </div>
+                                      <a *ngIf="gid.value.length>5" class="text-gray-700 text-sm font-normal underline">
+                                        +{{ gid.value.length - 5 }} {{'General.members'|translate}}</a>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="mt-2 gap-x-2"
+                            *ngFor="let location of (groupId.value|keyvalue) | slice:0:1; let i=index">
+                            <div class="flex flex-row justify-between">
+                              <div class=" w-3/5">
+                                <ion-chip class="bg-primary-background-light rounded-md">
+                                  <ion-icon class="text-primary"
+                                    src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
+                                  <ion-label class="text-primary">{{location.value['buildingName']}}</ion-label>
+                                </ion-chip>
+                                <ion-chip class="bg-primary-background-light rounded-md">
+                                  <ion-icon class="text-primary"
+                                    src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+                                  <ion-label class="text-primary">{{location.value['floorName']}}</ion-label>
+                                </ion-chip>
+                              </div>
+                              <div class="flex items-end">
+                                <button type="button" (click)="viewMembers(groupId.value)"
+                                  class="inline-flex items-end px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary">
+                                  {{'Home.feed.buttons.view-members'|translate}}
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--Groups-->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ion-content>
+
+  <!-- CONTENT -->
+
+  <!-- LOADER CONTENT -->
+
+  <div class="-mt-20 p-4" *ngIf="(isLoading$ | async)">
+    <div *ngFor="let l of [1,2,3,4,5]" class="bg-white shadow-sm rounded-xl p-4 mt-4">
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+    </div>
+  </div>
+
+  <!-- LOADER CONTENT -->
+</div>
+
+<ng-container *ngIf="!isMobileDevice">
+  <ion-progress-bar *ngIf="((isLoading$ | async) || (isFavoritesLoading$ | async))"
+    type="indeterminate"></ion-progress-bar>
+
+  <div *ngIf="(isLoading$ | async) === false"
+    class="bg-primary-background h-full w-full p-4 flex flex-col gap-y-4 overflow-y-scroll">
+    <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
+    <div class="rounded-xl bg-white p-4 shadow">
+      <div class="flex w-full items-center justify-between">
+        <span class="text-base font-semibold text-gray-700">Recently Visited</span>
+        <div *ngIf="floor" class="flex gap-x-4">
+          <div>
+            <span class="text-sm text-gray-700">Location: </span>
+            <span class="text-sm text-gray-400">{{location.locationName}}</span>
+          </div>
+          <div>
+            <span class="text-sm text-gray-700">Building: </span>
+            <span class="text-sm text-gray-400">{{building.buildingName}}</span>
+          </div>
+          <div>
+            <span class="text-sm text-gray-700">Floor: </span>
+            <span class="text-sm text-gray-400">{{floor.floorName}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!floor" class="mt-4 flex h-80 w-full items-center justify-center bg-gray-400">
+        NO RECENTLY VISITED FLOOR
+      </div>
+      <div id="home-map-container" class="{{floor ? 'mt-4 flex h-80 w-full' : 'h-0 w-0'}}">
+      </div>
+      <button matTooltip="Refresh Map" *ngIf="floor" (click)="updateMap()"
+        class="float-right w-8 h-8 mb-3 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl bg-primary">
+        <ion-icon class='text-[16px]' src="./../../../assets/icon/svg/refresh-outline.svg"></ion-icon>
+      </button>
+
+      <div class="mt-4 flex w-full justify-end gap-x-6">
+        <div class="flex gap-x-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="1">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-sm font-normal text-gray-400">
+            {{start | date: 'MMM d, y'}}
+          </span>
+        </div>
+      </div>
+    </div>
+    <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
+
+    <div class="flex h-3/4 w-full gap-x-4">
+      <div class="bg-white rounded-xl p-4 shadow w-full h-full overflow-hidden">
+        <div class="flex justify-between">
+          <div>
+            <span class="text-sm font-semibold text-gray-700 self-center mr-2">Bookings</span>
+          </div>
+
+          <!--tabs-->
+
+          <div>
+            <ion-segment [(ngModel)]="selectedSegmentWeb" mode="ios">
+              <ion-segment-button value="all">
+                <ion-label> All </ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="upcomingBookings">
+                <ion-label> Bookings </ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="generalAdmissions">
+                <ion-label> GA </ion-label>
+              </ion-segment-button>
+            </ion-segment>
+          </div>
+
+          <!--tabs-->
+        </div>
+        <!-- no data found container -->
+        <div class="text-gray-400 text-center items-center translate-y-32"
+          *ngIf="!(isLoading$ | async) && ((home$ | async).generalAdmissions.length<1 && selectedSegmentWeb === 'generalAdmissions') || ((home$ | async).data.length<1 && selectedSegmentWeb === 'upcomingBookings') || ((home$ | async).data.length<1 && (home$ | async).generalAdmissions.length<1 && selectedSegmentWeb === 'all' )">
+          <ion-icon class="text-gray-400 text-3xl"
+            src="./../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+          <div>
+            <ion-label class="text-sm w-full"> No Bookings Found </ion-label>
+          </div>
+        </div>
+
+        <!-- no data found container -->
+        <div class="h-full w-full overflow-auto pb-10">
+          <!--card-->
+          <div *ngIf="!(isLoading$ | async)">
+            <!-- Upcoming Bookings -->
+            <div *ngIf="selectedSegmentWeb === 'upcomingBookings' || selectedSegmentWeb === 'all'">
+              <div *ngIf="selectedSegmentWeb === 'all' && (home$ | async).data.length>0 "
+                class="m-2 text-gray-700 text-xs font-semibold">
+                Upcoming Bookings
+              </div>
+              <div *ngFor="let b of (home$ | async).data"
+                class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
+                <div class="flex justify-between">
+                  <div class="mt-2 flex items-center gap-x-2">
+                    <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M13.0625 6.45996H5.9375C5.60958 6.45996 5.34375 6.72579 5.34375 7.05371C5.34375 7.38163 5.60958 7.64746 5.9375 7.64746H13.0625C13.3904 7.64746 13.6562 7.38163 13.6562 7.05371C13.6562 6.72579 13.3904 6.45996 13.0625 6.45996Z"
+                        fill="#AEB5C2" />
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M13.3713 2.82633H13.4584C15.6445 2.82633 17.4167 4.59854 17.4167 6.78467V13.9097C17.4167 16.0958 15.6445 17.868 13.4584 17.868H5.54171C4.49189 17.868 3.48507 17.451 2.74274 16.7086C2.00041 15.9663 1.58337 14.9595 1.58337 13.9097V6.78467C1.58337 4.59854 3.35558 2.82633 5.54171 2.82633H5.61296V2.77091V1.3855C5.61296 1.05758 5.87879 0.791748 6.20671 0.791748C6.53463 0.791748 6.80046 1.05758 6.80046 1.3855V2.77091V2.82633H12.1838V2.77091V1.3855C12.1838 1.05758 12.4496 0.791748 12.7775 0.791748C13.1055 0.791748 13.3713 1.05758 13.3713 1.3855V2.77091V2.82633ZM13.4584 16.6805C14.9887 16.6805 16.2292 15.44 16.2292 13.9097V6.78466C16.2292 5.25438 14.9887 4.01383 13.4584 4.01383H5.54171C4.01142 4.01383 2.77087 5.25438 2.77087 6.78466V13.9097C2.77087 15.44 4.01142 16.6805 5.54171 16.6805H13.4584Z"
+                        fill="#AEB5C2" />
+                    </svg>
+
+                    <a class="text-gray-500 text-sm font-normal">
+                      {{b.startDateTime | date: 'MMM d, y'}}
+                    </a>
+                  </div>
+                </div>
+                <div class="mt-1 flex flex-col cursor-pointer" (click)="bookingInfo(b)">
+                  <div class="flex flex-row items-center justify-between">
+                    <span class="text-gray-600 font-semibold">
+                      {{b.areaName}}
+                    </span>
+                    <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in icon-32">check_circle</mat-icon>
+                  </div>
+                  <div class="cursor-pointer -ml-1">
+                    <ion-chip class="bg-primary-background-light rounded-md">
+                      <ion-icon class="text-primary" src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
+                      <ion-label class="text-primary">{{$any(b).buildingName}}</ion-label>
+                    </ion-chip>
+                    <ion-chip class="bg-primary-background-light rounded-md">
+                      <ion-icon class="text-primary" src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+                      <ion-label class="text-primary">{{$any(b).floorName}}</ion-label>
+                    </ion-chip>
+                  </div>
+                </div>
+                <div class="flex justify-between place-items-end mt-1 ml-1">
+                  <div class="flex mt-1 items-center gap-x-2 text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12
+                      8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-gray-600 font-semibold text-sm">
+                      {{b.startDateTime | date: 'hh:mm a'}} - {{b.endDateTime | date: 'hh:mm a'}}
+                    </span>
+                  </div>
+
+                  <div class="flex items-center text-primary gap-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="1">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827
+                        0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span class="text-xs font-normal self-center cursor-pointer" (click)="navigateToMapFromBookings(b)">
+                      View Map
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Upcoming Bookings -->
+
+            <!-- General Admissions -->
+
+            <div *ngIf="(selectedSegmentWeb === 'generalAdmissions' || selectedSegmentWeb === 'all')">
+              <div *ngIf="selectedSegmentWeb === 'all' && (home$ | async).generalAdmissions.length>0"
+                class="m-2 text-gray-700 text-xs font-semibold">
+                General Admissions
+              </div>
+              <div *ngFor="let g of (home$ | async).generalAdmissions"
+                class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
+                <div class="flex justify-between">
+                  <div class="mt-2 flex items-center gap-x-2">
+                    <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M13.0625 6.45996H5.9375C5.60958 6.45996 5.34375 6.72579 5.34375 7.05371C5.34375 7.38163 5.60958 7.64746 5.9375 7.64746H13.0625C13.3904 7.64746 13.6562 7.38163 13.6562 7.05371C13.6562 6.72579 13.3904 6.45996 13.0625 6.45996Z"
+                        fill="#AEB5C2" />
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M13.3713 2.82633H13.4584C15.6445 2.82633 17.4167 4.59854 17.4167 6.78467V13.9097C17.4167 16.0958 15.6445 17.868 13.4584 17.868H5.54171C4.49189 17.868 3.48507 17.451 2.74274 16.7086C2.00041 15.9663 1.58337 14.9595 1.58337 13.9097V6.78467C1.58337 4.59854 3.35558 2.82633 5.54171 2.82633H5.61296V2.77091V1.3855C5.61296 1.05758 5.87879 0.791748 6.20671 0.791748C6.53463 0.791748 6.80046 1.05758 6.80046 1.3855V2.77091V2.82633H12.1838V2.77091V1.3855C12.1838 1.05758 12.4496 0.791748 12.7775 0.791748C13.1055 0.791748 13.3713 1.05758 13.3713 1.3855V2.77091V2.82633ZM13.4584 16.6805C14.9887 16.6805 16.2292 15.44 16.2292 13.9097V6.78466C16.2292 5.25438 14.9887 4.01383 13.4584 4.01383H5.54171C4.01142 4.01383 2.77087 5.25438 2.77087 6.78466V13.9097C2.77087 15.44 4.01142 16.6805 5.54171 16.6805H13.4584Z"
+                        fill="#AEB5C2" />
+                    </svg>
+
+                    <a class="text-gray-500 text-sm font-normal">{{g.date | date: 'MMM d, y'}}</a>
+
+                  </div>
+                </div>
+                <div class="mt-2 ml-0.5 flex flex-row justify-between cursor-pointer" (click)="bookingInfo(g)">
+                  <span class="text-gray-600 font-semibold">
+                    {{g.floorName}}
+                  </span>
+                  <mat-icon *ngIf="g.checkinStatus == 'true'" class="checked-in icon-32">check_circle</mat-icon>
+                </div>
+                <div class="flex flex-row justify-between items-center -ml-1">
+                  <div>
+                    <ion-chip class="bg-primary-background-light rounded-md">
+                      <ion-icon class="text-primary" src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
+                      <ion-label class="text-primary">{{g.buildingName }}</ion-label>
+                    </ion-chip>
+                    <ion-chip class="bg-primary-background-light rounded-md">
+                      <ion-icon class="text-primary" src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+                      <ion-label class="text-primary">{{g.floorName }}</ion-label>
+                    </ion-chip>
+                  </div>
+                  <!-- <div class="mt-2 cursor-pointer " (click)="bookingInfo(g)">
+                  <span class="text-gray-600 font-normal text-sm ">
+                    {{g.buildingName}}, {{g.floorName}}
+                  </span>
+                </div> -->
+                  <div class="flex justify-end pt-2">
+                    <div class="flex items-center text-primary gap-x-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827
+                        0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      <span class="text-xs font-normal self-center cursor-pointer"
+                        (click)="navigateToMapfromViewMap(g)">View Map</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- general admissions -->
+          </div>
+
+          <!--card-->
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 shadow w-full h-full overflow-hidden">
+        <div class="flex justify-between">
+          <div>
+            <span class="text-sm font-semibold text-gray-700 mr-2">Community</span>
+          </div>
+        </div>
+        <!-- no data found container -->
+        <div class="text-gray-400 text-center items-center translate-y-32 h-72"
+          *ngIf="(communityFeed$ | async).feed.length<1">
+          <ion-icon class="text-gray-400 text-3xl"
+            src="./../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+          <div>
+            <ion-label class="text-sm"> No Bookings Found </ion-label>
+          </div>
+        </div>
+        <!-- no data found container -->
+        <div class="h-full w-full overflow-auto pb-10">
+          <!--card-->
+          <div *ngFor="let feeditem of (communityFeed$ | async).feed | keyvalue">
+            <div *ngFor="let item of $any(feeditem.value) | keyvalue">
+              <div *ngIf="$any(item).key !== 'no_group'"
+                class="mt-4 rounded-md bg-white p-4 shadow-sm border-2 border-gray-100">
+                <div class="flex flex-row gap-x-2">
+                  <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M13.0625 6.45996H5.9375C5.60958 6.45996 5.34375 6.72579 5.34375 7.05371C5.34375 7.38163 5.60958 7.64746 5.9375 7.64746H13.0625C13.3904 7.64746 13.6562 7.38163 13.6562 7.05371C13.6562 6.72579 13.3904 6.45996 13.0625 6.45996Z"
+                      fill="#AEB5C2" />
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M13.3713 2.82633H13.4584C15.6445 2.82633 17.4167 4.59854 17.4167 6.78467V13.9097C17.4167 16.0958 15.6445 17.868 13.4584 17.868H5.54171C4.49189 17.868 3.48507 17.451 2.74274 16.7086C2.00041 15.9663 1.58337 14.9595 1.58337 13.9097V6.78467C1.58337 4.59854 3.35558 2.82633 5.54171 2.82633H5.61296V2.77091V1.3855C5.61296 1.05758 5.87879 0.791748 6.20671 0.791748C6.53463 0.791748 6.80046 1.05758 6.80046 1.3855V2.77091V2.82633H12.1838V2.77091V1.3855C12.1838 1.05758 12.4496 0.791748 12.7775 0.791748C13.1055 0.791748 13.3713 1.05758 13.3713 1.3855V2.77091V2.82633ZM13.4584 16.6805C14.9887 16.6805 16.2292 15.44 16.2292 13.9097V6.78466C16.2292 5.25438 14.9887 4.01383 13.4584 4.01383H5.54171C4.01142 4.01383 2.77087 5.25438 2.77087 6.78466V13.9097C2.77087 15.44 4.01142 16.6805 5.54171 16.6805H13.4584Z"
+                      fill="#AEB5C2" />
+                  </svg>
+                  <span class="text-gray-500 font-normal text-sm">
+                    {{feeditem.key | date: 'MMM d, y'}}
+                  </span>
+                </div>
+                <div *ngFor="let g of (communityGroups$ | async)|keyvalue">
+                  <div *ngIf="item.key === g.value['GroupId']">
+                    <div class="bg-white rounded-xl mt-1">
+                      <span class="text-gray-700 font-semibold text-lg">
+                        {{g.value['GroupName']}}
+                      </span>
+                      <div *ngFor="let d of (uniqueFeed$|async) | keyvalue" class="flex">
+                        <div *ngIf="d.key===feeditem.key" class="flex">
+                          <div *ngFor="let gid of d.value|keyvalue" class="flex">
+                            <div *ngIf="gid.key== item.key" class="flex">
+                              <div>
+                                <div class="flex ml-5 items-center">
+                                  <div class="flex mb-0"
+                                    *ngFor="let p of (gid.value|keyvalue) | slice:0:5; let i=index">
+                                    <ion-avatar
+                                      class="flex justify-center items-center bg-gray-300 h-9 w-9 self-center -ml-5 text-white"
+                                      slot="start" *ngIf="$any(p).value.picture == null">
+                                      {{ $any(p).value.firstName[0] + $any(p).value.lastName[0] | uppercase }}
+                                    </ion-avatar>
+                                    <ion-avatar class="-ml-5 flex items-center justify-center" slot="start"
+                                      *ngIf="$any(p).value.picture != null">
+                                      <img class="h-9 w-9 self-center" [src]="baseUrl + $any(p).value['picture']" />
+                                    </ion-avatar>
+                                  </div>
+                                  <a *ngIf="gid.value.length>5" class="text-gray-700 text-sm font-normal underline">
+                                    +{{ gid.value.length - 5 }} members</a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div *ngFor="let location of (item.value|keyvalue) | slice:0:1; let i=index">
+
+                        <div class="flex items-center justify-between">
+                          <div class="ml-1">
+                            <ion-chip class="bg-primary-background-light rounded-md">
+                              <ion-icon src="./../../../assets/icon/svg/business-outline.svg"
+                                class="text-primary"></ion-icon>
+                              <ion-label class="text-primary">{{location.value['buildingName']}}</ion-label>
+                            </ion-chip>
+                            <ion-chip class="bg-primary-background-light rounded-md">
+                              <ion-icon src="./../../../assets/icon/svg/layers-outline.svg"
+                                class="text-primary"></ion-icon>
+                              <ion-label class="text-primary">{{location.value['floorName']}}</ion-label>
+                            </ion-chip>
+                          </div>
+                          <button type="button" (click)="viewMembers(item.value)"
+                            class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary">
+                            View Members
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="item.key == 'no_group'">
+                <div *ngFor="let booking of $any(item.value)"
+                  class="mt-4 rounded-md bg-white p-4 shadow-sm border-2 border-gray-100">
+                  <div class="flex flex-col">
+                    <div class="flex flex-row gap-x-2">
+                      <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M13.0625 6.45996H5.9375C5.60958 6.45996 5.34375 6.72579 5.34375 7.05371C5.34375 7.38163 5.60958 7.64746 5.9375 7.64746H13.0625C13.3904 7.64746 13.6562 7.38163 13.6562 7.05371C13.6562 6.72579 13.3904 6.45996 13.0625 6.45996Z"
+                          fill="#AEB5C2" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M13.3713 2.82633H13.4584C15.6445 2.82633 17.4167 4.59854 17.4167 6.78467V13.9097C17.4167 16.0958 15.6445 17.868 13.4584 17.868H5.54171C4.49189 17.868 3.48507 17.451 2.74274 16.7086C2.00041 15.9663 1.58337 14.9595 1.58337 13.9097V6.78467C1.58337 4.59854 3.35558 2.82633 5.54171 2.82633H5.61296V2.77091V1.3855C5.61296 1.05758 5.87879 0.791748 6.20671 0.791748C6.53463 0.791748 6.80046 1.05758 6.80046 1.3855V2.77091V2.82633H12.1838V2.77091V1.3855C12.1838 1.05758 12.4496 0.791748 12.7775 0.791748C13.1055 0.791748 13.3713 1.05758 13.3713 1.3855V2.77091V2.82633ZM13.4584 16.6805C14.9887 16.6805 16.2292 15.44 16.2292 13.9097V6.78466C16.2292 5.25438 14.9887 4.01383 13.4584 4.01383H5.54171C4.01142 4.01383 2.77087 5.25438 2.77087 6.78466V13.9097C2.77087 15.44 4.01142 16.6805 5.54171 16.6805H13.4584Z"
+                          fill="#AEB5C2" />
+                      </svg>
+                      <span class="text-gray-500 font-normal text-sm">
+                        {{feeditem.key | date: 'MMM d, y'}}
+                      </span>
+                    </div>
+
+                    <div class="flex flex-row mt-1">
+                      <ion-avatar
+                        class="flex justify-center items-center bg-gray-300 h-10 w-10 font-semibold mr-2 ml-0 self-center text-white"
+                        slot="start" *ngIf="booking.picture == null">
+                        {{booking.firstName[0] + booking.lastName[0] | uppercase}}
+                      </ion-avatar>
+                      <ion-avatar slot="start" *ngIf="booking.picture != null">
+                        <img class="h-10 w-10 self-center" [src]="baseUrl + booking['picture']" />
+                      </ion-avatar>
+                      <span class="text-gray-800 font-semibold my-2">
+                        {{booking.firstName}} {{booking.lastName}}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <ion-chip class="bg-primary-background-light rounded-md">
+                      <ion-icon class="text-primary" src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
+                      <ion-label class="text-primary">{{booking.buildingName}}</ion-label>
+                    </ion-chip>
+                    <ion-chip class="bg-primary-background-light rounded-md">
+                      <ion-icon class="text-primary" src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+                      <ion-label class="text-primary">{{booking.floorName}}</ion-label>
+                    </ion-chip>
+                  </div>
+
+                  <div class="flex justify-between place-items-end">
+                    <div class="flex m-2 items-center gap-x-2 text-gray-600">
+                      <svg *ngIf="booking.AreaId" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12
+                        8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span *ngIf="booking.AreaId" class="text-gray-600 font-semibold text-sm">
+                        {{booking.StartTs | date: 'hh:mm a'}} - {{booking.EndTs | date: 'hh:mm a'}}
+                      </span>
+                      <span *ngIf="!booking.AreaId" class="font-normal text-xs">
+                        General Admission
+                      </span>
+                    </div>
+                    <button type="button"
+                      class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary"
+                      (click)="navigateToMap(feeditem.key,booking)">Reserve Slot</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="favorites.length>0">
+      <div>
+        <span class="ml-2 mb-1 text-sm font-semibold text-gray-700">Favorites</span>
+      </div>
+      <div class="flex flex-row gap-x-3 overflow-x-auto" *ngIf="!(isFavoritesLoading$ | async)">
+        <div *ngFor="let f of favorites" class="bg-white min-w-[23%] max-h-48 rounded-xl shadow p-4">
+          <div class="flex flex-col w-full self-center">
+            <ion-icon (click)="removeFavorite(f.AreaId)" class="self-end h-6 w-6 text-primary"
+              src="./../../../assets/icon/svg/heart.svg">
+            </ion-icon>
+            <div class="flex justify-center mt-2">
+              <div class="primary-svg">
+                <svg class="w-11 h-11 fill-primary" width="49" height="41" viewBox="0 0 49 41" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M24.1667 8.91429V0H0V40.1143H48.3333V8.91429H24.1667ZM19.3333 35.6571H4.83333V31.2H19.3333V35.6571ZM19.3333 26.7429H4.83333V22.2857H19.3333V26.7429ZM19.3333 17.8286H4.83333V13.3714H19.3333V17.8286ZM19.3333 8.91429H4.83333V4.45714H19.3333V8.91429ZM43.5 35.6571H24.1667V13.3714H43.5V35.6571ZM38.6667 17.8286H29V22.2857H38.6667V17.8286ZM38.6667 26.7429H29V31.2H38.6667V26.7429Z"
+                    fill="#0165C3" fill-opacity="0.38" />
+                </svg>
+              </div>
+
+            </div>
+            <span class="text-primary text-base font-bold text-center mt-2">
+              {{ f.areaName }}
+            </span>
+
+            <span class="text-gray-800 text-xs font-normal text-center mb-4">
+              {{ $any(f).buildingName }}, {{ $any(f).floorName }}
+            </span>
+
+            <div class="flex flex-row items-center justify-between">
+              <div class="flex items-center justify-start">
+                <button (click)="reserveFavorite(f)" size="small"
+                  class="bg-primary rounded-md text-sm font-normal text-white py-1 px-2">
+                  Book Now
+                </button>
+              </div>
+              <div class="flex items-center text-primary gap-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827
+                        0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-xs font-normal self-center cursor-pointer" (click)="navigateToMapFromFavorites(f)">
+                  View Map
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-container>

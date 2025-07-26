@@ -1,0 +1,32 @@
+<div *ngIf="hasChildren" class="flex flex-grow container list" [class.flex-row]="horizontal" [class.flex-col]="vertical"
+    cdkDropList [id]="configId" [cdkDropListConnectedTo]="dropList" [cdkDropListData]="config"
+    (cdkDropListDropped)="drop($event)" [style.gap]="config.gap" [cdkDropListAutoScrollStep]="25">
+
+    <div *ngFor="let child of children" [ngSwitch]="child.type" class="flex item-wrapper box"
+        [class.flex-row]="horizontal" [class.flex-col]="vertical" [class.flex-grow]="canGrow(child)"
+        [style.width]="child.width" [style.gap]="child.gap" cdkDrag [cdkDragData]="child"
+        [cdkDragDisabled]="dragDisabled">
+
+        <!-- Widgets Start -->
+        <ng-container *ngSwitchCase="Widget.LocationPerformance">
+            <location-performance-widget [config]="child"></location-performance-widget>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="Widget.MostBookedFloors">
+            <most-booked-floors-widget [config]="child"></most-booked-floors-widget>
+        </ng-container>
+        <!-- Widgets End -->
+
+        <!-- Layouts Start -->
+        <ng-container *ngSwitchCase="View.LinearLayout">
+            <linear-layout [config]="child" [parent]="config" (drop)="drop($event)"></linear-layout>
+        </ng-container>
+        <!-- Layouts End -->
+
+        <!-- Others -->
+        <ng-container *ngSwitchDefault>
+            <fallback-view [config]="child"></fallback-view>
+        </ng-container>
+
+    </div>
+</div>

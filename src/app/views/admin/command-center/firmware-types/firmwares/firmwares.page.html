@@ -1,0 +1,88 @@
+<div class="flex w-full">
+  <span style="margin: auto 0;">Firmwares:</span>
+  <span class="flex-grow"></span>
+  <button [disabled]="!canCreate" mat-icon-button color="primary" (click)="createFirmware()" matTooltipPosition="above"
+    matTooltip="{{canCreate ? 'Create Firmware (' + deviceType + ')' : ''}}">
+    <mat-icon>add</mat-icon>
+  </button>
+</div>
+
+<section class="firmware-table mt-6">
+  <table class="w-full" mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+
+    <!-- Firmware Id Column -->
+    <ng-container matColumnDef="id" sticky>
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Firmware Id </th>
+      <td mat-cell *matCellDef="let fw"> {{fw.FirmwareId}} </td>
+    </ng-container>
+
+    <!-- Client Column -->
+    <ng-container matColumnDef="client" *ngIf="isGateway">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Client </th>
+      <td mat-cell *matCellDef="let fw"> {{fw.ClientId}} </td>
+    </ng-container>
+
+    <!-- Firmware Type Column -->
+    <ng-container matColumnDef="firmwareType" *ngIf="isSensor">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Firmware Type </th>
+      <td mat-cell *matCellDef="let fw"> {{fw.FirmwareType}} </td>
+    </ng-container>
+
+    <!-- Firmware Location Column -->
+    <ng-container matColumnDef="location">
+      <th mat-header-cell *matHeaderCellDef> Firmware Location </th>
+      <td mat-cell *matCellDef="let fw"> {{fw.FirmwareLocation}} </td>
+    </ng-container>
+
+    <!-- Device Type Column -->
+    <ng-container matColumnDef="device">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Device Type </th>
+      <td mat-cell *matCellDef="let fw"> {{fw.DeviceType}} </td>
+    </ng-container>
+
+    <!-- Star Column -->
+    <ng-container matColumnDef="star" stickyEnd>
+      <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+      <td class="items-center justify-center" mat-cell *matCellDef="let fw; let i = index">
+
+        <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+          (click)="editFirmware(fw)">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button [disabled]="!canDelete" id="delete-fw-{{i}}" mat-icon-button color="warn" class="small-icon-button"
+          (click)="presentPopover(fw)">
+          <mat-icon>delete</mat-icon>
+        </button>
+
+        <ion-popover trigger="delete-fw-{{i}}" [isOpen]="fw.isOpen" (didDismiss)="fw.isOpen = false" side="left"
+          alignment="start">
+          <ng-template>
+            <ion-content class="ion-padding">
+              Are you sure you want to delete this?
+              <div class="popover-actions">
+                <button mat-icon-button color="normal" class="small-icon-button" (click)="closePopover(fw)">
+                  <mat-icon>close</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteFirmware(fw)">
+                  <mat-icon>done</mat-icon>
+                </button>
+              </div>
+            </ion-content>
+          </ng-template>
+        </ion-popover>
+
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div *ngIf="isLoading && !count" class="w-full p-3">
+    <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+  </div>
+
+  <no-data-found *ngIf="!isLoading && !count" [message]="'No firmware added for this type yet'"
+    hideImage></no-data-found>
+</section>

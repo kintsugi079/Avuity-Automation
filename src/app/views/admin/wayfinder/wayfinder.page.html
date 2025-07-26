@@ -1,0 +1,318 @@
+<ion-content>
+
+  <div class="w-full min-h-full h-full flex bg-[#ECECFB] flex-col">
+    <!--Header-->
+    <div>
+      <div class="w-full h-1 bg-white">
+        <ion-progress-bar *ngIf="(isLoading$ | async)" type="indeterminate"></ion-progress-bar>
+      </div>
+      <div class="flex items-center justify-start bg-white h-12 w-full">
+        <ion-label class="px-8 text-center text-lg font-bold text-gray-800">WayFinder</ion-label>
+      </div>
+    </div>
+    <!--Header-->
+    <div class=" px-4 h-full">
+        <div id="header" class="w-full z-50 bg-white mt-4">
+          <!-- <mat-tab-group style="width: 100%" (selectedTabChange)="onTabChanged($event);"
+            class="example-stretched-tabs mat-elevation-z2">
+            <mat-tab label="Configure"></mat-tab>
+            <mat-tab label="Icons"></mat-tab>
+            <mat-tab label="Configure Routes"></mat-tab>
+          </mat-tab-group> -->
+        </div>
+        <div class="h-full bg-white" *ngIf="selectedTab === 'configure'">
+        <!-- <div class="flex justify-end p-1">
+          <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+           (click)="createWayFinderConfig()" size="small" class="  text-white text-sm rounded-md p-1">
+            <ion-icon src="./../../../../assets/icon/svg/add-outline.svg" class="text-white"></ion-icon>
+            Create Way Finder Config
+          </ion-button>
+        </div> -->
+        <mat-form-field class="w-full p-1">
+          <input matInput #inputElement (keyup)="applyFilter(inputElement.value)" placeholder="Filter">
+        </mat-form-field>
+          <mat-table *ngIf="!(isLoading$ | async)" [dataSource]="dataSource" matSort>
+            <!-- # Column -->
+            <ng-container matColumnDef="#">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]"> #</mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row['#']}} </mat-cell>
+            </ng-container>
+        
+            <!-- Map Column -->
+            <ng-container matColumnDef="map">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]"> Map </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row['map']}} </mat-cell>
+            </ng-container>
+        
+            <!-- Logo Image Column -->
+            <ng-container matColumnDef="logo-image">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]"> Logo Image </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row['logo-image']}} </mat-cell>
+            </ng-container>
+        
+            <!--Background Color Column -->
+            <ng-container matColumnDef="bg-color">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]"> Background Color </mat-header-cell>
+              <mat-cell class="flex justify-center" *matCellDef="let row" [style.color]="row.color"> {{row['bg-color']}} </mat-cell>
+            </ng-container>
+
+            <!--Button Color Column -->
+            <ng-container matColumnDef="btn-color">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]">  Button Color </mat-header-cell>
+              <mat-cell class="flex justify-center" *matCellDef="let row" [style.color]="row.color"> {{row['btn-color']}} </mat-cell>
+            </ng-container>
+
+            <!--Font Color Column -->
+            <ng-container matColumnDef="font-color">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]">  Font Color </mat-header-cell>
+              <mat-cell class="flex justify-center" *matCellDef="let row" [style.color]="row.color"> {{row['font-color']}} </mat-cell>
+            </ng-container>
+
+            <!--Search Feild Column -->
+            <ng-container matColumnDef="search-field">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]">  Show Search Field </mat-header-cell>
+              <mat-cell class="flex justify-center" *matCellDef="let row" [style.color]="row.color"> {{row['search-field']}} </mat-cell>
+            </ng-container>
+
+            <!--Reservables Room Column -->
+            <ng-container matColumnDef="reservable">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]">  Show Reservable Rooms Buttons </mat-header-cell>
+              <mat-cell class="flex justify-center" *matCellDef="let row" [style.color]="row.color"> {{row['reservable']}} </mat-cell>
+            </ng-container>
+
+            <!--Capacity Column -->
+            <ng-container matColumnDef="capacity">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]"> Show Capacity Buttons </mat-header-cell>
+              <mat-cell class="flex justify-center" *matCellDef="let row" [style.color]="row.color"> {{row['capacity']}} </mat-cell>
+            </ng-container>
+
+            <!--Amenities Column -->
+            <ng-container matColumnDef="amenities">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]">  Show Amenities Buttons </mat-header-cell>
+              <mat-cell class="flex justify-center" *matCellDef="let row" [style.color]="row.color"> {{row['amenities']}} </mat-cell>
+            </ng-container>
+
+            <!--Area Types Column -->
+            <ng-container matColumnDef="area-types">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]">  Show Area Types Buttons </mat-header-cell>
+              <mat-cell class="flex justify-center" *matCellDef="let row" [style.color]="row.color"> {{row['area-types']}} </mat-cell>
+            </ng-container>
+
+            <!--Actions Column -->
+            <ng-container matColumnDef="actions">
+              <mat-header-cell *matHeaderCellDef mat-sort-header class="bg-[#F6F6F6]">  Actions </mat-header-cell>
+              <mat-cell *matCellDef="let row" [style.color]="row.color">
+                <ion-icon name="eye-outline" color="primary"> </ion-icon> 
+                <ion-icon name="pencil-outline" color="primary" class="ml-1"> </ion-icon> 
+                <ion-icon name="trash-outline" color="primary" class="ml-1"> </ion-icon> 
+              </mat-cell>
+            </ng-container>
+        
+            <mat-header-row *matHeaderRowDef="displayedColumns" class="bg-[#F6F6F6] p-1"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;">
+            </mat-row>
+          </mat-table>
+        
+
+        </div>
+
+        <div class="h-full bg-white" *ngIf="selectedTab === 'icons'">
+
+        </div>
+
+        <div class="h-full bg-white" *ngIf="selectedTab === 'configure-routes'">
+          <div class="w-full relative flex flex-row" *ngIf="!(isLoading$ | async)">
+            <div class="w-2/6 p-2">
+              <ion-label class="text-md">Location</ion-label>
+                <ion-select class="w-full min-w-full py-1 pl-2 border-2 rounded-md" (ionChange)="bll.onLocationChanged()" [(ngModel)]="bll.location" interface="popover" [interfaceOptions]="{size: 'cover'}" placeholder="Select Location">
+                  <ion-select-option class="min-w-fit" *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">{{location.locationName}}</ion-select-option>
+                </ion-select>
+            </div>
+            <div class="w-2/6 p-2">
+              <ion-label class="text-md">Building</ion-label>
+              <ion-select class="min-w-full py-1 pl-2 border-2 rounded-md" (ionChange)="bll.onBuildingsChanged()" [disabled]="!bll.location" [(ngModel)]="bll.building" interface="popover" [interfaceOptions]="{size: 'cover'}" placeholder="Select Building">
+                <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{building.buildingId}}">{{building.buildingName}}</ion-select-option>
+              </ion-select>
+            </div>
+            <div class="w-2/6 p-2">
+              <ion-label class="text-md">Floor</ion-label>
+              <ion-select class="min-w-full py-1 pl-2 border-2 rounded-md" (ionChange)="bll.onFloorChanged()" [disabled]="!bll.building" [(ngModel)]="bll.floor" interface="popover" [interfaceOptions]="{size: 'cover'}" placeholder="Select Floor">
+                <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">{{floor.floorName}}</ion-select-option>
+              </ion-select>
+            </div>
+          </div>
+          <div *ngIf="bll.floor">
+            <p class="p-1 font-semibold text-gray-500 text-sm underline">Instructions:</p>
+            <p class="p-1 text-gray-500 text-sm">Mark points by clicking on required button , then click on anywhere in map where you want to add that point </p>
+            <p class="p-1 text-gray-500 text-sm">A general point will be points needed to create a path towards a destinataion</p>
+            <p class="p-1 text-gray-500 text-sm">A general point needs to have a parent point associated with it</p>
+            <p class="p-1 text-gray-500 text-sm">‘Add Area Access’ can be used to associate a point with areas that will be connected to that point</p>
+            <p class="p-1 text-gray-500 text-sm">'Update Floor Access’ can be used to associate floors connecting to the respective entry/exit elevator</p>
+            
+          </div>
+          <div class="p-4" *ngIf="bll.floor">
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.isDraw === 'entry' ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+              class="inline-flex items-center border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.drawFeature('entry')">
+              Create Entry Point
+            </ion-button>
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{bll.isDraw === 'general' ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.selectParent('general')">
+              Create General Point
+            </ion-button>
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.isDraw === 'entryElevator' ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.drawFeature('entryElevator')">
+              Create Entry Elevator
+            </ion-button>
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.isDraw === 'entryStairs' ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.drawFeature('entryStairs')">
+              Create Entry Stairs
+            </ion-button>
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.isDraw === 'exitElevator' ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.selectParent('exitElevator')">
+              Create Exit Elevator
+            </ion-button>
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.isDraw === 'exitStairs' ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.selectParent('exitStairs')">
+              Create Exit Stairs
+            </ion-button>
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.selectAccessFloorPoint ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.selectAccessFloorPath()">
+              Update Floor Access
+            </ion-button>
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.selectAttachNodePoint || bll.selectParentPoint ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.selectAttachNodePath()">
+              Attach Node
+            </ion-button> 
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.selectDeletePoint ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.selectDeletePath()">
+              Delete Point
+            </ion-button>   
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.selectAreas || bll.selectPoint ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.selectPath()">
+              Add Area Access
+            </ion-button>  
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+            color="{{ bll.selectUpdatePositionPoint || bll.dragFeature ? 'danger':''}}"
+            [disabled]="bll.disableButtons || (isLoading$ | async) === true"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.selectUpdatePositionPath()">
+              Update Position
+            </ion-button>        
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+             *ngIf="bll.selectAreas"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.updatePathAreas()">
+              Done
+            </ion-button>
+            <ion-button *ngIf="bll.selectParentPoint"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.updatePathAttachedNodes()">
+              Done
+            </ion-button>
+            <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+             *ngIf="bll.dragFeature"
+            class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+              (click)="bll.updatePathPosition()">
+              Done
+            </ion-button>
+
+            <ion-button color="danger" style="--background-hover: transparent; --background-hover-opacity: 0;"
+            *ngIf="bll.disableButtons"
+           class="inline-flex items-center ml-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white  "
+             (click)="bll.cancelAction()">
+             Cancel
+           </ion-button>
+           
+           
+          </div>
+          <ion-popover #popover id="popover" [isOpen]="bll.isPopoverOpen" (didDismiss)="bll.onPopOverDismiss()" [backdropDismiss]="false">
+            <ng-template>
+              <div class="p-1">
+                <div class="bg-gray-100 p-2 flex items-center justify-between">
+                  <div class="flex flex-row items-center">
+                      <label class="pt-1">Floors Access</label>
+                  </div>
+              </div>
+                <div class="p-2 flex items-center" *ngFor="let floor of bll.floorList">
+                  <ion-checkbox (ionChange)="bll.onSelectFloorAccess($event)" [value]="floor" [checked]="bll.accessFloors.includes(floor.floorId) || bll.accessFloors.includes(+floor.floorId)" class="text-sm" slot="start"></ion-checkbox>
+                    <ion-label class="pl-1 text-sm">{{floor.floorName}}</ion-label>        
+                </div>
+                <ion-button
+                class="inline-flex items-center ml-2 border border-transparent text-sm w-11/12 font-medium rounded-md shadow-sm text-white  "
+                  (click)="bll.isPopoverOpen = false">
+                  Done
+                </ion-button>
+              </div>
+            </ng-template>
+          </ion-popover>
+          <!-- <ion-popover #popover id="popover" [isOpen]="bll.isInfoPopoverOpen" (didDismiss)="bll.isInfoPopoverOpen = false">
+            <ng-template>
+              <div class="p-1">
+                <div class="text-lg p-1 font-semibold">
+                  {{bll.selectedArea}}
+                </div>
+                <table>
+                  <tr *ngIf="bll.hoverAccessFloor">
+                      <td class="text-xs" ><img src="../../../assets/icon/svg /clock.svg" alt=""></td>
+                      <td class="text-xs">{{bll.hoverAccessFloor}}</td>
+                  </tr>
+                  <tr *ngIf="bll.hoverAreas">
+                      <td class="text-xs" ><img src="../../../assets/icon/svg /clock.svg" alt=""></td>
+                      <td class="text-xs" >{{bll.hoverAreas}}</td>
+                  </tr>
+                  
+              </table> 
+              </div>
+
+            </ng-template>
+          </ion-popover> -->
+          <ion-progress-bar *ngIf="(isLoading$ | async) && bll.floor" type="indeterminate"></ion-progress-bar>
+          <div *ngIf="bll.location && bll.building && bll.floor" id="configure-wayfinder-map" class="flex w-full h-3/5 p-2">
+
+          </div>
+          <div class="flex p-2 w-full h-12 justify-end bg-transparent">
+          <button [disabled]="bll.disableButtons || (isLoading$ | async) === true" *ngIf="bll.floor" matTooltip="Refresh" (click)="bll.refreshRoute()"
+              class="disabled:contrast-50 flex justify-self-end fixed bg-primary bottom-1 w-11 h-11 rounded-full drop-shadow-lg justify-center items-center text-white text-4xl hover:drop-shadow-2xl duration-300 z-2000">
+              <ion-icon class="text-[22px]" src="./../../../../assets/icon/svg/refresh-outline.svg"></ion-icon>
+          </button>
+          </div>
+
+        
+        </div>
+  </div>
+  </div>
+
+  </ion-content> 
+  <ion-footer *ngIf="selectedTab === 'configure'">
+    <mat-paginator [pageSizeOptions]="[10, 25, 100]"></mat-paginator>
+  </ion-footer>

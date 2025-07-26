@@ -1,0 +1,192 @@
+<ion-progress-bar *ngIf="(bll.isLoading$|async)" type="indeterminate"></ion-progress-bar>
+
+
+<ion-content>
+  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+
+    <div class="text-sm self-end mb-4 mr-8">
+      Last updated : {{bll.lastUpdateTime}}
+    </div>
+
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+
+      <div class="flex items-center justify-start bg-white h-12 w-full">
+        <ion-label class="text-black font-bold p-2" style="font-size: 15px;">Real-Time Dashboard</ion-label>
+        <div class="relative md:mt-0" (mouseover)="mouseover()" (mouseleave)="mouseleave()">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip == 1" (mouseover)="mouseover()" (mouseleave)="mouseleave()" (focus)="mouseover()"
+            role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Real-Time Dashboard<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              View the current count of occupants and counts of used workstations and non-workstations by location,
+              building, and floor. Shown by location by default, you can expand each row to view the data by building
+              and floor for each location.
+              <br /><br />
+              <strong>Current # of People</strong> - Current occupants detected in the location / building / floor as
+              determined at the top and bottom of every hour. Value is color highlighted based on the legend to display
+              the % of the Capacity.
+              <br /><br />
+              <strong>Capacity</strong> - based on capacity values entered in the floor records.
+              <br /><br />
+              <strong>Trend</strong> - This is determined by comparing the Current # of People value to this value for
+              the same time slot one week prior. If the percent change is listed as “N/A”, it indicates that the percent
+              change could not be calculated because either the previous or current value is zero.
+              <br /><br />
+
+              <strong># WKSTN Booked / Free</strong> - These values are determined by looking at bookable workstations
+              and if a booking exists for the current day (regardless of the timing of the booking).
+              <br /><br />
+              <strong># WKSTN Used / Free</strong> - These values are determined by looking at total count of
+              workstations and if a sensor detected occupancy in the workstation or in the last full hour.
+              <br /><br />
+              <strong># Non-WKSTN Used / Free </strong> - These values are determined by looking at the total count of
+              non-workstations and if a sensor detected occupancy in the area or in the last full hour. (Areas
+              configured with line-counters are not included here).
+              <br /><br />
+              When expanded to the floor level, a link is provided to load the Current Occupancy report for that floor
+              in a new tab.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="space-x-2 py-2 ">
+        <ion-label
+          class="text-sm border-2 text-[#56ACFC] border-[#56ACFC] bg-[#BFE0FF] rounded-md px-3 py-1">0-25%</ion-label>
+        <ion-label
+          class="text-sm border-2 text-[#1DD06D] border-[#1DD06D] bg-[#ABFFD1] rounded-md px-3 py-1">26-50%</ion-label>
+        <ion-label
+          class="text-sm border-2 text-[#FFD75D] border-[#FFD75D] bg-[#ffedb8] rounded-md px-3 py-1">51-75%</ion-label>
+        <ion-label
+          class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">76-100%</ion-label>
+        <ion-label class="text-sm border-2 text-[#555555] border-[#CCCCCC] bg-[#DDDDDD] rounded-md px-3 py-1">Can not
+          calculate</ion-label>
+
+        <button mat-button style="float: right;" (click)="bll.exportExcel();">
+          <img src="/assets/logos/exportTable.png" />
+        </button>
+      </div>
+
+      <section class="table-container">
+        <table mat-table [dataSource]="bll.tableData">
+
+          <ng-container matColumnDef="name">
+
+            <th mat-header-cell *matHeaderCellDef rowspan="2" style="width: 350px;">
+              Location
+            </th>
+
+            <td mat-cell *matCellDef="let cell">
+              <button mat-icon-button [style.marginLeft.px]="cell.level * 10" (click)="loadTableData(cell);">
+                <mat-icon class="mat-icon-rtl-mirror" [style.visibility]="!cell.hasChildren ? 'hidden' : ''">
+                  {{cell.expanded ? 'expand_more' : 'chevron_right'}}
+                </mat-icon>
+                <div>{{cell.name}}</div>
+              </button>
+            </td>
+
+          </ng-container>
+
+          <ng-container matColumnDef="noOfPeople">
+            <th mat-header-cell *matHeaderCellDef rowspan="2">
+              <span style="width: 132px;max-width: 132px;display: block;">Current # of People</span>
+              <span style="width: 132px;max-width: 132px;display: block;">as of
+                {{bll.lastUpdateTime.split('@')[1]}}</span>
+            </th>
+            <td mat-cell *matCellDef="let node">
+              <div [class]="node.class">
+                {{node.totalPeople}}
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="capacity">
+            <th mat-header-cell *matHeaderCellDef rowspan="2"><span>Capacity</span></th>
+            <td mat-cell *matCellDef="let node">
+              {{!node.totalCapacity&&node.totalCapacity!=0 ? 'Not set' : node.totalCapacity}}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="trend">
+            <th mat-header-cell *matHeaderCellDef rowspan="2"><span>Trend</span></th>
+            <td mat-cell *matCellDef="let node" class="mat-cell-trend">
+              <div>
+                <mat-icon>{{node.trend}}</mat-icon>
+              </div>
+              <div>
+                {{node.percentChange}}
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="lastFullHour">
+            <th mat-header-cell *matHeaderCellDef colspan="3"><span>Last Full Hour</span> </th>
+            <td mat-cell *matCellDef="let node">
+            </td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="map">
+            <th mat-header-cell *matHeaderCellDef><span></span></th>
+            <td mat-cell *matCellDef="let node">
+              <a href="{{baseUrl}}/current-occupancy?floorId={{node.FloorId}}" *ngIf="node.level==3" target="_blank"
+                title="{{'Load '+node.buildingName+' | '+node.floorName+' in Current Occupancy Report'}}">
+                <mat-icon style="font-size: 30px;width: 100%;height: 100%;padding: 10px;">location_on</mat-icon>
+              </a>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="wkstnBooked">
+            <th mat-header-cell *matHeaderCellDef><span># WKSTN Booked / Free</span></th>
+            <td mat-cell *matCellDef="let node">
+              <div>
+                {{node.bookedWkstn}}/{{node.bookableWkstn - node.bookedWkstn}}
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="wkstnUsed">
+            <th mat-header-cell *matHeaderCellDef><span># WKSTN Used / Free</span></th>
+            <td mat-cell *matCellDef="let node">
+              <div>
+                {{node.wkstnUsed}}/{{node.wkstnCount - node.wkstnUsed}}
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="nonWkstnUsed">
+            <th mat-header-cell *matHeaderCellDef>
+              <span>
+                # Non-WKSTN Used / Free
+                <multi-select [disabled]="!bll.areaCategories?.length" [label]="''" class="multi-select"
+                  [options]="bll.areaCategories" [model]="bll.selectedAreaCategories"
+                  [placeholder]="bll.selectedAreaCategories?.length > 0 ? 'Select Area Categories' : 'No Categories'"
+                  labelKey="categoryName" valueKey="AreaCategoryId" (change)="onAreaCategoryChanged($event)">
+                </multi-select>
+              </span>
+            </th>
+            <td mat-cell *matCellDef="let node">
+              <div>
+                {{node.nonWkstnUsed}}/{{node.nonWkstnCount - node.nonWkstnUsed}}
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="bll.displayedColumns"></tr>
+          <tr mat-header-row *matHeaderRowDef="bll.secondColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: bll.dataColumns;"></tr>
+        </table>
+      </section>
+
+    </div>
+  </div>
+</ion-content>

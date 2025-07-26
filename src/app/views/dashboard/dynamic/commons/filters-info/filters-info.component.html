@@ -1,0 +1,9 @@
+<ng-container *ngIf="!line1 && !line2; else elseBlock">
+    <skeleton></skeleton>
+</ng-container>
+
+<ng-template #elseBlock>
+    <span *ngIf="line1" matTooltipPosition="right" [matTooltip]="detail1">{{line1}}</span>
+    <mat-icon *ngIf="line2" class="small-icon" matTooltipPosition="right" [matTooltip]="line2"
+        svgIcon="info"></mat-icon>
+</ng-template>

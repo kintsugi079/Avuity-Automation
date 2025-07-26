@@ -1,0 +1,24 @@
+.content {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 600px;
+}
+
+.actions {
+    height: 80px;
+}
+
+.field {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    min-width: 150px;
+    white-space: nowrap !important;
+    padding: 0 14px;
+}

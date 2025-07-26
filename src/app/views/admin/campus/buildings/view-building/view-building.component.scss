@@ -1,0 +1,52 @@
+.mat-dialog-content {
+  display: flex !important;
+  overflow-x: hidden;
+  min-height: 300px;
+}
+
+.mat-table{
+  width: 100%;
+  border-top: 1px solid #e0e0e0;
+  border-left: 1px solid #e0e0e0;
+  border-collapse: separate;
+
+  th {
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+      white-space: nowrap;
+  }
+
+  td.mat-column-star {
+    text-align: center !important;
+  }
+
+  .mat-cell,
+  .mat-header-cell {
+      border-right: 1px solid rgba(0, 0, 0, 0.12);
+
+      &:not(:nth-child(1)) {
+          padding: 8px;
+      }
+  }
+}
+
+.box {
+  width: 36px;
+  text-align: center;
+  padding: 4px 0;
+  margin: 0 auto;
+  color: white;
+  font-size: 12px;
+}
+
+.green {
+  background-color: rgba(102, 189, 120, 1);
+}
+
+.red {
+  background-color: rgba(240, 80, 80, 1);
+}

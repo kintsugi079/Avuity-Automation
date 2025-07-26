@@ -1,0 +1,99 @@
+.help-icon {
+    opacity: 0.8;
+}
+
+.help-icon:hover {
+    opacity: 0.9;
+}
+
+.search-icon {
+    opacity: 0.4;
+    margin: 4px 0 0 0;
+}
+
+.table-container {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    max-height: 500px;
+    overflow: auto;
+
+    .mat-table {
+        width: 100%;
+
+        tr.element-row:not(.expanded-row):hover {
+            background: whitesmoke;
+        }
+
+        tr.element-row:not(.expanded-row):active {
+            background: #efefef;
+        }
+
+        tr.detail-row {
+            height: 0;
+        }
+
+        .element-row td {
+            border-bottom-width: 0;
+        }
+
+        .row-detail {
+            overflow: hidden;
+            display: flex;
+            height: 70px;
+        }
+
+        .mat-row.highlight {
+            background-color: #f5f7fa !important;
+        }
+
+        th {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            white-space: nowrap;
+        }
+
+        td button {
+            margin: 0 -1px;
+        }
+
+        td.mat-column-star {
+            width: 64px;
+        }
+
+        .mat-column-index,
+        .mat-column-select {
+            width: 64px;
+        }
+
+        .mat-cell,
+        .mat-header-cell {
+            padding-right: 8px;
+            &:not(:nth-child(1)) {
+                padding: 0 8px;
+            }
+        }
+    }
+}
+
+.rect {
+    width: 64px;
+    height: 64px;
+}
+
+.initials {
+    @extend .rect;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    font-size: xx-large;
+    background-color: lightgrey;
+}
+
+ion-icon {
+    pointer-events: none;
+}

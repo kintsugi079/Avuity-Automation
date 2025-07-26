@@ -1,0 +1,205 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Current Occupancy
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<!--Content-->
+<ion-content>
+  <div class="w-full h-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 rounded-sm">
+      <form [formGroup]="form">
+        <div class="flex items-center gap-x-2 w-full">
+          <div class="w-1/3">
+            <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+            <ion-select (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
+              [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
+              class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+              <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
+                {{location.locationName}}
+              </ion-select-option>
+            </ion-select>
+          </div>
+          <div class="w-1/3">
+            <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+            <ion-select (ionChange)="bll.onBuildingChanged($event)" formControlName="buildingId"
+              [attr.disabled]="!bll.location" [interfaceOptions]="{size: 'cover'}" placeholder="Select Building"
+              class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+              <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{building.buildingId}}">
+                {{building.buildingName}}
+              </ion-select-option>
+            </ion-select>
+          </div>
+          <div class="w-1/3">
+            <p class="text-gray-800 font-medium text-sm py-1">Floor</p>
+            <ion-select (ionChange)="bll.onFloorChanged($event)" [attr.disabled]="!bll.building" placeholder="Select Floor"
+              class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" formControlName="floorId"
+              interface="popover" [interfaceOptions]="{size: 'cover'}" label-placement="floating">
+              <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
+                {{floor.floorName}}
+              </ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+    
+    
+        <div class="w-full mt-4 flex items-center gap-x-4">
+          <button [disabled]="isOperationRunning || !bll.floor" (click)="bll.onSearch()" size="large"
+            class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
+            <span class="text-white text-xl font-medium">Search</span>
+            <ion-spinner *ngIf="isSearching" name="crescent" type="indeterminate" size="small"
+              class="text-white w-5 h-5 ml-2">
+            </ion-spinner>
+            <ion-icon *ngIf="!isSearching" class="text-white ml-2" size="small"
+              src="./../../../../assets/icon/svg/search-outline.svg">
+            </ion-icon>
+          </button>
+    
+          <div *ngIf="adminAccess" class="flex items-center gap-x-2">
+            <ion-toggle formControlName="uatMode"></ion-toggle>
+            <ion-label class="text-gray-800 font-medium text-sm">UAT Mode</ion-label>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="m-4 mt-0 flex flex-col flex-grow" id='current-occ-div' [hidden]="!bll.loadMap">
+      <div class="flex bg-gray-300 h-10 w-full border-white border-r rounded-t-sm items-center justify-between"
+        style="height: 60px;">
+
+        <div class="w-[300px]">
+          <mat-single-select [model]="bll.highlightBy" [options]="bll.highlightByList" label="Highlight By"
+            class="ddl-highlight" valueKey="value" labelKey="label" (modelChange)="bll.onHighlight()" optionLabel
+            hideVoidOption>
+          </mat-single-select>
+        </div>
+
+        <div class="legends flex flex-row gap-x-2" *ngIf="bll.highlightBy.value=='occupancy'">
+          <ion-label
+            class="text-sm min-w-[25%] border-2 bg-[#c0c0c0] border-[#aaaaaa] text-[#ffffffcc] rounded-md px-3 py-1">
+            Sensor down
+          </ion-label>
+          <ion-label matTooltip="Sensor status is interference or auto-scan" matTooltipPosition="below"
+            class="text-sm min-w-[25%] border-2 bg-[#FEE7A1] border-[#FFD75D] text-[#d8b13e] rounded-md px-3 py-1">
+            Sensor issue
+          </ion-label>
+          <ion-label
+            class="text-sm min-w-[25%] border-2 bg-[#5cae72cc] border-[#498057] text-[#f7f7f7cc] rounded-md px-3 py-1">
+            Not occupied
+          </ion-label>
+          <ion-label
+            class="text-sm min-w-[25%] border-2 bg-[#FEE3E3] border-[#FF4949] text-[#FF4949] rounded-md px-3 py-1">
+            Occupied
+          </ion-label>
+        </div>
+
+        <div class="legends flex flex-row gap-x-2" *ngIf="bll.highlightBy.value=='temp' && !bll.tempInF">
+          <ion-label style="width: 120px;"
+            class="text-sm min-w-[25%] border-2 bg-[#CCCCCC] border-[#999999] text-[#555555] rounded-md px-3 py-1">
+            Not Available
+          </ion-label>
+          <ion-label
+            class="text-sm min-w-[25%] border-2 bg-[#BFE0FF] border-[#1890FF] text-[#1890FF] rounded-md px-3 py-1">
+            <=20 </ion-label>
+              <ion-label matTooltip="Sensor status is interference or auto-scan" matTooltipPosition="below"
+                class="text-sm min-w-[25%] border-2 bg-[#5cae72cc] border-[#0d6e38] text-[#0d6e38] rounded-md px-3 py-1">
+                21-22
+              </ion-label>
+              <ion-label
+                class="text-sm min-w-[25%] border-2 bg-[#FEE7A1] border-[#FFD75D] text-[#d8b13e] rounded-md px-3 py-1">
+                23-24
+              </ion-label>
+              <ion-label
+                class="text-sm min-w-[25%] border-2 bg-[#FEE3E3] border-[#FF4949] text-[#FF4949] rounded-md px-3 py-1">
+                >=25
+              </ion-label>
+        </div>
+
+        <div class="legends flex flex-row gap-x-2" *ngIf="bll.highlightBy.value=='temp' && bll.tempInF">
+          <ion-label style="width: 120px;"
+            class="text-sm min-w-[25%] border-2 bg-[#CCCCCC] border-[#999999] text-[#555555] rounded-md px-3 py-1">
+            Not Available
+          </ion-label>
+          <ion-label
+            class="text-sm min-w-[25%] border-2 bg-[#BFE0FF] border-[#1890FF] text-[#1890FF] rounded-md px-3 py-1">
+            <=68 </ion-label>
+              <ion-label matTooltip="Sensor status is interference or auto-scan" matTooltipPosition="below"
+                class="text-sm min-w-[25%] border-2 bg-[#5cae72cc] border-[#0d6e38] text-[#0d6e38] rounded-md px-3 py-1">
+                69-72
+              </ion-label>
+              <ion-label
+                class="text-sm min-w-[25%] border-2 bg-[#FEE7A1] border-[#FFD75D] text-[#d8b13e] rounded-md px-3 py-1">
+                73-76
+              </ion-label>
+              <ion-label
+                class="text-sm min-w-[25%] border-2 bg-[#FEE3E3] border-[#FF4949] text-[#FF4949] rounded-md px-3 py-1">
+                >=77
+              </ion-label>
+        </div>
+
+        <div class="relative md:mt-0" (mouseover)="mouseover()" (mouseleave)="mouseleave()" style="margin-left: 130px;">
+          <div class="mr-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltipOccupancy" (mouseover)="mouseover()" (mouseleave)="mouseleave()" role="tooltip"
+            style="width: 400px;"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Current Occcupancy<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              This report is designed to show the occupancy detected in each area for a given floor within the last 8
+              minutes.<br>
+              <br><strong>Area Details</strong> - Click on the area to view the details for that area including the
+              occupancy, sound, light and humidity levels, temperature, and current sensor status.<br>
+              <br><strong>Floor Occupancy</strong> - The overall occupancy for the floor across all areas is shown in
+              the top-right corner of the floor plan.<br>
+              <br><strong>Area Highlight</strong> - Each area is highlighted according to one of the colors in the
+              legend:<br>
+            </p>
+            <p class="text-sm font-normal text-gray-800 pb-1" style="margin-left: 15px;">
+              <strong>Sensor down</strong> - The sensor is marked down once it stops communicating for a duration of
+              time (configurable within a System Parameter - default of 24 hrs.)<br>
+              <strong>Sensor issue</strong> - There is some sort of issue with the sensor at this time and therefore the
+              occupancy data may not be accurate. Click to view the area details pop-up to see the sensor status for
+              more information. Some sensor issues show up temporarily and go away on their own.<br>
+              <strong>Not occupied</strong> - No people are detected in the area.<br>
+              <strong>Occupied</strong> - One or more people are detected in the area.<br>
+            </p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              <br><strong>Refresh</strong> - This report automatically refreshes every minute, but there is also a
+              manual refresh button located at the bottom-right corner of the floor plan.<br>
+            </p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              <br><strong>Temperature Highlight</strong> - You have the option to switch to view area highlights by
+              current temperature values.<br>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-row w-full justify-end">
+          <ion-label class="current-occ-label">Current Occupancy for Floor as of {{bll.lastUpdateTime}}:
+            {{bll.floorOccupancy}}</ion-label>
+        </div>
+        <div class="flex flex-row items-center justify-end px-1">
+          <button (click)="toggleFullScreen()" class="flex bg-gray-300 items-center h-6 w-6" aria-label="maximize">
+            <ion-icon class="text-red-500 font-bold self-center" src="./../../../../assets/icon/svg/scan-outline.svg">
+            </ion-icon>
+          </button>
+        </div>
+      </div>
+      <div class="bg-white border-2 border-gray-200 shadow-sm w-full h-full" id="current-occupancy-map"></div>
+    </div>
+  </div>
+</ion-content>
+<!--Content-->
+
+<button *ngIf="bll.loadMap" [disabled]="!bll.canRefresh" mat-fab color="primary" (click)="bll.onRefresh()"
+  class="refresh-button disabled:contrast-50 disabled:cursor-not-allowed">
+  <mat-icon>refresh</mat-icon>
+</button>

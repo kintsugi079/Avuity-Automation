@@ -1,0 +1,20 @@
+{
+	"appId": "com.avuity.vuo365mobile",
+	"appName": "Avuity",
+	"webDir": "www/browser",
+	"bundledWebRuntime": false,
+	"server": {
+		"androidScheme": "https",
+		"allowNavigation": ["*"]
+	  }, 
+	  "android": {
+		"namespace": "capacitor.android.plugins",
+		"webContentsDebuggingEnabled": true,
+		"signingConfig": {
+			"keystorePath": "android/Avuity.keystore",
+			"keystorePassword": "avuity123",
+			"keystoreAlias": "avuity",
+			"keystoreAliasPassword": "avuity123"
+		}
+	  }
+}

@@ -1,0 +1,68 @@
+<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  Access Tokens
+</h1>
+
+<mat-progress-bar *ngIf="isLoading" type="indeterminate"></mat-progress-bar>
+
+<div class="content">
+
+  <div class="w-full">
+
+    <div class="h-full min-w-0 flex-auto overflow-y-auto">
+
+      <h2 class="mt-2 mb-4 text-xl font-semibold text-gray-500">Tokens</h2>
+      <h2 *ngIf="tokenList.length == 0 && !isLoading" class="mt-2 mb-4 text-xl font-semibold text-gray-300 text-center">
+        No Access Tokens Available
+      </h2>
+
+      <table class="w-full">
+        <tbody>
+          <tr *ngFor="let token of tokenList; let i = index"
+            [class]="{'bg-gray-100': i % 2 === 0, 'bg-gray-200': i % 2 !== 0}">
+            <td class="p-2">
+              <span class="text-sm text-gray-700">
+                {{token.accessToken}} ( Exp: {{token.expiration | date:'MM/dd/yyyy'}} )
+              </span>
+            </td>
+            <td class="p-2 flex justify-end">
+
+              <ion-icon name="copy" (click)="copyToClipboard(token.accessToken)"
+                style="font-size: 20px; cursor: pointer;" matTooltip="Copy to Clipboard" matTooltipPosition="above">
+              </ion-icon>
+
+              <ion-icon name="trash" (click)="deleteToken(token.AccessTokenId)"
+                style="font-size: 20px;margin-left: 20px;color: red; cursor: pointer;" matTooltip="Delete Token"
+                matTooltipPosition="above">
+              </ion-icon>
+
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="w-2/3 flex-none flex-col overflow-y-auto sm:flex">
+
+      <div id="entry-map-container" class="w-full h-[90%]">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+    Cancel
+  </button>
+  <button mat-flat-button color="primary" (click)="openCreateTokenModal()">
+    Add New Token
+  </button>
+</mat-dialog-actions>

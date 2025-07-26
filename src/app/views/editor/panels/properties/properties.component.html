@@ -1,0 +1,9 @@
+<ng-container *ngIf="groups.length; else elseBlock">
+  <sheet [groups]="groups"></sheet>
+</ng-container>
+
+<ng-template #elseBlock>
+  <div class="flex flex-col w-full h-32 items-center justify-center bg-gray-50 text-zinc-400 p-2.5 rounded border">
+      No properties
+  </div>
+</ng-template>

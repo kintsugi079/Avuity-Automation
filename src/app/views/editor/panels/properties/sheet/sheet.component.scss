@@ -1,0 +1,40 @@
+.mat-expansion-panel {
+    margin-bottom: 12px;
+}
+
+.mat-expansion-panel-header-description,
+.mat-expansion-panel-header-title {
+    margin-right: 0;
+}
+
+.panel-title {
+    white-space: nowrap;
+    margin-left: 8px;
+}
+
+.field {
+    width: 100%;
+    min-height: 84px;
+}
+
+.checkbox {
+    width: 100%;
+    min-height: 48px;
+}
+
+.checkbox:first-of-type {
+    margin-top: 8px;
+}
+
+.small-icon {
+    opacity: 0.65;
+}
+
+.property-row {
+    display: flex;
+    gap: 0 16px;
+}
+
+.property-row .property-field {
+    flex-grow: 1;
+}

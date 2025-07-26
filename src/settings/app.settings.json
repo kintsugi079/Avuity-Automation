@@ -1,0 +1,8 @@
+{
+    "dashboard": {
+        "allowedDomains": [
+            "avuity.com",
+            "binate-solutions.com"
+        ]
+    }
+}

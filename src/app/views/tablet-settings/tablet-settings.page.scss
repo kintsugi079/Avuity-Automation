@@ -1,0 +1,20 @@
+.tablet-settings .table {
+    border-collapse: collapse;
+    padding: 0;
+    width: calc(100% + 58px);
+    border: 1px solid #fbfbfb;
+    border-radius: 30px;
+    padding: 10px;
+    font-size: 13px;
+    margin-left: -28px;
+    margin-top: -28px;
+}
+
+.tablet-settings .table td {
+    border: 2px solid #fbfbfb;
+    padding: 10px;
+}
+
+::ng-deep .tablet-settings .padding-left-15 {
+    padding-left: 15px;
+}

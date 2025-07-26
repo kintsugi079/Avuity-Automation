@@ -1,0 +1,43 @@
+<h3>{{isEditFlow ? 'Edit' : 'Create'}} Firmware Type</h3>
+
+<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+
+<div class="content">
+  <div class="w-full mt-4">
+    <label>Device Type</label>
+    <mat-radio-group color="primary" [(ngModel)]="device">
+      <mat-radio-button *ngFor="let deviceType of deviceTypes" [value]="deviceType">
+        {{deviceType}}
+      </mat-radio-button>
+    </mat-radio-group>
+  </div>
+  <div *ngIf="isGateway" class="w-full mt-4">
+    <single-select [options]="clients" [(model)]="client" label="Client" placeholder="Select Client" labelKey="ClientId"
+      valueKey="ClientId" [optionDisabled]="isClientDisabled">
+    </single-select>
+  </div>
+  <div *ngIf="isSensor" class="w-full mt-4">
+    <p class="text-gray-800 font-medium text-sm py-1">Firmware Type</p>
+    <div class="relative rounded-md shadow-sm">
+      <input type="text" [(ngModel)]="name" numberInput autoFocus [delay]="500"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+  </div>
+  <div class="w-full my-4">
+    <p class="text-gray-800 font-medium text-sm py-1">Description</p>
+    <div class="relative rounded-md shadow-sm">
+      <input type="text" [(ngModel)]="desc" (keyup.enter)="onEnter()"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+  </div>
+</div>
+
+<div class="actions flex flex-row flex-grow items-center">
+  <span class="flex-grow"></span>
+  <button mat-stroked-button style="margin-right: 12px;" (click)="cancel()">
+    Cancel
+  </button>
+  <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</div>

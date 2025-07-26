@@ -1,0 +1,51 @@
+import { CommonModule, DatePipe } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { DirectivesModule } from '../../../directives/directives.module';
+import { DomSanitizerPipeModule } from '../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.module';
+import { FloorMapModule } from '../../../views/components/floor-map/floor-map.module';
+import { DeleteConfirmationModule } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatSearchSelectModule } from '../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSingleSelectModule } from '../../../views/shared/fields/material/single-select/single-select.module';
+import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { PagerModule } from '../../../views/shared/pager/pager.module';
+import { MatMultiSelectGrpModule } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
+import { MatSearchMultiSelectModule } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
+import { MaterialModule } from './material.module';
+import { SensorAreaDetailsComponent } from './sensor-map-area/sensor-area-details.component';
+import { SensorMapPageRoutingModule } from './sensor-map-routing.module';
+import { SensorMapPage } from './sensor-map.page';
+
+@NgModule({
+  declarations: [
+    SensorAreaDetailsComponent,
+    SensorMapPage
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MaterialModule,
+    PagerModule,
+    MultiSelectModule,
+    MultiSelectComponent,
+    MatSingleSelectModule,
+    MatSearchSelectModule,
+    MatSearchMultiSelectModule,
+    MatMultiSelectGrpModule,
+    NoDataFoundComponent,
+    DeleteConfirmationModule,
+    DirectivesModule,
+    DomSanitizerPipeModule,
+    HighlightPipeModule,
+    FloorMapModule,
+    SensorMapPageRoutingModule
+  ],
+  providers: [DatePipe]
+})
+export class SensorMapPageModule { }

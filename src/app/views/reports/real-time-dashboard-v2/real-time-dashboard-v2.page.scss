@@ -1,0 +1,115 @@
+.table-container {
+  overflow: auto;
+  margin-top: 15px;
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  background: white;
+}
+
+.mat-table {
+  width: 100%;
+}
+
+.mat-table td,
+.mat-table th {
+  padding: 10px;
+}
+
+.mat-table tr > th:last-child,
+.mat-table tr > td:last-child {
+  padding: 0px !important;
+  margin: 0px;
+}
+
+td.mat-cell,
+th.mat-header-cell {
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 10px !important;
+}
+
+th.mat-header-cell {
+  font-weight: 500;
+  color: black;
+  font-size: 15px;
+}
+
+td.mat-cell:first-child,
+th.mat-header-cell:first-child {
+  padding-left: 10px !important;
+  border-left: 0px solid rgba(0, 0, 0, 0.12);
+}
+
+::ng-deep .mat-button-wrapper div {
+  display: inline-block;
+}
+
+.red {
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  background-color: rgb(255 101 105);
+  color: #ffffff;
+}
+
+.yellow {
+  width: 100%;
+  padding: 10px;
+  background-color: rgb(255 215 93);
+  text-align: center;
+  color: #000000;
+}
+
+.green {
+  width: 100%;
+  padding: 10px;
+  background-color: rgb(29 208 109);
+  text-align: center;
+  color: #ffffff;
+}
+
+.blue {
+  width: calc(100% - 5px);
+  padding: 10px;
+  background-color: rgb(86 172 252);
+  text-align: center;
+  color: #ffffff;
+}
+
+::ng-deep .grey {
+  width: calc(100% - 5px);
+  padding: 10px;
+  background-color: #dddddd;
+  text-align: center;
+  color: #555555;
+}
+
+.multi-select {
+  display: flex;
+  width: 180px;
+}
+
+::ng-deep .multi-select > p {
+  display: inline-block;
+  margin-right: 5px;
+}
+
+::ng-deep .mat-cell-trend > div {
+  width: 100%;
+  text-align: center;
+}
+
+::ng-deep .mat-cell-trend .mat-icon {
+  font-size: 40px;
+  width: 100%;
+  height: 100%;
+}
+
+button > .mat-icon {
+  float: left;
+  margin-top: -5px;
+}
+
+button > div {
+  display: contents;
+}

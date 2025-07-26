@@ -1,0 +1,13 @@
+.initials-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  color: white;
+  font-size: xx-large;
+}
+.primary-svg path {
+  fill: var(--primary);
+}

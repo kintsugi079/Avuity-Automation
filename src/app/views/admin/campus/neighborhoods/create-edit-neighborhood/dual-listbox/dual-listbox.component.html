@@ -1,0 +1,207 @@
+<div class="dual-listbox-vertical-container">
+  <!-- Control Buttons (Now above the dual-listbox-container) -->
+  <div class="dual-listbox-actions">
+    <button 
+      mat-flat-button 
+      color="primary" 
+      class="move-button"
+      [disabled]="availableSelectedCount === 0 || isLoading"
+      (click)="moveToAssigned()"
+      title="Move selected to assigned">
+      <mat-icon>arrow_forward</mat-icon>
+      <span>Add</span>
+    </button>
+    <button 
+      mat-flat-button 
+      color="warn" 
+      class="move-button"
+      [disabled]="assignedSelectedCount === 0 || isLoading"
+      (click)="moveToAvailable()"
+      title="Move selected to available">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Remove</span>
+    </button>
+  </div>
+  
+  <div class="dual-listbox-container">
+    <!-- Available Areas (Left Side) -->
+    <div class="listbox-section">
+      <div class="listbox-header">
+        <h3 class="listbox-title">Available Areas</h3>
+        <span class="listbox-count">{{availableCount}} areas</span>
+      </div>
+      
+      <div class="search-container">
+        <input 
+          type="search" 
+          placeholder="Search available areas..."
+          class="search-input"
+          [(ngModel)]="availableSearchText"
+          (input)="onAvailableSearchChange()">
+      </div>
+
+      <div class="table-container">
+        <table mat-table [dataSource]="availableDataSource" matSort (matSortChange)="onAvailableSortChange($event)">
+          <!-- Select Column -->
+          <ng-container matColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef class="select-header">
+              <mat-checkbox 
+                color="primary" 
+                [checked]="isAvailableAllSelected()"
+                [indeterminate]="availableSelectedCount > 0 && availableSelectedCount < availableDataSource.data.length"
+                (change)="onAvailableSelectAll($event.checked)">
+              </mat-checkbox>
+            </th>
+            <td mat-cell *matCellDef="let item" class="select-cell">
+              <mat-checkbox 
+                color="primary" 
+                [checked]="isAvailableItemSelected(item)"
+                (change)="onAvailableItemSelect(item, $event.checked)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <!-- Floor Name Column -->
+          <ng-container matColumnDef="floorName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="floor-header">
+              Floor
+            </th>
+            <td mat-cell *matCellDef="let item" class="floor-cell">
+              {{item.floorName}}
+            </td>
+          </ng-container>
+
+          <!-- Area Name Column -->
+          <ng-container matColumnDef="areaName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="area-header">
+              Area Name
+            </th>
+            <td mat-cell *matCellDef="let item" class="area-cell">
+              {{item.AreaName}}
+            </td>
+          </ng-container>
+
+          <!-- Area Type Column -->
+          <ng-container matColumnDef="areaType">
+            <th mat-header-cell *matHeaderCellDef class="type-header">
+              Type
+            </th>
+            <td mat-cell *matCellDef="let item" class="type-cell">
+              {{item.areaTypeName}}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="availableDisplayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let item; columns: availableDisplayedColumns;" 
+              class="table-row"
+              [class.selected-row]="isAvailableItemSelected(item)">
+          </tr>
+        </table>
+
+        <div *ngIf="isLoading" class="loading-container">
+          <ion-skeleton-text [animated]="true" class="skeleton-row"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton-row"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton-row"></ion-skeleton-text>
+        </div>
+
+        <div *ngIf="!isLoading && availableDataSource.data.length === 0" class="empty-state">
+          <p>No available areas found</p>
+        </div>
+      </div>
+
+      <div class="selection-info">
+        <span *ngIf="availableSelectedCount > 0">{{availableSelectedCount}} selected</span>
+      </div>
+    </div>
+
+    <!-- Assigned Areas (Right Side) -->
+    <div class="listbox-section">
+      <div class="listbox-header">
+        <h3 class="listbox-title">Assigned Areas</h3>
+        <span class="listbox-count">{{assignedCount}} areas</span>
+      </div>
+      
+      <div class="search-container">
+        <input 
+          type="search" 
+          placeholder="Search assigned areas..."
+          class="search-input"
+          [(ngModel)]="assignedSearchText"
+          (input)="onAssignedSearchChange()">
+      </div>
+
+      <div class="table-container">
+        <table mat-table [dataSource]="assignedDataSource" matSort (matSortChange)="onAssignedSortChange($event)">
+          <!-- Select Column -->
+          <ng-container matColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef class="select-header">
+              <mat-checkbox 
+                color="primary" 
+                [checked]="isAssignedAllSelected()"
+                [indeterminate]="assignedSelectedCount > 0 && assignedSelectedCount < assignedDataSource.data.length"
+                (change)="onAssignedSelectAll($event.checked)">
+              </mat-checkbox>
+            </th>
+            <td mat-cell *matCellDef="let item" class="select-cell">
+              <mat-checkbox 
+                color="primary" 
+                [checked]="isAssignedItemSelected(item)"
+                (change)="onAssignedItemSelect(item, $event.checked)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <!-- Floor Name Column -->
+          <ng-container matColumnDef="floorName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="floor-header">
+              Floor
+            </th>
+            <td mat-cell *matCellDef="let item" class="floor-cell">
+              {{item.floorName}}
+            </td>
+          </ng-container>
+
+          <!-- Area Name Column -->
+          <ng-container matColumnDef="areaName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header class="area-header">
+              Area Name
+            </th>
+            <td mat-cell *matCellDef="let item" class="area-cell">
+              {{item.AreaName}}
+            </td>
+          </ng-container>
+
+          <!-- Area Type Column -->
+          <ng-container matColumnDef="areaType">
+            <th mat-header-cell *matHeaderCellDef class="type-header">
+              Type
+            </th>
+            <td mat-cell *matCellDef="let item" class="type-cell">
+              {{item.areaTypeName}}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="assignedDisplayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let item; columns: assignedDisplayedColumns;" 
+              class="table-row"
+              [class.selected-row]="isAssignedItemSelected(item)">
+          </tr>
+        </table>
+
+        <div *ngIf="isLoading" class="loading-container">
+          <ion-skeleton-text [animated]="true" class="skeleton-row"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton-row"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" class="skeleton-row"></ion-skeleton-text>
+        </div>
+
+        <div *ngIf="!isLoading && assignedDataSource.data.length === 0" class="empty-state">
+          <p>No areas assigned to this neighborhood</p>
+        </div>
+      </div>
+
+      <div class="selection-info">
+        <span *ngIf="assignedSelectedCount > 0">{{assignedSelectedCount}} selected</span>
+      </div>
+    </div>
+  </div>
+</div> 

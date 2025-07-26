@@ -1,0 +1,73 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Upload Areas
+    </ion-label>
+    <span class="flex-grow"></span>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Upload Area File</ion-card-title>
+        <ion-card-subtitle>Select a CSV or Excel file to upload</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <form (ngSubmit)="onSubmit()" #uploadForm="ngForm" class="table-container">
+
+          <div>
+            <span class="font-semibold">Select File</span>
+            <input style="display:none" class="ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv"
+              (change)="onFileChange($event)" />
+            <div class="flex space-x-2 items-center">
+              <label matRipple for="file-upload"
+                class="px-3 py-1 bg-transparent text-gray-500 border border-gray-500 rounded-md cursor-pointer">
+                Choose File
+              </label>
+              <span *ngIf="!selectedFile">No file chosen</span>
+              <span *ngIf="selectedFile">{{selectedFile.name}}</span>
+            </div>
+            <ion-text color="danger" *ngIf="csvError">
+              <span class="text-xs">{{errorMessage}}</span>
+            </ion-text>
+          </div>
+
+          <ion-item *ngIf="infoMessage" class="ion-no-padding">
+            <ion-text color="info">
+              {{infoMessage}}
+            </ion-text>
+          </ion-item>
+
+          <mat-table [dataSource]="areaDataSource" matSort *ngIf="areaDataSource.data.length > 0"
+            style="margin-top: 15px;">
+            <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
+              <mat-header-cell *matHeaderCellDef>
+                <span class="text-gray-800 font-medium text-sm text-center">
+                  {{ column }}
+                </span>
+              </mat-header-cell>
+              <mat-cell *matCellDef="let area">{{ area[column] }}</mat-cell>
+            </ng-container>
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;" [ngClass]="row.class"></mat-row>
+          </mat-table>
+          <mat-paginator [length]="areaDataSource.data.length" [pageSize]="areaDataSource.data.length"
+            [pageSizeOptions]="[areaDataSource.data.length]" style="display: none;"></mat-paginator>
+
+
+          <button type="submit" mat-flat-button autofocus color="primary" [disabled]="!selectedFile || csvError"
+            style="margin-top: 15px;">
+            <span>Upload</span>
+          </button>
+
+        </form>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

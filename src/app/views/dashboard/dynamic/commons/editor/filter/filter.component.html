@@ -1,0 +1,96 @@
+<ng-container *ngIf="filter" [ngSwitch]="type">
+
+    <ng-container *ngSwitchCase="Filter.Location">
+
+        <ng-container *ngIf="multiple; else singleSelect">
+            <mat-multi-select [required]="required" [model]="bll.getControl('location')" [options]="bll.locations"
+                label="Locations" placeholder="Select Locations" valueKey="locationId" labelKey="locationName"
+                (modelChange)="onLocationChange($event)" optionLabel>
+            </mat-multi-select>
+        </ng-container>
+
+        <ng-template #singleSelect>
+            <mat-single-select [required]="required" [model]="bll.getControl('location')" [options]="bll.locations"
+                label="Location" placeholder="Select Location" valueKey="locationId" labelKey="locationName"
+                (modelChange)="onLocationChange($event)" optionLabel hideVoidOption>
+            </mat-single-select>
+        </ng-template>
+
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Filter.Building">
+
+        <ng-container *ngIf="multiple; else singleSelect">
+            <mat-multi-select [required]="required" [disabled]="!bll.locationSelection"
+                [model]="bll.getControl('building')" [options]="bll.buildings" label="Buildings"
+                placeholder="Select Buildings" valueKey="buildingId" labelKey="buildingName"
+                (modelChange)="onBuildingChange($event)" optionLabel>
+            </mat-multi-select>
+        </ng-container>
+
+        <ng-template #singleSelect>
+            <mat-single-select [required]="required" [disabled]="!bll.locationSelection"
+                [model]="bll.getControl('building')" [options]="bll.buildings" label="Building"
+                placeholder="Select Building" valueKey="buildingId" labelKey="buildingName"
+                (modelChange)="onBuildingChange($event)" optionLabel hideVoidOption>
+            </mat-single-select>
+        </ng-template>
+
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Filter.Floor">
+
+        <ng-container *ngIf="multiple; else singleSelect">
+            <mat-multi-select [required]="required" [disabled]="!bll.buildings?.length"
+                [model]="bll.getControl('floor')" [options]="bll.floors" label="Floors" placeholder="Select Floors"
+                valueKey="floorId" labelKey="floorName" (modelChange)="onFloorChange($event)" optionLabel>
+            </mat-multi-select>
+        </ng-container>
+
+        <ng-template #singleSelect>
+            <mat-single-select [required]="required" [disabled]="!bll.buildingSelection"
+                [model]="bll.getControl('floor')" [options]="bll.floors" label="Floor" placeholder="Select Floor"
+                valueKey="floorId" labelKey="floorName" (modelChange)="onFloorChange($event)" optionLabel
+                hideVoidOption>
+            </mat-single-select>
+        </ng-template>
+
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Filter.AreaCategory">
+        <mat-multi-select required [disabled]="!bll.allCategories?.length || !bll.selectedFloors?.length"
+            [options]="bll.allCategories" [model]="bll.getControl('areaCategory')" label="Area Categories"
+            [placeholder]="bll.allCategories?.length > 0 ? 'Select Area Categories' : 'No Categories'"
+            labelKey="categoryName" valueKey="AreaCategoryId" (modelChange)="bll.onCategoriesChanged()">
+        </mat-multi-select>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Filter.AreaType">
+        <mat-multi-select required [disabled]="!bll.allowedAreaTypes?.length" [options]="bll.allowedAreaTypes"
+            [model]="bll.getControl('areaType')" label="Area Types" labelKey="AreaTypeName" valueKey="AreaTypeId"
+            [placeholder]="bll.allowedAreaTypes?.length > 0 ? 'Select Area Types' : 'No Area Types'">
+        </mat-multi-select>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Filter.DateRange">
+        <mat-date-range [required]="required" [model]="bll.dateRange" label="Date Range" [ranges]="dateRanges"
+            [isCustomDate]="bll.isCustomDate" [hideCalendars]="dateRangeFilter.hideCalendars"
+            [showRangeLabelOnInput]="dateRangeFilter.showRangeLabelOnInput" [selection]="bll.dateSelection"
+            (change)="bll.onDatesSelect($event)" (modelChange)="bll.onDatesSelect($event)">
+        </mat-date-range>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Filter.TimeRange">
+        <mat-time-range [required]="required" label="Time Range" [start]="bll.timeRange.startTime"
+            [end]="bll.timeRange.endTime" [timeGap]="timeRangeFilter.timeGap" (change)="bll.onTimesSelect($event)">
+        </mat-time-range>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="Filter.Weekdays">
+        <weekdays [required]="required" label="Weekdays" [model]="bll.getControl('weekdays')"
+            [dateRange]="bll.dateRange" (error)="bll.onWeekdaySelectionError($event)"
+            (modelChange)="bll.onWeekdaySelectionChange($event)">
+        </weekdays>
+    </ng-container>
+
+</ng-container>

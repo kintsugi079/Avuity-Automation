@@ -1,0 +1,206 @@
+<h1 mat-dialog-title>{{building.BuildingId}} - {{building.buildingName}}</h1>
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content>
+  <!-- <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner> -->
+  <div [hidden]="isLoading" class="flex flex-col w-full space-y-2">
+    <section>
+      <table class="text-sm text-left rtl:text-right text-gray-500 w-full">
+        <tr class="odd:bg-white even:bg-gray-50">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Location Name
+          </th>
+          <td class="px-6 py-4 border">
+            <span class="cursor-pointer hover:text-primary" (click)="viewLocation(building.LocationId)">
+              {{building?.locationName}}
+            </span>
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Building Name
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.buildingName}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Address
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.address}}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Lat/Lng
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.latlng ? building?.latlng : '(not set)'}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Sq Ft Rate
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.sqFtRate ? building?.sqFtRate : '(not set)'}}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Distance Ratio
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.distance_ratio ? building?.distance_ratio : '(not set)'}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Floor Separation
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.floor_separation ? building?.floor_separation : '(not set)'}}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Is Active?
+          </th>
+          <td class="px-6 py-4 border">
+            <span class="bg-green-600 p-1 text-white" *ngIf="isActive">
+              Yes
+            </span>
+            <span class="bg-red-600 p-1 text-white" *ngIf="!isActive">
+              No
+            </span>
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Map Highlighting
+          </th>
+          <td class="px-6 py-4 border">
+            <span *ngIf="building?.report_data == '0' ">Both</span>
+            <span *ngIf="building?.report_data == '1' ">Booking Data</span>
+            <span *ngIf="building?.report_data == '2' ">Sensor Data</span>
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Max Booking Days
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.bookingDays }}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Min Advance Booking Days
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.bookingTime }}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Area checkIn time limit (mins)
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.checkInTimeLimit}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Booking Start Time
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.bookingStartTime || '(not set)'}}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Booking End Time
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.bookingEndTime || '(not set)'}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Building Space ID
+          </th>
+          <td class="px-6 py-4 border">
+            {{building?.buildingSpaceId || '(not set)'}}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          </th>
+          <td class="px-6 py-4 border">
+          </td>
+        </tr>
+      </table>
+    </section>
+    <div class="flex justify-between items-center pt-4">
+      <h4>Floors</h4>
+      <div>
+        <button [disabled]="!canCreateFloor || !allowed" mat-flat-button color="primary"
+          (click)="createFloor(building?.BuildingId)">
+          Add Floor
+        </button>
+      </div>
+    </div>
+    <section>
+      <table mat-table [dataSource]="dataSourceFloors" matSort (matSortChange)="onSortChange($event)">
+        <!-- Floor id Column -->
+        <ng-container matColumnDef="floorId">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Floor ID
+          </th>
+          <td mat-cell *matCellDef="let floor">
+            {{floor.FloorId}}
+          </td>
+        </ng-container>
+
+        <!-- Floor Name Column -->
+        <ng-container matColumnDef="floorName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            Floor Name
+          </th>
+          <td mat-cell *matCellDef="let floor">
+            <span class="cursor-pointer hover:text-primary" (click)="viewFloor(floor)">{{floor.floorName}}</span>
+          </td>
+        </ng-container>
+
+        <!-- Star Column -->
+        <ng-container matColumnDef="star" stickyEnd>
+          <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+          <td class="items-center justify-center" mat-cell *matCellDef="let row;">
+
+            <button [disabled]="!canViewFloor || !allowed" mat-icon-button color="primary" class="small-icon-button"
+              (click)="viewFloor(row)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+
+            <button [disabled]="!canUpdateFloor || !allowed" mat-icon-button color="primary" class="small-icon-button"
+              (click)="editFloor(row)">
+              <mat-icon>edit</mat-icon>
+            </button>
+
+            <button [disabled]="!canDeleteFloor || !allowed" id="delete-{{row.FloorId}}" mat-icon-button color="warn"
+              class="small-icon-button" (click)="deleteFloor(row)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr class="bg-gray-50" mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
+        <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
+          *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
+
+      </table>
+      <div *ngIf="isLoading && !bll.floorsList?.length" class="w-full p-3">
+        <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+      </div>
+
+      <no-data-found *ngIf="!isLoading && bll.floorsList?.length == 0"></no-data-found>
+    </section>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+    Cancel
+  </button>
+  <!-- <button mat-flat-button color="primary" cdkFocusInitial (click)="openEditModal()">
+    Save
+  </button>
+  <button mat-flat-button color="warn" cdkFocusInitial (click)="openDeleteDialog(building.BuildingId)">
+    Delete
+  </button> -->
+</mat-dialog-actions>

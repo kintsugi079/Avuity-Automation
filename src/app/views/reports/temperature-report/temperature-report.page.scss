@@ -1,0 +1,122 @@
+.resize_cal_chart {
+  height: fit-content !important;
+  align-items: end;
+  justify-content: end;
+}
+
+.recent-alerts {
+  height: unset !important;
+}
+
+li {
+  list-style-type: disc;
+  pointer-events: auto;
+}
+
+th.mat-header-cell:first-of-type,
+td.mat-cell:first-of-type,
+td.mat-footer-cell:first-of-type {
+  padding-left: 0% !important;
+  padding-right: 0% !important;
+}
+th.mat-header-cell:last-of-type,
+td.mat-cell:last-of-type,
+td.mat-footer-cell:last-of-type {
+  padding-left: 0% !important;
+  padding-right: 0% !important;
+}
+/// time picker ///
+
+::ng-deep .mat-custom-form-field .mat-form-field {
+  display: flex !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-wrapper {
+  padding-bottom: 5px !important;
+  padding-right: 10px !important;
+}
+
+::ng-deep .custom-mat-select .mat-select-value {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-underline {
+  display: none !important;
+}
+
+::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+  transform: translateY(0%) !important;
+}
+
+::ng-deep .custom-mat-select .mat-select-trigger {
+  bottom: 4px !important;
+}
+
+::ng-deep .custom-infix-form-field .mat-form-field-infix {
+  width: 106px !important;
+  min-width: 75px !important;
+  height: 5px !important;
+}
+
+::ng-deep .custom-infix-form-field .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: white !important;
+  padding: 0% !important;
+  border-bottom: white transparent !important;
+  height: 0px !important;
+}
+
+//mat-table
+.mat-table {
+  width: 97%;
+
+  &.resizing {
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    cursor: col-resize;
+  }
+
+  .mat-cell {
+    span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .mat-header-cell {
+    position: relative;
+    --tw-bg-opacity: 1;
+    background-color: rgb(243 244 246 / var(--tw-bg-opacity));
+    &:not(:last-child) {
+      .resize-holder {
+        cursor: col-resize;
+        width: 20px;
+        height: 100%;
+        position: absolute;
+        right: -10px;
+        top: 0;
+        z-index: 1;
+      }
+    }
+  }
+
+  .mat-cell {
+    width: 97px !important;
+    align-items: center !important;
+  }
+  .mat-header-cell {
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+    width: 80px !important;
+    padding-left: 10px !important;
+
+    &:not(:nth-child(1)) {
+      padding: 0 10px;
+    }
+  }
+}
+
+/// time picker ///

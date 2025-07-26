@@ -1,0 +1,67 @@
+<h1 mat-dialog-title>{{title}}</h1>
+
+<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content class="flex-col">
+
+  <div>
+    <div class="field">
+      <p class="text-gray-800 font-medium text-sm py-1">Asset ID</p>
+      <div class="relative rounded-md shadow-sm">
+        <input id="focusField" [disabled]="isViewOnly || isEditFlow" type="number" [(ngModel)]="id"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <mat-hint class="py-1" [class.invisible]="id">
+        <span class="field-hint">* Required</span>
+      </mat-hint>
+    </div>
+    <div class="field">
+      <p class="text-gray-800 font-medium text-sm py-1">Asset Name</p>
+      <div class="relative rounded-md shadow-sm">
+        <input id="focusField" [disabled]="isViewOnly" type="text" [(ngModel)]="name"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <mat-hint class="py-1" [class.invisible]="name">
+        <span class="field-hint">* Required</span>
+      </mat-hint>
+    </div>
+    <div class="field">
+      <p class="text-gray-800 font-medium text-sm py-1">Asset Type</p>
+      <mat-select [disabled]="isViewOnly" [(ngModel)]="assetTypeId" disableRipple placeholder="Select Type"
+        class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+        <mat-option [value]="">
+          Select Type
+        </mat-option>
+        <ng-container *ngFor="let option of assetsBll.assetTypes;">
+          <mat-option [value]="option.assetTypeId">
+            {{option.assetTypeName}}
+          </mat-option>
+        </ng-container>
+      </mat-select>
+      <mat-hint class="py-1" [class.invisible]="assetTypeId">
+        <span class="field-hint">* Required</span>
+      </mat-hint>
+    </div>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <ng-container *ngIf="isViewOnly">
+    <button mat-stroked-button mat-dialog-close>
+      Cancel
+    </button>
+    <button [disabled]="!canSave" mat-flat-button color="primary" cdkFocusInitial (click)="onEdit()">
+      Edit
+    </button>
+  </ng-container>
+  <ng-container *ngIf="!isViewOnly">
+    <button mat-stroked-button mat-dialog-close>
+      Cancel
+    </button>
+    <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+      Save
+    </button>
+  </ng-container>
+
+</mat-dialog-actions>

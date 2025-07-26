@@ -1,0 +1,177 @@
+<h1 mat-dialog-title *ngIf="type == 'create'">Create Building</h1>
+<h1 mat-dialog-title *ngIf="type == 'edit'">Update Building: {{buildingData['BuildingId']}} - {{buildingData.buildingName}}</h1>
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content >
+  <!-- <mat-spinner *ngIf="isLoading && !(bll.isAllowedBooking$ | async)" diameter="50" style="margin: auto;" ></mat-spinner> -->
+  <form [hidden]="isLoading && !allowedBooking" [formGroup]="buildingForm" class="items-center w-full space-y-2">
+    <div class="flex w-full space-x-2">
+      <div class="w-full">
+        <p class="text-gray-800 font-medium text-sm py-1">Location Name</p>
+        <mat-select formControlName="LocationId" disableRipple  class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+          <mat-option *ngFor="let location of locations" [value]="location.LocationId">
+            {{location.locationName}}
+          </mat-option>
+        </mat-select>
+        <ion-text color="danger"
+            *ngIf="buildingForm.controls.LocationId.invalid  &&
+            (buildingForm.controls.LocationId.touched || buildingForm.controls.LocationId.dirty)">
+            <span class="text-xs">Location ID is Required</span>
+          </ion-text>
+      </div>
+      <div class="w-full">
+        <p class="text-gray-800 font-medium text-sm py-1">Building Name</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="buildingName" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <ion-text color="danger"
+            *ngIf="buildingForm.controls.buildingName.invalid  &&
+            (buildingForm.controls.buildingName.touched || buildingForm.controls.buildingName.dirty)">
+            <span class="text-xs">Building Name is Required</span>
+          </ion-text>
+      </div>
+    </div>
+    <div class="flex w-full space-x-2">
+      <div class="w-full">
+        <p class="text-gray-800 font-medium text-sm py-1">Address</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="address" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <ion-text color="danger"
+            *ngIf="buildingForm.controls.address.invalid  &&
+            (buildingForm.controls.address.touched || buildingForm.controls.address.dirty)">
+            <span class="text-xs">Address is Required</span>
+          </ion-text>
+      </div>
+      <div class="w-full">
+        <p class="text-gray-800 font-medium text-sm py-1">Latlng</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="latlng" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+    <div class="flex w-full space-x-2">
+      <div class="w-full">
+        <p class="text-gray-800 font-medium text-sm py-1">Sq Ft Rate</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="sqFtRate" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="w-full">
+        <p class="text-gray-800 font-medium text-sm py-1">Distance Ratio</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="distance_ratio" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+    <div  class="flex w-full space-x-2">
+      <div class="w-full">
+        <p class="text-gray-800 font-medium text-sm py-1">Floor Separation</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="floor_separation" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="w-full">
+        <p class="text-gray-800 font-medium text-sm py-1">Is Active?</p>
+        <ion-toggle ion-toggle-text="yes;no" formControlName="isActive">
+        </ion-toggle>
+      </div>
+    </div>
+    <div class="w-full">
+      <ion-radio-group formControlName="report_data">
+        <p class="text-gray-800 font-medium text-sm py-1">Map Highlighting</p>
+
+        <div class="flex flex-auto">
+          <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
+            <ion-label>Booking Data</ion-label>
+            <ion-radio slot="start" value="1"></ion-radio>
+          </ion-item>
+
+          <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
+            <ion-label>Sensor Data</ion-label>
+            <ion-radio slot="start" value="2"></ion-radio>
+          </ion-item>
+
+          <ion-item lines="none"  class="text-gray-800 font-normal text-sm py-1">
+            <ion-label>Both</ion-label>
+            <ion-radio slot="start" value="0"></ion-radio>
+          </ion-item>
+        </div>
+      </ion-radio-group>
+    </div>
+    <div [hidden]="!(allowedBooking == 1)" class="flex w-full space-x-2">
+      <div class="w-1/2">
+        <p class="text-gray-800 font-medium text-sm py-1">Max Booking Days</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="bookingDays" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div class="w-1/2">
+        <p class="text-gray-800 font-medium text-sm py-1">Min Advance Booking Days</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="bookingTime" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+    <div class="flex w-full space-x-2">
+      <div class="w-1/2">
+        <p class="text-gray-800 font-medium text-sm py-1">Booking Start Time</p>
+        <mat-select formControlName="bookingStartTime" class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+          <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+            {{time.timeValue}}
+          </mat-option>
+        </mat-select>
+      </div>
+      <div class="w-1/2">
+        <p class="text-gray-800 font-medium text-sm py-1">Booking End Time</p>
+        <mat-select formControlName="bookingEndTime" class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+          <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+            {{time.timeValue}}
+          </mat-option>
+        </mat-select>
+        <ion-text color="danger" *ngIf="buildingForm.hasError('invalidTimeRange')">
+          <span class="text-xs">End time must be greater than start time</span>
+        </ion-text>
+      </div>
+    </div>
+    <div class="flex w-full space-x-2">
+      <div class="w-1/2">
+        <p class="text-gray-800 font-medium text-sm py-1">Building Space ID</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="buildingSpaceId" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+      <div [hidden]="!(allowedBooking == 1)" class="w-1/2">
+        <p class="text-gray-800 font-medium text-sm py-1">Area checkIn time limit (mins)</p>
+        <div class="relative rounded-md shadow-sm">
+          <input formControlName="checkInTimeLimit" type="text"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <ion-text color="danger" *ngIf="buildingForm.controls.checkInTimeLimit.invalid  &&
+          (buildingForm.controls.checkInTimeLimit.touched || buildingForm.controls.checkInTimeLimit.dirty)">
+          <span class="text-xs">Area checkIn time limit is Required</span>
+        </ion-text>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button  mat-stroked-button color="basic"
+    (click)="onCancel()" [disabled]="isLoading">
+    Cancel
+  </button>
+  <button  mat-flat-button color="primary"
+    [disabled]="buildingForm.invalid || isLoading"
+    (click)="onCreateUpdateBuilding()">
+    Save
+  </button>
+</mat-dialog-actions>

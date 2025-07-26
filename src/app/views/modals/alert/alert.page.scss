@@ -1,0 +1,39 @@
+.initials-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+}
+
+.chip-container {
+  margin-top: 6px !important;
+
+  ion-chip {
+    font-size: 10px !important;
+
+    ion-icon {
+      font-size: 16px !important;
+    }
+  }
+}
+
+.data-not-found-container {
+  text-align: center;
+  padding: 20px;
+  left: 0;
+  right: 0;
+  width: 100%;
+
+  ion-icon {
+    font-size: 8rem;
+    color: #D7D8DA;
+  }
+
+  .title {
+    color: #D7D8DA;
+    font-weight: bolder;
+  }
+}

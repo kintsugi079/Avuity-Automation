@@ -1,0 +1,111 @@
+<mat-accordion>
+  <ng-container *ngFor="let group of groups">
+    <mat-expansion-panel [expanded]="group.expand" (opened)="onExpand(group)" (closed)="onCollapse(group)">
+      <mat-expansion-panel-header>
+        <mat-panel-title class="flex flex-row items-center space-x-2">
+          <mat-icon color="primary">{{group.icon}}</mat-icon>
+          <span class="panel-title">
+            {{group.title}}
+          </span>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <ng-container *ngTemplateOutlet="factory; context: { group }"></ng-container>
+
+    </mat-expansion-panel>
+  </ng-container>
+</mat-accordion>
+
+
+<ng-template #factory let-group="group">
+  <ng-container *ngVar="group.config as conf">
+    <ng-container *ngIf="!group.fields?.length">
+      <span class="text-gray-500">
+        {{group.name == 'filters' ? 'No filters found' : 'No fields found' }}
+      </span>
+    </ng-container>
+    <ng-container *ngIf="group.fields?.length">
+      <ng-container *ngFor="let field of group.fields">
+        <ng-container [ngSwitch]="field.type" *ngVar="field.key as key">
+
+          <ng-container *ngSwitchCase="Field.Fieldset">
+            <fieldset>
+              <legend>{{field.legend}}</legend>
+              <ng-container *ngTemplateOutlet="factory; context: { group: field }"></ng-container>
+            </fieldset>
+          </ng-container>
+
+          <div class="field" *ngSwitchCase="Field.String">
+            <div class="flex flex-row items-center space-x-1">
+              <p class="text-gray-800 font-medium text-sm py-1">{{field.label}} {{field.required ? '*' : ''}}</p>
+              <mat-icon *ngIf="field.help" class="small-icon" matTooltipPosition="above" [matTooltip]="field.help"
+                svgIcon="info">
+              </mat-icon>
+            </div>
+            <div class="relative rounded-md shadow-sm">
+              <input type="text" [formControl]="field.control" (input)="onChange(group, field)"
+                [placeholder]="field.placeholder"
+                class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            </div>
+          </div>
+
+          <div class="field" *ngSwitchCase="Field.Style">
+            <div class="flex flex-row items-center space-x-1">
+              <p class="text-gray-800 font-medium text-sm py-1">{{field.label}} {{field.required ? '*' : ''}}</p>
+              <mat-icon *ngIf="field.help" class="small-icon" matTooltipPosition="above" [matTooltip]="field.help"
+                svgIcon="info">
+              </mat-icon>
+            </div>
+            <div class="relative rounded-md shadow-sm">
+              <input type="text" [formControl]="field.control" (input)="onChange(group, field)"
+                [placeholder]="field.placeholder"
+                class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            </div>
+            <mat-error *ngIf="field.control.hasError('style')" class="py-1">
+              Invalid {{field.key}} input
+            </mat-error>
+          </div>
+
+          <div class="field" *ngSwitchCase="Field.Color">
+            <color-picker [(color)]="conf[key]" [label]="field.label"
+              (colorChange)="onChange(group, field)"></color-picker>
+          </div>
+
+          <div class="checkbox" *ngSwitchCase="Field.Checkbox">
+            <mat-checkbox [disabled]="field.readonly || field.disabled" color="primary" class="sm:text-sm"
+              [(ngModel)]="conf[key]" (change)="onChange(group, field, $event)">
+              <div class="flex flex-row items-center gap-x-2">
+                {{field.label}}
+                <mat-icon *ngIf="field.help" class="small-icon" matTooltipPosition="above" [matTooltip]="field.help"
+                  svgIcon="info">
+                </mat-icon>
+              </div>
+            </mat-checkbox>
+          </div>
+
+          <div class="field" *ngSwitchCase="Field.SingleSelect">
+            <mat-single-select [disabled]="field.disabled" class="w-full" [model]="field.control" [options]="group[key]"
+              [label]="field.label" [placeholder]="field.placeholder" valueKey="value" labelKey="name"
+              (modelChange)="onChange(group, field, $event)" optionLabel hideVoidOption>
+            </mat-single-select>
+          </div>
+
+          <div class="field" *ngSwitchCase="Field.MultiSelect">
+            <mat-multi-select [disabled]="field.disabled" class="w-full" [model]="field.control" [options]="group[key]"
+              [label]="field.label" [placeholder]="field.placeholder" valueKey="value" labelKey="name"
+              (modelChange)="onChange(group, field, $event)" optionLabel hideVoidOption>
+            </mat-multi-select>
+          </div>
+
+          <div class="field" *ngSwitchCase="Field.MultiSelectGroup">
+            <mat-multi-select-grp [disabled]="field.disabled" class="w-full" [control]="field.control"
+              [model]="field.control?.value" [groups]="group[key]" [label]="field.label"
+              [placeholder]="field.placeholder">
+            </mat-multi-select-grp>
+          </div>
+
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</ng-template>

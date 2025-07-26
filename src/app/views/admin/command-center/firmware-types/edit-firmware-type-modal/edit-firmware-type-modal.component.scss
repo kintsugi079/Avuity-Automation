@@ -1,0 +1,19 @@
+.content {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 400px;
+}
+
+.actions {
+    height: 80px;
+}
+
+mat-radio-group {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+mat-radio-button {
+    margin: 6px 8px;
+}

@@ -1,0 +1,44 @@
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { DirectivesModule } from '../../../../directives/directives.module';
+import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
+import { AuthImageModule } from '../../../../views/shared/auth-image/auth-image.module';
+import { DeleteConfirmationModule } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { ImageFileModule } from '../../../../views/shared/fields/img-file/img-file.module';
+import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
+import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { BookingImageDialogComponent } from './booking-image-dialog/booking-image-dialog.component';
+import { BookingImagesRoutingModule } from './booking-images-routing.module';
+import { BookingImagesPage } from './booking-images.page';
+import { MaterialModule } from './material.module';
+import { ViewBookingImageComponent } from './view-booking-image/view-booking-image.component';
+
+@NgModule({
+  declarations: [
+    BookingImageDialogComponent,
+    ViewBookingImageComponent,
+    BookingImagesPage
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    PagerModule,
+    MaterialModule,
+    MatSearchSelectModule,
+    ImageFileModule,
+    AuthImageModule,
+    NoDataFoundComponent,
+    DomSanitizerPipeModule,
+    HighlightPipeModule,
+    DirectivesModule,
+    DeleteConfirmationModule,
+    BookingImagesRoutingModule
+  ]
+})
+export class BookingImagesModule { }

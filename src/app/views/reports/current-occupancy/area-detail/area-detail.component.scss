@@ -1,0 +1,18 @@
+.content {
+    padding: 8px;
+}
+
+.text-xs {
+    cursor: default !important;
+}
+
+.icon {
+    color: #aaa;
+}
+
+.status {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0.8;
+}

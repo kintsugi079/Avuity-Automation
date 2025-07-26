@@ -1,0 +1,148 @@
+<div class="top-actions">
+  <button [disabled]="!allowed" tabindex="-1" mat-icon-button color="primary" (click)="openQRCode()"
+    matTooltip="Generate QR code for Booking or Check-in">
+    <mat-icon>qr_code</mat-icon>
+  </button>
+  <button tabindex="-2" mat-icon-button class="ml-4" aria-label="close dialog" mat-dialog-close>
+    <mat-icon style="opacity: 0.70;">close</mat-icon>
+  </button>
+</div>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  Area - {{area.name}}
+</h1>
+
+<div class="content flex flex-col">
+  <ion-progress-bar [class.invisible]="!isLoading" type="indeterminate"></ion-progress-bar>
+  <section class="table-container">
+    <table mat-table [dataSource]="detail">
+
+      <!-- Property Name Column -->
+      <ng-container matColumnDef="label1">
+        <td mat-cell *matCellDef="let a"> {{a.data[0]?.label}} </td>
+      </ng-container>
+
+      <!-- Property Value Column -->
+      <ng-container matColumnDef="value1">
+        <td mat-cell *matCellDef="let a" class="motion-zone">
+          <ng-container *ngVar="a.data[0] as x">
+            {{x?.value}}
+            <ng-container *ngIf="x?.key == 'motionZone' && x?.value && x?.value != '(not set)'">
+              <button mat-icon-button class="copy-btn small-icon-button" color="primary"
+                (click)="$event.stopPropagation()" [cdkCopyToClipboard]="x.value">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </ng-container>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Property Name Column -->
+      <ng-container matColumnDef="label2">
+        <td mat-cell *matCellDef="let a"> {{a.data[1]?.label}} </td>
+      </ng-container>
+
+      <!-- Property Value Column -->
+      <ng-container matColumnDef="value2">
+        <td mat-cell *matCellDef="let a"> {{a.data[1]?.value}} </td>
+      </ng-container>
+
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </section>
+
+  <section class="sensor-table-container mt-12">
+    <table mat-table [dataSource]="sensorDataSource" matSort (matSortChange)="onSortChange($event)">
+
+      <!-- Index Column -->
+      <ng-container matColumnDef="index" sticky>
+        <th mat-header-cell *matHeaderCellDef> No. </th>
+        <td mat-cell *matCellDef="let i = index"> {{i + 1}} </td>
+      </ng-container>
+
+      <!-- Sensor ID Column -->
+      <ng-container matColumnDef="sensor">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor ID </th>
+        <td mat-cell *matCellDef="let s" class="sensor-id">
+          <span>{{s.SensorId}}</span>
+          <button *ngIf="s.SensorId" mat-icon-button class="copy-btn small-icon-button" color="primary"
+            (click)="$event.stopPropagation()" [cdkCopyToClipboard]="s.SensorId">
+            <mat-icon>content_copy</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Sensor Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Name </th>
+        <td mat-cell *matCellDef="let s"> {{s.sensorName || '(not set)'}} </td>
+      </ng-container>
+
+      <!-- Last Logged Message Column -->
+      <ng-container matColumnDef="log">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Last Logged Message </th>
+        <td mat-cell *matCellDef="let s"> {{s.lastLogTs}} </td>
+      </ng-container>
+
+      <!-- Signal Level Column -->
+      <ng-container matColumnDef="signalLevel">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Signal Level </th>
+        <td mat-cell *matCellDef="let s">
+          <div class="flex items-center justify-center">
+            <ng-container *ngIf="signalLevel(s) as icon; else notSet">
+              <img src="{{icon}}" />
+            </ng-container>
+            <ng-template #notSet>(not set)</ng-template>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Battery Level Column -->
+      <ng-container matColumnDef="batteryLevel">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Battery Level </th>
+        <td mat-cell *matCellDef="let s">
+          <div class="flex items-center justify-center">
+            <ng-container *ngIf="batteryLevel(s) as icon; else notSet">
+              <img src="{{icon}}" />
+            </ng-container>
+            <ng-template #notSet>(not set)</ng-template>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Star Column -->
+      <ng-container matColumnDef="star" stickyEnd>
+        <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+        <td class="items-center justify-center" mat-cell *matCellDef="let s">
+          <button [disabled]="!canManageSensor" mat-icon-button color="primary" class="small-icon-button"
+            (click)="viewSensor(s)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button [disabled]="!canManageSensor" mat-icon-button color="primary" class="small-icon-button"
+            (click)="editSensor(s)">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="sensorDataColumns; sticky: true;"></tr>
+      <tr mat-row *matRowDef="let row; columns: sensorDataColumns;"></tr>
+    </table>
+
+    <div *ngIf="isLoading" class="w-full">
+      <ion-skeleton-text [animated]="isLoading" class="w-full h-10"></ion-skeleton-text>
+    </div>
+
+    <no-data-found *ngIf="!isLoading && !sensorData?.length" [message]="'No results found'" hideImage
+      showBorder></no-data-found>
+  </section>
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+    Cancel
+  </button>
+  <button [disabled]="!canUpdate || !allowed" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+</mat-dialog-actions>

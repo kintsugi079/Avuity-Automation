@@ -1,0 +1,13 @@
+import { HttpClient } from '@angular/common/http';
+import { TranslateLoader } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
+
+export class TranslateHttpLoader implements TranslateLoader {
+
+    constructor(private http: HttpClient) { }
+
+    getTranslation(lang: string): Observable<any> {
+        return this.http.get(`assets/language?id=${lang}`);
+    }
+
+}

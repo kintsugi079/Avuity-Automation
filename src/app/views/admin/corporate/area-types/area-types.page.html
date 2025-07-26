@@ -1,0 +1,170 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800 single-line">
+      Area Types
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <!--Content-->
+
+    <!-- Area Types -->
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex space-x-2 items-center pb-4">
+        <span class="flex-grow"></span>
+        <div class="export-columns">
+          <multi-select [disabled]="isOperationRunning" [options]="exportColumns" allSelectedText="All Columns"
+            [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
+          </multi-select>
+        </div>
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+          <span class="mr-[16px]">Export</span>
+          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-select-arrow"></div>
+          </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item (click)="onExport('csv')">
+            <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+            <span class="ml-4">CSV</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onExport('xlsx')">
+            <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+            <span class="ml-4">Excel 2007+</span>
+          </button>
+        </mat-menu>
+        <button [disabled]="!canCreate" mat-flat-button color="primary" (click)="createAreaType()">
+          Create
+        </button>
+      </div>
+
+      <section class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+
+          <!-- Index Column -->
+          <ng-container matColumnDef="index" sticky>
+            <th mat-header-cell *matHeaderCellDef> No. </th>
+            <td mat-cell *matCellDef="let i = index"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Area Category Name Column -->
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Category Name </th>
+            <td mat-cell *matCellDef="let a"> {{a.category}} </td>
+          </ng-container>
+
+          <!-- Area Type Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Type Name </th>
+            <td mat-cell *matCellDef="let a"> {{a.name}} </td>
+          </ng-container>
+
+          <!-- Area Type Description Column -->
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Type Description </th>
+            <td mat-cell *matCellDef="let a"> {{a.description}} </td>
+          </ng-container>
+
+          <!-- Use In Capacity Column -->
+          <ng-container matColumnDef="useInCapacity">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Use In Capacity </th>
+            <td mat-cell *matCellDef="let a" class="center-text">
+              <div *ngIf="a.useInCapacity == 1" class="green box">Yes</div>
+              <div *ngIf="a.useInCapacity == 0" class="red box">No</div>
+            </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let a; let i = index">
+
+              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+                (click)="openAreaType(a)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+                (click)="editAreaType(a)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button [disabled]="!canDelete" mat-icon-button color="warn" class="small-icon-button"
+                (click)="presentPopover(a)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Header row first group -->
+          <ng-container matColumnDef="header-index" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <mat-icon class="search-icon">search</mat-icon>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-category">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="categoryFilter" placeholder="Search by Category"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-name">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="nameFilter" placeholder="Search by Name"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-description">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="descFilter" placeholder="Search by Description"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-useInCapacity">
+            <th mat-header-cell *matHeaderCellDef="let a" [attr.colspan]="1" class="center-text">
+              <ion-select [formControl]="useInCapacityFilter" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option *ngFor="let option of capacityOptions" value="{{option.value}}">
+                  {{option.label}}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="!hasTableData" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>

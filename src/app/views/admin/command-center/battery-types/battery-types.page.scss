@@ -1,0 +1,69 @@
+.content {
+    overflow-x: hidden;
+    padding-bottom: 48px;
+}
+
+.type-table {
+    border: 1px solid #e0e0e0;
+    max-width: 100%;
+    overflow: auto;
+
+    .mat-row:hover {
+        background-color: #f5f7fa;
+    }
+
+    .mat-column-id {
+        flex: 0 0 20% !important;
+        width: 20% !important;
+        white-space: nowrap;
+    }
+
+    th {
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    th.mat-sort-header-sorted {
+        color: black;
+    }
+
+    td button {
+        margin: 0 4px;
+    }
+
+    td.mat-column-star {
+        width: 90px;
+        padding: 0 8px;
+    }
+
+    th.mat-column-name,
+    td.mat-column-name {
+        padding-left: 24px;
+    }
+
+    th.mat-column-value,
+    td.mat-column-value {
+        padding-left: 24px;
+    }
+
+    .mat-cell,
+    .mat-header-cell {
+        border-right: 1px solid #e0e0e0;
+    }
+
+    // .mat-mdc-table-sticky-border-elem-right
+    .mat-table-sticky-border-elem-right {
+        border-left: 1px solid #e0e0e0;
+    }
+
+    // .mat-mdc-table-sticky-border-elem-left
+    .mat-table-sticky-border-elem-left {
+        border-right: 1px solid #e0e0e0;
+    }
+}
+
+
+
+ion-progress-bar {
+    position: fixed;
+}

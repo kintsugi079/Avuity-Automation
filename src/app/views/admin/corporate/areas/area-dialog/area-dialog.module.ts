@@ -1,0 +1,30 @@
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { DirectivesModule } from '../../../../../directives/directives.module';
+import { MultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSingleSelectModule } from '../../../../../views/shared/fields/material/single-select/single-select.module';
+import { MultiSelectModule } from '../../../../../views/shared/fields/multi-select/multi-select.module';
+import { AreaDialogComponent } from '../area-dialog/area-dialog.component';
+import { MaterialModule } from './material.module';
+
+@NgModule({
+  declarations: [
+    AreaDialogComponent
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MaterialModule,
+    MultiSelectModule,
+    MatSingleSelectModule,
+    MultiSelectComponent,
+    MatSearchSelectModule,
+    DirectivesModule
+  ]
+})
+export class AreaDialogModule { }

@@ -1,0 +1,45 @@
+<p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
+  {{label}} {{required ? '*' : ''}}
+</p>
+<div [id]="triggerId" (click)="presentPopover()" [class.default]="disabled" [class.border-primary]="isOpen"
+  [class.ring-primary]="isOpen" class="form-field flex w-full rounded-md items-center h-8 border-2 border-gray-300">
+  <div class="trigger flex flex-row w-full items-center" [class.trigger-disabled]="disabled">
+    <span *ngIf="!selection" class="trigger-text placeholder">
+      {{placeholder || label}}
+    </span>
+    <span *ngIf="selection" class="trigger-text selection-text">
+      {{getLabel(selection)}}
+    </span>
+    <span class="flex-grow"></span>
+    <div class="mat-select-arrow-wrapper" [class.disabled]="disabled">
+      <div class="mat-select-arrow"></div>
+    </div>
+  </div>
+</div>
+
+<mat-hint *ngIf="required && !selection">
+  <span class="field-hint">* Required</span>
+</mat-hint>
+
+<ion-popover class="popover" #popover [trigger]="triggerId" size="cover" [isOpen]="isOpen"
+  (didDismiss)="isOpen = false">
+  <ng-template>
+    <ion-content>
+      <ion-list *ngIf="count">
+        <ion-radio-group [value]="model" (ionChange)="onChange($event)">
+          <ion-item #listItem *ngFor="let option of options" [class.selected-item]="isSelected(option)"
+            [disabled]="isOptionDisabled(option)">
+            <ion-label class="option-text">{{getLabel(option)}}</ion-label>
+            <ion-radio justify="end" [value]="getValue(option)"></ion-radio>
+          </ion-item>
+        </ion-radio-group>
+      </ion-list>
+      <ion-item *ngIf="!count">
+        <ion-label>Nothing to select</ion-label>
+        <button mat-icon-button (click)="closePopover()">
+          <mat-icon style="color: #aaa;">close</mat-icon>
+        </button>
+      </ion-item>
+    </ion-content>
+  </ng-template>
+</ion-popover>

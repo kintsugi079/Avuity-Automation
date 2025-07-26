@@ -1,0 +1,105 @@
+<h1 mat-dialog-title *ngIf="type == 'create'">Create Neighborhood</h1>
+<h1 mat-dialog-title *ngIf="type == 'upload'">Upload Neighborhoods</h1>
+<h1 mat-dialog-title *ngIf="type == 'edit'">Update Neighborhood: {{neighborhoodData.neighborhoodName}}</h1>
+
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+<mat-dialog-content>
+  <div [hidden]="isLoading || type == 'upload'">
+    <div>
+      <form [formGroup]="neighborhoodForm" class="flex flex-col w-full space-y-3">
+        <div class="w-full">
+          <p class="text-gray-800 font-medium text-sm py-1">Building ID</p>
+          <mat-select formControlName="BuildingId" disableRipple
+            class="items-center border-[1px] h-8 rounded-md w-full shadow-sm border-gray-300 bg-white text-sm">
+            <mat-option *ngFor="let building of buildings" [value]="building.BuildingId">
+              {{building.buildingName}}
+            </mat-option>
+          </mat-select>
+          <ion-text color="danger" *ngIf="neighborhoodForm.controls.BuildingId.invalid  &&
+              (neighborhoodForm.controls.BuildingId.touched || neighborhoodForm.controls.BuildingId.dirty)">
+            <span class="text-xs">Building is Required</span>
+          </ion-text>
+        </div>
+        <div class="w-full">
+          <p class="text-gray-800 font-medium text-sm py-1">Neighborhood Name</p>
+          <div class="relative rounded-md shadow-sm">
+            <input formControlName="neighborhoodName" type="text"
+              class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <ion-text color="danger"
+            *ngIf="neighborhoodForm.controls.neighborhoodName.invalid  &&
+              (neighborhoodForm.controls.neighborhoodName.touched || neighborhoodForm.controls.neighborhoodName.dirty)">
+            <span class="text-xs">Neighborhood Name is Required</span>
+          </ion-text>
+        </div>
+        <div class="w-full">
+          <p class="text-gray-800 font-medium text-sm py-1">Max Occupancy</p>
+          <div class="relative rounded-md shadow-sm">
+            <input formControlName="maxAllowableOccupancy" type="text"
+              class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <ion-text color="danger"
+            *ngIf="neighborhoodForm.controls.maxAllowableOccupancy.invalid  &&
+              (neighborhoodForm.controls.maxAllowableOccupancy.touched || neighborhoodForm.controls.maxAllowableOccupancy.dirty)">
+            <span class="text-xs">Max Occupancy is Required</span>
+          </ion-text>
+        </div>
+        <div class="w-full">
+          <p class="text-gray-800 font-medium text-sm py-1">Directory Listing</p>
+          <div class="relative rounded-md shadow-sm">
+            <input formControlName="directoryListing" type="text"
+              class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <!-- Dual-listbox for area assignment (edit mode only) -->
+    <div *ngIf="type == 'edit'">
+      <div class="mb-4">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Area Assignment</h3>
+        <p class="text-sm text-gray-600">
+          Use the dual-listbox below to manage which areas are assigned to this neighborhood. 
+          Areas on the left are available to assign, areas on the right are currently assigned.
+        </p>
+      </div>
+      
+      <app-dual-listbox
+        [availableAreas]="availableAreas"
+        [assignedAreas]="assignedAreas"
+        [isLoading]="isLoading"
+        (areasChanged)="onAreasChanged($event)">
+      </app-dual-listbox>
+    </div>
+  </div>
+  
+  <div class="flex space-x-2 mt-2" *ngIf="type == 'upload'">
+    <div class="flex flex-col space-y-2">
+      <span class="font-semibold">Select File</span>
+      <input style="display:none" class="ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv" (change)="uploadFile($event)" />
+      <div class="flex space-x-2 items-center">
+        <label for="file-upload" class="px-3 py-1 bg-transparent text-gray-500 border border-gray-500 rounded-md">
+          Upload
+        </label>
+        <span *ngIf="!url">No file chosen</span>
+        <span *ngIf="url">{{fileName}}</span>
+      </div>
+      <ion-text color="danger" *ngIf="csvError">
+        <span class="text-xs">Only files with these extensions are allowed: csv.</span>
+      </ion-text>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+    Cancel
+  </button>
+  <button *ngIf="type !== 'upload'" [disabled]="isLoading || neighborhoodForm.invalid" mat-flat-button color="primary"
+    (click)="onSave()">
+    Save
+  </button>
+  <button *ngIf="type == 'upload'" [disabled]="isLoading || !url || csvError" mat-flat-button color="primary"
+    (click)="onUploadNeighborhood()">
+    Upload
+  </button>
+</mat-dialog-actions>

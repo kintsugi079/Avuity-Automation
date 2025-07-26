@@ -1,0 +1,18 @@
+mat-table {
+    overflow-x: scroll;
+	height: 465px;
+	.mat-row {
+		min-width: 1200px;
+	};
+	.mat-header-row {
+		position: sticky;
+		top: 0;
+		min-width: 1200px;
+	}
+	.mat-cell {
+		min-width: 180px;
+	};
+	.mat-header-cell{
+		min-width: 180px;
+	}
+}

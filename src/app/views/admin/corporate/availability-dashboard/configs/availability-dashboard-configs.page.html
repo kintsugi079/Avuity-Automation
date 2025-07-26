@@ -1,0 +1,214 @@
+<ion-header>
+    <div class="flex items-center justify-start bg-white h-12 w-full">
+        <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+            Availability Dashboard Configurations
+        </ion-label>
+    </div>
+    <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+    <div class="content w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+        <!--Content-->
+        <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+            <div class="flex h-9 space-x-2">
+                <span>
+                    Availability Dashboard Configurations
+                </span>
+                <!--Code Block for tooltip starts-->
+                <div class="relative md:mt-0" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+                    (mouseleave)="manageTooltip('hoverOut', 'section-1')">
+                    <div class="mr-2 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-5 h-5 text-primary">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                        </svg>
+                    </div>
+                    <div *ngIf="tooltipSection1 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+                        (mouseleave)="manageTooltip('hoverOut', 'section-1')" role="tooltip"
+                        class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded">
+                        <p class="text-base font-bold text-gray-800 pb-1">Availability Dashboard Configuration<br></p>
+                        <p class="text-sm font-normal text-gray-800 pb-1">
+                            <br><strong>Groups</strong> - Define how you want to group Area Type data for viewing in the
+                            Availability Dashboard. You can select your own icon, Group Name, and column Color theme for
+                            each group. You can also select which Area Types should be included in each group. Add or
+                            remove groups as needed. When selecting your own icon, you can upload a jpg, png, or svg
+                            file with a size less than 200 KB.<br>
+                            <br><strong>Floors</strong> - For each building, decide which floors you want included in
+                            the Availability Dashboard. Select the Location and Building, then check which floors to
+                            include and click the Save button.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
+
+            <div class="flex w-full mt-6">
+                <span style="margin: auto 0;">Groups:</span>
+                <span class="flex-grow"></span>
+                <button [disabled]="!canCreate" mat-icon-button color="primary" (click)="createGroup()"
+                    matTooltipPosition="above" matTooltip="Create Group">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+
+            <no-data-found *ngIf="!isGroupsLoading && !dataSource?.length"></no-data-found>
+
+            <div *ngIf="isGroupsLoading && !dataSource?.length" class="w-full p-3">
+                <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+            </div>
+
+            <section *ngIf="dataSource?.length" class="group-table my-6">
+                <table class="w-full" mat-table [dataSource]="dataSource">
+
+                    <!-- Icon Column -->
+                    <ng-container matColumnDef="icon" sticky>
+                        <th mat-header-cell *matHeaderCellDef> Icon </th>
+                        <td mat-cell *matCellDef="let group">
+                            <img [src]="group.iconImage" class="group-icon" />
+                        </td>
+                    </ng-container>
+
+                    <!-- Group Column -->
+                    <ng-container matColumnDef="group">
+                        <th mat-header-cell *matHeaderCellDef> Group Name </th>
+                        <td mat-cell *matCellDef="let group"> {{group.name}} </td>
+                    </ng-container>
+
+                    <!-- Active Status Column -->
+                    <ng-container matColumnDef="active">
+                        <th mat-header-cell *matHeaderCellDef> Active </th>
+                        <td mat-cell *matCellDef="let group">
+                            <span [style.color]="group.isActive == 1 ? 'green' : 'red'">
+                                {{group.isActive == 1 ? 'Yes' : 'No'}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    <!-- Color Column -->
+                    <ng-container matColumnDef="color">
+                        <th mat-header-cell *matHeaderCellDef> Color </th>
+                        <td mat-cell *matCellDef="let group">
+                            <div class="color-box" [style.background-color]="group.color"></div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Area Type Column -->
+                    <ng-container matColumnDef="areaTypes">
+                        <th mat-header-cell *matHeaderCellDef> Area Types </th>
+                        <td mat-cell *matCellDef="let group"> {{bll.getAreaTypes(group)}} </td>
+                    </ng-container>
+
+                    <!-- Star Column -->
+                    <ng-container matColumnDef="star" stickyEnd>
+                        <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+                        <td class="items-center justify-center" mat-cell *matCellDef="let group; let i = index">
+                            <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+                                (click)="editGroup(group)">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <button [disabled]="!canDelete" id="delete-{{i}}" mat-icon-button color="warn"
+                                class="small-icon-button" (click)="presentPopover(group)">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+
+                            <ion-popover trigger="delete-{{i}}" [isOpen]="group.isOpen"
+                                (didDismiss)="group.isOpen = false" side="left" alignment="start">
+                                <ng-template>
+                                    <ion-content class="ion-padding">
+                                        Are you sure you want to delete this?
+                                        <div class="popover-actions">
+                                            <button mat-icon-button color="normal" class="small-icon-button"
+                                                (click)="closePopover(group)">
+                                                <mat-icon>close</mat-icon>
+                                            </button>
+                                            <button mat-icon-button color="warn" class="small-icon-button"
+                                                (click)="deleteGroup(group)">
+                                                <mat-icon>done</mat-icon>
+                                            </button>
+                                        </div>
+                                    </ion-content>
+                                </ng-template>
+                            </ion-popover>
+
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+            </section>
+
+            <mat-divider></mat-divider>
+
+            <div class="mt-4 w-full">
+                <span>Floors to display in Availability Dashboard:</span>
+
+                <div class="flex flex-row my-2 space-x-2">
+                    <div class="field w-1/3">
+                        <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+                        <ion-select (ionChange)="bll.onLocationChanged()" placeholder="Select location"
+                            [(ngModel)]="bll.location" [interfaceOptions]="{size: 'cover'}"
+                            class="border-2 rounded-md w-full h-9 shadow-sm border-gray-300 bg-white"
+                            interface="popover">
+                            <ion-select-option *ngFor="let location of bll.assets?.locations"
+                                value="{{location.locationId}}">
+                                {{location.locationName}}
+                            </ion-select-option>
+                        </ion-select>
+                    </div>
+                    <div class="field w-1/3">
+                        <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+                        <ion-select [disabled]="!bll.location" (ionChange)="bll.onBuildingChanged()"
+                            placeholder="Select Building" [(ngModel)]="bll.building"
+                            [interfaceOptions]="{size: 'cover'}"
+                            class="border-2 rounded-md w-full h-9 shadow-sm border-gray-300 bg-white"
+                            [class.disabled]="!bll.location" interface="popover">
+                            <ion-select-option *ngFor="let building of bll.assets?.buildings"
+                                value="{{building.buildingId}}">
+                                {{building.buildingName}}
+                            </ion-select-option>
+                            <ion-select-option *ngIf="bll.assets?.buildings.length == 0" disabled>
+                                No Data
+                            </ion-select-option>
+                        </ion-select>
+                    </div>
+
+                </div>
+
+                <div *ngIf="bll.building && bll.floors?.length > 0" class="mt-4 w-full">
+                    <div>
+                        <span>Select Floors to display in Availability Dashboard</span>
+                    </div>
+
+                    <mat-selection-list [disabled]="isFloorsBusy" class="w-2/3" color="primary">
+                        <mat-divider></mat-divider>
+                        <ng-container *ngFor="let floor of bll.floors">
+                            <mat-list-option checkboxPosition="before" [value]="floor.FloorId"
+                                [selected]="floor.selected" (click)="floor.selected = !floor.selected">
+                                {{floor.floorName}}
+                            </mat-list-option>
+                            <mat-divider></mat-divider>
+                        </ng-container>
+                    </mat-selection-list>
+
+                    <div class="flex flex-row items-center mt-4">
+                        <button mat-flat-button [disabled]="!canSave" (click)="bll.onSave()" color="primary">
+                            Save
+                        </button>
+                        <button [disabled]="!canViewDashboard" mat-stroked-button class="btn-view-dashboard"
+                            (click)="viewDashboard()">
+                            View Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Content-->
+    </div>
+</ion-content>
+
+<app-modal-panel *ngIf="openModal" [backdropDismiss]="false" (close)="onModalDismissed($event)">
+    <create-or-update-modal [data]="modalData"></create-or-update-modal>
+</app-modal-panel>

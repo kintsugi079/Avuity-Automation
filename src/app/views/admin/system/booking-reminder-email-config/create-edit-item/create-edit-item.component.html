@@ -1,0 +1,74 @@
+<h1 mat-dialog-title>{{data?.id?'Update':'Create'}} Booking Reminder Email</h1>
+<mat-dialog-content >
+    <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;" ></mat-spinner>
+    <form [hidden]="isLoading" [formGroup]="form" class="flex flex-col w-full space-y-2">
+
+      <div>
+        <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+        <mat-select formControlName="LocationId" disableRipple placeholder="Select Location" class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+            <mat-option *ngFor="let item of locations" [value]="item.LocationId">
+              {{item.locationName}}
+            </mat-option>
+        </mat-select>
+        <ion-text color="danger"
+            *ngIf="form.controls.LocationId.invalid  &&
+            (form.controls.LocationId.touched || form.controls.LocationId.dirty)">
+            <span class="text-xs">Location is Required</span>
+        </ion-text>
+    </div>
+
+      <div>
+        <p class="text-gray-800 font-medium text-sm py-1">Notification Time</p>
+        <div class="relative rounded-md shadow-sm">
+          <mat-select formControlName="notifyTime" placeholder="Select Notify Time"   class="custom-mat-select" disableOptionCentering class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+            <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+              {{time.timeValue}}
+            </mat-option>
+          </mat-select>
+        </div>
+        <ion-text color="danger"
+            *ngIf="form.controls.notifyTime.invalid  &&
+            (form.controls.notifyTime.touched || form.controls.notifyTime.dirty)">
+            <span class="text-xs">Notify Time is Required</span>
+          </ion-text>
+      </div>
+
+      <div>
+        <p class="text-gray-800 font-medium text-sm py-1">Language</p>
+        <mat-select formControlName="language" disableRipple placeholder="Select Language" class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+          <mat-option *ngFor="let item of ['English','French','Portuguese','Russian','Spanish','Turkish']" [value]="item">
+              {{item}}
+          </mat-option>
+        </mat-select>
+        <ion-text color="danger"
+            *ngIf="form.controls.language.invalid  &&
+            (form.controls.language.touched || form.controls.language.dirty)">
+            <span class="text-xs">Language is Required</span>
+          </ion-text>
+      </div>
+      
+
+      <div>
+        <p class="text-gray-800 font-medium text-sm py-1">Note</p>
+        <div class="relative rounded-md shadow-sm">
+          <textarea formControlName="note" id="noteField"
+            class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end items-end h-full space-x-2">
+        <button  mat-stroked-button color="basic"
+          (click)="onCancel()">
+          Cancel
+        </button>
+        <button  mat-flat-button color="primary"
+          [disabled]="form.invalid"
+          (click)="createUpdateItem()">
+          Save
+        </button>
+      </div>
+
+    </form>
+  </mat-dialog-content>
+  

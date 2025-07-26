@@ -1,0 +1,73 @@
+<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+    <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+    Upload Layout
+</h1>
+
+<mat-dialog-content>
+
+    <mat-form-field appearance="standard" class="w-full">
+        <mat-label>Layout Name</mat-label>
+        <button matPrefix mat-icon-button class="small-icon-button" color="primary" (click)="addFiles($event)"
+            matTooltip="Attach layout file (.json)" matTooltipPosition="above">
+            <mat-icon class="action-icon">attach_file</mat-icon>
+        </button>
+        <input title="" type="text" matInput #input required [minlength]="minLength" [maxlength]="maxLength"
+            [formControl]="nameControl" autocomplete="off" (keydown.enter)="upload()" [class.lowercase]="lowsercase">
+        <button *ngIf="nameControl.value" matSuffix mat-icon-button class="small-icon-button" color="primary"
+            (click)="clearField()">
+            <mat-icon>close</mat-icon>
+        </button>
+        <span matSuffix class="file-extension">.json</span>
+
+        <mat-hint>
+            <ng-container *ngIf="hasError('required')">
+                <span class="field-hint">* Required</span>
+            </ng-container>
+            <ng-container *ngIf="hasError('duplicate')">
+                This name is not available
+            </ng-container>
+            <ng-container *ngIf="hasError('minlength')">
+                Minimum 3 characters
+            </ng-container>
+            <ng-container *ngIf="hasError('maxlength')">
+                Maximum 30 characters
+            </ng-container>
+        </mat-hint>
+
+        <mat-hint [align]="'end'">{{input.value?.length || 0}} / {{maxLength}}</mat-hint>
+
+        <mat-error>
+            <ng-container *ngIf="hasError('required')">
+                * Required
+            </ng-container>
+            <ng-container *ngIf="hasError('duplicate')">
+                This name is not available
+            </ng-container>
+            <ng-container *ngIf="hasError('minlength')">
+                Minimum 3 characters
+            </ng-container>
+            <ng-container *ngIf="hasError('maxlength')">
+                Maximum 30 characters
+            </ng-container>
+        </mat-error>
+    </mat-form-field>
+
+    <mat-error *ngIf="errorSummary">{{errorSummary}}</mat-error>
+
+    <div *ngIf="file" class="file-name line-clamp-1">
+        Attached file: <strong>{{ file }}</strong>
+    </div>
+    <input title="" #fileInput type="file" class="gone" accept=".json" (change)="onFileSelect($event)">
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-stroked-button mat-dialog-close>
+        Cancel
+    </button>
+    <button [disabled]="!canUpload" mat-flat-button color="primary" (click)="upload()">
+        Uplaod
+    </button>
+</mat-dialog-actions>

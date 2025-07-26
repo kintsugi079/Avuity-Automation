@@ -1,0 +1,41 @@
+.initials-avatar {
+  // background: red;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: white;
+  text-align: center;
+  padding-top: 7px;
+}
+
+.initials-avatar2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  color: white;
+  font-size: xx-large;
+}
+
+::ng-deep.mat-mdc-ink-bar {
+  background-color: var(--primary) !important;
+}
+
+.mat-drawer.mat-drawer-end {
+  position: fixed !important;
+  top: 112px !important;
+}
+
+:host ::ng-deep .custom-spinner circle {
+  stroke: #1E90FF;
+}
+
+::ng-deep .days-btn.ng-star-inserted.on-selected {
+  background: var(--primary) !important;
+}
+
+.primary-svg path {
+  fill: var(--primary);
+}

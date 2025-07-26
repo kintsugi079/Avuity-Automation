@@ -1,0 +1,38 @@
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { DirectivesModule } from '../../../../directives/directives.module';
+import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
+import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { MaterialModule } from './material.module';
+import { SystemParamDialogComponent } from './system-param-dialog/system-param-dialog.component';
+import { SystemParamsRoutingModule } from './system-params-routing.module';
+import { SystemParamsPage } from './system-params.page';
+import { ViewSystemParamComponent } from './view-system-param/view-system-param.component';
+
+@NgModule({
+  declarations: [
+    SystemParamDialogComponent,
+    ViewSystemParamComponent,
+    SystemParamsPage
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    PagerModule,
+    MaterialModule,
+    MatSingleSelectModule,
+    NoDataFoundComponent,
+    DomSanitizerPipeModule,
+    HighlightPipeModule,
+    DirectivesModule,
+    SystemParamsRoutingModule
+  ]
+})
+export class SystemParamsModule { }

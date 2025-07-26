@@ -1,0 +1,430 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-4 text-center text-lg font-bold text-gray-800"> Update Gateway -
+      {{gateway?.GatewayId}}</ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content *ngIf="gateway?.gatewayType === 'vuai'">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+      <mat-tab-group style="width: 100%" mat-stretch-tabs fitInkBarToContent="true"
+        class="example-stretched-tabs mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
+        [selectedIndex]="selectedIndex">
+        <mat-tab label="VuAi Gateway Configuration"></mat-tab>
+        <mat-tab label="Gateway"></mat-tab>
+        <mat-tab *ngIf="VUAI_ADV_CONFIG" label="VuAI Gateway Advanced Config"></mat-tab> <!-- New Tab Added -->
+      </mat-tab-group>
+      <br>
+      <section *ngIf="selectedIndex === 0">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Channel</p>
+          <mat-select [(ngModel)]="Channel" disableRipple placeholder="Select Channel"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <mat-option [value]="">
+              Choose
+            </mat-option>
+            <ng-container *ngFor="let option of channels;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!Channel">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Debug</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="Debug">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <ion-radio-group [(ngModel)]="Reboot">
+            <div class="flex flex-auto">
+              <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
+                <ion-label>Service Restart</ion-label>
+                <ion-radio slot="start" value="1"></ion-radio>
+              </ion-item>
+
+              <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
+                <ion-label>Power Cycle</ion-label>
+                <ion-radio slot="start" value="2"></ion-radio>
+              </ion-item>
+
+              <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
+                <ion-label>Log Dump</ion-label>
+                <ion-radio slot="start" value="3"></ion-radio>
+              </ion-item>
+
+              <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
+                <ion-label>Log Dump Off</ion-label>
+                <ion-radio slot="start" value="0"></ion-radio>
+              </ion-item>
+            </div>
+          </ion-radio-group>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Power</p>
+          <mat-select [(ngModel)]="Power" disableRipple placeholder="Select Power"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of powers;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Url Models</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="UrlModels" placeholder="Enter Model Url"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Url Count</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="UrlCount" placeholder="Enter Count Url"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Url Process</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="UrlProcess" placeholder="Enter Process Url"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Url Firmware</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="UrlFirmware" placeholder="Enter Firmware Url"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">MVMT Threshold</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="mvmt_threshold" placeholder="Enter FMVMT Threshold"
+              pattern="^[0-9]+(\.[0-9]{1,2})?$" #thresholdInput="ngModel" required
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="thresholdInput.invalid && thresholdInput.value">
+            <span class="field-hint">MVMT Threshold must be a valid number.</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Asset Enabled</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="AssetEnabled">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Logging</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="Logging">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Enable WiFi</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="EnableWifi">
+          </ion-toggle>
+        </div>
+        <div class="field" *ngIf="EnableWifi == 1">
+          <p class="text-gray-800 font-medium text-sm py-1">WiFi SSID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="WifiSSID"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field" *ngIf="EnableWifi == 1">
+          <p class="text-gray-800 font-medium text-sm py-1">WiFi Password</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="WifiPassword"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <form [formGroup]="form">
+          <div class="field">
+            <mat-search-multi-select [control]="getControl('sensors')" [model]="get('sensors')" [options]="sensors"
+              placeholder="Select Sensor" label="Allowed Sensors">
+            </mat-search-multi-select>
+          </div>
+        </form>
+      </section>
+
+      <section *ngIf="selectedIndex === 1">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway ID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input [attr.disabled]="true" [class.disabled]="true" type="text" [(ngModel)]="GatewayId"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Network ID</p>
+          <mat-select [(ngModel)]="NetworkId" disableRipple placeholder="Select Network"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of networks;">
+              <mat-option [value]="option.NetworkId">
+                {{option.networkName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!NetworkId">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway Code</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="GatewayCode"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway Name</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="GatewayName"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway Model</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="GatewayModel"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Signal Lvl</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="SignalLvl"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Switch and Port</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="SwitchandPort"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Mapped</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="IsMapped">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Monitored?</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="Monitored">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Down</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="IsDown">
+          </ion-toggle>
+        </div>
+      </section>
+
+      <section *ngIf="selectedIndex === 2">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">G_mvmt_threshold</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="G_mvmt_threshold" min="0" max="100" [value]="95"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+              <mat-hint *ngIf="G_mvmt_threshold < 0 || G_mvmt_threshold > 100">
+                <span class="field-hint">Value must be between 0 and 100.</span>
+              </mat-hint>  
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">gmvmt_lower</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="gmvmt_lower" min="0" max="100" [value]="70"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+              <mat-hint *ngIf="gmvmt_lower < 0 || gmvmt_lower > 100" >
+                <span class="field-hint">Value must be between 0 and 100.</span>
+              </mat-hint>  
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">gmvmt_upper</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="gmvmt_upper" min="0" max="100" [value]="100"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+              <mat-hint *ngIf="gmvmt_upper < 0 || gmvmt_upper > 100">
+                <span class="field-hint">Value must be between 0 and 100.</span>
+              </mat-hint>  
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">confidence_lower</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="confidence_lower" min="0" max="1" step="0.01" [value]="0.1"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            <mat-hint *ngIf="confidence_lower < 0 || confidence_lower > 1">
+              <span class="field-hint">  Value must be between 0 and 1.</span>
+            </mat-hint>    
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">confidence_upper</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="confidence_upper" min="0" max="1" step="0.01" [value]="0.5"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+           
+            <mat-hint *ngIf="confidence_upper < 0 || confidence_upper > 1">
+              <span class="field-hint">  Value must be between 0 and 1.</span>
+            </mat-hint>    
+
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">NMSThreshold</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="NMSThreshold" min="0" max="1" step="0.01" [value]="0.2"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            <mat-hint  *ngIf="NMSThreshold < 0 || NMSThreshold > 1">
+              <span class="field-hint">  Value must be between 0 and 1.</span>
+            </mat-hint> 
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">EnhaNumer</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="EnhaNumer" min="0" max="1" step="0.01" [value]="0.5"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            <mat-hint *ngIf="EnhaNumer < 0 || EnhaNumer > 1">
+              <span class="field-hint">  Value must be between 0 and 1.</span>
+            </mat-hint> 
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">livefw</p>
+          <div class="relative rounded-md shadow-sm">
+            <mat-select [(ngModel)]="livefw" disableRipple placeholder="Select livefw"
+              class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+              <mat-option [value]="0">Started RO / RW</mat-option>
+              <mat-option [value]="1">LiveFW</mat-option>
+              <mat-option [value]="2">RW</mat-option>
+            </mat-select>
+          </div>
+        </div>
+      </section>
+
+      <div align="end" class="pt-4">
+        <ng-container>
+          <div class="flex space-x-2 items-center justify-end">
+            <button mat-stroked-button (click)="onCancel()">
+              Cancel
+            </button>
+            <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onUpdateVuai()">
+              Update
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-content *ngIf="gateway?.gatewayType === 'pir'">
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+      <section>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway ID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="GatewayId"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Network ID</p>
+          <mat-select [(ngModel)]="NetworkId" disableRipple placeholder="Select Network"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of networks;">
+              <mat-option [value]="option.NetworkId">
+                {{option.networkName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!Channel">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway Code</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="GatewayCode"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway Name</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="GatewayName"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway Mac</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="GatewayMAC"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Gateway Model</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="GatewayModel"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Signal Lvl</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="SignalLvl"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Switch and Port</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="SwitchandPort"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Mapped</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="IsMapped">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Monitored?</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="Monitored">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Down</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="IsDown">
+          </ion-toggle>
+        </div>
+      </section>
+
+      <div align="end" class="pt-4">
+        <ng-container>
+          <div class="flex space-x-2 items-center justify-end">
+            <button mat-stroked-button (click)="onCancel()">
+              Cancel
+            </button>
+            <button mat-flat-button color="primary" (click)="onUpdatePir()">
+              Update
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</ion-content>

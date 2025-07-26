@@ -1,0 +1,64 @@
+<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+    <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<div class="flex flex-row items-center gap-x-3 !cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane"
+    cdkDragHandle>
+    <mat-icon class="header-icon">room_preferences</mat-icon>
+    <h1 mat-dialog-title>Floor Configuration</h1>
+</div>
+
+<ion-progress-bar [class.invisible]="!isLoading" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+    <form [formGroup]="form">
+
+        <div class="field">
+            <mat-single-select [disabled]="isViewOnly" required [model]="getControl('mode')" [options]="modes"
+                label="Mode" placeholder="Select Mode" optionLabel>
+            </mat-single-select>
+        </div>
+
+        <div class="field">
+            <p class="text-gray-800 font-medium text-sm py-1">Interval *</p>
+            <div class="relative rounded-md shadow-sm">
+                <input type="text" formControlName="interval" autocomplete="off" numberInput nonZero
+                    class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none">
+            </div>
+            <mat-hint *ngIf="showHint('interval')">
+                <span class="field-hint">* Required</span>
+            </mat-hint>
+        </div>
+
+        <div class="field">
+            <p class="text-gray-800 font-medium text-sm py-1">Time Zone *</p>
+            <div class="relative rounded-md shadow-sm">
+                <input id="focusField" type="text" formControlName="timeZone" autocomplete="off"
+                    class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none">
+            </div>
+        </div>
+
+        <div class="field">
+            <mat-time-range [disabled]="isViewOnly" required label="Start / End Time" [start]="startTime"
+                [end]="endTime" timeFormat="hh:mm" [timeGap]="60" (change)="onTimesSelect($event)">
+            </mat-time-range>
+        </div>
+
+    </form>
+</div>
+
+<mat-dialog-actions align="end">
+    <button *ngIf="!isViewOnly" mat-stroked-button class="quantize-button" color="warn" (click)="quantize()">
+        Quantize
+    </button>
+    <span class="flex-grow"></span>
+    <button mat-stroked-button mat-dialog-close>
+        Cancel
+    </button>
+    <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+        Reset
+    </button>
+    <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+        Save
+    </button>
+</mat-dialog-actions>

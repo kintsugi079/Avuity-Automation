@@ -1,0 +1,102 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { BasePage } from '../../../../commons/base.page';
+import { IFile, ImageFileValidation } from '../../../../commons/file-wrap';
+import { BrandInfoBll } from './brand-info.bll';
+
+@Component({
+  standalone: false,
+  selector: 'app-brand-info',
+  templateUrl: './brand-info.page.html',
+  styleUrls: ['./brand-info.page.scss'],
+  providers: [BrandInfoBll]
+})
+export class BrandInfoPage extends BasePage implements OnInit {
+
+  isLoading: boolean;
+
+  busy: boolean;
+
+  form: FormGroup;
+
+  readonly logoFileValidation: ImageFileValidation = {
+    name: {},
+    size: { max: 200 } // in KB
+  };
+
+  brandInfo: any = { color: '#cccccc', color2: '#cccccc' };
+
+  private files: { [key: string]: IFile } = {};
+
+  get isOperationRunning(): boolean {
+    return this.busy || this.isLoading;
+  }
+
+  get canSave(): boolean {
+    const canSave = !this.isOperationRunning && this.form.valid;
+    return canSave && this.form.dirty;
+  }
+
+  constructor(
+    private formBuilder: FormBuilder,
+    public bll: BrandInfoBll
+  ) {
+    super(bll);
+    this.createForm();
+  }
+
+  ngOnInit() {
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.busy$.subscribe(x => this.busy = x));
+    this.addSubscription(this.bll.brandInfo$.subscribe(x => {
+      this.brandInfo = x;
+      x.logo = `data:${x.brandLogoImgType};base64,${x.logo}`;
+      x.mainLogo = `data:${x.brandMainLogoImgType};base64,${x.mainLogo}`;
+      this.updateForm(x);
+    }));
+    this.bll.loadBrandInfo();
+  }
+
+  private createForm(): void {
+    const a = this.brandInfo;
+    this.form = this.formBuilder.group({
+      color: [a.color, Validators.required],
+      color2: [a.color2, Validators.required],
+      logo: [a.logo, Validators.required],
+      mainLogo: [a.mainLogo, Validators.required],
+      supportConfigLink: [a.supportConfigLink, Validators.pattern('https?://.+')],
+      supportConfigEmail: [a.supportConfigEmail, Validators.email]
+    });
+  }
+
+  private updateForm(brandInfo: any): void {
+    if (!this.form) {
+      return;
+    }
+    const controls: string[] = Object.keys(this.form.controls);
+    controls.forEach((x: string) => {
+      const control = this.getControl(x);
+      control.setValue(brandInfo[x]);
+    });
+  }
+
+  getControl(key: string): FormControl {
+    return this.form.controls[key] as FormControl;
+  }
+
+  hasError(key: string, validation: string): boolean {
+    return this.getControl(key).hasError(validation);
+  }
+
+  onLoad(file: IFile, key: string): void {
+    this.files[key] = file;
+  }
+
+  onSave(): void {
+    const data = this.form.getRawValue();
+    data.files = this.files;
+    data.clientId = this.brandInfo.ClientId;
+    this.bll.saveBrandInfo(data);
+  }
+
+}

@@ -1,0 +1,178 @@
+<h1 mat-dialog-title>{{floorData?.floorName}}</h1>
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content>
+  <!-- <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner> -->
+  <div *ngIf="!isLoading && floor" class="flex flex-col w-full space-y-2">
+    <section>
+      <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Floor Id
+          </th>
+          <td class="px-6 py-4 border">
+            {{floor?.FloorId}}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Building Name
+          </th>
+          <td class="px-6 py-4 border">
+            {{floor?.buildingName}}
+          </td>
+        </tr>
+
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Location Name
+          </th>
+          <td class="px-6 py-4 border">
+            {{floor?.locationName}}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Floor Name
+          </th>
+          <td class="px-6 py-4 border">
+            {{floor?.floorName}}
+          </td>
+        </tr>
+
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Floor Level
+          </th>
+          <td class="px-6 py-4 border">
+            <span *ngIf="floor.floorLevel == '0'">Basement</span>
+            <span *ngIf="floor.floorLevel != '0'">Floor {{floor?.floorLevel}}</span>
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Capacity
+          </th>
+          <td class="px-6 py-4 border">
+            {{floor?.capacity}}
+          </td>
+        </tr>
+
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Map
+          </th>
+          <td class="px-6 py-4 border">
+            <span *ngIf="floor.MapId" class="cursor-pointer hover:text-primary" (click)="viewMap(floor)">
+              {{floor.mapName}}
+            </span>
+            <button *ngIf="!floor.MapId" [disabled]="!canViewMap || !canCreateMap || !allowed" mat-flat-button
+              color="primary" cdkFocusInitial (click)="addMap()">
+              Add Map
+            </button>
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Booking Enabled
+          </th>
+          <td class="px-6 py-4 border">
+            <span class="bg-green-600 p-1 text-white" *ngIf="floor?.booking == '1'">
+              Yes
+            </span>
+            <span class="bg-red-600 p-1 text-white" *ngIf="floor?.booking == '0'">
+              No
+            </span>
+          </td>
+        </tr>
+
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Nightly Issue Count Reset
+          </th>
+          <td class="px-6 py-4 border">
+            <span class="bg-green-600 p-1 text-white" *ngIf="floor['nightlyIssueCountReset'] == '1'">
+              Yes
+            </span>
+            <span class="bg-red-600 p-1 text-white" *ngIf="floor['nightlyIssueCountReset']== '0'">
+              No
+            </span>
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Floor Space ID
+          </th>
+          <td class="px-6 py-4 border">
+            {{floor?.floorSpaceId || '(not set)'}}
+          </td>
+        </tr>
+
+      </table>
+    </section>
+    <div class="py-4 ">
+      <div>
+        <p class="text-gray-800 font-medium text-base py-1">Select Date(s) to disable booking on this floor</p>
+      </div>
+      <div class="flex items-center space-x-2">
+        <input [disabled]="!allowed" matInput
+          class="flex w-1/2 text-gray-800 h-9 text-sm items-center justify-center border border-gray-300 outline-primary rounded-md gap-x-4 px-2"
+          [matMenuTriggerFor]="menu" placeholder="Select Date(s)..." value="{{dateList}}" readonly />
+
+        <button [disabled]="selectedDate?.length<1 || !allowed" mat-stroked-button color="basic"
+          (click)="clearDateList()">
+          Clear
+        </button>
+        <button [disabled]="selectedDate?.length<1 || !allowed" mat-flat-button color="primary"
+          (click)="addDate(floor.FloorId)">
+          Add
+        </button>
+      </div>
+      <mat-menu #menu="matMenu">
+        <div (click)="$event.stopPropagation()">
+          <ion-calendar [(ngModel)]="selectedDate" [options]="optionsMulti" [type]="type" [format]="'YYYY-MM-DD'"
+            (change)="updateDateList()">
+          </ion-calendar>
+        </div>
+      </mat-menu>
+    </div>
+    <section>
+      <table mat-table [dataSource]="dataSourceDates">
+
+        <!-- Floor Name Column -->
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>
+            Date(s) Blocked For Booking
+          </th>
+          <td mat-cell *matCellDef="let element">
+            {{element.date}}
+          </td>
+        </ng-container>
+
+        <!-- Star Column -->
+        <ng-container matColumnDef="star" stickyEnd>
+          <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+          <td class="items-center justify-center" mat-cell *matCellDef="let row;">
+            <button [disabled]="!allowed" id="delete-{{row.FloorId}}" mat-icon-button color="warn"
+              class="small-icon-button" (click)="deleteDate(row)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr class="bg-gray-50" mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
+        <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
+          *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
+
+      </table>
+      <div *ngIf="isLoading && !bll.dateList?.length" class="w-full p-3">
+        <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+      </div>
+
+      <no-data-found *ngIf="!isLoading && bll.dateList?.length == 0"></no-data-found>
+    </section>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end" *ngIf="!isLoading">
+  <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+    (click)="rebatteryFloor(floor.FloorId, floor.BuildingId)">
+    Rebattery Floor
+  </button>
+  <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+    (click)="resetSensorStatusCount(floor.FloorId)">
+    Reset Sensor Status Counts
+  </button>
+  <button [disabled]="isLoading" mat-stroked-button color="basic" mat-dialog-close>
+    Cancel
+  </button>
+</mat-dialog-actions>

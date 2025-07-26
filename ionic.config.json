@@ -1,0 +1,13 @@
+{
+  "name": "Avuity",
+  "integrations": {
+    "capacitor": {
+      "enabled": true
+    },
+    "cordova": {}
+  },
+  "build": {
+    "webDir": "www"
+  },
+  "type": "angular"
+}

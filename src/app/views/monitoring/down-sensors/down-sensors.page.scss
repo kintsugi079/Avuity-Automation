@@ -1,0 +1,101 @@
+:host {
+    max-height: 100vh;
+    --content-height: calc(100vh - 52px - 16px - 56px * 2 - 13px);
+}
+
+.content {
+    overflow-x: hidden;
+}
+
+.search-icon {
+    opacity: 0.4;
+    margin: 4px 0 0 0;
+}
+
+.table-container {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-bottom: none;
+    height: var(--content-height);
+    overflow: auto;
+
+    .mat-table {
+        width: 100%;
+
+        .mat-row:hover {
+            background-color: #f1f1f1;
+        }
+
+        .mat-row.highlight {
+            background-color: #f5f7fa !important;
+        }
+
+        .mat-column-index,
+        .mat-column-select {
+            min-width: 64px;
+        }
+
+        .mat-column-motionZone,
+        .mat-column-sensor {
+            min-width: 164px;
+            word-wrap: break-word !important;
+            white-space: unset !important;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+
+            word-break: break-word;
+
+            -ms-hyphens: auto;
+            -moz-hyphens: auto;
+            -webkit-hyphens: auto;
+            hyphens: auto;
+            line-height: 24px;
+        }
+
+        .mat-column-motionZone {
+            width: unset;
+        }
+
+        th {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            white-space: nowrap;
+        }
+
+        td button {
+            margin: 0 -1px;
+        }
+
+        td.mat-column-star {
+            width: 96px;
+            padding: 0 12px !important;
+        }
+
+        .mat-cell,
+        .mat-header-cell {
+            padding-right: 8px;
+            &:not(:last-child) {
+                border-right: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            &:not(:nth-child(1)) {
+                padding: 0 8px;
+            }
+        }
+    }
+}
+
+ion-icon {
+    pointer-events: none;
+}
+
+.copy-btn {
+    display: none;
+}
+
+.motion-zone:hover > .copy-btn,
+.sensor-id:hover > .copy-btn {
+    display: inline-block;
+}

@@ -1,0 +1,316 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Occupancy Sensor Status
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content flex flex-col w-full h-full flex bg-[#ECECFB]">
+    <!--Content-->
+    <!-- Filters -->
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex flex-row space-x-2">
+
+        <div class="w-1/4">
+          <p class="text-gray-800 font-medium text-sm py-1 single-line">Date Range</p>
+          <input readonly type="text" ngxDaterangepickerMd [(ngModel)]="bll.dateSelection"
+            placeholder="Select date range" (datesUpdated)="choosedDate($event)" [showCustomRangeLabel]="false"
+            [alwaysShowCalendars]="true" [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges"
+            [linkedCalendars]="true" [isInvalidDate]="isInvalidDate" [dateLimit]="dateLimit"
+            [locale]="{ format: 'MM-DD-YYYY', separator: ' to ' }"
+            class="date-picker w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4" />
+        </div>
+
+        <div class="w-1/4">
+          <single-select [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
+            placeholder="Select Location" labelKey="locationName" valueKey="locationId"
+            (modelChange)="bll.onLocationChanged()">
+          </single-select>
+        </div>
+        <div class="w-1/4">
+          <single-select [disabled]="!bll.location || !bll.assets?.buildings?.length" [options]="bll.assets?.buildings"
+            [(model)]="bll.building" [placeholder]="bll.assets?.buildings?.length ? 'Select Building' : 'No Buildings'"
+            label="Building" labelKey="buildingName" valueKey="buildingId" (modelChange)="bll.onBuildingChanged()">
+          </single-select>
+        </div>
+        <div class="w-1/4">
+          <multi-select [disabled]="!bll.building" [options]="bll.assets?.floors" [model]="bll.selectedFloors"
+            label="Floors" [placeholder]="bll.assets?.floors?.length ? 'Select Floors' : 'No Floors'"
+            labelKey="floorName" valueKey="floorId">
+          </multi-select>
+        </div>
+      </div>
+
+      <div class="flex mt-6">
+        <button mat-stroked-button (click)="clearAll()" style="margin-right: 8px;">
+          Clear all
+        </button>
+        <button mat-flat-button [disabled]="!canSearch" (click)="onSearch()" color="primary">
+          <span>Search</span>
+          <ion-spinner *ngIf="busy" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2" size="small">
+          </ion-spinner>
+        </button>
+      </div>
+    </div>
+
+    <!-- Occupancy Sensor Status -->
+    <div class="bg-white m-4 mt-0 pt-4 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex space-x-2 items-center px-4 pb-4">
+        <span>Occupancy Sensor Status</span>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-1')">
+          <div class="mr-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltipSection1 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-1')" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded border border-[#e0e0e0]">
+            <p class="text-base font-bold text-gray-800 pt-1">Occupancy Sensor Status<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              <br>This Occupancy Sensor Status report is used to monitor the health of the sensors with the ability to
+              focus in on a specific building and floor on a particular date. The data provided on each sensor includes
+              the count of different status types received from the sensor for the selected date. The average uptime and
+              battery level for the sensor is also included. This information can be exported if needed.<br>
+            </p>
+          </div>
+        </div>
+        <span class="flex-grow"></span>
+        <div class="export-columns">
+          <multi-select [disabled]="isOperationRunning" [options]="exportColumns" allSelectedText="All Columns"
+            [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
+          </multi-select>
+        </div>
+
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+          <span class="mr-[16px]">Export</span>
+          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-select-arrow"></div>
+          </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item (click)="onExport('csv')">
+            <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+            <span class="ml-4">CSV</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onExport('xlsx')">
+            <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+            <span class="ml-4">Excel 2007+</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <div class="table-container">
+        <table class="w-full" mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)"
+          matSortActive="interference" matSortDirection="desc" matSortDisableClear>
+
+          <!-- Sensor Column -->
+          <ng-container matColumnDef="sensor" sticky>
+            <th mat-header-cell *matHeaderCellDef> Sensor </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.SensorId}} </td>
+          </ng-container>
+
+          <!-- Sensor Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.SensorName}} </td>
+          </ng-container>
+
+          <!-- Network Column -->
+          <ng-container matColumnDef="network">
+            <th mat-header-cell *matHeaderCellDef> Network </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.Network}} </td>
+          </ng-container>
+
+          <!-- Firmware Column -->
+          <ng-container matColumnDef="firmware">
+            <th mat-header-cell *matHeaderCellDef> Firmware </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.Firmware}} </td>
+          </ng-container>
+
+          <!-- IP Column -->
+          <ng-container matColumnDef="ip">
+            <th mat-header-cell *matHeaderCellDef> IP </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.IP}} </td>
+          </ng-container>
+
+          <!-- Channel Column -->
+          <ng-container matColumnDef="channel">
+            <th mat-header-cell *matHeaderCellDef> Channel </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.Channel}} </td>
+          </ng-container>
+
+          <!-- Avg. Uptime Column -->
+          <ng-container matColumnDef="avgUptime">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Avg. Uptime </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.AvgUptime}} </td>
+          </ng-container>
+
+          <!-- Battery Column -->
+          <ng-container matColumnDef="battery">
+            <th mat-header-cell *matHeaderCellDef> Battery </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.Battery}} </td>
+          </ng-container>
+
+          <!-- Total Column -->
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef> Total </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.Total}} </td>
+          </ng-container>
+
+          <!-- OK Column -->
+          <ng-container matColumnDef="ok">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> OK </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.OK}} </td>
+          </ng-container>
+
+          <!-- Interference Column -->
+          <ng-container matColumnDef="interference">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Interference </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.Interference}} </td>
+          </ng-container>
+
+          <!-- Rescan Column -->
+          <ng-container matColumnDef="rescan">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Rescan </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.Rescan}} </td>
+          </ng-container>
+
+          <!-- Lens Issue Column -->
+          <ng-container matColumnDef="lensIssue">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Lens Issue </th>
+            <td mat-cell *matCellDef="let sensor"> {{sensor.LensIssue}} </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let sensor; let i = index">
+              <button mat-icon-button [matMenuTriggerFor]="menu">
+                <mat-icon color="primary">more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="exportRaw(sensor)" matTooltipPosition="left" matTooltipShowDelay="1000"
+                  matTooltip="Exports occupancy sensor log raw data as .csv file">
+                  <mat-icon color="primary">download</mat-icon>
+                  <span>Raw</span>
+                </button>
+                <button mat-menu-item (click)="viewSensor(sensor)" matTooltipPosition="left" matTooltipShowDelay="1000"
+                  matTooltip="Opens sensor 'view' page in new tab">
+                  <mat-icon color="primary">visibility</mat-icon>
+                  <span>View</span>
+                </button>
+                <button mat-menu-item (click)="openLogs()" matTooltipPosition="left" matTooltipShowDelay="1000"
+                  matTooltip="Loads the gateway log from sqa">
+                  <mat-icon color="primary">open_in_new</mat-icon>
+                  <span>Logs</span>
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <!-- Header row first group -->
+          <ng-container matColumnDef="header-sensor" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput placeholder="Search by Sensor" class="filter-input"
+                [formControl]="sensorFilter">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-name">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-network">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-firmware">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-ip">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput placeholder="Search by IP" class="filter-input" [formControl]="ipFilter">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-channel">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-avgUptime">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-battery">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-total">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-ok">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-interference">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-rescan">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-lensIssue">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isOperationRunning && !tableData?.length" class="w-full p-3">
+          <ion-skeleton-text [animated]="isOperationRunning" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isOperationRunning && !tableData?.length"></no-data-found>
+      </div>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>

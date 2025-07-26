@@ -1,0 +1,52 @@
+.mat-dialog-content {
+    display: flex !important;
+    overflow-x: hidden;
+}
+
+.field {
+    width: 100%;
+}
+
+.field:not(:nth-child(1)) {
+    margin-top: 12px;
+}
+
+.field:last-child {
+    margin-bottom: 16px;
+}
+
+textarea {
+    min-height: 48px !important;
+    max-height: 300px !important;
+}
+
+mat-select {
+    display: flex;
+    height: 2rem
+        /* 32px */
+    ;
+    ;
+    padding-left: 0.75rem
+        /* 12px */
+    ;
+    padding-right: 0.75rem
+        /* 12px */
+    ;
+}
+
+ion-radio {
+    --border-radius: 4px;
+    --inner-border-radius: 100%;
+}
+
+ion-radio.ios::part(container) {
+    width: 20px;
+    height: 20px;
+
+    border: 2px solid #ddd;
+    border-radius: 100%;
+}
+
+ion-toggle {
+    zoom: 0.6;
+}

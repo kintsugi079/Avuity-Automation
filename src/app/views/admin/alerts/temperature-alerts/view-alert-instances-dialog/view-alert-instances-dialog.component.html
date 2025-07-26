@@ -1,0 +1,335 @@
+<ion-header>
+  <div>
+    <div class="flex items-center justify-start bg-white h-12 w-full">
+      <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Temperature Alerts</ion-label>
+    </div>
+    <ion-progress-bar *ngIf="isLoading || busy" type="indeterminate"></ion-progress-bar>
+  </div>
+</ion-header>
+
+<ion-content>
+
+  <div class="content w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+    <!--Content-->
+    <!-- New Alert -->
+    <div id="formPanel" class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex h-9 space-x-2">
+        <span [class.disabled]="!activeForm">
+          {{bll.editMode ? 'Edit Temperature Alert' : 'New Temperature Alert'}}
+        </span>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-1')">
+          <div class="mr-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltipSection1 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-1')" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Temperature Alert<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              <br>Each temperature alert created allows you to select a group of areas within a single building and
+              then be notified via email if the average temperature in those areas changes from the ideal temperature
+              you specify by the number of degrees you also specify. The group of areas selected can be on different
+              floors within a given building, but not areas from different buildings. An automated process runs every
+              30 mins. to check the average temperature for the selected areas against your alert selections. Once an
+              alert is triggered and a notification sent, if subsequent runs find the average temperature still
+              triggering the alert, a notification is not sent, but the current average temperature at that time is
+              logged in the alert instance.<br>
+            </p>
+          </div>
+        </div>
+      </div>
+      <mat-divider></mat-divider>
+
+      <div class="flex flex-row mt-4 space-x-2">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Title of Alert</p>
+          <div class="relative rounded-md shadow-sm">
+            <input [disabled]="!activeForm" id="titleField" type="text" [(ngModel)]="bll.alertTitle" autoFocus
+              [delay]="2000" autocomplete="off"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 single-line">Ideal Temperature ({{tempUnit}})</p>
+          <div class="relative rounded-md shadow-sm">
+            <input [disabled]="!activeForm" type="text" [(ngModel)]="bll.idealTemp" numberInput fraction min="0"
+              [class.disabled]="!activeForm"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+              <div class="vl"></div>
+              <span class="text-gray-500 sm:text-sm">{{tempUnit}}</span>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 single-line">Temperature Change ({{tempUnit}})</p>
+          <div class="relative rounded-md shadow-sm">
+            <input [disabled]="!activeForm" type="text" [(ngModel)]="bll.tempChange" numberInput fraction min="0"
+              [class.disabled]="!activeForm"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+              <div class="vl"></div>
+              <span class="text-gray-500 sm:text-sm">{{tempUnit}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-row mt-4 space-x-2">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+          <ion-select [disabled]="selectedAreaCount > 0 || !activeForm" (ionChange)="bll.onLocationChanged()"
+            placeholder="Select location" [(ngModel)]="bll.location" [interfaceOptions]="{size: 'cover'}"
+            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
+            [class.disabled]="selectedAreaCount > 0" interface="popover">
+            <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
+              {{location.locationName}}
+            </ion-select-option>
+          </ion-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+          <ion-select [disabled]="(!bll.location || selectedAreaCount > 0) || !activeForm"
+            (ionChange)="bll.onBuildingChanged()" placeholder="Select Building" [(ngModel)]="bll.building"
+            [interfaceOptions]="{size: 'cover'}"
+            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
+            [class.disabled]="!bll.location || selectedAreaCount > 0" interface="popover">
+            <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{building.buildingId}}">
+              {{building.buildingName}}
+            </ion-select-option>
+            <ion-select-option *ngIf="bll.assets?.buildings.length == 0" disabled>
+              No Data
+            </ion-select-option>
+          </ion-select>
+        </div>
+        <div style="width: 20rem;">
+          <p class="text-gray-800 font-medium text-sm py-1">Floor</p>
+          <ion-select [disabled]="!bll.building || !activeForm" [(ngModel)]="bll.floor" placeholder="Select Floor"
+            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" [class.disabled]="!bll.building"
+            interface="popover" [interfaceOptions]="{size: 'cover'}">
+            <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
+              {{floor.floorName}}
+            </ion-select-option>
+            <ion-select-option *ngIf="bll.assets?.floors.length == 0" disabled>
+              No Data
+            </ion-select-option>
+          </ion-select>
+        </div>
+      </div>
+
+      <div class="w-full flex flex-wrap items-center mt-4 space-x-2">
+
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
+          <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+            <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+              <mat-form-field class="custom-form-field flex-auto" appearance="fill">
+                <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
+                  [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+              <mat-form-field class="custom-form-field flex-auto" appearance="fill">
+                <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
+                  [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <ion-text color="danger" *ngIf="bll.timeError">
+            <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
+              <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg" color="danger"
+                size="small"></ion-icon>
+              <span>End time must be greater than start time</span>
+            </div>
+          </ion-text>
+        </div>
+
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+          <div class="flex flex-row text-center justify-start h-8 pt-[4px] gap-x-0.5">
+            <button [disabled]="!activeForm" *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+              [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+              [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+              class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+              <span class="text-gray-700 font-normal text-center text-sm">{{day.label}}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-row items-center">
+        <a [class.disabled]="!bll.floor || !activeForm" class="a-link" (click)="selectArea($event)">
+          <span>Select Areas</span>
+        </a>
+        <div *ngIf="selectedAreaCount" class="el-badge">
+          <span class="text-gray-800 font-medium text-sm py-1">Selected Areas</span>
+          <sup class="el-badge__content is-fixed">{{selectedAreaCount}}</sup>
+        </div>
+      </div>
+
+      <section *ngIf="selectedAreaCount" class="area-table mt-2">
+        <table mat-table [dataSource]="bll.selectedAreas" class="w-full">
+
+          <!-- Floor Column -->
+          <ng-container matColumnDef="floor">
+            <th mat-header-cell *matHeaderCellDef> Floor </th>
+            <td mat-cell *matCellDef="let area"> {{bll.getFloorName(area.FloorId)}} </td>
+          </ng-container>
+
+          <!-- Area Column -->
+          <ng-container matColumnDef="area">
+            <th mat-header-cell *matHeaderCellDef> Area </th>
+            <td mat-cell *matCellDef="let area"> {{area.areaName}} </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let area; let i = index">
+              <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteArea(i)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="areaDisplayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: areaDisplayedColumns;"></tr>
+        </table>
+      </section>
+
+      <div class="mt-3" style="min-height: 86px;">
+        <div class="flex flex-row items-center space-x-1">
+          <p class="text-gray-800 font-medium text-sm py-1">Email Recipients</p>
+          <mat-icon class="small-icon" svgIcon="info" matTooltipPosition="right"
+            matTooltip="{{activeForm ? 'Enter comma separated email addresses of the recipients' : ''}}"></mat-icon>
+        </div>
+
+        <div class="relative rounded-md shadow-sm">
+          <input [disabled]="!activeForm" type="text" [(ngModel)]="bll.emails" autocomplete="off"
+            placeholder="Enter comma separated emails" (focus)="emailsFieldFocused = true"
+            (blur)="emailsFieldFocused = false"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint class="py-1" *ngIf="!bll.emails && !emailsFieldFocused">
+          <span class="field-hint">{{bll.errorEmail}}</span>
+        </mat-hint>
+        <mat-error class="py-1" *ngIf="bll.emails || emailsFieldFocused">
+          {{bll.errorEmail}}
+        </mat-error>
+      </div>
+
+      <div class="flex mt-3">
+        <button [disabled]="!activeForm" mat-stroked-button (click)="bll.onReset()" style="margin-right: 8px;">
+          {{bll.editMode ? 'Cancel' : 'Reset'}}
+        </button>
+        <button mat-flat-button [disabled]="!canSave" (click)="bll.onSubmit()" color="primary">
+          <span>{{bll.editMode ? 'Update' : 'Save'}}</span>
+          <ion-spinner *ngIf="busy" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2" size="small">
+          </ion-spinner>
+        </button>
+      </div>
+    </div>
+
+    <!-- Alerts -->
+    <div class="bg-white m-4 mt-0 p-4 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex h-9 space-x-2">
+        <span>Temperature Alerts</span>
+      </div>
+      <mat-divider></mat-divider>
+
+      <no-data-found *ngIf="!isLoading && !count"></no-data-found>
+
+      <div *ngIf="isLoading && !count" class="w-full p-3">
+        <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+      </div>
+
+      <section *ngIf="count" class="alert-table mt-6 mat-elevation-z1">
+        <table class="w-full" mat-table [dataSource]="bll.dataSource">
+
+          <!-- Id Column -->
+          <ng-container matColumnDef="id" sticky>
+            <th mat-header-cell *matHeaderCellDef> Id </th>
+            <td mat-cell *matCellDef="let alert"> {{alert.id}} </td>
+          </ng-container>
+
+          <!-- Title Column -->
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef> Title </th>
+            <td mat-cell *matCellDef="let alert"> {{alert.title}} </td>
+          </ng-container>
+
+          <!-- Location Column -->
+          <ng-container matColumnDef="location">
+            <th mat-header-cell *matHeaderCellDef> Location </th>
+            <td mat-cell *matCellDef="let alert"> {{bll.getLocationName(alert.locationId)}} </td>
+          </ng-container>
+
+          <!-- Building Column -->
+          <ng-container matColumnDef="building">
+            <th mat-header-cell *matHeaderCellDef> Building </th>
+            <td mat-cell *matCellDef="let alert"> {{bll.getBuildingName(alert.buildingId)}} </td>
+          </ng-container>
+
+          <!-- Ideal Temp. Column -->
+          <ng-container matColumnDef="idealTemp">
+            <th mat-header-cell *matHeaderCellDef> Ideal Temp. ({{tempUnit}}) </th>
+            <td mat-cell *matCellDef="let alert"> {{bll.getTemp(alert.idealValue)}} </td>
+          </ng-container>
+
+          <!-- Temp. Change Column -->
+          <ng-container matColumnDef="tempChange">
+            <th mat-header-cell *matHeaderCellDef> Temp. Change ({{tempUnit}}) </th>
+            <td mat-cell *matCellDef="let alert"> {{bll.getTempAbs(alert.toleranceValue)}} </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let alert; let i = index">
+              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+                (click)="openAlert(alert)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+                (click)="editAlert(alert)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button [disabled]="!canDelete" mat-icon-button color="warn" class="small-icon-button"
+                (click)="deleteAlert(alert, $event)">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+                (click)="showAlertInstances(alert)">
+                <mat-icon>list</mat-icon>
+              </button>
+
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </section>
+
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+<app-modal-panel *ngIf="selectAreas" [backdropDismiss]="false" (close)="onAreaSelection($event)">
+  <app-select-areas-modal [data]="selectedAreasModalData"></app-select-areas-modal>
+</app-modal-panel>

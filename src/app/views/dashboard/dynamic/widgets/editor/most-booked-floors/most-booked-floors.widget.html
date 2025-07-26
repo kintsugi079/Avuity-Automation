@@ -1,0 +1,28 @@
+<mat-card class="w-full" [style.background-color]="backgroundColor">
+
+  <mat-card-title-group>
+    <mat-card-title [style.color]="titleColor">
+      {{title}}
+    </mat-card-title>
+    <mat-card-subtitle *ngIf="showFilters" [style.color]="subtitleColor">
+      <filters-info [filters]="filters" [bll]="bll"></filters-info>
+    </mat-card-subtitle>
+    <a *ngIf="showPageLink" [href]="pageUrl" mat-icon-button color="primary" matTooltip="Report Page"
+      matTooltipPosition="above">
+      <mat-icon>insert_chart</mat-icon>
+    </a>
+  </mat-card-title-group>
+
+  <mat-card-content class="mt-4">
+    <filters [config]="filters" [bll]="bll" [active]="hovering"></filters>
+    <div class="w-full h-[250px]" [style.height]="canvasHeight">
+      <div [id]="canvasId" class="w-full h-full" [hidden]="!showChart"></div>
+      <skeleton *ngIf="!showChart"></skeleton>
+    </div>
+  </mat-card-content>
+
+  <mat-card-footer class="h-[4px]">
+    <mat-progress-bar *ngIf="isLoading" mode="indeterminate"></mat-progress-bar>
+  </mat-card-footer>
+
+</mat-card>

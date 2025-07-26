@@ -1,0 +1,27 @@
+<p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
+  {{label}} {{required ? '*' : ''}}
+</p>
+
+<div
+  class="back flex flex-row w-full h-8 items-center justify-between border-2 border-gray-300 rounded-md picker cursor-pointer"
+  [class.border-primary]="focused" [class.ring-primary]="focused" (click)="open(inputField)">
+  <mat-icon class="ml-1">date_range</mat-icon>
+  <div class="mat-select-arrow-wrapper arrow float-right" [class.disabled]="disabled">
+    <div class="mat-select-arrow"></div>
+  </div>
+</div>
+
+<input #inputField type="text" [readonly]="readonly" ngxDaterangepickerMd [placeholder]="placeholder"
+  (datesUpdated)="onChange($event)" [isCustomDate]="isCustomDate" [(ngModel)]="selection" [ranges]="ranges"
+  [alwaysShowCalendars]="!hideCalendars" [showRangeLabelOnInput]="showRangeLabelOnInput" [autoApply]="true"
+  [closeOnAutoApply]="true" [linkedCalendars]="true" (input)="onInput($event)" (focus)="onFocus()" (blur)="onBlur()"
+  [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom range' }"
+  class="flex flex-grow w-full text-gray-800 text-sm h-7 z-10 cursor-pointer" (rangeClicked)="rangeClicked($event)" />
+
+<mat-hint *ngIf="required && !selection?.startDate">
+  <span class="field-hint">* Required</span>
+</mat-hint>
+
+<mat-error class="pt-1" *ngIf="error">
+  Invalid date range
+</mat-error>

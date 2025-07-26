@@ -1,0 +1,140 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<input #fileInput title="" class="gone file-input" type="file" [multiple]="false" accept="{{acceptTypes}}"
+  (change)="selectFiles($event)">
+
+<div id="content" class="content">
+  <form [formGroup]="form">
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <p class="text-gray-800 font-medium text-sm py-1">First Name</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="firstName" autoFocus [delay]="0"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <p class="text-gray-800 font-medium text-sm py-1">Last Name</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="lastName"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <p class="text-gray-800 font-medium text-sm py-1">Email *</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="email"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint *ngIf="showHint('email')">
+          <span class="field-hint">* Required</span>
+        </mat-hint>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-single-select [model]="getControl('status')" [options]="listBll.statusOptions2" label="Status"
+          placeholder="Select Status" valueKey="value" labelKey="label" optionLabel hideVoidOption>
+        </mat-single-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-single-select [disabled]="!canManage" [model]="getControl('typeId')" [options]="listBll.filtertedUserRoles"
+          label="Role" placeholder="Select Role" valueKey="UserTypeId" labelKey="userRole" optionLabel hideVoidOption>
+        </mat-single-select>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-single-select [disabled]="!canManage" [model]="getControl('groupId')"
+          [options]="listBll.bookingRestrictions" label="Booking Restriction Name" placeholder="Select Group"
+          valueKey="UserGroupId" labelKey="userGroupName" optionLabel>
+        </mat-single-select>
+      </div>
+    </div>
+
+    <div *ngIf="listBll.showEmergencyPersonnel" class="field field-full">
+      <mat-single-select [model]="getControl('emergencyPersonnel')" [options]="listBll.emergencyPersonnels"
+        label="Emergency Personnel" placeholder="Select Emergency Personnel" valueKey="value" labelKey="type"
+        optionLabel hideVoidOption>
+      </mat-single-select>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <p class="text-gray-800 font-medium text-sm py-1">Unit of Temperature</p>
+        <mat-radio-group color="primary" formControlName="unitOfTempInF" class="radio-group">
+          <mat-radio-button value="1" class="radio-button">°F</mat-radio-button>
+          <mat-radio-button value="0" class="radio-button">°C</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-checkbox color="primary" formControlName="optIn" class="text-gray-800 font-medium text-sm py-1">
+          Auto Accept Follow Request
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <p class="text-gray-800 font-medium text-sm py-1">Profile Picture</p>
+      <div class="flex flex-row space-x-4">
+        <div *ngIf="!isViewOnly" class="relative rounded-md shadow-sm drop-zone flex items-center justify-center"
+          [class.drop-indicator]="dropIndicator" (drop)="onDropFile($event)" (dragover)="onDragOverFile($event)"
+          (dragleave)="onDragLeaveFile($event)" (click)="addImage($event)">
+          <mat-icon class="add-icon">add</mat-icon>
+        </div>
+        <div class="relative rounded-md shadow-sm image-preview">
+          <div class="image w-full h-full flex items-center justify-center">
+            <ng-container *ngIf="picture">
+              <img [src]="image" />
+            </ng-container>
+          </div>
+        </div>
+        <button *ngIf="!isViewOnly" [disabled]="!picture" mat-stroked-button color="warn" class="delete-btn"
+          (click)="clearImage()">
+          Clear
+        </button>
+      </div>
+      <mat-hint *ngIf="!isViewOnly" class="py-1">
+        <span class="field-hint">{{'Maximum ' + maxSize + ' KB'}}</span>
+      </mat-hint>
+    </div>
+  </form>
+
+</div>
+
+<mat-dialog-actions align="end">
+  <button *ngIf="!isOperationRunning && canCreateAccessToken" mat-flat-button color="primary"
+    (click)="viewAccessTokens()">
+    Access Token
+  </button>
+  <span class="flex-grow"></span>
+  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

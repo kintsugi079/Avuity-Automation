@@ -1,0 +1,42 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+  <form [formGroup]="form">
+
+    <div class="field">
+      <mat-search-select [model]="getControl('copyModelId')" [options]="bll.configs" label="Copy Wayfinder Config form"
+        valueKey="MapId" labelKey="mapName" [placeholder]="bll.configs?.length ? 'Select Config' : 'No Configs'"
+        [optionDisabled]="isFloorDisabled" optionLabel>
+      </mat-search-select>
+    </div>
+
+    <div *ngIf="isCreationFlow" class="field">
+      <mat-search-select [disabled]="isEditFlow" [model]="getControl('mapId')" [options]="bll.maps" label="Map"
+        valueKey="MapId" labelKey="mapName" [placeholder]="bll.maps?.length ? 'Select Map' : 'No Maps'" optionLabel
+        requireSelection>
+      </mat-search-select>
+    </div>
+
+  </form>
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+    Cancel
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    {{isCreationFlow ? 'Clone' : 'Copy'}}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,67 @@
+::ng-deep .sc-ion-modal-md-h {
+  --height: 800px;
+  align-items: flex-end;
+}
+
+::ng-deep .sc-ion-modal-ga-web {
+  --height: 780px;
+  align-items: flex-start;
+}
+
+ion-content {
+  --offset-bottom: auto !important;
+  --overflow: hidden;
+  overflow: auto;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+::ng-deep .days-btn.ng-star-inserted.on-selected {
+  background: var(--primary) !important;
+}
+
+::ng-deep .days-btn.on-selected {
+  background: var(--primary) !important;
+}
+
+::ng-deep .mat-selects .mat-select-arrow {
+  opacity: 0;
+}
+
+::ng-deep .custom-form-field-reserve .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: white !important;
+  padding: 0% !important;
+  border-bottom: white transparent !important;
+}
+
+::ng-deep .custom-form-field-reserve .mat-form-field-appearance-fill .mat-form-field-infix {
+  padding: 0% !important;
+}
+
+.disabled-calendar {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+
+::ng-deep  .mat-calendar-controls{
+  margin: 5px !important;
+}
+
+::ng-deep .mat-calendar-body{
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+::ng-deep .mat-calendar-body td {
+ height: 35px !important;
+ padding-top: 0px !important;
+ padding-bottom: 0px !important;
+}
+
+::ng-deep .mat-calendar-body-cell {
+  height: 30px !important;
+  width: 30px !important;
+}

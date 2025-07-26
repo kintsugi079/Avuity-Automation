@@ -1,0 +1,72 @@
+<h1 mat-dialog-title>{{title}}</h1>
+
+<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content class="flex-col">
+  
+  <div *ngIf="!isUploadFlow">
+    <div class="field">
+      <p class="text-gray-800 font-medium text-sm py-1">Name</p>
+      <div class="relative rounded-md shadow-sm">
+        <input id="focusField" [disabled]="isViewOnly" type="text" [(ngModel)]="name"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <mat-hint class="py-1" [class.invisible]="name">
+        <span class="field-hint">* Required</span>
+      </mat-hint>
+    </div>
+    <div class="field">
+      <p class="text-gray-800 font-medium text-sm py-1">Description</p>
+      <div class="relative rounded-md shadow-sm">
+        <textarea [disabled]="isViewOnly" [(ngModel)]="description"
+          class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex space-x-2 mt-2" *ngIf="isUploadFlow">
+    <div class="flex flex-col space-y-2">
+      <span class="font-semibold">Select File</span>
+      <input  style="display:none" class="ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv" (change)="uploadFile($event)" />
+      <div class="flex space-x-2 items-center">
+        <label for="file-upload" class="px-3 py-1 bg-transparent text-gray-500 border border-gray-500 rounded-md">
+          Upload
+        </label>
+        <span *ngIf="!url">No file chosen</span>
+        <span *ngIf="url">{{fileName}}</span>
+      </div>
+      <ion-text color="danger"
+        *ngIf="csvError">
+        <span class="text-xs">Only files with these extensions are allowed: csv.</span>
+      </ion-text>
+    </div>
+  </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <ng-container *ngIf="isViewOnly">
+    <button mat-stroked-button mat-dialog-close>
+      Cancel
+    </button>
+    <button [disabled]="!canSave" mat-flat-button color="primary" cdkFocusInitial (click)="onEdit()">
+      Edit
+    </button>
+  </ng-container>
+  <ng-container *ngIf="!isViewOnly">
+    <button mat-stroked-button mat-dialog-close>
+      Cancel
+    </button>
+    <button [disabled]="!canSave" *ngIf="!isUploadFlow" mat-flat-button color="primary" (click)="onSave()">
+      Save
+    </button>
+    <button  [disabled]="busy || !url || csvError" *ngIf="isUploadFlow" mat-flat-button color="primary"
+      (click)="onUploadAmenity()">
+      Upload
+    </button>
+  </ng-container>
+
+  
+
+</mat-dialog-actions>

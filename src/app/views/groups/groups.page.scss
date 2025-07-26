@@ -1,0 +1,32 @@
+ion-popover {
+    --width: 450px;
+}
+.initials-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: white;
+    font-size: medium;
+    background-color: lightgray;
+    margin-left: -0.5rem/* -8px */;
+    border-color: white;
+    border-width: 2px;
+}
+
+.img-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: white;
+    font-size: medium;
+    background-color: white;
+    margin-left: -0.5rem/* -8px */;
+    border-color: white;
+    border-width: 2px;
+  }

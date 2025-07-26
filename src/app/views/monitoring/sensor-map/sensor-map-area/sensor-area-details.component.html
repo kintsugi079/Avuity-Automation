@@ -1,0 +1,412 @@
+<ion-content>
+  <div class="p-1 shadow-lg bg-gray-50">
+    <table class="flex flex-col w-full" *ngIf="selectedSensor && selectedSensor.showSensor">
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2"><span>Sensor </span></td>
+        <td class="text-xs w-1/2">{{selectedSensor.sensor}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Sensor Name</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedSensor.sensorName}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Sensor Type</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedSensor.sensorType}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Last Log</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedSensor.lastLog}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Status</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedSensor.status}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Version</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedSensor.version}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>IP</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedSensor.IP}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <a [routerLink]="['/sensors/edit-sensor', selectedSensor.sensor]" target="_blank"><span>Edit
+              Sensor</span></a>
+        </td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <a [routerLink]="['/sensors/view-sensor', selectedSensor.sensor]" target="_blank"><span>Sensor
+              Log</span></a>
+        </td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2" *ngIf="selectedSensor.image">
+        <td class="text-xs w-1/2">
+          <a [href]="selectedSensor.image" [attr.data-sensor_image]="selectedSensor.image"
+            [attr.data-image_capture_ts]="selectedSensor.image_capture_ts" target="_blank">
+            Sensor Image
+          </a>
+        </td>
+      </tr>
+      <div class="relative w-full" *ngIf="selectedSensor.image">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+    </table>
+    <table class="flex flex-col w-full" *ngIf="selectedArea && selectedArea.showSArea">
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2"><span>Area </span></td>
+        <td class="text-xs w-1/2">{{selectedArea.area}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Area Category</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedArea.areaCategory}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Area Type</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedArea.areaType}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Motion Zones</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedArea.motionZoneName}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Is Hidden</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedArea.isTrafficArea}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+    </table>
+    <table class="flex flex-col w-full" *ngIf="selectedGateway && selectedGateway.showGateway">
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2"><span>Gateway </span></td>
+        <td class="text-xs w-1/2">{{selectedGateway.GatewayId}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>MAC Address</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedGateway.gatewayMAC}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Gateway Name</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedGateway.gatewayName}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Ttl</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedGateway.gatewayIP}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>IP</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedGateway.gatewayIP}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Channel</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedGateway.gatewayChannel}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Last Log TS</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedGateway.localTs}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <a [routerLink]="['/gateway/view-gateway', selectedGateway.GatewayId]"
+            target="_blank"><span>Setting</span></a>
+        </td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+    </table>
+    <table class="flex flex-col w-full" *ngIf="selectedPirGateway && selectedPirGateway.showPirGateway">
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2"><span>Gateway </span></td>
+        <td class="text-xs w-1/2">{{selectedPirGateway.GatewayId}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Gateway Name</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedPirGateway.gatewayName}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Ttl</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedPirGateway.ip}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>IP</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedPirGateway.ip}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <span>Last Log TS</span>
+        </td>
+        <td class="text-xs w-1/2">{{selectedPirGateway.localUpdatedTs}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-1/2">
+          <a [routerLink]="['/gateway/view-gateway', selectedPirGateway.GatewayId]"
+            target="_blank"><span>Setting</span></a>
+        </td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+    </table>
+  </div>
+</ion-content>

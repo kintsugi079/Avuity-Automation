@@ -1,0 +1,121 @@
+<h1 mat-dialog-title>{{locationData?.locationName}}</h1>
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content>
+  <div [hidden]="isLoading" class="flex flex-col w-full space-y-2">
+    <section>
+      <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Location Id
+          </th>
+          <td class="px-6 py-4 border">
+            {{location?.LocationId}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Location Name
+          </th>
+          <td class="px-6 py-4 border">
+            {{location?.locationName}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Zone Name
+          </th>
+          <td class="px-6 py-4 border">
+            {{location?.ZoneName}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Location Space ID
+          </th>
+          <td class="px-6 py-4 border">
+            {{location?.locationSpaceId || '(not set)'}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Anonymize Booking Data
+          </th>
+          <td class="px-6 py-4 border">
+            {{location?.anonymizeBookingData ? 'Yes' : 'No'}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Anonymize Data After
+          </th>
+          <td class="px-6 py-4 border">
+            {{location?.anonymizeAfterDays || '(not set)'}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Anonymized Retention Period
+          </th>
+          <td class="px-6 py-4 border">
+            {{location?.anonymizeRetentionDays || '(not set)'}}
+          </td>
+        </tr>
+      </table>
+    </section>
+    <div class="flex justify-between items-center pt-4">
+      <h4>Buildings</h4>
+      <div>
+        <button [disabled]="!canCreateBuilding || !allowed" mat-flat-button color="primary"
+          (click)="createBuilding(location.LocationId)">
+          Add Building
+        </button>
+      </div>
+    </div>
+    <section *ngIf="bll.buildingsData">
+      <table mat-table [dataSource]="dataSourceBuildings" matSort (matSortChange)="onSortChange($event)">
+        <!-- Building Column -->
+        <ng-container matColumnDef="building">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Building </th>
+          <td mat-cell *matCellDef="let building">
+            <span class="cursor-pointer hover:text-primary"
+              (click)="viewBuilding(building)">{{building.buildingName}}</span>
+          </td>
+        </ng-container>
+        <!-- Star Column -->
+        <ng-container matColumnDef="star" stickyEnd>
+          <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+          <td class="items-center justify-center" mat-cell *matCellDef="let row;">
+            <button [disabled]="!canViewBuilding || !allowed" mat-icon-button color="primary" class="small-icon-button"
+              (click)="viewBuilding(row)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button [disabled]="!canUpdateBuilding || !allowed" mat-icon-button color="primary"
+              class="small-icon-button" (click)="editBuilding(row)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button [disabled]="!canDeleteBuilding || !allowed" mat-icon-button color="warn" class="small-icon-button"
+              (click)="deleteBuilding(row)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
+        <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
+          *matRowDef="let building; columns: innerDisplayedColumns;"></tr>
+
+      </table>
+      <div *ngIf="isLoading && !location?.buildings?.length" class="w-full p-3">
+        <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+      </div>
+
+      <no-data-found *ngIf="!isLoading && location?.buildings?.length == 0"></no-data-found>
+    </section>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+    Cancel
+  </button>
+</mat-dialog-actions>

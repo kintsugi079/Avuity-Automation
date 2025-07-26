@@ -1,0 +1,115 @@
+:host {
+    max-height: 100vh;
+    --content-height: calc(100vh - 52px - 2rem - 144px - 56px - 56px - 42px);
+}
+
+.content {
+    overflow-x: hidden;
+}
+
+.table-container {
+    max-height: var(--content-height);
+    min-height: var(--content-height);
+    overflow: auto;
+
+    .mat-column-location,
+    .mat-column-building,
+    .mat-column-floor,
+    .mat-column-area,
+    .mat-column-downOn {
+        white-space: nowrap;
+    }
+
+    .mat-column-location,
+    .mat-column-building,
+    .mat-column-downOn {
+        width: 165px;
+    }
+
+    .mat-column-floor {
+        width: 95px;
+    }
+
+    .mat-column-motionZone,
+    .mat-column-sensor {
+        flex: 0 0 10% !important;
+        width: 10% !important;
+        word-wrap: break-word !important;
+        white-space: unset !important;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+
+        word-break: break-word;
+
+        -ms-hyphens: auto;
+        -moz-hyphens: auto;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+
+    .mat-table {
+        width: 100%;
+
+        th {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .mat-header-cell {
+            background-color: rgb(243 244 246 / var(--tw-bg-opacity));
+        }
+
+        .mat-cell,
+        .mat-header-cell {
+            padding-right: 8px;
+            &:not(:last-child) {
+                border-right: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            &:not(:nth-child(1)) {
+                padding: 0 8px;
+            }
+        }
+    }
+}
+
+@media only screen and (min-width: 1400px) {
+    .table-container {
+        .mat-column-location,
+        .mat-column-building,
+        .mat-column-downOn {
+            width: 185px;
+        }
+
+        .mat-table {
+            .mat-cell,
+            .mat-header-cell {
+                padding-right: 10px;
+                &:not(:nth-child(1)) {
+                    padding: 0 10px;
+                }
+            }
+        }
+    }
+
+    .filter-input {
+        width: 100%;
+    }
+}
+
+ion-progress-bar {
+    position: fixed;
+}
+
+ion-icon {
+    pointer-events: none;
+}
+
+.filter-input {
+    width: 136px;
+    padding: 4px 0 !important;
+    font-size: 13px !important;
+    background-color: white !important;
+    color: #333 !important;
+    font-weight: normal !important;
+    border: 2px !important;
+}

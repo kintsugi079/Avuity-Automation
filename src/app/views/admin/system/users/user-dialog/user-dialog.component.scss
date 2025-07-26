@@ -1,0 +1,80 @@
+.close-button {
+    float: right;
+    top: -12px;
+    right: -10px;
+}
+
+.content {
+    margin-top: 18px;
+    padding: 0 36px;
+    width: 100%;
+    height: calc(100% - 100px - 18px) !important;
+    overflow-x: hidden;
+}
+
+.column {
+    flex-direction: column !important;
+}
+
+.field {
+    width: 50%;
+    min-height: 80px;
+}
+
+.field-full {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+
+.checkbox {
+    margin: auto;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.radio-button {
+    margin: 5px 8px;
+}
+
+.image {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.box {
+    width: 130px;
+    height: 130px;
+}
+
+.image-preview {
+    @extend .box;
+    background-color: #eaeaea;
+}
+
+.drop-zone {
+    @extend .box;
+    border: 2px dashed lightgrey;
+    background-color: #eaeaea;
+    cursor: pointer;
+}
+
+.drop-zone:hover {
+    opacity: 0.75;
+}
+
+.add-icon {
+    color: gray;
+}
+
+.delete-btn {
+    height: 36px;
+    margin-left: 12px;
+}

@@ -1,0 +1,222 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Down Gateways
+    </ion-label>
+    <span class="flex-grow"></span>
+    <button *ngIf="bll.exporting" mat-flat-button color="warn" (click)="cancelExport()">
+      Cancel Export
+    </button>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex space-x-2 items-center pb-4">
+        <div>
+          <button *ngIf="canUpdate" (click)="updateGateway()" mat-flat-button autofocus color="primary">
+            <span>Update Gateways</span>
+          </button>
+        </div>
+        <span class="flex-grow"></span>
+        <div class="export-columns">
+          <multi-select [disabled]="isOperationRunning" [options]="exportColumns" allSelectedText="All Columns"
+            [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
+          </multi-select>
+        </div>
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+          <span class="mr-[16px]">Export</span>
+          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-select-arrow"></div>
+          </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item (click)="onExport('csv')">
+            <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+            <span class="ml-4">CSV</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onExport('xlsx')">
+            <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+            <span class="ml-4">Excel 2007+</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <section class="table-container">
+        <table aria-describedby="" *ngIf="showTable" mat-table [dataSource]="dataSource" matSort
+          (matSortChange)="onSort($event)">
+
+          <!-- Index Column -->
+          <ng-container matColumnDef="index" sticky>
+            <th mat-header-cell *matHeaderCellDef [class.center-text]="viewTabletSettings"> No. </th>
+            <td mat-cell *matCellDef="let i = index" [class.center-text]="viewTabletSettings"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Checkbox Column -->
+          <ng-container *ngIf="viewTabletSettings" matColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <mat-checkbox [disabled]="isOperationRunning" color="primary" (click)="$event.stopPropagation()"
+                (change)="toggle(row)" [checked]="isSelected(row)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="gatewayId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 150px;"> Gateway ID </th>
+            <td mat-cell *matCellDef="let a">
+              <a href="{{baseUrl}}/gateways/view-gateway/{{a.gatewayId}}">
+                <span (click)="viewGateway(a, $event)"
+                  class="cursor-pointer hover:text-primary hover:underline underline-offset-4">
+                  <ng-container
+                    *ngTemplateOutlet="cellText; context: {value: a.gatewayId, filter: gatewayIdFilter}"></ng-container>
+                </span>
+              </a>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="switchAndPort">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Switch and Port </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container
+                *ngTemplateOutlet="cellText; context: {value: a.switchAndPort, filter: switchAndPortFilter}"></ng-container>
+              {{ a.switchAndPort ? '' : '(not set)' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="location">
+            <th mat-header-cell *matHeaderCellDef> Location / Building / Floor </th>
+            <td mat-cell *matCellDef="let a"> {{ a.location }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="gatewayType">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Gateway Type </th>
+            <td mat-cell *matCellDef="let a"> {{ a.gatewayType ? a.gatewayType : '(not set)' }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="networkName">
+            <th mat-header-cell *matHeaderCellDef> Gateway Type </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container
+                *ngTemplateOutlet="cellText; context: {value: a.gatewayType, filter: gatewayTypeFilter}"></ng-container>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="gatewayMAC">
+            <th mat-header-cell *matHeaderCellDef> MAC Address </th>
+            <td mat-cell *matCellDef="let a"> {{ a.gatewayMAC ? a.gatewayMAC : '(not set)' }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="ip">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> IP Address </th>
+            <td mat-cell *matCellDef="let a"> {{ a.ipAddress }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="updatedTs">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Last Log </th>
+            <td mat-cell *matCellDef="let a"> {{ a.updatedTs }} </td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="sensorCount">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Count </th>
+            <td mat-cell *matCellDef="let a"> {{ a.sensorCount ? a.sensorCount : '(not set)' }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="header-index" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" [class.center-text]="viewTabletSettings">
+              <mat-icon class="search-icon">search</mat-icon>
+            </th>
+          </ng-container>
+
+          <!-- Header row first group -->
+          <ng-container *ngIf="viewTabletSettings" matColumnDef="header-select" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <mat-checkbox [disabled]="isOperationRunning" color="primary" (change)="$event ? toggleAllRows() : null"
+                [checked]="!isLoading && isAllSelected()">
+              </mat-checkbox>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-gatewayId">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="gatewayIdFilter" placeholder="Search by Gateway Id"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-switchAndPort">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="switchAndPortFilter" placeholder="Search by Switch and Port"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-location">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-gatewayType">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <ion-select [formControl]="gatewayTypeFilter" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.gatewayTypes"
+                  value="{{option.GatewayTypeId}}">
+                  {{option.gatewayTypeName}}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-gatewayMAC">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-ip">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-updatedTs">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-sensorCount">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+  </div>
+</ion-content>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

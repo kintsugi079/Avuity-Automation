@@ -1,0 +1,67 @@
+.close-button {
+    float: right;
+    top: -12px;
+    right: -10px;
+}
+
+.mat-dialog-title {
+    margin-bottom: 8px;
+}
+
+.content {
+    width: 100%;
+    height: calc(100% - 85px) !important;
+    overflow: hidden;
+}
+
+no-data-found {
+    margin: auto;
+}
+
+.table-container {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-bottom: none;
+    height: calc(100% - 50px);
+    overflow: auto;
+
+    .mat-table {
+        width: 100%;
+
+        th {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            white-space: nowrap;
+        }
+
+        td button {
+            margin: 0 -1px;
+        }
+
+        td.mat-column-star {
+            padding: 0 12px !important;
+        }
+
+        .mat-column-index {
+            width: 64px;
+        }
+
+        .mat-column-star {
+            width: 52px;
+        }
+
+        .mat-cell,
+        .mat-header-cell {
+            padding-right: 8px;
+            &:not(:last-child) {
+                border-right: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            &:not(:nth-child(1)) {
+                padding: 0 8px;
+            }
+        }
+    }
+}

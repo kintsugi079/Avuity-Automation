@@ -1,0 +1,61 @@
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { BasePage } from '../../../../../commons/base.page';
+import { BookingReminderEmailConfigBll } from '../booking-reminder-email-config.bll';
+import { BookingReminder, Location } from '../booking-reminder-email-config.model';
+
+
+@Component({
+  standalone: false,
+  selector: 'app-create-edit-item',
+  templateUrl: './create-edit-item.component.html',
+  styleUrls: ['./create-edit-item.component.scss'],
+  providers: [BookingReminderEmailConfigBll]
+})
+export class CreateEditItemComponent extends BasePage implements OnInit {
+
+  isLoading: boolean;
+  locations: Location[];
+  form: FormGroup;
+
+  constructor(
+    private dialogRef: MatDialogRef<CreateEditItemComponent>,
+    private formBuilder: FormBuilder,
+    public bll: BookingReminderEmailConfigBll,
+    @Inject(MAT_DIALOG_DATA) public data: BookingReminder) {
+    super();
+    this.createForm();
+  }
+
+  ngOnInit() {
+    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.locations$.subscribe(items => {
+      this.locations = items;
+      if (this.data?.id) {
+        this.data.LocationId = this.data.LocationId.toString();
+        this.form.patchValue(this.data);
+      }
+    }));
+    this.bll.loadlocatiosList();
+
+  }
+
+  createForm() {
+    this.form = this.formBuilder.group({
+      id: [''],
+      LocationId: ['', Validators.required],
+      notifyTime: ['', Validators.required],
+      language: [''],
+      note: ['']
+    });
+  }
+
+  createUpdateItem() {
+    this.bll.createUpdateItem(this.form.value, this.dialogRef);
+  }
+
+  onCancel() {
+    this.dialogRef.close()
+  }
+}

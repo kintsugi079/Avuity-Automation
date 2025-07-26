@@ -1,0 +1,16 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { UpdateAppPage } from './update-app.page';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: UpdateAppPage
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class UpdateAppPageRoutingModule { }

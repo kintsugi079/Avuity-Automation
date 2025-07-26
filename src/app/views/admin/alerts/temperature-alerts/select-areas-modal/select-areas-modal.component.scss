@@ -1,0 +1,57 @@
+h3 {
+    margin-top: 20px;
+}
+
+.content {
+    display: flex !important;
+    min-width: 800px;
+    min-height: 520px;
+}
+
+.alert {
+    width: 100%;
+    padding: 8px 16px;
+    margin: 0;
+    box-sizing: border-box;
+    border-radius: 4px;
+    position: relative;
+    background-color: #fff;
+    overflow: hidden;
+    opacity: 1;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s;
+    background-color: #f4f4f5;
+    color: #909399;
+}
+
+.alert-content {
+    display: table-cell;
+    padding: 0 8px;
+}
+
+.alert-description {
+    color: #909399;
+}
+
+::ng-deep .mat-tooltip-panel:has(div.map-tooltip) {
+    top: var(--map-tooltip-panel-top) !important;
+    left: var(--map-tooltip-panel-left) !important;
+}
+
+::ng-deep .map-tooltip {
+    min-width: 235px !important;
+    max-width: unset !important;
+    height: auto !important;
+    white-space: pre-line !important;
+    background-color: #f6f6f6 !important;
+    color: black !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+    line-height: 24px !important;
+    border: solid !important;
+    border-width: 2px !important;
+    border-color: var(--primary) !important;
+    padding: 12px !important;
+    margin: 0 !important;
+}

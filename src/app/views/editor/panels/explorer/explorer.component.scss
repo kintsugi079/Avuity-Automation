@@ -1,0 +1,38 @@
+.mat-button {
+    min-width: 16px;
+    padding: 0 6px;
+    border-radius: 0;
+}
+
+.mat-tree-node {
+    .quick-menu {
+        display: none;
+
+        &-visible {
+            display: inherit;
+        }
+
+        button {
+            &:hover:not(:disabled) {
+                transform: scale(1.1);
+            }
+        }
+    }
+
+    &:hover {
+        .quick-menu {
+            display: flex;
+            flex-direction: row;
+            height: 36px;
+            background-color: #f6f4f3;
+        }
+    }
+}
+
+.highlighted {
+    background-color: #ececec;
+}
+
+.hover {
+    background-color: #f6f4f3;
+}

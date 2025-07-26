@@ -1,0 +1,401 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Sensor View - {{sensor?.SensorId}}
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex flex-col w-full space-y-2">
+        <div class="flex space-x-2 items-center pb-4 justify-between">
+          <!-- Left-aligned buttons -->
+          <div class="flex space-x-2 items-center justify-start">
+            <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+              (click)="onUpdate(sensor.SensorId)">
+              Edit Configuration
+            </button>
+          </div>
+
+          <!-- Right-aligned buttons -->
+          <div class="flex space-x-2 items-center justify-end">
+            <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+              (click)="replaceSensor(sensor?.SensorId)">
+              Replace
+            </button>
+            <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+              (click)="deleteSensor(sensor, $event)">
+              Delete
+            </button>
+            <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <section>
+          <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Sensor ID
+              </th>
+              <td class="px-6 py-4 border">
+                {{sensor?.SensorId}}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Up Time
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.updatedTs || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Sensor Name
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.sensorName || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                IP Address
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.ip || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Network Name
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.networkName || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Area Name
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.areaName || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Sensor Type Name
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.sensorTypeName || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                VuAI Sensor Type
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.vuaiSensor?.VuAiSensorTypeName || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Sensor Code
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.sensorCode || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Mapped?
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.isMapped === '1' ? 'Yes' : 'No' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Sensor Status
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.sensorStatusMessages || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Last Logged Message
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.lastLogTs +' ('+ sensor?.lastLogTsDiff+')' || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Signal Level
+              </th>
+              <td class="px-6 py-4 border">
+                <img *ngIf="sensor?.signalLvl; else notSet"
+                  [src]="'./../assets/icons/signal/' + signalLevelImage(sensor?.signalLvl)" alt="Signal Level" />
+                <ng-template #notSet>
+                  (not set)
+                </ng-template>
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Battery Level
+              </th>
+              <td class="px-6 py-4 border">
+                {{ (sensor?.batteryLvl ? sensor.batteryLvl + '%' : '(not set)') }}
+                <button mat-flat-button color="primary" (click)="resetBattery(sensor?.SensorId)"
+                  style="margin-left: 24px;">
+                  Reset
+                </button>
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Rssi Tolerance
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.rssiTolerance || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                In Count
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.inCnt || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Out Count
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.outCnt || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Last Logged Device/room Temperature
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.baseDbs || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Last Logged Audio Level
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.dbs || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Last Msg ID
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.lastMsgId || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Parsing Data?
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.isParsing === '1' ? 'Yes' : 'No' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Monitored?
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.isMonitored === '1' ? 'Yes' : 'No' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Firmware Version
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.firmware || '(not set)' }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Storage
+              </th>
+              <td class="px-6 py-4 border">
+                {{ sensor?.sensorConfiguration?.storage || sensor?.sensorConfiguration?.storage === '0' ? '(not set)' :
+                sensor?.sensorConfiguration?.storage }}
+              </td>
+            </tr>
+            <tr class="odd:bg-white even:bg-gray-50 ">
+              <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+                Assets
+              </th>
+              <td class="px-6 py-4 border">
+                No Assets Available
+              </td>
+            </tr>
+          </table>
+        </section>
+        <div class="flex justify-between items-center pt-4">
+          <h4>Sensor Notes</h4>
+          <div>
+            <button mat-flat-button color="primary" (click)="createNote(sensor?.SensorId)">
+              New Note
+            </button>
+          </div>
+        </div>
+        <section>
+          <table mat-table [dataSource]="dataSourceNotes" matSort (matSortChange)="onSortChange($event)">
+            <!-- Floor id Column -->
+            <ng-container matColumnDef="note">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                Note
+              </th>
+              <td mat-cell *matCellDef="let a" style="user-select: auto;">
+                {{a.note}}
+              </td>
+            </ng-container>
+
+            <!-- Floor Name Column -->
+            <ng-container matColumnDef="ts">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                Timestamp
+              </th>
+              <td mat-cell *matCellDef="let a">
+                <span class="cursor-pointer hover:text-primary">{{getTimestamp(a.ts)}}</span>
+              </td>
+            </ng-container>
+
+            <!-- Star Column -->
+            <ng-container matColumnDef="star" stickyEnd>
+              <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+              <td class="items-center justify-center" mat-cell *matCellDef="let row;">
+
+                <button [disabled]="!allowed" mat-icon-button color="primary" class="small-icon-button"
+                  (click)="editNote(row)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+
+                <button [disabled]="!allowed" id="delete-{{row.FloorId}}" mat-icon-button color="warn"
+                  class="small-icon-button" (click)="deleteNote(row)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+
+            <tr class="bg-gray-50" mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
+            <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
+              *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
+
+          </table>
+          <div *ngIf="isLoading && !bll.notesData?.length" class="w-full p-3">
+            <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+          </div>
+
+          <no-data-found *ngIf="!isLoading && bll.notesData?.length == 0"></no-data-found>
+        </section>
+
+        <div id="logs">
+          <div class="flex justify-between items-center pt-4">
+            <h4>Last Sensor Messages</h4>
+          </div>
+          <section class="table-container">
+            <table aria-describedby="" *ngIf="showTable" mat-table [dataSource]="dataSource" matSort
+              (matSortChange)="onSort($event)">
+
+              <!-- Index Column -->
+              <ng-container matColumnDef="index" sticky>
+                <th mat-header-cell *matHeaderCellDef [class.center-text]="viewTabletSettings"> No. </th>
+                <td mat-cell *matCellDef="let i = index" [class.center-text]="viewTabletSettings"> {{rowIndex(i)}} </td>
+              </ng-container>
+
+              <!-- Sensor ID Column -->
+              <ng-container matColumnDef="SensorId">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Id </th>
+                <td mat-cell *matCellDef="let a">
+                  {{ a.SensorId }}
+                </td>
+              </ng-container>
+
+              <!-- IP Column -->
+              <ng-container matColumnDef="ip">
+                <th mat-header-cell *matHeaderCellDef> IP </th>
+                <td mat-cell *matCellDef="let a">
+                  {{ a.ip ? a.ip : '(not set)' }}
+                </td>
+              </ng-container>
+
+              <!-- Timestamp Column -->
+              <ng-container matColumnDef="ts">
+                <th mat-header-cell *matHeaderCellDef> Timestamp </th>
+                <td mat-cell *matCellDef="let a">
+                  {{ a.ts ? getTimestamp(a.ts) : '(not set)' }}
+                </td>
+              </ng-container>
+
+              <!-- Status Column -->
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef> Status </th>
+                <td mat-cell *matCellDef="let a">
+                  {{ a.status ? a.status : '(not set)' }}
+                </td>
+              </ng-container>
+
+              <!-- inCount / outCount -->
+              <ng-container matColumnDef="count">
+                <th mat-header-cell *matHeaderCellDef> inCount/outCount </th>
+                <td mat-cell *matCellDef="let a">
+                  {{ a.count ? a.count : '(not set)' }}
+                </td>
+              </ng-container>
+
+              <!-- Occupancy Column -->
+              <ng-container matColumnDef="occupancy">
+                <th mat-header-cell *matHeaderCellDef> Occupancy </th>
+                <td mat-cell *matCellDef="let a"> {{ a.occupancy ? a.occupancy : '(not set)' }} </td>
+              </ng-container>
+
+              <!-- Up time Column -->
+              <ng-container matColumnDef="uptime">
+                <th mat-header-cell *matHeaderCellDef> Up time </th>
+                <td mat-cell *matCellDef="let a"> {{ a.uptime ? a.uptime : '(not set)' }} </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+
+            <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+              <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+            </div>
+
+            <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+          </section>
+          <span class="flex-grow"></span>
+          <pager *ngIf="!isLoading && totalCount > 0" [disabled]="isOperationRunning" [length]="totalCount || 10"
+            [pageSize]="pageSize" [pageIndex]="pageIndex" (page)="handlePageEvent($event)">
+          </pager>
+        </div>
+
+        <section *ngIf="hasMap">
+          <div class="w-full occupancy-map" id="map-container">
+            <div class="w-full h-full" id="sensor-map"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</ion-content>

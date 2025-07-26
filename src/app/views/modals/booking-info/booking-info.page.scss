@@ -1,0 +1,33 @@
+::ng-deep .sc-ion-modal-md-h {
+  --height: 630px;
+  align-items: flex-end;
+}
+
+::ng-deep .sc-ion-modal-web {
+  --height: 630px;
+  --max-width: 60%;
+}
+
+ion-icon {
+  font-size: 32px;
+}
+
+.initials-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: white;
+  text-align: center;
+  padding-top: 7px;
+}
+
+.checked-in {
+  color: var(--primary);
+}
+
+.icon-32 {
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 32px !important;
+}

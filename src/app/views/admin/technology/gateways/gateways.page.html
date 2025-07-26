@@ -1,0 +1,370 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Gateways
+    </ion-label>
+    <span class="flex-grow"></span>
+    <button *ngIf="bll.exporting" mat-flat-button color="warn" (click)="cancelExport()">
+      Cancel Export
+    </button>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <!--Content-->
+
+    <!-- Down Sensors -->
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex space-x-2 items-center pb-4">
+        <div class="flex space-x-2 items-center pb-4 justify-end">
+          <button *ngIf="canUpdate" (click)="createGateway()" mat-flat-button autofocus color="primary">
+            <span>Create Gateway</span>
+          </button>
+          <button *ngIf="canUpdate" (click)="uploadGateway()" mat-flat-button autofocus color="primary">
+            <span>Bulk Gateway Upload</span>
+          </button>
+        </div>
+        <span class="flex-grow"></span>
+        <div class="export-columns">
+          <multi-select [disabled]="isOperationRunning" [options]="exportColumns" allSelectedText="All Columns"
+            [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
+          </multi-select>
+        </div>
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+          <span class="mr-[16px]">Export</span>
+          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-select-arrow"></div>
+          </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item (click)="onExport('csv')">
+            <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+            <span class="ml-4">CSV</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onExport('xlsx')">
+            <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+            <span class="ml-4">Excel 2007+</span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <section class="table-container">
+        <table aria-describedby="" mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)">
+
+          <!-- Index Column -->
+          <ng-container matColumnDef="index" sticky>
+            <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
+            <td mat-cell *matCellDef="let i = index" class="center-text"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Gateway ID Column -->
+          <ng-container matColumnDef="GatewayId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Gateway Id </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {filter: GatewayIdFilter}"></ng-container>
+              {{ a.GatewayId }}
+            </td>
+          </ng-container>
+
+          <!-- Network Name Column -->
+          <ng-container matColumnDef="networkName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Network </th>
+            <td mat-cell *matCellDef="let a"> {{ a.networkName ? a.networkName : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Gateway Name Column -->
+          <ng-container matColumnDef="gatewayName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+            <td mat-cell *matCellDef="let a"> {{ a.gatewayName ? a.gatewayName : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Gateway Code Column -->
+          <ng-container matColumnDef="gatewayCode">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Gateway Code </th>
+            <td mat-cell *matCellDef="let a"> {{ a.gatewayCode ? a.gatewayCode : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- MAC Address Column -->
+          <ng-container matColumnDef="mac_address">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> MAC Address </th>
+            <td mat-cell *matCellDef="let a"> {{ a.mac_address ? a.mac_address : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Type Column -->
+          <ng-container matColumnDef="gatewayType">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Type </th>
+            <td mat-cell *matCellDef="let a"> {{ a.gatewayType ? a.gatewayType : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Signal Column -->
+          <ng-container matColumnDef="signalLvl">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Signal </th>
+            <td mat-cell *matCellDef="let a"> <img *ngIf="a.signalLvl; else notSet"
+                [src]="'./../assets/icons/signal/' + signalLevelImage(a.signalLvl)" alt="Signal Level" />
+              <ng-template #notSet>
+                (not set)
+              </ng-template>
+            </td>
+          </ng-container>
+
+          <!-- Power Column -->
+          <ng-container matColumnDef="power">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Power </th>
+            <td mat-cell *matCellDef="let a"> {{ a.power ? a.power : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Channel Column -->
+          <ng-container matColumnDef="Channel">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Channel </th>
+            <td mat-cell *matCellDef="let a"> {{ a.Channel }} </td>
+          </ng-container>
+
+          <!-- IP Column -->
+          <ng-container matColumnDef="ip">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> IP </th>
+            <td mat-cell *matCellDef="let a"> {{ a.ip ? a.ip : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Monitored Column -->
+          <ng-container matColumnDef="isMonitored">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Monitored? </th>
+            <td mat-cell *matCellDef="let a"> {{ a.isMonitored }} </td>
+          </ng-container>
+
+          <!-- Up Time Column -->
+          <ng-container matColumnDef="uptime">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Up Time </th>
+            <td mat-cell *matCellDef="let a"> {{ a.uptime ? a.uptime : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Image Processed Column -->
+          <ng-container matColumnDef="img_processed">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Image Processed </th>
+            <td mat-cell *matCellDef="let a"> {{ a.img_processed ? a.img_processed : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- AVG Process Time Column -->
+          <ng-container matColumnDef="avg_proc">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> AVG Process Time </th>
+            <td mat-cell *matCellDef="let a"> {{ a.avg_proc ? a.avg_proc : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+            <td mat-cell *matCellDef="let a"> {{ a.status ? a.status : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Last Check-in Column -->
+          <ng-container matColumnDef="updatedTs">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Last Check-in </th>
+            <td mat-cell *matCellDef="let a"> {{ a.updatedTs ? getTimestamp(a.updatedTs) : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Url Process Column -->
+          <ng-container matColumnDef="UrlProcess">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Url Process </th>
+            <td mat-cell *matCellDef="let a"> {{ a.UrlProcess ? a.UrlProcess : '(not set)' }} </td>
+          </ng-container>
+
+          <!-- Action Column -->
+          <ng-container matColumnDef="actions" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let a">
+
+              <button mat-icon-button color="primary" class="small-icon-button" (click)="viewGateway(a, $event)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <button mat-icon-button color="primary" class="small-icon-button" (click)="editGateway(a, $event)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteGateway(a, $event)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="header-index" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text custom-border-hide">
+              <mat-icon class="search-icon">search</mat-icon>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-GatewayId">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <input type="search" matInput [formControl]="GatewayIdFilter" placeholder="Search by Gateway Id"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-networkName">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <ion-select [formControl]="NetworkIdFilter" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-l"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" value="">Select Network</ion-select-option>
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.networks"
+                  value="{{option.NetworkId}}">
+                  {{option.networkName}}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-gatewayName">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <input type="search" matInput [formControl]="gatewayNameFilter" placeholder="Search by Name"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-gatewayCode">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <input type="search" matInput [formControl]="gatewayCodeFilter" placeholder="Search by Code"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-mac_address">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <input type="search" matInput [formControl]="mac_addressFilter" placeholder="Search by MAC"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-gatewayType">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <ion-select [formControl]="gatewayTypeFilter" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.gatewayTypes"
+                  [value]="option.key">
+                  {{ option.value }}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-signalLvl">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <!-- <input type="search" matInput [formControl]="signalLvlFilter" placeholder="Search by Signal"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary"> -->
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-power">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <input type="search" matInput [formControl]="powerFilter" placeholder="Search by Power"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-Channel">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <input type="search" matInput [formControl]="channelFilter" placeholder="Search by Channel"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-ip">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <input type="search" matInput [formControl]="ipFilter" placeholder="Search by IP"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-isMonitored">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <ion-select [formControl]="isMonitoredFilter" [interfaceOptions]="{size: 'cover'}"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-s"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.isMonitored"
+                  [value]="option.key">
+                  {{ option.value }}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-uptime">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-img_processed">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-avg_proc">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-status">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <ion-select [formControl]="statusFilter" [interfaceOptions]="{size: 'cover'}" placeholder="Select"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
+                style="border-width: thin; color: #666;" interface="popover">
+                <ion-select-option class="text-xs font-small" *ngFor="let option of bll.gatewayStatus"
+                  [value]="option.key">
+                  {{ option.value }}
+                </ion-select-option>
+              </ion-select>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-updatedTs">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+              <input type="search" matInput [formControl]="updatedTsFilter" placeholder="Search by Last Check-in"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-UrlProcess">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-actions" sticky>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1" class="custom-border-hide">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

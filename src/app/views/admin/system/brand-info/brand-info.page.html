@@ -1,0 +1,71 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Brand Info
+    </ion-label>
+  </div>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+
+  <div class="w-full h-full flex flex-col overflow-scroll bg-[#ececfb]">
+    <form [formGroup]="form" class="bg-white m-4 p-4 rounded-md border-2 border-[#ededed]">
+
+      <div class="flex flex-row mt-2 gap-x-12">
+        <color-picker required [control]="getControl('color')" label="Primary Color"></color-picker>
+        <color-picker required [control]="getControl('color2')" label="Secondary Color"></color-picker>
+      </div>
+
+      <div class="field">
+        <img-file required [src]="brandInfo.logo" [control]="getControl('logo')" [validation]="logoFileValidation"
+          [busy]="busy" label="Short Logo" (load)="onLoad($event, 'logo')">
+        </img-file>
+      </div>
+
+      <div class="field">
+        <img-file required [src]="brandInfo.mainLogo" [control]="getControl('mainLogo')"
+          [validation]="logoFileValidation" [busy]="busy" label="Main Logo" (load)="onLoad($event, 'mainLogo')">
+        </img-file>
+      </div>
+
+      <div class="field flex-grow items-start opacity-50">
+        <ion-icon name="alert-circle-outline" size="default" style="margin-bottom: -2px;"></ion-icon>
+        <span class="text-sm ml-2">If both support configuration fields are filled in, the Support Link will take
+          precedence, and the Support Email will not be used. Support Email is meant for use when a Support Link is not
+          available.
+        </span>
+      </div>
+
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Support Link</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="supportConfigLink" autocomplete="off"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-error *ngIf="hasError('supportConfigLink', 'pattern')">
+          Invalid URL
+        </mat-error>
+      </div>
+
+      <div class="field">
+        <p class="text-gray-800 font-medium text-sm py-1">Support Email</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="supportConfigEmail" autocomplete="off"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-error *ngIf="hasError('supportConfigEmail', 'email')">
+          Invalid Email
+        </mat-error>
+      </div>
+
+      <div class="flex flex-row flex-grow items-center mt-12">
+        <span class="flex-grow"></span>
+        <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+          Save
+        </button>
+      </div>
+
+    </form>
+  </div>
+</ion-content>

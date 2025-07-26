@@ -1,0 +1,198 @@
+<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+    <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+    Alert Instances - {{alert.alertName}}
+</h1>
+
+<div id="content" class="content">
+    <div class="flex flex-row space-x-4 items-center justify-end pb-3">
+        <mat-multi-select class="w-[160px]" [disabled]="isOperationRunning" [model]="headersControl"
+            [options]="exportColumns" allSelectedText="All Columns" placeholder="Select Columns" valueKey="key"
+            labelKey="name" height="35.86px" optionLabel hideVoidOption>
+        </mat-multi-select>
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+            <span class="mr-[16px]">Export</span>
+            <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+                <div class="mat-select-arrow"></div>
+            </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+            <button mat-menu-item (click)="onExport('csv')">
+                <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+                <span class="ml-4">CSV</span>
+            </button>
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="onExport('xlsx')">
+                <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+                <span class="ml-4">Excel 2007+</span>
+            </button>
+        </mat-menu>
+    </div>
+
+    <section class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+
+            <!-- Index Column -->
+            <ng-container matColumnDef="index" sticky>
+                <th mat-header-cell *matHeaderCellDef> No. </th>
+                <td mat-cell *matCellDef="let i = index"> {{i + 1}} </td>
+            </ng-container>
+
+            <!-- Alter Name Column -->
+            <ng-container matColumnDef="alertName">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Alert Name </th>
+                <td mat-cell *matCellDef="let a">
+                    <ng-container *ngTemplateOutlet="cellText; context: {value: a.alertName, filter: nameFilter}">
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <!-- Area Column -->
+            <ng-container matColumnDef="areaName">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Name </th>
+                <td mat-cell *matCellDef="let a">
+                    <ng-container *ngTemplateOutlet="cellText; context: {value: a.areaName, filter: areaFilter}">
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <!-- Total Count Column -->
+            <ng-container matColumnDef="inCount">
+                <th mat-header-cell *matHeaderCellDef class="center-text" mat-sort-header> Total Count </th>
+                <td mat-cell *matCellDef="let a" class="center-text">
+                    <ng-container *ngTemplateOutlet="cellText; context: {value: a.inCount, filter: totalFilter}">
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <!-- Creation Time Column -->
+            <ng-container matColumnDef="alertCreated">
+                <th mat-header-cell *matHeaderCellDef class="center-text" mat-sort-header> Created </th>
+                <td mat-cell *matCellDef="let a" class="center-text">
+                    <ng-container *ngTemplateOutlet="cellText; context: {value: a.alertCreated, filter: createdFilter}">
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <!-- Completed Time Column -->
+            <ng-container matColumnDef="alertCancelled">
+                <th mat-header-cell *matHeaderCellDef class="center-text" mat-sort-header> Completed </th>
+                <td mat-cell *matCellDef="let a" class="center-text">
+                    <ng-container
+                        *ngTemplateOutlet="cellText; context: {value: a.alertCancelled, filter: completedFilter}">
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <!-- Cleanliness Column -->
+            <ng-container matColumnDef="cleanliness">
+                <th mat-header-cell *matHeaderCellDef class="center-text" mat-sort-header> Cleanliness (Out of 5) </th>
+                <td mat-cell *matCellDef="let a" class="center-text">
+                    <ng-container
+                        *ngTemplateOutlet="cellText; context: {value: a.cleanliness, filter: cleanlinessFilter}">
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <!-- Star Column -->
+            <ng-container matColumnDef="star" stickyEnd>
+                <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+                <td class="items-center justify-center" mat-cell *matCellDef="let a">
+                    <button [disabled]="!canView(a)" mat-icon-button color="primary" class="small-icon-button"
+                        (click)="viewSurvey(a, $event)">
+                        <mat-icon>grade</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+            <!-- Header row first group -->
+            <ng-container matColumnDef="header-index" sticky>
+                <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+                    <mat-icon class="search-icon">search</mat-icon>
+                </th>
+            </ng-container>
+
+            <ng-container matColumnDef="header-alertName">
+                <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+                    <input type="search" matInput [formControl]="nameFilter" placeholder="Search by Alert Name"
+                        class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+                </th>
+            </ng-container>
+
+            <ng-container matColumnDef="header-areaName">
+                <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+                    <input type="search" matInput [formControl]="areaFilter" placeholder="Search by Area Name"
+                        class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+                </th>
+            </ng-container>
+
+            <ng-container matColumnDef="header-inCount">
+                <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+                    <input type="search" matInput numberInput [formControl]="totalFilter"
+                        class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary"
+                        placeholder="Search by Total Count">
+                </th>
+            </ng-container>
+
+            <ng-container matColumnDef="header-alertCreated">
+                <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+                    <input type="search" matInput [formControl]="createdFilter" placeholder="Search by Creation Date"
+                        class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+                </th>
+            </ng-container>
+
+            <ng-container matColumnDef="header-alertCanceled">
+                <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+                    <input type="search" matInput [formControl]="completedFilter"
+                        class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary"
+                        placeholder="Search by Completed Date">
+                </th>
+            </ng-container>
+
+            <ng-container matColumnDef="header-cleanliness">
+                <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+                    <input type="search" matInput numberInput [formControl]="cleanlinessFilter"
+                        class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary"
+                        placeholder="Search by Cleanliness">
+                </th>
+            </ng-container>
+
+            <ng-container matColumnDef="header-star" stickyEnd>
+                <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+                    <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                        (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}"
+                        matTooltipPosition="above">
+                        <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+                    </button>
+                </th>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+            <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+            <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+    </section>
+</div>
+
+<mat-dialog-actions align="end">
+    <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+        Cancel
+    </button>
+</mat-dialog-actions>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+    <ng-container *ngVar="filter.value as txt">
+        <ng-container *ngIf="value && txt; else elseBlock">
+            <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+        </ng-container>
+        <ng-template #elseBlock>{{value}}</ng-template>
+    </ng-container>
+</ng-template>

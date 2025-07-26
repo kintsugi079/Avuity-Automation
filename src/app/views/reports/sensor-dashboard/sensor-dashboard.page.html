@@ -1,0 +1,435 @@
+<ion-progress-bar *ngIf="(isLoading$ | async) || isLoadingutilizationChart ||
+  isLoadingoccupancyTimeChart ||
+  isLoadingaverageOccupancyChart"
+  type="indeterminate"></ion-progress-bar>
+
+<ion-header [hidden]="(isLoading$ | async)">
+    <!-- header -->
+    <div class="bg-white shadow p-4">
+      <ion-label class="text-black font-bold p-2">
+        Sensor Dashboard
+      </ion-label>
+    </div>
+    <!-- header -->
+</ion-header>
+<ion-content [hidden]="(isLoading$ | async)">
+    <div class="px-4 h-auto space-y-7 py-4 bg-primary-background">
+      <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
+      <div class="rounded-md bg-white p-4 shadow pb-10">
+        <div class="relative flex flex-row">
+          <form class="flex flex-row w-full" [formGroup]="sensorForm">
+            <div class="w-2/6 p-2">
+              <ion-label class="text-md text-black">Location<ion-text color="danger">*</ion-text></ion-label>
+              <ion-select class="min-w-fit py-1 pl-2 text-md border-2 rounded-md" (ionChange)="onLocationChanged()" formControlName="locationId" interface="popover" [interfaceOptions]="{size: 'cover'}"  placeholder="Select Location" label-placement="floating">
+                <ion-select-option class="min-w-fit text-md" value="0">
+                  All Locations
+                </ion-select-option>
+                <ion-select-option class="min-w-fit text-md" *ngFor="let location of bll.locations" value="{{location.locationId}}">
+                  {{location.locationName}}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            <div class="w-2/6 p-2">
+              <ion-label class="text-md text-black">Building<ion-text color="danger">*</ion-text></ion-label>
+              <ion-select class="min-w-fit py-1 pl-2 text-md border-2 rounded-md" (ionChange)="onBuildingChanged()" formControlName="buildingId" interface="popover" [interfaceOptions]="{size: 'cover'}"  placeholder="Select Building" label-placement="floating">
+                <ion-select-option class="min-w-fit text-md" value="0">
+                  All Buildings
+                </ion-select-option>
+                <ion-select-option class="min-w-fit text-md" *ngFor="let building of bll.buildings" value="{{building.buildingId}}">
+                  {{building.buildingName}}
+                </ion-select-option>
+              </ion-select>
+            </div>
+          </form>
+          <div class="w-1/6 p-2 absolute top-0 right-0">
+            <ion-label class="text-md text-black">Filter By:</ion-label>
+            <ion-select class="w-full min-w-full py-1 pl-2 text-sm bg-primary text-white border-2 border-primary rounded-md" (ionChange)="onDateFilterChange(filter)" [(ngModel)]="filter" interface="popover" label-placement="floating">
+              <ion-select-option class="min-w-fit text-md" value="last-7-days">Last 7 Days</ion-select-option>
+              <ion-select-option class="min-w-fit text-md" value="last-week">Last Week</ion-select-option>
+              <ion-select-option class="min-w-fit text-md" value="this-month">This Month</ion-select-option>
+              <ion-select-option class="min-w-fit text-md" value="last-month">Last Month</ion-select-option>
+              <ion-select-option class="min-w-fit text-md" value="last-3-months">Last 3 Months</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <div class="{{bll.showBuildingInfo ? 'flex flex-col w-full col-span-2' : 'flex flex-col w-full col-span-full'}}">
+            <div class=" flex items-center justify-between  w-full py-2 ">
+              <div class="flex flex-row space-x-1 items-center">
+                <ion-label class="text-md text-black">Building Capacity </ion-label>
+                <!--Code Block for white tooltip starts-->
+                <div class="relative md:mt-0" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
+                  <div class="mr-2 cursor-pointer">
+                    <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                  </div>
+                  <div *ngIf="tooltip_Building == 1" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)" (focus)="mouseover(0)" role="tooltip" class="z-10 -mt-8 w-80 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+                    <p class="text-base font-bold text-gray-800 pb-1">Building Capacity<br></p>
+                    <p class="text-sm font-normal text-gray-800 pb-1">
+                      The color of the marker represents the percentage of the Average Occupancy divided by the Average Capacity, calculated over the time duration selected (Last 7 days, Last Week, This Month, Last Month, Last 3 months). Only areas with a sensor assigned are used in the calculation.<br></p>
+                  </div>
+                </div>
+              </div>
+              <!--Code Block for white tooltip ends-->
+              <div class="space-x-2 py-2 ">
+                <ion-label class="text-sm border-2 text-[#56ACFC] border-[#56ACFC] bg-[#BFE0FF] rounded-md px-3 py-1">0-25%</ion-label>
+                <ion-label class="text-sm border-2 text-[#1DD06D] border-[#1DD06D] bg-[#ABFFD1] rounded-md px-3 py-1">26-50%</ion-label>
+                <ion-label class="text-sm border-2 text-[#FFD75D] border-[#FFD75D] bg-[#ffedb8] rounded-md px-3 py-1">51-75%</ion-label>
+                <ion-label class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">76-100%</ion-label>
+              </div>
+            </div>
+            <google-map class="flex w-full h-96" [center]="{lat: bll.centerLat, lng: bll.centerLong}" [zoom]="bll.zoom" [options]="mapOptions">
+              <map-marker-clusterer imagePath="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m" imageExtension="png">
+                <map-marker *ngFor="let building of bll.mapBuildings"
+                  [position]="{lat: +building.latlng.split(',')[0], lng: +building.latlng.split(',')[1]}"
+                  [icon]="building.icon"
+                  (mapClick)="bll.clickBuilding($event)"
+                  [label]="building.label">
+                </map-marker>
+              </map-marker-clusterer>
+            </google-map>
+          </div>
+          <div class="flex w-full col-span-1" *ngIf="bll.showBuildingInfo && bll.buildingDetail && bll.mapBuilding">
+            <div class=" bg-white shadow w-full border border-gray-200 ">
+              <div class="px-4 flex items-center justify-between">
+                <h3 class="text-base font-medium leading-6 text-gray-900">{{bll.buildingDetail.buildingName}}</h3>
+                <button (click)="onBuildingClose()" aria-label="close">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <div class="border-t border-gray-200 p-4 ">
+                <div class="space-y-1 flex flex-col h-96 overflow-y-scroll">
+                  <div class="w-full rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
+                    <div class="w-1/3">
+                      <ion-text>Address</ion-text>
+                    </div>
+                    <div class="w-2/3 flex justify-end">
+                      <ion-text>{{bll.buildingDetail.address}}</ion-text>
+                    </div>
+                  </div>
+                  <div class="rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
+                    <ion-text>Sensor Count</ion-text>
+                    <ion-text>{{bll.buildingDetail.sensor_count}}</ion-text>
+                  </div>
+                  <ion-accordion-group class="border-b border-gray-200">
+                    <ion-accordion toggleIconSlot="start">
+                      <ion-item slot="header" class="text-sm border-b border-gray-200">
+                        <ion-text >Area Count - With Sensor</ion-text>
+                        <ion-text slot="end">{{bll.mapBuilding.sensor_area_count}}</ion-text>
+                      </ion-item>
+                      <div class="px-2 py-3 rounded-sm border-b border-gray-200" slot="content" *ngFor="let sarea of bll.buildingDetail.sensor_areas">
+                        <div class="flex items-center justify-between text-sm">
+                          <ion-text class="py-1 pl-8" >{{sarea.areaTypeName}}</ion-text>
+                          <ion-text class="py-1 px-4" >{{sarea.total_count}}</ion-text>
+                        </div>
+                      </div>
+                    </ion-accordion>
+                  </ion-accordion-group>
+                  <ion-accordion-group class="border-b border-gray-200">
+                    <ion-accordion toggleIconSlot="start">
+                      <ion-item slot="header" class="text-sm border-b border-gray-200">
+                        <ion-text >Area Count - Total</ion-text>
+                        <ion-text slot="end">{{bll.totalAreaCount}}</ion-text>
+                      </ion-item>
+                      <div class=" px-2 py-3 rounded-sm border-b border-gray-200" slot="content" *ngFor="let area of bll.buildingDetail.areas">
+                        <div class="flex items-center justify-between text-sm">
+                          <ion-text class="py-1 pl-8">{{area.areaTypeName}}</ion-text>
+                          <ion-text class="py-1 px-4">{{area.total_count}}</ion-text>
+                        </div>
+                      </div>
+                    </ion-accordion>
+                  </ion-accordion-group>
+                  <div class="rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
+                    <ion-text>Bookable Area Count</ion-text>
+                    <ion-text>{{bll.buildingDetail.bookable_areas}}</ion-text>
+                  </div>
+                  <div class="rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
+                    <ion-text>Booked For Today</ion-text>
+                    <ion-text>{{bll.buildingDetail.booked_today}}</ion-text>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
+
+      <div class="rounded-xl bg-white shadow pb-10" [hidden]="(isLoading$|async)">
+        <div class="relative flex flex-row bg-gray-50 p-4 rounded-md">
+          <div class="w-2/6 p-2">
+            <ion-label class="text-md text-black">Area Category<ion-text color="danger">*</ion-text></ion-label>
+            <ion-select class="min-w-fit py-1 pl-2 text-md border-2 rounded-md" (ionChange)="onAreaCategoryChanged()" [(ngModel)]="areaCategorySelected" interface="popover" [interfaceOptions]="{size: 'cover'}" placeholder="Select Area Category" label-placement="floating">
+              <ion-select-option class="min-w-fit text-md" value="0">
+                All Area Categories
+              </ion-select-option>
+              <ion-select-option class="min-w-fit text-md" *ngFor="let areaCategory of bll.areaCategories" value="{{areaCategory.AreaCategoryId}}">{{areaCategory.categoryName}}</ion-select-option>
+            </ion-select>
+
+          </div>
+          <div class="w-2/6 p-2">
+            <ion-label class="text-md text-black">Area Types<ion-text color="danger">*</ion-text></ion-label>
+            <ion-select class="min-w-fit py-1 pl-2 text-md border-2 rounded-md" (ionChange)="onAreaTypeChanged()" [(ngModel)]="areaTypesSelected" interface="popover" [interfaceOptions]="{size: 'cover'}" placeholder="Select Area Type" label-placement="floating">
+              <ion-select-option class="min-w-fit text-md" value="0">
+                All Area Types
+              </ion-select-option>
+              <ion-select-option class="min-w-fit text-md" *ngFor="let areatype of bll.areaTypes" value="{{areatype.id}}">{{areatype.name}}</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+        <div class="px-4 py-4 ">
+          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+            <ion-label class="text-md text-black">Utilization Over Time </ion-label>
+            <!--Code Block for white tooltip starts-->
+            <div class="relative md:mt-0" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)">
+              <div class="mr-2 cursor-pointer">
+                <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+              </div>
+              <div *ngIf="tooltip_Utilization == 1" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)" (focus)="mouseover(1)" role="tooltip" class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+                <p class="text-base font-bold text-gray-800 pb-1">Utilization Over Time<br></p>
+                <p class="text-sm font-normal text-gray-800 pb-1">
+                  <strong>Average Utilization</strong> - Each point represents the Average Utilization for that given day. Utilization is the total percentage of time occupied by at least 1 person between the hours of 8am - 5pm.<br>
+                </p>
+                <p class="text-sm font-normal text-gray-800 pb-1"><strong>Peak Utilization</strong> - Each dot represents the hour between 8am -5pm with the highest utilization for that given day.<br></p>
+              </div>
+            </div>
+            <!--Code Block for white tooltip ends-->
+
+          </div>
+          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;" >
+            <div style="text-align:center w-full">
+              <div *ngIf="bll.noDataUtilization" class="h-96 w-full flex justify-center items-center">
+                <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
+              </div>
+              <div *ngIf="!bll.noDataUtilization" style="text-align:center;width:100%;">
+                <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to select data displayed in line graph</label>
+              </div>
+              <div [hidden]="bll.noDataUtilization" class="resize_chart">
+                <div id="UtilizationChart" class="w-full h-full"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex space-x-2 w-full pt-2">
+            <div class="w-1/2 py-2">
+              <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+                <ion-label class="text-md text-black">Occupancy / Capacity Over Time</ion-label>
+                <!--Code Block for white tooltip starts-->
+                <div class="relative md:mt-0" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)">
+                  <div class="mr-2 cursor-pointer">
+                    <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                  </div>
+                  <div *ngIf="tooltip_Occupancy == 1" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)" (focus)="mouseover(2)" role="tooltip" class="z-10 -mt-8 w-64 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+                    <p class="text-base font-bold text-gray-800 pb-1">Occupancy / Capacity Over Time<br></p>
+                    <p class="text-sm font-normal text-gray-800 pb-1">
+                      <strong>Average Occupancy</strong> - Each point is the average number of occupants divided by the capacity from 8am - 5pm<br>
+                    </p>
+                    <p class="text-sm font-normal text-gray-800 pb-1">
+                      <strong>Peak Occupancy</strong> - Maximum number of occupants for a given hour between 8am - 5pm for that day.
+                    </p>
+                  </div>
+                </div>
+                <!--Code Block for white tooltip ends-->
+              </div>
+              <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;" >
+                <div style="text-align:center w-full">
+                  <div *ngIf="bll.noDataOccupancy" class="h-96 w-full flex justify-center items-center">
+                    <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
+                  </div>
+                  <div *ngIf="!bll.noDataOccupancy" style="text-align:center;width:100%;">
+                    <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to select data displayed in line graph</label>
+                  </div>
+                  <div [hidden]="bll.noDataOccupancy" class="resize_chart">
+                    <div id="OccupancyTimeChart" class="w-full h-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="w-1/2 py-2">
+              <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+                <ion-label class="text-md text-black">Avg. People vs. Avg. Occupancy </ion-label>
+                <!--Code Block for white tooltip starts-->
+                <div class="relative md:mt-0" (mouseover)="mouseover(3)" (mouseleave)="mouseleave(3)">
+                  <div class="mr-2 cursor-pointer">
+                    <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                  </div>
+                  <div *ngIf="tooltip_People == 1" (mouseover)="mouseover(3)" (mouseleave)="mouseleave(3)" (focus)="mouseover(3)" role="tooltip" class="z-10 -mt-8 w-64 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+                    <p class="text-base font-bold text-gray-800 pb-1">Avg. People vs. Avg. Occupancy<br></p>
+                    <p class="text-sm font-normal text-gray-800 pb-1">
+                      <strong>Average People</strong> -  Each point is the average count of people in the space from 8am - 5pm.<br>
+                    </p>
+                    <p class="text-sm font-normal text-gray-800 pb-1">
+                      <strong>Average Occupancy</strong> - Each point is the average number of occupants divided by the capacity from 8am - 5pm
+                    </p>
+                  </div>
+                </div>
+                <!--Code Block for white tooltip ends-->
+
+              </div>
+              <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+                <div style="text-align:center w-full">
+                  <div *ngIf="bll.noDataOccupancy" class="h-96 w-full flex justify-center items-center">
+                    <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
+                  </div>
+                  <div *ngIf="!bll.noDataOccupancy" style="text-align:center;width:100%;">
+                    <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to select data displayed in line graph</label>
+                  </div>
+                  <div [hidden]="bll.noDataOccupancy" class="resize_chart">
+                    <div id="AverageOccupancyChart" class="w-full h-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="py-2">
+            <div class="flex flex-row justify-between border-2 border-b-0 border-[#EDEDED] rounded-md px-2">
+              <div class="flex flex-row items-center space-x-1 ">
+                <ion-label class="text-md text-black">Temperature</ion-label>
+                <!--Code Block for white tooltip starts-->
+                <div class="relative md:mt-0" (mouseover)="mouseover(4)" (mouseleave)="mouseleave(4)">
+                  <div class="mr-2 cursor-pointer">
+                    <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                  </div>
+                  <div *ngIf="tooltip_Temperature == 1" (mouseover)="mouseover(4)" (mouseleave)="mouseleave(4)" (focus)="mouseover(4)" role="tooltip" class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+                    <p class="text-base font-bold text-gray-800 pb-1">Temperature<br></p>
+                    <p class="text-sm font-normal text-gray-800 pb-1">
+                      This temperature scatter plot is showing the range of temperatures detected each day. For each dot displayed per temperature range per day, the size of the dot reflects the count of areas in that temperature range - the bigger the dot, the greater number of areas. When you hover over the dot you will see the average temperature for the areas in that range, and the count of areas for that range. In the hover you can click the link to view the details of which areas are included in the count and what the specific temperature level is for each. The color of the dot helps to identify the temperature range.<br>
+                    </p>
+
+                  </div>
+                </div>
+                <!--Code Block for white tooltip ends-->
+
+              </div>
+              <div class="space-x-2 float-right py-4 px-2">
+                <ion-label class="text-sm border-2 text-[#85EFEF] border-[#85EFEF] bg-[#E3FFFF] rounded-md px-3 py-1"> &lt;= {{tempInF?'62°F':'17°C'}} </ion-label>
+                <ion-label class="text-sm border-2 text-[#56ACFC] border-[#56ACFC] bg-[#BFE0FF] rounded-md px-3 py-1">{{tempInF?'63 - 67°F':'18 - 19°C'}}</ion-label>
+                <ion-label class="text-sm border-2 text-[#1DD06D] border-[#1DD06D] bg-[#ABFFD1] rounded-md px-3 py-1">{{tempInF?'68 - 76°F':'20 - 24°C'}}</ion-label>
+                <ion-label class="text-sm border-2 text-[#FFD75D] border-[#FFD75D] bg-[#ffedb8] rounded-md px-3 py-1">{{tempInF?'77 - 81 °F':'25 - 27°C'}}</ion-label>
+                <ion-label class="text-sm border-2 text-[#EBA235] border-[#EBA235] bg-[#FFD861] rounded-md px-3 py-1">{{tempInF?'82 - 86 °F':'28 - 30°C'}}</ion-label>
+                <ion-label class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1"> &gt;= {{tempInF?'87°F':'30°C'}}</ion-label>
+              </div>
+            </div>
+            <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+              <div *ngIf="isLoadingtemperatureChart || (isTempLoading$|async)" class="h-96 w-full flex justify-center items-center">
+                <div class="border-t-transparent border-solid animate-spin  rounded-full border-primary border-4 h-10 w-10"></div>
+              </div>
+              <div [hidden]="isLoadingtemperatureChart || (isTempLoading$|async)" style="text-align:center w-full">
+                <div *ngIf="bll.noDataTemperature" class="h-96 w-full flex justify-center items-center">
+                  <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
+                </div>
+                <div [hidden]="bll.noDataTemperature" class="resize_chart">
+                  <div id="TemperatureChart" class="w-full h-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="py-2">
+            <div class="flex flex-row justify-between border-2 border-b-0 border-[#EDEDED] rounded-md px-2">
+              <div class="flex flex-row items-center space-x-1 ">
+                <ion-label class="text-md text-black">Sound</ion-label>
+                <!--Code Block for white tooltip starts-->
+                <div class="relative md:mt-0" (mouseover)="mouseover(5)" (mouseleave)="mouseleave(5)">
+                  <div class="mr-2 cursor-pointer">
+                    <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                  </div>
+                  <div *ngIf="tooltip_Sound == 1" (mouseover)="mouseover(5)" (mouseleave)="mouseleave(5)" (focus)="mouseover(5)" role="tooltip" class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+                    <p class="text-base font-bold text-gray-800 pb-1">Sound<br></p>
+                    <p class="text-sm font-normal text-gray-800 pb-1">
+                      This sound scatter plot is showing the range of decibels experienced for the given time range and building selection. Each dot represents how many areas had the plotted decibel level for that time range. The hover will indicate the decibel level and the count of areas at that level. In the hover you can click the link to view the details of which areas are included in the count at that decibel level.<br>
+                        <br>For reference, here are a few examples of the approximate dB levels of common sources of sound:
+                    </p>
+                    <ul class="px-10 py-3">
+                      <li class="text-xs">Whisper - 30 dB</li>
+                      <li class="text-xs">Normal Conversation - 60 dB</li>
+                      <li class="text-xs">Lawnmowers, blenders, hair dryers - 90 dB</li>
+                      <li class="text-xs">Jet planes during take-off - 120 dB</li>
+                      <li class="text-xs">Fireworks, gunshots - 140 dB</li>
+                    </ul>
+
+                  </div>
+                </div>
+                <!--Code Block for white tooltip ends-->
+
+              </div>
+              <div class="space-x-2 float-right py-4 px-2">
+                <ion-label class="text-sm border-2 text-[#56ACFC] border-[#56ACFC] bg-[#BFE0FF] rounded-md px-3 py-1"><=50dB</ion-label>
+                <ion-label class="text-sm border-2 text-[#1DD06D] border-[#1DD06D] bg-[#ABFFD1] rounded-md px-3 py-1">51-65dB</ion-label>
+                <ion-label class="text-sm border-2 text-[#FFD75D] border-[#FFD75D] bg-[#ffedb8] rounded-md px-3 py-1">66-80dB</ion-label>
+                <ion-label class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1"> >=80dB</ion-label>
+              </div>
+            </div>
+            <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+              <div *ngIf="isLoadingsoundChart || (isSoundLoading$|async)" class="h-96 w-full flex justify-center items-center">
+                <div class="border-t-transparent border-solid animate-spin  rounded-full border-primary border-4 h-10 w-10"></div>
+              </div>
+              <div [hidden]="isLoadingsoundChart || (isSoundLoading$|async)" style="text-align:center w-full">
+                <div *ngIf="bll.noDataSound" class="h-96 w-full flex justify-center items-center">
+                  <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
+                </div>
+                <div  [hidden]="bll.noDataSound" class="resize_chart">
+                  <div id="SoundChart" class="w-full h-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="py-2">
+            <div class="flex flex-row justify-between border-2 border-b-0 border-[#EDEDED] rounded-md px-2">
+              <div class="flex flex-row items-center space-x-1 ">
+                <ion-label class="text-md text-black">Utilization</ion-label>
+
+                <!--Code Block for white tooltip starts-->
+                <div class="relative md:mt-0" (mouseover)="mouseover(6)" (mouseleave)="mouseleave(6)">
+                  <div class="mr-2 cursor-pointer">
+                    <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                  </div>
+                  <div *ngIf="tooltip_Util == 1" (mouseover)="mouseover(6)" (mouseleave)="mouseleave(6)" (focus)="mouseover(6)" role="tooltip" class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+                    <p class="text-base font-bold text-gray-800 pb-1">Utilization<br></p>
+                    <p class="text-sm font-normal text-gray-800 pb-1">
+                      This utilization scatter plot is showing the overall utilization for the given time range and building selection. Utilization is the total percentage of time occupied by at least 1 person between the hours of 8am - 5pm over the time range selected. Each dot represents how many areas had the plotted utilization percentage for that time range. The hover will indicate the utilization percentage and the count of areas at that utilization. In the hover you can click the link to view the details of what areas are included in the count at that utilization percentage.
+                    </p>
+                  </div>
+                </div>
+                <!--Code Block for white tooltip ends-->
+              </div>
+              <div class="space-x-2 float-right py-4 px-2">
+                <ion-label class="text-sm border-2 text-[#56ACFC] border-[#56ACFC] bg-[#BFE0FF] rounded-md px-3 py-1">0-25%</ion-label>
+                <ion-label class="text-sm border-2 text-[#1DD06D] border-[#1DD06D] bg-[#ABFFD1] rounded-md px-3 py-1">26-50%</ion-label>
+                <ion-label class="text-sm border-2 text-[#FFD75D] border-[#FFD75D] bg-[#ffedb8] rounded-md px-3 py-1">51-75%</ion-label>
+                <ion-label class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">76-100%</ion-label>
+              </div>
+            </div>
+            <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+              <div *ngIf="isLoadingavgUtilizationChart || (isUtilLoading$|async)" class="h-96 w-full flex justify-center items-center">
+                <div class="border-t-transparent border-solid animate-spin  rounded-full border-primary border-4 h-10 w-10"></div>
+              </div>
+              <div [hidden]="isLoadingavgUtilizationChart || (isUtilLoading$|async)" style="text-align:center w-full">
+                <div *ngIf="bll.noDataUtil" class="h-96 w-full flex justify-center items-center">
+                  <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
+                </div>
+                <div [hidden]="bll.noDataUtil" class="resize_chart">
+                  <div id="AvgUtilizationChart" class="w-full h-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</ion-content>
+
+

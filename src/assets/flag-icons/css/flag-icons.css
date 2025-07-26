@@ -1,0 +1,48 @@
+.fib,
+.fi {
+    background-size: contain;
+    background-position: 50%;
+    background-repeat: no-repeat;
+}
+.fi {
+    position: relative;
+    display: inline-block;
+    width: 1.333333em;
+    line-height: 1em;
+}
+.fi:before {
+    content: " ";
+}
+.fi.fis {
+    width: 1em;
+}
+.fi-xx.fis {
+    background-image: url(/assets/flag-icons/flags/xx.svg);
+}
+.fi-br.fis {
+    background-image: url(/assets/flag-icons/flags/br.svg);
+}
+.fi-es.fis {
+    background-image: url(/assets/flag-icons/flags/es.svg);
+}
+.fi-fr.fis {
+    background-image: url(/assets/flag-icons/flags/fr.svg);
+}
+.fi-it.fis {
+    background-image: url(/assets/flag-icons/flags/it.svg);
+}
+.fi-gb.fis {
+    background-image: url(/assets/flag-icons/flags/gb.svg);
+}
+.fi-pt.fis {
+    background-image: url(/assets/flag-icons/flags/pt.svg);
+}
+.fi-ru.fis {
+    background-image: url(/assets/flag-icons/flags/ru.svg);
+}
+.fi-tr.fis {
+    background-image: url(/assets/flag-icons/flags/tr.svg);
+}
+.fi-us.fis {
+    background-image: url(/assets/flag-icons/flags/us.svg);
+}

@@ -1,0 +1,264 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Areas
+    </ion-label>
+    <span class="flex-grow"></span>
+    <button *ngIf="bll.exporting" mat-flat-button color="warn" (click)="cancelExport()">
+      Cancel Export
+    </button>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <!--Content-->
+
+    <!-- Areas -->
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex space-x-2 items-center pb-4">
+        <button *ngIf="viewTabletSettings" [disabled]="!enableTabletSettings" mat-flat-button color="primary"
+          (click)="openTabletSetting()">
+          Tablet Settings
+        </button>
+        <span class="flex-grow"></span>
+        <div class="export-columns">
+          <multi-select [disabled]="isOperationRunning" [options]="exportColumns" allSelectedText="All Columns"
+            [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
+          </multi-select>
+        </div>
+        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+          <span class="mr-[16px]">Export</span>
+          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-select-arrow"></div>
+          </div>
+        </button>
+        <mat-menu #exportMenu="matMenu">
+          <button mat-menu-item (click)="onExport('csv')">
+            <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
+            <span class="ml-4">CSV</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onExport('xlsx')">
+            <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
+            <span class="ml-4">Excel 2007+</span>
+          </button>
+        </mat-menu>
+        <!-- <button [disabled]="!canCreate" mat-flat-button color="primary" (click)="createArea()">
+          Create
+        </button> -->
+      </div>
+
+      <section class="table-container">
+        <table *ngIf="showTable" mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)">
+
+          <!-- Checkbox Column -->
+          <ng-container *ngIf="viewTabletSettings" matColumnDef="select">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+              <mat-checkbox [disabled]="isOperationRunning" color="primary" (click)="$event.stopPropagation()"
+                (change)="toggle(row)" [checked]="isSelected(row)">
+              </mat-checkbox>
+            </td>
+          </ng-container>
+
+          <!-- Index Column -->
+          <ng-container matColumnDef="index" sticky>
+            <th mat-header-cell *matHeaderCellDef [class.center-text]="viewTabletSettings"> No. </th>
+            <td mat-cell *matCellDef="let i = index" [class.center-text]="viewTabletSettings"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Area Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Name </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.name, filter: nameFilter}"></ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Capacity Column -->
+          <ng-container matColumnDef="capacity">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Capacity </th>
+            <td mat-cell *matCellDef="let a" class="center-text">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.capacity, filter: capacityFilter}">
+              </ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Area Type Column -->
+          <ng-container matColumnDef="areaType">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Type </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.areaType, filter: areaTypeFilter}">
+              </ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Building Column -->
+          <ng-container matColumnDef="building">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Building </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.building, filter: buildingFilter}">
+              </ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Floor Column -->
+          <ng-container matColumnDef="floor">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Floor </th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.floor, filter: floorFilter}"></ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Motion Zone Column -->
+          <ng-container matColumnDef="motionZone">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Motion Zone </th>
+            <td mat-cell *matCellDef="let a" class="motion-zone">
+              <ng-container
+                *ngTemplateOutlet="cellText; context: {value: a.motionZone, filter: motionZoneFilter}"></ng-container>
+              <button *ngIf="a.motionZone" mat-icon-button class="copy-btn small-icon-button" color="primary"
+                (click)="$event.stopPropagation()" [cdkCopyToClipboard]="a.motionZone">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Sensor ID Column -->
+          <ng-container matColumnDef="sensor">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor </th>
+            <td mat-cell *matCellDef="let a" class="sensor-id">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.sensor, filter: sensorFilter}">
+              </ng-container>
+              <button *ngIf="a.sensor" mat-icon-button class="copy-btn small-icon-button" color="primary"
+                (click)="$event.stopPropagation()" [cdkCopyToClipboard]="a.sensor">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let a">
+
+              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+                (click)="viewArea(a, $event)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <button [disabled]="!canUpdate || !allowed(a)" mat-icon-button color="primary" class="small-icon-button"
+                (click)="editArea(a, $event)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button [disabled]="!canDelete || !allowed(a)" mat-icon-button color="warn" class="small-icon-button"
+                (click)="deleteArea(a, $event)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Header row first group -->
+          <ng-container *ngIf="viewTabletSettings" matColumnDef="header-select" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <mat-checkbox [disabled]="isOperationRunning" color="primary" (change)="$event ? toggleAllRows() : null"
+                [checked]="!isLoading && isAllSelected()">
+              </mat-checkbox>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-index" sticky>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" [class.center-text]="viewTabletSettings">
+              <mat-icon class="search-icon">search</mat-icon>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-name">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="nameFilter" placeholder="Search by Name"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-capacity">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="capacityFilter" placeholder="Search by Capacity"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-areaType">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="areaTypeFilter" placeholder="Search by Area Type"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-building">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="buildingFilter" placeholder="Search by Building"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-floor">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="floorFilter" placeholder="Search by Floor"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-motionZone">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="motionZoneFilter" placeholder="Search by Motion Zone"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-sensor">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="sensorFilter" placeholder="Search by Sensor"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns; sticky: true;"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="toggle(row)"
+            [class.highlight]="isSelected(row)"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>

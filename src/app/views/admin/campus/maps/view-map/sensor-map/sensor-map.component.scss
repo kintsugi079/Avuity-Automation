@@ -1,0 +1,25 @@
+.close-button {
+    float: right;
+    top: -12px;
+    right: -10px;
+}
+
+.header-icon {
+    margin: 0 0 20px;
+    opacity: 0.7;
+}
+
+.content {
+    width: 100%;
+    height: calc(100% - 100px) !important;
+    overflow-x: hidden;
+}
+
+.column {
+    flex-direction: column !important;
+}
+
+.field {
+    width: 100%;
+    min-height: 84px;
+}

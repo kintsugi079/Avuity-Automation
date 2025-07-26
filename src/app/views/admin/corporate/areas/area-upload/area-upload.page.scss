@@ -1,0 +1,32 @@
+.mat-table {
+	overflow-x: scroll;
+	height: 465px;
+	border: 1px solid #e4e4e4;
+	.mat-row {
+		min-width: calc(150px * var(--number-of-columns));
+		&:nth-child(odd) {
+			background-color: #f2f2f2;
+		}
+		&.updated {
+			background-color: rgb(171 255 209 / var(--tw-bg-opacity));
+		}
+		&.error {
+			background-color: rgb(254 227 227 / var(--tw-bg-opacity));
+		}
+	}
+	.mat-header-row {
+		position: sticky;
+		top: 0;
+		min-width: calc(150px * var(--number-of-columns));
+	}
+	.mat-cell {
+		min-width: 150px;
+	}
+	.mat-header-cell {
+		min-width: 150px;
+	}
+}
+
+.item-native {
+	padding-left: 0px !important;
+}

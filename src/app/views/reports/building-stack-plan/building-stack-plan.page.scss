@@ -1,0 +1,102 @@
+.resize_chart {
+  height: 300px;
+}
+
+::ng-deep .multiselect-dropdown .dropdown-btn {
+  display: inline-block !important;
+  border: 2px solid lightgray !important;
+  width: 100% !important;
+  padding: 2px 6px !important;
+  padding-right: 20px !important;
+  margin-bottom: 0 !important;
+  font-weight: 400 !important;
+  line-height: 1.52857143 !important;
+  text-align: left !important;
+  vertical-align: middle !important;
+  cursor: pointer !important;
+  background-image: none !important;
+  border-radius: 6px !important;
+  .selected-item-container{
+    .selected-item{
+      border: 1px solid var(--primary) !important;
+      margin-bottom: 0px !important;
+      background: var(--primary) !important;
+      border-radius: 4px !important;
+      font-size: 14px !important;
+    }
+  }
+}
+
+::ng-deep .multiselect-item-checkbox input[disabled] + div {
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+}
+
+::ng-deep  .multiselect-item-checkbox input:checked + div:before{
+  background: var(--primary) !important;
+  border: 2px solid var(--primary) !important;
+}
+
+::ng-deep  .multiselect-item-checkbox input + div:before{
+  border-radius: 100% !important;
+  border: 2px solid lightgray !important;
+  width: 20px !important;
+  height: 20px !important;
+  top: 39% !important;
+  left: -2px !important;
+}
+
+::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret:before {
+  border-width: 5px 5px 0 !important;
+}
+
+::ng-deep .multiselect-dropdown .dropdown-btn .dropdown-multiselect__caret{
+  margin: -3px !important;
+}
+
+/// time picker ///
+
+::ng-deep .custom-infix-form-field .mat-form-field-infix {
+  width: 106px !important;
+  min-width: 75px !important;
+  height: 20px !important;
+  margin-top: -2px !important;
+  // width: fit-content !important;
+}
+
+::ng-deep .mat-custom-form-field .mat-form-field {
+  display: flex !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-wrapper {
+  padding-bottom: 5px !important;
+  padding-right: 10px !important;
+}
+
+::ng-deep .custom-mat-select .mat-select-value {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-underline {
+  display: none !important;
+}
+
+::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+  transform: translateY(0%) !important;
+}
+
+::ng-deep .custom-mat-select .mat-select-trigger {
+  bottom: 4px !important;
+}
+
+::ng-deep .custom-infix-form-field .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: white !important;
+  padding: 0% !important;
+  border-bottom: white transparent !important;
+  height: 0px !important;
+}
+
+/// time picker ///

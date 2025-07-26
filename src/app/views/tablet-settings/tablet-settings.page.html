@@ -1,0 +1,185 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+    <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
+      Tablet Settings
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content [hidden]="isLoading">
+  <ion-card class="h-fit items-center p-2">
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="auto">
+          <ion-button [disabled]="isOperationRunning" color="light" (click)="addAreas()">
+            <ion-icon slot="start" name="add-outline"></ion-icon>
+            <span class="text-sm font-semibold">Add Areas</span>
+          </ion-button>
+        </ion-col>
+        <ion-col size="auto">
+          <ion-button color="light" (click)="exportToExcel()">
+            <ion-icon slot="start" name="cloud-download-outline"></ion-icon>
+            <span class="text-sm font-semibold">Export URL’s</span>
+          </ion-button>
+        </ion-col>
+        <ion-col size="auto">
+          <ion-button color="primary" (click)="saveAllSettings()">
+            <span class="text-white text-center font-semibold text-sm"> Save All</span>
+          </ion-button>
+        </ion-col>
+        <ion-col size="auto">
+          <ion-button color="light" (click)="showAllSettings()">
+            <ion-icon slot="start" name="list-outline"></ion-icon>
+            <span class="text-sm font-semibold">Show All</span>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-grid>
+      <ion-row *ngFor="let area of areaList; index as index">
+        <ion-col>
+          <ion-card class="h-fit items-center p-2 tablet-settings">
+            <ion-card-header>
+
+              <table class="table" style="background:#f4f5f8;border-radius: 0px;">
+                <tr>
+                  <td class="text-sm font-semibold">Location</td>
+                  <td class="text-sm font-semibold">Building</td>
+                  <td class="text-sm font-semibold">Floor</td>
+                  <td class="text-sm font-semibold">Area Name</td>
+                  <td class="text-sm font-semibold">Area ID</td>
+                  <td class="text-sm font-semibold">Last Checkin</td>
+                  <td rowspan="2" style="vertical-align: top;text-align: right;">
+                    <ion-icon name="trash-outline" role="destructive" style="font-size: 25px;color: red;"
+                      (click)="onCloseClick(index)"></ion-icon>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-sm">{{area.locationName?area.locationName:"(not set)"}}</td>
+                  <td class="text-sm">{{area.buildingName?area.buildingName:"(not set)"}}</td>
+                  <td class="text-sm">{{area.floorName?area.floorName:"(not set)"}}</td>
+                  <td class="text-sm">{{area.areaName}}</td>
+                  <td class="text-sm">{{area.AreaId}}</td>
+                  <td class="text-sm">{{area.lastHeartbeat?moment.utc(area.lastHeartbeat).local().format('YYYY-MM-DD
+                    hh:mmA'):"(not set)"}}</td>
+                </tr>
+              </table>
+
+            </ion-card-header>
+
+            <ion-card-content>
+              <ion-grid>
+                <ion-row>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked"><span class="text-sm font-semibold">Room Label (to be shown on
+                          Tablet)</span></ion-label>
+                      <input [(ngModel)]="forms[index].roomLabel"
+                        class="w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4 ng-untouched ng-valid ng-dirty padding-left-15"
+                        placeholder="Room Label" fill="outline" />
+                    </ion-item>
+                  </ion-col>
+
+
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked"><span class="text-sm font-semibold">Office365 Name or Room
+                          ID</span></ion-label>
+                      <input [disabled]="true" [(ngModel)]="forms[index].o365Name"
+                        class="w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4 ng-untouched ng-valid ng-dirty padding-left-15"
+                        placeholder="Office365 Name" fill="outline" />
+                    </ion-item>
+                  </ion-col>
+
+
+                  <ion-col>
+                    <ion-item lines="none" style="--background-hover: none;--background-activated: none;"
+                      button="false">
+                      <ion-label position="stacked"><span class="text-sm font-semibold">Accidental Booking (unbook)
+                          Window</span></ion-label>
+                      <ion-select [(ngModel)]="forms[index].accidentalBooking" interface="popover"
+                        [interfaceOptions]="{size: 'cover'}" placeholder="Select One"
+                        class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white ng-untouched ng-pristine ng-valid ios hydrated ion-untouched ion-pristine ion-valid padding-left-15">
+                        <ion-select-option value="0">Disable Unbook</ion-select-option>
+                        <ion-select-option value="5000">5 seconds</ion-select-option>
+                        <ion-select-option value="10000">10 seconds</ion-select-option>
+                        <ion-select-option value="15000">15 seconds</ion-select-option>
+                      </ion-select>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+
+                <ion-row>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-checkbox color="primary" [(ngModel)]="forms[index].confirmUser"></ion-checkbox>
+                      <ion-label class="pl-1 text-sm"><span class="text-sm">Confirm User on Booking?</span></ion-label>
+                    </ion-item>
+                  </ion-col>
+
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label><span class="text-sm">Show Booked By</span></ion-label>
+                      <ion-checkbox [(ngModel)]="forms[index].showBookedBy" color="primary" slot="start"></ion-checkbox>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col>
+
+                  </ion-col>
+                </ion-row>
+
+                <ion-row>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label><span class="text-sm">Teams Meeting Enabled?</span></ion-label>
+                      <ion-checkbox [(ngModel)]="forms[index].isTeamsMeetingEnabled" color="primary"
+                        slot="start"></ion-checkbox>
+                    </ion-item>
+                  </ion-col>
+
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label><span class="text-sm">User Invite Enabled?</span></ion-label>
+                      <ion-checkbox [(ngModel)]="forms[index].isUserInviteEnabled" color="primary"
+                        slot="start"></ion-checkbox>
+                    </ion-item>
+                  </ion-col>
+                  <ion-col>
+
+                  </ion-col>
+                </ion-row>
+
+                <ion-row>
+                  <ion-col col-2>
+                    <ion-item lines="none" *ngIf="forms[index].tabletUrl">
+                      <ion-label position="stacked"><span class="text-sm font-semibold">Tablet URL</span></ion-label>
+                      <input [disabled]="true" [(ngModel)]="forms[index].tabletUrl"
+                        class="p-2 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-400 text-sm"
+                        placeholder="Tablet URL" fill="outline" />
+                    </ion-item>
+                  </ion-col>
+                  <ion-col>
+                    <ion-item lines="none">
+                      <ion-label position="stacked"></ion-label>
+                      <button
+                        class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary"
+                        (click)="saveSettings(forms[index])">
+                        Save
+                      </button>
+                    </ion-item>
+                  </ion-col>
+                </ion-row>
+
+              </ion-grid>
+            </ion-card-content>
+
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </ion-card>
+</ion-content>

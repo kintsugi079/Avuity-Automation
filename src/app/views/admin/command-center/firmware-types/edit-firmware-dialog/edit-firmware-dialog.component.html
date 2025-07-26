@@ -1,0 +1,43 @@
+<h1 mat-dialog-title>
+  {{isEditFlow ? 'Edit' : 'Create'}} Firmware ({{deviceType}})
+</h1>
+
+<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content>
+  <div class="w-full mb-4" *ngIf="isGateway">
+    <p class="text-gray-800 font-medium text-sm py-1">Client</p>
+    <div class="relative rounded-md shadow-sm">
+      <input type="text" disabled [ngModel]="client"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+  </div>
+  <div class="w-full mb-4" *ngIf="isSensor">
+    <p class="text-gray-800 font-medium text-sm py-1">Firmware Type</p>
+    <div class="relative rounded-md shadow-sm">
+      <input type="text" disabled [ngModel]="firmwareType"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+  </div>
+  <div class="w-full mb-4">
+    <p class="text-gray-800 font-medium text-sm py-1">Firmware Location</p>
+    <div class="relative rounded-md shadow-sm">
+      <input type="text" [(ngModel)]="location" (keyup.enter)="onEnter()"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+    <mat-hint class="py-1" [class.invisible]="valid">
+      <span class="field-hint">
+        Firmware Location should end with <strong>{{isSensor ? '.bin' : '.zip'}}</strong>
+      </span>
+    </mat-hint>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>
+    Cancel
+  </button>
+  <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

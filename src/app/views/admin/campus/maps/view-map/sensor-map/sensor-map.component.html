@@ -1,0 +1,105 @@
+<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<div class="flex flex-row items-center gap-x-3 !cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane"
+  cdkDragHandle>
+  <mat-icon class="header-icon">sensors</mat-icon>
+  <h1 mat-dialog-title>Map Sensor / Gateway</h1>
+</div>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" [class.mb-6]="isEditFlow"
+  type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+
+  <ng-container *ngIf="isCreationFlow; else formTemplate">
+
+    <mat-hint *ngIf="!canManageSensor" class="block h-8 !text-sm">
+      <span class="field-hint">* Manage Sensor not allowed</span>
+    </mat-hint>
+
+    <mat-hint *ngIf="!canManageGateway" class="block h-8 !text-sm">
+      <span class="field-hint">* Manage Gateway not allowed</span>
+    </mat-hint>
+
+    <mat-tab-group [selectedIndex]="selectedIndex" animationDuration="0ms" (selectedTabChange)="onTabChanged($event)">
+      <mat-tab label="Sensor" [disabled]="!canManageSensor">
+        <ng-container *ngTemplateOutlet="formTemplate"></ng-container>
+      </mat-tab>
+      <mat-tab label="Gateway" [disabled]="!canManageGateway">
+        <ng-container *ngTemplateOutlet="formTemplate"></ng-container>
+      </mat-tab>
+    </mat-tab-group>
+  </ng-container>
+
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>
+    Cancel
+  </button>
+  <button [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>
+
+<ng-template #formTemplate>
+
+  <div [class.mt-4]="isCreationFlow">
+    <ng-container *ngIf="isGateway; else sensorBlock">
+
+      <mat-hint *ngIf="!isCreationFlow && !canManageGateway" class="block h-8 !text-sm">
+        <span class="field-hint">* Manage Gateway not allowed</span>
+      </mat-hint>
+
+      <form [formGroup]="form">
+
+        <div class="field">
+          <mat-single-select required [disabled]="isViewOnly" [model]="getControl('GatewayId')" [options]="gateways"
+            [placeholder]="gateways?.length ? 'Select Gateway' : 'No Gateways'" label="Gateway" valueKey="GatewayId"
+            labelKey="GatewayId" optionLabel>
+          </mat-single-select>
+        </div>
+
+        <div *ngIf="isCreationFlow" class="field"></div>
+
+      </form>
+    </ng-container>
+
+    <ng-template #sensorBlock>
+
+      <mat-hint *ngIf="!isCreationFlow && !canManageSensor" class="block h-8 !text-sm">
+        <span class="field-hint">* Manage Sensor not allowed</span>
+      </mat-hint>
+
+      <form [formGroup]="form">
+
+        <div class="field">
+          <mat-single-select [disabled]="isViewOnly" [model]="getControl('SensorId')" [options]="sensors" label="Sensor"
+            valueKey="SensorId" labelKey="SensorId" [placeholder]="sensors?.length ? 'Select Sensor' : 'No Sensors'"
+            optionLabel>
+          </mat-single-select>
+        </div>
+
+        <div *ngIf="isEditFlow" class="h-8">
+          <p class="text-gray-800 font-medium text-sm py-1 single-line">
+            Current Area: {{areaName}}
+          </p>
+        </div>
+
+        <div class="field">
+          <mat-search-select [disabled]="isViewOnly" [model]="getControl('AreaId')" [options]="areas" label="Area"
+            valueKey="AreaId" labelKey="areaName" [placeholder]="areas?.length ? 'Select Area' : 'No Areas'"
+            optionLabel>
+          </mat-search-select>
+        </div>
+
+      </form>
+    </ng-template>
+  </div>
+
+</ng-template>

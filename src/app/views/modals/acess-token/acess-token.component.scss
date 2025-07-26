@@ -1,0 +1,17 @@
+.footer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.close-button {
+  float: right;
+  top: -12px;
+  right: -10px;
+}
+
+.content {
+  width: 100%;
+  height: calc(100% - 100px) !important;
+  overflow: auto;
+}

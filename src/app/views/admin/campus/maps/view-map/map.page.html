@@ -1,0 +1,244 @@
+<ion-header>
+  <div class="flex flex-row items-center justify-between space-x-2 bg-white w-full h-14">
+    <div class="flex flex-row items-center space-x-2 pl-8" [class.!pl-3]="isSmallScreen">
+      <a [href]="getLink('/maps')" class="hover:underline underline-offset-4">
+        <ion-label class="text-center text-lg text-gray-800 hover:!text-gray-800" [class.!text-sm]="isSmallScreen">
+          Maps
+        </ion-label>
+      </a>
+      <mat-icon style="opacity: 0.50;">chevron_right</mat-icon>
+      <ion-label class="text-center text-lg font-bold text-gray-800" [class.!text-sm]="isSmallScreen">
+        {{pageTitle}}
+      </ion-label>
+    </div>
+    <div *ngIf="canView" class="flex flex-row space-x-2 pr-2">
+      <ng-container *ngIf="!isSmallScreen">
+        <button [disabled]="!canDelete" mat-icon-button color="warn" (click)="deleteMap()">
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button [disabled]="!canUpdate" mat-icon-button color="primary" (click)="editMap()">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </ng-container>
+      <button mat-icon-button color="primary" [matMenuTriggerFor]="actionMenu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </div>
+  </div>
+  <ion-progress-bar *ngIf="!fullscreen && isOperationRunning" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div id="content" class="w-full h-full overflow-scroll">
+
+    <div *ngIf="canView == false" class="h-16 bg-orange-400 m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+      <ion-label class="px-8 text-center text-lg text-white single-line">
+        You are not allowed to view this page
+      </ion-label>
+    </div>
+
+    <div *ngIf="canView" class="bg-white px-6 mt-6" [class.!px-2]="isSmallScreen" [class.!mt-4]="isSmallScreen">
+
+      <section class="table-container w-full">
+        <table mat-table [dataSource]="tableData">
+
+          <!-- Property Name Column -->
+          <ng-container matColumnDef="label1">
+            <td mat-cell *matCellDef="let a"> {{getLabel(a)}} </td>
+          </ng-container>
+
+          <!-- Property Value Column -->
+          <ng-container matColumnDef="value1">
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngVar="getValue(a) as x">
+                <ng-container *ngIf="x">
+                  {{x}}
+                </ng-container>
+                <ng-container *ngIf="isLoading && !x">
+                  <ion-skeleton-text [animated]="isLoading" class="w-full h-5"></ion-skeleton-text>
+                </ng-container>
+              </ng-container>
+            </td>
+          </ng-container>
+
+          <!-- Property Name Column -->
+          <ng-container matColumnDef="label2">
+            <td mat-cell *matCellDef="let a"> {{a.data[1]?.label}} </td>
+          </ng-container>
+
+          <!-- Property Value Column -->
+          <ng-container matColumnDef="value2">
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngVar="a.data[1]?.value as x">
+                <ng-container *ngIf="x">
+                  {{x}}
+                </ng-container>
+                <ng-container *ngIf="isLoading && !x">
+                  <ion-skeleton-text [animated]="isLoading" class="w-full h-5"></ion-skeleton-text>
+                </ng-container>
+              </ng-container>
+            </td>
+          </ng-container>
+
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !tableData" class="w-full py-1 px-2">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+      </section>
+
+      <div class="flex flex-row w-full m-h-14 justify-between gap-x-3 mt-4" [class.!flex-col]="isSmallScreen">
+        <div class="min-w-[350px]">
+          <mat-multi-select-grp [control]="layersControl" [groups]="bll.layerOptions" placeholder="Search..."
+            filterCriteria="deep" clearAll (focused)="bll.onSearch()">
+          </mat-multi-select-grp>
+        </div>
+        <span class="text-right single-line text-slate-500" [class.!mt-4]="isSmallScreen">
+          Total Markers: {{bll.markerCount}}
+        </span>
+      </div>
+
+      <div class="w-full bg-white map-container" [class.h-full]="fullscreen">
+        <div id="map-wrapper" class="relative w-full h-full bg-white my-4 p-2 border-2 border-[#EDEDED]">
+          <ion-progress-bar *ngIf="fullscreen && isOperationRunning" type="indeterminate"></ion-progress-bar>
+          <div class="absolute top-0 right-0 z-10 p-2">
+            <button *ngIf="!isLoading" mat-icon-button (click)="toggleFullscreen()"
+              matTooltip="{{fullscreen ? 'Exit fullscreen' : 'Fullscreen'}}" matTooltipPosition="above">
+              <mat-icon class="text-zinc-500">{{fullscreen ? 'fullscreen_exit' : 'fullscreen'}}</mat-icon>
+            </button>
+          </div>
+          <div id="map" class="w-full h-full" [class.pt-2]="fullscreen"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>
+
+<div class="context-menu" [style.left]="bll.contextMenuPosition.x" [style.top]="bll.contextMenuPosition.y"
+  [matMenuTriggerFor]="contextMenu" (menuClosed)="bll.onMenuClosed()">
+</div>
+
+<mat-menu #contextMenu="matMenu">
+
+  <mat-divider></mat-divider>
+
+  <ng-container *ngIf="isVisible('edit')">
+    <button mat-menu-item (click)="edit()">
+      <mat-icon color="primary">edit</mat-icon>
+      <span>Edit</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+  <ng-container *ngIf="isVisible('clone')">
+    <button mat-menu-item (click)="clone()">
+      <mat-icon color="primary">content_copy</mat-icon>
+      <span>Clone</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+  <ng-container *ngIf="isVisible('drag')">
+    <button mat-menu-item (click)="drag()">
+      <mat-icon color="primary">drag_indicator</mat-icon>
+      <span>Drag</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+  <ng-container *ngIf="isVisible('resize')">
+    <button mat-menu-item (click)="resize()">
+      <mat-icon color="primary">open_in_full</mat-icon>
+      <span>Resize & Drag</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+  <ng-container *ngIf="isVisible('rotate')">
+    <button mat-menu-item (click)="rotate()">
+      <mat-icon color="primary">rotate_left</mat-icon>
+      <span>Rotate</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+  <ng-container *ngIf="isVisible('save')">
+    <button [disabled]="!canSaveLayer" mat-menu-item (click)="save()">
+      <mat-icon [class.disabled]="!canSaveLayer" color="primary">save</mat-icon>
+      <span>Save</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+  <ng-container *ngIf="isVisible('discard')">
+    <button [disabled]="!canDiscardLayer" mat-menu-item (click)="discard()">
+      <mat-icon [class.disabled]="!canDiscardLayer" color="warn">undo</mat-icon>
+      <span>Discard</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+  <ng-container *ngIf="isVisible('delete')">
+    <button [disabled]="!canDeleteLayer" mat-menu-item (click)="delete()"
+      matTooltip="{{canDeleteLayer ? '' : tooltipDeleteLayer}}" matTooltipPosition="left">
+      <mat-icon [class.disabled]="!canDeleteLayer" color="warn">delete</mat-icon>
+      <span>Delete</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+  <ng-container *ngIf="isVisible('deleteAll')">
+    <button [disabled]="!canDeleteLayers" mat-menu-item (click)="deleteAll()"
+      matTooltip="{{canDeleteArea ? '' : 'Delete Area not allowed'}}" matTooltipPosition="left">
+      <mat-icon [class.disabled]="!canDeleteLayers" color="warn">clear_all</mat-icon>
+      <span>Delete All</span>
+    </button>
+    <mat-divider></mat-divider>
+  </ng-container>
+
+</mat-menu>
+
+<mat-menu #actionMenu="matMenu">
+
+  <ng-container *ngIf="isSmallScreen">
+    <mat-divider></mat-divider>
+    <button [disabled]="!canUpdate" mat-menu-item (click)="editMap()">
+      <mat-icon [class.disabled]="!canUpdate" color="primary">edit</mat-icon>
+      <span>Edit Map</span>
+    </button>
+    <mat-divider></mat-divider>
+
+    <button [disabled]="!canDelete" mat-menu-item (click)="deleteMap()">
+      <mat-icon [class.disabled]="!canDelete" color="warn">delete</mat-icon>
+      <span>Delete Map</span>
+    </button>
+  </ng-container>
+
+  <mat-divider></mat-divider>
+  <button [disabled]="isLoading" mat-menu-item (click)="updateConfig()">
+    <mat-icon [class.disabled]="isLoading" color="primary">room_preferences</mat-icon>
+    <span>{{canUpdate ? 'Update Configuration' : 'View Configuration'}}</span>
+  </button>
+  <mat-divider></mat-divider>
+
+  <button [disabled]="!canUpdate" mat-menu-item (click)="assignChannel()">
+    <mat-icon [class.disabled]="!canUpdate" color="primary">assignment_add</mat-icon>
+    <span>Assign Channel</span>
+  </button>
+  <mat-divider></mat-divider>
+
+  <button [disabled]="!canRequestImage" mat-menu-item (click)="requestImages()">
+    <mat-icon [class.disabled]="!canRequestImage" color="primary">image</mat-icon>
+    <span>Request Images</span>
+  </button>
+  <mat-divider></mat-divider>
+
+  <button [disabled]="!canUpdate" mat-menu-item (click)="dropPower()">
+    <mat-icon [class.disabled]="!canUpdate" color="warn">power_off</mat-icon>
+    <span>Drop Power</span>
+  </button>
+  <mat-divider></mat-divider>
+
+</mat-menu>

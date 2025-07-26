@@ -1,0 +1,242 @@
+<ion-content>
+
+  <div class="w-full h-1 bg-white">
+    <ion-progress-bar *ngIf="bll.isLoading || isLoading" type="indeterminate"></ion-progress-bar>
+  </div>
+  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+    <!--Header-->
+    <div>
+      <div class="flex items-center justify-start bg-white h-12 w-full">
+        <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Booking Report Anonymous</ion-label>
+      </div>
+    </div>
+    <!--Header-->
+
+    <div *ngIf="!bll.isLoading" id="accordion" class="w-full h-auto flex p-4 rounded-sm">
+      <mat-accordion class="w-full">
+        <mat-expansion-panel [expanded]="true" #matExpansionpanel (opened)="panelOpenState = true"
+          (closed)="panelOpenState = false">
+          <mat-expansion-panel-header [collapsedHeight]="'5rem'" [expandedHeight]="'6rem'">
+            <mat-panel-description (click)="$event.stopPropagation();">
+              <div class="w-full h-full flex px-2">
+                <div class="w-full flex items-center gap-x-1">
+                  <form class="w-full flex items-center justify-start gap-x-8" [formGroup]="bookingAnonymousForm"
+                    novalidate>
+                    <div class="w-[28rem]" (click)="openSelectPopUp($event,true)">
+                      <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+                      <input formControlName="locationName"
+                        class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white p-2">
+                      <!-- <ion-select idlDefault (ionChange)="onLocationChanged($event)"
+                        [interfaceOptions]="{size: 'cover'}" formControlName="locationId" color="primary"
+                        class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+                        <ion-select-option *ngFor="let location of bll.locationList"
+                          value="{{location.locationId}}">
+                          {{location.locationName}}</ion-select-option>
+                      </ion-select> -->
+                    </div>
+                    <div class="w-[28rem]" (click)="openSelectPopUp($event,false)">
+                      <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+                      <input formControlName="buildingName"
+                        class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white p-2">
+                      <!-- <ion-select idlDefault (ionChange)="onBuildingsChanged($event)" formControlName="buildingId"
+                        [disabled]="(!selectedLocation || selectedLocation === '' || selectedLocation === undefined)"
+                        [interfaceOptions]="{size: 'cover'}"
+                        class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+                        <ion-select-option *ngFor="let building of bll?.buildingList"
+                          value="{{building.buildingId}}">
+                          {{building.buildingName}} </ion-select-option>
+                      </ion-select> -->
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <mat-panel-description (click)="$event.stopPropagation();">
+            <div class="w-full h-full flex flex-col px-2">
+              <div class="mat-selects w-full flex flex-wrap items-center justify-start gap-x-8">
+                <div class="w-[28rem]">
+                  <p class="text-gray-800 font-medium text-sm py-1">Start Date</p>
+                  <div
+                    class="customClass flex items-center justify-between border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+                    <mat-form-field class="custom-form-field form-field" appearance="fill">
+                      <div class="flex w-full justify-between flex-row h-5">
+                        <input class="mat-input" matInput [matDatepicker]="startPicker" required
+                          (dateChange)="dateChanged ()" [(ngModel)]="startDate">
+                        <mat-datepicker-toggle class="flex items-center" matIconSuffix
+                          [for]="startPicker"></mat-datepicker-toggle>
+                        <mat-datepicker [startAt]="startDate" #startPicker></mat-datepicker>
+                      </div>
+                    </mat-form-field>
+                  </div>
+                </div>
+                <div class="w-[28rem]">
+                  <p class="text-gray-800 font-medium text-sm py-1">End Date</p>
+                  <div
+                    class="customClass flex items-center justify-between border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+                    <mat-form-field class="custom-form-field form-field" appearance="fill">
+                      <div class="flex w-full justify-between flex-row h-5">
+                        <input class="mat-input" matInput [matDatepicker]="endPicker" required
+                          (dateChange)="dateChanged ()" [(ngModel)]="endDate">
+                        <mat-datepicker-toggle class="flex items-center" matIconSuffix
+                          [for]=" endPicker"></mat-datepicker-toggle>
+                        <mat-datepicker [startAt]="endDate" #endPicker></mat-datepicker>
+                      </div>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6">
+                <button (click)="onSearchButtonClick()" [disabled]="(!selectedLocation || selectedLocation === '' || selectedLocation === undefined)
+                 || isLoading"
+                  class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+                  size="large">
+                  <span class="text-white text-xl font-medium">Search</span>
+                  <ion-spinner *ngIf="(isLoading)" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+                    size="small"> </ion-spinner>
+                  <ion-icon *ngIf="(!isLoading)" class="text-white ml-2" size="small"
+                    src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
+                </button>
+              </div>
+            </div>
+          </mat-panel-description>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+
+    <!--Content-->
+    <div [hidden]="!showTable" class="flex w-full h-auto px-4 rounded-t-sm">
+      <div class="w-2/3 justify-start flex">
+        <div class="w-full bg-white flex justify-center items-center flex-row">
+          <ion-searchbar style="padding-top: 0px; padding-bottom: 0px; background-color: white;" debounce="1000"
+            (ionChange)="applyFilter($event)" #searchBar placeholder="Search">
+          </ion-searchbar>
+        </div>
+      </div>
+      <div class="flex items-center justify-evenly w-1/3 gap-x-2 bg-white">
+        <div class="w-48 h-8 flex items-center rounded-md border-2 border-gray-300 ">
+          <mat-select [formControl]="tableHeaders" class="border-0 h-4 flex items-center justify-center" #select
+            multiple>
+            <mat-select-trigger>
+              <span class="text-gray-400 font-normal">
+                Export Columns
+              </span>
+            </mat-select-trigger>
+            <!-- <mat-select-trigger>
+              {{tableHeaders.value ? tableHeaders.value[0] : ''}}
+              <span *ngIf="tableHeaders.value?.length > 1" class="additional-selection">
+                (+{{tableHeaders.value.length - 1}} {{tableHeaders.value?.length === 2 ? 'other' : 'others'}})
+              </span>
+            </mat-select-trigger> -->
+            <div class="select-all">
+              <mat-checkbox [(ngModel)]="allSelected" [ngModelOptions]="{standalone: true}"
+                (change)="toggleAllSelection()">Select All</mat-checkbox>
+            </div>
+            <mat-option (click)="optionClick()" *ngFor="let column of displayedColumns" [value]="column">
+              {{column}}
+            </mat-option>
+          </mat-select>
+        </div>
+        <div class="mat-select-custom w-36 h-8 flex items-center rounded-md border-2 border-gray-300">
+          <mat-select class="border-0 h-4 flex items-center justify-center" placeholder="Export">
+            <mat-option value="csv">
+              <div (click)="onValueChange('csv')" class="flex flex-row items-center justify-start">
+                <img class="w-8 h-8 px-2" src="../../../assets/icon/svg/csv.svg" alt="">
+                <span class="text-gray-800 font-normal text-sm">CSV</span>
+              </div>
+            </mat-option>
+            <mat-option value="excel">
+              <div (click)="onValueChange('excel')" class="flex flex-row items-center justify-start">
+                <img class="w-8 h-8 px-2" src="../../../assets/icon/svg/xlsx.svg" alt="">
+                <span class="text-gray-800 font-normal text-sm">Excel 2007+</span>
+              </div>
+            </mat-option>
+          </mat-select>
+        </div>
+      </div>
+    </div>
+    <div [hidden]="!showTable" class="px-4 example-container mat-elevation-z rounded-sm border border-gray-100">
+      <mat-table [dataSource]="dataSource" matSort>
+
+        <!-- Start Date Column -->
+        <ng-container matColumnDef="StartDate">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              Start Date </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.StartDate}} </mat-cell>
+        </ng-container>
+
+        <!-- End Date Column -->
+        <ng-container matColumnDef="EndDate">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              End Date </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.EndDate }} </mat-cell>
+        </ng-container>
+
+        <!-- Location Column -->
+        <ng-container matColumnDef="Location">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              Location </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.Location }} </mat-cell>
+        </ng-container>
+
+        <!-- Building Column -->
+        <ng-container matColumnDef="Building">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              Building </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.Building }} </mat-cell>
+        </ng-container>
+
+        <!-- Floor Column -->
+        <ng-container matColumnDef="Floor">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              Floor </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.Floor }} </mat-cell>
+        </ng-container>
+
+        <!-- Neighborhood Column -->
+        <ng-container matColumnDef="Neighborhood">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              Neighborhood </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.Neighborhood }} </mat-cell>
+        </ng-container>
+
+        <!-- Area Column -->
+        <ng-container matColumnDef="Area">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              Area </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.Area }} </mat-cell>
+        </ng-container>
+
+        <!-- Area Type Column -->
+        <ng-container matColumnDef="AreaType">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              Area Type </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.AreaType }} </mat-cell>
+        </ng-container>
+
+        <!-- CheckIn Column -->
+        <ng-container matColumnDef="CheckIn">
+          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
+              class="text-gray-800 font-medium text-sm text-center">
+              CheckIn </span></mat-header-cell>
+          <mat-cell *matCellDef="let row"> {{row.CheckIn ? row.CheckIn : 'No' }} </mat-cell>
+        </ng-container>
+
+
+        <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"> </mat-row>
+      </mat-table>
+      <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+    </div>
+    <!--Content-->
+
+  </div>
+</ion-content>

@@ -1,0 +1,61 @@
+<ion-content>
+  <div class="content p-1 shadow-lg bg-gray-50">
+    <div class="flex flex-row justify-between">
+      <div class="text-lg py-1 px-[10px] font-semibold">
+        {{areaName}}
+      </div>
+      <button mat-icon-button (click)="closePopover()">
+        <mat-icon class="icon">clear</mat-icon>
+      </button>
+    </div>
+    <mat-divider></mat-divider>
+    <table class="flex flex-col w-full">
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="flex flex-row text-xs">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/occupancy.svg" alt="" matTooltip="Occupancy"
+            matTooltipPosition="left">
+          <span class="px-2">Occupancy</span>
+        </td>
+        <td class="text-xs">{{occupancy}}</td>
+      </tr>
+      <mat-divider></mat-divider>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs" matTooltip="Sound" matTooltipPosition="left">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/sound.svg" alt="">
+        </td>
+        <td class="text-xs">{{sound}} dB</td>
+      </tr>
+      <mat-divider></mat-divider>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs" matTooltip="Light" matTooltipPosition="left">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/light.svg" alt="">
+        </td>
+        <td class="text-xs">{{light}} lux</td>
+      </tr>
+      <mat-divider></mat-divider>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs" matTooltip="Temperature" matTooltipPosition="left">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/temperature.svg" alt="">
+        </td>
+        <td class="text-xs">{{temperatureText}}</td>
+      </tr>
+      <mat-divider></mat-divider>
+      <tr class="flex justify-between items-center py-1 px-[10px]">
+        <td class="text-xs" matTooltip="Humidity" matTooltipPosition="left">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/humidity.svg" alt="">
+        </td>
+        <td class="text-xs">{{humidity}} %</td>
+      </tr>
+      <mat-divider></mat-divider>
+      <ng-container>
+        <tr class="flex justify-between items-center p-1 px-[10px]">
+          <td class="flex status text-xs">
+            <span>Sensor status</span>
+          </td>
+          <td class="text-xs">{{sensorStatusMessage}}</td>
+        </tr>
+        <mat-divider></mat-divider>
+      </ng-container>
+    </table>
+  </div>
+</ion-content>

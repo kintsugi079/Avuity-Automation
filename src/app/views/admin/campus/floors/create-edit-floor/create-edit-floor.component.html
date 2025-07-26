@@ -1,0 +1,84 @@
+<h1 mat-dialog-title *ngIf="type == 'create'">Create Floor</h1>
+<h1 mat-dialog-title *ngIf="type == 'edit'">Update Floor: {{floorData.floorName}}</h1>
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+<mat-dialog-content>
+  <!-- <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;" ></mat-spinner> -->
+  <form [hidden]="isLoading" [formGroup]="floorForm" class="flex flex-col w-full space-y-2">
+    <div class="pt-2">
+      <p class="text-gray-800 font-medium text-sm py-1">Building ID</p>
+      <mat-select formControlName="BuildingId" disableRipple
+        class="items-center border-[1px] h-8 rounded-md w-full shadow-sm border-gray-300 bg-white text-sm">
+        <mat-option *ngFor="let building of buildings " [value]="building.BuildingId">
+          {{building.buildingName}}
+        </mat-option>
+      </mat-select>
+      <ion-text color="danger" *ngIf="floorForm.controls.BuildingId.invalid  &&
+          (floorForm.controls.BuildingId.touched || floorForm.controls.BuildingId.dirty)">
+        <span class="text-xs">Building ID is Required</span>
+      </ion-text>
+    </div>
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Floor Name</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="floorName" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <ion-text color="danger" *ngIf="floorForm.controls.floorName.invalid  &&
+          (floorForm.controls.floorName.touched || floorForm.controls.floorName.dirty)">
+        <span class="text-xs">Floor Name is Required</span>
+      </ion-text>
+    </div>
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Floor Level</p>
+      <mat-select formControlName="floorLevel" disableRipple
+        class="items-center border-[1px] h-8 rounded-md w-full shadow-sm border-gray-300 bg-white text-sm">
+        <mat-option value="0">
+          Basement
+        </mat-option>
+        <div *ngFor="let j of floor(floorCount) ; let i = index">
+          <mat-option *ngIf="i!=0" value="{{i}}">
+            Floor {{i}}
+          </mat-option>
+        </div>
+
+      </mat-select>
+      <ion-text color="danger" *ngIf="floorForm.controls.floorLevel.invalid  &&
+          (floorForm.controls.floorLevel.touched || floorForm.controls.floorLevel.dirty)">
+        <span class="text-xs">Floor Level is Required</span>
+      </ion-text>
+    </div>
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Capacity</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="capacity" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+    </div>
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Floor Space ID</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="floorSpaceId" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+    </div>
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Booking Enabled</p>
+      <ion-toggle ion-toggle-text="yes;no" formControlName="booking">
+      </ion-toggle>
+    </div>
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Nightly Issue Count Reset</p>
+      <ion-toggle ion-toggle-text="yes;no" formControlName="nightlyIssueCountReset">
+      </ion-toggle>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+    Cancel
+  </button>
+  <button [disabled]="isLoading" mat-flat-button color="primary" [disabled]="floorForm.invalid"
+    (click)="onCreateUpdateFloor()">
+    Save
+  </button>
+</mat-dialog-actions>

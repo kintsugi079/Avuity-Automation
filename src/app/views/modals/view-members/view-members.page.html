@@ -1,0 +1,89 @@
+<ion-header>
+    <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
+        <label class="text-gray-700 font-semibold pt-1">{{'General.members'|translate}}</label>
+        <button (click)="closeModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+</ion-header>
+
+<ion-content>
+    <div class="h-full overflow-y-scroll">
+        <div *ngFor="let m of feedGroupMembers | keyvalue">
+            <div class=" px-4 py-3">
+                <div class="bg-white shadow-md rounded-xl p-4  flex flex-row">
+                    <div class="flex mt-2">
+                        <ion-avatar class="flex justify-center items-center bg-gray-300 h-10 w-10 text-white pt-0.5"
+                            slot="start" *ngIf="m.value['picture'] === null">
+                            {{ $any(m).value.firstName[0] + $any(m).value.lastName[0] | uppercase }}
+                        </ion-avatar>
+                        <ion-avatar class="flex justify-center items-center bg-gray-300 h-10 w-10 text-white pt-0.5"
+                            slot="start" *ngIf="m.value['picture'] !== null">
+                            <img class="h-10 w-10" [src]="baseUrl + m.value['picture']" />
+                        </ion-avatar>
+                    </div>
+                    <div class="mt-2 gap-x-2 flex flex-col w-full">
+                        <div class="flex flex-row justify-between">
+                            <span class="text-gray-700 font-normal px-2 text-md">
+                                <strong>{{m.value['firstName']}} {{m.value['lastName']}}</strong>
+                            </span>
+                        </div>
+                        <div *ngIf="!m.value['AreaId']" class=" ml-2 text-gray-400 text-sm">
+                            {{'General.general-admission' | translate}}
+                        </div>
+
+                        <div class="flex flex-row">
+                            <ion-chip *ngIf="m.value['AreaId']"
+                                class="bg-primary-background-light rounded-md flex items-center space-x-1">
+                                <div class="primary-svg">
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                        <path
+                                            d="M13.4167 2.91667C13.5714 2.91667 13.7197 2.85521 13.8291 2.74581C13.9385 2.63642 14 2.48804 14 2.33333V0.583333C14 0.428624 13.9385 0.280251 13.8291 0.170854C13.7197 0.0614582 13.5714 0 13.4167 0L11.6667 0C11.512 0 11.3636 0.0614582 11.2542 0.170854C11.1448 0.280251 11.0833 0.428624 11.0833 0.583333V1.16667H8.45833V0.583333C8.45833 0.428624 8.39687 0.280251 8.28748 0.170854C8.17808 0.0614582 8.02971 0 7.875 0L6.125 0C5.97029 0 5.82192 0.0614582 5.71252 0.170854C5.60312 0.280251 5.54167 0.428624 5.54167 0.583333V1.16667H2.91667V0.583333C2.91667 0.428624 2.85521 0.280251 2.74581 0.170854C2.63642 0.0614582 2.48804 0 2.33333 0L0.583333 0C0.428624 0 0.280251 0.0614582 0.170854 0.170854C0.0614582 0.280251 0 0.428624 0 0.583333L0 2.33333C0 2.48804 0.0614582 2.63642 0.170854 2.74581C0.280251 2.85521 0.428624 2.91667 0.583333 2.91667H1.16667V5.54167H0.583333C0.428624 5.54167 0.280251 5.60312 0.170854 5.71252C0.0614582 5.82192 0 5.97029 0 6.125L0 7.875C0 8.02971 0.0614582 8.17808 0.170854 8.28748C0.280251 8.39687 0.428624 8.45833 0.583333 8.45833H1.16667V11.0833H0.583333C0.428624 11.0833 0.280251 11.1448 0.170854 11.2542C0.0614582 11.3636 0 11.512 0 11.6667L0 13.4167C0 13.5714 0.0614582 13.7197 0.170854 13.8291C0.280251 13.9385 0.428624 14 0.583333 14H2.33333C2.48804 14 2.63642 13.9385 2.74581 13.8291C2.85521 13.7197 2.91667 13.5714 2.91667 13.4167V12.8333H5.54167V13.4167C5.54167 13.5714 5.60312 13.7197 5.71252 13.8291C5.82192 13.9385 5.97029 14 6.125 14H7.875C8.02971 14 8.17808 13.9385 8.28748 13.8291C8.39687 13.7197 8.45833 13.5714 8.45833 13.4167V12.8333H11.0833V13.4167C11.0833 13.5714 11.1448 13.7197 11.2542 13.8291C11.3636 13.9385 11.512 14 11.6667 14H13.4167C13.5714 14 13.7197 13.9385 13.8291 13.8291C13.9385 13.7197 14 13.5714 14 13.4167V11.6667C14 11.512 13.9385 11.3636 13.8291 11.2542C13.7197 11.1448 13.5714 11.0833 13.4167 11.0833H12.8333V8.45833H13.4167C13.5714 8.45833 13.7197 8.39687 13.8291 8.28748C13.9385 8.17808 14 8.02971 14 7.875V6.125C14 5.97029 13.9385 5.82192 13.8291 5.71252C13.7197 5.60312 13.5714 5.54167 13.4167 5.54167H12.8333V2.91667H13.4167ZM6.125 0.583333H7.875V2.33333H6.125V0.583333ZM0.583333 2.33333V0.583333H2.33333V2.33333H0.583333ZM0.583333 7.875V6.125H2.33333V7.875H0.583333ZM2.33333 13.4167H0.583333V11.6667H2.33333V13.4167ZM7.875 13.4167H6.125V11.6667H7.875V13.4167ZM11.0833 11.6667V12.25H8.45833V11.6667C8.45833 11.512 8.39687 11.3636 8.28748 11.2542C8.17808 11.1448 8.02971 11.0833 7.875 11.0833H6.125C5.97029 11.0833 5.82192 11.1448 5.71252 11.2542C5.60312 11.3636 5.54167 11.512 5.54167 11.6667V12.25H2.91667V11.6667C2.91667 11.512 2.85521 11.3636 2.74581 11.2542C2.63642 11.1448 2.48804 11.0833 2.33333 11.0833H1.75V8.45833H2.33333C2.48804 8.45833 2.63642 8.39687 2.74581 8.28748C2.85521 8.17808 2.91667 8.02971 2.91667 7.875V6.125C2.91667 5.97029 2.85521 5.82192 2.74581 5.71252C2.63642 5.60312 2.48804 5.54167 2.33333 5.54167H1.75V2.91667H2.33333C2.48804 2.91667 2.63642 2.85521 2.74581 2.74581C2.85521 2.63642 2.91667 2.48804 2.91667 2.33333V1.75H5.54167V2.33333C5.54167 2.48804 5.60312 2.63642 5.71252 2.74581C5.82192 2.85521 5.97029 2.91667 6.125 2.91667H7.875C8.02971 2.91667 8.17808 2.85521 8.28748 2.74581C8.39687 2.63642 8.45833 2.48804 8.45833 2.33333V1.75H11.0833V2.33333C11.0833 2.48804 11.1448 2.63642 11.2542 2.74581C11.3636 2.85521 11.512 2.91667 11.6667 2.91667H12.25V5.54167H11.6667C11.512 5.54167 11.3636 5.60312 11.2542 5.71252C11.1448 5.82192 11.0833 5.97029 11.0833 6.125V7.875C11.0833 8.02971 11.1448 8.17808 11.2542 8.28748C11.3636 8.39687 11.512 8.45833 11.6667 8.45833H12.25V11.0833H11.6667C11.512 11.0833 11.3636 11.1448 11.2542 11.2542C11.1448 11.3636 11.0833 11.512 11.0833 11.6667ZM13.4167 11.6667V13.4167H11.6667V11.6667H13.4167ZM13.4167 6.125V7.875H11.6667V6.125H13.4167ZM11.6667 2.33333V0.583333H13.4167V2.33333H11.6667Z"
+                                            fill="white" />
+                                    </svg>
+                                </div>
+                                <label class="text-primary text-xs pt-1 pl-1">{{m.value['areaName']}}</label>
+                            </ion-chip>
+                            <ion-chip class="bg-primary-background-light rounded-md">
+                                <ion-icon class="text-primary" src="./../../../../assets/icon/svg/layers-outline.svg"
+                                    size="small">
+                                </ion-icon>
+                                <label class=" text-primary text-xs">{{m.value['floorName']}}</label>
+                            </ion-chip>
+                            <ion-chip *ngIf="!m.value['AreaId']" class="bg-primary-background-light rounded-md">
+                                <ion-icon class="text-primary" src="./../../../../assets/icon/svg/business-outline.svg"
+                                    size="small">
+                                </ion-icon>
+                                <label class="text-primary text-xs">{{m.value['buildingName']}}</label>
+                            </ion-chip>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex flex-row items-center justify-between px-1 gap-1">
+                                <svg *ngIf="m.value['AreaId']" xmlns="http://www.w3.org/2000/svg"
+                                    class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="1">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span *ngIf="m.value['AreaId']" class="text-gray-700 font-semibold text-sm line-clamp-1"
+                                    [class.text-xs]="isMobileDevice">
+                                    {{m.value['StartTs'] | date: 'hh:mm a'}} - {{m.value['EndTs'] | date: 'hh:mm a'}}
+                                </span>
+                            </div>
+                            <div>
+                                <button type="button" (click)="navigateToMap(m.value)"
+                                    class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary">
+                                    {{'General.reserve-slot'|translate}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</ion-content>

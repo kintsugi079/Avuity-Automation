@@ -1,0 +1,88 @@
+<ion-content>
+  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+    <!--Header-->
+    <div>
+      <div class="flex items-center justify-start bg-white h-12 w-full">
+        <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Scheduled Custom Reports</ion-label>
+      </div>
+    </div>
+    <!--Header-->
+
+    <!--Content-->
+    <div class="w-full h-auto flex px-4 pt-4 rounded-sm">
+      <div class="w-full bg-white flex justify-center items-center flex-row">
+        <ion-searchbar style="padding-top: 0px; padding-bottom: 0px; background-color: white;" debounce="1000"
+          (ionChange)="applyFilter($event)" #searchBar placeholder="Search">
+        </ion-searchbar>
+        <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;" (click)="createEditItem()"
+          class="h-[34px] w-40 mr-4" size="large">
+          <ion-icon size="small" class="px-1 text-white font-medium" src="./../../../../assets/icon/svg/add-outline.svg"></ion-icon>
+          <span class="text-white text-center font-semibold text-sm">Create New</span>
+        </ion-button>
+      </div>
+    </div>
+
+    <div class="px-4 pt-4 example-container mat-elevation-z rounded-sm border border-gray-100">
+      <ion-progress-bar *ngIf="(isLoading)" type="indeterminate"></ion-progress-bar>
+      <section class="mt-6">
+       
+        <mat-table [dataSource]="dataSource" matSort>
+
+          <ng-container matColumnDef="reportName">
+            <mat-header-cell mat-sort-header *matHeaderCellDef>
+              <span class="text-gray-800 font-medium text-sm text-center">Name</span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let item">{{item.reportName}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="reportFrequency">
+            <mat-header-cell mat-sort-header *matHeaderCellDef>
+              <span class="text-gray-800 font-medium text-sm text-center">Frequency</span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let item">{{item.reportFrequency}}</mat-cell>
+          </ng-container>
+
+
+          <ng-container matColumnDef="startDate" >
+            <mat-header-cell *matHeaderCellDef mat-sort-header>
+              <span class="text-gray-800 font-medium text-sm text-center">Start Date</span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let item">{{item.startDate | date:'MM-dd-YYYY'}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="active">
+            <mat-header-cell *matHeaderCellDef>
+              <span class="text-gray-800 font-medium text-sm text-center">Active?</span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let item">{{item.isActiveTxt}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="actions" stickyEnd>
+            <mat-header-cell *matHeaderCellDef><span class="text-gray-800 font-medium text-sm text-center">Actions </span>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let element;">
+              <div class="gap-x-2 flex flex-row items-center justify-center">
+                <ion-icon (click)="createEditItem(element)" class="text-[#0165C3] cursor-pointer" 
+                    src="./../../../../assets/icon/svg/settings-outline.svg"> </ion-icon>
+                  <ion-icon (click)="deleteItem(element)" class="text-[#0165C3] cursor-pointer"
+                  src="./../../../../assets/icon/svg/trash-outline.svg"></ion-icon>
+                <ion-icon (click)="sendNow(element)" class="text-[#0165C3] cursor-pointer" title="Send Now"
+                  src="./../../../../assets/icon/svg/sync-outline.svg"> </ion-icon>  
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="noRecords">
+            <mat-footer-cell *matFooterCellDef [attr.colspan]="6">
+              No results found
+            </mat-footer-cell>
+          </ng-container>
+
+          <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="['reportName', 'reportFrequency', 'startDate', 'active', 'actions']"></mat-header-row>
+          <mat-row *matRowDef="let element; columns: ['reportName', 'reportFrequency', 'startDate', 'active', 'actions'];"[class.example-element-row]="element.children?.length" [class.example-expanded-row]="element?.expanded"></mat-row>
+        </mat-table>
+        <mat-paginator #paginator [pageSizeOptions]="[10,20,50,100]" showFirstLastButtons></mat-paginator>
+      </section> 
+  </div>    
+</div>    
+</ion-content>

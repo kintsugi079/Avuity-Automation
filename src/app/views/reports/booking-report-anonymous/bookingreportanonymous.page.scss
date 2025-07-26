@@ -1,0 +1,107 @@
+::ng-deep .mat-calendar-body-cell {
+  border-color: white !important;
+}
+
+::ng-deep .mat-form-field-underline {
+  display: none !important;
+}
+
+::ng-deep .mat-selects .mat-form-field-appearance-fill .mat-form-field-infix {
+  padding: 0px !important;
+  border-top: none !important;
+  height: 20px !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-wrapper {
+  padding-bottom: 0px !important;
+}
+
+::ng-deep .customClass .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: white !important;
+  padding: 0% !important;
+  border-bottom: white transparent !important;
+  height: 0px !important;
+}
+
+::ng-deep .mat-paginator-page-size-select {
+  padding-bottom: 14px !important;
+}
+
+::ng-deep .mat-paginator-page-size {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.form-field {
+  width: 100%;
+}
+
+.mat-input {
+  margin-left: 20px;
+  text-align: left;
+  font-size: initial;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+::ng-deep .mat-select {
+  display: flex !important;
+}
+
+.select-all {
+  margin: 5px 17px;
+}
+
+::ng-deep .mat-select-custom .mat-select-value {
+  margin-left: 10px !important;
+}
+
+.additional-selection {
+  opacity: 0.75;
+  font-size: 0.85em;
+}
+
+//mat-table
+.mat-table {
+  width: 100%;
+
+  &.resizing {
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    cursor: col-resize;
+  }
+
+  .mat-cell {
+    span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .mat-header-cell {
+    position: relative;
+
+    &:not(:last-child) {
+      .resize-holder {
+        cursor: col-resize;
+        width: 20px;
+        height: 100%;
+        position: absolute;
+        right: -10px;
+        top: 0;
+        z-index: 1;
+      }
+    }
+  }
+
+  .mat-cell,
+  .mat-header-cell {
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+
+    &:not(:nth-child(1)) {
+      padding: 0 10px;
+    }
+  }
+}

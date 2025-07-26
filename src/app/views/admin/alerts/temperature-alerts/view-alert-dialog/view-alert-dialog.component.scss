@@ -1,0 +1,76 @@
+.mat-dialog-content {
+    display: flex !important;
+    overflow-x: hidden;
+    min-height: 520px;
+}
+
+.field {
+    width: 18rem;
+}
+
+textarea {
+    min-height: 55px;
+}
+
+.vl {
+    border-left: 1px solid #e7e7e7;
+    height: 60%;
+    margin-right: 8px;
+}
+
+.area-table {
+    border: 1px solid #e0e0e0;
+    max-height: 150px;
+    overflow: auto;
+
+    th {
+        font-weight: bold;
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        font-size: 12px;
+    }
+
+    .mat-row:nth-child(even) {
+        background-color: rgb(250, 250, 250);
+    }
+
+    .mat-header-row,
+    .mat-row {
+        height: 36px !important;
+    }
+}
+
+.mat-error {
+    font-size: 12px;
+}
+
+.el-badge {
+    position: relative;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+.el-badge__content.is-fixed {
+    position: absolute;
+    top: 0;
+    right: 10px;
+    -webkit-transform: translateY(-50%) translateX(100%);
+    transform: translateY(-50%) translateX(100%);
+}
+
+.el-badge__content {
+    background-color: #1890ff;
+    border-radius: 10px;
+    color: #fff;
+    display: inline-block;
+    font-size: 12px;
+    height: 18px;
+    line-height: 18px;
+    padding: 0 6px;
+    text-align: center;
+    white-space: nowrap;
+    border: 1px solid #fff;
+}

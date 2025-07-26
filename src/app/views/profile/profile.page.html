@@ -1,0 +1,463 @@
+<div *ngIf="isMobileDevice" class="bg-white h-full w-full">
+  <ion-header class="bg-primary pt-safe-top">
+    <div *ngIf="isLoading">
+      <div class="p-4">
+        <div class="flex items-center justify-between text-white">
+          <div class="flex justify-start gap-x-2">
+            <ion-spinner name="crescent" type="indeterminate" color="light"></ion-spinner>
+            <span class="text-sm text-white">{{'General.fetching-data'|translate}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- HEADER -->
+    <div class="h-18 flex items-center p-4 ">
+      <div class="flex items-center justify-between text-white">
+        <div class="flex flex-col items-center">
+          <span class="text-lg"><strong>{{'General.profile'|translate}}</strong></span>
+        </div>
+      </div>
+    </div>
+  </ion-header>
+
+  <!-- HEADER -->
+  <ion-content *ngIf="!isLoading">
+
+    <div>
+
+      <!-- CONTENT -->
+      <div class="relative h-full -mt-2">
+        <div class="py-5 px-7 overflow-y-scroll" *ngIf="userData">
+          <div class="absolute top-4 right-4">
+            <label
+              class="block text-sm font-medium text-primary bg-primary-background-light border rounded-lg p-1 ">{{'Profile.form.user'|translate}}:{{userData.utype}}</label>
+          </div>
+          <form [formGroup]="userForm">
+            <label class="block text-base font-normal text-gray-900 ">{{'Profile.form.photo'|translate}}</label>
+            <div class="flex flex-row items-center gap-x-3 py-3">
+              <ion-avatar *ngIf="userData?.picture?.endsWith('null')"
+                class="flex justify-center items-center text-white bg-gray-300 h-10 w-10 " slot="start">
+                {{ userData.firstName[0] + userData.lastName[0] | uppercase }}
+              </ion-avatar>
+              <ion-avatar *ngIf="!userData?.picture?.endsWith('null')"
+                class="flex justify-center items-center text-white bg-gray-300 h-10 w-10" slot="start">
+                <img [src]="userData.picture" class="rounded-full h-10 w-10 border-white border-2">
+              </ion-avatar>
+              <button (click)="selectImage()"
+                class="border-gray-400 border text-gray-400 py-1 px-4 rounded-lg text-base">{{'Profile.form.change'|translate}}</button>
+            </div>
+
+            <div *ngIf="userData.username">
+              <label class="block text-base font-normal text-gray-900 ">{{'General.username'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="text" formControlName="userName"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+            <div *ngIf="userData.firstName">
+              <label class="block text-base font-normal text-gray-900 pt-3">{{'General.first-name'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="text" formControlName="firstName"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+            <div *ngIf="userData.lastName">
+              <label class="block text-base font-normal text-gray-900 pt-3">{{'General.last-name'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="text" formControlName="lastName"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+            <div *ngIf="userData.email">
+              <label class="block text-base font-normal text-gray-900 pt-3">{{'General.email'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="email" formControlName="email"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+
+            <div *ngIf="userData.role">
+              <label class="block text-base font-normal text-gray-900 pt-3">Role</label>
+              <input type="text" formControlName="role"
+                class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+            </div>
+
+            <div>
+              <label class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.company'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="text" formControlName="companyName"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+            <div>
+              <label class="block text-base font-normal text-gray-900 pt-3">{{'General.department'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="text" formControlName="department"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+
+
+            <div>
+              <label
+                class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.default-location'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="text" formControlName="location"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+            <div>
+              <label
+                class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.default-building'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="text" formControlName="building"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+            <div>
+              <label
+                class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.default-floor'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input type="text" formControlName="floor"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+            </div>
+
+            <form [formGroup]="accountForm">
+
+              <div>
+                <label
+                  class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.booking-restriction'|translate}}</label>
+                <div class="mt-1 focus-within:border-gray-700">
+                  <input type="text" formControlName="bookingRestrictionName"
+                    class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+                </div>
+              </div>
+
+              <div>
+                <label
+                  class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.api-access-token'|translate}}</label>
+                <div class="mt-1 focus-within:border-gray-700">
+                  <input type="text" formControlName="apiAccessToken"
+                    class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+                  <a *ngIf="accountForm.controls['apiAccessToken'].value" [href]="apiDocUrl" target="_blank"
+                    class="text-sm font-medium" style="text-decoration: underline;color: #134D97;">API Doc</a>
+                </div>
+              </div>
+
+            </form>
+
+            <div>
+              <label
+                class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.language'|translate}}</label>
+              <div class="mt-1 focus-within:border-gray-700">
+                <input id="popover" type="text" formControlName="language"
+                  class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
+              </div>
+              <ion-popover trigger="popover" [dismissOnSelect]="true" side="bottom">
+                <ng-template>
+                  <ion-content>
+                    <ion-list *ngFor="let language of languages">
+                      <ion-item class="flex" [button]="true" [detail]="false" (click)="changeLanguage(language)">
+                        <ion-avatar class="mt-1 fis fi-{{language.FlagCode}} h-8 w-8"></ion-avatar>
+                        <ion-label class="ml-1">{{language.LanguageName}}</ion-label>
+                      </ion-item>
+                    </ion-list>
+                  </ion-content>
+                </ng-template>
+              </ion-popover>
+            </div>
+
+          </form>
+
+          <div class="mt-4 flex flex-row items-center gap-x-2">
+            <ion-toggle [(ngModel)]="autoAccept"></ion-toggle>
+            <label class="block text-sm font-semibold text-gray-700">{{'Profile.form.auto-accept'|translate}}</label>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-3">
+            <button type="button"
+              class="inline-flex items-center justify-center mt-3 border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary"
+              (click)="refreshProfile()">{{'General.refresh'|translate}}</button>
+            <button type="button"
+              class="inline-flex items-center justify-center mt-3 border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary"
+              (click)="resetPassword()">{{'Profile.buttons.reset-password'|translate}}</button>
+            <button type="button"
+              class="inline-flex items-center justify-center mt-3 border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary"
+              (click)="updateProfileDetails()">{{'Profile.buttons.update-changes'|translate}}</button>
+          </div>
+          <div class="flex mt-6 float-right">
+            <button class="text-primary bg-primary-background-light flex items-center text-sm px-2 py-1 font-medium"
+              (click)="openContactSupport()"><ion-icon name="help-circle-outline"
+                class="pr-1 text-lg"></ion-icon>{{'General.contact-support'|translate}}</button>
+            <button
+              class="text-primary bg-primary-background-light flex items-center text-sm px-2 py-1 font-medium ml-2"
+              (click)="logOut()"><ion-icon src="./../../../assets/icon/svg/log-out-outline.svg"
+                class="pr-1 text-lg"></ion-icon>{{'Profile.buttons.log-out'|translate}}</button>
+          </div>
+        </div>
+      </div>
+      <!-- CONTENT -->
+    </div>
+
+    <div class="py-14">
+      <div class="border-t border-gray-200"></div>
+    </div>
+  </ion-content>
+
+</div>
+
+<div *ngIf="!isMobileDevice && userData" class="bg-primary-background h-full w-full overflow-y-scroll">
+  <!-- HEADER -->
+  <div class="flex h-fit bg-white px-6 py-4 items-center gap-x-16">
+    <!--Picture-->
+    <ion-avatar *ngIf="userData?.picture?.endsWith('null')"
+      class="flex justify-center items-center text-white bg-gray-300 h-28 w-28 text-2xl">
+      {{ userData.firstName[0] + userData.lastName[0] | uppercase }}
+    </ion-avatar>
+    <ion-avatar class=" flex items-center justify-center w-28 h-28" slot="start"
+      *ngIf="!userData?.picture?.endsWith('null')">
+      <img class="rounded-full h-full w-full self-center" [src]="userData.picture" />
+    </ion-avatar>
+
+    <!--Picture-->
+    <div class="flex flex-row gap-x-20">
+      <span class="text-lg text-gray-600 font-bold"><strong>{{userData.firstName}}</strong></span>
+      <!-- <span class="text-lg text-gray-600 font-medium">Super Admin</span> -->
+      <span class="text-lg text-gray-600 font-medium">{{userData.email}}</span>
+    </div>
+  </div>
+  <!-- HEADER -->
+  <div>
+    <div class="md:grid md:grid-cols-3 md:gap-6 p-6 bg-primary-background">
+      <div class="md:col-span-1">
+        <div class="px-4 sm:px-0">
+          <h3 class="text-lg font-medium leading-6 text-gray-900">Personal Information</h3>
+          <!-- <p class="mt-1 text-sm text-gray-600">This information will be displayed publicly so be careful what you share.</p> -->
+        </div>
+      </div>
+      <div class="mt-5 md:mt-0 md:col-span-2 mr-8 -translate-x-10">
+        <form [formGroup]="userForm">
+          <div class="shadow sm:rounded-md sm:overflow-hidden">
+            <div class="px-4 py-5 bg-white space-y-6 sm:p-6">
+              <div class="grid grid-cols-6 gap-6">
+                <div class="col-span-6 sm:col-span-3">
+                  <label class="block text-sm font-medium text-gray-700">First Name</label>
+                  <input type="text" formControlName="firstName"
+                    class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="col-span-6 sm:col-span-3">
+                  <label class="block text-sm font-medium text-gray-700">Last Name</label>
+                  <input type="text" formControlName="lastName"
+                    class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="col-span-6 sm:col-span-3">
+                  <label for="first-name" class="block text-sm font-medium text-gray-700">Email Address</label>
+                  <input type="email" formControlName="email"
+                    class="text-gray-500 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="col-span-6 sm:col-span-3">
+                  <label class="block text-sm font-medium text-gray-700">Role</label>
+                  <input type="text" formControlName="role"
+                    class="text-gray-500 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="col-span-6 sm:col-span-3">
+                  <label class="block text-sm font-medium text-gray-700">Company Name</label>
+                  <input type="text" formControlName="companyName"
+                    class="text-gray-500 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="col-span-6 sm:col-span-3">
+                  <label class="block text-sm font-medium text-gray-700">Department</label>
+                  <input type="text" formControlName="department"
+                    class="text-gray-500 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="col-span-6 sm:col-span-3">
+                  <label class="block text-sm font-medium text-gray-700">Unit of Temperature</label>
+                  <ion-radio-group formControlName="unitOfTempInF">
+                    <ion-row>
+                      <ion-item lines="none">
+                        <ion-label class="text-sm font-medium text-gray-700">°F</ion-label>
+                        <ion-radio slot="start" value="1"></ion-radio>
+                      </ion-item>
+                      <ion-item lines="none">
+                        <ion-label class="text-sm font-medium text-gray-700">°C</ion-label>
+                        <ion-radio slot="start" value="0"></ion-radio>
+                      </ion-item>
+                    </ion-row>
+                  </ion-radio-group>
+                </div>
+
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700"> Photo</label>
+                <div class="mt-1 flex items-center">
+                  <span *ngIf="!url" [hidden]="userData.picture!=null"
+                    class="inline-block h-12 w-12 rounded-full overflow-hidden bg-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class=" h-12 w-12 text-gray-300" fill="none"
+                      viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </span>
+                  <ion-avatar class=" flex items-center justify-center w-12 h-12" slot="start" *ngIf="!url"
+                    [hidden]="userData?.picture.endsWith('null')">
+                    <img class="rounded-full h-full w-full self-center" [src]="userData.picture"
+                      *ngIf="!userData?.picture.endsWith('null')" />
+                  </ion-avatar>
+
+                  <ion-avatar class=" flex items-center justify-center w-12 h-12" slot="start" *ngIf="url">
+                    <img class="rounded-full h-full w-full self-center" [src]="picture" />
+                  </ion-avatar>
+
+                  <ion-avatar *ngIf="!url && userData?.picture.endsWith('null')"
+                    class="flex justify-center items-center text-white bg-gray-300 h-10 w-10 " slot="start">
+                    {{ userData.firstName[0] + userData.lastName[0] | uppercase }}
+                  </ion-avatar>
+
+                  <input style="display:none" class="ml-2" type="file" name="file" id="file-upload"
+                    (change)="onFileChanged($event)" />
+                  <label for="file-upload"
+                    class="ml-4 px-3 py-1 bg-transparent text-gray-500 border border-gray-500 rounded-md">
+                    Change
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+              <button type="submit"
+                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
+                (click)="updateProfileDetails()">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden sm:block" aria-hidden="true">
+    <div class="py-5">
+      <div class="border-t border-gray-200"></div>
+    </div>
+  </div>
+
+  <div class="mt-10 sm:mt-0 bg-primary-background">
+    <div class="md:grid md:grid-cols-3 md:gap-6 p-6">
+      <div class="md:col-span-1">
+        <div class="px-4 sm:px-0">
+          <h3 class="text-lg font-medium leading-6 text-gray-900">Account Details</h3>
+        </div>
+      </div>
+      <div class="mt-5 md:mt-0 md:col-span-2 mr-8 -translate-x-10">
+        <form [formGroup]="accountForm">
+          <div class="shadow overflow-hidden sm:rounded-md">
+            <div class="px-4 py-5 bg-white sm:p-6">
+              <div class="grid grid-cols-6 gap-6">
+                <div class="col-span-6 sm:col-span-3">
+                  <label class="block text-sm font-medium text-gray-700">Booking Restriction Name</label>
+                  <input type="text" formControlName="bookingRestrictionName"
+                    class="text-gray-500 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="col-span-6 sm:col-span-3">
+                  <label class="block text-sm font-medium text-gray-700">Last Login</label>
+                  <input type="text" formControlName="lastLogin"
+                    class="text-gray-500 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+                </div>
+
+                <div class="col-span-6 sm:col-span-3" *ngIf="canCreateAccessToken">
+                  <button type="button"
+                    class="mt-1 flex py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none"
+                    (click)="viewAccessTokens()">Access Token</button>
+                  <a [href]="apiDocUrl" target="_blank" class="text-sm font-medium"
+                    style="text-decoration: underline;color: #134D97;">API Doc</a>
+                </div>
+
+                <div class="col-span-6 sm:col-span-3" *ngIf="autoAccept!=null">
+                  <label class="block text-sm font-medium text-gray-700">Auto Accept Follow Request</label>
+                  <ion-select (ionChange)="onAutoAcceptChange($event)" [value]="autoAccept" interface="popover"
+                    class="disabled:contrast-75 bg-primary-background text-gray-700">
+                    <ion-select-option [value]="1">Yes</ion-select-option>
+                    <ion-select-option [value]="0">No</ion-select-option>
+                  </ion-select>
+                </div>
+
+              </div>
+            </div>
+            <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+              <button type="button"
+                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none"
+                (click)="resetPassword()">Reset Password</button>
+              <button type="submit"
+                class="inline-flex justify-center py-2 px-4 ml-3 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
+                (click)="updateAccountDetails()">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div *ngIf="!dashboardConfigForm" class="mt-6 flex items-center justify-end p-10">
+      <button class="text-primary flex items-center" (click)="logOut()">
+        <ion-icon src="./../../../assets/icon/svg/log-out-outline.svg" class="text-primary px-2 w-5 h-5"></ion-icon>
+        Log Out
+      </button>
+    </div>
+  </div>
+
+  <div class="hidden sm:block" aria-hidden="true">
+    <div class="py-5">
+      <div class="border-t border-gray-200"></div>
+    </div>
+  </div>
+
+  <div *ngIf="dashboardConfigForm" class="mt-10 sm:mt-0 bg-primary-background">
+    <div class="md:grid md:grid-cols-3 md:gap-6 p-6">
+      <div class="md:col-span-1">
+        <div class="px-4 sm:px-0">
+          <h3 class="text-lg font-medium leading-6 text-gray-900">Dashboard Configurations</h3>
+        </div>
+      </div>
+      <div class="mt-5 md:mt-0 md:col-span-2 mr-8 -translate-x-10">
+
+        <form [formGroup]="dashboardConfigForm">
+          <div class="shadow overflow-hidden sm:rounded-md">
+            <div class="px-4 py-5 bg-white sm:p-6">
+              <div class="grid grid-cols-6 gap-6">
+                <div class="checkbox">
+                  <mat-checkbox color="primary" class="sm:text-sm" formControlName="useCustomDashboard">
+                    Use Custom Dashboard
+                  </mat-checkbox>
+                </div>
+              </div>
+            </div>
+            <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+              <a [href]="getLink('/editor')" type="button"
+                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none">
+                Open Editor
+              </a>
+              <button type="submit" [disabled]="dashboardConfigForm.pristine"
+                class="inline-flex justify-center py-2 px-4 ml-3 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
+                (click)="saveDashboardConfig()">
+                Save
+              </button>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+    <div class="mt-6 flex items-center justify-end p-10">
+      <button class="text-primary flex items-center" (click)="logOut()">
+        <ion-icon src="./../../../assets/icon/svg/log-out-outline.svg" class="text-primary px-2 w-5 h-5"></ion-icon>
+        Log Out
+      </button>
+    </div>
+  </div>
+
+</div>

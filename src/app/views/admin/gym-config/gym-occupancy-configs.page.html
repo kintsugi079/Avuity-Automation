@@ -1,0 +1,119 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Gym Occupancy Configurations
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+    <!--Content-->
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+      <!-- <div class="flex h-9 space-x-2">
+        <span>
+          Gym Occupancy Configurations
+        </span>
+      </div>
+      <mat-divider></mat-divider> -->
+
+      <div class="flex w-full mt-3">
+        <!-- <span style="margin: auto 0;">Configurations:</span> -->
+        <span class="flex-grow"></span>
+        <button [disabled]="!canCreate" mat-flat-button color="primary" (click)="createConfig()">
+          Create
+        </button>
+      </div>
+
+      <section class="config-table mt-6">
+        <table class="w-full" mat-table [dataSource]="dataSource">
+
+          <!-- Map Column -->
+          <ng-container matColumnDef="map" sticky>
+            <th mat-header-cell *matHeaderCellDef> Map </th>
+            <td mat-cell *matCellDef="let config"> {{config.MapId}} </td>
+          </ng-container>
+
+          <!-- Building Name Column -->
+          <ng-container matColumnDef="building">
+            <th mat-header-cell *matHeaderCellDef> Building Name </th>
+            <td mat-cell *matCellDef="let config"> {{config.buildingName}} </td>
+          </ng-container>
+
+          <!-- Floor Name Column -->
+          <ng-container matColumnDef="floor">
+            <th mat-header-cell *matHeaderCellDef> Floor Name </th>
+            <td mat-cell *matCellDef="let config"> {{config.floorName}} </td>
+          </ng-container>
+
+          <!-- Background Color Column -->
+          <ng-container matColumnDef="bgColor">
+            <th mat-header-cell *matHeaderCellDef> Background Color </th>
+            <td mat-cell *matCellDef="let config">
+              <div class="color-box" [style.background-color]="config.bgColor"></div>
+            </td>
+          </ng-container>
+
+          <!-- Font Color Column -->
+          <ng-container matColumnDef="color">
+            <th mat-header-cell *matHeaderCellDef> Font Color </th>
+            <td mat-cell *matCellDef="let config">
+              <div class="color-box" [style.background-color]="config.fontColor"></div>
+            </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let config; let i = index">
+              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+                (click)="editConfig(config)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button [disabled]="!canDelete" id="delete-{{i}}" mat-icon-button color="warn" class="small-icon-button"
+                (click)="presentPopover(config)">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button mat-icon-button color="primary" class="small-icon-button" (click)="openMap(config)">
+                <mat-icon>location_on</mat-icon>
+              </button>
+
+              <ion-popover trigger="delete-{{i}}" [isOpen]="config.isOpen" (didDismiss)="config.isOpen = false"
+                side="left" alignment="start">
+                <ng-template>
+                  <ion-content class="ion-padding">
+                    Are you sure you want to delete this?
+                    <div class="popover-actions">
+                      <button mat-icon-button color="normal" class="small-icon-button" (click)="closePopover(config)">
+                        <mat-icon>close</mat-icon>
+                      </button>
+                      <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteConfig(config)">
+                        <mat-icon>done</mat-icon>
+                      </button>
+                    </div>
+                  </ion-content>
+                </ng-template>
+              </ion-popover>
+
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !dataSource?.length" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && !dataSource?.length"></no-data-found>
+      </section>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+<app-modal-panel *ngIf="openModal" [backdropDismiss]="false" (close)="onModalDismissed($event)">
+  <create-or-update-modal [data]="modalData"></create-or-update-modal>
+</app-modal-panel>

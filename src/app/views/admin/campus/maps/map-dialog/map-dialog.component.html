@@ -1,0 +1,68 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content">
+  <form [formGroup]="form">
+
+    <div class="field field-full">
+      <p class="text-gray-800 font-medium text-sm py-1">Map Name *</p>
+      <div class="relative rounded-md shadow-sm">
+        <input id="focusField" type="text" formControlName="name" autocomplete="off" autoFocus [delay]="0"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <mat-hint *ngIf="showHint('name')">
+        <span class="field-hint">* Required</span>
+      </mat-hint>
+    </div>
+
+    <div class="field field-full">
+      <mat-search-select required [model]="getControl('buildingId')" [options]="bll.buildings" label="Building"
+        placeholder="Select Building" valueKey="BuildingId" labelKey="buildingName" [displayTxt]="buildingTxt()"
+        (modelChange)="bll.onBuildingChanged($event)" optionLabel>
+      </mat-search-select>
+    </div>
+
+    <div class="field field-full">
+      <mat-single-select required [disabled]="!bll.building" [model]="getControl('floorId')" [options]="bll.floors"
+        label="Floor" placeholder="Select Floors" valueKey="FloorId" labelKey="floorName"
+        (modelChange)="bll.onFloorChanged($event)" [optionDisabled]="isFloorDisabled" optionLabel>
+      </mat-single-select>
+    </div>
+
+    <div class="checkbox">
+      <mat-checkbox color="primary" formControlName="assetEnabled" class="sm:text-sm">
+        Asset Enabled
+      </mat-checkbox>
+    </div>
+
+    <div class="mb-4">
+      <img-file required [readonly]="isViewOnly" [src]="map.image" [control]="getControl('image')"
+        [validation]="imageFileValidation" [box]="imageBox" [busy]="busy" label="Image" (load)="onLoad($event)">
+      </img-file>
+    </div>
+
+  </form>
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

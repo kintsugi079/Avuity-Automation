@@ -1,0 +1,569 @@
+<button mat-icon-button class="close-button" [mat-dialog-close]="true">
+  <mat-icon class="close-icon">close</mat-icon>
+</button>
+<div class="w-full h-1 bg-white">
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</div>
+<h1 mat-dialog-title>{{data?.ReportId?'Update':'Create'}} Report</h1>
+<mat-dialog-content>
+
+
+  <mat-stepper #stepper [linear]="data?.ReportId?false:true" (selectionChange)="onStepChange($event)"
+    style="width: 100%;height: 100%;">
+
+    <mat-step class="step-container items-center" color="primary" style="height: 100%;">
+      <ng-template matStepLabel>Schedule Info</ng-template>
+
+      <div class="flex flex-row flex-grow items-center">
+        <form [formGroup]="basicForm" class="flex flex-col w-full space-y-2">
+
+          <table class="table">
+            <tr>
+              <td colspan="4">
+                <div>
+                  <p class="text-gray-800 font-medium text-sm py-1">Report Name<ion-text color="danger">*</ion-text></p>
+                  <input formControlName="reportName" type="text" maxlength="45"
+                    class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+                  <ion-text color="danger" *ngIf="basicForm.controls.reportName.invalid  &&
+                            (basicForm.controls.reportName.touched || basicForm.controls.reportName.dirty)">
+                    <span class="text-xs">Report Name is Required</span>
+                  </ion-text>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="width:25%">
+                <div>
+                  <p class="text-gray-800 font-medium text-sm py-1">Report Frequency</p>
+                  <mat-select formControlName="reportFrequency" disableRipple
+                    class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+                    <mat-option *ngFor="let item of bll.reportFrequencies" [value]="item.id">
+                      {{item.name}}
+                    </mat-option>
+                  </mat-select>
+                  <ion-text color="danger" *ngIf="basicForm.controls.reportFrequency.invalid  &&
+                        (basicForm.controls.reportFrequency.touched || basicForm.controls.reportFrequency.dirty)">
+                    <span class="text-xs">Report Frequency is Required</span>
+                  </ion-text>
+                </div>
+              </td>
+
+              <td style="width:25%;padding-top:10px;">
+                <div>
+                  <p class="text-gray-800 font-medium text-sm py-1">Report Time</p>
+                  <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+                    <div
+                      class="custom-infix-form-field flex w-full rounded-md items-center h-8 border-2 border-gray-300"
+                      style="border-width: 1px;">
+                      <mat-form-field class="custom-form-field flex-auto" appearance="fill">
+                        <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                          formControlName="deliveryTime" (selectionChange)="changeTimeValues()">
+                          <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                            {{time.timeValue}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                  <ion-text color="danger" *ngIf="basicForm.controls.deliveryTime.invalid  &&
+                        (basicForm.controls.deliveryTime.touched || basicForm.controls.deliveryTime.dirty)">
+                    <span class="text-xs">Report Time is Required</span>
+                  </ion-text>
+                </div>
+              </td>
+
+              <td style="width:25%">
+                <div style="width: 200px;padding-top:12px;">
+                  <p class="text-gray-800 font-medium text-sm py-1">Start Date</p>
+                  <input type="text" [min]="startMinDate" [matDatepicker]="startDate" placeholder="Select Start Date"
+                    formControlName="startDate" (dateChange)="choosedStartDate($event)"
+                    class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+                  <mat-datepicker-toggle matIconSuffix [for]="startDate"><mat-icon
+                      matDatepickerToggleIcon>keyboard_arrow_down</mat-icon></mat-datepicker-toggle>
+                  <mat-datepicker #startDate></mat-datepicker>
+                  <ion-text color="danger" *ngIf="basicForm.controls.startDate.invalid  &&
+                    (basicForm.controls.startDate.touched || basicForm.controls.startDate.dirty)">
+                    <span class="text-xs">Start Date is Required</span>
+                  </ion-text>
+                </div>
+              </td>
+              <td style="width:25%;">
+                <div style="width: 200px;padding-top:12px;">
+                  <p class="text-gray-800 font-medium text-sm py-1">End Date</p>
+                  <input type="text" [min]="endMinDate" [matDatepicker]="endDate" formControlName="endDate"
+                    placeholder="No End Date"
+                    class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+                  <mat-datepicker #endDate></mat-datepicker>
+                  <mat-datepicker-toggle matIconSuffix [for]="endDate" *ngIf="!basicForm.controls.endDate.value">
+                    <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+                  </mat-datepicker-toggle>
+                  <mat-icon matIconSuffix *ngIf="basicForm.controls.endDate.value" (click)="clearEndDate()"
+                    class="mat-datepicker-close">close</mat-icon>
+                  <ion-text color="danger" *ngIf="basicForm.controls.endDate.invalid  &&
+                    (basicForm.controls.endDate.touched || basicForm.controls.endDate.dirty)">
+                    <span class="text-xs">End Date is Required</span>
+                  </ion-text>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <div>
+                  <p class="text-gray-800 font-medium text-sm py-1">Email report to (comma separated list)<ion-text
+                      color="danger">*</ion-text></p>
+                  <input formControlName="emails" type="text"
+                    class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+                  <ion-text color="danger" *ngIf="basicForm.controls.reportName.invalid  &&
+                            (basicForm.controls.emails.touched || basicForm.controls.emails.dirty)">
+                    <span class="text-xs">Email report to is Required</span>
+                  </ion-text>
+                </div>
+              </td>
+              <td colspan="2">
+                <div *ngIf="data?.ReportId">
+                  <p class="text-gray-800 font-medium text-sm py-1">Active</p>
+                  <mat-checkbox color="primary" (click)="$event.stopPropagation()" formControlName="isActive">
+                  </mat-checkbox>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4">
+                <div class="flex justify-end items-end h-full space-x-2">
+                  <button mat-stroked-button color="basic" (click)="onCancel()">
+                    Cancel
+                  </button>
+                  <button mat-flat-button matStepperNext color="primary" [disabled]="basicForm.invalid"
+                    (click)="goToSpaceSelection()">
+                    Next
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </form>
+      </div>
+
+
+    </mat-step>
+
+    <mat-step class="step-container items-center" color="primary">
+      <ng-template matStepLabel>Space Selection</ng-template>
+      <div class="flex flex-row flex-grow items-center">
+        <form [formGroup]="spaceForm" class="flex flex-col w-full space-y-2">
+          <table class="table">
+
+            <tr>
+              <td colspan="2">
+                <div class="w-full">
+                  <ion-label class="text-sm text-black">Location<ion-text color="danger">*</ion-text></ion-label>
+                  <mat-select formControlName="location" (selectionChange)="changeLocaiton()" disableRipple
+                    placeholder="Select Location"
+                    class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+                    <mat-option *ngFor="let location of bll.assets.locations" [value]="location.locationId">
+                      {{location.locationName}}
+                    </mat-option>
+                  </mat-select>
+                </div>
+              </td>
+              <td colspan="2"></td>
+            </tr>
+
+            <tr *ngIf="bll.locationTableData.length>0">
+              <td colspan="2" class="text-sm">Selected Space</td>
+              <td colspan="2" class="text-sm" style="text-align: right;"></td>
+            </tr>
+            <tr *ngIf="bll.locationTableData.length>0 && customReport.groupBy=='NEIGHBORHOOD' && !validFloors">
+              <td colspan="4" class="text-sm">
+                <div class="flex items-center">
+                  <mat-icon color="primary" class="icon-sm">info</mat-icon>
+                  <span class="text-xs ml-1 text-red-500">Group Data By ‘Neighborhood’ requires ALL floors to be
+                    selected.</span>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="bll.locationTableData.length>0">
+              <td colspan="4">
+                <div class="w-full" style="max-height: 300px;overflow: auto;border-top: 1px solid #ccc;">
+
+                  <table mat-table [dataSource]="bll.locationTableData" class="tree-table">
+
+                    <ng-container matColumnDef="buildingName" sticky>
+
+                      <th mat-header-cell *matHeaderCellDef style="width: 250px;">
+                        Building
+                      </th>
+
+                      <td mat-cell *matCellDef="let cell">
+                        <button mat-icon-button [style.marginLeft.px]="cell.level * 10"
+                          (click)="bll.loadLocationTableData(cell);">
+                          <mat-icon class="mat-icon-rtl-mirror" [style.visibility]="!cell.hasChildren ? 'hidden' : ''">
+                            {{cell.expanded ? 'expand_more' : 'chevron_right'}}
+                          </mat-icon>
+                          <div style="display: inline-block;">
+                            {{cell.buildingName}}
+                          </div>
+                        </button>
+                      </td>
+
+                    </ng-container>
+
+                    <ng-container matColumnDef="floorName">
+                      <th mat-header-cell *matHeaderCellDef style="width: 250px;">
+                        Floor
+                      </th>
+                      <td mat-cell *matCellDef="let cell">
+                        <div style="display: inline-block;">
+                          <mat-checkbox color="primary" (change)="changeFloorSelection(cell)"
+                            [indeterminate]="cell.isIndeterminate" [(ngModel)]="cell.isFloorChecked"
+                            [ngModelOptions]="{standalone: true}">
+                            {{cell.floorName}}
+                          </mat-checkbox>
+
+                        </div>
+                      </td>
+                    </ng-container>
+
+
+                    <tr mat-header-row *matHeaderRowDef="['buildingName', 'floorName'];sticky: true"></tr>
+                    <tr mat-row *matRowDef="let row; columns: ['buildingName', 'floorName'];"></tr>
+                  </table>
+                </div>
+              </td>
+            </tr>
+
+            <tr *ngIf="bll.selectedFloors.length>0">
+              <td colspan="4">
+                <div class="w-full" style="margin-bottom: -10px;font-weight: 600;margin-top: 20px;">
+                  <ion-label class="text-sm text-grey">Filter and Grouping Options</ion-label>
+                </div>
+              </td>
+            </tr>
+
+            <tr *ngIf="bll.selectedFloors.length>0">
+              <td colspan="2">
+                <div class="w-full">
+                  <mat-multi-select [model]="getControl('AreaCategory')" [options]="bll.areaCategories"
+                    label="Area Category(s)" placeholder="Select Area Category" valueKey="AreaCategoryId"
+                    labelKey="categoryName" (selectionChange)="onAreaCatChanged($event)">
+                  </mat-multi-select>
+                </div>
+              </td>
+              <td colspan="2">
+                <div class="w-full">
+                  <mat-multi-select [model]="getControl('AreaType')" [options]="bll.areaTypes" label="Area Type(s)"
+                    placeholder="Select Area Type" valueKey="id" labelKey="name" (change)="onAreaTypeChange()">
+                  </mat-multi-select>
+                </div>
+              </td>
+            </tr>
+
+            <tr *ngIf="bll.selectedFloors.length>0">
+              <td colspan="4">
+                <div class="w-full">
+                  <mat-multi-select [model]="getControl('Neighborhood')" [options]="bll.neighborhoods"
+                    label="Neighborhoods" placeholder="Select Neighborhood" valueKey="id" labelKey="name">
+                  </mat-multi-select>
+                </div>
+              </td>
+            </tr>
+
+            <tr *ngIf="bll.selectedFloors.length>0">
+              <td colspan="4">
+                <div class="w-full">
+                  <ion-label class="text-sm text-black">Group Data By</ion-label>
+                  <mat-select formControlName="groupBy" disableRipple placeholder="Select Group Data By"
+                    class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+                    <mat-option *ngFor="let groupBy of bll.groupDataBy" [value]="groupBy.id">
+                      {{groupBy.name}}
+                    </mat-option>
+                  </mat-select>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="bll.selectedFloors.length==0">
+              <td colspan="4" style="height: 200px;">
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4">
+                <div class="flex justify-end items-end h-full space-x-2">
+                  <button mat-stroked-button color="basic" matStepperPrevious>
+                    Prev
+                  </button>
+                  <button mat-flat-button matStepperNext color="primary" (click)="goToFieldSelection()"
+                    [disabled]="spaceForm.invalid || !validFloors">
+                    Next
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </form>
+
+
+      </div>
+    </mat-step>
+
+
+    <mat-step class="step-container items-center" color="primary">
+      <ng-template matStepLabel>Fields Selection</ng-template>
+      <div class="flex flex-row flex-grow items-center">
+
+        <table class="table">
+          <tr>
+            <td colspan="4">
+              <div style="width: 100%;height: 30px;">
+
+                <div *ngIf="currentHelpText" class="w-full text-sm font-normal text-gray-800 py-1" style="float: left;">
+                  <div style="float: left;">
+                    <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                      stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                  </div>
+                  <div style="float: left;margin-left: 5px;">{{currentHelpText}}</div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="4" style="height: 460px;">
+              <div style="width: 100%;min-height: 460px;" *ngIf="bll.allFields.length>0">
+                <ngx-dual-listbox allTitle="All Fields" selectedTitle="Selected Field(s)" [items]="bll.allFields"
+                  [(selectedItems)]="selectedFields">
+                  <ng-template #templateItem let-item="data">
+                    <div class="custom-item" (mouseenter)="manageFieldTooltip(item.helpText)"
+                      (mouseleave)="manageFieldTooltip('')">
+                      {{item.name}}
+                    </div>
+                  </ng-template>
+                </ngx-dual-listbox>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="4">
+              <div class="flex justify-end items-end h-full space-x-2">
+                <button mat-stroked-button color="basic" matStepperPrevious>
+                  Prev
+                </button>
+                <button mat-flat-button matStepperNext color="primary"
+                  [disabled]="basicForm.invalid || selectedFields.length==0" (click)="goToDateTimePage()">
+                  Next
+                </button>
+              </div>
+            </td>
+          </tr>
+        </table>
+
+      </div>
+    </mat-step>
+
+    <mat-step class="step-container items-center" color="primary">
+      <ng-template matStepLabel>Date & Time Selection</ng-template>
+      <div class="flex flex-row flex-grow items-center">
+        <table class="table">
+          <tr>
+            <td style="width: 170px;">
+              <p class="text-gray-800 font-medium text-sm py-1 p-2">Time Slots</p>
+              <button *ngFor="let item of bll.allTimeSlots.slice(0, 12)" (click)="bll.toggleTImeSlot(item)"
+                [ngStyle]="{'background-color': (bll.timeSlots.indexOf(item.id) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                [ngStyle]="{'border-color': (bll.timeSlots.indexOf(item.id) > -1) ? '#38E38D' : '#F2F2F2'}"
+                class="w-100 h-7 flex items-center justify-center border-2 rounded-sm p-2 m-2">
+                <span class="text-gray-700 font-normal text-center text-sm">{{item.startTime}} - {{item.endTime}}</span>
+              </button>
+            </td>
+            <td>
+              <p class="text-gray-800 font-medium text-sm py-1">&nbsp;</p>
+              <button *ngFor="let item of bll.allTimeSlots.slice(12, 24)" (click)="bll.toggleTImeSlot(item)"
+                [ngStyle]="{'background-color': (bll.timeSlots.indexOf(item.id) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                [ngStyle]="{'border-color': (bll.timeSlots.indexOf(item.id) > -1) ? '#38E38D' : '#F2F2F2'}"
+                class="w-100 h-7 flex items-center justify-center border-2 rounded-sm p-2 m-2">
+                <span class="text-gray-700 font-normal text-center text-sm">{{item.startTime}} - {{item.endTime}}</span>
+              </button>
+            </td>
+            <td style="vertical-align: top;">
+              <div style="width: 18rem;margin-left: 30px;">
+                <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+                <div class="flex flex-row text-center justify-start h-8 pt-[4px] gap-x-0.5">
+                  <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+                    [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                    [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+                    class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+                    <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td colspan="3">
+              <div class="flex justify-end items-end h-full space-x-2">
+                <button mat-stroked-button color="basic" matStepperPrevious>
+                  Prev
+                </button>
+                <button mat-flat-button color="primary" matStepperNext [disabled]="bll.timeSlots.length==0">
+                  Next
+                </button>
+              </div>
+            </td>
+          </tr>
+        </table>
+
+      </div>
+    </mat-step>
+
+    <mat-step class="step-container items-center" color="primary">
+      <ng-template matStepLabel>Preview</ng-template>
+      <div class="flex flex-row flex-grow items-center">
+        <table class="table">
+          <tr>
+            <td>
+              <div style="height: 60vh;overflow-y: auto;width: 100%;">
+                <div class="font-bold text-black text-sm step-preview-title mat-horizontal-stepper-header"
+                  style="padding: 0px;height: 40px;">
+                  <div class="mat-step-icon mat-step-icon-state-number">
+                    <div class="mat-step-icon-content"><span class="text-white">1</span></div>
+                  </div>
+                  <div class="mat-step-text-label">Schedule Info</div>
+                  <button mat-icon-button color="primary" class="small-icon-button" (click)="goToStep(0)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                </div>
+                <table class="preview-table">
+                  <tr>
+                    <td><ion-label class="text-gray-600 text-md font-bold">Report Name: </ion-label>
+                      {{customReport.reportName}}</td>
+                    <td *ngIf="customReport?.reportFrequency"><span class="text-gray-600 text-md font-bold">Report
+                        Frequency: </span> {{ bll.reportFrequencies | find : 'id' : customReport.reportFrequency :
+                      'name' }}</td>
+                    <td>
+                      <ion-label class="text-gray-600 text-md font-bold">Day of Delivery: </ion-label>
+                      <span *ngIf="customReport.reportFrequency!='WEEKLY'"></span> {{ bll.reportFrequencies | find :
+                      'id' : customReport.reportFrequency : 'text' }}
+                      <span *ngIf="customReport.reportFrequency=='WEEKLY'">{{ bll.weekdayList | find : 'value' :
+                        customReport.deliveryDay : 'label' }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><ion-label class="text-gray-600 text-md font-bold">Report Time: </ion-label>
+                      {{basicForm.controls.deliveryTime.value}}</td>
+                    <td><ion-label class="text-gray-600 text-md font-bold">Start Date: </ion-label>
+                      {{customReport.startDate | date:'MM-dd-YYYY'}}</td>
+                    <td><ion-label class="text-gray-600 text-md font-bold">End Date: </ion-label> <span
+                        *ngIf="customReport.endDate">{{customReport.endDate | date:'MM-dd-YYYY'}}</span> <span
+                        *ngIf="!customReport.endDate">No End Date</span></td>
+                  </tr>
+                  <tr>
+                    <td colspan="3"><ion-label class="text-gray-600 text-md font-bold">Email report to:</ion-label>
+                      {{customReport.emails}}</td>
+                  </tr>
+                </table>
+
+                <div class="font-bold text-black text-sm step-preview-title mat-horizontal-stepper-header"
+                  style="padding: 0px;height: 40px;">
+                  <div class="mat-step-icon mat-step-icon-state-number">
+                    <div class="mat-step-icon-content"><span class="text-white">2</span></div>
+                  </div>
+                  <div class="mat-step-text-label">Space Selected </div>
+                  <button mat-icon-button color="primary" class="small-icon-button" (click)="goToStep(1)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                </div>
+
+                <table class="preview-table">
+                  <tr>
+                    <td colspan="2"><ion-label class="text-gray-600 text-md font-bold">Location: </ion-label> {{
+                      bll.assets.locations | find : 'LocationId' : customReport.LocationId : 'locationName' }}</td>
+                    <td colspan="2"><ion-label class="text-gray-600 text-md font-bold">Floors: </ion-label> {{
+                      bll.assets.rawData | getLabels : 'floorId' : bll.selectedFloors : 'floorName' }}</td>
+                  </tr>
+                  <tr>
+                    <td><ion-label class="text-gray-600 text-md font-bold">Area Category(s): </ion-label> {{
+                      bll.areaCategories | getLabels : 'AreaCategoryId' : customReport.AreaCategory : 'categoryName' }}
+                    </td>
+                    <td><ion-label class="text-gray-600 text-md font-bold">Area Type(s): </ion-label> {{ bll.areaTypes |
+                      getLabels : 'id' : customReport.AreaType : 'name' }}</td>
+                    <td><ion-label class="text-gray-600 text-md font-bold">Neighborhoods: </ion-label> {{
+                      bll.neighborhoods | getLabels : 'id' : customReport.Neighborhood : 'name' }}</td>
+                    <td><ion-label class="text-gray-600 text-md font-bold">Group Data By: </ion-label>{{ bll.groupDataBy
+                      | find : 'id' : customReport.groupBy : 'name' }}</td>
+                  </tr>
+                </table>
+
+
+                <div class="font-bold text-black text-sm step-preview-title mat-horizontal-stepper-header"
+                  style="padding: 0px;height: 40px;">
+                  <div class="mat-step-icon mat-step-icon-state-number">
+                    <div class="mat-step-icon-content"><span class="text-white">3</span></div>
+                  </div>
+                  <div class="mat-step-text-label">Selected Fields </div>
+                  <button mat-icon-button color="primary" class="small-icon-button" (click)="goToStep(2)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                </div>
+
+                <table class="preview-table">
+                  <tr>
+                    <td colspan="4">
+                      <ion-label *ngFor="let field of selectedFields">
+                        {{field.name}}<br />
+                      </ion-label>
+                    </td>
+                  </tr>
+                </table>
+
+                <div class="font-bold text-black text-sm step-preview-title mat-horizontal-stepper-header"
+                  style="padding: 0px;height: 40px;">
+                  <div class="mat-step-icon mat-step-icon-state-number">
+                    <div class="mat-step-icon-content"><span class="text-white">4</span></div>
+                  </div>
+                  <div class="mat-step-text-label"> Selected Date & Time</div>
+                  <button mat-icon-button color="primary" class="small-icon-button" (click)="goToStep(3)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                </div>
+                <table class="preview-table">
+                  <tr>
+                    <td colspan="2">
+                      <ion-label class="text-gray-600 text-md font-bold">Time Range(s):</ion-label>
+                      <ion-label *ngFor="let time of bll.allTimeSlots" style="tab-size:1;">
+                        <span *ngIf="bll.timeSlots.indexOf(time.id)>-1">
+                          <br>{{time.startTime}} - {{time.endTime}}
+                        </span>
+                      </ion-label>
+                    </td>
+                    <td colspan="2">
+                      <ion-label class="text-gray-600 text-md font-bold">Weekdays:</ion-label>
+                      {{ bll.weekdayList | getLabels : 'value' : customReport.weekdays : 'label' }}
+                    </td>
+                  </tr>
+                </table>
+
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="flex justify-end items-end h-full space-x-2">
+                <button mat-stroked-button color="basic" matStepperPrevious>
+                  Prev
+                </button>
+                <button mat-flat-button color="primary" [disabled]="basicForm.invalid || !validFloors"
+                  (click)="createUpdateItem()">
+                  {{data?.ReportId?'Update':'Save'}}
+                </button>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </mat-step>
+
+  </mat-stepper>
+
+</mat-dialog-content>

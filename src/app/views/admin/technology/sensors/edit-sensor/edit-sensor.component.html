@@ -1,0 +1,1144 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-4 text-center text-lg font-bold text-gray-800"> Update Sensor -
+      {{sensor?.SensorId}}</ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content *ngIf="sensor?.sensorTypeName === 'MONNIT_PIR'">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+      <section>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Network</p>
+          <mat-select [(ngModel)]="sensor.NetworkId" disableRipple placeholder="Select Network"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.networks;">
+              <mat-option [value]="option.NetworkId">
+                {{option.networkName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!sensor.NetworkId">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Type</p>
+          <mat-select [disabled]="true" [(ngModel)]="sensor.SensorTypeId" disableRipple placeholder="Select Type"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.sensorTypes;">
+              <mat-option [value]="option.SensorTypeId">
+                {{option.sensorTypeName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor ID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="sensor.SensorId"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Code</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.sensorCode"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Name</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.sensorName"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">IP Address</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="sensor.ip"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Area</p>
+          <mat-select [(ngModel)]="sensor.AreaId" disableRipple placeholder="Select Area"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <mat-option [value]="">
+              Select Area
+            </mat-option>
+            <ng-container *ngFor="let option of sensorsBll.areaOptions;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Mapped?</p>
+          <ion-toggle [disabled]="true" ion-toggle-text="yes;no" [(ngModel)]="mapped">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Monitored?</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="monitored">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Rssi Tolerance</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.rssiTolerance" pattern="^[0-9]+(\.[0-9]{1,2})?$"
+              #rssiToleranceInput="ngModel" required
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="rssiToleranceInput.invalid && rssiToleranceInput.value">
+            <span class="field-hint">Rssi Tolerance must be a valid number.</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Down</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="down">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Battery Support</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="batterySupport">
+          </ion-toggle>
+        </div>
+        <form [formGroup]="form">
+          <div class="field">
+            <mat-search-multi-select [control]="getControl('issues')" [model]="get('issues')" [options]="issues"
+              placeholder="Select Issues" label="Issue(s)">
+            </mat-search-multi-select>
+          </div>
+        </form>
+      </section>
+
+      <div align="end" class="pt-4">
+        <ng-container>
+          <div class="flex space-x-2 items-center justify-end">
+            <button mat-stroked-button (click)="onCancel()">
+              Cancel
+            </button>
+            <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onUpdateSensor()">
+              Update
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-content *ngIf="sensor?.sensorTypeName === 'OCCUPANCY_SENSOR'">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+      <mat-tab-group style="width: 100%" mat-stretch-tabs fitInkBarToContent="true"
+        class="example-stretched-tabs mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
+        [selectedIndex]="selectedIndex">
+        <mat-tab label="Sensor Configuration"></mat-tab>
+        <mat-tab label="Motion Zone Mapping"></mat-tab>
+        <mat-tab label="Update Sensor"></mat-tab>
+      </mat-tab-group>
+      <br>
+      <section *ngIf="selectedIndex === 0">
+        <h3>General Settings</h3>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Reboot Sensor</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="reboot">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Enable Audio</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="enableAudio">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Enable Wifi</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="enableWifi">
+          </ion-toggle>
+        </div>
+        <div class="field" *ngIf="enableWifi">
+          <p class="text-gray-800 font-medium text-sm py-1">WiFi SSID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.wifi_ssid"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field" *ngIf="enableWifi">
+          <p class="text-gray-800 font-medium text-sm py-1">WiFi Password</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.wifi_password"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Mode</p>
+          <mat-select [(ngModel)]="sensorConfiguration.mode" disableRipple placeholder="Select Mode"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.sensorMode;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint
+            *ngIf="sensorConfiguration.mode === null || sensorConfiguration.mode === undefined || sensorConfiguration.mode === ''">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Debug Mode</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="debugMode">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Data Communication Frequency (in seconds)</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="sensorConfiguration.frequency"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.frequency">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <h3>Data Endpoints</h3>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Firmware URL</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.firmware"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.firmware">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Api Url</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.api_url"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.api_url">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Api Config</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.api_config"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.api_config">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Api Preview</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.api_preview"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.api_preview">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <h3>Object Count Mode Options</h3>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Count Direction</p>
+          <ion-segment class="custom-segment" [(ngModel)]="sensor.direction">
+            <ion-segment-button value="1" class="p-1">
+              <ion-label class="text-gray-500" [class.text-primary]="sensor.direction === '1'">
+                Reverse
+              </ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="0" class="p-1">
+              <ion-label class="text-gray-500" [class.text-primary]="sensor.direction === '0'">
+                Normal
+              </ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">X Coordinate</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.door_x"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Y Coordinate</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.door_y"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Detection Width</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.door_w"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Minimum Object Width</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.min_human_width"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Minimum Object Area</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.min_human_area"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Maximum Object Area</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.max_human_area"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+      </section>
+
+      <section *ngIf="selectedIndex === 1">
+
+        <ng-container *ngIf="notifyImageReverse">
+          <ng-container *ngTemplateOutlet="imageNotification"></ng-container>
+        </ng-container>
+
+        <h4>Motion Zone Mapping</h4>
+        <p *ngIf="!motionZoneMap">Data not found!</p>
+        <motion-zone-map *ngIf="motionZoneMap" [sensorId]="sensorIdValue" [areaId]="areaIdValue"
+          [areaMotionZoneId]="areaMotionZoneIdValue" [areas]="areasArray" [viewOnly]="viewOnlyFlag"
+          [MOTIONZONE_MAP_DEBUG_ENABLED]="MOTIONZONE_MAP_DEBUG_ENABLED" [imageCapturedAt]="imageCapturedAt"
+          (onSaveMotionZone)="handleSaveMotionZone($event)" (onLoadSensorConfig)="handleSensorConfigLoad($event)">
+        </motion-zone-map>
+      </section>
+
+      <section *ngIf="selectedIndex === 2">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Network</p>
+          <mat-select [(ngModel)]="sensor.NetworkId" disableRipple placeholder="Select Network"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.networks;">
+              <mat-option [value]="option.NetworkId">
+                {{option.networkName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!sensor.NetworkId">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Type</p>
+          <mat-select [disabled]="true" [(ngModel)]="sensor.SensorTypeId" disableRipple placeholder="Select Type"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.sensorTypes;">
+              <mat-option [value]="option.SensorTypeId">
+                {{option.sensorTypeName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor ID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="sensor.SensorId"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Code</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.sensorCode"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Name</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.sensorName"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">IP Address</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="sensor.ip"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Area</p>
+          <mat-select [(ngModel)]="sensor.AreaId" disableRipple placeholder="Select Area"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <mat-option [value]="">
+              Select Area
+            </mat-option>
+            <ng-container *ngFor="let option of sensorsBll.areaOptions;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Mapped?</p>
+          <ion-toggle [disabled]="true" ion-toggle-text="yes;no" [(ngModel)]="mapped">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Monitored?</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="monitored">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Rssi Tolerance</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.rssiTolerance"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Switch and Port</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.switch_and_port"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Down</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="down">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Battery Support</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="batterySupport">
+          </ion-toggle>
+        </div>
+        <form [formGroup]="form">
+          <div class="field">
+            <mat-search-multi-select [control]="getControl('issues')" [model]="get('issues')" [options]="issues"
+              placeholder="Select Issues" label="Issue(s)">
+            </mat-search-multi-select>
+          </div>
+        </form>
+      </section>
+
+      <div align="end" class="pt-4">
+        <ng-container>
+          <div class="flex space-x-2 items-center justify-end">
+            <button mat-stroked-button (click)="onCancel()">
+              Cancel
+            </button>
+            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" mat-flat-button color="primary"
+              (click)="onUpdateSensorConfiguration()">
+              Update
+            </button>
+            <button *ngIf="selectedIndex === 2" [disabled]="!canSave" mat-flat-button color="primary"
+              (click)="onUpdateSensor()">
+              Update
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-content *ngIf="sensor?.sensorTypeName === 'VUAI_SENSOR'">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+      <mat-tab-group style="width: 100%" mat-stretch-tabs fitInkBarToContent="true"
+        class="example-stretched-tabs mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
+        [selectedIndex]="selectedIndex">
+        <mat-tab label="VuAI Sensor Configuration"></mat-tab>
+        <mat-tab label="Motion Zone Mapping"></mat-tab>
+        <mat-tab label="Update Sensor"></mat-tab>
+        <mat-tab *ngIf="VUAI_ADV_CONFIG" label="VuAI Advanced Config"></mat-tab>
+      </mat-tab-group>
+      <br>
+      <section *ngIf="selectedIndex === 0">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Activities Interval (mins)</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="vuaiSensor.activities_interval"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!vuaiSensor.activities_interval">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Exposure</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="vuaiSensor.exposure"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint
+            *ngIf="vuaiSensor.exposure === null || vuaiSensor.exposure === undefined || vuaiSensor.exposure < '0'">
+            <span class="field-hint" *ngIf="vuaiSensor.exposure >= '0'">* Required</span>
+            <span class="field-hint" *ngIf="vuaiSensor.exposure < '0'">
+              Must be greater than or equal to 0
+            </span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Quantization</p>
+          <mat-select [(ngModel)]="vuaiSensor.quantization" disableRipple placeholder="Select Quantization"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.quantizationOptions;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Retry</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="vuaiSensor.retry"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Mode</p>
+          <mat-select [(ngModel)]="vuaiSensor.mode" disableRipple placeholder="Select Mode"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.debugMode;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!vuaiSensor.mode">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Timezone</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="timeZone"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Start Time</p>
+          <mat-select [(ngModel)]="vuaiSensor.start_time" disableRipple placeholder="Select Start Time"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of bll.startTimeOptions;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!vuaiSensor.start_time">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">End Time</p>
+          <mat-select [(ngModel)]="vuaiSensor.end_time" disableRipple placeholder="Select End Time"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of bll.endTimeOptions;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!vuaiSensor.end_time">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Firmware URL</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="vuaiSensor.url_firmware"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Channel</p>
+          <mat-select [(ngModel)]="vuaiSensor.channel" disableRipple placeholder="Select Channel"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <mat-option [value]="0">
+              Select Channel
+            </mat-option>
+            <ng-container *ngFor="let option of sensorsBll.channels;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Power</p>
+          <mat-select [(ngModel)]="vuaiSensor.power" disableRipple placeholder="Select Power"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.powers;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Battery Type</p>
+          <mat-select [(ngModel)]="vuaiSensor.BatteryTypeId" disableRipple placeholder="Select Type"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.batteryOptions;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!vuaiSensor.BatteryTypeId">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Debug</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="debug">
+          </ion-toggle>
+        </div>
+        <div class="field" *ngIf="image_upload">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Image Upload</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="imageUpload">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Auto Channel Rotation</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="acr">
+          </ion-toggle>
+        </div>
+      </section>
+
+      <section *ngIf="selectedIndex === 1">
+
+        <ng-container *ngIf="notifyImageReverse">
+          <ng-container *ngTemplateOutlet="imageNotification"></ng-container>
+        </ng-container>
+
+        <p *ngIf="!motionZoneMap">Enable image upload in VuAi Sensor Configuration tab to get Motion Zone Map</p>
+        <motion-zone-map *ngIf="motionZoneMap" [sensorId]="sensorIdValue" [areaId]="areaIdValue"
+          [areaMotionZoneId]="areaMotionZoneIdValue" [areas]="areasArray" [viewOnly]="viewOnlyFlag"
+          [MOTIONZONE_MAP_DEBUG_ENABLED]="MOTIONZONE_MAP_DEBUG_ENABLED" [imageCapturedAt]="imageCapturedAt"
+          (onSaveMotionZone)="handleSaveMotionZone($event)" (onLoadSensorConfig)="handleSensorConfigLoad($event)">
+        </motion-zone-map>
+      </section>
+
+      <section *ngIf="selectedIndex === 2">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Network</p>
+          <mat-select [(ngModel)]="sensor.NetworkId" disableRipple placeholder="Select Network"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.networks;">
+              <mat-option [value]="option.NetworkId">
+                {{option.networkName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!sensor.NetworkId">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Type</p>
+          <mat-select [disabled]="true" [(ngModel)]="sensor.SensorTypeId" disableRipple placeholder="Select Type"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.sensorTypes;">
+              <mat-option [value]="option.SensorTypeId">
+                {{option.sensorTypeName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">VuAI Sensor Type</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true"
+              [(ngModel)]="vuaiSensor.VuAiSensorTypeName"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor ID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="sensor.SensorId"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Code</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.sensorCode"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Name</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.sensorName"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">IP Address</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="sensor.ip"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Area</p>
+          <mat-select [(ngModel)]="sensor.AreaId" disableRipple placeholder="Select Area"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <mat-option [value]="">
+              Select Area
+            </mat-option>
+            <ng-container *ngFor="let option of sensorsBll.areaOptions;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Mapped?</p>
+          <ion-toggle [disabled]="true" ion-toggle-text="yes;no" [(ngModel)]="mapped">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Monitored?</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="monitored">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Rssi Tolerance</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.rssiTolerance"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Down</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="down">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Battery Support</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="batterySupport">
+          </ion-toggle>
+        </div>
+        <form [formGroup]="form">
+          <div class="field">
+            <mat-search-multi-select [control]="getControl('issues')" [model]="get('issues')" [options]="issues"
+              placeholder="Select Issues" label="Issue(s)">
+            </mat-search-multi-select>
+          </div>
+        </form>
+      </section>
+
+      <section *ngIf="selectedIndex === 3">
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Quantization</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="advanceVuAiSensor.quantization"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!advanceVuAiSensor.quantization">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Retry</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="advanceVuAiSensor.retry"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!advanceVuAiSensor.retry">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Model</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="advanceVuAiSensor.model"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Firmware URL</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="advanceVuAiSensor.url_firmware"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Used Amp Hours</p>
+          <div class="relative rounded-md shadow-sm">
+            <input [attr.disabled]="true" [class.disabled]="true" type="text"
+              [(ngModel)]="advanceVuAiSensor.used_amp_hours"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Resolution</p>
+          <mat-select [(ngModel)]="advanceVuAiSensor.resolution" disableRipple placeholder="Select Resolution"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]">
+              <mat-option [value]="option">
+                {{ option }}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+      </section>
+
+      <div align="end" class="pt-4">
+        <ng-container>
+          <div class="flex space-x-2 items-center justify-end">
+            <button mat-stroked-button (click)="onCancel()">
+              Cancel
+            </button>
+            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" mat-flat-button color="primary"
+              (click)="onUpdateVuAiSensor()">
+              Update
+            </button>
+            <button *ngIf="selectedIndex === 2" [disabled]="!canSave" mat-flat-button color="primary"
+              (click)="onUpdateSensor()">
+              Update
+            </button>
+            <button *ngIf="selectedIndex === 3" [disabled]="!canSave" mat-flat-button color="primary"
+              (click)="onUpdateAdvanceVuAISensor()">
+              Update
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<ion-content *ngIf="sensor?.sensorTypeName === 'XOVIS_SENSOR'">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+      <mat-tab-group style="width: 100%" mat-stretch-tabs fitInkBarToContent="true"
+        class="example-stretched-tabs mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
+        [selectedIndex]="selectedIndex">
+        <mat-tab label="Sensor Configuration"></mat-tab>
+        <mat-tab label="Update Sensor"></mat-tab>
+      </mat-tab-group>
+      <br>
+      <section *ngIf="selectedIndex === 0">
+        <h3>General Settings</h3>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Reboot Sensor</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="reboot">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Enable Audio</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="enableAudio">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Enable Wifi</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="enableWifi">
+          </ion-toggle>
+        </div>
+        <div class="field" *ngIf="enableWifi">
+          <p class="text-gray-800 font-medium text-sm py-1">WiFi SSID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.wifi_ssid"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field" *ngIf="enableWifi">
+          <p class="text-gray-800 font-medium text-sm py-1">WiFi Password</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.wifi_password"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Mode</p>
+          <mat-select [(ngModel)]="sensorConfiguration.mode" disableRipple placeholder="Select Mode"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.sensorMode;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint
+            *ngIf="sensorConfiguration.mode === null || sensorConfiguration.mode === undefined || sensorConfiguration.mode === ''">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Debug Mode</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="debugMode">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Data Communication Frequency (in seconds)</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="number" [(ngModel)]="sensorConfiguration.frequency"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.frequency">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <h3>Data Endpoints</h3>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Firmware URL</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.firmware"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.firmware">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Api Url</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.api_url"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.api_url">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Api Config</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.api_config"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.api_config">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Api Preview</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.api_preview"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="!sensorConfiguration.api_preview">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <h3>Occupancy Mode Options</h3>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Occupant Size</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.size" pattern="^[0-9]+(\.[0-9]{1,2})?$"
+              #sizeInput="ngModel" required
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="sizeInput.invalid && sizeInput.value">
+            <span class="field-hint">Occupant Size must be a valid number.</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Timeout</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.timeout" pattern="^[0-9]+(\.[0-9]{1,2})?$"
+              #timeoutInput="ngModel" required
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="timeoutInput.invalid && timeoutInput.value">
+            <span class="field-hint">Timeout must be a valid number.</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Skipped Frames Threshold</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.skipped_frames_thresh" pattern="^[0-9]+(\.[0-9]{1,2})?$"
+              #threshInput="ngModel" required
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="threshInput.invalid && threshInput.value">
+            <span class="field-hint">Skipped Frames Threshold must be a valid number.</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Min Occupancy Blob Radius</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.occupancy_min_blob" pattern="^[0-9]+(\.[0-9]{1,2})?$"
+              #min_blobInput="ngModel" required
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="min_blobInput.invalid && min_blobInput.value">
+            <span class="field-hint">Min Occupancy Blob Radius must be a valid number.</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Max Occupancy Blob Radius</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensorConfiguration.occupancy_max_blob" pattern="^[0-9]+(\.[0-9]{1,2})?$"
+              #max_blobInput="ngModel" required
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="max_blobInput.invalid && max_blobInput.value">
+            <span class="field-hint">Max Occupancy Blob Radius must be a valid number.</span>
+          </mat-hint>
+        </div>
+      </section>
+
+      <section *ngIf="selectedIndex === 1">
+
+        <ng-container *ngIf="notifyImageReverse">
+          <ng-container *ngTemplateOutlet="imageNotification"></ng-container>
+        </ng-container>
+
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Network</p>
+          <mat-select [(ngModel)]="sensor.NetworkId" disableRipple placeholder="Select Network"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.networks;">
+              <mat-option [value]="option.NetworkId">
+                {{option.networkName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+          <mat-hint *ngIf="!sensor.NetworkId">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Type</p>
+          <mat-select [disabled]="true" [(ngModel)]="sensor.SensorTypeId" disableRipple placeholder="Select Type"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <ng-container *ngFor="let option of sensorsBll.sensorTypes;">
+              <mat-option [value]="option.SensorTypeId">
+                {{option.sensorTypeName}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor ID</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="sensor.SensorId"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Code</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.sensorCode"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Sensor Name</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.sensorName"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">IP Address</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [attr.disabled]="true" [class.disabled]="true" [(ngModel)]="sensor.ip"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Area</p>
+          <mat-select [(ngModel)]="sensor.AreaId" disableRipple placeholder="Select Area"
+            class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+            <mat-option [value]="">
+              Select Area
+            </mat-option>
+            <ng-container *ngFor="let option of sensorsBll.areaOptions;">
+              <mat-option [value]="option.key">
+                {{option.value}}
+              </mat-option>
+            </ng-container>
+          </mat-select>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Mapped?</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="mapped">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Monitored?</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="monitored">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Rssi Tolerance</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.rssiTolerance"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Switch and Port</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" [(ngModel)]="sensor.switch_and_port"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Is Down</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="down">
+          </ion-toggle>
+        </div>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1 group-by">Battery Support</p>
+          <ion-toggle ion-toggle-text="yes;no" [(ngModel)]="batterySupport">
+          </ion-toggle>
+        </div>
+        <form [formGroup]="form">
+          <div class="field">
+            <mat-search-multi-select [control]="getControl('issues')" [model]="get('issues')" [options]="issues"
+              placeholder="Select Issues" label="Issue(s)">
+            </mat-search-multi-select>
+          </div>
+        </form>
+      </section>
+
+      <div align="end" class="pt-4">
+        <ng-container>
+          <div class="flex space-x-2 items-center justify-end">
+            <button mat-stroked-button (click)="onCancel()">
+              Cancel
+            </button>
+            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" mat-flat-button color="primary"
+              (click)="onUpdateSensorConfiguration()">
+              Update
+            </button>
+            <button *ngIf="selectedIndex === 1" [disabled]="!canSave" mat-flat-button color="primary"
+              (click)="onUpdateSensor()">
+              Update
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+
+<ng-template #imageNotification>
+  <div class="w-full flex justify-center">
+    <mat-error>
+      Capture is flipped horizontally. Please check area orientation before motion zoning!
+    </mat-error>
+  </div>
+</ng-template>

@@ -1,0 +1,124 @@
+mat-grid-list {
+    margin: 0 -18px 0 -12px;
+}
+
+.mat-expansion-panel {
+    margin-bottom: 12px;
+}
+
+.mat-expansion-panel-header-description,
+.mat-expansion-panel-header-title {
+    margin-right: 0;
+}
+
+.panel-title {
+    white-space: nowrap;
+    margin-left: 8px;
+}
+
+$box-margin: 6px;
+
+.box-container {
+    background-color: #ffffff;
+    width: 180px;
+    height: calc(var(--row-height) - 2 * $box-margin);
+    text-align: center;
+    border: 1px solid #888888;
+    position: relative;
+    border-radius: 5px;
+    padding: 5px;
+    margin: $box-margin;
+}
+
+.item-name {
+    font-size: 12px;
+    opacity: 1;
+}
+
+.box-label {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-align: center;
+    color: rgb(5, 50, 60);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.item-icon {
+    opacity: 0.7;
+    font-size: 14px;
+    font-weight: 500;
+    transform: scale(0.8);
+    margin-bottom: 3px;
+}
+
+.cdk-drop-list-receiving,
+.cdk-drop-list-dragging {
+    background-color: unset !important;
+    border: unset !important;
+}
+
+.list .cdk-drop-list-dragging .tile:not(.cdk-drag-placeholder) {
+    transition: unset !important;
+}
+
+.filter-field {
+    margin: 0;
+}
+
+.warn-message {
+    margin-left: 6px;
+}
+
+.ribbon {
+    --f: 0.5em; /* control the folded part */
+
+    font-size: 12px;
+    color: #fff;
+    line-height: 1.5;
+    position: absolute;
+    z-index: 1;
+}
+
+.left {
+    top: 0;
+    left: 0;
+    padding-inline: 1lh;
+    padding-bottom: var(--f);
+    border-image: conic-gradient(#0008 0 0) 51% / var(--f);
+    clip-path: polygon(
+        100% calc(100% - var(--f)),
+        100% 100%,
+        calc(100% - var(--f)) calc(100% - var(--f)),
+        var(--f) calc(100% - var(--f)),
+        0 100%,
+        0 calc(100% - var(--f)),
+        999px calc(100% - var(--f) - 999px),
+        calc(100% - 999px) calc(100% - var(--f) - 999px)
+    );
+    transform: translate(calc((cos(45deg) - 1) * 100%), -100%) rotate(-45deg);
+    transform-origin: 100% 100%;
+    background-color: var(--ion-color-danger, #bd1550); /* the main color  */
+}
+
+.right {
+    top: 0;
+    right: 0;
+    padding-inline: 1lh;
+    padding-bottom: var(--f);
+    border-image: conic-gradient(#0008 0 0) 51% / var(--f);
+    clip-path: polygon(
+        100% calc(100% - var(--f)),
+        100% 100%,
+        calc(100% - var(--f)) calc(100% - var(--f)),
+        var(--f) calc(100% - var(--f)),
+        0 100%,
+        0 calc(100% - var(--f)),
+        999px calc(100% - var(--f) - 999px),
+        calc(100% - 999px) calc(100% - var(--f) - 999px)
+    );
+    transform: translate(calc((1 - cos(45deg)) * 100%), -100%) rotate(45deg);
+    transform-origin: 0% 100%;
+    background-color: #f07818; /* the main color */
+}

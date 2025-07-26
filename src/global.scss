@@ -1,0 +1,966 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+
+/* Core CSS required for Ionic components to work properly */
+@use "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@use "@ionic/angular/css/normalize.css";
+@use "@ionic/angular/css/structure.css";
+@use "@ionic/angular/css/typography.css";
+@use "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@use "@ionic/angular/css/padding.css";
+@use "@ionic/angular/css/float-elements.css";
+@use "@ionic/angular/css/text-alignment.css";
+@use "@ionic/angular/css/text-transformation.css";
+@use "@ionic/angular/css/flex-utils.css";
+// @import "~@angular/material/prebuilt-themes/deeppurple-amber.css";
+// @import "~@angular/material/prebuilt-themes/indigo-pink.css";
+// @import "~@angular/cdk/overlay-prebuilt.css";
+
+@use "./assets/icons/css/mat-icons.scss";
+@use "./assets/flag-icons/css/flag-icons.css";
+@use "./assets/editor/css/editor.scss";
+
+
+:root {
+  .popover-content {
+    width: 75%;
+  }
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 20px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  border-radius: 100vh;
+  background: #f7f4ed;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #e0cbcb;
+  border-radius: 100vh;
+  border: 3px solid #f6f7ed;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #c0a0b9;
+}
+
+
+.field{
+  button {
+    border-top-style: inherit !important;
+    border-right-style: inherit !important;
+    border-bottom-style: inherit !important;
+    border-left-style: inherit !important;
+  }
+}
+
+ion-modal {
+  --border-radius: 8px !important;
+}
+
+.custom-segment {
+  ion-segment-button {
+    --color-checked: var(--primary);
+  }
+}
+
+.create-edit-popup {
+  --max-width: 60%;
+}
+
+.popover-content-mobile {
+  --width: 96% !important;
+  --height: auto;
+  --max-height: 90%;
+  --min-height: 61%;
+
+  > .ion-page {
+    position: static;
+    contain: initial;
+  }
+}
+
+.map-details-web {
+  --height: 75.5%;
+  --max-width: 60%;
+}
+
+.map-ga-web {
+  --height: auto;
+  --max-height: 90%;
+  --min-height: 70%;
+  --max-width: 60%;
+}
+
+.attach-entry-modal {
+  --height: 550px !important;
+  --width: 670px !important;
+}
+
+.alert-radio-icon {
+  ion-item:nth-child(1) .sc-ion-select-popover-ios {
+    background: url("/src/assets/icon/svg/average-hours.svg");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    color: #000000 !important;
+    padding: 0px 27px;
+  }
+
+  ion-item:nth-child(2) .sc-ion-select-popover-ios {
+    background: url("/src/assets/icon/svg/average-occupancy.svg");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    padding: 0px 4px;
+  }
+}
+
+// CDK overlay backdrop
+.popover-backdrop {
+  background-color: #00000020;
+}
+
+.popover-area-details {
+  --width: 250px !important;
+}
+
+.popover-current-occupancy {
+  --width: 250px;
+}
+
+.popover-select-areas {
+  --width: 250px;
+}
+
+.popover-message-details {
+  --width: 350px !important;
+  --height: auto;
+  max-width: 0%;
+}
+
+.popover-content-web {
+  --width: 35% !important;
+  --offset-y: -17%;
+  --offset-x: -10%;
+
+  --height: auto;
+  --max-height: 45%;
+
+  @supports (--max-height: -webkit-fill-available) {
+    --max-height: -webkit-fill-available;
+  }
+}
+
+.popover-content-ga-web {
+  --width: 35% !important;
+  --offset-y: -14%;
+  --offset-x: -10%;
+
+  --height: auto;
+  --max-height: 90%;
+  --min-height: 50%;
+}
+
+.select-search-popover {
+  --width: 30%;
+}
+
+.popover-content-bookingheatmap {
+  --position: absolute !important;
+  --height: 236px;
+  --width: 250px !important;
+  --offset-y: 0px;
+  --offset-x: 135px;
+}
+
+.entryIdPopup {
+  --width: fit-content !important;
+}
+
+.calendar-st {
+  --width: 100%;
+  --display: flex;
+  --justify-content: center;
+}
+
+.popover-web {
+  --height: 48%;
+  --width: 35% !important;
+}
+
+.md-drppicker {
+  // width: 278px;
+  width: max-content;
+  border-radius: 4px;
+  padding: 4px;
+  margin-top: 10px;
+  overflow: hidden;
+  z-index: 1000;
+  font-size: 14px;
+  background-color: #fff;
+  box-shadow:
+    0 2px 4px #00000029,
+    0 2px 8px #0000001f;
+}
+
+.md-drppicker .ranges {
+  overflow-y: auto;
+  max-height: 260px;
+}
+
+.md-drppicker .ranges ul li button {
+  padding: 16px 12px !important;
+  width: 100%;
+  font-size: 14px;
+  border: white !important;
+  color: #333;
+  text-align: left;
+  cursor: pointer;
+}
+
+.md-drppicker .ranges ul li button.active {
+  background-color: #134d97;
+  color: #fff;
+}
+
+.md-drppicker .ranges ul li {
+  margin: 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.md-drppicker .ranges ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 10px 0 !important;
+  font-weight: normal;
+  width: 100%;
+}
+
+.md-drppicker td.active,
+.md-drppicker td.active:hover {
+  background-color: #134d97 !important;
+  border-color: transparent;
+  color: #fff !important;
+}
+
+.md-drppicker td.available.disable-date {
+  text-decoration: line-through;
+  pointer-events: none;
+  color: lightgray;
+}
+
+.md-drppicker th.month {
+  width: auto;
+  color: #545455 !important;
+}
+
+.popover-heatmap {
+  --width: 35% !important;
+}
+
+.create-wayfinder-popup {
+  --width: 70%;
+}
+
+.booking-modal {
+  --height: 770px;
+}
+
+ion-chip {
+  font-size: x-small !important;
+
+  ion-icon {
+    font-size: small !important;
+  }
+}
+
+ion-menu {
+  div {
+    top: 0rem !important;
+  }
+
+  max-width: 280px !important;
+}
+
+ion-select {
+  opacity: 1 !important;
+  color: black;
+}
+
+ion-toolbar {
+  --border-width: 0 0 0px !important;
+}
+
+.cal-hide-date {
+  p {
+    color: white !important;
+  }
+}
+
+button.cal-selected {
+  background: var(--primary);
+  border-radius: 100%;
+  .mat-calendar-body-cell-content{
+    color: #ffffff;
+  }
+}
+
+button.cal-full {
+  background:#eb445a !important;
+  border-radius: 100%;
+}
+
+.cal-full-highlight {
+  width: 35px !important;
+
+  p {
+    color: white !important;
+    background: #eb445a !important;
+    border: #eb445a 1px solid !important;
+    border-radius: 10px !important;
+  }
+
+  small {
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 4px;
+    height: 35% !important;
+  }
+}
+
+.cal-limit-highlight {
+  p {
+    color: rgba(0, 0, 0, 0.25) !important;
+    font-weight: 600 !important;
+    font-size: 1.2em;
+    height: 35% !important;
+  }
+
+  small {
+    color: gray !important;
+    font-weight: 600 !important;
+    font-size: 8px;
+    height: 35% !important;
+  }
+}
+
+.on-selected {
+  color: white !important;
+  background: var(--primary) !important;
+  border: var(--primary) 1px solid !important;
+  border-radius: 100% !important;
+
+  p {
+    color: white !important;
+    background: var(--primary) !important;
+    border: var(--primary) 1px solid !important;
+    border-radius: 100% !important;
+  }
+}
+
+.cal-booked-highlight {
+  
+    color: white !important;
+    background: #28ba62 !important;
+    border: #28ba62 1px solid !important;
+    border-radius: 50% !important;
+  
+  .mat-calendar-body-cell-content {
+    color: white !important;
+  }
+}
+
+@media only screen and (max-width: 360px) {
+  .cal-booked-highlight {
+    width: 30px !important;
+
+    p {
+      color: white !important;
+      background: #28ba62;
+      border: #28ba62 1px solid;
+      border-radius: 10px !important;
+    }
+
+    small {
+      display: flex !important;
+      justify-content: center !important;
+      color: white !important;
+      font-weight: 600 !important;
+      font-size: 4px;
+      height: 35% !important;
+    }
+  }
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: rgb(166, 166, 166);
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: lightgrey;
+}
+
+.cal-blocked-dates-highlight {
+  width: 35px !important;
+
+  p {
+    color: black !important;
+    background: #d3d3d3 !important;
+    border: #d3d3d3 1px solid !important;
+    border-radius: 10px !important;
+  }
+
+  small {
+    display: flex !important;
+    justify-content: center !important;
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 4px;
+    height: 35% !important;
+  }
+}
+
+.detail-modal-view-500h {
+  --height: 580px;
+  align-items: flex-end;
+}
+
+.fc .fc-daygrid-day-number,
+.fc .fc-col-header-cell-cushion,
+.fc .fc-timegrid-axis-cushion,
+.fc-timegrid-slot-label.fc .fc-timegrid-axis-cushion,
+.fc-timegrid-slot-label {
+  color: gray !important;
+}
+
+.fc .fc-timegrid-axis-cushion,
+.fc .fc-timegrid-slot-label-cushion,
+.fc .fc-col-header-cell-cushion {
+  font-size: 11px !important;
+}
+
+.fc .fc-col-header-cell-cushion {
+  width: min-content !important;
+}
+
+.fc-day-grid-container .fc-scroller {
+  height: auto !important;
+  overflow-y: auto;
+}
+
+.fc-h-event .fc-event-main,
+.fc-timegrid-event .fc-event-main {
+  overflow: hidden !important;
+}
+
+.fc .fc-popover-header {
+  color: white !important;
+  background-color: var(--primary) !important;
+}
+
+.fc-more-popover {
+  top: 0% !important;
+  max-height: 95%;
+  overflow-y: auto;
+}
+
+.mat-tab-header-pagination {
+  border: var(--primary) !important;
+}
+
+.mat-tab-labels {
+  display: flex !important;
+  flex-wrap: wrap !important;
+}
+
+.mat-drawer.mat-drawer-end {
+  width: 550px;
+}
+
+.mat-drawer-container .mat-drawer-content {
+  background-color: white !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.mat-calendar-body-cell {
+  border: none !important;
+}
+
+.mat-button,
+.mat-icon-button,
+.mat-mdc-icon-button,
+.mat-raised-button,
+.mat-flat-button,
+.mat-menu-item,
+.mat-fab,
+.mat-mini-fab {
+  border: none !important;
+}
+
+.mat-button:hover,
+.mat-icon-button:hover,
+.mat-mdc-icon-button:hover,
+.mat-raised-button:hover,
+.mat-flat-button:hover,
+.mat-fab:hover,
+.mat-mini-fab:hover {
+  opacity: 0.8;
+}
+
+.mat-chip.mat-standard-chip.mat-chip-selected.mat-primary {
+  background-color: var(--primary) !important;
+  color: white !important;
+}
+
+.mat-button-toggle-checked,
+.mat-flat-button.mat-primary,
+.mat-fab.mat-primary,
+.mat-mini-fab.mat-primary {
+  background-color: var(--primary) !important;
+  color: white !important;
+}
+
+.mat-pseudo-checkbox-checked,
+.mat-checkbox-ripple .mat-ripple-element,
+.mat-checkbox-checked.mat-primary .mat-checkbox-background,
+.mat-checkbox-indeterminate.mat-primary .mat-checkbox-background {
+  background-color: var(--primary) !important;
+}
+
+.mat-radio-button.mat-primary .mat-radio-inner-circle {
+  background-color: var(--primary) !important;
+  color: white !important;
+}
+
+.mat-radio-button.mat-primary.mat-radio-checked .mat-radio-outer-circle {
+  border-color: var(--primary) !important;
+}
+
+.mat-flat-button.mat-button-disabled {
+  opacity: 0.35 !important;
+  cursor: default !important;
+}
+
+.mat-checkbox-disabled .mat-checkbox-label {
+  color: #333 !important;
+}
+
+ion-toggle {
+  width: 60px;
+}
+
+.ol-control button {
+  border-radius: 10% !important;
+  background-color: var(--primary-background-light);
+  font-size: 25px;
+  border: 2px rgb(94, 94, 94);
+  color: rgb(79, 78, 78);
+  width: 28px;
+  display: block;
+  //margin-left: 10px !important;
+  margin-top: 5px !important;
+}
+
+div.ol-zoom {
+  display: inline-block;
+}
+
+ion-checkbox {
+  --checkmark-color: #fafafa !important;
+}
+
+
+.ionicon {
+  stroke: #aeb0b3 !important;
+}
+
+.time-select-panel {
+  margin-top: 24px !important;
+}
+
+.label {
+  background-color: coral !important;
+  padding: 3px;
+  border-radius: 3px;
+  font-size: 8px;
+}
+
+.sc-ion-label-md-h {
+  white-space: normal !important;
+}
+
+.sc-ion-label-ios-h {
+  white-space: normal !important;
+}
+
+ion-popover [popover]:not(:popover-open):not(dialog[open]) {
+  display: contents;
+}
+
+.app-tooltip {
+  max-width: 1000px !important;
+  max-height: calc(100vh - 50px) !important;
+  height: auto !important;
+  white-space: pre !important;
+  // white-space: pre-line !important;
+  background-color: #f6f6f6 !important;
+  color: black !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  border: solid !important;
+  border-width: 1px !important;
+  border-color: var(--primary) !important;
+  padding: 7px !important;
+  overflow-y: auto !important;
+}
+
+.mat-tooltip {
+  @extend .app-tooltip;
+}
+
+.tree-skeleton,
+.table-skeleton {
+  width: 100%;
+  min-height: 300px !important;
+}
+
+.popover-actions {
+  text-align: right;
+  margin: 0;
+}
+
+.center-text {
+  text-align: center !important;
+}
+
+.gone {
+  display: none !important;
+}
+
+.resize_chart {
+  height: 400px;
+  width: 100% !important;
+}
+
+.single-line {
+  white-space: nowrap;
+}
+
+$small-icon-button-size: 26px;
+$small-icon-size: 18px;
+
+.small-icon-button {
+  width: $small-icon-button-size !important;
+  height: $small-icon-button-size !important;
+  line-height: $small-icon-button-size !important;
+
+  .mat-icon {
+    width: $small-icon-size !important;
+    height: $small-icon-size !important;
+    line-height: $small-icon-size !important;
+  }
+
+  .material-icons {
+    font-size: $small-icon-size !important;
+  }
+
+  ion-icon {
+    width: $small-icon-size !important;
+    height: $small-icon-size !important;
+    line-height: $small-icon-size !important;
+    font-size: $small-icon-size !important;
+  }
+}
+
+.small-icon-button:not(.mat-button-disabled):hover {
+  opacity: 0.8;
+}
+
+.small-icon {
+  width: $small-icon-size !important;
+  height: $small-icon-size !important;
+  line-height: $small-icon-size !important;
+}
+
+.disabled {
+  opacity: 0.35 !important;
+  cursor: default !important;
+}
+
+.mat-hint,
+.mat-error {
+  font-size: 12px;
+}
+
+.field-hint {
+  color: var(--ion-color-warning);
+}
+
+.color-picker .button-area {
+  padding: 0 10px 10px !important;
+}
+
+.color-picker {
+  .ok-button {
+    color: #ffffff;
+    background-color: #00c77b;
+    padding: 3px 6px;
+    font-size: 12px;
+    border: none;
+    outline: none;
+    line-height: 1.5;
+    border-radius: 3px !important;
+  }
+
+  .ok-button:hover {
+    opacity: 0.8;
+  }
+
+  .cancel-button {
+    padding: 2.5px 5.5px;
+    font-size: 12px;
+    border: 1px solid #e7e7e7;
+    outline: none;
+    line-height: 1.5;
+    border-radius: 3px;
+  }
+
+  .cancel-button:hover {
+    opacity: 0.8;
+  }
+}
+
+.export-columns {
+  width: 220px;
+}
+
+.export-columns .form-field {
+  height: 37px;
+  border-width: 1px;
+  border-color: #e5e7eb;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.export-columns .form-field:hover {
+  background-color: #f8f8f8;
+}
+
+.export-button {
+  width: 100px;
+  min-width: 100px !important;
+  color: #333;
+}
+
+.mat-card-subtitle {
+  display: flex;
+  font-weight: 500;
+  height: 20px;
+}
+
+.mat-simple-snackbar-action button {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mat-snack-bar-container.success {
+  background-color: var(--ion-color-success);
+  white-space: pre-wrap;
+  color: white;
+}
+
+.mat-snack-bar-container.info {
+  background-color: var(--ion-color-secondary);
+  white-space: pre-wrap;
+}
+
+.mat-snack-bar-container.error {
+  background-color: var(--ion-color-danger);
+  white-space: pre-wrap;
+}
+
+.mat-snack-bar-container.warn {
+  background-color: #f07818; // var(--ion-color-warning);
+  white-space: pre-wrap;
+  color: white;
+}
+
+.resize-dialog {
+  .mat-dialog-container {
+    resize: both;
+    overflow: hidden;
+    background: #fff;
+    min-width: 300px;
+    min-height: 200px;
+  }
+}
+
+// Bullet list in help texts used in reports
+ul {
+  display: block;
+  list-style-type: disc;
+  margin-block-start: 1em;
+  margin-block-end: 1em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  padding-inline-start: 40px;
+  li {
+    margin: 10px 0;
+  }
+}
+
+.mat-step-icon {
+  background-color: var(--primary) !important;
+}
+
+.map-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 5px;
+  margin-left: 10px;
+  background-color: #7f9dc3;
+  cursor: pointer;
+}
+
+.highlight {
+  background-color: #f5f7fa !important;
+}
+
+.context-menu {
+  visibility: hidden;
+  position: fixed;
+}
+
+.drop-indicator {
+  outline: 2px dashed #00aff0 !important;
+}
+
+fieldset {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 12px 24px 0 24px;
+  border: solid;
+  border-width: thin;
+  border-color: #a8a8a8;
+
+  legend {
+    color: #a8a8a8;
+  }
+}
+
+input {
+  --tw-ring-shadow: unset !important;
+  line-height: 1rem !important;
+}
+
+.menu-as-tooltip {
+  min-height: 48px !important;
+
+  .mat-menu-content {
+    padding: 0 !important;
+  }
+}
+
+.mat-tab-group.mat-primary .mat-ink-bar,
+.mat-tab-nav-bar.mat-primary .mat-ink-bar {
+  background: var(--ion-color-primary);
+}
+/*
+ion-popover {
+  --min-width: 250px !important;
+  --width: auto !important;
+}
+
+ion-select-popover {
+  --width: 300px; // or whatever you want
+}
+*/
+.select-label-placement-floating,
+.select-label-placement-stacked,
+.custom-infix-form-field{
+  min-height: 30px !important;
+  padding-left: 5px !important;
+  padding-right: 5px !important;
+}
+
+.mat-mdc-table {
+  border-collapse: collapse;
+  .mat-mdc-cell, .mat-mdc-header-cell{
+    border-right: 1px solid rgba(0, 0, 0, .12);
+  }
+  .mat-mdc-header-cell{
+    white-space: nowrap;
+  }
+  .mat-column-star{
+    white-space: nowrap;
+  }
+}
+
+
+.mat-select-arrow-wrapper {
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+
+  .cross{
+    opacity: .5;
+    margin-top: -15px !important;
+  }
+
+}
+
+[hidden] {
+  display: none !important;
+}
+
+svg.checkbox-icon {
+  padding: 3px !important;
+}
+
+.custom-mat-select .mat-select-value {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.custom-mat-select .mat-select-trigger {
+  bottom: 6.5px !important;
+}
+
+.mat-mdc-chip-remove{
+  border-width: 0px !important;
+}
+
+.date-input{
+  border-width: 0;
+}
+
+ion-skeleton-text{
+  border-radius: inherit;
+}

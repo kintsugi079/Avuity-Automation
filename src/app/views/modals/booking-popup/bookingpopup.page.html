@@ -1,0 +1,231 @@
+<ion-header>
+  <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
+    <label class="text-gray-700 font-semibold pt-1">{{ 'General.bookings' | translate }}</label>
+    <button (click)="closeModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</ion-header>
+
+<ion-content>
+  <div class="w-full rounded-sm h-7 bg-gray-300 flex items-center justify-center">
+    <p class="text-gray-600 text-center font-medium text-lg">{{dateString | date: 'MMMM dd, YYYY'}}</p>
+  </div>
+  <div *ngFor="let cb of (communityBookings$ | async)">
+    <div
+      *ngIf="cb.AreaId !== null ? (cb.StartTs | date: 'YYYY-MM-dd') === (dateString) : (cb.date | date: 'YYYY-MM-dd') === (dateString)">
+      <div class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
+        <div *ngIf="(cb.AreaId === null)">
+          <span class="text-gray-700 font-normal text-sm">{{ 'General.general-admission' | translate}}</span>
+        </div>
+        <div class="flex justify-between">
+          <div class="mt-2 flex items-center gap-x-1">
+            <div class="ml-1 flex items-center">
+              <ion-avatar
+                style="background-color: lightgrey; color: white; display: flex; align-items: center; justify-content: center; align-self: baseline; margin-top: 11px"
+                class="initials-avatar" slot="start" *ngIf="cb.picture == null">
+                {{ cb.firstName[0] + cb.lastName[0] | uppercase }}
+              </ion-avatar>
+              <ion-avatar style=" display: flex; align-self: baseline; margin-top: 11px" slot="start"
+                *ngIf="cb.picture != null">
+                <img [src]="baseUrl + cb.picture" />
+              </ion-avatar>
+            </div>
+            <a class="text-sm font-semibold text-black mt-2 ml-1">{{cb.username}}</a>
+          </div>
+          <div></div>
+        </div>
+        <div class="flex justify-between place-items-end">
+          <div class="mt-2 gap-x-2 flex-col flex">
+            <ion-chip *ngIf="cb.AreaId !== null" class="bg-primary-background-light rounded-md">
+              <ion-icon class="text-primary" src="./../../../../assets/icon/svg/desktop-outline.svg"></ion-icon>
+              <ion-label class="text-primary">{{cb.areaName}}</ion-label>
+            </ion-chip>
+            <ion-chip class="bg-primary-background-light rounded-md">
+              <ion-icon class="text-primary" src="./../../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+              <ion-label class="text-primary">{{cb.floorName}}</ion-label>
+            </ion-chip>
+            <ion-chip *ngIf="cb.AreaId === null" class="bg-primary-background-light rounded-md">
+              <ion-icon class="text-primary" src="./../../../../assets/icon/svg/business-outline.svg"></ion-icon>
+              <ion-label class="text-primary">{{cb.buildingName}}</ion-label>
+            </ion-chip>
+          </div>
+        </div>
+        <div class="flex justify-between items-center">
+          <div *ngIf="cb.AreaId === null"></div>
+          <div *ngIf="cb.AreaId !== null" class="flex flex-row items-center justify-start ml-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12
+                          8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="text-gray-800 font-semibold text-sm m-2">
+              {{cb.StartTs | date: 'hh:mm a'}} - {{cb.EndTs | date: 'hh:mm a'}}
+            </span>
+          </div>
+          <button (click)="navigateToMap(cb)"
+            class="px-3 py-2 shadow-md text-sm font-normal rounded-md text-white  bg-primary">
+            {{ 'General.reserve-slot' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--MyBookings-->
+  <div *ngFor="let b of mybooking; let i = index">
+    <div *ngIf="(b.startDateTime | date: 'YYYY-MM-dd') === dateString">
+      <div class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
+        <div class="flex justify-between">
+          <div class="mt-2 flex items-center gap-x-2">
+            <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.0625 6.45996H5.9375C5.60958 6.45996 5.34375 6.72579 5.34375 7.05371C5.34375 7.38163 5.60958 7.64746 5.9375 7.64746H13.0625C13.3904 7.64746 13.6562 7.38163 13.6562 7.05371C13.6562 6.72579 13.3904 6.45996 13.0625 6.45996Z"
+                fill="#AEB5C2" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M13.3713 2.82633H13.4584C15.6445 2.82633 17.4167 4.59854 17.4167 6.78467V13.9097C17.4167 16.0958 15.6445 17.868 13.4584 17.868H5.54171C4.49189 17.868 3.48507 17.451 2.74274 16.7086C2.00041 15.9663 1.58337 14.9595 1.58337 13.9097V6.78467C1.58337 4.59854 3.35558 2.82633 5.54171 2.82633H5.61296V2.77091V1.3855C5.61296 1.05758 5.87879 0.791748 6.20671 0.791748C6.53463 0.791748 6.80046 1.05758 6.80046 1.3855V2.77091V2.82633H12.1838V2.77091V1.3855C12.1838 1.05758 12.4496 0.791748 12.7775 0.791748C13.1055 0.791748 13.3713 1.05758 13.3713 1.3855V2.77091V2.82633ZM13.4584 16.6805C14.9887 16.6805 16.2292 15.44 16.2292 13.9097V6.78466C16.2292 5.25438 14.9887 4.01383 13.4584 4.01383H5.54171C4.01142 4.01383 2.77087 5.25438 2.77087 6.78466V13.9097C2.77087 15.44 4.01142 16.6805 5.54171 16.6805H13.4584Z"
+                fill="#AEB5C2" />
+            </svg>
+
+            <a class="text-gray-500 text-sm font-normal">{{b.startDateTime | date: 'MMM dd, YYYY'}}</a>
+          </div>
+          <div>
+            <button id="{{i}}" type="button" (click)="ToggleMenuState(b)"
+              class="bg-gray-100 rounded-full flex items-center text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-indigo-500"
+              aria-expanded="true" aria-haspopup="true">
+              <ion-icon src="./../../../../assets/icon/svg/ellipsis-horizontal-outline.svg"></ion-icon>
+            </button>
+          </div>
+
+          <div id="dropdown" #dropdown *ngIf="menu === b.UID"
+            class="origin-top-right absolute right-10 mt-3 w-20 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-nonerounded divide-y divide-gray-100 dark:divide-gray-600"
+            aria-orientation="vertical" attr.aria-labelledby="{{i}}">
+            <div class="py-1" role="none">
+              <!-- Active: "bg-gray-100 text-gray-900", Not Active: "text-gray-700" -->
+              <button [disabled]="(checkIn === false) || isBeforeCurrentDate" (click)="onChangeSelection(b, 0)"
+                class='text-gray-700 block px-2 py-2 text-sm dark:hover:bg-primary dark:hover:text-white w-full text-left disabled:text-gray-400 disabled:dark:hover:bg-white disabled:dark:hover:text-gray-400'
+                id="CheckInB">{{ 'General.check-in' | translate }}
+              </button>
+              <button [disabled]="(isBeforeCurrentDate == true) || !allowedBooking || isCheckedIn"
+                (click)="onChangeSelection(b, 1)"
+                class='text-gray-700 block px-2 py-2 text-sm dark:hover:bg-primary dark:hover:text-white w-full text-left disabled:text-gray-400 disabled:dark:hover:bg-white disabled:dark:hover:text-gray-400'
+                id="EditB">{{ 'General.edit' | translate }}</button>
+              <button [disabled]="isBeforeCurrentDate" (click)="onChangeSelection(b, 2)"
+                class="{{!isBeforeCurrentDate ? 'text-gray-700 block px-2 py-2 text-sm dark:hover:bg-primary dark:hover:text-white w-full text-left'  : 'text-gray-400 block px-2 py-2 text-sm'}}"
+                id="CancelB">{{ 'General.cancel' | translate }}</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-2 flex flex-col">
+          <div class="flex flex-row items-center justify-between">
+            <span class="text-gray-600 font-semibold">
+              {{b.areaName}}
+            </span>
+            <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in"
+              [class.icon-32]="!isMobileDevice">check_circle</mat-icon>
+          </div>
+          <span class="text-gray-600 font-normal text-sm">
+            {{b.floorName}} {{b.buildingName}}
+          </span>
+        </div>
+        <div class="flex flex-row items-center justify-start">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="1">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12
+                        8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-gray-800 font-semibold text-sm m-2">
+            {{b.startDateTime | date: 'hh:mm a'}} - {{b.endDateTime | date: 'hh:mm a'}}
+          </span>
+        </div>
+        <div class="flex justify-between place-items-end">
+          <div></div>
+          <div class="flex items-center text-primary gap-x-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827
+                        0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="text-xs font-normal self-center cursor-pointer"
+              (click)="navigateToMapfromBooking(b.startDateTime,b)">{{ 'General.view-map' | translate}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--General Admissions-->
+  <div *ngFor="let b of generalAdmissions; let i = index;">
+    <div *ngIf="(b.date | date: 'YYYY-MM-dd') === dateString">
+      <div class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
+        <span class="text-gray-700 font-normal text-xs">{{ 'General.general-admission' | translate}}</span>
+        <div class="flex justify-between">
+          <div class="mt-2 flex items-center gap-x-2">
+            <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.0625 6.45996H5.9375C5.60958 6.45996 5.34375 6.72579 5.34375 7.05371C5.34375 7.38163 5.60958 7.64746 5.9375 7.64746H13.0625C13.3904 7.64746 13.6562 7.38163 13.6562 7.05371C13.6562 6.72579 13.3904 6.45996 13.0625 6.45996Z"
+                fill="#AEB5C2" />
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M13.3713 2.82633H13.4584C15.6445 2.82633 17.4167 4.59854 17.4167 6.78467V13.9097C17.4167 16.0958 15.6445 17.868 13.4584 17.868H5.54171C4.49189 17.868 3.48507 17.451 2.74274 16.7086C2.00041 15.9663 1.58337 14.9595 1.58337 13.9097V6.78467C1.58337 4.59854 3.35558 2.82633 5.54171 2.82633H5.61296V2.77091V1.3855C5.61296 1.05758 5.87879 0.791748 6.20671 0.791748C6.53463 0.791748 6.80046 1.05758 6.80046 1.3855V2.77091V2.82633H12.1838V2.77091V1.3855C12.1838 1.05758 12.4496 0.791748 12.7775 0.791748C13.1055 0.791748 13.3713 1.05758 13.3713 1.3855V2.77091V2.82633ZM13.4584 16.6805C14.9887 16.6805 16.2292 15.44 16.2292 13.9097V6.78466C16.2292 5.25438 14.9887 4.01383 13.4584 4.01383H5.54171C4.01142 4.01383 2.77087 5.25438 2.77087 6.78466V13.9097C2.77087 15.44 4.01142 16.6805 5.54171 16.6805H13.4584Z"
+                fill="#AEB5C2" />
+            </svg>
+
+            <a class="text-gray-500 text-sm font-normal">{{b.date | date: 'MMM dd, YYYY'}}</a>
+          </div>
+          <div>
+            <button id="{{b.Id}}" type="button" (click)="ToggleMenuState(b); $event.stopPropagation()"
+              class="bg-gray-100 rounded-full flex items-center text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 focus:ring-indigo-500"
+              aria-expanded="true" aria-haspopup="true">
+              <ion-icon src="./../../../../assets/icon/svg/ellipsis-horizontal-outline.svg"></ion-icon>
+            </button>
+          </div>
+          <div *ngIf="menu === b.Id"
+            class="origin-top-right absolute right-0 mt-2 w-28 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none"
+            aria-orientation="vertical" attr.aria-labelledby="{{b.Id}}">
+
+            <ion-spinner *ngIf="(isLoading$ | async)" class="ml-2" name="crescent" type="indeterminate" color="dark">
+            </ion-spinner>
+            <div id="dropDownGA" *ngIf="!(isLoading$ | async)" class="py-1" role="none">
+              <!-- <div>
+                {{checkIn}}
+              </div> -->
+              <!-- Active: "bg-gray-100 text-gray-900", Not Active: "text-gray-700" -->
+              <button [disabled]="(checkIn === false) ||isBeforeCurrentDate" (click)="onChangeSelection(b, 0)"
+                class='text-gray-700 block px-2 py-2 text-sm dark:hover:bg-primary dark:hover:text-white w-full text-left disabled:text-gray-400 disabled:dark:hover:bg-white disabled:dark:hover:text-gray-400'
+                id="CheckInG">{{ 'General.check-in' | translate}}</button>
+              <button
+                class='text-gray-700 block px-2 py-2 text-sm dark:hover:bg-primary dark:hover:text-white w-full text-left disabled:text-gray-400 disabled:dark:hover:bg-white disabled:dark:hover:text-gray-400'
+                [disabled]="isBeforeCurrentDate || isCheckedIn" *ngIf="isGeneralAdmission"
+                (click)="onChangeSelection(b, 1)" id="EditG">{{ 'General.edit' | translate}}</button>
+              <button
+                class="{{!isBeforeCurrentDate ? 'text-gray-700 block px-2 py-2 text-sm dark:hover:bg-primary dark:hover:text-white w-full text-left'  : 'text-gray-400 block px-2 py-2 text-sm'}}"
+                [disabled]="isBeforeCurrentDate" (click)="onChangeSelection(b, 2)" id="CancelG">{{ 'General.cancel' |
+                translate}}</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-2 flex flex-col">
+          <span class="text-gray-600 font-normal text-sm">
+            {{b.floorName}}, {{b.buildingName}}
+          </span>
+        </div>
+        <div class="flex justify-between place-items-end">
+          <div></div>
+          <div class="flex items-center text-primary gap-x-2 justify-end">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827
+                        0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span class="text-xs font-normal self-center cursor-pointer"
+              (click)="navigateToMapfromBooking(b.startDateTime,b)">{{ 'General.view-map' | translate}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

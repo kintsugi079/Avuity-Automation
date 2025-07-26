@@ -1,0 +1,53 @@
+<p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
+  {{label}} {{required ? '*' : ''}}
+</p>
+<div [id]="triggerId" class="form-field flex w-full rounded-md items-center h-8 border-2 border-gray-300"
+  [class.default]="disabled" [class.border-primary]="isOpen" [class.ring-primary]="isOpen" (click)="presentPopover()">
+  <div class="trigger flex flex-row w-full items-center" [class.trigger-disabled]="disabled">
+    <span *ngIf="!selectionCount" class="trigger-text placeholder">
+      {{placeholder || label}}
+    </span>
+    <span *ngIf="selectionCount" class="trigger-text selection-text">
+      {{triggerText}}
+    </span>
+    <span *ngIf="showAdditionalText" class="additional-selection">
+      (+{{selectionCount - 1}} {{selectionCount === 2 ? 'other' : 'others'}})
+    </span>
+    <span class="flex-grow"></span>
+    <div class="mat-select-arrow-wrapper" [class.disabled]="disabled">
+      <div class="mat-select-arrow"></div>
+    </div>
+  </div>
+</div>
+
+<mat-hint *ngIf="required && !selectionCount">
+  <span class="field-hint">* Required</span>
+</mat-hint>
+
+<ion-popover class="popover" #popover [trigger]="triggerId" size="cover" [isOpen]="isOpen"
+  (didDismiss)="isOpen = false">
+  <ng-template>
+    <ion-content>
+      <ion-list *ngIf="count">
+        <ion-item *ngIf="showSelectAllOption">
+          <ion-checkbox color="primary" [checked]="isAllSelected" (ionChange)="selectAll($event)" (ionFocus)="onFocus()"
+            (ionBlur)="onBlur()" (click)="$event.stopPropagation()" slot="start">
+          </ion-checkbox>
+          <ion-label>{{selectAllText}}</ion-label>
+        </ion-item>
+        <ion-item [disabled]="isOptionDisabled(option)" #listItem *ngFor="let option of options">
+          <ion-checkbox color="primary" [value]="getValue(option)" (ionChange)="onChange($event)"
+            [checked]="isChecked(option)" (click)="$event.stopPropagation()" slot="start">
+          </ion-checkbox>
+          <ion-label class="option-text">{{getLabel(option)}}</ion-label>
+        </ion-item>
+      </ion-list>
+      <ion-item *ngIf="!count">
+        <ion-label>Nothing to select</ion-label>
+        <button mat-icon-button (click)="closePopover()">
+          <mat-icon style="color: #aaa;">close</mat-icon>
+        </button>
+      </ion-item>
+    </ion-content>
+  </ng-template>
+</ion-popover>

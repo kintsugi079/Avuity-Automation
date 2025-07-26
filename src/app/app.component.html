@@ -1,0 +1,159 @@
+<ion-app>
+  <mat-icon class="!w-0 !h-0 opacity-0">menu</mat-icon>
+  <ion-content *ngIf="isMobileDevice" id="main">
+    <ion-router-outlet></ion-router-outlet>
+  </ion-content>
+  <ion-split-pane *ngIf="!isMobileDevice" contentId="main" when="xs">
+    <ion-menu type="overlay" contentId="main" [disabled]="isMobileDevice || windowWidth < 800">
+      
+        <div class="bg-navbar-background h-full w-[280px] overflow-y-auto">
+        <div class="w-full">
+          <!-- HEADER BAR -->
+          <div id="fixedDiv"
+            class="fixed w-full h-[18.4rem] flex flex-col items-center justify-start content-center z-50 top-0 bg-[#0E172A]">
+            <div class="h-24 w-56 flex items-center gap-x-8 justify-between">
+              <div *ngIf="logo" class="h-7 w-30 flex items-center">
+                <a href="/#/home"><img [src]="logo" alt="Avuity" class="object-cover" /></a>
+              </div>
+              <div *ngIf="!logo" class="h-7 w-30 flex items-center">
+                <img src='../assets/logos/avuity-logo2.png' alt="Avuity" class="object-cover" />
+              </div>
+              <div class="flex gap-x-3 items-center">
+                <a [ngStyle]="{'margin-bottom': (alertCount != '0') ? '23px' : ''}" (click)="openAlerts($event)"
+                  id="profile-menu" class="cursor-pointer w-9">
+                  <ion-badge color="danger" class="-my-3 mx-2" *ngIf="alertCount != '0'">
+                    {{alertCount}}
+                  </ion-badge>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                  </svg>
+                </a>
+                <a id="popover-button" class="cursor-pointer w-9">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </a>
+                <ion-popover trigger="popover-button" [dismissOnSelect]="true" side="bottom">
+                  <ng-template>
+                    <ion-content>
+                      <ion-list>
+                        <ion-item [button]="true" [detail]="false" (click)="navigateToPage('/profile')"
+                          [href]="getLink('/profile')">
+                          <ion-icon src="./../assets/icon/svg/person-circle-outline.svg" class="pr-2"></ion-icon>
+                          Profile
+                        </ion-item>
+                        <ion-item [button]="true" [detail]="false" (click)="logout()">
+                          <ion-icon src="./../assets/icon/svg/log-out-outline.svg" class="pr-1"></ion-icon>
+                          Logout
+                        </ion-item>
+                        <ion-item [button]="true" [detail]="false" (click)="openContactSupport()">
+                          <ion-icon name="help-circle-outline" class="pr-1"></ion-icon>
+                          Contact Support
+                        </ion-item>
+                      </ion-list>
+                    </ion-content>
+                  </ng-template>
+                </ion-popover>
+              </div>
+            </div>
+
+            <div class="flex flex-col mt-8" *ngIf="firstName!=null">
+              <div class="flex justify-center">
+                <div *ngIf="picture==null"
+                  class="bg-gray-400 text-white text-4xl font-extralight rounded-full h-24 w-24 flex justify-center items-center">
+                  <span>{{firstName[0] + lastName[0] | uppercase}} </span>
+                </div>
+                <ion-avatar class="flex items-center justify-center w-24 h-24" slot="start" *ngIf="picture!=null">
+                  <img class="rounded-full h-full w-full self-center" [src]="baseUrl + picture" />
+                </ion-avatar>
+              </div>
+              <div class="flex justify-center mt-2 text-white font-semibold">
+                <span>{{firstName}} {{lastName}}</span>
+              </div>
+              <div class="flex justify-center text-gray-400 font-light">
+                <span>{{email}}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col mt-8">
+              <div class="flex justify-center text-white text-2xl" *ngIf="isCommandCenter">
+                Command Center
+              </div>
+            </div>
+
+          </div>
+          <!-- HEADER BAR -->
+
+          <!-- NAVIGATION AREA -->
+
+          <div id="nav-div" class="grid items-center mt-72">
+            <nav class="mt-5 flex-1 px-2 space-y-1">
+              <div class="flex flex-col justify-start" *ngFor="let p of menu.pages">
+                <a [href]="getPageLink(p)" *ngIf="!p.pages" (click)="$event.preventDefault();navigateToPage(p.url)"
+                  [ngClass]="p.selected ? 'bg-primary text-white':'text-gray-300 hover:bg-gray-700 hover:text-white'"
+                  class="flex gap-x-3 items-center px-2 py-2 text-sm font-medium rounded-md cursor-pointer">
+                  <div [innerHtml]="p.icon | domSanitizer"></div>
+                  <span>{{p.title}}</span>
+                </a>
+                <div *ngIf="p.pages">
+                  <mat-expansion-panel class="w-full">
+                    <mat-expansion-panel-header>
+                      <mat-panel-title>
+                        <div class="flex flex-row gap-x-3 px-2 items-center text-white">
+                          <div [innerHtml]="p.icon | domSanitizer"></div>
+                          <span class="text-white font-normal text-sm">{{p.title}}</span>
+                        </div>
+                      </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-panel-description class="flex-col contents px-2">
+                      <div class="block items-start justify-start" *ngFor="let subPages of p.pages">
+                        <a [href]="getPageLink(subPages)" *ngIf="!subPages.pages"
+                          (click)="$event.preventDefault();navigateToPage(subPages.url)"
+                          class="flex py-2 px-3 cursor-pointer"
+                          [ngClass]="subPages.selected ? 'bg-primary text-white':'text-gray-300 hover:bg-gray-700 hover:text-white'"
+                          class="flex gap-x-3 items-center px-2 py-2 text-sm font-medium rounded-md cursor-pointer">
+                          <span class="text-white font-normal text-sm">{{subPages.title}}</span>
+                        </a>
+                        <div *ngIf="subPages.pages">
+                          <mat-expansion-panel class="w-full">
+                            <mat-expansion-panel-header>
+                              <mat-panel-title>
+                                <div class="flex flex-row gap-x-3 px-2 items-center">
+                                  <span class="text-white font-normal text-sm">{{subPages.title}}</span>
+                                </div>
+                              </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <mat-panel-description class="flex-col contents px-2">
+                              <div class="block items-start justify-start" *ngFor="let sub of subPages.pages">
+                                <a [href]="getPageLink(sub)" (click)="$event.preventDefault();navigateToPage(sub.url)"
+                                  class="flex py-2 px-3 cursor-pointer"
+                                  [ngClass]="sub.selected ? 'bg-primary text-white':'text-gray-300 hover:bg-gray-700 hover:text-white'"
+                                  class="flex gap-x-3 items-center px-2 py-2 text-sm font-medium rounded-md cursor-pointer">
+                                  <span class="text-white font-normal text-sm">{{sub.title}}</span>
+                                </a>
+
+                              </div>
+                            </mat-panel-description>
+                          </mat-expansion-panel>
+                        </div>
+
+                      </div>
+                    </mat-panel-description>
+                  </mat-expansion-panel>
+                </div>
+              </div>
+            </nav>
+          </div>
+
+          <!-- NAVIGATION AREA -->
+        </div>
+      </div>
+   
+    </ion-menu>
+    <ion-router-outlet id="main"></ion-router-outlet>
+  </ion-split-pane>
+</ion-app>

@@ -1,0 +1,71 @@
+<h1 mat-dialog-title *ngIf="type == 'create'">Create Location</h1>
+<h1 mat-dialog-title *ngIf="type == 'edit'">Update Location: {{locationData.locationName}}</h1>
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content>
+  <form [hidden]="isLoading" [formGroup]="locationForm" class="flex flex-col w-full space-y-2">
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Location Name</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="locationName" id="titleField" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <ion-text color="danger" *ngIf="locationForm.controls.locationName.invalid  &&
+          (locationForm.controls.locationName.touched || locationForm.controls.locationName.dirty)">
+        <span class="text-xs">Location Name is Required</span>
+      </ion-text>
+    </div>
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Time Zone</p>
+      <mat-select formControlName="ZoneId" disableRipple
+        class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+        <mat-option *ngFor="let zone of timeZones " [value]="zone[0]">
+          {{zone[1]}}
+        </mat-option>
+      </mat-select>
+      <ion-text color="danger" *ngIf="locationForm.controls.ZoneId.invalid  &&
+          (locationForm.controls.ZoneId.touched || locationForm.controls.ZoneId.dirty)">
+        <span class="text-xs">Time Zone is Required</span>
+      </ion-text>
+    </div>
+    <div class="w-full">
+      <p class="text-gray-800 font-medium text-sm py-1">Location Space ID</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="locationSpaceId" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+    </div>
+    <div class="flex items-center w-full">
+      <p class="text-gray-800 font-medium text-sm py-1">Anonymize Booking Data</p>
+      <ion-toggle ion-toggle-text="yes;no" formControlName="anonymizeBookingData" class="ml-4"
+        [checked]="locationForm.controls.anonymizeBookingData.value == 1">
+      </ion-toggle>
+    </div>
+    <div class="w-full {{locationForm.controls.anonymizeBookingData.value ? '' : 'disabled'}}">
+      <p class="text-gray-800 font-medium text-sm py-1">Anonymize Data After</p>
+      <div class="relative rounded-md shadow-sm">
+        <input [attr.disabled]="isDisabled() ? '' : null" formControlName="anonymizeAfterDays" type="number"
+          placeholder="Enter anonymize data after (in days)"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm"
+          min="1">
+      </div>
+    </div>
+    <div class="w-full {{locationForm.controls.anonymizeBookingData.value ? '' : 'disabled'}}">
+      <p class="text-gray-800 font-medium text-sm py-1">Anonymized Retention Period</p>
+      <div class="relative rounded-md shadow-sm">
+        <input type="text" numberInput nonZero [attr.disabled]="isDisabled() ? '' : null"
+          formControlName="anonymizeRetentionDays" placeholder="Enter anonymized retention period (in days)"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-stroked-button color="basic" (click)="onCancel()" [disabled]="isLoading">
+    Cancel
+  </button>
+  <button mat-flat-button color="primary" [disabled]="locationForm.invalid || isLoading"
+    (click)="onCreateUpdateLocation()">
+    Save
+  </button>
+</mat-dialog-actions>

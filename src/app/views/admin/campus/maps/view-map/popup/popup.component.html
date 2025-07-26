@@ -1,0 +1,136 @@
+<div class="popup p-1 shadow-lg bg-gray-50 rounded-lg border border-[#e0e0e0]">
+  <div class="flex flex-row justify-between">
+    <div class="py-3 px-[10px] !cursor-move" [class.font-semibold]="hasDetail" cdkDrag
+      cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+      {{heading}}
+    </div>
+    <div class="flex flex-row flex-end">
+
+      <ng-container [ngSwitch]="ctx">
+
+        <ng-container *ngSwitchCase="Context.Area">
+          <ng-container *ngIf="headerValue">
+            <ng-container *ngTemplateOutlet="copyBtn; context: {text: 'Area Name'}"></ng-container>
+          </ng-container>
+          <button [disabled]="!canUpdateArea" mat-icon-button color="primary" (click)="editArea()"
+            matTooltip="{{canUpdateArea ? '' : 'Edit Area not allowed'}}" matTooltipPosition="above">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="Context.Gateway">
+          <ng-container *ngIf="headerValue">
+            <ng-container *ngTemplateOutlet="copyBtn; context: {text: 'GatewayId'}"></ng-container>
+          </ng-container>
+          <button [disabled]="!canManageGateway" mat-icon-button color="primary" [matMenuTriggerFor]="gatewayMenu"
+            matTooltip="{{canManageGateway ? '' : 'Manage Gateway not allowed'}}" matTooltipPosition="above">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="Context.Sensor">
+          <ng-container *ngIf="headerValue">
+            <ng-container *ngTemplateOutlet="copyBtn; context: {text: 'SensorId'}"></ng-container>
+          </ng-container>
+          <button [disabled]="!canManageSensor" mat-icon-button color="primary" [matMenuTriggerFor]="sensorMenu"
+            matTooltip="{{canManageSensor ? '' : 'Manage Sensor not allowed'}}" matTooltipPosition="above">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </ng-container>
+
+      </ng-container>
+
+      <button mat-icon-button color="primary" (click)="closePopover($event)">
+        <mat-icon>clear</mat-icon>
+      </button>
+    </div>
+  </div>
+  <ng-container *ngIf="hasDetail">
+    <ion-progress-bar [class.invisible]="!isLoading" type="indeterminate"></ion-progress-bar>
+    <mat-divider></mat-divider>
+
+    <ng-container *ngIf="ctx == Context.Sensor">
+      <div class="flex flex-row w-full items-center justify-between px-[10px]">
+        <span class="text-sm single-line">Sensor Image</span>
+        <button [disabled]="!canManageImage" mat-icon-button color="primary" (click)="showSensorImage()"
+          matTooltipPosition="above" matTooltip="{{canManageImage ? 'Show image' : 'View Sensor Image not allowed'}}">
+          <mat-icon>open_in_new</mat-icon>
+        </button>
+      </div>
+      <mat-divider></mat-divider>
+    </ng-container>
+
+    <table class="flex flex-col w-full">
+      <ng-container *ngFor="let a of detail.slice(1)">
+        <tr class="flex items-center justify-between p-2 px-[10px]">
+          <td class="text-sm single-line">{{a.label}}</td>
+          <td class="text-sm ml-2 text-right">
+            <ng-container *ngIf="!isLoading || a.value; else skeleton">
+              {{a.value}}
+            </ng-container>
+            <ng-template #skeleton>
+              <ion-skeleton-text [animated]="isLoading" class="min-w-[130px] h-[15px]"></ion-skeleton-text>
+            </ng-template>
+          </td>
+        </tr>
+        <mat-divider></mat-divider>
+      </ng-container>
+    </table>
+  </ng-container>
+</div>
+
+<ng-template #copyBtn let-text="text">
+  <button mat-icon-button color="primary" [cdkCopyToClipboard]="headerValue" (click)="onCopy(text)"
+    matTooltip="Copy {{text}} to clipboard" matTooltipPosition="above">
+    <mat-icon>content_copy</mat-icon>
+  </button>
+</ng-template>
+
+<mat-menu #sensorMenu="matMenu">
+
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="viewSensor()">
+    <mat-icon color="primary">visibility</mat-icon>
+    <span>View Sensor</span>
+  </button>
+  <mat-divider></mat-divider>
+
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="editSensor()">
+    <mat-icon color="primary">edit</mat-icon>
+    <span>Edit Sensor</span>
+  </button>
+  <mat-divider></mat-divider>
+
+  <button mat-menu-item (click)="showSensorLogs()">
+    <mat-icon color="primary">open_in_new</mat-icon>
+    <span>Sensor Logs</span>
+  </button>
+  <mat-divider></mat-divider>
+
+  <!-- <button [disabled]="!canManageImage" mat-menu-item (click)="showSensorImage()" 
+    matTooltip="{{canManageImage ? '' : 'View Sensor Image not allowed'}}" matTooltipPosition="left">
+    <mat-icon [class.disabled]="!canManageImage" color="primary">image</mat-icon>
+    <span>Sensor Image</span>
+  </button>
+  <mat-divider></mat-divider> -->
+
+</mat-menu>
+
+<mat-menu #gatewayMenu="matMenu">
+
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="viewGateway()">
+    <mat-icon color="primary">visibility</mat-icon>
+    <span>View Gateway</span>
+  </button>
+  <mat-divider></mat-divider>
+
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="editGateway()">
+    <mat-icon color="primary">edit</mat-icon>
+    <span>Edit Gateway</span>
+  </button>
+  <mat-divider></mat-divider>
+
+</mat-menu>

@@ -1,0 +1,75 @@
+.close-button {
+    float: right;
+    top: -12px;
+    right: -10px;
+}
+
+.content {
+    width: 100%;
+    height: calc(100% - 100px) !important;
+    overflow: auto;
+}
+
+.table-container {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-bottom: none;
+
+    .mat-table {
+        width: 100%;
+
+        .mat-column-label1 {
+            width: 200px;
+        }
+
+        .mat-column-value1 {
+            width: calc(100% - 200px);
+        }
+
+        td:nth-child(odd) {
+            color: #666;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .mat-row:nth-child(even) {
+            background-color: rgb(250, 250, 250);
+        }
+
+        .mat-cell {
+            padding-right: 10px;
+            &:not(:last-child) {
+                border-right: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            &:not(:nth-child(1)) {
+                padding: 10px;
+            }
+        }
+    }
+}
+
+.box {
+    width: 36px;
+    text-align: center;
+    padding: 4px 0;
+    margin: auto 0;
+    color: white;
+    font-size: 12px;
+}
+
+.green {
+    background-color: rgba(102, 189, 120, 1);
+}
+
+.red {
+    background-color: rgba(240, 80, 80, 1);
+}
+
+.color-box {
+    height: 24px;
+    width: 24px;
+    border: 1px solid #aaaaaa;
+    outline: 5px solid #e0e0e0aa;
+    clear: both;
+    border-radius: 4px;
+    margin: auto 0;
+}

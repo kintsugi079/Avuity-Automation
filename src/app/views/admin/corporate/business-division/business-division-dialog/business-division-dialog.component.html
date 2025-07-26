@@ -1,0 +1,20 @@
+<h1 mat-dialog-title>{{viewOnly?'':item.BusinessDivisionId?'Update':'Create'}} Business Division</h1>
+
+<mat-dialog-content>
+  <div class="flex flex-row space-x-2">
+    <div class="field">
+      <p class="text-gray-800 font-medium text-sm py-1">Division Name</p>
+      <p class="text-gray-500 font-medium text-sm py-1" *ngIf="viewOnly">{{item.divisionName}}</p>
+      <div *ngIf="!viewOnly" class="relative rounded-md shadow-sm">
+        <input  type="text" [(ngModel)]="item.divisionName"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary">
+      </div>
+    </div>
+  </div>  
+</mat-dialog-content>  
+
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button  color="basic" mat-dialog-close>{{viewOnly?'Ok':'Cancel'}}</button>
+  <button mat-flat-button *ngIf="!viewOnly" color="primary" [disabled]="!item.divisionName" class="text-white" cdkFocusInitial (click)="createUpdate()">Save</button>
+</mat-dialog-actions>

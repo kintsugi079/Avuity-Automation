@@ -1,0 +1,76 @@
+.field-row {
+    min-height: 84px;
+}
+
+.field {
+    width: 50%;
+}
+
+.field-full {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+
+.legends {
+    ion-label {
+        padding: 2px 6px;
+        text-align: center !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+}
+
+.action-icon {
+    color: #aaa;
+}
+
+.plan {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.table-container {
+    width: 100%;
+    margin: 0 auto 24px auto;
+    border: 1px solid #e0e0e0;
+    // border-bottom: none;
+    overflow: hidden;
+
+    .mat-table {
+        width: 100%;
+
+        .th-1 {
+            font-weight: normal;
+            font-size: 16px;
+        }
+
+        th {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        td {
+            white-space: nowrap;
+        }
+
+        .mat-cell,
+        .mat-header-cell {
+            padding-right: 8px;
+            &:not(:last-child) {
+                border-right: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            &:not(:nth-child(1)) {
+                padding: 0 8px;
+            }
+        }
+    }
+}
+
+.icon-button {
+    padding: 0 4px;
+    min-width: 44px;
+}
+
+.mat-menu-item .mat-icon {
+    margin-left: 8px;
+    margin-right: 0;
+}

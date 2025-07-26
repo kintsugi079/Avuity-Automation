@@ -1,0 +1,52 @@
+<ion-content>
+  <div class="p-1 shadow-lg bg-gray-50">
+    <div class="flex flex-row justify-between">
+      <div class="text-lg py-2 px-[10px] font-semibold">
+        {{sensor.layerName}}
+      </div>
+      <button mat-icon-button (click)="closePopover()">
+        <mat-icon class="icon">clear</mat-icon>
+      </button>
+    </div>
+    <mat-divider></mat-divider>
+
+    <table class="flex flex-col w-full message-table">
+      
+      <tr class="flex justify-between items-center px-[10px]">
+        <td class="text-xs">Time</td>
+        <td class="text-xs" style="margin-left: 100px;">Occupancy</td>
+        <td>
+          <button mat-icon-button (click)="showAllLog($event)" *ngIf="!isLoading && sensorMessages.length > 0">
+            <mat-icon class="icon">{{showAll?'visibility':'visibility_off'}}</mat-icon>
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="isLoading" class="flex justify-center items-center px-[10px]">
+        <td class="text-xs text-center w-1/3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full  h-5"></ion-skeleton-text>
+        </td>
+        <td class="text-xs text-center w-1/3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full  h-5"></ion-skeleton-text>
+        </td>
+        <td class="text-xs text-center w-1/3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full  h-5"></ion-skeleton-text>
+        </td>
+      </tr>
+      <tr *ngIf="!isLoading && sensorMessages.length === 0" class="flex justify-center items-center px-[10px]">
+        <td colspan="4" class="text-xs text-center">
+          No data available
+        </td>
+      </tr>
+      <tr *ngFor="let message of sensorMessages" class="flex justify-between items-center px-[10px]">
+        <td class="text-xs">{{message.ts}}</td>
+        <td class="text-xs">{{message.occupancy}}</td>
+        <td>
+          <button mat-icon-button (click)="showLog(message)">
+            <mat-icon class="icon">{{message.isVisible?'visibility':'visibility_off'}}</mat-icon>
+          </button>
+        </td>
+      </tr>
+     
+     </table>
+  </div>
+</ion-content>     

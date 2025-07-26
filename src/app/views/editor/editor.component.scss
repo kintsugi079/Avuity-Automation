@@ -1,0 +1,418 @@
+$tab-width: 34px;
+$text-color: #ffffff;
+$tab-selection-color: #34575a;
+$button-hover-background-color: #b7b7b768;
+
+:host {
+    display: flex;
+    flex-grow: 1;
+
+    display: -webkit-flex;
+    -webkit-flex-grow: 1;
+
+    user-select: none;
+}
+
+.rotate-90-deg {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+}
+
+.rotate-270-deg {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+.toolbar {
+    padding: 0;
+    color: var(--primary);
+    background-color: #f6f6f6;
+    font-size: 12.5px;
+}
+
+.toolbar input {
+    width: 40px;
+    color: var(--primary);
+    text-align: center;
+}
+
+.layout-container {
+    position: relative;
+    place-content: center;
+    place-items: center;
+    overflow: auto;
+}
+
+.container {
+    position: absolute;
+    outline: 1px dashed #7f97a8;
+    padding: 3px;
+    overflow: hidden;
+    width: 1027px; // 1024+2 TODO: use dynamic style
+    height: 771px; //  768+2 TODO: use dynamic style
+}
+
+.left-viewer,
+.right-viewer {
+    background-color: #f6f6f6;
+}
+
+.left-viewer {
+    border-right: 1px solid #ececec;
+}
+
+.right-viewer {
+    border-left: 1px solid #ececec;
+}
+
+.left-viewer .tabs,
+.right-viewer .tabs {
+    width: $tab-width;
+    height: 100%;
+    border: 1px solid var(--primary);
+    background-color: var(--primary);
+    color: $text-color;
+    position: fixed;
+    z-index: 999;
+}
+
+.right-viewer .tabs {
+    right: 0;
+}
+
+.left-viewer .tabs span,
+.right-viewer .tabs span {
+    line-height: 24px;
+    padding: 15px 5px 10px 5px;
+    position: relative;
+    cursor: pointer;
+}
+
+.left-viewer .tabs span.selected,
+.right-viewer .tabs span.selected {
+    background-color: $tab-selection-color;
+    box-sizing: content-box;
+}
+
+.left-viewer .tabs span.selected:after,
+.right-viewer .tabs span.selected:after {
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    content: "";
+    width: 0;
+    height: 0;
+    left: 0;
+    right: 0;
+    position: absolute;
+}
+
+.rotate-90-deg.selected:after {
+    border-bottom: 8px solid $tab-selection-color;
+    top: -8px;
+}
+
+.rotate-270-deg.selected:after {
+    border-top: 8px solid $tab-selection-color;
+    bottom: -8px;
+}
+
+.action-bar {
+    background-color: transparent;
+}
+
+.toolbar-select {
+    margin-left: 12px;
+}
+
+.resize__left,
+.resize__right {
+    cursor: e-resize;
+    z-index: 3;
+    width: 27px; // Width of the resize bar
+
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+
+    &:hover {
+        .resize-line {
+            background-color: #6292f9;
+        }
+    }
+}
+
+.resize__right {
+    right: -15px; // 15px to take the explorer right border to center of resize bar
+}
+
+.resize__left {
+    left: -15px; // 15px to take the property left border to center of resize bar
+}
+
+.resize-line {
+    width: 3px; // Thickness of the visible resize line
+    height: 100%;
+    margin-left: 12px;
+}
+
+.resize-padding {
+    width: 24px; // 24px padding to the resize line, can be used to mouse drag / click
+    height: 100%;
+    cursor: e-resize;
+    margin-left: -12px; // 50% (12px) of padding is placed on both left and right side of resize line
+}
+
+.left-viewer-content,
+.right-viewer-content {
+    position: relative;
+}
+
+.left-viewer-content {
+    margin-left: $tab-width;
+}
+
+.right-viewer-content {
+    margin-right: $tab-width;
+}
+
+.layout-bar {
+    height: fit-content;
+    position: relative;
+}
+
+.toolbar-button {
+    height: initial;
+    border-radius: unset;
+}
+
+.toolbar-button-expand {
+    height: 100%;
+    width: 55px;
+    padding: 0 1px;
+}
+
+.toolbar-button:hover,
+.toolbar-button:hover:enabled {
+    background-color: $button-hover-background-color;
+}
+
+.toolbar-expander:hover {
+    background-color: $button-hover-background-color;
+}
+
+.toolbar-button-content-div-expand {
+    line-height: normal;
+    white-space: normal;
+    font-size: 11.5px;
+    height: 75px;
+}
+
+.toolbar-button-image {
+    margin-bottom: 3px;
+    margin-top: 5px;
+}
+
+.toolbar-button-image-expand {
+    transform: scale(1.15);
+    margin-top: 8px;
+}
+
+.toolbar-button-label {
+    display: none;
+}
+
+.toolbar-button-label-expand {
+    display: unset;
+    margin-top: 5px;
+}
+
+.toolbar-expander {
+    align-self: flex-end;
+    justify-self: flex-end;
+
+    -webkit-align-self: flex-end;
+    -webkit-justify-self: flex-end;
+
+    border-radius: unset;
+    height: 100%;
+    width: 35px;
+}
+
+.toolbar-expander-image {
+    margin-top: 6px;
+    transform: rotate(90deg);
+    transition-duration: 0.3s;
+}
+
+.toolbar-expander-image-expand {
+    transform: rotate(-90deg);
+}
+
+.more-menu-button {
+    font-weight: bolder;
+    font-size: 16px;
+    margin: 0;
+    width: 32px !important;
+    height: 100%;
+    height: auto !important;
+}
+
+.menu-item-button {
+    margin-left: 0;
+}
+
+.menu-item-image {
+    transform: scale(1.1);
+    margin-top: 0;
+}
+
+.toolbar-action-menu {
+    overflow: hidden;
+    width: 100%;
+}
+
+.layout-nav {
+    display: flex;
+    margin-bottom: 21px; // 21px distance from layout nav to its next element
+}
+
+.rotate-layout-nav {
+    transform: rotate(270deg);
+    white-space: nowrap;
+}
+
+.screen-select {
+    width: 150px;
+}
+
+.screen-size {
+    width: 145px;
+}
+
+.screen-disabled {
+    width: 161px; // 145px (screen-size) + 16px (icon width) = 161px
+}
+
+.screen-size input:invalid,
+.scale-input:invalid {
+    outline: none;
+    border: 2px solid var(--ion-color-warning) !important;
+    border-radius: 3px;
+}
+
+.screen-size input:focus,
+.scale-input:focus {
+    outline: none;
+    border: 2px solid var(--ion-color-primary);
+    border-radius: 3px;
+}
+
+.lock-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    margin-left: 6px;
+    opacity: 0.6;
+    color: var(--ion-color-secondary);
+}
+
+.version {
+    color: $text-color;
+    cursor: initial !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 72px; // 72px distance from version to bottom
+}
+
+.scale-input {
+    margin-left: 6px;
+    padding-right: 12px !important; // 12px for the right padding to avoid overlapping with '%' symbol
+}
+
+.scale-unit {
+    margin-left: -16px; // -16px for the negative margin to accomodate the '%' in the scale input box
+}
+
+.adjust-scale {
+    margin: 0 18px;
+}
+
+.panel {
+    width: inherit;
+}
+
+.error {
+    margin: 48px auto 0 auto;
+    width: 60%;
+}
+
+.side-button-container {
+    margin-top: 4px;
+    margin-bottom: 12px;
+    outline: none;
+}
+
+.side-button-container a {
+    outline: none;
+}
+
+.bar-button {
+    outline: none;
+    color: $text-color;
+    width: $tab-width;
+}
+
+.side-nav-container {
+    display: flex;
+    flex-grow: 1;
+
+    display: -webkit-flex;
+    -webkit-flex-grow: 1;
+}
+
+.side-nav {
+    width: 500px;
+    background-color: #f6f6f6;
+}
+
+.left-viewer-content:hover {
+    .panel-resize {
+        visibility: visible;
+    }
+}
+
+.right-viewer-content:hover {
+    .panel-resize {
+        visibility: visible;
+    }
+}
+
+.panel-resize {
+    display: flex;
+    width: 30px;
+    height: 30px;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 20%; // The resize button is 20% padded from top
+    margin-left: -1px;
+    background-color: #fff;
+
+    mat-icon {
+        color: #2684ff;
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    &:hover {
+        background-color: #2684ff;
+
+        mat-icon {
+            color: #fff;
+        }
+    }
+}
+
+.panel-animation {
+    transition: width 0.25s ease-out;
+}

@@ -1,0 +1,94 @@
+<ion-content>
+  <div class="content">
+    <mat-card>
+      <mat-card-header [ngStyle]="headerStyle">
+        <mat-card-title>
+          <ion-skeleton-text class="w-full" *ngIf="!building" [animated]="!building"></ion-skeleton-text>
+          <ng-container *ngIf="building">
+            <span>{{building}}</span>
+            <mat-icon class="mx-1">chevron_right</mat-icon>
+            <span>{{floor}}</span>
+          </ng-container>
+        </mat-card-title>
+        <mat-card-subtitle [ngStyle]="fontStyle">
+          <ion-skeleton-text *ngIf="isLoading" class="skeleton" [animated]="isLoading"></ion-skeleton-text>
+          <span [class.invisible]="isLoading">Current Occupancy:&nbsp;{{bll.currentOccupancy}}</span>
+        </mat-card-subtitle>
+      </mat-card-header>
+      <div class="h-[3px]">
+        <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+      </div>
+      <mat-card-content class="pt-4" [class.invisible]="!bll.loadMap">
+        <div class="w-full occupancy-map" id="map-container">
+          <div class="w-full h-full" id="gym-occupancy-map"></div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="card">
+      <mat-card-header [ngStyle]="headerStyle">
+        <mat-card-title>
+          <span>Popular Times</span>
+          <button class="day-button" mat-stroked-button [matMenuTriggerFor]="dayMenu">
+            <span>{{bll.weekday}}</span>
+            <mat-icon>expand_more</mat-icon>
+          </button>
+        </mat-card-title>
+        <ng-container *ngIf="!isSmallScreen">
+          <ng-container *ngTemplateOutlet="navigateDay"></ng-container>
+        </ng-container>
+      </mat-card-header>
+      <div class="h-[3px]">
+        <ion-progress-bar *ngIf="bll.isLoadingPoularTimes" type="indeterminate"></ion-progress-bar>
+      </div>
+      <mat-card-content>
+        <div class="flex flex-col flex-grow">
+          <ng-container *ngIf="isSmallScreen">
+            <ng-container *ngTemplateOutlet="navigateDay"></ng-container>
+          </ng-container>
+          <bar-chart [class.-mt-8]="isSmallScreen" [canvas]="'popular-times'" [title]="'Popular Times'"
+            [data]="bll.popularTimes" [style]="timesChartStyle">
+          </bar-chart>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="card">
+      <mat-card-header [ngStyle]="headerStyle">
+        <mat-card-title>
+          <span>Daily Avg. People&nbsp;</span>
+          <span class="font-medium">(Last two months)</span>
+        </mat-card-title>
+      </mat-card-header>
+      <div class="h-[3px]">
+        <ion-progress-bar *ngIf="bll.isLoadingAvgPeople" type="indeterminate"></ion-progress-bar>
+      </div>
+      <mat-card-content>
+        <calendar-heatmap [data]="bll.calendar"></calendar-heatmap>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</ion-content>
+
+<ng-template #navigateDay>
+  <div class="flex w-full px-2 z-10" [ngStyle]="fontStyle">
+    <span *ngIf="!isSmallScreen" class="flex-grow"></span>
+    <button [disabled]="bll.isLoadingPoularTimes" mat-icon-button (click)="bll.onPreviousDay()"
+      matTooltip="Previous day">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <span *ngIf="isSmallScreen" class="flex-grow"></span>
+    <button [disabled]="bll.isLoadingPoularTimes" mat-icon-button (click)="bll.onNextDay()" matTooltip="Next day">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+</ng-template>
+
+<mat-menu #dayMenu="matMenu">
+  <ng-container *ngFor="let day of bll.days; last as last">
+    <button mat-menu-item (click)="bll.onDaySelection(day)" [class.selected]="bll.isDaySelected(day)">
+      {{day.label}}
+    </button>
+    <mat-divider *ngIf="!last"></mat-divider>
+  </ng-container>
+</mat-menu>

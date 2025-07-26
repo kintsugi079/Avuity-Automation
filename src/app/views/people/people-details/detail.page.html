@@ -1,0 +1,243 @@
+<ion-header>
+  <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
+    <label class="text-gray-700 font-semibold pt-1">{{'General.profile'|translate}}</label>
+    <button (click)="closeModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</ion-header>
+<ion-content>
+  <div *ngIf="!(isLoading$ | async)" class="flex flex-col items-center justify-center h-72">
+
+    <div class="flex w-20 h-20 items-center">
+      <ion-avatar class="initials-avatar" *ngIf="bll.peopleDetail?.picture !== null">
+        <img class="w-16 h-16" [src]="baseUrl + bll.peopleDetail?.picture" />
+      </ion-avatar>
+      <ion-avatar
+        *ngIf="bll.peopleDetail?.picture === null && bll.peopleDetail?.firstName && bll.peopleDetail?.lastName">
+        <div style="background-color: lightgrey;" class="initials-avatar">
+          {{ (bll.peopleDetail?.firstName[0] + bll.peopleDetail?.lastName[0]) | uppercase }}
+        </div>
+      </ion-avatar>
+    </div>
+    <label class="text-gray-700 font-medium text-lg my-2">{{bll.peopleDetail?.firstName}}
+      {{bll.peopleDetail?.lastName}}
+    </label>
+    <div class="flex gap-1 mb-1 flex-row justify-center flex-wrap">
+      <div class="flex flex-row justify-center items-center gap-1">
+        <ion-select (ionChange)="bll.followRequest('remove', UserId)"
+          *ngIf="!bll.peopleDetail?.followStatus?.includes('request_received') && bll.peopleDetail?.followStatus?.includes('follower')"
+          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover"
+          placeholder='Follower'>
+          <ion-select-option>{{'Community.people.buttons.remove-follower'|translate}}</ion-select-option>
+        </ion-select>
+        <ion-select (ionChange)="bll.followRequest('stop', UserId)"
+          *ngIf="bll.peopleDetail?.followStatus?.includes('following')"
+          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover"
+          placeholder='Following'>
+          <ion-select-option>{{'Community.people.buttons.stop-following'|translate}}</ion-select-option>
+        </ion-select>
+      </div>
+      <ion-note type="text" name="fname" id="fname"
+        class="bg-[#ededed] w-36 h-7 rounded-md border-gray-300 shadow-sm font-normal text-gray-400 flex items-center justify-center"
+        *ngIf="bll.peopleDetail?.followStatus?.includes('request_sent')">
+        {{'Community.people.buttons.request-sent'|translate}}
+      </ion-note>
+      <button class="w-32 h-7 flex justify-center items-center bg-primary text-white rounded-md"
+        (click)="bll.followRequest('send', UserId)"
+        *ngIf="bll.peopleDetail?.followStatus?.includes('follower') && !(bll.peopleDetail?.followStatus?.includes('following') || bll.peopleDetail?.followStatus?.includes('request_sent'))"><span
+          class="text-white text-base font-medium">{{'Community.people.buttons.follow-back'|translate}}</span>
+      </button>
+      <button class="w-32 h-7 flex justify-center items-center bg-primary text-white rounded-md"
+        (click)="bll.followRequest('send', UserId)"
+        *ngIf="bll.peopleDetail?.followStatus === null || bll.peopleDetail?.followStatus?.length === 0"
+        size="small"><span class="text-white text-base font-medium">{{'Community.people.buttons.follow'|translate}}</span>
+      </button>
+      <div *ngIf="bll.peopleDetail?.followStatus?.includes('request_received')"
+        class="flex flex-row justify-start items-center mt-1">
+        <ion-label class="flex text-gray-800 text-xs font-normal">
+          {{bll.peopleDetail?.firstName}} {{'Home.notifications.messages.follow-request'|translate}}
+        </ion-label>
+        <div class="px-1 flex justify-center space-x-1">
+          <button (click)="bll.followRequest('accept', UserId)"
+            class="bg-primary text-white rounded-lg text-sm px-2 py-1">
+            <span>
+              {{'Community.people.detail-popup.buttons.accept'|translate}}
+            </span>
+          </button>
+          <button (click)="bll.followRequest('reject', UserId)" class="bg-[#f4f5f8] rounded-lg text-sm px-2 py-1">
+            <span>
+              {{'Community.people.detail-popup.buttons.reject'|translate}}
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <ion-segment class="custom-segment w-fit mt-2" [(ngModel)]="selectedVal" (ionChange)="segmentChanged ($event)">
+      <ion-segment-button *ngIf="bll.peopleDetail?.followStatus?.includes('following') else showLabel" value="profile">
+        <ion-label>{{'General.profile'|translate}}</ion-label>
+      </ion-segment-button>
+      <ng-template #showLabel>
+        <label class="w-16 text-center items-center pl-3 h-7 flex text-sm rounded-sm font-medium"
+          (click)="$event.stopPropagation();">
+          {{'General.profile'|translate}}
+        </label>
+      </ng-template>
+      <ion-segment-button value="calendar" *ngIf="bll.peopleDetail?.followStatus?.includes('following')">
+        <ion-label>{{'Community.people.detail-popup.view.calendar'|translate}}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+  <!-- LOADER CONTENT -->
+
+  <div class="p-4" *ngIf="(isLoading$ | async)">
+    <div class="flex justify-center gap-x-2">
+      <ion-spinner name="crescent" type="indeterminate" color="primary"></ion-spinner>
+      <span class="text-base text-gray-800">{{'General.fetching-records'|translate}}</span>
+    </div>
+    <div *ngFor="let l of [1,2,3,4,5]" class="bg-white shadow-sm rounded-xl p-4 mt-4">
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+      <ion-skeleton-text animated></ion-skeleton-text>
+    </div>
+  </div>
+
+  <!-- LOADER CONTENT -->
+  <div *ngIf="!(isLoading$ | async)" class="flex flex-col w-full h-full px-5 mt-4 border-t border-gray-200">
+    <div *ngIf="selectedVal === 'profile'">
+      <div>
+        <label for="Name" class="block text-sm font-medium text-gray-700 my-2">{{'General.first-name'|translate}}</label>
+        <div class="mt-1">
+          <ion-note type="text" name="fname" id="fname"
+            class="block w-full h-9 rounded-md border-gray-300 shadow-sm  sm:text-sm text-xs">
+            {{bll.peopleDetail?.firstName}}
+          </ion-note>
+        </div>
+      </div>
+      <div>
+        <label for="Name" class="block text-sm font-medium text-gray-700 my-2">{{'General.last-name'|translate}}</label>
+        <div class="mt-1">
+          <ion-note type="text" name="fname" id="fname"
+            class="block w-full h-9 rounded-md border-gray-300 shadow-sm  sm:text-sm text-xs">
+            {{bll.peopleDetail?.lastName}}
+          </ion-note>
+        </div>
+      </div>
+      <div>
+        <label for="Email" class="block text-sm font-medium text-gray-700 my-2">{{'General.email'|translate}}</label>
+        <div class="mt-1">
+          <ion-note type="Email" name="email" id="email"
+            class="block w-full h-9 rounded-md border-gray-300 shadow-sm  sm:text-sm text-xs">
+            {{bll.peopleDetail?.email}}
+          </ion-note>
+        </div>
+      </div>
+      <div>
+        <label for="Name" class="block text-sm font-medium text-gray-700 my-2">{{'General.department'|translate}}</label>
+        <div class="mt-1">
+          <ion-note type="text" name="fname" id="fname"
+            class="block w-full h-9 rounded-md border-gray-300 shadow-sm  sm:text-sm text-xs">
+            {{bll.peopleDetail?.department}}
+          </ion-note>
+        </div>
+      </div>
+      <div>
+        <label for="Name" class="block text-sm font-medium text-gray-700 my-2">{{'General.location'|translate}}</label>
+        <div class="mt-1">
+          <ion-note type="text" name="fname" id="fname"
+            class="block w-full h-9 rounded-md border-gray-300 shadow-sm  sm:text-sm text-xs">
+            {{bll.peopleDetail?.location}}
+          </ion-note>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="selectedVal === 'calendar'">
+      <full-calendar
+        [options]="bll.calendarOptions"
+        (dateClick)="bll.onDateClick($event)"
+        (select)="bll.onSelect($event)"
+        (datesSet)="bll.onDatesSet($event)">
+      </full-calendar>
+      <div *ngIf="!(bll.bookingsNotFound)">
+        <div *ngFor="let cb of bll.bookings">
+          <div *ngIf="!(isLoading$ | async)"
+            class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
+            <div *ngIf="(cb.AreaId === null)">
+              <span class="text-gray-700 font-normal text-sm">{{'General.general-admission'|translate}}</span>
+            </div>
+            <div class="flex justify-between">
+              <div class="mt-2 flex items-center gap-x-1">
+                <div class="ml-1 flex items-center">
+                  <ion-avatar
+                    style="background-color: lightgrey; display: flex; align-items: center; justify-content: center; align-self: baseline; margin-top: 11px"
+                    class="initials-avatar" slot="start" *ngIf="cb.picture == null">
+                    {{ cb.firstName[0] + cb.lastName[0] | uppercase }}
+                  </ion-avatar>
+                  <ion-avatar style=" display: flex; align-self: baseline; margin-top: 11px" slot="start"
+                    *ngIf="cb.picture != null">
+                    <img [src]="baseUrl + cb.picture" />
+                  </ion-avatar>
+                </div>
+                <a class="text-sm font-semibold text-black mt-2 ml-1">{{cb.username}}</a>
+              </div>
+              <div></div>
+            </div>
+            <div class="flex justify-between place-items-end">
+              <div class="mt-2 gap-x-2 flex">
+                <ion-chip *ngIf="cb.AreaId !== null"
+                  class="bg-primary-background-light rounded-md flex items-center space-x-2">
+                  <div class="primary-svg">
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M13.4167 2.91667C13.5714 2.91667 13.7197 2.85521 13.8291 2.74581C13.9385 2.63642 14 2.48804 14 2.33333V0.583333C14 0.428624 13.9385 0.280251 13.8291 0.170854C13.7197 0.0614582 13.5714 0 13.4167 0L11.6667 0C11.512 0 11.3636 0.0614582 11.2542 0.170854C11.1448 0.280251 11.0833 0.428624 11.0833 0.583333V1.16667H8.45833V0.583333C8.45833 0.428624 8.39687 0.280251 8.28748 0.170854C8.17808 0.0614582 8.02971 0 7.875 0L6.125 0C5.97029 0 5.82192 0.0614582 5.71252 0.170854C5.60312 0.280251 5.54167 0.428624 5.54167 0.583333V1.16667H2.91667V0.583333C2.91667 0.428624 2.85521 0.280251 2.74581 0.170854C2.63642 0.0614582 2.48804 0 2.33333 0L0.583333 0C0.428624 0 0.280251 0.0614582 0.170854 0.170854C0.0614582 0.280251 0 0.428624 0 0.583333L0 2.33333C0 2.48804 0.0614582 2.63642 0.170854 2.74581C0.280251 2.85521 0.428624 2.91667 0.583333 2.91667H1.16667V5.54167H0.583333C0.428624 5.54167 0.280251 5.60312 0.170854 5.71252C0.0614582 5.82192 0 5.97029 0 6.125L0 7.875C0 8.02971 0.0614582 8.17808 0.170854 8.28748C0.280251 8.39687 0.428624 8.45833 0.583333 8.45833H1.16667V11.0833H0.583333C0.428624 11.0833 0.280251 11.1448 0.170854 11.2542C0.0614582 11.3636 0 11.512 0 11.6667L0 13.4167C0 13.5714 0.0614582 13.7197 0.170854 13.8291C0.280251 13.9385 0.428624 14 0.583333 14H2.33333C2.48804 14 2.63642 13.9385 2.74581 13.8291C2.85521 13.7197 2.91667 13.5714 2.91667 13.4167V12.8333H5.54167V13.4167C5.54167 13.5714 5.60312 13.7197 5.71252 13.8291C5.82192 13.9385 5.97029 14 6.125 14H7.875C8.02971 14 8.17808 13.9385 8.28748 13.8291C8.39687 13.7197 8.45833 13.5714 8.45833 13.4167V12.8333H11.0833V13.4167C11.0833 13.5714 11.1448 13.7197 11.2542 13.8291C11.3636 13.9385 11.512 14 11.6667 14H13.4167C13.5714 14 13.7197 13.9385 13.8291 13.8291C13.9385 13.7197 14 13.5714 14 13.4167V11.6667C14 11.512 13.9385 11.3636 13.8291 11.2542C13.7197 11.1448 13.5714 11.0833 13.4167 11.0833H12.8333V8.45833H13.4167C13.5714 8.45833 13.7197 8.39687 13.8291 8.28748C13.9385 8.17808 14 8.02971 14 7.875V6.125C14 5.97029 13.9385 5.82192 13.8291 5.71252C13.7197 5.60312 13.5714 5.54167 13.4167 5.54167H12.8333V2.91667H13.4167ZM6.125 0.583333H7.875V2.33333H6.125V0.583333ZM0.583333 2.33333V0.583333H2.33333V2.33333H0.583333ZM0.583333 7.875V6.125H2.33333V7.875H0.583333ZM2.33333 13.4167H0.583333V11.6667H2.33333V13.4167ZM7.875 13.4167H6.125V11.6667H7.875V13.4167ZM11.0833 11.6667V12.25H8.45833V11.6667C8.45833 11.512 8.39687 11.3636 8.28748 11.2542C8.17808 11.1448 8.02971 11.0833 7.875 11.0833H6.125C5.97029 11.0833 5.82192 11.1448 5.71252 11.2542C5.60312 11.3636 5.54167 11.512 5.54167 11.6667V12.25H2.91667V11.6667C2.91667 11.512 2.85521 11.3636 2.74581 11.2542C2.63642 11.1448 2.48804 11.0833 2.33333 11.0833H1.75V8.45833H2.33333C2.48804 8.45833 2.63642 8.39687 2.74581 8.28748C2.85521 8.17808 2.91667 8.02971 2.91667 7.875V6.125C2.91667 5.97029 2.85521 5.82192 2.74581 5.71252C2.63642 5.60312 2.48804 5.54167 2.33333 5.54167H1.75V2.91667H2.33333C2.48804 2.91667 2.63642 2.85521 2.74581 2.74581C2.85521 2.63642 2.91667 2.48804 2.91667 2.33333V1.75H5.54167V2.33333C5.54167 2.48804 5.60312 2.63642 5.71252 2.74581C5.82192 2.85521 5.97029 2.91667 6.125 2.91667H7.875C8.02971 2.91667 8.17808 2.85521 8.28748 2.74581C8.39687 2.63642 8.45833 2.48804 8.45833 2.33333V1.75H11.0833V2.33333C11.0833 2.48804 11.1448 2.63642 11.2542 2.74581C11.3636 2.85521 11.512 2.91667 11.6667 2.91667H12.25V5.54167H11.6667C11.512 5.54167 11.3636 5.60312 11.2542 5.71252C11.1448 5.82192 11.0833 5.97029 11.0833 6.125V7.875C11.0833 8.02971 11.1448 8.17808 11.2542 8.28748C11.3636 8.39687 11.512 8.45833 11.6667 8.45833H12.25V11.0833H11.6667C11.512 11.0833 11.3636 11.1448 11.2542 11.2542C11.1448 11.3636 11.0833 11.512 11.0833 11.6667ZM13.4167 11.6667V13.4167H11.6667V11.6667H13.4167ZM13.4167 6.125V7.875H11.6667V6.125H13.4167ZM11.6667 2.33333V0.583333H13.4167V2.33333H11.6667Z"
+                        fill="white" />
+                    </svg>
+                  </div>
+                  <ion-label class="text-primary">{{cb.areaName}}</ion-label>
+                </ion-chip>
+
+                <ion-chip *ngIf="cb.buildingName" class="bg-primary-background-light rounded-md">
+                  <ion-icon class="text-primary" src="./../../../../assets/icon/svg/business-outline.svg"></ion-icon>
+                  <ion-label class="text-primary">{{cb.buildingName}}</ion-label>
+                </ion-chip>
+                <ion-chip class="bg-primary-background-light rounded-md">
+                  <ion-icon class="text-primary" src="./../../../../assets/icon/svg/layers-outline.svg"></ion-icon>
+                  <ion-label class="text-primary">{{cb.floorName}}</ion-label>
+                </ion-chip>
+              </div>
+            </div>
+            <div class="flex justify-between items-center">
+              <div *ngIf="cb.AreaId === null"></div>
+              <div *ngIf="cb.AreaId !== null" class="flex flex-row items-center justify-start ml-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12
+                            8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-gray-800 font-light text-sm m-2">
+                  {{cb.StartTimeTz | date: 'hh:mm a'}} - {{cb.EndTimeTz | date: 'hh:mm a'}}
+                </span>
+              </div>
+              <button size="small" (click)="navigateToMap(cb)"
+                class="text-sm font-normal text-white bg-primary rounded-md px-2 py-1">{{'General.reserve-slot'|translate}}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center justify-center flex-row p-5"
+      *ngIf="(bll.bookingsNotFound && selectedVal === 'calendar')">
+      <ion-icon class="text-gray-500 font-semibold" size="large" src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+      <div class="ml-5">
+        <ion-label class="text-gray-500 font-medium text-lg">
+          {{'Community.people.detail-popup.messages.no-bookings-found'|translate}}
+        </ion-label>
+      </div>
+    </div>
+  </div>
+</ion-content>

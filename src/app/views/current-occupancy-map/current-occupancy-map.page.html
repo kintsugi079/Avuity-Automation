@@ -1,0 +1,79 @@
+<mat-progress-bar *ngIf="bll.busy" mode="indeterminate" class="fixed"></mat-progress-bar>
+
+<div class="h-full" [style.--font-color]="wayFinderConfig?.fontColor" style="background: {{wayFinderConfig?.bgColor}};">
+  <!-- Search and Filter Section -->
+  <div class="search-section h-full">
+    <div class="grid grid-cols-12 h-full">
+      <div class="col-span-12 md:col-span-3" style="z-index: 100;">
+        <div class="leftcorner" *ngIf="mapConfig">
+          <div class="floor-title">FLOOR</div>
+          <div class="floor-label">{{mapConfig.floorName}}</div>
+          <div class="location-label">{{mapConfig.buildingName}}</div>
+        </div>
+
+        <mat-form-field appearance="outline" class="w-full map-form-field mb-2" *ngIf="wayFinderConfig?.showResRooms=='1'">
+          <mat-label>Reservable Rooms</mat-label>
+          <input matInput (focus)="openSearchSelect($event)" [(ngModel)]="bll.filter.area">
+          <mat-icon matSuffix *ngIf="!bll.filter.area">search</mat-icon>
+          <mat-icon matSuffix *ngIf="bll.filter.area" (click)="bll.clearInput($event, 'area')">clear</mat-icon>
+        </mat-form-field>
+
+        <div class="mb-2" *ngIf="wayFinderConfig?.showCapacity=='1'">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Capacity</mat-label>
+            <mat-select [(ngModel)]="bll.filter.capacity" (selectionChange)="bll.applyFilters()" disableOptionCentering>
+              <mat-option value="1-2">1-2</mat-option>
+              <mat-option value="3-4">3-4</mat-option>
+              <mat-option value="5-8">5-8</mat-option>
+              <mat-option value="9-15">9-15</mat-option>
+              <mat-option value="16+">16+</mat-option>
+            </mat-select>
+            <div matSuffix>
+              <mat-icon *ngIf="bll.filter.capacity" (click)="bll.clearInput($event, 'capacity')">clear</mat-icon>
+            </div>
+          </mat-form-field>
+        </div>
+
+        <div class="mb-3" *ngIf="wayFinderConfig?.showAmenities=='1'">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Amenities</mat-label>
+            <mat-select class="select-multiple" (selectionChange)="bll.applyFilters()" [(ngModel)]="bll.filter.amenities" disableOptionCentering multiple>
+              <mat-option *ngFor="let amenity of uniqueAmenities" [value]="amenity.value">
+                {{amenity.name}}
+              </mat-option>
+            </mat-select>
+            <div matSuffix>
+              <mat-icon *ngIf="bll.filter.amenities && bll.filter.amenities.length>0" (click)="bll.clearInput($event, 'amenities')">clear</mat-icon>
+            </div>
+          </mat-form-field>
+        </div>
+
+        <div class="mb-2" *ngIf="wayFinderConfig?.showAreaTypes=='1'">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Area Type</mat-label>
+            <mat-select [(ngModel)]="bll.filter.areaType" (selectionChange)="bll.applyFilters()"
+              placeholder="Select Area Type" disableOptionCentering>
+              <mat-option *ngFor="let areaType of uniqueAreaTypes" [value]="areaType">
+                {{areaType.name}}
+              </mat-option>
+            </mat-select>
+            <div matSuffix>
+              <mat-icon *ngIf="bll.filter.areaType" (click)="bll.clearInput($event, 'areaType')">clear</mat-icon>
+            </div>
+          </mat-form-field>
+
+        </div>
+
+        <div class="footer-with-logo text-center" *ngIf="wayFinderConfig?.logoImage" >
+          <img-file auth [readonly]="true" [src]="wayFinderConfig?.logoImage"></img-file>
+          <div>Copyright © Avuity 2025</div>
+        </div>
+  
+      </div>
+
+      <div class="col-span-12 md:col-span-9" style="padding-left: 0px;z-index: 10;">
+        <div class="border-2 border-gray-200 shadow-sm w-full h-full" id="current-occupancy-map"></div>
+      </div>
+    </div>
+  </div>
+</div>

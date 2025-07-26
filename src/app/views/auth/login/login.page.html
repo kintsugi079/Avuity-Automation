@@ -1,0 +1,121 @@
+<div *ngIf="isMobileDevice" class="bg-white h-full px-5">
+  <div class="pt-16">
+    <ion-icon src="./../../../../assets/icon/svg/chevron-back-outline.svg"
+      class="h-4 w-4 p-2 border-gray-200 rounded-full border-2 text-primary" (click)="toOrg()"></ion-icon>
+  </div>
+  <div class="flex flex-col pt-14 gap-y-4">
+    <form [formGroup]="form" method="POST" (submit)="onLoginClicked()">
+      <div class="flex flex-col">
+        <label class="block text-lg font-semibold text-gray-800 pt-3">{{'General.username'| translate}}</label>
+        <div class="mt-2 border-gray-100 border-2 rounded-md">
+          <input formControlName="username" type="email"
+            class=" p-2 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-700"
+            placeholder="{{'Auth.form.enter-username'|translate}}">
+        </div>
+        <ion-text color="danger"
+          [hidden]="form.controls.username.valid || form.controls.username.untouched || (isLoading$|async)">
+          <span class="text-sm">{{'Auth.form.username-required'|translate}}</span>
+        </ion-text>
+      </div>
+      <div class="flex flex-col">
+        <label class="block text-lg font-semibold text-gray-800 pt-3">{{'Auth.form.password'|translate}}</label>
+        <div class="mt-2 border-gray-100 border-2 rounded-md">
+          <input formControlName="password" type="password"
+            class=" p-2 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-700"
+            placeholder="{{'Auth.form.enter-password'|translate}}">
+        </div>
+        <div class="flex flex-row justify-between">
+          <div class="justify-start">
+            <ion-text color="danger"
+              [hidden]="form.controls.password.valid || form.controls.password.untouched || (isLoading$|async)">
+              <span class="text-sm">{{'Auth.form.password-required'|translate}}</span>
+            </ion-text>
+          </div>
+          <div class=" justify-end">
+            <label class="text-primary text-sm font-semibold"
+              (click)="resetPassword()">{{'Auth.buttons.forgot-password'|translate}}</label>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col mt-12">
+        <button type="submit" class="text-white w-full py-2 rounded-lg text-base bg-primary disabled:contrast-50"
+          [disabled]="form.invalid || (isLoading$|async)">Log In</button>
+      </div>
+    </form>
+    <div class="flex flex-col">
+      <div class="flex flex-row items-center justify-center gap-1">
+        <label class="text-gray-800 text-base font-semibold">{{'Auth.buttons.not-have-account'|translate}}</label>
+        <a class="font-semibold text-primary" (click)="registerNow()">{{'Auth.buttons.register-now'|translate}}</a>
+      </div>
+    </div>
+    <div class="flex items-center justify-center gap-x-2">
+      <ion-icon src="./../../../../assets/icon/svg/help-circle-outline.svg" class="text-primary"
+        size="large"></ion-icon>
+      <label class="text-primary text-base font-semibold"
+        (click)="openContactSupport()">{{'General.contact-support'|translate}}</label>
+    </div>
+
+  </div>
+</div>
+
+<div class="flex bg-white h-screen w-screen" *ngIf="!isMobileDevice">
+  <div class="flex-1 flex flex-row py-4 sm:px-6">
+    <div class="mx-auto w-5/6 h-fit">
+      <div class="h-14 w-auto flex items-center mt-4 justify-center">
+        <img [src]="logo" alt="Avuity" class="object-cover h-14 w-auto" />
+      </div>
+      <h2 class="mt-6 text-3xl font-bold text-black translate-y-12"><strong>Sign in to your account</strong></h2>
+      <div class="space-y-8">
+        <div class="space-y-10">
+          <form [formGroup]="form" method="POST" class="space-y-6" (submit)="onLoginClicked()">
+            <div class="space-y-4">
+              <div>
+                <label for="user-name" class=" block text-base font-medium text-gray-700 mt-20"> Username </label>
+                <input formControlName="username" placeholder="Enter your Username" type="text" required
+                  class="h-10 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-base text-gray-700">
+                <ion-text color="danger"
+                  [hidden]="form.controls.username.valid || form.controls.username.untouched || (isLoading$|async)">
+                  <span class="text-sm">Username is required</span>
+                </ion-text>
+              </div>
+              <div>
+                <label for="password" class="block text-base font-medium text-gray-700 mt-5"> Password </label>
+                <input formControlName="password" placeholder="Enter your Password" type="password" required
+                  class="h-10 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-base text-gray-700">
+                <div class="flex flex-row justify-between">
+                  <div class="justify-start">
+                    <ion-text color="danger"
+                      [hidden]="form.controls.password.valid || form.controls.password.untouched || (isLoading$|async)">
+                      <span class="text-sm">Password is required</span>
+                    </ion-text>
+                  </div>
+                  <div class="justify-end">
+                    <label class="text-gray-700 mt-1 text-sm" (click)="resetPassword()">Reset Password?</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col">
+              <button type="submit"
+                class="text-white border-primary border-x border-y bg-primary w-full py-2 rounded-md text-sm disabled:contrast-75"
+                [disabled]="form.invalid || (isLoading$|async)"> Log In </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="flex flex-row items-center justify-center gap-x-1">
+          <label class="text-gray-800 text-sm font-semibold">Don't have an account?</label>
+          <label class="font-semibold text-primary text-sm" (click)="registerNow()">Register Now</label>
+        </div>
+        <div class="mt-4 flex items-center justify-center gap-x-2">
+          <ion-icon src="./../../../../assets/icon/svg/help-circle-outline.svg" class="text-primary"
+            size="small"></ion-icon>
+          <label class="text-primary text-sm font-semibold" (click)="openContactSupport()">Contact Support</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hidden md:block lg:block relative w-0 flex-1 px-20">
+    <img class="absolute inset-0 w-full h-full object-cover" src="/assets/login-images/login.png" alt="">
+  </div>
+</div>

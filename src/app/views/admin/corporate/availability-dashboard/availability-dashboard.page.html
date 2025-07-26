@@ -1,0 +1,119 @@
+<ion-header>
+    <div class="header flex items-center justify-between w-full">
+        <ion-label class="px-8 text-center text-base font-normal text-white-500">
+            What do you want to do today?
+        </ion-label>
+        <div class="time mx-8 px-4 py-1 text-center text-white-500 border-2 border-white-300">
+            {{time}}
+        </div>
+    </div>
+</ion-header>
+
+<ion-content>
+    <div class="content w-full h-full flex flex-col bg-white">
+        <!--Content-->
+        <ng-container *ngIf="bll.hasError">
+            <no-data-found [message]="bll.errorMessage"></no-data-found>
+        </ng-container>
+        <ng-container *ngIf="!bll.hasError">
+            <div class="flex flex-col mt-8 ml-8" [style.font-size]="fontSizePx">
+                <div class="flex flex-row">
+                    <span class="font-bold">Building:&nbsp;</span>
+                    <span *ngIf="hasBuilding" class="font-bold single-line">
+                        {{bll.buildingName}}
+                    </span>
+                    <ion-skeleton-text *ngIf="!hasBuilding" [animated]="isLoading" class="text-skeleton">
+                    </ion-skeleton-text>
+                </div>
+                <span class="mt-2 single-line">Quantity and types of space available:</span>
+            </div>
+
+            <div *ngIf="isLoading" class="p-6">
+                <ion-skeleton-text [animated]="isLoading" class="table-skeleton"></ion-skeleton-text>
+            </div>
+
+            <section *ngIf="!isLoading" class="plan-table">
+                <table class="w-full" mat-table [dataSource]="dataSource">
+
+                    <!-- All Columns -->
+                    <ng-container *ngFor="let col of displayedColumns;" matColumnDef="{{col}}">
+                        <ng-container *ngIf="col == 'floor'">
+                            <th mat-header-cell *matHeaderCellDef>&nbsp;</th>
+                            <td mat-cell *matCellDef="let floor"> {{floor.floorName}} </td>
+                        </ng-container>
+
+                        <ng-container *ngIf="col != 'floor'">
+                            <ng-container *ngIf="group(col) as group">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <div class="flex flex-col w-full items-center justify-center">
+                                        <img [src]="group.iconImage" class="group-icon" />
+                                        <span class="text-center mt-1">{{group.name}}</span>
+                                    </div>
+                                </th>
+                                <td mat-cell *matCellDef="let floor">
+                                    <ng-container *ngIf="floor.FloorId as row">
+                                        <div class="flex flex-col w-full items-center justify-center my-3">
+                                            <ng-container
+                                                *ngTemplateOutlet="templateRef; context: {cell: cell(col, row), group: group}">
+                                            </ng-container>
+                                        </div>
+                                    </ng-container>
+                                </td>
+                            </ng-container>
+                        </ng-container>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+                <no-data-found *ngIf="!dataSource?.length" [message]="'No floors data found'">
+                </no-data-found>
+            </section>
+
+            <div class="flex flex-col items-center justify-center w-full mt-3 single-line">
+                <div class="example">
+                    Example: Color dial and number show availability
+                </div>
+
+                <ng-container *ngIf="{ isExample: true } as cell">
+                    <ng-container *ngTemplateOutlet="templateRef; context: { cell: cell }"></ng-container>
+                </ng-container>
+
+                <div class="legends flex flex-row items-center">
+                    <div class="number-legend flex items-center">
+                        <span class="number">{{exValue}}</span>
+                        <span>&nbsp;=&nbsp;Number Available</span>
+                    </div>
+                    <div class="ratio-legend flex items-center">
+                        <div class="ratio"></div>
+                        <span>&nbsp;=&nbsp;Availability Ratio</span>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+
+        <span class="flex-grow"></span>
+        <div class="flex items-center logo">
+            <img src='../assets/logos/avuity-logo2.png' alt="Avuity" />
+        </div>
+        <!--Content-->
+    </div>
+</ion-content>
+
+<ng-template #templateRef let-cell="cell" let-group="group">
+    <div class="progressbar">
+        <div class="progress flex items-center justify-center">
+            <span class="progress-text">
+                {{progress(cell)}}
+            </span>
+        </div>
+        <div class="progress-circle">
+            <div class="circle"></div>
+        </div>
+        <div class="progress-circle">
+            <mat-progress-spinner [value]="percentage(cell)" [diameter]="diameter" [strokeWidth]="strokeWidth"
+                [ngStyle]="spinnerStyle(group)">
+            </mat-progress-spinner>
+        </div>
+    </div>
+</ng-template>

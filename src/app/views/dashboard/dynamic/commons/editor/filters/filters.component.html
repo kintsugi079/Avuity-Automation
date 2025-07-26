@@ -1,0 +1,75 @@
+<div class="option-menu" [class.gone]="!active" (click)="stopEvent($event)">
+  <button mat-icon-button class="small-icon-button" [matMenuTriggerFor]="menu">
+    <mat-icon color="primary" class="opacity-90">more_horiz</mat-icon>
+  </button>
+</div>
+
+<form [formGroup]="form" cdkDropList [id]="id" [cdkDropListConnectedTo]="dropList" cdkDropListOrientation="vertical"
+  (cdkDropListDropped)="drop($event)" (cdkDropListEntered)="entered($event)" (pointerup)="onClick()"
+  (dblclick)="stopEvent($event)" class="flex flex-col items-center w-full min-h-[120px] container list"
+  [class.drop-zone]="!hasFilters" [class.-drop-indicator]="dropIndicator" [class.-bg-gray-50]="dropIndicator">
+
+  <ng-container *ngIf="hasFilters; else elseBlock">
+
+    <div class="relative flex flex-row w-full space-x-2 pr-2 box" [class.row]="!dragging && !lockFilters"
+      *ngFor="let row of rows" cdkDrag [cdkDragDisabled]="lockFilters" [cdkDragData]="row"
+      (cdkDragStarted)="dragStart()" (cdkDragReleased)="dragRelease()">
+
+      <div *ngIf="!lockFilters" class="row-menu" (click)="stopEvent($event)">
+        <button mat-icon-button class="small-icon-button" (click)="deleteRow($event, row)">
+          <mat-icon color="warn" class="opacity-90">delete</mat-icon>
+        </button>
+      </div>
+
+      <ng-container *ngFor="let filter of row">
+        <filter class="w-full h-[74px]" [filter]="filter" [bll]="bll"></filter>
+      </ng-container>
+    </div>
+
+  </ng-container>
+
+</form>
+
+<ng-template #elseBlock>
+  <span class="m-auto">
+    {{lockFilters ? 'No filters found' : 'Drop filters here or add from menu'}}
+  </span>
+</ng-template>
+
+<mat-menu #menu="matMenu">
+
+  <button *ngIf="!lockFilters" mat-menu-item [matMenuTriggerFor]="filtersMenu">
+    <mat-icon color="primary" class="flip-vert">post_add</mat-icon>
+    Add filter
+  </button>
+
+  <ng-container *ngIf="hasFilters">
+    <button [disabled]="!canApply" mat-menu-item (click)="apply()">
+      <mat-icon [class.disabled]="!canApply" color="primary">checklist</mat-icon>
+      Apply filters
+    </button>
+    <button [disabled]="!canReset" mat-menu-item (click)="reset()">
+      <mat-icon [class.disabled]="!canReset" color="warn">clear_all</mat-icon>
+      Reset filters
+    </button>
+    <button *ngIf="!lockFilters" mat-menu-item (click)="delete()">
+      <mat-icon color="warn">delete</mat-icon>
+      Delete filters
+    </button>
+  </ng-container>
+</mat-menu>
+
+<mat-menu #filtersMenu="matMenu">
+  <ng-container *ngFor="let f of availableFilters">
+    <ng-container *ngVar="isAdded(f) as disabled">
+      <button [disabled]="disabled" mat-menu-item (click)="addFilter(f)">
+        <mat-icon *ngIf="f.svgIcon" color="primary" [class.disabled]="disabled" svgIcon="{{f.icon}}">
+        </mat-icon>
+        <mat-icon *ngIf="!f.svgIcon" color="primary" [class.disabled]="disabled">
+          {{f.icon}}
+        </mat-icon>
+        {{f.name}}
+      </button>
+    </ng-container>
+  </ng-container>
+</mat-menu>

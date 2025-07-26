@@ -1,0 +1,171 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  (click)="cancel()">
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content" cdkScrollable>
+  <form [formGroup]="form">
+
+    <fieldset>
+      <legend>Alert Condition</legend>
+      <div class="field field-full field-row">
+        <mat-single-select required [model]="getControl('alertTypeId')" [options]="bll.alertTypes" label="Alert Type"
+          placeholder="Select Alert Type" valueKey="value" labelKey="name"
+          (modelChange)="bll.onAlertTypeChanged($event)" optionLabel>
+        </mat-single-select>
+      </div>
+
+      <div class="flex flex-row space-x-2 field-row" [class.column]="singleColumn">
+        <div class="field" [class.field-full]="singleColumn">
+          <p class="text-gray-800 font-medium text-sm py-1 single-line">{{bll.expLabel}} *</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" numberInput formControlName="alertValue"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <mat-hint *ngIf="showHint('alertValue')">
+            <span class="field-hint">* Required</span>
+          </mat-hint>
+        </div>
+        <div class="field" *ngIf="isLineCounter" [class.field-full]="singleColumn">
+          <p class="text-gray-800 font-medium text-sm py-1 single-line">{{bll.expLabel2}}</p>
+          <div class="relative rounded-md shadow-sm">
+            <input type="text" numberInput formControlName="alertValue2"
+              class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+        </div>
+        <div *ngIf="!isLineCounter" class="field" [class.field-full]="singleColumn">
+          <mat-single-select required [model]="getControl('alertSpecifier')" [options]="bll.expUnits" label="Unit"
+            placeholder="Select Unit" valueKey="value" labelKey="label" optionLabel hideVoidOption>
+          </mat-single-select>
+        </div>
+      </div>
+
+      <div *ngIf="alert" class="w-full h-10 single-line p-2 bg-slate-300 mb-6">
+        {{alertCondition}}
+      </div>
+
+    </fieldset>
+
+    <div class="flex flex-row space-x-2 field-row" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Alert Name *</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="alertName"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint *ngIf="showHint('alertName')">
+          <span class="field-hint">* Required</span>
+        </mat-hint>
+      </div>
+      <div class="field" [class.field-full]="singleColumn">
+        <weekdays required label="Weekdays" [model]="getControl('weekDays')" [dateRange]="bll.dateRange"
+          (error)="bll.onWeekdaySelectionError($event)" oneBasedList></weekdays>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-2 field-row" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-date-range required readonly noRanges [model]="bll.dateRange" [selection]="dateSelection"
+          label="Start / End Date" (modelChange)="bll.onDatesSelect($event)">
+        </mat-date-range>
+      </div>
+
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-time-range required label="Start / End Time" [start]="bll.startTime" [end]="bll.endTime" [timeGap]="15"
+          (change)="bll.onTimesSelect($event)"></mat-time-range>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-2 field-row" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-single-select required [model]="getControl('LocationId')" [options]="bll.assets?.locations"
+          label="Location" placeholder="Select Location" valueKey="locationId" labelKey="locationName"
+          (modelChange)="bll.onLocationChanged($event)" optionLabel>
+        </mat-single-select>
+      </div>
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-multi-select required [disabled]="!bll.location" [model]="getControl('buildings')"
+          [options]="bll.assets?.buildings" label="Buildings" placeholder="Select Buildings" valueKey="buildingId"
+          labelKey="buildingName" (modelChange)="bll.onBuildingsChanged($event)" optionLabel>
+        </mat-multi-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-2 field-row" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-multi-select required [disabled]="!bll.buildings?.length" [model]="getControl('floors')"
+          [options]="bll.assets?.floors" label="Floors" placeholder="Select Floors" valueKey="floorId"
+          labelKey="floorName" (modelChange)="bll.onFloorsChanged($event)" optionLabel>
+        </mat-multi-select>
+      </div>
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-search-select [disabled]="!bll.floors?.length || isLoading"
+          [placeholder]="bll.assets?.areaTypes?.length > 0 ? 'Select Area Category' : 'No Area Categories'"
+          [model]="getControl('areaCategoryId')" [options]="bll.assets?.areaCategories" label="Area Category"
+          valueKey="AreaCategoryId" labelKey="areaCategoryName" (modelChange)="bll.onAreaCategoryChanged($event)"
+          optionLabel>
+        </mat-search-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-2 field-row" [class.column]="singleColumn">
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-multi-select [disabled]="!bll.floors?.length || isLoading" [model]="getControl('areaTypes')"
+          [options]="bll.assets?.areaTypes" label="Area Types" valueKey="AreaTypeId" labelKey="areaTypeName"
+          [placeholder]="bll.assets?.areaTypes?.length > 0 ? 'Select Area Types' : 'No Area Types'"
+          (modelChange)="bll.onAreaTypesChanged($event)" optionLabel>
+        </mat-multi-select>
+      </div>
+      <div class="field" [class.field-full]="singleColumn">
+        <mat-multi-select required [disabled]="!bll.floors?.length || isLoading" [model]="getControl('areas')"
+          [options]="bll.assets?.areas" label="Areas" valueKey="AreaId" labelKey="areaName"
+          [placeholder]="bll.assets?.areas?.length > 0 ? 'Select Areas' : 'No Areas'"
+          (modelChange)="bll.onAreasChanged($event)" optionLabel>
+        </mat-multi-select>
+      </div>
+    </div>
+
+    <div class="field field-full">
+      <div class="flex flex-row items-center space-x-1">
+        <p class="text-gray-800 font-medium text-sm py-1">Email Recipients *</p>
+        <mat-icon class="small-icon" svgIcon="info" matTooltipPosition="right"
+          matTooltip="Enter comma separated email addresses of the recipients"></mat-icon>
+      </div>
+
+      <div class="relative rounded-md shadow-sm">
+        <input type="text" formControlName="emails" autocomplete="off" placeholder="Enter comma separated emails"
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <mat-hint class="py-1" *ngIf="!emails">
+        <span class="field-hint">
+          {{errorEmail}}
+        </span>
+      </mat-hint>
+      <mat-error class="py-1" *ngIf="emails">
+        {{errorEmail}}
+      </mat-error>
+    </div>
+
+  </form>
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button cdkFocusInitial (click)="cancel()">
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>

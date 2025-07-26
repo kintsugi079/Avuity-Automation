@@ -1,0 +1,28 @@
+::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+    transform: translateY(0%) !important;
+    max-width: 24px !important;
+}
+
+::ng-deep .mat-select-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid;
+    margin: 0 8px !important;
+}
+
+.arrow {
+    margin-right: 2px;
+    margin-top: -23px;
+    cursor: pointer;
+}
+
+.cross {
+    opacity: 0.5;
+    margin-top: -3px;
+}
+
+mat-option {
+    border-bottom: 1px solid #e0e0e0;
+}

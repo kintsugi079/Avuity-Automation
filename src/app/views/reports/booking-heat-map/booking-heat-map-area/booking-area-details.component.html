@@ -1,0 +1,101 @@
+<ion-content>
+  <div class="p-1 shadow-lg bg-gray-50">
+    <div class="text-lg py-1 px-[10px] font-semibold">
+      {{selectedArea.areaName}}
+    </div>
+    <div class="relative w-full">
+      <div class="absolute inset-0 flex items-center" aria-hidden="true">
+        <div class="w-full border-t border-gray-300"></div>
+      </div>
+      <div class="relative hidden justify-center">
+        <span class="bg-white text-sm text-gray-500">-</span>
+      </div>
+    </div>
+    <table class="flex flex-col w-full" *ngIf="selectedArea">
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-5/6"><span>Number of Days Booked </span></td>
+        <td class="text-xs w-1/6">{{selectedArea.totalBookedDays}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-5/6">
+          <span>Total Days</span>
+        </td>
+        <td class="text-xs w-1/6">{{selectedArea.totalDays}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="flex flex-row text-xs w-5/6">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/calendar.svg" alt="">
+          <span class="px-2">Days Booked</span>
+        </td>
+        <td class="text-xs w-1/6">{{selectedArea.daysBooked}}%</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-5/6">
+          <span>Number of Hours Booked</span>
+        </td>
+        <td class="text-xs w-1/6">{{selectedArea.totalBookedTime}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="text-xs w-5/6">
+          <span>Total Hours</span>
+        </td>
+        <td class="text-xs w-1/6">{{selectedArea.totalTime}}</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+      <tr class="flex justify-start items-center p-2">
+        <td class="flex flex-row text-xs w-5/6">
+          <img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt="">
+          <span class="px-2">Hours Booked</span>
+        </td>
+        <td class="text-xs w-1/6">{{selectedArea.hoursBooked}}%</td>
+      </tr>
+      <div class="relative w-full">
+        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+          <div class="w-full border-t border-gray-300"></div>
+        </div>
+        <div class="relative hidden justify-center">
+          <span class="bg-white text-sm text-gray-500">-</span>
+        </div>
+      </div>
+    </table>
+  </div>
+</ion-content>

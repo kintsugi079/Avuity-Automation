@@ -1,0 +1,158 @@
+.mat-dialog-content {
+  display: flex !important;
+  overflow-x: hidden;
+  min-height: 300px;
+}
+
+.mat-table {
+  width: 100%;
+  border-top: 1px solid #e0e0e0;
+  border-left: 1px solid #e0e0e0;
+  border-collapse: separate;
+
+  th {
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  td.mat-column-star {
+    text-align: center !important;
+  }
+
+  .mat-cell,
+  .mat-header-cell {
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+
+    &:not(:nth-child(1)) {
+      padding: 8px;
+    }
+  }
+}
+
+.card {
+  margin-top: 24px;
+
+  .mat-card-header {
+    height: 60px;
+    padding-top: 12.5px;
+  }
+
+  .mat-card-header .mat-card-title {
+    height: 35px;
+    margin-bottom: 0;
+  }
+}
+
+.mat-card {
+  padding: 0;
+}
+
+.mat-card-header {
+  width: 100%;
+  padding: 16px 4px 0 4px;
+}
+
+.mat-card-title {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  min-width: 150px;
+}
+
+.skeleton {
+  width: 150px;
+  height: 10px;
+}
+
+span {
+  white-space: nowrap !important;
+}
+
+.occupancy-map {
+  height: 540px;
+}
+
+.day-button {
+  width: 124px;
+  margin: 1px 0 0 12px;
+  padding: 0 0 0 4px;
+
+  mat-icon {
+    margin-left: 6px;
+  }
+}
+
+mat-icon {
+  opacity: 0.7;
+}
+
+.mat-menu-item {
+  line-height: 38px;
+  height: 38px;
+}
+
+.selected,
+.selected:hover {
+  background-color: #cacaca;
+}
+
+@media only screen and (max-width: 1024px) {
+  .content {
+    margin: 18px;
+  }
+
+  .card {
+    margin-top: 18px;
+  }
+
+  .mat-card-title {
+    font-size: 16px;
+  }
+
+  .occupancy-map {
+    height: 340px;
+  }
+}
+
+@media only screen and (max-width: 800px) {
+  .content {
+    margin: 18px 16px;
+  }
+
+  .card {
+    margin-top: 18px;
+  }
+
+  .occupancy-map {
+    height: 300px;
+  }
+}
+
+@media only screen and (max-width: 365px) {
+  .content {
+    margin: 16px 10px 10px 10px;
+  }
+
+  .card {
+    margin-top: 16px;
+  }
+
+  .mat-card-title {
+    font-size: 14px;
+  }
+
+  .occupancy-map {
+    height: 250px;
+  }
+
+  .subtitle-skeleton {
+    width: 100px;
+  }
+}

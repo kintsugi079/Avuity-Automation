@@ -1,0 +1,454 @@
+<ion-header>
+  <!-- header -->
+  <div class="bg-white shadow p-4">
+    <ion-label class="text-black font-bold p-2">
+      Location Performance
+    </ion-label>
+  </div>
+  <!-- header -->
+</ion-header>
+
+<ion-progress-bar *ngIf="isLoading || isLoadingLocations" type="indeterminate"></ion-progress-bar>
+
+<ion-content>
+
+  <div class="px-4 h-auto space-y-7 py-4 bg-primary-background location-performance-panel">
+    <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
+    <div class="rounded-md bg-white p-4 shadow pb-10">
+
+      <div class="flex items-center mb-2">
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-1')">
+          <div class="mr-2 cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipSection1 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-1')" role="tooltip"
+            class="z-10 -mt-8 w-[450px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+            <div class="w-full text-sm font-normal text-gray-800 py-1">
+              This top section shows each location in the system on the map. As you pan around the map, the Peak Avg.
+              People and Capacity values display below the map for the locations in view (default date range is the last
+              full week - see filter below). When you click on a location in the map, or shown below the map, the rest
+              of the report will filter by that location and a location details panel will display to the right of the
+              map. Here is some additional information regarding the data displayed, all of which depends on the filter
+              selections below:
+              <ul>
+                <li><strong>Peak Avg. People</strong> - Max sum of occupants in the location for the date range,
+                  calculated at the top and bottom of each hour.
+                </li>
+
+                <li><strong>Capacity</strong> - Sum of the floor capacities for all floors in all buildings at the given
+                  location.</li>
+
+                <li><strong>Avg. Areas Used</strong> - Average number of areas used per hour across the whole location.
+                </li>
+
+                <li><strong>Total Areas</strong> - Total count of areas at the location.</li>
+
+                <li><strong>Avg. Areas Wasted</strong> - Total Areas - Avg. Areas Used.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div
+          class="{{bll.showLocationInfo ? 'flex flex-col w-full col-span-2' : 'flex flex-col w-full col-span-full'}}">
+
+          <google-map class="flex w-full h-96"
+            [center]="{lat: bll.centerLat, lng: bll.centerLong}"
+            [zoom]="bll.zoom"
+            [options]="{styles: styles}"
+            (mapReady)="mapReady($event)"
+            (idle)="showVisibleMarkers()">
+            <map-marker *ngFor="let location of bll.mapLocations"
+              [position]="{lat: +location.buildingLatLng.split(',')[0], lng: +location.buildingLatLng.split(',')[1]}"
+              [icon]="location.icon"
+              (mapClick)="clickLocation(location.locationId)"
+              [label]="location.label">
+            </map-marker>
+          </google-map>
+
+          <ion-text>Peak People / Capacity</ion-text>
+          <div class="flex w-full" style="display: inline-block;">
+            <mat-chip-set [disabled]="isLoading">
+              <mat-chip *ngFor="let location of visibleLocations" (click)="clickLocation(location.locationId)">
+                <mat-icon>place</mat-icon>
+                <mat-label>{{location.locationName}}: {{location.peakPeople}}/{{location.totalCapacity}}</mat-label>
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+        </div>
+
+        <div class="flex w-full col-span-1" *ngIf="bll.showLocationInfo && bll.locationDetail && bll.mapLocation">
+          <div class=" bg-white shadow w-full border border-gray-200 ">
+            <div class="px-4 flex items-center justify-between">
+              <h3 class="text-base font-medium leading-6 text-gray-900">{{bll.mapLocation?.locationName}}</h3>
+              <button (click)="onLocationClose()" aria-label="close">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div class="border-t border-gray-200 p-4 ">
+              <div class="space-y-1 flex flex-col h-96 overflow-y-scroll">
+                <div
+                  class="w-full rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
+                  <div class="w-1/3">
+                    <ion-text>Avg. Areas Used:</ion-text>
+                  </div>
+                  <div class="w-2/3 flex justify-end">
+                    <ion-text>{{bll.locationDetail?.avgAreaUsed}}</ion-text>
+                  </div>
+                </div>
+                <div
+                  class="rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
+                  <ion-text>Total Areas:</ion-text>
+                  <ion-text>{{bll.locationDetail?.totalAreaCount}}</ion-text>
+                </div>
+
+                <div
+                  class="rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
+                  <ion-text>Avg. Areas Wasted:</ion-text>
+                  <ion-text>{{bll.locationDetail?.avgAreaWasted}}</ion-text>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
+
+    <!-- SEARCH FORM START -->
+    <div class="rounded-md bg-white p-4 shadow pb-10">
+
+      <form class="w-full" [formGroup]="locationForm">
+        <div class="grid grid-cols-3 gap-4">
+
+          <div class="p-2">
+            <ion-label class="text-md text-black">Location<ion-text> *</ion-text></ion-label>
+            <ion-select class="min-w-fit py-1 pl-2 text-md border-2 rounded-md"
+              (ionChange)="bll.onLocationChanged($event)" formControlName="locationId" interface="popover"
+              [interfaceOptions]="{size: 'cover'}" placeholder="Select Location" label-placement="floating">
+              <ion-select-option class="min-w-fit text-md" *ngFor="let location of bll.allLocations"
+                value="{{location.locationId}}">
+                {{location.locationName}}
+              </ion-select-option>
+            </ion-select>
+          </div>
+
+        </div>
+      </form>
+
+      <div class="w-full h-full flex flex-col px-2 mt-4">
+        <div class="w-full flex items-center space-x-2">
+          <div style="width: 18rem">
+            <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              [isCustomDate]="bll.isCustomDate">
+            </mat-date-range>
+          </div>
+
+          <div style="width: 18rem">
+            <mat-time-range required label="Time Range" [start]="bll.timeRange.startTime" [end]="bll.timeRange.endTime"
+              [timeGap]="60" (change)="bll.onTimesSelect($event)">
+            </mat-time-range>
+          </div>
+
+          <div style="width: 18rem">
+            <weekdays required label="Weekdays" [(model)]="bll.weekdays" [dateRange]="bll.dateRange"></weekdays>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <button (click)="onSearch()"
+            class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+            size="large" [disabled]="isLoading || bll.weekdays?.length == 0 ||  !bll.location || datePickerError">
+            <span class="text-white text-xl font-medium">Search</span>
+            <ion-spinner *ngIf="isLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+              size="small">
+            </ion-spinner>
+            <ion-icon *ngIf="!isLoading" class="text-white ml-2" size="small"
+              src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <!-- SEARCH FORM END -->
+
+    <!-- Avg. / Peak People per Day START-->
+    <div *ngIf="bll.selectedMapLocation && locationChartReady" class="rounded-md bg-white p-4 shadow pb-10">
+      <div class="flex flex-row items-center space-x-1">
+        <mat-label style="display: block; font-weight: 700;">{{bll.selectedLocationName}}</mat-label>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-2')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-2')">
+          <div class="mr-2 cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipSection2 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-2')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-2')" role="tooltip"
+            class="z-10 -mt-8 w-[500px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+            <div class="w-full text-sm font-normal text-gray-800 py-1">
+              This section shows data at the location level. You have the average people per day and capacity for the
+              full date range, and also the average people and peak people per day. The trend line shows the percent
+              change in average people for the previous date range. Here is some additional information regarding the
+              data displayed, all of which depends on the filter selections above:
+              <ul>
+                <li><strong>Average People per day</strong> (for full date range) - Average of the daily average people.
+                </li>
+
+                <li><strong>Total Capacity</strong> - Sum of the floor capacities for all floors in all buildings at the
+                  given location.</li>
+
+                <li><strong>Avg. People per Day</strong> - Average people per day in the location for the date range,
+                  calculated across the sum of occupants at the top and bottom of each hour. This average will exclude
+                  zeros.</li>
+
+                <li><strong>Peak People per Day</strong> - Max sum of occupants in the location per day, calculated at
+                  the top and bottom of each hour.</li>
+
+                <li><strong>Trend</strong> - Trend of previous date/time range to current by calculating the percent
+                  change in the overall average people per day.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <mat-label style="display: block;">Average of {{bll.selectedMapLocation?.avgAreasUsedPerDay}} People per
+        day</mat-label>
+      <mat-label>Total Capacity of {{bll.selectedMapLocation?.totalCapacity}}</mat-label>
+      <div class="flex space-x-2 w-full pt-2">
+        <div class="w-1/2 py-2 items-center border border-gray-200" style="height: 400px;">
+          <div id="locationChart" class="w-full h-full"></div>
+        </div>
+        <div class="w-1/2 py-2 items-center border border-gray-200" style="text-align: center;height: 400px;">
+          <div style="text-align: center;">
+            <mat-icon style="font-size: 200px;width: 100%;height: 100%;padding: 40px;">{{bll.isTrendingUp ?
+              'trending_up' : 'trending_down'}}</mat-icon>
+            <mat-label style="display: block;">This date/time range is {{bll.isTrendingUp ? 'UP' : 'DOWN'}}
+              {{bll.trend}} from previous range:</mat-label>
+            <mat-label>{{bll.prevDateRange.from}} to {{bll.prevDateRange.to}}</mat-label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Avg. / Peak People per Day END-->
+
+    <!-- Avg. / Peak People Buildings START-->
+    <div class="rounded-md bg-white p-4 shadow pb-10" *ngIf="buildingChartReady">
+      <div class="flex flex-row items-center space-x-1">
+        <mat-label style="display: block; font-weight: 700;">{{bll.selectedLocationName}} : Buildings</mat-label>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-3')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-3')">
+          <div class="mr-2 cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipSection3 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-3')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-3')" role="tooltip"
+            class="z-10 -mt-8 w-[500px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+            <div class="w-full text-sm font-normal text-gray-800 py-1">
+              This section shows data at the building level for all buildings in the selected location. The line graph
+              shows the Avg. / Peak people per day per building. You can show/hide buildings in the line graph by
+              clicking items in the legend. The chart shows the average areas used and total areas by building. Here is
+              some additional information regarding the data displayed, all of which depends on the filter selections
+              above:
+              <ul>
+                <li><strong>Avg. People</strong> - Average people per day in the building for the date range, calculated
+                  across the sum of occupants at the top and bottom of each hour. This average will exclude zeros. Shown
+                  in the line graph with the solid lines.</li>
+
+                <li><strong>Peak People</strong> - Max sum of occupants in the building per day, calculated at the top
+                  and bottom of each hour. Shown in the line graph with the dotted lines.</li>
+
+                <li><strong>Avg. Areas Used</strong> - Average number of areas used per hour for the given building.
+                </li>
+
+                <li><strong>Total Areas</strong> - Total count of areas in the building.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex space-x-2 w-full pt-2">
+        <div class="w-1/2 py-2 items-center border border-gray-200" style="height: 400px;margin-top: 8px;">
+          <div id="buildingChart" class="w-full h-full"></div>
+        </div>
+        <div class="w-1/2 py-2 items-center" style="text-align: center;">
+          <table class="building-table">
+            <tr>
+              <th>Building</th>
+              <th>Avg. Areas Used</th>
+              <th>Total Areas</th>
+            </tr>
+            <tr *ngFor="let building of bll.buildingTableData">
+              <td>{{building.buildingName}}</td>
+              <td>{{building.avgAreaUsed}}</td>
+              <td>{{building.totalAreaCount}}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- Avg. / Peak People Buildings END-->
+
+    <div class="rounded-md bg-white p-4 shadow pb-10" *ngIf="buildingChartReady">
+      <div class="flex flex-row justify-between">
+        <div class="flex flex-row items-center space-x-1">
+          <mat-label class="single-line" style="font-weight: 700;">
+            {{bll.selectedLocationName}} - Avg. Area Counts by Area Category
+          </mat-label>
+          <!--Code Block for tooltip starts-->
+          <div class="flex items-center relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-4')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-4')">
+            <div class="mr-2 cursor-pointer">
+              <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+            </div>
+            <div *ngIf="tooltipSection4 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-4')"
+              (mouseleave)="manageTooltip('hoverOut', 'section-4')" role="tooltip"
+              class="z-10 -mt-8 w-[450px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+              <div class="w-full text-sm font-normal text-gray-800 py-1">
+                View area count usage information by Area Category in this section. By default you see the counts by
+                location, but you can click to view by building as well. Here is additional information regarding the
+                data displayed, all of which depends on the filter selections above:
+                <ul>
+                  <li><strong>Total Categories</strong> - Total count of Area Categories for the location.</li>
+
+                  <li><strong>Area count used</strong> - Hourly average number of areas used by Area Category.</li>
+
+                  <li><strong>Total area count</strong> - Total count of areas for the given Area Category.</li>
+
+                  <li><strong>Peak area count</strong> - Max hourly count of areas used by Area Category.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <mat-label style="width: 30%;text-align: right;font-weight: 700;float: right;">
+          Total Categories: {{bll.areaCountsByAreaCategory?.length}}
+        </mat-label>
+      </div>
+
+      <div class="w-full flex flex-row-reverse mt-2">
+        <ng-container *ngTemplateOutlet="legendTemp"></ng-container>
+      </div>
+
+      <div class="w-full py-2 items-center" style="text-align: center;margin-top: 20px;overflow: auto;">
+        <mat-button-toggle-group [(ngModel)]="bll.areaCountByAreaCategory" (change)="changeAreaCountByAreaCategory()"
+          [disabled]="isLoading">
+          <mat-button-toggle
+            [value]="bll.selectedLocationName"><mat-icon>place</mat-icon>{{bll.selectedLocationName}}</mat-button-toggle>
+          <mat-button-toggle *ngFor="let building of bll.buildings"
+            [value]="building.buildingId"><mat-icon>location_city</mat-icon>{{building.buildingName}}</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+
+      <div class="w-full py-2 items-center" style="text-align: center;max-height: 500px;overflow: auto;">
+        <mat-grid-list cols="4" rowHeight="100px">
+          <mat-grid-tile *ngFor="let item of bll.areaCountsByAreaCategory" [colspan]="item.cols" [rowspan]="item.rows"
+            [style.background]="getColor(item)">
+            <div>
+              <mat-label style="display: block;">{{item.name}}</mat-label>
+              <mat-label style="display: block;font-size: 14px;">{{item.used}} Used of {{item.total}} Total</mat-label>
+              <mat-label style="display: block;font-size: 13px;">Peak {{item.peak}}</mat-label>
+            </div>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </div>
+
+    </div>
+
+    <div class="rounded-md bg-white p-4 shadow pb-10" *ngIf="buildingChartReady">
+      <div class="flex flex-row justify-between">
+        <div class="flex flex-row items-center space-x-1">
+          <mat-label style="font-weight: 700;">
+            {{bll.selectedLocationName}} - Avg. Area Counts by Neighborhood
+          </mat-label>
+          <!--Code Block for tooltip starts-->
+          <div class="flex items-center relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-5')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-5')">
+            <div class="mr-2 cursor-pointer">
+              <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+            </div>
+            <div *ngIf="tooltipSection5 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-5')"
+              (mouseleave)="manageTooltip('hoverOut', 'section-5')" role="tooltip"
+              class="z-10 -mt-8 w-[500px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+              <div class="w-full text-sm font-normal text-gray-800 py-1">
+                View area count usage information by Neighborhood in this section. By default you see the counts by
+                location, but you can click to view by building as well. Here is additional information regarding the
+                data displayed, all of which depends on the filter selections above:
+                <ul>
+                  <li><strong>Total Neighborhoods</strong> - Total count of Neighborhoods for the location.</li>
+
+                  <li><strong>Area count used</strong> - Hourly average number of areas used by Neighborhood.</li>
+
+                  <li><strong>Total area count</strong> - Total count of areas for the given Neighborhood.</li>
+
+                  <li><strong>Peak area count</strong> - Max hourly count of areas used by Neighborhood.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <mat-label style="width: 30%;text-align: right;font-weight: 700;float: right;">
+          Total Neighborhoods: {{bll.areaCountsByNeighborhood?.length}}
+        </mat-label>
+      </div>
+
+      <div class="w-full flex flex-row-reverse mt-2">
+        <ng-container *ngTemplateOutlet="legendTemp"></ng-container>
+      </div>
+
+      <div class="w-full py-2 items-center" style="text-align: center;margin-top: 20px;overflow: auto;">
+        <mat-button-toggle-group [(ngModel)]="bll.areaCountByNeighborhood" (change)="changeAreaCountByNeighborhood()"
+          [disabled]="isLoading">
+          <mat-button-toggle
+            [value]="bll.selectedLocationName"><mat-icon>place</mat-icon>{{bll.selectedLocationName}}</mat-button-toggle>
+          <mat-button-toggle *ngFor="let building of bll.buildings"
+            [value]="building.buildingId"><mat-icon>location_city</mat-icon>{{building.buildingName}}</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+
+      <div class="w-full py-2 items-center" style="text-align: center;max-height: 500px;overflow: auto;">
+        <mat-grid-list cols="4" rowHeight="100px">
+          <mat-grid-tile *ngFor="let item of bll.areaCountsByNeighborhood" [colspan]="item.cols" [rowspan]="item.rows"
+            [style.background]="getColor(item)">
+            <div>
+              <mat-label style="display: block;">{{item.name}}</mat-label>
+              <mat-label style="display: block;font-size: 14px;">{{item.used}} Used of {{item.total}} Total</mat-label>
+              <mat-label style="display: block;font-size: 13px;">Peak {{item.peak}}</mat-label>
+            </div>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>
+
+<ng-template #infoIcon>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+    class="w-5 h-5 text-primary">
+    <path stroke-linecap="round" stroke-linejoin="round"
+      d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+  </svg>
+</ng-template>
+
+<ng-template #legendTemp>
+  <div *ngIf="legends" class="legends flex flex-row gap-x-2">
+    <ion-label *ngFor="let legend of legends" [style.background]="legend.color"
+      class="text-sm min-w-[60px] max-h-[24px] text-[#fff] rounded-md px-3 py-2">
+      {{legend.value}}%
+    </ion-label>
+  </div>
+</ng-template>

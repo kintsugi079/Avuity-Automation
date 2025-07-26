@@ -1,0 +1,50 @@
+<h3>{{isEditFlow ? 'Edit Group' : 'Create Group'}}</h3>
+
+<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+
+<div class="content">
+  <div class="field">
+    <p class="text-gray-800 font-medium text-sm py-1">Group Name *</p>
+    <div class="relative rounded-md shadow-sm">
+      <input type="text" [(ngModel)]="group.name" autoFocus [delay]="0"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+    <mat-hint class="py-1" [class.invisible]="group.name">
+      <span class="field-hint">* Required</span>
+    </mat-hint>
+  </div>
+
+  <div class="flex flex-row mt-2 space-x-12">
+    <div>
+      <color-picker [(color)]="group.color" label="Color"></color-picker>
+    </div>
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Active</p>
+      <ion-checkbox style="margin-top: 4px;" color="primary" [(ngModel)]="group.isActive"></ion-checkbox>
+    </div>
+  </div>
+
+  <div class="field">
+    <multi-select [options]="bll.allAreaTypes" [model]="group.areaTypes" label="Area Types"
+      placeholder="Select Area Types" labelKey="AreaTypeName" valueKey="AreaTypeId"
+      [optionDisabled]="isAreaTypeDisabled">
+    </multi-select>
+  </div>
+
+  <div class="field">
+    <img-file required [src]="group.iconImage" [validation]="iconFileValidation" [box]="imageBox" [busy]="busy"
+      label="Icon" (load)="onLoad($event)">
+    </img-file>
+  </div>
+
+</div>
+
+<div class="actions flex flex-row flex-grow items-center">
+  <span class="flex-grow"></span>
+  <button mat-stroked-button style="margin-right: 12px;" (click)="cancel()">
+    Cancel
+  </button>
+  <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</div>

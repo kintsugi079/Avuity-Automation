@@ -1,0 +1,149 @@
+:host {
+    --diameter: 136px;
+    --stroke-width: 10px;
+    --font-size: 18px;
+}
+
+.header {
+    background-color: #066cf0;
+    color: white;
+    height: 84px;
+    font-size: var(--font-size);
+}
+
+.time {
+    font-size: var(--font-size);
+    font-weight: 500;
+}
+
+.box {
+    width: var(--diameter);
+    height: var(--diameter);
+}
+
+.text-skeleton {
+    width: 217px;
+}
+
+.plan-table {
+    margin: 0 24px 24px;
+    max-width: 100%;
+
+    th {
+        font-weight: bold;
+    }
+
+    th,
+    td {
+        font-size: var(--font-size);
+        font-weight: 600;
+        padding-right: 8px;
+    }
+
+    td.mat-column-floor {
+        font-weight: 500;
+        padding-right: 8px;
+    }
+
+    .mat-cell {
+        span {
+            color: rgb(96, 98, 102);
+        }
+    }
+
+    .mat-header-cell {
+        span {
+            color: rgb(144, 147, 153);
+        }
+    }
+
+    .mat-header-cell {
+        padding: 12px 0;
+    }
+
+    td.mat-cell:last-of-type {
+        padding-right: 0 !important;
+    }
+
+    .mat-row:hover {
+        background-color: #f5f7fa;
+    }
+
+    .group-icon {
+        @extend .box;
+    }
+}
+
+.progressbar {
+    position: relative;
+    @extend .box;
+
+    .progress,
+    .progress-circle {
+        position: absolute;
+        @extend .box;
+    }
+
+    .circle {
+        width: 100%;
+        height: 100%;
+        border-width: var(--stroke-width);
+        border-color: #e5e9f2;
+        border-style: solid;
+        border-radius: 50%;
+    }
+
+    .progress-text {
+        text-align: center;
+    }
+}
+
+.example {
+    margin: 24px 0;
+    font-size: 14px;
+}
+
+.legends {
+    margin: 36px 0;
+    font-size: 12px;
+
+    .number-legend {
+        float: left;
+    }
+
+    .number {
+        font-weight: 500;
+    }
+
+    .ratio-legend {
+        float: left;
+        margin-left: 20px;
+    }
+
+    .ratio {
+        background: rgb(92, 142, 232);
+        height: var(--stroke-width);
+        width: 50px;
+        float: left;
+    }
+}
+
+.progressbar .progress-circle .mat-progress-spinner::ng-deep circle {
+    stroke: currentColor;
+}
+
+.logo {
+    width: 100px;
+    padding-left: 12px;
+    padding-bottom: 12px;
+}
+
+@media only screen and (max-width: 1024px) {
+    .header {
+        height: 64px;
+    }
+
+    .legends {
+        margin: 24px 0;
+    }
+}

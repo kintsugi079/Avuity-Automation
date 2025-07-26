@@ -1,0 +1,570 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Workstation Usage
+    </ion-label>
+  </div>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+
+  <div class="w-full h-full flex flex-col bg-[#ECECFB] overflow-scroll">
+    <!--Content-->
+    <!-- Filters -->
+    <div class="flex flex-col bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+
+      <div class="flex flex-row space-x-6 field-row">
+        <div class="field">
+          <single-select required [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
+            placeholder="Select Location" labelKey="locationName" valueKey="locationId"
+            (modelChange)="bll.onLocationChanged()">
+          </single-select>
+        </div>
+
+        <div class="field">
+          <single-select required [disabled]="!bll.location" [options]="bll.assets?.buildings" [(model)]="bll.building"
+            [placeholder]="bll.assets?.buildings?.length > 0 ? 'Select Building' : 'No Buildings'" label="Building"
+            labelKey="buildingName" valueKey="buildingId" (modelChange)="bll.onBuildingChanged()">
+          </single-select>
+        </div>
+      </div>
+
+      <div class="flex flex-row space-x-6 field-row">
+        <div class="field">
+          <mat-mix-multi-select [disabled]="!bll.building || bll.neighborhoods.length > 0" label="Floors" [max]="bll.maxFloors"
+            [control]="bll.floorsControl" [options]="bll.floorOptions" [allOptions]="bll.allFloorOptions"
+            (message)="bll.onMaxFloor($event)" (modelChange)="bll.onFloorsChanged()"
+            [placeholder]="bll.floorOptions?.length > 0 ? 'Select Floors' : 'No Floors'">
+          </mat-mix-multi-select>
+        </div>
+
+        <div class="field">
+          <multi-select [disabled]="!bll.building || bll.selectedFloors.length > 0" [options]="bll.allNeighborhoods" [model]="bll.neighborhoods"
+            [placeholder]="bll.allNeighborhoods?.length > 0 ? 'Select Neighborhoods' : 'No Neighborhoods'"
+            allSelectedText="All Neighborhoods" labelKey="name" valueKey="NeighborhoodId" label="Neighborhoods"
+            (change)="bll.onNeighborhoodsChanged()">
+          </multi-select>
+        </div>
+      </div>
+
+      <div class="flex flex-row space-x-6 field-row">
+        <div class="field">
+          <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+            [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+          </mat-date-range>
+        </div>
+
+        <div class="field">
+          <weekdays required label="Weekdays" [(model)]="bll.weekdays" [dateRange]="bll.dateRange"
+            (init)="bll.onWeekdays($event)" (error)="bll.onWeekdaySelectionError($event)"></weekdays>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <button matRipple [disabled]="!canSearch" (click)="onSearch()" size="large"
+          class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-default cursor-pointer text-white w-32 h-9 text-center rounded-lg">
+          <span class="text-white text-xl font-medium">Search</span>
+          <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+            size="small">
+          </ion-spinner>
+          <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
+            src="./../../../../assets/icon/svg/search-outline.svg">
+          </ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <div [hidden]="!bll.showMap" class="rounded-md bg-white shadow-lg mx-4 px-4">
+      <!--Code Block for tooltip starts-->
+      <div class="flex w-full mb-4" style="margin: 10px 0px;">
+        <div class="flex-grow items-start opacity-50">
+          <ion-icon name="alert-circle-outline" size="default" style="margin-bottom: -2px;"></ion-icon>
+          <span class="text-sm">
+            Area updates to neighborhoods, area categories, or area types can effect data
+            calculations depending on the date selection.
+          </span>
+        </div>
+        <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-1')">
+          <div class="cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipSection1 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-1')" role="tooltip"
+            class="z-10 -mt-8 w-[950px] absolute transition duration-150 ease-in-out -left-[985px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+            <div class="w-full text-sm font-normal text-gray-800 py-1">
+              This Workstation Usage report is designed to show a heat map of which workstations are more active than
+              passive, more passive than active, or the Avg. number of days per week each work station is used depending
+              on the highlight selected. It is based on a calculation that looks at the occupancy activity for each
+              workstation between the hours of 6am - 7pm for the time zone of the given location.
+
+              <br><br><strong>Active / Passive options:</strong>
+              <ul>
+                <li><strong>Total Hrs.</strong> - Between 6am - 7pm, this calculation looks for the earliest 15 min.
+                  time slot that had occupancy activity for at least 5 mins., and the latest 15 min. time slot with at
+                  least 5 mins. occupancy activity. This becomes the start and end time of activity for that workstation
+                  for that day. The difference between the start and end times is the total hours. If your filtered date
+                  range is for multiple days, this value gets summed across days.
+                </li>
+
+                <li><strong>Active Hrs.</strong> - Between the start and end time for each day as referred to in the
+                  Total Hrs. definition, the calculation adds up the minutes with occupancy greater than 1 as active
+                  minutes. This value is converted to hours. If your filtered date range is for multiple days, this
+                  value gets summed across days.
+                </li>
+
+                <li><strong>Passive Hrs.</strong> Between the start and end times for each day as referred to in the
+                  Total Hrs. definition, the calculation adds up the minutes with no occupancy as passive minutes. This
+                  value is converted to hours. If your filtered date range is for multiple days, this value gets summed
+                  across days.
+                </li>
+
+                <li>Highlights on floorplan - A workstation is considered "Active" when the active time is greater than
+                  the passive time. A workstation is considered "Passive" when the passive time is greater than the
+                  active time.
+                </li>
+
+                <li>Active / Passive highlight colors can be configured by an administrator.</li>
+
+                <li>% Active - Sum of the active minutes divided by the sum of the total minutes between start and end
+                  times of activity for each day.
+                </li>
+              </ul>
+
+              <br><strong>Avg. days per week used option:</strong>
+              <ul>
+                <li><strong>Avg. days per week used</strong> - To determine whether a workstation is "used" for a day,
+                  we sum the number of 15 min. timeslots the workstation saw occupancy. If this sum is greater than a
+                  configurable count (default is 4), then the workstation is flagged as used for that day. The number of
+                  days used is then tallied and averaged across weeks depending on the date range selected.
+                </li>
+
+                <li>Timeslot count to consider workstations "used" can be configured by an administrator.</li>
+
+                <li>Avg. days per week used highlight colors can be configured by an administrator.</li>
+
+                <li><strong>Workstation Usage by Floor</strong> - This table is to show the average count of
+                  workstations used per day per floor. Also includes the single day peak during the date range with a
+                  link to the heat map on hover for that date and floor.
+                </li>
+
+                <li><strong>Workstation Usage by Neighborhood</strong> - This table is to show the average count of
+                  workstations used per day per neighborhood. Also includes the single day peak during the date range
+                  with a link to the heat map on hover for that date and neighborhood.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--Code Block for tooltip ends-->
+
+      <div class="flex flex-row w-full space-x-6 field-row">
+        <div class="w-[240px]">
+          <mat-single-select [model]="bll.highlightBy" [options]="bll.highlightByList" label="Highlight By"
+            valueKey="value" labelKey="label" (modelChange)="bll.onHighlight(true)" optionLabel hideVoidOption>
+          </mat-single-select>
+        </div>
+        <div class="w-[240px]">
+          <mat-single-select [model]="bll.labelBy" [options]="bll.labelByList" label="Label By" valueKey="value"
+            labelKey="label" (modelChange)="bll.onLabel(true)" optionLabel hideVoidOption showIcon>
+          </mat-single-select>
+        </div>
+
+        <span class="flex-grow"></span>
+
+      </div>
+
+      <div class="w-full" [class.h-full]="fullscreen">
+        <div [id]="containerId(i)" *ngFor="let floor of bll.floors; let i = index"
+          class="w-full h-full bg-white border border-gray-200 shadow-sm mb-12">
+
+          <div class="flex flex-row items-center justify-between bg-gray-100 h-10 plan">
+            <span class="text-sm single-line text-zinc-500 px-2">
+              {{getPlanName(i)}}
+            </span>
+
+            <div class="flex flex-row items-center mr-1">
+              <button [disabled]="isOperationRunning" [class.invisible]="isDownloading(i)" mat-icon-button
+                (click)="export(i)" class="disabled:contrast-50" matTooltip="Export as image"
+                matTooltipPosition="above">
+                <mat-icon class="action-icon">download</mat-icon>
+              </button>
+              <button mat-icon-button (click)="toggleFullscreen(i)"
+                matTooltip="{{fullscreen ? 'Exit fullscreen' : 'Fullscreen'}}" matTooltipPosition="above">
+                <mat-icon class="text-zinc-500">{{fullscreen ? 'fullscreen_exit' : 'fullscreen'}}</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-row items-center justify-between h-10 bg-gray-100">
+
+            <ng-container *ngTemplateOutlet="legendTemp"></ng-container>
+
+            <div class="flex flex-row justify-between py-2">
+              <div class="flex flex-row items-center gap-x-4 mr-2">
+                <div *ngIf="isResponseLoading" class="flex flex-row items-center">
+                  <span class="mr-2">Active Areas:</span>
+                  <ion-skeleton-text animated class="w-6 h-4"></ion-skeleton-text>
+                </div>
+                <ng-container *ngIf="!isResponseLoading">
+                  <span class="single-line text-base text-zinc-500">
+                    Active Areas: {{bll.getTotalActiveAreas(floor)}}
+                  </span>
+                </ng-container>
+
+                <div *ngIf="isResponseLoading" class="flex flex-row items-center">
+                  <span class="mr-2">Passive Areas:</span>
+                  <ion-skeleton-text animated class="w-6 h-4"></ion-skeleton-text>
+                </div>
+                <ng-container *ngIf="!isResponseLoading">
+                  <span class="single-line text-base text-zinc-500">
+                    Passive Areas: {{bll.getTotalPassiveAreas(floor)}}
+                  </span>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+
+          <div [id]="bll.mapId(i)" class="w-full h-[500px] mt-2" [ngStyle]="{'height': fullscreen ? '100%': '500px'}">
+          </div>
+
+          <ng-container *ngIf="!bll.showAvgDays">
+            <section *ngIf="bll.tableData && bll.tableData[floor]" [hidden]="fullscreen"
+              class="table-container !w-[70%]">
+              <table mat-table [dataSource]="bll.tableData[floor]">
+
+                <ng-container matColumnDef="range">
+                  <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> % Range </th>
+                  <td mat-cell *matCellDef="let row" class="center-text"> {{row.range}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="sun">
+                  <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Sun </th>
+                  <td mat-cell *matCellDef="let row" class="center-text"> {{row.sun}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="mon">
+                  <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Mon </th>
+                  <td mat-cell *matCellDef="let row" class="center-text"> {{row.mon}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="tue">
+                  <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Tue </th>
+                  <td mat-cell *matCellDef="let row" class="center-text"> {{row.tue}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="wed">
+                  <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Wed </th>
+                  <td mat-cell *matCellDef="let row" class="center-text"> {{row.wed}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="thu">
+                  <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Thu </th>
+                  <td mat-cell *matCellDef="let row" class="center-text"> {{row.thu}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="fri">
+                  <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Fri </th>
+                  <td mat-cell *matCellDef="let row" class="center-text"> {{row.fri}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="sat">
+                  <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Sat </th>
+                  <td mat-cell *matCellDef="let row" class="center-text"> {{row.sat}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="table-header">
+                  <th mat-header-cell *matHeaderCellDef colSpan="7" class="th-1 center-text">
+                    # of Areas - % Active
+                  </th>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="['table-header']"></tr>
+                <tr mat-header-row *matHeaderRowDef="bll.tableColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: bll.tableColumns;"> </tr>
+              </table>
+            </section>
+          </ng-container>
+
+        </div>
+
+        <ng-container *ngIf="bll.showAvgDays">
+          <mat-divider></mat-divider>
+
+          <ng-container *ngIf="buildings.length == 1; else tabGroup">
+            <ng-container *ngTemplateOutlet="wksTables"></ng-container>
+          </ng-container>
+
+          <ng-template #tabGroup>
+            <mat-tab-group [(selectedIndex)]="selectedIndex" animationDuration="0ms"
+              (selectedTabChange)="onTabChanged($event)">
+              <mat-tab [label]="building.name" *ngFor="let building of buildings">
+                <ng-container *ngTemplateOutlet="wksTables"></ng-container>
+              </mat-tab>
+            </mat-tab-group>
+          </ng-template>
+
+        </ng-container>
+      </div>
+
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>
+
+
+<ng-template #infoIcon>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+    class="w-5 h-5 text-primary">
+    <path stroke-linecap="round" stroke-linejoin="round"
+      d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+  </svg>
+</ng-template>
+
+
+<ng-template #legendTemp>
+
+  <ng-container *ngIf="bll.showAvgDays; else aplegends">
+    <div *ngIf="legends" class="legends flex flex-row items-center gap-x-2 px-2">
+      <ion-label *ngFor="let legend of legends" [style.background]="legend.color"
+        class="text-sm min-w-[60px] max-h-[24px] text-[#fff] rounded-md px-3 py-2">
+        {{legend.value}}
+      </ion-label>
+    </div>
+  </ng-container>
+
+  <ng-template #aplegends>
+    <div class="legends flex flex-row items-center gap-x-2 px-2">
+      <ion-label class="text-sm min-w-[70px] max-h-[24px] text-[#fff] rounded-md px-3 py-2"
+        [style.background]="bll.activeColor">
+        Active
+      </ion-label>
+      <ion-label class="text-sm min-w-[70px] max-h-[24px] text-[#fff] rounded-md px-3 py-2"
+        [style.background]="bll.passiveColor">
+        Passive
+      </ion-label>
+    </div>
+  </ng-template>
+
+</ng-template>
+
+
+<ng-template #wksTables>
+
+  <div class="flex flex-row justify-center gap-x-4 mt-6" [class.flex-wrap]="isDownloadingPdf">
+
+    <div class="flex flex-col gap-y-2">
+      <div class="flex flex-row justify-end">
+        <button mat-button [disabled]="isOperationRunning" (click)="exportToPdf('floors')" aria-label="export"
+          class="disabled:contrast-50 icon-button">
+          <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
+        </button>
+        <button mat-button [disabled]="isOperationRunning" (click)="exportXlsx('floors')"
+          class="disabled:contrast-50 icon-button">
+          <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+        </button>
+      </div>
+
+      <section id="floorsTable" class="table-container">
+
+        <table mat-table [dataSource]="bll.wksByFloors">
+
+          <ng-container matColumnDef="floor">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Floor </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.floor}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Total Workstations </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.ttlWrkstns}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="avgPerDay">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Avg. Workstations Used Per Day </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.avgWrkstnsUsedPerDay}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="usage">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> % Used </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.usage}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="notUsed">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Not Used </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.notUsed}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="peak">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Single Day Peak </th>
+            <td mat-cell *matCellDef="let row" class="center-text">
+              <span (delayedHover)="openContextMenu($event, row)"
+                class="cursor-pointer hover:text-primary hover:underline underline-offset-4">
+                {{row.singleDayPeak}}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="table-header">
+            <th mat-header-cell *matHeaderCellDef colSpan="7" class="th-1 center-text">
+              Workstation Usage by Floor
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['table-header']"></tr>
+          <tr mat-header-row *matHeaderRowDef="floorDisplayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: floorDisplayedColumns;"> </tr>
+        </table>
+
+        <div *ngIf="isWksuLoading" class="w-full p-3">
+          <ion-skeleton-text [animated]="isWksuLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isWksuLoading && !bll.wksByFloors?.length" [message]="'No data found'" hideImage>
+        </no-data-found>
+
+      </section>
+    </div>
+
+    <div class="flex flex-col gap-y-2">
+      <div class="flex flex-row justify-end">
+        <button mat-button [disabled]="isOperationRunning" (click)="exportToPdf('neighborhoods')" aria-label="export"
+          class="disabled:contrast-50 icon-button">
+          <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
+        </button>
+        <button mat-button [disabled]="isOperationRunning" (click)="exportXlsx('neighborhoods')"
+          class="disabled:contrast-50 icon-button">
+          <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+        </button>
+      </div>
+
+      <section id="neighborhoodsTable" class="table-container">
+
+        <table mat-table [dataSource]="bll.wksByNeighborhoods">
+
+          <ng-container matColumnDef="neighborhood">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Neighborhood </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.neighborhood}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="total">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Total Workstations </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.ttlWrkstns}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="avgPerDay">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Avg. Workstations Used Per Day </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.avgWrkstnsUsedPerDay}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="usage">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> % Used </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.usage}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="notUsed">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Not Used </th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.notUsed}} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="peak">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Single Day Peak </th>
+            <td mat-cell *matCellDef="let row" class="center-text">
+              <span (delayedHover)="openContextMenu($event, row)"
+                class="cursor-pointer hover:text-primary hover:underline underline-offset-4">
+                {{row.singleDayPeak}}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="table-header">
+            <th mat-header-cell *matHeaderCellDef colSpan="7" class="th-1 center-text">
+              Workstation Usage by Neighborhood
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['table-header']"></tr>
+          <tr mat-header-row *matHeaderRowDef="neighborhoodDisplayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: neighborhoodDisplayedColumns;"> </tr>
+        </table>
+
+        <div *ngIf="isWksuLoading" class="w-full p-3">
+          <ion-skeleton-text [animated]="isWksuLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isWksuLoading && !bll.wksByNeighborhoods?.length" [message]="'No data found'" hideImage>
+        </no-data-found>
+
+      </section>
+    </div>
+
+  </div>
+</ng-template>
+
+<ng-template #pdfIcon>
+  <svg width="36" height="20" viewBox="0 0 48 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M1 24.0421V14.9614" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path d="M11.9629 1H22.0057" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path d="M22.0039 1C22.7323 1 23.3292 1.59927 23.3292 2.32284" stroke="#0165C3" stroke-width="2"
+      stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M23.3301 2.32275V20.7447" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M23.3292 20.7446C23.3292 21.4694 22.7299 22.0674 22.0039 22.0674" stroke="#0165C3" stroke-width="2"
+      stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M22.0052 22.0674H7.55664" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M7.55721 22.0674C6.83486 22.0674 6.23438 21.4705 6.23438 20.7446" stroke="#0165C3" stroke-width="2"
+      stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M6.23438 20.7448V6.29972L11.963 1" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M12.2324 1V5.76875" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path d="M12.2316 5.7688C12.2316 6.15742 11.9088 6.47895 11.5215 6.47895" stroke="#0165C3" stroke-width="2"
+      stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M11.5232 6.47876H6.23438" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M30.6831 17.0419C31.0984 17.3879 31.3068 17.9238 31.3068 18.6425C31.3068 19.3647 31.0924 19.8946 30.6698 20.2307C30.2458 20.5646 29.5966 20.7351 28.7209 20.7351H27.6624V22.483H26.6562V16.5205H28.7039C29.6087 16.5206 30.2677 16.696 30.6831 17.0419ZM29.9717 19.5049C30.1727 19.2893 30.2725 18.9762 30.2725 18.5633C30.2725 18.1503 30.1458 17.8581 29.89 17.6875C29.6317 17.517 29.2335 17.4317 28.6842 17.4317H27.6622V19.8215H28.8316C29.3883 19.8215 29.7682 19.7143 29.9717 19.5049Z"
+      fill="#0165C3" />
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M37.0031 17.3027C37.5781 17.8192 37.8643 18.5452 37.8643 19.4733C37.8643 20.3979 37.5854 21.1323 37.0299 21.6732C36.4721 22.214 35.6195 22.4832 34.4695 22.4832H32.4902V16.5208H34.5377C35.6073 16.5208 36.4295 16.7789 37.0031 17.3027ZM36.8498 19.4977C36.8498 18.1335 36.0665 17.4489 34.5037 17.4489H33.4976V21.5368H34.6145C35.3356 21.5368 35.8898 21.365 36.2747 21.0227C36.6585 20.6767 36.8498 20.1701 36.8498 19.4977Z"
+      fill="#0165C3" />
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M40.1663 17.4587V19.0969H42.8119V20.0263H40.1663V22.4831H39.1602V16.5208H43.1359L43.1274 17.4587H40.1663Z"
+      fill="#0165C3" />
+    <path d="M26.7051 13.0149H44.4546" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M44.4531 13.0149C45.53 13.0149 46.3996 13.8871 46.3996 14.9613" stroke="#0165C3" stroke-width="2"
+      stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M46.3984 14.9614V24.0421" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M46.3996 24.042C46.3996 25.1162 45.53 25.986 44.4531 25.986" stroke="#0165C3" stroke-width="2"
+      stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M44.4537 25.9858H2.94727" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M2.94642 25.986C1.87217 25.986 1 25.1163 1 24.042" stroke="#0165C3" stroke-width="2"
+      stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1 14.9613C1 13.8871 1.87217 13.0149 2.94642 13.0149" stroke="#0165C3" stroke-width="2"
+      stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M14.957 7.12451V18.9081" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M14.957 18.9078L18.6866 15.1768" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M14.9574 18.9079L10.877 14.825" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+      stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</ng-template>
+
+<div class="context-menu" [style.left]="contextMenuPosition.x" [style.top]="contextMenuPosition.y"
+  [matMenuTriggerFor]="contextMenu" (onMenuClose)="onContextMenuClose()">
+</div>
+
+<mat-menu class="menu-as-tooltip" #contextMenu="matMenu">
+  <button *ngIf="menuData" mat-menu-item (click)="navigateToHeatMap()">
+    {{menuData.peakDate}}
+    <mat-icon color="primary">location_on</mat-icon>
+  </button>
+</mat-menu>

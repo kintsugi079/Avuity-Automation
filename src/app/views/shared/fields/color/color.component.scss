@@ -1,0 +1,21 @@
+:host {
+    display: flex;
+    flex-direction: column;
+}
+
+.color-box {
+    margin: 6px 0 10px 4px;
+    height: 24px !important;
+    width: 24px !important;
+    min-width: unset !important;
+    padding: 0 !important;
+    border: 1px solid #aaaaaa !important;
+    outline: 5px solid #e0e0e0aa !important;
+    border-radius: 4px !important;
+    clear: both !important;
+    cursor: pointer;
+}
+
+.disabled {
+    outline: none !important;
+}

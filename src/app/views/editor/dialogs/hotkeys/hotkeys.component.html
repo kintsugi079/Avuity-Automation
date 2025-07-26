@@ -1,0 +1,193 @@
+<h1 mat-dialog-title>Keyboard Shortcuts</h1>
+
+<mat-dialog-content>
+
+    <div *ngIf="!touring; else tour" class="flex flex-row gap-x-10 mx-6">
+        <div class="flex flex-col">
+
+            <h4>Editor</h4>
+
+            <div class="flex flex-col gap-y-4 mb-6">
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Save changes</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>S</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Discard changes</span>
+                    <button mat-raised-button disableRipple>Shift</button>
+                    <button mat-raised-button disableRipple>Esc</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Undo changes</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>Z</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Redo changes</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>Y</button>
+                </div>
+
+            </div>
+
+            <h4>Preview</h4>
+
+            <div class="flex flex-col gap-y-4 mb-6">
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Preview in new tab</span>
+                    <button mat-raised-button disableRipple>Alt</button>
+                    <button mat-raised-button disableRipple>T</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Preview in new window</span>
+                    <button mat-raised-button disableRipple>Alt</button>
+                    <button mat-raised-button disableRipple>N</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Preview dashboard</span>
+                    <button mat-raised-button disableRipple>Alt</button>
+                    <button mat-raised-button disableRipple>P</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="flex flex-col">
+
+            <h4>Actions</h4>
+
+            <div class="flex flex-col gap-y-4 mb-6">
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Rename Layout</span>
+                    <button mat-raised-button disableRipple>F2</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Mark Default</span>
+                    <button mat-raised-button disableRipple>Alt</button>
+                    <button mat-raised-button disableRipple>Shift</button>
+                    <button mat-raised-button disableRipple>D</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Create Layout</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>Alt</button>
+                    <button mat-raised-button disableRipple>N</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Clone Layout</span>
+                    <button mat-raised-button disableRipple>Alt</button>
+                    <button mat-raised-button disableRipple>Shift</button>
+                    <button mat-raised-button disableRipple>D</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Delete Layout</span>
+                    <button mat-raised-button disableRipple>Shift</button>
+                    <button mat-raised-button disableRipple>Delete</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Download Layout</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>J</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Upload Layout</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>U</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Add row below</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>Alt</button>
+                    <button mat-raised-button disableRipple>↓</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Add row above</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>Alt</button>
+                    <button mat-raised-button disableRipple>↑</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="flex flex-col">
+
+            <h4>Navigation</h4>
+
+            <div class="flex flex-col gap-y-4 mb-6">
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Next Layout</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>Right Arrow</button>
+                </div>
+
+                <div class="flex flex-row items-center gap-x-2">
+                    <span class="name">Previous Layout</span>
+                    <button mat-raised-button disableRipple>Ctrl</button>
+                    <button mat-raised-button disableRipple>Left Arrow</button>
+                </div>
+
+            </div>
+
+            <ng-container *ngTemplateOutlet="tour"></ng-container>
+
+        </div>
+    </div>
+
+</mat-dialog-content>
+
+<ng-template #tour>
+    <h4>Tour</h4>
+
+    <div class="flex flex-col gap-y-4 mb-6">
+
+        <div class="flex flex-row items-center gap-x-2">
+            <span class="name">Start tour</span>
+            <button mat-raised-button disableRipple>Ctrl</button>
+            <button mat-raised-button disableRipple>Alt</button>
+            <button mat-raised-button disableRipple>T</button>
+        </div>
+
+        <div class="flex flex-row items-center gap-x-2">
+            <span class="name">Previous step</span>
+            <button mat-raised-button disableRipple>←</button>
+        </div>
+
+        <div class="flex flex-row items-center gap-x-2">
+            <span class="name">Next step</span>
+            <button mat-raised-button disableRipple>→</button>
+        </div>
+
+        <div class="flex flex-row items-center gap-x-2">
+            <span class="name">End tour</span>
+            <button mat-raised-button disableRipple>Esc</button>
+        </div>
+
+    </div>
+</ng-template>
+
+<mat-dialog-actions align="end">
+    <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+        Close
+    </button>
+</mat-dialog-actions>

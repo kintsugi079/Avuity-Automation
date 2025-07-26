@@ -1,0 +1,155 @@
+::ng-deep .table-container {
+  overflow: auto;
+  margin-top: 15px;
+  border-left: 1px solid rgba(0,0,0,.12);
+  border-top: 1px solid rgba(0,0,0,.12);
+  border-bottom: 1px solid rgba(0,0,0,.12);
+  background: white;
+}
+
+::ng-deep .mat-table {
+  width: 100%;
+}
+
+::ng-deep .mat-table td, .mat-table th{
+  padding: 10px;
+}
+
+::ng-deep td.mat-cell, th.mat-header-cell  {
+  border-right: 1px solid rgba(0,0,0,.12);
+  padding: 10px !important;
+ }
+
+::ng-deep td.mat-cell:first-child, th.mat-header-cell:first-child {
+  padding-left: 10px !important;
+  border-left: 0px solid rgba(0,0,0,.12);
+}
+
+::ng-deep .mat-table th{
+  font-size: 16px;
+  font-weight: 700;
+  top: -1px !important;
+}
+
+/* Removed old button-related CSS rules - now using flexbox layout */
+
+::ng-deep .location-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0px;
+  cursor: pointer;
+  padding: 4px 0;
+  min-height: 32px;
+}
+
+::ng-deep .location-cell:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+::ng-deep .expand-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+::ng-deep .location-name {
+  flex: 1;
+  word-wrap: break-word;
+  white-space: normal;
+  line-height: 1.4;
+  font-weight: 400;
+  margin-top: 5px;
+}
+
+::ng-deep .red{
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  background-color:rgba(240, 80, 80, 1.0);
+  color:#ffffff;
+  cursor: pointer;
+}
+
+::ng-deep .yellow{
+  width: 100%;
+  padding: 10px;
+  background-color:yellow;
+  text-align: center;
+  color:#000000;
+  cursor: pointer;
+}
+
+::ng-deep .gray{
+  width: calc(100% - 5px);
+  padding: 10px;
+  background-color:rgb(145, 145, 141);
+  text-align: center;
+  color:#000000;
+  cursor: pointer;
+}
+
+::ng-deep .green{
+  width: 100%;
+  padding: 10px;
+  background-color:rgb(14, 212, 3);
+  text-align: center;
+  color:#ffffff;
+  cursor: pointer;
+}
+
+::ng-deep .no-pointer{
+  cursor: unset;
+}
+
+::ng-deep .na{
+  padding: 10px;
+  text-align: center;
+}
+
+::ng-deep .offline_hardware{
+  color: #000000;
+  font-weight: bold;
+}
+
+/// Timer Picker ///
+
+::ng-deep .custom-infix-form-field .mat-form-field-infix {
+  width: 106px !important;
+  min-width: 75px !important;
+  height: 20px !important;
+  // width: fit-content !important;
+}
+
+::ng-deep .mat-custom-form-field .mat-form-field {
+  display: flex !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-wrapper {
+  padding-bottom: 5px !important;
+  padding-right: 10px !important;
+}
+
+::ng-deep .custom-mat-select .mat-select-value {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-underline {
+  display: none !important;
+}
+
+::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+  transform: translateY(0%) !important;
+}
+
+::ng-deep .custom-mat-select .mat-select-trigger {
+  bottom: 4px !important;
+}
+
+::ng-deep .custom-infix-form-field .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: white !important;
+  padding: 0% !important;
+  border-bottom: white transparent !important;
+  height: 0px !important;
+}

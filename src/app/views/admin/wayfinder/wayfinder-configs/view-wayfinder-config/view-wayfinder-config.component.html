@@ -1,0 +1,58 @@
+<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div class="content">
+  <section class="table-container">
+    <table mat-table [dataSource]="detail">
+
+      <!-- Property Name Column -->
+      <ng-container matColumnDef="label1">
+        <td mat-cell *matCellDef="let a"> {{a.label}} </td>
+      </ng-container>
+
+      <!-- Property Value Column -->
+      <ng-container matColumnDef="value1">
+        <td mat-cell *matCellDef="let a">
+          <ng-container *ngIf="a.value">
+            <ng-container [ngSwitch]="a.type">
+              <ng-container *ngSwitchCase="DataType.Image">
+                <auth-img [url]="a.value" [classes]="'h-8'" hideError></auth-img>
+              </ng-container>
+              <ng-container *ngSwitchCase="DataType.Color">
+                <div class="color-box" [style.background-color]="a.value"></div>
+              </ng-container>
+              <ng-container *ngSwitchCase="DataType.Boolean">
+                <div *ngIf="a.value == '1'" class="green box">Yes</div>
+                <div *ngIf="a.value == '0'" class="red box">No</div>
+              </ng-container>
+              <ng-container *ngSwitchDefault>{{a.value}}</ng-container>
+            </ng-container>
+
+            <ng-container *ngIf="isLoading && !a.value">
+              <ion-skeleton-text [animated]="isLoading" class="w-full h-5"></ion-skeleton-text>
+            </ng-container>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </section>
+</div>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+    Cancel
+  </button>
+  <button [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+    Edit
+  </button>
+</mat-dialog-actions>

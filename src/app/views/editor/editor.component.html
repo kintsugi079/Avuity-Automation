@@ -1,0 +1,337 @@
+<mat-progress-bar class="!absolute z-50" *ngIf="isOperationRunning" mode="indeterminate"></mat-progress-bar>
+
+<tour></tour>
+
+<div class="flex flex-row flex-grow">
+
+    <div *ngIf="dockSide == DockSide.Left" class="flex flex-row left-viewer">
+
+        <ng-container *ngTemplateOutlet="tabsTemplate; context: { right: false }"></ng-container>
+
+        <div class="flex flex-col h-full left-viewer-content">
+
+            <div #leftPanel class="side-panel" [style.width.px]="panelWidth">
+                <div [hidden]="collapseSidePanel" class="px-[10px]">
+                    <ng-container *ngTemplateOutlet="panelsTemplate"></ng-container>
+                </div>
+            </div>
+
+            <div class="resize resize__right" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)"
+                [targetElement]="leftPanel" [direction]="ResizeDirection.RIGHT">
+                <span class="resize-line"></span>
+                <button mat-fab class="panel-resize" [class.invisible]="!collapseSidePanel"
+                    matTooltip="{{collapseSidePanel ? 'Expand (Ctrl + ])' : 'Collapse (Ctrl + [)'}}"
+                    matTooltipPosition="above">
+                    <mat-icon>{{ collapseSidePanel ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+                </button>
+                <span class="resize-padding"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="flex flex-col w-full h-full middle-layer">
+
+        <div class="flex flex-row items-center justify-between w-full h-14 toolbar">
+            <span class="text-lg single-line ml-4">Size 1024 x 768</span>
+            <ng-container *ngTemplateOutlet="toolbarActions"></ng-container>
+        </div>
+
+        <div #layoutContainer class="flex flex-col h-full layout-container">
+            <div #container class="flex flex-row container" [class.drop-indicator]="dropIndicator">
+                <dashboard [config]="config" (drop)="onDrop($event)" (config)="onConfig($event)"
+                    (loading)="onLoad($event)">
+                </dashboard>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="dockSide == DockSide.Right" class="flex flex-row right-viewer">
+
+        <div class="flex flex-col h-full right-viewer-content">
+
+            <div class="resize resize__left" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)"
+                [targetElement]="rightPanel" [direction]="ResizeDirection.LEFT">
+                <span class="resize-line"></span>
+                <button mat-fab class="panel-resize" [class.invisible]="!collapseSidePanel"
+                    matTooltip="{{collapseSidePanel ? 'Expand (Ctrl+])' : 'Collapse (Ctrl+[)'}}"
+                    matTooltipPosition="above">
+                    <mat-icon>{{ collapseSidePanel ? 'chevron_left' : 'chevron_right' }}</mat-icon>
+                </button>
+                <span class="resize-padding"></span>
+            </div>
+
+            <div #rightPanel class="side-panel" [style.width.px]="panelWidth">
+                <div [hidden]="collapseSidePanel" class="px-[10px]">
+                    <ng-container *ngTemplateOutlet="panelsTemplate"></ng-container>
+                </div>
+            </div>
+
+        </div>
+
+        <ng-container *ngTemplateOutlet="tabsTemplate; context: { right: true }"></ng-container>
+
+    </div>
+</div>
+
+
+
+<!-- Templates Start -->
+
+<ng-template #tabsTemplate let-right="right">
+    <div class="flex flex-col space-y-4 justify-between tabs">
+
+        <div class="flex flex-col items-center space-y-1 side-button-container">
+            <button mat-icon-button class="toolbar-button bar-button" (click)="home()">
+                <mat-icon>home</mat-icon>
+            </button>
+            <button mat-icon-button class="toolbar-button bar-button" [matMenuTriggerFor]="accMenu"
+                [matTooltip]="accInfo">
+                <mat-icon>account_circle</mat-icon>
+            </button>
+            <button mat-icon-button class="toolbar-button bar-button"
+                (click)="onDock(right ? DockSide.Left : DockSide.Right)"
+                matTooltip="{{right ? 'Dock at left side' : 'Dock at right side'}}">
+                <mat-icon svgIcon="{{right ? 'dock_to_right' : 'dock_to_left'}}"></mat-icon>
+            </button>
+            <button mat-icon-button class="toolbar-button bar-button" [matMenuTriggerFor]="helpMenu" matTooltip="Help">
+                <mat-icon>help</mat-icon>
+            </button>
+        </div>
+
+        <div tourAnchor="sideTabs">
+            <span class="rotate-90-deg" [class.selected]="isSelected(Tab.Explorer)" (click)="onTab(Tab.Explorer)">
+                Explorer
+            </span>
+            <span class="rotate-90-deg" [class.selected]="isSelected(Tab.Properties)" (click)="onTab(Tab.Properties)">
+                Properties
+            </span>
+            <span class="rotate-90-deg" [class.selected]="isSelected(Tab.Toolbox)" (click)="onTab(Tab.Toolbox)">
+                Toolbox
+            </span>
+        </div>
+
+        <span class="flex-grow"></span>
+    </div>
+</ng-template>
+
+
+<ng-template #panelsTemplate>
+    <div class="flex items-center w-full h-14">
+        <mat-single-select tourAnchor="layoutSelect" class="w-full" [model]="layoutControl" [options]="layouts"
+            placeholder="Select Layout" valueKey="id" labelKey="name" (modelChange)="onLayoutChange($event)" optionLabel
+            hideVoidOption [rounded]="false" showCount>
+        </mat-single-select>
+    </div>
+
+    <div *ngIf="layout" [ngSwitch]="tab" class="flex flex-col w-full h-[calc(100vh-68px)] overflow-y-auto">
+        <ng-container *ngSwitchCase="Tab.Explorer">
+            <explorer [width]="panelWidth" [config]="config"></explorer>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="Tab.Properties">
+            <properties [config]="selection"></properties>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="Tab.Toolbox">
+            <toolbox [config]="selection" [width]="panelWidth" (drag)="onDrag($event)"></toolbox>
+        </ng-container>
+    </div>
+</ng-template>
+
+<ng-template #toolbarActions>
+    <div tourAnchor="toolbarActions" class="flex flex-row space-x-0.5 toolbar-actions">
+
+        <mat-divider vertical></mat-divider>
+
+        <button [disabled]="!canAddChild" mat-icon-button color="primary" (click)="addLayout(Direction.Start)"
+            matTooltip="Add row above (Ctrl+Alt+↑)">
+            <mat-icon svgIcon="add_row_above"></mat-icon>
+        </button>
+
+        <button [disabled]="!canAddChild" mat-icon-button color="primary" (click)="addLayout(Direction.End)"
+            matTooltip="Add row below (Ctrl+Alt+↓)">
+            <mat-icon svgIcon="add_row_below"></mat-icon>
+        </button>
+
+        <!-- <mat-divider vertical></mat-divider>
+
+        <button [disabled]="!hasPrevious" mat-icon-button color="primary" (click)="previous()"
+            matTooltip="Previous (Ctrl+←)">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+
+        <button [disabled]="!hasNext" mat-icon-button color="primary" (click)="next()" matTooltip="Next (Ctrl+→)">
+            <mat-icon>arrow_forward</mat-icon>
+        </button> -->
+
+        <mat-divider vertical></mat-divider>
+
+        <button mat-icon-button color="primary" (click)="create()" matTooltip="Create (Ctrl+Alt+N)">
+            <mat-icon>add_circle</mat-icon>
+        </button>
+
+        <button [disabled]="!canClone" mat-icon-button color="primary" (click)="clone()"
+            matTooltip="Clone (Alt+Shift+D)">
+            <mat-icon svgIcon="tab_inactive"></mat-icon>
+        </button>
+
+        <mat-divider vertical></mat-divider>
+
+        <button [disabled]="!canRename" mat-icon-button color="primary" (click)="rename()" matTooltip="Rename (F2)">
+            <mat-icon>border_color</mat-icon>
+        </button>
+
+        <button [disabled]="!canAction" mat-icon-button color="primary" (click)="markAsDefault()"
+            matTooltip="{{isDefault ? 'This is the Default Layout' : 'Mark as Default (Alt+Shift+D)'}}"
+            [disableRipple]="isDefault" [class.!cursor-default]="isDefault">
+            <mat-icon>{{isDefault ? 'check_box' : 'check_box_outline_blank'}}</mat-icon>
+        </button>
+
+        <button [disabled]="!canDelete" mat-icon-button color="warn" (click)="delete()"
+            matTooltip="{{isDefault ? 'Layout is in use, it can\'t be deleted' : 'Delete (Shift+Delete)'}}">
+            <mat-icon>delete</mat-icon>
+        </button>
+
+        <mat-divider vertical></mat-divider>
+
+        <button [disabled]="!canUndo" mat-icon-button color="primary" (click)="undo()" matTooltip="Undo (Ctrl+Z)">
+            <mat-icon>undo</mat-icon>
+        </button>
+
+        <button [disabled]="!canRedo" mat-icon-button color="primary" (click)="redo()"
+            matTooltip="Redo (Ctrl+Y or Ctrl+Shift+Z)">
+            <mat-icon>redo</mat-icon>
+        </button>
+
+        <button [disabled]="!canSave" mat-icon-button color="warn" (click)="discard()"
+            matTooltip="Discard (Shift+Esc or Esc twice)">
+            <mat-icon>clear_all</mat-icon>
+        </button>
+
+        <button [disabled]="!canSave" mat-icon-button color="primary" (click)="save()" matTooltip="Save (Ctrl+S)">
+            <mat-icon>save</mat-icon>
+        </button>
+
+        <mat-divider vertical></mat-divider>
+
+        <button [disabled]="!canAction" mat-icon-button color="primary" (click)="download()"
+            matTooltip="Download (Ctrl+J)">
+            <mat-icon color="primary" svgIcon="download"></mat-icon>
+        </button>
+
+        <mat-divider vertical></mat-divider>
+
+        <button [disabled]="!canAction" mat-icon-button color="primary" matTooltip="Preview Dashboard"
+            [matMenuTriggerFor]="previewMenu">
+            <mat-icon>slideshow</mat-icon>
+        </button>
+
+        <mat-divider vertical></mat-divider>
+
+        <button class="toolbar-button more-menu-button" mat-icon-button color="primary" [matMenuTriggerFor]="moreMenu"
+            matTooltip="More actions">
+            <mat-icon>more_horiz</mat-icon>
+        </button>
+
+    </div>
+</ng-template>
+
+<!-- Templates End -->
+
+
+<!-- Menus Start -->
+
+<mat-menu #previewMenu="matMenu">
+
+    <button mat-menu-item (click)="preview(1)">
+        <mat-icon color="primary">open_in_new</mat-icon>
+        <span>Open in a new tab</span>
+        <span class="float-right text-gray-500 ml-2">Alt+T</span>
+    </button>
+    <mat-divider></mat-divider>
+
+    <button mat-menu-item (click)="preview(2)">
+        <mat-icon color="primary" svgIcon="select_window"></mat-icon>
+        <span>Open in a new window</span>
+        <span class="float-right text-gray-500 ml-2">Alt+N</span>
+    </button>
+    <mat-divider></mat-divider>
+
+    <button mat-menu-item (click)="preview(3)">
+        <mat-icon color="primary">open_in_browser</mat-icon>
+        <span>Navigate to dashboard</span>
+        <span class="float-right text-gray-500 ml-2">Alt+P</span>
+    </button>
+
+</mat-menu>
+
+
+<mat-menu #moreMenu="matMenu">
+
+    <!-- <button [disabled]="!canAction" mat-menu-item (click)="download()">
+        <mat-icon [class.disabled]="!canAction" color="primary" svgIcon="download"></mat-icon>
+        <span>Download</span>
+        <span class="float-right text-gray-500 ml-2">Ctrl+J</span>
+    </button>
+    <mat-divider></mat-divider> -->
+
+    <button mat-menu-item (click)="upload()">
+        <mat-icon color="primary" svgIcon="upload"></mat-icon>
+        <span>Upload</span>
+        <span class="float-right text-gray-500 ml-2">Ctrl+U</span>
+    </button>
+    <mat-divider></mat-divider>
+
+    <button [disabled]="!hasNext" mat-menu-item (click)="next()">
+        <mat-icon [class.disabled]="!hasNext" color="primary">arrow_forward</mat-icon>
+        <span>Next</span>
+        <span class="float-right text-gray-500 ml-2">Ctrl+→</span>
+    </button>
+    <button [disabled]="!hasPrevious" mat-menu-item (click)="previous()">
+        <mat-icon [class.disabled]="!hasPrevious" color="primary">arrow_back</mat-icon>
+        <span>Previous</span>
+        <span class="float-right text-gray-500 ml-2">Ctrl+←</span>
+    </button>
+    <mat-divider></mat-divider>
+
+</mat-menu>
+
+
+<mat-menu #accMenu="matMenu">
+
+    <button mat-menu-item (click)="openProfile()">
+        <mat-icon color="primary">person</mat-icon>
+        <span>Profile</span>
+    </button>
+
+    <button mat-menu-item (click)="logout()">
+        <mat-icon color="primary">logout</mat-icon>
+        <span>Logout</span>
+    </button>
+
+    <button mat-menu-item (click)="support()">
+        <mat-icon color="primary">contact_support</mat-icon>
+        <span>Contact Support</span>
+    </button>
+
+</mat-menu>
+
+
+<mat-menu #helpMenu="matMenu">
+
+    <button mat-menu-item (click)="startTour()">
+        <mat-icon color="primary">tour</mat-icon>
+        <span>Take a tour</span>
+        <span class="float-right text-gray-500 ml-2">Ctrl+Alt+T</span>
+    </button>
+
+    <button mat-menu-item (click)="showHotkeys()">
+        <mat-icon color="primary">keyboard</mat-icon>
+        <span>Keyboard shortcuts</span>
+        <span class="float-right text-gray-500 ml-2">?</span>
+    </button>
+
+</mat-menu>
+
+<!-- Menus End -->

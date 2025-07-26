@@ -1,0 +1,39 @@
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
+import { DirectivesModule } from '../../../directives/directives.module';
+import { BarChartModule } from '../../../views/shared/charts/bar-chart/bar-chart.module';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
+import { MatTimeRangeModule } from '../../../views/shared/fields/material/time-range/time-range.module';
+import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
+import { PagerModule } from '../../../views/shared/pager/pager.module';
+import { RoutingModule } from './area-category-analysis-routing.module';
+import { AreaCategoryAnalysisPage } from './area-category-analysis.page';
+import { MaterialModule } from './material.module';
+
+@NgModule({
+  declarations: [
+    AreaCategoryAnalysisPage
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MaterialModule,
+    MatTimeRangeModule,
+    MatDateRangeModule,
+    WeekdaysComponent,
+    SingleSelectModule,
+    MultiSelectModule,
+    NoDataFoundComponent,
+    DirectivesModule,
+    BarChartModule,
+    PagerModule,
+    RoutingModule
+  ]
+})
+export class AreaCategoryAnalysisPageModule { }

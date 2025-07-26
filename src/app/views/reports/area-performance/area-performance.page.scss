@@ -1,0 +1,74 @@
+ion-popover {
+  --width: 320px;
+}
+
+.primary-svg path {
+  fill: var(--primary);
+}
+
+mat-table {
+  overflow-x: scroll;
+
+  .mat-row {
+    min-width: 1800px;
+  }
+
+  .mat-header-row {
+    min-width: 1800px;
+  }
+
+  .mat-cell {
+    min-width: 160px;
+  }
+
+  .mat-header-cell {
+    min-width: 160px;
+  }
+}
+
+/// time picker ///
+
+::ng-deep .custom-infix-form-field .mat-form-field-infix {
+  width: 106px !important;
+  min-width: 75px !important;
+  height: 20px !important;
+  margin-top: -2px !important;
+  // width: fit-content !important;
+}
+
+::ng-deep .mat-custom-form-field .mat-form-field {
+  display: flex !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-wrapper {
+  padding-bottom: 5px !important;
+  padding-right: 10px !important;
+}
+
+::ng-deep .custom-mat-select .mat-select-value {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+::ng-deep .custom-form-field .mat-form-field-underline {
+  display: none !important;
+}
+
+::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+  transform: translateY(0%) !important;
+}
+
+::ng-deep .custom-mat-select .mat-select-trigger {
+  bottom: 4px !important;
+}
+
+::ng-deep .custom-infix-form-field .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: white !important;
+  padding: 0% !important;
+  border-bottom: white transparent !important;
+  height: 0px !important;
+}
+
+/// time picker ///

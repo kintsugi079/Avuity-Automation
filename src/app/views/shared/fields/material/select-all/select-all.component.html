@@ -1,0 +1,4 @@
+<mat-checkbox class="mat-option w-full" color="primary" (click)="$event.stopPropagation()" [checked]="isChecked"
+    (change)="toggleSelection($event)">
+    {{text}}
+</mat-checkbox>

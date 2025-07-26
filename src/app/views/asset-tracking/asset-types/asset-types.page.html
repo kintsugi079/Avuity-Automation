@@ -1,0 +1,115 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Asset Type
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex bg-[#ECECFB] flex-col">
+    <!--Content-->
+
+    <!-- Asset Types -->
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+
+      <div class="flex space-x-2 items-center pb-4 justify-end">
+        <button [disabled]="!canCreate" mat-flat-button autofocus color="primary" (click)="createAssetType()">
+          <span>Create Asset Type</span>
+        </button>
+      </div>
+
+      <section class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+
+          <!-- Index Column -->
+          <ng-container matColumnDef="index" sticky>
+            <th mat-header-cell *matHeaderCellDef> # </th>
+            <td mat-cell *matCellDef="let i = index"> {{rowIndex(i)}} </td>
+          </ng-container>
+
+          <!-- Asset Type ID Column -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Asset Type ID </th>
+            <td mat-cell *matCellDef="let a"> {{a.id}} </td>
+          </ng-container>
+
+          <!-- Asset Type Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Asset Type Name </th>
+            <td mat-cell *matCellDef="let a"> {{a.name}} </td>
+          </ng-container>
+
+          <!-- Star Column -->
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let a; let i = index">
+
+              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+                (click)="openAssetType(a)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+                (click)="editAssetType(a)">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button [disabled]="!canDelete" mat-icon-button color="warn" class="small-icon-button"
+                (click)="presentPopover(a)">
+                <mat-icon>delete</mat-icon>
+              </button>
+
+            </td>
+          </ng-container>
+
+          <!-- Header row first group -->
+          <ng-container matColumnDef="header-index">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-id">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="idFilter"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-name">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="nameFilter"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipClass="app-tooltip"
+                matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+          <tr mat-header-row *matHeaderRowDef="extraHeaderColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        <div *ngIf="isLoading && !totalCount" class="w-full p-3">
+          <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+        </div>
+
+        <no-data-found *ngIf="!isLoading && !totalCount"></no-data-found>
+      </section>
+      <span class="flex-grow"></span>
+      <pager [disabled]="isOperationRunning" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="handlePageEvent($event)">
+      </pager>
+    </div>
+    <!--Content-->
+  </div>
+</ion-content>

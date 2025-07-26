@@ -1,0 +1,170 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800 single-line">
+      User Logs
+    </ion-label>
+  </div>
+  <ion-progress-bar *ngIf="isLoading" class="fixed" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
+  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
+      <section class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)" matSortActive="dateTime"
+          matSortDirection="desc" matSortDisableClear>
+
+          <ng-container matColumnDef="dateTime">
+            <th mat-header-cell mat-sort-header *matHeaderCellDef style="min-width: 170px;">Date & Time</th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.dateTime, filter: dateTimeFilter}">
+              </ng-container>
+            </td>
+
+          </ng-container>
+
+          <ng-container matColumnDef="username">
+            <th mat-header-cell *matHeaderCellDef style="min-width: 150px;">User</th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.username, filter: usernameFilter}">
+              </ng-container>
+            </td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header style="min-width: 150px;">Action</th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.action, filter: actionFilter}">
+              </ng-container>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="data">
+            <th mat-header-cell *matHeaderCellDef>Data</th>
+            <td mat-cell *matCellDef="let a">
+              <ng-container *ngTemplateOutlet="cellText; context: {value: a.data, filter:dataFilter}">
+              </ng-container>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let a">
+              <button *ngIf="a.old!=null || a.new!=null" mat-icon-button color="primary" class="small-icon-button"
+                (click)="viewLog(a, $event)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="header-dateTime">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="dateTimeFilter" placeholder="Search by Date"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+
+          <ng-container matColumnDef="header-username">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="usernameFilter" placeholder="Search by User"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+
+          <ng-container matColumnDef="header-action">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="actionFilter" placeholder="Search by Action"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-data">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+              <input type="search" matInput [formControl]="dataFilter" placeholder="Search by Data"
+                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
+            </th>
+          </ng-container>
+
+
+          <ng-container matColumnDef="header-star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
+                <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
+              </button>
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="noRecords">
+            <mat-footer-cell *matFooterCellDef [attr.colspan]="6">
+              No results found
+            </mat-footer-cell>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['dateTime', 'username', 'action', 'data', 'star']; sticky: true;"></tr>
+          <tr mat-header-row
+            *matHeaderRowDef="['header-dateTime', 'header-username', 'header-action','header-data','header-star']; sticky: true;">
+          </tr>
+          <tr mat-row *matRowDef="let row; columns: ['dateTime', 'username', 'action', 'data', 'star'];"></tr>
+        </table>
+        <pager [disabled]="isLoading" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
+          (page)="handlePageEvent($event)">
+        </pager>
+      </section>
+    </div>
+  </div>
+</ion-content>
+
+
+<ng-template #cellText let-value="value" let-filter="filter">
+  <ng-container *ngVar="filter.value as txt">
+    <ng-container *ngIf="value && txt; else elseBlock">
+      <span [innerHTML]="value | highlight: txt | domSanitizer"></span>
+    </ng-container>
+    <ng-template #elseBlock>{{value}}</ng-template>
+  </ng-container>
+</ng-template>
+
+<app-modal-panel [hidden]="!openModal" [backdropDismiss]="false" (close)="onModalDismissed($event)">
+
+  <div class="content" style="min-width: 400px;">
+    <div class="flex justify-between items-center">
+      <h3>Detail</h3>
+    </div>
+  </div>
+
+  <section class="table-container" style="margin-top: 15px;margin-bottom: 25px; max-height: calc(100vh - 300px);">
+    <table mat-table [dataSource]="detailTableData">
+
+      <ng-container matColumnDef="field">
+        <th mat-header-cell *matHeaderCellDef style="width: 200px;">Field</th>
+        <td mat-cell *matCellDef="let node">{{node.field}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="oldValue">
+        <th mat-header-cell *matHeaderCellDef>Old Value</th>
+        <td mat-cell *matCellDef="let node">{{node.oldValue}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="newValue">
+        <th mat-header-cell *matHeaderCellDef style="width: 200px;">New Value</th>
+        <td mat-cell *matCellDef="let node">{{node.newValue}}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['field', 'oldValue', 'newValue'];sticky: true"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['field', 'oldValue', 'newValue'];"></tr>
+    </table>
+  </section>
+
+
+  <div class="actions flex flex-row flex-grow items-center">
+    <span class="flex-grow"></span>
+    <button mat-stroked-button style="margin-bottom: 15px;" (click)="onModalDismissed($event)">
+      Ok
+    </button>
+  </div>
+
+</app-modal-panel>

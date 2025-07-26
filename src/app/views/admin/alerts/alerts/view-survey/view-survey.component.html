@@ -1,0 +1,39 @@
+<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+    <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+    Alert Survey - {{instance.alertName}} - {{instance.areaName}}
+</h1>
+
+<div class="content">
+    <section class="table-container">
+        <table mat-table [dataSource]="detail">
+
+            <!-- Property Name Column -->
+            <ng-container matColumnDef="label1">
+                <td mat-cell *matCellDef="let a"> {{a.label}} </td>
+            </ng-container>
+
+            <!-- Property Value Column -->
+            <ng-container matColumnDef="value1">
+                <td mat-cell *matCellDef="let a">
+                    <ng-container *ngIf="a.value">
+                        {{a.value}}
+                    </ng-container>
+                    <ng-container *ngIf="!a.value">
+                        <ion-skeleton-text animated class="w-full h-5"></ion-skeleton-text>
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </section>
+</div>
+
+<mat-dialog-actions align="end">
+    <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+        Cancel
+    </button>
+</mat-dialog-actions>

@@ -1,0 +1,192 @@
+<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
+
+<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+
+<div id="content" class="content" cdkScrollable>
+  <form [formGroup]="form">
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Area Name *</p>
+        <div class="relative rounded-md shadow-sm">
+          <input id="focusField" type="text" autocomplete="off" formControlName="name" [autoFocus]="!isViewOnly"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint *ngIf="hasError('name', 'required')">
+          <span class="field-hint">* Required</span>
+        </mat-hint>
+        <mat-hint *ngIf="hasError('name', 'duplicate')">
+          <span class="field-hint">"{{get('name')}}" already exists in this floor</span>
+        </mat-hint>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Capacity *</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" numberInput formControlName="capacity"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint *ngIf="hasError('capacity', 'required')">
+          <span class="field-hint">* Required</span>
+        </mat-hint>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-single-select [disabled]="isEditFlow || isCreationFlow" required [model]="getControl('buildingId')"
+          [options]="bll.buildings" label="Building" placeholder="Select Building" valueKey="BuildingId"
+          labelKey="buildingName">
+        </mat-single-select>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-single-select [disabled]="isEditFlow || isCreationFlow" required [model]="getControl('floorId')"
+          [options]="bll.floors" label="Floor" placeholder="Select Floor" valueKey="FloorId" labelKey="floorName">
+        </mat-single-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-search-select required [model]="getControl('areaTypeId')" [options]="bll.areaTypes" label="Area Type"
+          placeholder="Select Area Type" valueKey="AreaTypeId" labelKey="areaTypeName" [displayTxt]="areaTypeTxt()">
+        </mat-search-select>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-single-select [model]="getControl('areaGroupId')" [options]="bll.areaGroups" label="Area Group"
+          placeholder="Select Area Group" valueKey="AreaGroupId" labelKey="groupName">
+        </mat-single-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-single-select [model]="getControl('neighborhoodId')" [options]="bll.neighborhoods" label="Neighborhood"
+          placeholder="Select Neighborhood" valueKey="NeighborhoodId" labelKey="neighborhoodName">
+        </mat-single-select>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-search-select [model]="getControl('departmentId')" [options]="bll.departments" label="Department"
+          placeholder="Select Department" valueKey="DepartmentId" labelKey="departmentName"
+          [displayTxt]="departmentTxt()">
+        </mat-search-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row space-x-4" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-search-select [model]="getControl('motionZoneId')" [options]="bll.motionZones" label="Motion Zone"
+          placeholder="Select Motion Zone" valueKey="MotionZoneId" labelKey="motionZoneName"
+          [displayTxt]="motionZoneTxt()">
+        </mat-search-select>
+        <mat-hint *ngIf="associatedSensor">
+          <span class="field-hint">
+            Sensor assignment exists ({{associatedSensor}})
+          </span>
+        </mat-hint>
+      </div>
+
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-single-select [model]="getControl('bookingStandardId')" [options]="bll.bookingStandards"
+          label="Booking Standard" placeholder="Select Booking Standard" valueKey="booking_standard_id"
+          labelKey="booking_standard_name">
+        </mat-single-select>
+      </div>
+    </div>
+
+    <div class="flex flex-row checkboxes space-x-4" [class.column]="isSmallScreen">
+      <div class="checkbox" [class.field-full]="isSmallScreen">
+        <mat-checkbox color="primary" formControlName="visible" class="sm:text-sm">
+          Visible
+        </mat-checkbox>
+      </div>
+      <div class="checkbox" [class.field-full]="isSmallScreen">
+        <mat-checkbox color="primary" formControlName="bookable" class="sm:text-sm">
+          Bookable
+        </mat-checkbox>
+      </div>
+      <div class="checkbox" [class.field-full]="isSmallScreen">
+        <mat-checkbox color="primary" formControlName="trafficArea" class="sm:text-sm">
+          Traffic Area
+        </mat-checkbox>
+      </div>
+
+      <div class="checkbox" [class.field-full]="isSmallScreen">
+        <mat-checkbox color="primary" formControlName="private" class="sm:text-sm">
+          Private
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <div class="w-full mb-[22px]">
+      <p class="text-gray-800 font-medium text-sm py-1 single-line">Area Description</p>
+      <div class="relative rounded-md shadow-sm">
+        <textarea formControlName="description" placeholder="Write Description..."
+          class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </textarea>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Booking Resource Type</legend>
+      <div class="field field-full" *ngIf="!get('useInternal')">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">O365 / Google Resource Email</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" formControlName="o365Name"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+        <mat-hint *ngIf="hasError('o365Name', 'required')">
+          <span class="field-hint">O365 / Google Resource Email Required</span>
+        </mat-hint>
+        <mat-hint *ngIf="get('bookable') && !hasError('o365Name', 'required') && !isValidEmail(get('o365Name'))">
+          <span class="field-hint">Invalid O365 / Google Resource Email value</span>
+        </mat-hint>
+      </div>
+
+      <div class="checkbox field-full">
+        <mat-checkbox color="primary" formControlName="useInternal" class="sm:text-sm">
+          Use Internal Calendar
+        </mat-checkbox>
+      </div>
+    </fieldset>
+
+    <div class="flex flex-row space-x-4 mb-6" [class.column]="isSmallScreen">
+      <div class="field" [class.field-full]="isSmallScreen">
+        <mat-multi-select [model]="getControl('amenities')" [options]="bll.amenities" label="Amenities"
+          placeholder="Select Amenities" valueKey="AmenityId" labelKey="Name">
+        </mat-multi-select>
+      </div>
+      <div class="field" [class.field-full]="isSmallScreen">
+        <p class="text-gray-800 font-medium text-sm py-1 single-line">Area Space ID</p>
+        <div class="relative rounded-md shadow-sm">
+          <input type="text" autocomplete="off" formControlName="spaceId"
+            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<mat-dialog-actions align="end" class="mx-6">
+  <button *ngIf="!isSmallScreen" mat-stroked-button mat-dialog-close>
+    Cancel
+  </button>
+  <button *ngIf="isViewOnly" mat-flat-button color="primary" cdkFocusInitial (click)="onEdit()">
+    Edit
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+    Reset
+  </button>
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+    Save
+  </button>
+</mat-dialog-actions>
