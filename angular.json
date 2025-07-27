@@ -70,7 +70,6 @@
           },
           "configurations": {
             "development": {
-              "aot": true, 
               "assets": [
                 {
                   "glob": "**/*",
@@ -99,7 +98,6 @@
               "extractLicenses": false
             },
             "production": {
-              "aot": true, 
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
