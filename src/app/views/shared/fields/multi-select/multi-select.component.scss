@@ -61,19 +61,3 @@ ion-popover {
     --min-width: 260px;
 }
 
-ion-checkbox {
-    --border-radius: 50%;
-    --border-width: 1px;
-    --size: 26px;
-    --checkmark-width: 1.5px;
-    --border-color: rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.23);
-    --transition: none;
-    --color-checked: var(--ion-color-primary, #3880ff);
-  
-}
-
-ion-checkbox.checkbox-checked::part(container) {
-   padding: 3px; 
-}
-
-

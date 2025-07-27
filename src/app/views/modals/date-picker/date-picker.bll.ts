@@ -1,21 +1,15 @@
 import { Injectable, Injector } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { CalendarOptions } from '@fullcalendar/core';
 import { extendMoment } from 'moment-range';
 import { Subject, take } from 'rxjs';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { BaseBll } from '../../../commons/base.bll';
 
-// Custom interface extending CalendarOptions to include daysConfig and pickMode
-interface CustomCalendarOptions extends CalendarOptions {
-  daysConfig?: any[];
-  pickMode?: 'multi' | 'single';
-}
 
 @Injectable()
 export class DatePickerBll extends BaseBll {
 
-  calendarOptions: CustomCalendarOptions = {};
+  private calendarOptions: any = {daysConfig: [], pickMode:  'single'};
 
   weeklyLimit: number;
 
@@ -376,6 +370,9 @@ export class DatePickerBll extends BaseBll {
       this.translate.instant("Date-picker.months.dec"),
     ]
 
+     // Store daysConfig in calendarOptions for dateClass function to access
+     this.calendarOptions.daysConfig = _daysConfig;
+     this.daysConfigSubject.next(_daysConfig);
   }
 
   // Add configured dates to days config
@@ -395,9 +392,7 @@ export class DatePickerBll extends BaseBll {
         });
       }
     });
-     // Store daysConfig in calendarOptions for dateClass function to access
-     this.calendarOptions.daysConfig = daysConfig;
-     this.daysConfigSubject.next(daysConfig);
+    
   }
   // Add configured dates to days config
 
@@ -541,11 +536,26 @@ export class DatePickerBll extends BaseBll {
     return '';
   };
 
-  today = new Date();
   filterDates = (date: Date | null): boolean => {
     if (!date) return false;
+    
+    // Check if date is today or later (basic filter)
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    return date >= today;
+    if (date < today) {return false;}
+    if (date > this.bookingLimitDate) {return false;}
+    
+    // Check daysConfig for specific date restrictions
+    const dateString = this.moment(date).format('YYYY-MM-DD');
+    const dayConfig = this.calendarOptions.daysConfig?.find(config => 
+      this.moment(config.date).format('YYYY-MM-DD') === dateString
+    );
+    //console.log(dateString)
+    // If date has a configuration and is marked as disabled, filter it out
+    if (dayConfig){
+      //console.log(dayConfig)
+      return dayConfig.disable ? false : true;
+    }
+    return true;
   };
 }

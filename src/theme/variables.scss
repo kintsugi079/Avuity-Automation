@@ -119,14 +119,17 @@
 	--mat-select-panel-background-color: #ffffff;
 	--mat-option-selected-state-layer-color: #ffffff;
 	--mat-fab-container-color: var(--primary);
+	--mat-fab-small-container-color: var(--primary);
 	--mat-chip-elevated-container-color: var(--primary);
 	--mat-chip-label-text-color: #ffffff;
 	--mat-chip-with-trailing-icon-trailing-icon-color: #ffffff;
 	--mat-datepicker-calendar-date-selected-state-background-color: var(--primary);
+	--mat-dialog-container-shape: 5px;
+	--mat-button-outlined-container-shape: 5px;
+	--mat-button-filled-container-shape: 5px;
 	--mat-sys-primary: var(--primary);
 	--border-radius: 50%;
-}
-
+ }
 
 html,
 body {
@@ -161,5 +164,3 @@ html {
   .ol-control{
 	--ol-subtle-background-color: rgba(0,0,0,.12);
   }
-
-  

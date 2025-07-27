@@ -1,17 +1,12 @@
 import { Injectable, Injector } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { CalendarOptions } from '@fullcalendar/core';
 import { extendMoment } from 'moment-range';
 import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
 import { AreaDetails } from './reserve-booking.model';
 import { RecentBooking, recentBookings$ } from './reserve-booking.shared';
 import moment from 'moment-timezone';
-
-interface CustomCalendarOptions extends CalendarOptions {
-  daysConfig?: any[];
-  pickMode?: 'multi' | 'single';
-}
+import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Injectable()
 export class ReserveBookingBll extends BaseBll {
@@ -22,11 +17,13 @@ export class ReserveBookingBll extends BaseBll {
   private editAreaDetails: BehaviorSubject<AreaDetails> = new BehaviorSubject<AreaDetails>(null);
   private bookings: BehaviorSubject<any> = new BehaviorSubject<any>(null);
   private areaBookedSlots: BehaviorSubject<{}> = new BehaviorSubject<{}>(null);
+  private daysConfigSubject: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+
   bookingLimitDate = null;
   bookingLimitDateCount = null;
   advanceBookingDate = null;
   advanceBookingDateCount = null;
-  cal_options: CustomCalendarOptions = {};
+  calOptions: any = {};
   selectedMonth = new Date().getMonth() + 1;
   startTime = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format('HH:mm');
   endTime = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('HH:mm');
@@ -58,6 +55,7 @@ export class ReserveBookingBll extends BaseBll {
   areaTypeName;
   wkstnTypes = [];
   editAreaId: string = '';
+
 
   constructor(
     injector: Injector,
@@ -406,8 +404,6 @@ export class ReserveBookingBll extends BaseBll {
           let startMoment = this._moment.utc(item.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
           let endMoment = this._moment.utc(item.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
           let d = startMoment.format('YYYY-MM-DD'), startTime = startMoment.format('HH:mm'), endTime = endMoment.format('HH:mm');
-          console.dir(item)
-          console.log(`Date: ${d}, Start Time: ${startTime}, End Time: ${endTime}, Start: ${this.startTime}, End: ${this.endTime}`);
           if((this.wkstnTypes.includes(this.areaTypeName) && this.wkstnTypes.includes(item.areaTypeName)) || this.areaTypeName == item.areaTypeName){
             const startComparison = this._moment(startTime, 'HH:mm').isSameOrAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(startTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
                                     || this._moment(this.startTime, 'HH:mm').isSameOrAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.startTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
@@ -452,11 +448,13 @@ export class ReserveBookingBll extends BaseBll {
     //#endregion Disable Dates based on Weekly Limit Check
     
     // Store days config for FullCalendar conversion
-    this.cal_options = {
+    this.calOptions = {
       daysConfig: _daysConfig,
       validRange: validRange,
       hiddenDays: this.disableWeeks
     };
+     console.dir(this.calOptions.daysConfig)
+     this.daysConfigSubject.next(_daysConfig);
   }
 
   async translateMonths() {
@@ -498,57 +496,11 @@ export class ReserveBookingBll extends BaseBll {
         });
       }
     });
+
   }
 
-  // Convert days config to FullCalendar events format
-  convertDaysConfigToEvents(daysConfig: any[]): any[] {
-    const events = [];
-    
-    daysConfig.forEach(config => {
-      if (config.disable) {
-        // Create disabled event
-        events.push({
-          start: config.date.format('YYYY-MM-DD'),
-          end: config.date.format('YYYY-MM-DD'),
-          display: 'background',
-          backgroundColor: this.getBackgroundColorForCssClass(config.cssClass),
-          className: config.cssClass,
-          selectable: false,
-          editable: false
-        });
-      } else if (config.cssClass) {
-        // Create regular event
-        events.push({
-          start: config.date.format('YYYY-MM-DD'),
-          end: config.date.format('YYYY-MM-DD'),
-          title: config.subTitle || '',
-          backgroundColor: this.getBackgroundColorForCssClass(config.cssClass),
-          borderColor: this.getBackgroundColorForCssClass(config.cssClass),
-          className: config.cssClass,
-          selectable: true,
-          editable: false
-        });
-      }
-    });
-    
-    return events;
-  }
 
-  // Get background color based on CSS class
-  getBackgroundColorForCssClass(cssClass: string): string {
-    switch (cssClass) {
-      case 'cal-booked-highlight':
-        return '#4CAF50'; // Green for booked
-      case 'cal-full-highlight':
-        return '#F44336'; // Red for full/no availability
-      case 'cal-limit-highlight':
-        return '#FF9800'; // Orange for limit reached
-      default:
-        return '#9E9E9E'; // Gray for blocked
-    }
-  }
   // Add configured dates to days config
-
   disableBookedDates(daysConfig, bookedDates, weekRange, selectedDates) {
     weekRange.forEach(wr => {
       if (bookedDates && bookedDates.includes(this.moment(wr).format('YYYY-MM-DD')) && !selectedDates.includes(wr.format('YYYY-MM-DD'))) {
@@ -744,6 +696,50 @@ export class ReserveBookingBll extends BaseBll {
     });
   }
 
+  // Date class function for mat-calendar
+  dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+    // Only apply classes in month view
+    if (view !== 'month') {
+      return '';
+    }
+    const dateString = this.moment(cellDate).format('YYYY-MM-DD');
+  
+    // Find the day configuration for this date
+    const dayConfig = this.calOptions.daysConfig?.find(config => 
+      this.moment(config.date).format('YYYY-MM-DD') === dateString
+    );
+    
+    if (dayConfig) {
+      return dayConfig.cssClass || '';
+    }
+
+
+    return '';
+  };
+
+  filterDates = (date: Date | null): boolean => {
+    if (!date) return false;
+    
+    // Check if date is today or later (basic filter)
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (date < today) {return false;}
+    if (date > this.bookingLimitDate) {return false;}
+    
+    // Check daysConfig for specific date restrictions
+    const dateString = this.moment(date).format('YYYY-MM-DD');
+    const dayConfig = this.calOptions.daysConfig?.find(config => 
+      this.moment(config.date).format('YYYY-MM-DD') === dateString
+    );
+    //console.log(dateString)
+    // If date has a configuration and is marked as disabled, filter it out
+    if (dayConfig){
+      //console.log(dayConfig)
+      return dayConfig.disable ? false : true;
+    }
+    return true;
+  };
+
   //#region Observable Getters
   public get dates$(): Observable<[]> {
     return this.dates.asObservable();
@@ -768,6 +764,10 @@ export class ReserveBookingBll extends BaseBll {
   }
   public get areaBookedSlots$(): Observable<{}> {
     return this.areaBookedSlots.asObservable();
+  }
+
+  public get daysConfig$(): Observable<{}> {
+    return this.daysConfigSubject.asObservable();
   }
   //#endregion Observable Getters
 

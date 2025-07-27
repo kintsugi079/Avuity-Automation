@@ -10,7 +10,7 @@
         <ion-select [interfaceOptions]="{size: 'cover'}" color="primary"
           class="rounded-sm h-8 w-full shadow-sm border-gray-300 bg-[#E5E5E5]" interface="popover"
           (ionChange)="LocationChange($event)" formControlName="locationId"
-          placeholder="{{'General.select-location'|translate}}" >
+          placeholder="{{'General.select-location'|translate}}" label-placement="floating">
           <ion-select-option *ngFor="let location of bll.locationList" value="{{location.locationId}}">
             {{location.locationName}}</ion-select-option>
         </ion-select>
@@ -19,7 +19,7 @@
           class="rounded-sm h-8 w-full shadow-sm border-gray-300 bg-[#E5E5E5] mt-2" interface="popover"
           [attr.disabled]="!bll.selectedLocation || bll.selectedLocation==='' || bll.selectedLocation === undefined"
           (ionChange)="BuildingChange($event)" formControlName="buildingId"
-          placeholder="{{'General.select-building'|translate}}">
+          placeholder="{{'General.select-building'|translate}}" label-placement="floating">
           <ion-select-option *ngFor="let building of bll.buildingList" value="{{building.buildingId}}">
             {{building.buildingName}}</ion-select-option>
         </ion-select>

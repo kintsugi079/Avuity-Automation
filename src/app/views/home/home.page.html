@@ -72,7 +72,7 @@
                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
                 <span class="text-xs text-gray-600">
-                  {{dmts.translateMonth(b.startDateTime | date:'MMM')}} {{ b.startDateTime | date: 'dd, YYYY'}} ({{
+                  {{dmts.translateMonth(b.startDateTime | date:'MMM')}} {{ b.startDateTime | date: 'dd, yyyy'}} ({{
                   dmts.translateDay(b.startDateTime | date:'EEE')}})
                 </span>
               </div>
@@ -186,14 +186,14 @@
           <div class="mt-2" *ngFor="let date of (datesList$ | async)">
             <!--date-->
             <span class="text-sm text-gray-700 font-semibold">
-              {{dmts.translateMonth(date | date:'MMM')}} {{ date | date: 'dd, YYYY'}} ({{ dmts.translateDay(date |
+              {{dmts.translateMonth(date | date:'MMM')}} {{ date | date: 'dd, yyyy'}} ({{ dmts.translateDay(date |
               date:'EEE')}})
             </span>
             <!--date-->
 
             <!--My Bookings card-->
             <div *ngFor="let booking of (allBookings$|async)">
-              <div *ngIf="(booking.startDateTime | date: 'YYYY-MM-dd') === date">
+              <div *ngIf="(booking.startDateTime | date: 'yyyy-MM-dd') === date">
                 <div class="bg-white shadow-sm rounded-xl p-4 mt-4" (click)="bookingInfo(booking)">
                   <div class="flex flex-row items-center justify-between">
                     <span class="text-gray-700 font-normal px-2">

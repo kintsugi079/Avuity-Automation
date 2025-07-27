@@ -179,7 +179,7 @@ export class MultiSelectComponent extends Base implements OnChanges {
 
   selectAll(event: any): void {
     if (!this.selecAllCheckboxFocused) {
-      return;
+      //return;
     }
     event.stopPropagation();
     const checked = event.detail.checked;
@@ -244,7 +244,7 @@ export class MultiSelectComponent extends Base implements OnChanges {
 
   onChange(event: any): void {
     if (this.selecAllCheckboxFocused) {
-      return;
+      //return;
     }
     const checked = event.detail.checked;
     const value = event.detail.value;

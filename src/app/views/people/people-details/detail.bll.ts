@@ -155,7 +155,7 @@ export class DetailBll {
     const events = this.convertDaysConfigToEvents(this._daysConfig);
     
     this.calendarOptions = {
-      initialView: 'dayGridMonth',
+      initialView: 'month',
       validRange: {
         start: this.date,
         end: this.endDate

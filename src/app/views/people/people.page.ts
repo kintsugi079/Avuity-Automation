@@ -41,7 +41,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   segmentIterate = false;
 
   calendarOptions: CalendarOptions = {
-    initialView: 'dayGridMonth',
+    initialView: 'month',
     dateClick: this.handleDateClick.bind(this),
     events: [],
     // You can add more options as needed
