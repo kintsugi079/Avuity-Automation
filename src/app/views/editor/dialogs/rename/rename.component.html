@@ -7,7 +7,7 @@
 </h1>
 
 <mat-dialog-content>
-  <mat-form-field appearance="standard" class="w-full">
+  <mat-form-field  class="w-full">
     <mat-label>New Name</mat-label>
     <input title="" type="text" matInput #input required [minlength]="minLength" [maxlength]="maxLength"
       autocomplete="off" [formControl]="nameControl" placeholder="Enter New Name" (keydown.enter)="onSave()">

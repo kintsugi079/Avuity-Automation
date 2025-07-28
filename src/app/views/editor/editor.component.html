@@ -16,7 +16,7 @@
                 </div>
             </div>
 
-            <div class="resize resize__right" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)"
+            <div class="resize resize__right" resize (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)"
                 [targetElement]="leftPanel" [direction]="ResizeDirection.RIGHT">
                 <span class="resize-line"></span>
                 <button mat-fab class="panel-resize" [class.invisible]="!collapseSidePanel"
@@ -50,7 +50,7 @@
 
         <div class="flex flex-col h-full right-viewer-content">
 
-            <div class="resize resize__left" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)"
+            <div class="resize resize__left" resize (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)"
                 [targetElement]="rightPanel" [direction]="ResizeDirection.LEFT">
                 <span class="resize-line"></span>
                 <button mat-fab class="panel-resize" [class.invisible]="!collapseSidePanel"

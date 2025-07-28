@@ -35,10 +35,22 @@
 // @include mat.all-component-themes($app-theme);
 //$app-accent: mat.m2-define-palette(mat.$orange-palette);
 
+
 @use "tailwindcss/base";
 @use "tailwindcss/components";
 @use "tailwindcss/utilities";
 
+@include mat.theme((
+	  color: (
+		primary: mat.$violet-palette,
+		accent: mat.$cyan-palette,
+		//tertiary: mat.$orange-palette,
+		warn: mat.$red-palette,
+		//theme-type: light,
+		typography: Roboto,
+		//density: 0
+	  )
+	));
 :root {
 	--primary: #ff9a00;
 	--primary-background: #f5f5f5;
@@ -106,6 +118,7 @@
 	--ion-color-light-contrast-rgb: 0, 0, 0;
 	--ion-color-light-shade: #d7d8da;
 	--ion-color-light-tint: #f5f6f9;
+	--ion-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
 
 	--map-tooltip-panel-top: 0;
 	--map-tooltip-panel-left: 0;
@@ -128,8 +141,19 @@
 	--mat-button-outlined-container-shape: 5px;
 	--mat-button-filled-container-shape: 5px;
 	--mat-sys-primary: var(--primary);
+	--mat-select-trigger-text-font:  Roboto, "Helvetica Neue", Bangla554, sans-serif;
+	--mat-fab-container-shape: 50%;
 	--border-radius: 50%;
  }
+
+ion-popover {
+  --width: auto;
+  --max-width: 90vw;
+}
+
+.ol-control{
+  --ol-subtle-background-color: rgba(0,0,0,.12);
+}
 
 html,
 body {
@@ -142,25 +166,5 @@ body {
 }
 
 
-html {
-	@include mat.theme((
-	  color: (
-		primary: mat.$violet-palette,
-		accent: mat.$cyan-palette,
-		//tertiary: mat.$orange-palette,
-		warn: mat.$red-palette,
-		//theme-type: light,
-		typography: Roboto,
-		//density: 0
-	  )
-	));
-  }
+	
 
-  ion-popover {
-	--width: auto;
-	--max-width: 90vw;
-  }
-  
-  .ol-control{
-	--ol-subtle-background-color: rgba(0,0,0,.12);
-  }

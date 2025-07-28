@@ -3,7 +3,7 @@ import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { NavController } from '@ionic/angular';
-import { AngularResizeElementDirection as ResizeDirection } from 'angular-resize-element';
+import { ResizeDirection } from './directives/resize.directive';
 import { fromEvent, take } from 'rxjs';
 import { Arrow, Bracket } from '../../commons/keys';
 import { IEditor } from '../../commons/page';

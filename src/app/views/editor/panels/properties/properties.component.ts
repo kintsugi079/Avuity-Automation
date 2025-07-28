@@ -21,8 +21,7 @@ import {
 @Component({
   standalone:false,
   selector: 'properties',
-  templateUrl: './properties.component.html',
-  styleUrls: ['./properties.component.scss']
+  templateUrl: './properties.component.html'
 })
 export class PropertiesComponent extends Base implements OnChanges {
 

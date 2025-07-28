@@ -178,8 +178,7 @@
           <ion-item id="click-trigger-start" lines="none">
             <mat-spinner color="primary" class="custom-spinner" *ngIf="(isResLoading == true)" diameter="20">
             </mat-spinner>
-            <div
-              class="{{isMobileDevice ? 'custom-form-field-reserve flex w-28 items-center h-8 pt-6 px-1' : 'custom-form-field-reserve flex w-48 items-center h-8 pt-6 px-1'}}">
+            <div class="custom-form-field-reserve items-center">
             
                 <mat-label>{{ 'General.start-time' | translate}}</mat-label>
                 <div class="flex justify-between items-center w-full h-full">
@@ -204,9 +203,7 @@
           <ion-item id="click-trigger-end" lines="none">
             <mat-spinner color="primary" class="custom-spinner" *ngIf="(isResLoading == true)" diameter="20">
             </mat-spinner>
-            <div
-              class="{{isMobileDevice ? 'custom-form-field-reserve flex w-28 items-center h-8 pt-6 px-1' : 'custom-form-field-reserve flex w-48 items-center h-8 pt-6 px-1'}}">
-             
+            <div class="custom-form-field-reserve items-center">
                 <mat-label>{{ 'General.end-time' | translate}}</mat-label>
                 <div class="flex justify-between items-center w-full h-full">
                   <mat-select class="mat-selects" [(ngModel)]="endTime" (selectionChange)="timeChange()"
@@ -221,7 +218,6 @@
                     <ion-icon  src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
                   </div>
                 </div>
-             
             </div>
             <div *ngIf="isMobileDevice" class="flex items-center justify-center w-8 h-full p-1">
               <ion-icon  src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>

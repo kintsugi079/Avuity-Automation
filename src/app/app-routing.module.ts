@@ -20,12 +20,12 @@ const routes: Routes = [
     loadChildren: () => import('./views/dashboard/dashboard.module').then(m => m.DashboardModule),
     canActivate: [AuthGuard]
   },
-  /*{
+  {
     path: 'editor',
     data: { noMenu: true },
     loadChildren: () => import('./views/editor/editor.module').then(m => m.EditorModule),
     canActivate: [AuthGuard]
-  },*/
+  },
   {
     path: 'groups',
     loadChildren: () => import('./views/groups/groups.module').then(m => m.GroupsPageModule),

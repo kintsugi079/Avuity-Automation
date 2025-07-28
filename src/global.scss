@@ -959,3 +959,9 @@ ion-checkbox.checkbox-checked::part(container) {
 ion-select {
   --ion-color-primary: transperent !important;
 }
+
+:host(.select-label-placement-stacked) .native-wrapper, :host(.select-label-placement-floating) .native-wrapper {
+  margin: -5px 0px 0px;
+  flex-grow: 1;
+  width: 100%;
+}

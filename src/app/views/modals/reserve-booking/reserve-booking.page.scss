@@ -30,13 +30,14 @@ ion-content {
   opacity: 0;
 }
 
-::ng-deep .custom-form-field-reserve .mat-form-field-appearance-fill .mat-form-field-flex {
-  background-color: white !important;
-  padding: 0% !important;
-  border-bottom: white transparent !important;
+::ng-deep .custom-form-field-reserve  mat-label {
+  display: block;
+  color: #0009;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
 }
 
-::ng-deep .custom-form-field-reserve .mat-form-field-appearance-fill .mat-form-field-infix {
+::ng-deep .custom-form-field-reserve  .mat-form-field-infix {
   padding: 0% !important;
 }
 
