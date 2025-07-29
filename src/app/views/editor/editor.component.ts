@@ -3,7 +3,6 @@ import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { NavController } from '@ionic/angular';
-import { ResizeDirection } from './directives/resize.directive';
 import { fromEvent, take } from 'rxjs';
 import { Arrow, Bracket } from '../../commons/keys';
 import { IEditor } from '../../commons/page';
@@ -56,8 +55,6 @@ export class EditorComponent extends RoutePage implements OnInit, AfterViewInit,
   Tab = ViewTab;
 
   View = ViewPart;
-
-  ResizeDirection = ResizeDirection;
 
   Direction = Direction;
 
@@ -258,24 +255,13 @@ export class EditorComponent extends RoutePage implements OnInit, AfterViewInit,
   }
 
   onResize(event: any, view: ViewPart): void {
-    const width = event.currentWidthValue;
-    const height = event.currentHeightValue;
-    switch (view) {
-      case ViewPart.Layout:
-        if (width < MIN_WIDTH || height < MIN_HEIGHT) {
-          return;
-        }
-        break;
-      case ViewPart.Panel:
-        if (width >= (FOLDED_PANEL_WIDTH - 3)) {    // 3px for resize line
-          this.panelWidth = width;
-          this.collapseSidePanel = this.panelWidth <= FOLDED_PANEL_WIDTH;
-          const button = document.querySelector('.panel-resize');
-          this.collapseSidePanel ? button.classList.remove('hidden') : button.classList.add('hidden');
-        }
-        break;
-      default:
-        break;
+    const width = event.width;
+
+    if (width >= (FOLDED_PANEL_WIDTH - 3)) {    // 3px for resize line
+      this.panelWidth = width;
+      this.collapseSidePanel = this.panelWidth <= FOLDED_PANEL_WIDTH;
+      const button = document.querySelector('.panel-resize');
+      this.collapseSidePanel ? button.classList.remove('hidden') : button.classList.add('hidden');
     }
   }
 

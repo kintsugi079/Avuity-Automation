@@ -136,24 +136,26 @@ $button-hover-background-color: #b7b7b768;
     background-color: transparent;
 
     &:hover {
-        .resize-line {
+        .resize-handle {
             background-color: #6292f9;
-        }
+          }
     }
+    
 }
 
 .resize__right {
     right: -15px; // 15px to take the explorer right border to center of resize bar
+    button{
+        right: -12px;
+    }
 }
 
 .resize__left {
     left: -15px; // 15px to take the property left border to center of resize bar
-}
-
-.resize-line {
-    width: 3px; // Thickness of the visible resize line
-    height: 100%;
-    margin-left: 12px;
+    button{
+        left: -12px;
+    }
+       
 }
 
 .resize-padding {
@@ -162,6 +164,31 @@ $button-hover-background-color: #b7b7b768;
     cursor: e-resize;
     margin-left: -12px; // 50% (12px) of padding is placed on both left and right side of resize line
 }
+
+
+.resize-handle {
+    position: absolute;
+    z-index: 10;
+    background-color: transparent; 
+  }
+  
+.resize-left {
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    cursor: ew-resize;
+}
+
+.resize-right {
+    top: 0;
+    right: 0;
+    width: 3px;
+    height: 100%;
+    cursor: ew-resize;
+}
+  
+
 
 .left-viewer-content,
 .right-viewer-content {
@@ -397,7 +424,7 @@ $button-hover-background-color: #b7b7b768;
     top: 20%; // The resize button is 20% padded from top
     margin-left: -1px;
     background-color: #fff;
-
+    z-index: 100;
     mat-icon {
         color: #2684ff;
         font-size: 22px;

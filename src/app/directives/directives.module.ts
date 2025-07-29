@@ -5,6 +5,7 @@ import { DelayedHoverDirective } from './delayed-hover.directive';
 import { DisableControlDirective } from './disable-control.directive';
 import { VarDirective } from './ng-var.directive';
 import { NumberInputDirective } from './number-input.directive';
+import { ResizeElementDirective } from './resize-element.directives';
 
 @NgModule({
     imports: [
@@ -13,7 +14,8 @@ import { NumberInputDirective } from './number-input.directive';
         DisableControlDirective,
         DelayedHoverDirective,
         NumberInputDirective,
-        VarDirective
+        VarDirective,
+        ResizeElementDirective
     ],
     declarations: [
        
@@ -23,7 +25,8 @@ import { NumberInputDirective } from './number-input.directive';
         DisableControlDirective,
         DelayedHoverDirective,
         NumberInputDirective,
-        VarDirective
+        VarDirective,
+        ResizeElementDirective
     ]
 })
 export class DirectivesModule { }

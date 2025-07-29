@@ -10,15 +10,7 @@
 
         <div class="flex flex-col h-full left-viewer-content">
 
-            <div #leftPanel class="side-panel" [style.width.px]="panelWidth">
-                <div [hidden]="collapseSidePanel" class="px-[10px]">
-                    <ng-container *ngTemplateOutlet="panelsTemplate"></ng-container>
-                </div>
-            </div>
-
-            <div class="resize resize__right" resize (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)"
-                [targetElement]="leftPanel" [direction]="ResizeDirection.RIGHT">
-                <span class="resize-line"></span>
+            <div class="resize resize__right" [resizeElement]="{ targetElement: '#leftPanel', directions: ['right'] }" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
                 <button mat-fab class="panel-resize" [class.invisible]="!collapseSidePanel"
                     matTooltip="{{collapseSidePanel ? 'Expand (Ctrl + ])' : 'Collapse (Ctrl + [)'}}"
                     matTooltipPosition="above">
@@ -26,6 +18,14 @@
                 </button>
                 <span class="resize-padding"></span>
             </div>
+
+
+            <div id="leftPanel" class="side-panel resize-target" [style.width.px]="panelWidth">
+                <div [hidden]="collapseSidePanel" class="px-[10px]">
+                    <ng-container *ngTemplateOutlet="panelsTemplate"></ng-container>
+                </div>
+            </div>
+            
         </div>
 
     </div>
@@ -50,9 +50,7 @@
 
         <div class="flex flex-col h-full right-viewer-content">
 
-            <div class="resize resize__left" resize (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)"
-                [targetElement]="rightPanel" [direction]="ResizeDirection.LEFT">
-                <span class="resize-line"></span>
+            <div  class="resize resize__left" [resizeElement]="{ targetElement: '#rightPanel', directions: ['left'] }" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
                 <button mat-fab class="panel-resize" [class.invisible]="!collapseSidePanel"
                     matTooltip="{{collapseSidePanel ? 'Expand (Ctrl+])' : 'Collapse (Ctrl+[)'}}"
                     matTooltipPosition="above">
@@ -61,7 +59,7 @@
                 <span class="resize-padding"></span>
             </div>
 
-            <div #rightPanel class="side-panel" [style.width.px]="panelWidth">
+            <div id="rightPanel" class="side-panel resize-target" [style.width.px]="panelWidth">
                 <div [hidden]="collapseSidePanel" class="px-[10px]">
                     <ng-container *ngTemplateOutlet="panelsTemplate"></ng-container>
                 </div>

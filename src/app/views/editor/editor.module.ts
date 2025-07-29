@@ -15,7 +15,8 @@ import { ExplorerModule } from './panels/explorer/explorer.module';
 import { PropertiesModule } from './panels/properties/properties.module';
 import { ToolboxModule } from './panels/toolbox/toolbox.module';
 import { TourModule } from './tour/tour.module';
-import { ResizeDirective } from './directives/resize.directive';
+import { ResizeElementDirective } from 'src/app/directives/resize-element.directives';
+
 
 @NgModule({
   declarations: [
@@ -23,8 +24,7 @@ import { ResizeDirective } from './directives/resize.directive';
     RenameComponent,
     UploadComponent,
     HotkeysComponent,
-    EditorComponent,
-    ResizeDirective
+    EditorComponent
   ],
   imports: [
     CommonModule,
@@ -38,6 +38,7 @@ import { ResizeDirective } from './directives/resize.directive';
     PropertiesModule, // Properties Panel Module
     MatSingleSelectModule,
     TourMatMenuModule,
+    ResizeElementDirective,
     EditorRoutingModule
   ]
 })
