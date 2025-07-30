@@ -45,8 +45,8 @@ export class CalendarPage extends BasePage {
   }
 
   constructor(
-    private modal: ModalController,
-    private popover: PopoverController,
+    private modalController: ModalController,
+    private popoverController: PopoverController,
     private device: DeviceService,
     private formBuilder: FormBuilder,
     public bll: CalendarBll
@@ -209,9 +209,9 @@ export class CalendarPage extends BasePage {
   }
 
   async openPopUpCalendar(opts = {}) {
-    const popover = await this.popover.create({
+    const popoverController = await this.popoverController.create({
       component: DatePickerPage,
-      cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-web',
+      cssClass: this.isMobileDevice ? 'popoverController-content-mobile' : 'popoverController-content-web',
       ...opts,
       side: "right",
       componentProps: {
@@ -220,9 +220,9 @@ export class CalendarPage extends BasePage {
         timeZone: this.timezone
       },
     });
-    await popover.present();
+    await popoverController.present();
 
-    const result = await popover.onDidDismiss();
+    const result = await popoverController.onDidDismiss();
     if (result.data) {
       let dataSelected = this.moment(result.data).format('YYYY-MM-DD');
       const calendar = this.calendar.getApi();

@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { CalendarOptions } from '@fullcalendar/core';
 import moment from 'moment-timezone';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import { ApiService } from '../../../services/api/api.service';
 import { DetailChangeService } from './detail-change.service';
+import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Injectable()
 export class DetailBll {
@@ -16,7 +16,7 @@ export class DetailBll {
   bookings = [];
   bookingsList = [];
   bookingsNotFound = false;
-  calendarOptions: CalendarOptions;
+  selectedDate: Date;
   _daysConfig = [];
   dayName: string[] = [];
   monthName: string[] = [];
@@ -56,7 +56,8 @@ export class DetailBll {
     private detailChangeService: DetailChangeService
   ) {
     this.date = moment().format("YYYY-MM-DD");
-    this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').format("YYYY-MM-DD");
+    this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
+    this.selectedDate = new Date();
   }
 
   public async getPeopleDetail(userId) {
@@ -148,54 +149,14 @@ export class DetailBll {
 
   disableDates() {
     this.date = moment().format("YYYY-MM-DD");
-    this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').format("YYYY-MM-DD");
+    this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
     this.dayName = [this.translate.instant("Date-picker.weekdays.sunday"), this.translate.instant("Date-picker.weekdays.monday"), this.translate.instant("Date-picker.weekdays.tuesday"), this.translate.instant("Date-picker.weekdays.wednesday"), this.translate.instant("Date-picker.weekdays.thursday"), this.translate.instant("Date-picker.weekdays.friday"), this.translate.instant("Date-picker.weekdays.saturday")]
     
-    // Convert daysConfig to FullCalendar events
-    const events = this.convertDaysConfigToEvents(this._daysConfig);
-    
-    this.calendarOptions = {
-      initialView: 'month',
-      validRange: {
-        start: this.date,
-        end: this.endDate
-      },
-      events: events,
-      headerToolbar: {
-        left: 'prev,next today',
-        center: 'title',
-        right: 'dayGridMonth'
-      },
-      locale: 'en',
-      firstDay: 0, // Sunday
-      height: 'auto',
-      selectable: false,
-      editable: false,
-      dayMaxEvents: true
-    };
+    // For mat-calendar, we don't need to convert to events
+    // The calendar will handle date selection and we'll filter bookings based on selected date
   }
 
-  convertDaysConfigToEvents(daysConfig: any[]): any[] {
-    return daysConfig.map(config => ({
-      start: config.date.format('YYYY-MM-DD'),
-      display: 'background',
-      backgroundColor: this.getBackgroundColorForCssClass(config.cssClass),
-      allDay: true
-    }));
-  }
-
-  getBackgroundColorForCssClass(cssClass: string): string {
-    switch (cssClass) {
-      case 'cal-booked-highlight':
-        return '#4CAF50'; // Green for booked dates
-      case 'cal-full-highlight':
-        return '#F44336'; // Red for no availability/full
-      case 'cal-limit-highlight':
-        return '#FF9800'; // Orange for weekly limit reached
-      default:
-        return '#9E9E9E'; // Gray for blocked dates
-    }
-  }
+  
 
   async translateMonths() {
     for (let i = 0; i < 12; i++) {
@@ -216,9 +177,10 @@ export class DetailBll {
     } else this.bookingsNotFound = true;
   }
 
-  // FullCalendar event handlers for Angular template
-  onDateClick(arg: any) {
-    this.date = arg.dateStr;
+  // Mat-calendar event handlers
+  onDateClick(date: Date) {
+    this.selectedDate = date;
+    this.date = moment(date).format("YYYY-MM-DD");
     this.bookingsNotFound = false;
     if (this.bookingsList.length > 0) {
       this.bookings = this.bookingsList.filter((b) => { return b.date === this.date });
@@ -228,13 +190,49 @@ export class DetailBll {
     } else this.bookingsNotFound = true;
   }
 
-  onSelect(arg: any) {
-    // Not used in this context, but required for template compatibility
-  }
+  // Date class function for mat-calendar
+  dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+    // Only apply classes in month view
+    if (view !== 'month') {
+      return '';
+    }
+    const dateString = moment(cellDate).format('YYYY-MM-DD');
+  
+    // Find the day configuration for this date
+    const dayConfig = this._daysConfig?.find(config => 
+       moment(config.date).format('YYYY-MM-DD') === dateString
+    );
+    
+    if (dayConfig) {
+      return dayConfig.cssClass || '';
+    }
 
-  onDatesSet(arg: any) {
-    // Optionally, update bookings or calendar state when the view changes
-  }
+
+    return '';
+  };
+
+  filterDates = (date: Date | null): boolean => {
+    if (!date) return false;
+     console.log(this.endDate)
+    // Check if date is today or later (basic filter)
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (date < today) {return false;}
+    if (date > this.endDate) {return false;}
+    
+    // Check daysConfig for specific date restrictions
+    const dateString = moment(date).format('YYYY-MM-DD');
+    const dayConfig = this._daysConfig?.find(config => 
+      moment(config.date).format('YYYY-MM-DD') === dateString
+    );
+    //console.log(dateString)
+    // If date has a configuration and is marked as disabled, filter it out
+    if (dayConfig){
+      //console.log(dayConfig)
+      return dayConfig.disable ? false : true;
+    }
+    return true;
+  };
 
   public get isLoading$(): Observable<boolean> {
     return this.isLoading.asObservable();

@@ -10,7 +10,6 @@ import { DetailChangeService } from './people-details/detail-change.service';
 import { DetailBll } from './people-details/detail.bll';
 import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
-import { CalendarOptions } from '@fullcalendar/core';
 
 @Component({
   standalone:false,
@@ -39,13 +38,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   showGroups = true;
   selectedIndex;
   segmentIterate = false;
-
-  calendarOptions: CalendarOptions = {
-    initialView: 'month',
-    dateClick: this.handleDateClick.bind(this),
-    events: [],
-    // You can add more options as needed
-  };
+  selectedDate: Date = new Date();
 
   get baseUrl(): string {
     return this.storage.baseUrl;
@@ -65,30 +58,11 @@ export class PeoplePage implements AfterViewInit, DoCheck {
 
   ngAfterViewInit(): void {
     this.bll.getSearchBar(this.searchBar, this.searchBarMobile);
-    // If bookings are loaded asynchronously, update events
-    if (this.dbll && this.dbll.bookings) {
-      this.setCalendarEvents();
-    }
-    // Removed reference to dbll.bookings$
   }
 
-  setCalendarEvents() {
-    if (this.dbll && this.dbll.bookings) {
-      this.calendarOptions = {
-        ...this.calendarOptions,
-        events: this.dbll.bookings.map(cb => ({
-          title: cb.areaName || 'General Admission',
-          start: cb.StartTimeTz,
-          end: cb.EndTimeTz,
-          // Optionally, add more fields (id, extendedProps, etc.)
-        }))
-      };
-    }
-  }
-
-  handleDateClick(arg: any) {
+  onDateClick(date: Date) {
     if (this.dbll && this.dbll.onDateChange) {
-      this.dbll.onDateChange(arg.dateStr);
+      this.dbll.onDateChange(moment(date).format('YYYY-MM-DD'));
     }
   }
 

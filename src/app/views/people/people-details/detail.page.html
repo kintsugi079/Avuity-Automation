@@ -76,7 +76,7 @@
         </div>
       </div>
     </div>
-    <ion-segment class="custom-segment w-fit mt-2" [(ngModel)]="selectedVal" (ionChange)="segmentChanged ($event)">
+    <ion-segment class="custom-segment w-fit mt-2" [(ngModel)]="selectedVal" (ionChange)="segmentChanged ($event)" mode="ios">
       <ion-segment-button *ngIf="bll.peopleDetail?.followStatus?.includes('following') else showLabel" value="profile">
         <ion-label>{{'General.profile'|translate}}</ion-label>
       </ion-segment-button>
@@ -156,12 +156,13 @@
       </div>
     </div>
     <div *ngIf="selectedVal === 'calendar'">
-      <full-calendar
-        [options]="bll.calendarOptions"
-        (dateClick)="bll.onDateClick($event)"
-        (select)="bll.onSelect($event)"
-        (datesSet)="bll.onDatesSet($event)">
-      </full-calendar>
+      <mat-calendar
+        [selected]="bll.selectedDate"
+        (selectedChange)="bll.onDateClick($event)"
+        [dateClass]="bll.dateClass"
+        [dateFilter]="bll.filterDates"
+        class="w-full">
+      </mat-calendar>
       <div *ngIf="!(bll.bookingsNotFound)">
         <div *ngFor="let cb of bll.bookings">
           <div *ngIf="!(isLoading$ | async)"

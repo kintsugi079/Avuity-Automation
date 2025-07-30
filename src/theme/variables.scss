@@ -46,7 +46,7 @@
 		accent: mat.$cyan-palette,
 		//tertiary: mat.$orange-palette,
 		warn: mat.$red-palette,
-		//theme-type: light,
+		theme-type: light,
 		typography: Roboto,
 		//density: 0
 	  )
@@ -122,7 +122,7 @@
 
 	--map-tooltip-panel-top: 0;
 	--map-tooltip-panel-left: 0;
- 
+
 	//--mat-icon-color: #ffffff;
 	--mat-form-field-filled-container-color: #ffffff;
 	--mat-table-background-color:  #ffffff;
@@ -131,19 +131,30 @@
 	--mat-autocomplete-background-color:  #ffffff;
 	--mat-select-panel-background-color: #ffffff;
 	--mat-option-selected-state-layer-color: #ffffff;
-	--mat-fab-container-color: var(--primary);
-	--mat-fab-small-container-color: var(--primary);
 	--mat-chip-elevated-container-color: var(--primary);
 	--mat-chip-label-text-color: #ffffff;
 	--mat-chip-with-trailing-icon-trailing-icon-color: #ffffff;
-	--mat-datepicker-calendar-date-selected-state-background-color: var(--primary);
 	--mat-dialog-container-shape: 5px;
 	--mat-button-outlined-container-shape: 5px;
 	--mat-button-filled-container-shape: 5px;
 	--mat-sys-primary: var(--primary);
 	--mat-select-trigger-text-font:  Roboto, "Helvetica Neue", Bangla554, sans-serif;
-	--mat-fab-container-shape: 50%;
 	--border-radius: 50%;
+
+	--mat-fab-container-color: var(--primary);
+	--mat-fab-small-container-color: var(--primary);
+	--mat-fab-small-container-shape: 50%;
+	--mat-fab-container-shape: 50%;
+
+	
+	--mat-datepicker-calendar-text-size : 18px;
+	--mat-datepicker-calendar-date-selected-state-background-color: var(--primary);
+	--mat-datepicker-calendar-date-today-outline-color: transparent;
+
+
+	--mat-menu-container-color: #ffffff;
+	--mat-menu-item-icon-color: var(--primary);
+	//--mat-menu-item-hover-state-layer-color: #ffffff;
  }
 
 ion-popover {

@@ -36,7 +36,6 @@ export class ResizeElementDirective implements OnInit, OnDestroy {
 
   ngOnInit() {
     const directions = this.options.directions || ['right'];
-    console.dir(directions)
     this.targetEl = this.resolveTargetElement();
 
     if (!this.targetEl) {
@@ -58,7 +57,6 @@ export class ResizeElementDirective implements OnInit, OnDestroy {
         );
         this.listeners.push(mouseDownListener);
       });
-      console.log('eeee')
     });
   }
 

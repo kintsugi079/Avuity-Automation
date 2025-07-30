@@ -34,7 +34,7 @@ export class DetailPage implements OnInit {
   constructor(
     private device: DeviceService,
     private storage: StorageService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private nav: NavController
   ) {
     this.isMobileDevice = this.device.isMobile();
@@ -49,7 +49,7 @@ export class DetailPage implements OnInit {
   }
 
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
     this.segmentIterate = false;
   }
 
@@ -63,13 +63,13 @@ export class DetailPage implements OnInit {
     }
   }
 
-  onDateClick(arg: any) {
-    const clickedDate = moment(arg.date).format('YYYY-MM-DD');
+  onDateClick(date: Date) {
+    const clickedDate = moment(date).format('YYYY-MM-DD');
     this.bll.onDateChange(clickedDate);
   }
 
   navigateToMap(booking, groupId?) {
-    this.modal.dismiss();
+    this.modalController.dismiss();
     if (this.device.isMobile())
       this.nav.navigateForward('tabs/map',
         {
