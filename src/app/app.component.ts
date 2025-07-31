@@ -19,9 +19,7 @@ import { ThemeService } from './services/theme/theme.service';
 import { RemoteConfigProvider } from './services/version-control/version-control.service';
 import { getAbsoluteUrl, getOrganization, mailto } from './utils/utils';
 import { Alert } from './views/modals/alert/alert.page';
-import { IonicModule } from '@ionic/angular';
-import { CommonModule } from '@angular/common';
-import { DomSanitizerPipe } from './pipes/dom-sanitizer/dom-sanitizer.pipe';
+
 
 @Component({
   standalone: false,

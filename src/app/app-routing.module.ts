@@ -204,11 +204,11 @@ const routes: Routes = [
     data: { noMenu: true, noAuth: true },
     loadChildren: () => import('./views/admin/corporate/availability-dashboard/availability-dashboard.module').then(m => m.AvailabilityDashboardModule)
   },
- /* {
+ {
     path: 'availability-dashboard-configs',
     loadChildren: () => import('./views/admin/corporate/availability-dashboard/configs/availability-dashboard-configs.module').then(m => m.AvailabilityDashboardConfigsModule),
     canActivate: [AuthGuard]
-  },*/
+  },
   {
     path: 'availability-dashboard-config',
     redirectTo: 'availability-dashboard-configs'
@@ -232,11 +232,11 @@ const routes: Routes = [
     loadChildren: () => import('./views/admin/alerts/alerts/alerts.module').then(m => m.AlertsModule),
     canActivate: [AuthGuard]
   },
-  /*{
+  {
     path: 'temperature-alerts',
     loadChildren: () => import('./views/admin/alerts/temperature-alerts/temperature-alerts.module').then(m => m.TemperatureAlertsModule),
     canActivate: [AuthGuard]
-  },*/
+  },
   {
     path: 'alert-survey',
     data: { noMenu: true, noAuth: true },
@@ -384,11 +384,11 @@ const routes: Routes = [
     loadChildren: () => import('./views/admin/campus/buildings/buildings.module').then(m => m.BuildingsPageModule),
     canActivate: [AuthGuard]
   },
-  /*{
+  {
     path: 'floors',
     loadChildren: () => import('./views/admin/campus/floors/floors.module').then(m => m.FloorsPageModule),
     canActivate: [AuthGuard]
-  },*/
+  },
   {
     path: 'neighborhoods',
     loadChildren: () => import('./views/admin/campus/neighborhoods/neighborhoods.module').then(m => m.NeighborhoodsPageModule),

@@ -28,7 +28,7 @@
                 </ion-item>
                 <div class="item ios item-lines-none item-fill-none in-list hydrated">
                     <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.deploymentType" color="primary" placeholder="Select Deployment Type"
-                      class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover">
+                      class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
                       <ion-select-option *ngFor="let item of [{id: 1, name: 'VuAi Gateway'}]"  value="{{item.id}}">
                         {{item.name}}
                       </ion-select-option>
@@ -56,7 +56,7 @@
                 </ion-item>
                 <div class="item ios item-lines-none item-fill-none in-list hydrated">
                   <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.client" (ionChange)="clientChanged()" color="primary" placeholder="Select Client"
-                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover">
+                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
                     <ion-select-option *ngFor="let item of bll.assets.clients"  value="{{item.ClientId}}">
                       {{item.ClientName}}
                     </ion-select-option>
@@ -111,7 +111,7 @@
                 <ion-item lines="none"  style="width: 300px;">
 
                   <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.firmware" color="primary" placeholder="Select Firmware"
-                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover">
+                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
                     <ion-select-option *ngFor="let item of bll.assets.firmwares"  value="{{item.FirmwareId}}">
                       {{item.FirmwareLocation}}
                     </ion-select-option>

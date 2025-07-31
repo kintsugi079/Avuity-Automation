@@ -151,7 +151,7 @@
                         <ion-select (ionChange)="bll.onLocationChanged()" placeholder="Select location"
                             [(ngModel)]="bll.location" [interfaceOptions]="{size: 'cover'}"
                             class="border-2 rounded-md w-full h-9 shadow-sm border-gray-300 bg-white"
-                            interface="popover">
+                            interface="popover" label-placement="floating">
                             <ion-select-option *ngFor="let location of bll.assets?.locations"
                                 value="{{location.locationId}}">
                                 {{location.locationName}}
@@ -164,7 +164,7 @@
                             placeholder="Select Building" [(ngModel)]="bll.building"
                             [interfaceOptions]="{size: 'cover'}"
                             class="border-2 rounded-md w-full h-9 shadow-sm border-gray-300 bg-white"
-                            [class.disabled]="!bll.location" interface="popover">
+                            [class.disabled]="!bll.location" interface="popover" label-placement="floating">
                             <ion-select-option *ngFor="let building of bll.assets?.buildings"
                                 value="{{building.buildingId}}">
                                 {{building.buildingName}}

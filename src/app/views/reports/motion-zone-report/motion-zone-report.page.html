@@ -125,7 +125,7 @@
 
           <ion-select *ngIf="false" [(ngModel)]="bll.filterOptions.areaId" [interfaceOptions]="{size: 'cover'}"
             color="primary" placeholder="Select Area"
-            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover">
+            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
             <ion-item-group *ngFor="let area of bll.areaList">
               <label>{{area.name}}</label>
             </ion-item-group>
@@ -141,7 +141,7 @@
 
           <ion-select *ngIf="false" [(ngModel)]="bll.filterOptions.sensorId" [interfaceOptions]="{size: 'cover'}"
             color="primary" placeholder="Select Sensor"
-            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover">
+            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
             <ion-item-group *ngFor="let area of bll.areaList">
               <label>{{area.name}}</label>
               <ion-select-option *ngFor="let item of area.sensors"

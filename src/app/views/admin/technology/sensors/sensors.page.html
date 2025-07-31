@@ -209,7 +209,7 @@
               <ion-select [formControl]="isMonitoredFilter" [value]="bll.selectedMonitor"
                 [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.isMonitored"
                   [value]="option.key">
                   {{ option.value }}
@@ -222,7 +222,7 @@
             <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
               <ion-select [formControl]="isMappedFilter" [value]="bll.selectedMap" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.isMapped" [value]="option.key">
                   {{ option.value }}
                 </ion-select-option>
@@ -241,7 +241,7 @@
             <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
               <ion-select [formControl]="sensorTypeNameFilter" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-l"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.filteredSensorTypes"
                   [value]="option.SensorTypeId">
                   {{ option.sensorTypeName }}
@@ -254,7 +254,7 @@
             <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1">
               <ion-select [formControl]="networkFilter" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-l"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" value="">Select Network</ion-select-option>
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.networks"
                   value="{{option.NetworkId}}">
@@ -279,7 +279,7 @@
               <ion-select [formControl]="batteryLvlFilter" [value]="bll.selectedBatteryValue"
                 [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.battery" [value]="option.key">
                   {{ option.value }}
                 </ion-select-option>

@@ -87,7 +87,7 @@
           <ion-select [disabled]="selectedAreaCount > 0 || !activeForm" (ionChange)="bll.onLocationChanged()"
             placeholder="Select location" [(ngModel)]="bll.location" [interfaceOptions]="{size: 'cover'}"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
-            [class.disabled]="selectedAreaCount > 0" interface="popover">
+            [class.disabled]="selectedAreaCount > 0" interface="popover" label-placement="floating">
             <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
               {{location.locationName}}
             </ion-select-option>
@@ -99,7 +99,7 @@
             (ionChange)="bll.onBuildingChanged()" placeholder="Select Building" [(ngModel)]="bll.building"
             [interfaceOptions]="{size: 'cover'}"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
-            [class.disabled]="!bll.location || selectedAreaCount > 0" interface="popover">
+            [class.disabled]="!bll.location || selectedAreaCount > 0" interface="popover" label-placement="floating">
             <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{building.buildingId}}">
               {{building.buildingName}}
             </ion-select-option>
@@ -112,7 +112,7 @@
           <p class="text-gray-800 font-medium text-sm py-1">Floor</p>
           <ion-select [disabled]="!bll.building || !activeForm" [(ngModel)]="bll.floor" placeholder="Select Floor"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" [class.disabled]="!bll.building"
-            interface="popover" [interfaceOptions]="{size: 'cover'}">
+            interface="popover" [interfaceOptions]="{size: 'cover'}" label-placement="floating">
             <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
               {{floor.floorName}}
             </ion-select-option>
@@ -129,24 +129,20 @@
           <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
           <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
             <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-              <mat-form-field class="custom-form-field flex-auto" appearance="fill">
                 <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
                   [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
                   <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
                     {{time.timeValue}}
                   </mat-option>
                 </mat-select>
-              </mat-form-field>
             </div>
             <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-              <mat-form-field class="custom-form-field flex-auto" appearance="fill">
                 <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
                   [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
                   <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
                     {{time.timeValue}}
                   </mat-option>
                 </mat-select>
-              </mat-form-field>
             </div>
           </div>
           <ion-text color="danger" *ngIf="bll.timeError">

@@ -5,6 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { PagerModule } from '../../../../views/shared/pager/pager.module';
 import { MaterialModule } from '../material.module';
+import { MultiDatePickerPageModule } from '../../../modals/multi-date-picker/multi-date-picker.module';
 import { CreateEditFloorComponent } from './create-edit-floor/create-edit-floor.component';
 import { FloorsPageRoutingModule } from './floors-routing.module';
 import { FloorsPage } from './floors.page';
@@ -12,9 +13,9 @@ import { ViewFloorComponent } from './view-floor/view-floor.component';
 
 @NgModule({
   declarations: [
-    FloorsPage,
     CreateEditFloorComponent,
-    ViewFloorComponent
+    ViewFloorComponent,
+    FloorsPage
   ],
   imports: [
     CommonModule,
@@ -24,7 +25,8 @@ import { ViewFloorComponent } from './view-floor/view-floor.component';
     MaterialModule,
     PagerModule,
     NoDataFoundComponent,
-    FloorsPageRoutingModule
+    FloorsPageRoutingModule,
+    MultiDatePickerPageModule
   ]
 })
 export class FloorsPageModule { }

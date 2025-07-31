@@ -59,7 +59,7 @@
   background: #c0a0b9;
 }
 
-
+/*
 .field{
   button {
     border-top-style: inherit !important;
@@ -67,7 +67,7 @@
     border-bottom-style: inherit !important;
     border-left-style: inherit !important;
   }
-}
+}*/
 
 ion-modal {
   --border-radius: 8px !important;
@@ -982,4 +982,22 @@ ion-select {
 
 .sc-ion-searchbar-md-h{
   border-bottom: 1px solid #80808045;
+}
+
+.mat-mdc-icon-button{
+
+  .mat-mdc-button-ripple{
+    display: none !important;
+  }
+
+  .mat-focus-indicator{
+    display: none !important;
+  }
+  .mat-mdc-button-persistent-ripple{
+    display: none !important;
+  }
+}
+
+ion-button{
+  --ion-text-color: #ffffff !important;
 }

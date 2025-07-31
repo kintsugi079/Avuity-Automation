@@ -55,3 +55,30 @@
   height: 100%;
   width: 100%;
 }
+
+// Material Calendar selected date styling
+::ng-deep .selected-date {
+  background-color: #3f51b5 !important;
+  color: white !important;
+  border-radius: 50% !important;
+}
+
+::ng-deep .mat-calendar-body-cell-content.selected-date {
+  background-color: #3f51b5 !important;
+  color: white !important;
+}
+
+// Multi-date-picker popover styling
+.multi-date-picker-popover {
+  --width: 350px;
+  --height: 500px;
+  --border-radius: 12px;
+  
+  .calendar-container {
+    ::ng-deep .mat-calendar {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+  }
+}

@@ -69,10 +69,9 @@
               <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
                 <label class="block text-sm font-medium text-gray-700">Password Key Expiration</label>
                 <input type="text" placeholder="Select Exp Date" [matDatepicker]="keyExpirationDate"
-                  formControlName="keyExpirationDate"
+                  formControlName="keyExpirationDate" (focus)="keyExpirationDate.open()"
                   class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
-                <mat-datepicker-toggle matIconSuffix [for]="keyExpirationDate"><mat-icon
-                    matDatepickerToggleIcon>keyboard_arrow_down</mat-icon></mat-datepicker-toggle>
+                <mat-datepicker-toggle matIconSuffix [for]="keyExpirationDate"></mat-datepicker-toggle>
                 <mat-datepicker #keyExpirationDate></mat-datepicker>
               </div>
 

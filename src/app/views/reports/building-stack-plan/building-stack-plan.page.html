@@ -49,7 +49,7 @@
               <!-- <div class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
                 <ion-select [(ngModel)]="bll.interval" [interfaceOptions]="{size: 'cover'}"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
                   <ion-select-option value="day">Day</ion-select-option>
                   <ion-select-option value="week">Week</ion-select-option>
                 </ion-select>
@@ -60,7 +60,7 @@
                 <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
                 <ion-select (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"
                   [interfaceOptions]="{size: 'cover'}" [disabled]="bll.selectedFloors.length == 0"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
                   <ion-select-option *ngFor="let area of bll.allCategories" class="{{!area.showInList ? 'hidden' : ''}}"
                     value="{{ area.AreaCategoryId }}">
                     {{ area.categoryName }}

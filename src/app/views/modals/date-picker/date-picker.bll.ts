@@ -479,44 +479,6 @@ export class DatePickerBll extends BaseBll {
     return bookingCount + selectedCount;
   }
 
-  generateHiddenDates(month, userBookedDates) {
-    let hideDates: any[] = [];
-    let start = this.moment().month(month - 1).startOf('month');
-    let end = this.moment().month(month - 1).endOf('month');
-    let firstDayOfMonth = this.moment().month(month - 1).startOf('month').get('day');
-
-    if (firstDayOfMonth == 0) {
-
-    } else if (firstDayOfMonth == 1) {
-      let previousMonthDates = this.moment(start).subtract(1, 'day');
-      if (!userBookedDates.includes(this.moment(previousMonthDates).format('YYYY-MM-DD')))
-        hideDates.push(previousMonthDates);
-    } else {
-      for (let i = 1; i < firstDayOfMonth + 1; i++) {
-        let previousMonthDates = this.moment(start).subtract(i, 'day');
-        if (!userBookedDates.includes(this.moment(previousMonthDates).format('YYYY-MM-DD')))
-          hideDates.push(previousMonthDates);
-      }
-    }
-
-    let lastDayOfMonth = this.moment().month(month - 1).endOf('month').get('day');
-
-    if (lastDayOfMonth == 6) {
-
-    } else if (lastDayOfMonth == 5) {
-      let nextMonthDates = this.moment(end).add(1, 'day');
-      if (!userBookedDates.includes(this.moment(nextMonthDates).format('YYYY-MM-DD')))
-        hideDates.push(nextMonthDates);
-    } else {
-      for (let i = 1; i < 7 - lastDayOfMonth; i++) {
-        let nextMonthDates = this.moment(end).add(i, 'day');
-        if (!userBookedDates.includes(this.moment(nextMonthDates).format('YYYY-MM-DD')))
-          hideDates.push(nextMonthDates);
-      }
-    }
-    return hideDates;
-  }
-
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     // Only apply classes in month view

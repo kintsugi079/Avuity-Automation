@@ -23,7 +23,7 @@ import { DomSanitizerPipeModule } from './pipes/dom-sanitizer/dom-sanitizer.pipe
 import { AppSettings } from './services/app-settings/app-settings';
 import { TranslateHttpLoader } from './services/i18n/http.loader';
 import { AlertModule } from './views/modals/alert/alert.module';
-import { Alert } from './views/modals/alert/alert.page';
+
 
 function initConfig(config: AppSettings): () => Promise<any> {
   return () => config.load(env);

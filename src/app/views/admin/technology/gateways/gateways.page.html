@@ -206,7 +206,7 @@
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
               <ion-select [formControl]="NetworkIdFilter" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-l"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" value="">Select Network</ion-select-option>
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.networks"
                   value="{{option.NetworkId}}">
@@ -241,7 +241,7 @@
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
               <ion-select [formControl]="gatewayTypeFilter" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.gatewayTypes"
                   [value]="option.key">
                   {{ option.value }}
@@ -282,7 +282,7 @@
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
               <ion-select [formControl]="isMonitoredFilter" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-s"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.isMonitored"
                   [value]="option.key">
                   {{ option.value }}
@@ -310,7 +310,7 @@
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
               <ion-select [formControl]="statusFilter" [interfaceOptions]="{size: 'cover'}" placeholder="Select"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
-                style="border-width: thin; color: #666;" interface="popover">
+                style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.gatewayStatus"
                   [value]="option.key">
                   {{ option.value }}

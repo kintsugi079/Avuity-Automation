@@ -15,8 +15,8 @@ import { MaterialModule } from './material.module';
 
 @NgModule({
   declarations: [
-    CreateOrUpdateModalComponent,
-    AvailabilityDashboardConfigsPage
+    AvailabilityDashboardConfigsPage,
+    CreateOrUpdateModalComponent
   ],
   imports: [
     CommonModule,

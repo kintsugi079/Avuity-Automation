@@ -29,7 +29,7 @@
       <td>
         <ion-select [(ngModel)]="areaId"
                   [interfaceOptions]="{size: 'cover'}" color="primary"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
                   <ion-select-option value="">--None--</ion-select-option>
                   <ion-select-option *ngFor="let area of areas"
                     value="{{area.id}}">

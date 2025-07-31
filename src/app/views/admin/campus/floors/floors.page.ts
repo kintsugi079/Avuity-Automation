@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { NavController } from '@ionic/angular';
+import { ModalController, NavController } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
@@ -95,6 +95,7 @@ export class FloorsPage extends BasePage implements OnInit {
   constructor(
     public bll: FloorsBll,
     private dialog: MatDialog,
+    private modal: ModalController,
     private nav: NavController
   ) {
     super(bll)
@@ -173,17 +174,20 @@ export class FloorsPage extends BasePage implements OnInit {
     })
   }
 
-  viewFloor(floor: Floor): void {
-    const data = { floor };
-    const dialogRef = this.dialog.open(ViewFloorComponent, {
-      data,
-      width: '60rem'
+  async viewFloor(floor: Floor): Promise<void> {
+    const modal = await this.modal.create({
+      component: ViewFloorComponent,
+      cssClass: 'sc-ion-modal-ga-web',
+      componentProps: {
+        floor: floor
+      }
     });
-    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
-      if (confirmed) {
+    modal.onDidDismiss().then((result: any) => {
+      if (result && result.data) {
         this.loadFloors();
       }
     });
+    await modal.present();
   }
 
   deleteFloor(floor: Floor): void {

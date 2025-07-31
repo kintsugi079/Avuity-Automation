@@ -7,6 +7,7 @@ import { boolToNumberStr } from '../../../../../../utils/utils';
 import { AreaType, Group } from '../../availability-dashboard.model';
 import { AvailabilityDashboardConfigsBll } from '../availability-dashboard-configs.bll';
 
+
 export interface ModalData {
   group: Group;
   bll: AvailabilityDashboardConfigsBll;
@@ -15,7 +16,7 @@ export interface ModalData {
 
 @Component({
   standalone: false,
-  selector: 'app-create-or-update-modal',
+  selector: 'create-or-update-modal',
   templateUrl: './create-or-update-modal.component.html',
   styleUrls: ['./create-or-update-modal.component.scss']
 })

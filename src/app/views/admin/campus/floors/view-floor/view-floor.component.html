@@ -1,7 +1,16 @@
-<h1 mat-dialog-title>{{floorData?.floorName}}</h1>
-<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{floorData?.floorName}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
 
-<mat-dialog-content>
+<ion-content>
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
   <!-- <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner> -->
   <div *ngIf="!isLoading && floor" class="flex flex-col w-full space-y-2">
     <section>
@@ -105,10 +114,15 @@
         <p class="text-gray-800 font-medium text-base py-1">Select Date(s) to disable booking on this floor</p>
       </div>
       <div class="flex items-center space-x-2">
-        <input [disabled]="!allowed" matInput
-          class="flex w-1/2 text-gray-800 h-9 text-sm items-center justify-center border border-gray-300 outline-primary rounded-md gap-x-4 px-2"
-          [matMenuTriggerFor]="menu" placeholder="Select Date(s)..." value="{{dateList}}" readonly />
-
+        <button 
+          [disabled]="!allowed" 
+          mat-stroked-button 
+          color="primary"
+          (click)="openMultiDatePicker()"
+          class="flex items-center justify-center gap-x-2 px-4 py-2 min-w-[200px]">
+          <mat-icon>calendar_today</mat-icon>
+          <span>{{getSelectedDatesDisplay()}}</span>
+        </button>
         <button [disabled]="selectedDate?.length<1 || !allowed" mat-stroked-button color="basic"
           (click)="clearDateList()">
           Clear
@@ -118,13 +132,7 @@
           Add
         </button>
       </div>
-      <mat-menu #menu="matMenu">
-        <div (click)="$event.stopPropagation()">
-          <ion-calendar [(ngModel)]="selectedDate" [options]="optionsMulti" [type]="type" [format]="'YYYY-MM-DD'"
-            (change)="updateDateList()">
-          </ion-calendar>
-        </div>
-      </mat-menu>
+      
     </div>
     <section>
       <table mat-table [dataSource]="dataSourceDates">
@@ -162,17 +170,22 @@
       <no-data-found *ngIf="!isLoading && bll.dateList?.length == 0"></no-data-found>
     </section>
   </div>
-</mat-dialog-content>
-<mat-dialog-actions align="end" *ngIf="!isLoading">
-  <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
-    (click)="rebatteryFloor(floor.FloorId, floor.BuildingId)">
-    Rebattery Floor
-  </button>
-  <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
-    (click)="resetSensorStatusCount(floor.FloorId)">
-    Reset Sensor Status Counts
-  </button>
-  <button [disabled]="isLoading" mat-stroked-button color="basic" mat-dialog-close>
-    Cancel
-  </button>
-</mat-dialog-actions>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="flex justify-end gap-2">
+      <ion-button [disabled]="isLoading || !allowed" fill="solid" color="primary"
+        (click)="rebatteryFloor(floor.FloorId, floor.BuildingId)">
+        Rebattery Floor
+      </ion-button>
+      <ion-button [disabled]="isLoading || !allowed" fill="solid" color="primary"
+        (click)="resetSensorStatusCount(floor.FloorId)">
+        Reset Sensor Status Counts
+      </ion-button>
+      <ion-button [disabled]="isLoading" fill="outline" (click)="cancel()">
+        Cancel
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>
