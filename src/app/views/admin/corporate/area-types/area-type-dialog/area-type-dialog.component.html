@@ -59,7 +59,7 @@
   </div>
   <div class="mb-4">
     <p class="text-gray-800 font-medium text-sm py-1 group-by">Use In Capacity</p>
-    <ion-segment class="custom-segment" [(ngModel)]="useInCapacity">
+    <ion-segment class="custom-segment" [(ngModel)]="useInCapacity" mode="ios">
       <ion-segment-button value="1" class="p-1" [class.cursor-default]="isViewOnly"
         [disabled]="isViewOnly && useInCapacity == 0">
         <ion-label class="text-gray-500" [class.text-primary]="useInCapacity == 1">
