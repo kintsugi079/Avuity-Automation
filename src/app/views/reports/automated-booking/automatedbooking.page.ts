@@ -17,8 +17,8 @@ import { UsageData, automatedBookingReport, frequencyData } from './automatedboo
 import { CommonModule } from '@angular/common';
 
 @Component({
-  standalone: false,
-  selector: 'app-dailyareausage',
+  standalone:false,
+  selector: 'app-automatedbooking',
   templateUrl: './automatedbooking.page.html',
   styleUrls: ['./automatedbooking.page.scss'],
   providers: [AutomatedBookingBll]

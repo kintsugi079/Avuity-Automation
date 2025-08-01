@@ -40,7 +40,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
   @Input() areas: any[] = [];
   @Input() source: string; 
   private eventSubject = new Subject<any>();
-  selectedDates: Date[] = [];
 
 
   //time values for start time and end time
@@ -219,7 +218,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
     this.selectedDates$ = this.bll.selectedDates$
     this.sDates = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')]
     this.selectedDate = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')]
-    this.bll.preSelectedDate = this.sDates[0]
+    this.bll.preSelectedDate = this.sDates[0];
+    
     //if(this.editAreaId){
     //  this.startTime = this.moment().set('hour', 8).set('minute', 0).format("hh:mm A");
     //  this.endTime = this.moment().set('hour', 17).set('minute', 0).format('hh:mm A');
@@ -339,24 +339,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
 
     if(this.source!='map'){
           this.datesSubscription = this.selectedDates$.pipe().subscribe((dates)=>{
-      this.sDates = dates;
-    })
-
-    // Subscribe to calendar options updates
-    this.addSubscription(this.bll.dates$.pipe(skipWhile(value => value === null)).subscribe((restrictions) => {
-      if (restrictions) {
-        // Update FullCalendar options with new configuration
-        /*this.fullCalendarOptions = {
-          ...this.fullCalendarOptions,
-          validRange: {
-            start: this.bll.advanceBookingDate,
-            end: this.bll.bookingLimitDate
-          },
-          events: this.bll.convertDaysConfigToEvents(this.bll.cal_options.daysConfig || []),
-          hiddenDays: this.bll.disableWeeks
-        };*/
-      }
-    }), 'calendarOptionsSub');
+                this.sDates = dates;
+          });
     }
   
     this.addSubscription(this.bll.daysConfig$.subscribe((date: any) => {
@@ -412,30 +396,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
   async onChange(e) {
    // this.selectedDates = e;
    // this.bll.selected$.next
-   this.timeAdjusted = false;
-   this.sDates = e
-   this.sDates = this.sDates.sort((a, b) => {
-                    return this.moment(a).diff(b);
-                 });
-   this.eventSubject.next(e);
-   let start: string[] = [];
-   let end: string[] = [];
-   this.resetTimeSlots();
-   this.sDates.forEach(async (d) => { 
-    if(!this.bll.calDates.includes(d)){
-
-      this.bll.getCalendar(d, this.areaId, this.areaTypeId).then(() => { 
-        this.resetTimeSlots();
-        this.resetStartEndTime();
-        this.getTimeRestrictions(d, start, end); 
-      }).catch((error) => {
-          this.sDates = this.sDates.filter(date => date !== d);
-          this.sDates = [...this.sDates];
-          this.bll.calendarError = false;
-      });
-    }
-    this.getTimeRestrictions(d, start, end); 
-   });
+  
   }
 
   async getTimeRestrictions(date: string, startRT, endRT) {
@@ -693,28 +654,48 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
     }
   }
 
-  onDateSelected(date: Date) {
-    const dateString = date.toDateString();
-    const index = this.selectedDates.findIndex(
-      d => d.toDateString() === dateString
+  onDateSelected(sdate: Date) {
+    console.log('onDateSelected', sdate)
+    this.timeAdjusted = false;
+    const dateString = this.moment(sdate).format('YYYY-MM-DD')
+    const index = this.sDates.findIndex(
+      d => d === dateString
     );
     if (index > -1) {
-      // Deselect if already selected
-      this.selectedDates.splice(index, 1);
+      this.sDates.splice(index, 1);
     } else {
-      // Select new date
-      this.selectedDates.push(date);
+      this.sDates.push(dateString);
     }
-    // Update calendar and time slots after selection
-    this.sDates = this.selectedDates.map(d => this.moment(d).format('YYYY-MM-DD'));
-    this.onChange(this.sDates);
+    
+    this.sDates = this.sDates.sort((a, b) => {
+      return this.moment(a).diff(this.moment(b));
+    });
+
+    this.eventSubject.next(this.sDates);
+    let start: string[] = [];
+    let end: string[] = [];
+    this.resetTimeSlots();
+    this.sDates.forEach(async (d) => { 
+     if(!this.bll.calDates.includes(d)){
+       this.bll.getCalendar(d, this.areaId, this.areaTypeId).then(() => { 
+         this.resetTimeSlots();
+         this.resetStartEndTime();
+         this.getTimeRestrictions(d, start, end); 
+       }).catch((error) => {
+           this.sDates = this.sDates.filter(date => date !== d);
+           this.sDates = [...this.sDates];
+           this.bll.calendarError = false;
+       });
+     }
+     this.getTimeRestrictions(d, start, end); 
+    });
+    //this.calendar?.updateTodaysDate();
   }
 
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
-
     if (view === 'month') {
-      const dateString = cellDate.toDateString();
-      if(this.selectedDates.some(selected => selected.toDateString() === dateString)) {
+      const dateString = this.moment(cellDate).format('YYYY-MM-DD');
+      if(this.sDates.some(selected => selected === dateString)) {
         return 'cal-selected';
       }
       return this.bll.dateClass(cellDate, view);

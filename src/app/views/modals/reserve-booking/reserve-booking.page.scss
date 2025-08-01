@@ -66,3 +66,10 @@ ion-content {
   height: 30px !important;
   width: 30px !important;
 }
+
+::ng-deep .mat-mdc-select-panel-above{
+  width: 100px !important;
+  .mdc-list-item__primary-text{
+    white-space: nowrap !important;
+  } 
+}

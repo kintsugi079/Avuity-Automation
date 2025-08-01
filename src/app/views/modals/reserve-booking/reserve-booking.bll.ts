@@ -453,8 +453,7 @@ export class ReserveBookingBll extends BaseBll {
       validRange: validRange,
       hiddenDays: this.disableWeeks
     };
-     console.dir(this.calOptions.daysConfig)
-     this.daysConfigSubject.next(_daysConfig);
+    this.daysConfigSubject.next(_daysConfig);
   }
 
   async translateMonths() {
@@ -466,16 +465,16 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   generatePreviousMonthDates(month) {
-    let firstDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).startOf('week');
-    let lastDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).endOf('week');
+    let firstDayofStartWeek = this._moment(this._moment().month(month - 1).startOf('month')).startOf('week');
+    let lastDayofStartWeek = this._moment(this._moment().month(month - 1).startOf('month')).endOf('week');
     let firstWeekRange = Array.from(this.Moment.range(firstDayofStartWeek, lastDayofStartWeek).by('day'));
-    return firstWeekRange.filter((d) => { return this.moment(d).get('month') === month - 2 })
+    return firstWeekRange.filter((d) => { return this.moment(d, 'YYYY-MM-DD').get('month') === month - 2 })
   }
   generateNextMonthDates(month) {
-    let firstDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).startOf('week');
-    let lastDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).endOf('week');
+    let firstDayofEndWeek = this._moment(this._moment().month(month - 1).endOf('month')).startOf('week');
+    let lastDayofEndWeek = this._moment(this._moment().month(month - 1).endOf('month')).endOf('week');
     let lastWeekRange = Array.from(this.Moment.range(firstDayofEndWeek, lastDayofEndWeek).by('day'));
-    return lastWeekRange.filter((d) => { return this.moment(d).get('month') === month })
+    return lastWeekRange.filter((d) => { return this.moment(d,'YYYY-MM-DD').get('month') === month })
   }
 
 
