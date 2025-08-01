@@ -45,7 +45,7 @@
 <ion-footer>
   <div class="px-2 pt-2 pb-safe-bottom flex justify-between items-center">
     <div>
-      <ion-segment class="ml-3 bg-primary px-1 w-48 text-gray-500" *ngIf="showPreference"  [(ngModel)]="selectedPreference" >
+      <ion-segment class="ml-3 bg-primary px-1 w-48 text-gray-500" *ngIf="showPreference"  [(ngModel)]="selectedPreference" mode="ios">
         <ion-segment-button value="elevator" class="{{selectedPreference === 'elevator' ? 'text-primary' : 'text-white'}}">
           <ion-label> {{'Wayfinder-route.popup.form.elevator'|translate}} </ion-label>
         </ion-segment-button>

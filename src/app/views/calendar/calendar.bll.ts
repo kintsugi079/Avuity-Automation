@@ -72,9 +72,9 @@ export class CalendarBll extends BaseBll {
   // Calendar Init
   private async initCalendar() {
     this.events = [];
-    this.start = this.moment().subtract(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.date = this.moment().format('YYYY-MM-DD');
+    this.start = this._moment().subtract(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
+    this.end = this._moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
+    this.date = this._moment().format('YYYY-MM-DD');
     this.endDate = this.moment(this.date, 'YYYY-MM-DD').add(30, 'd').format('YYYY-MM-DD');
     this.bookingDetails?.forEach((booking) => {
       booking?.forEach((item) => {

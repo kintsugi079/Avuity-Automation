@@ -18,7 +18,7 @@
     </ion-label>
     <div class="flex flex-row justify-between">
       <div class="flex justify-center ml-1.5 items-center w-5/12 bg-primary">
-        <ion-segment class="custom-segment w-fit" [(ngModel)]="bll.selectedGroup" (ionChange)="onChange()">
+        <ion-segment class="custom-segment w-fit" [(ngModel)]="bll.selectedGroup" (ionChange)="onChange()" mode="ios">
           <ion-segment-button value="people">
             <ion-label class="{{bll.selectedGroup === 'people' ? 'text-primary' : 'text-white'}}">{{'Community.header.buttons.people'|translate}}</ion-label>
           </ion-segment-button>

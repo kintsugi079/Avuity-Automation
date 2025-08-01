@@ -76,8 +76,8 @@ export class CalendarPage extends BasePage {
     this.buildingDetails$ = this.bll.buildingDetails$;
     this.data$ = this.bll.data$;
     this.communityDetails$ = this.bll.communityDetails$;
-    this.start = this.moment().subtract(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
+    this.start = this._moment().subtract(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
+    this.end = this._moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
     this.timezone = this.zoneName;
     this.addSubscription(this.isCalendarInit$.pipe(skipWhile(value => value === false)).subscribe((data) => {
       const to = setTimeout(() => {
