@@ -1,0 +1,16 @@
+{
+  "client_id" : "c5196c32-914e-4c42-9bf2-435cd8905741",
+    "authorization_user_agent" : "DEFAULT",
+    "redirect_uri" : "msauth://com.avuity.vuo365mobile/%2Bp5zXldURvNepdthQPAov5tohL0%3D",
+    "authorities" : [
+      {
+        "type": "AAD",
+        "audience": {
+          "type": "AzureADMultipleOrgs",
+          "tenant_id": "organizations"
+        }
+      }
+    ]
+     
+  }
+  
