@@ -48,9 +48,10 @@ export class ToastService {
     if (!message) {
       return;
     }
+    const panelClass = `${opts.panelClass || 'error'}-snackbar`;
     const ref = this.snackbar.open(message, '✕', {
       duration: opts.duration || 4000,
-      panelClass: opts.panelClass || 'error',
+      panelClass: panelClass,
       verticalPosition: opts.verticalPosition || 'bottom',
       horizontalPosition: opts.horizontalPosition || 'center',
     });

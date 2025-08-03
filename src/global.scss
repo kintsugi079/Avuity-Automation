@@ -756,30 +756,29 @@ $small-icon-size: 18px;
   height: 20px;
 }
 
-.mat-simple-snackbar-action button {
+.mat-mdc-button .mdc-button__label {
   color: rgba(255, 255, 255, 0.7);
 }
 
-.mat-snack-bar-container.success {
-  background-color: var(--ion-color-success);
-  white-space: pre-wrap;
-  color: white;
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  white-space: pre-wrap !important;
+  color: white !important;
 }
 
-.mat-snack-bar-container.info {
+.success-snackbar {
+  --mat-snack-bar-container-color: var(--ion-color-success);
+}
+
+.info-snackbar {
   background-color: var(--ion-color-secondary);
-  white-space: pre-wrap;
 }
 
-.mat-snack-bar-container.error {
+.error-snackbar {
   background-color: var(--ion-color-danger);
-  white-space: pre-wrap;
 }
 
-.mat-snack-bar-container.warn {
+.warn-snackbar {
   background-color: #f07818; // var(--ion-color-warning);
-  white-space: pre-wrap;
-  color: white;
 }
 
 .resize-dialog {
