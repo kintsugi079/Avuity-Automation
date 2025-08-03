@@ -309,38 +309,32 @@ ion-toolbar {
   }
 }
 
-
 button.cal-selected {
   background: var(--primary);
   border-radius: 100%;
-  .mat-calendar-body-cell-content{
+  .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
 }
 
-button.cal-full-highlight{
-  background:#eb445a !important;
+button.cal-full-highlight {
+  background: #eb445a !important;
   border-radius: 100%;
-  .mat-calendar-body-cell-content{
+  .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
 }
-
 
 button.cal-limit-highlight {
-
-  .mat-calendar-body-cell-content{
+  .mat-calendar-body-cell-content {
     color: rgba(0, 0, 0, 0.25) !important;
     font-weight: 600 !important;
     font-size: 1.2em;
     height: 35% !important;
   }
-
 }
 
-
 button.cal-booked-highlight {
-  
   color: white !important;
   background: #28ba62 !important;
   border: #28ba62 1px solid !important;
@@ -357,14 +351,12 @@ button.cal-booked-highlight {
     background: #28ba62 !important;
     border: #28ba62 1px solid !important;
     border-radius: 50% !important;
-  
+
     .mat-calendar-body-cell-content {
       color: white !important;
     }
-
   }
 }
-
 
 .on-selected {
   color: white !important;
@@ -564,7 +556,6 @@ div.ol-zoom {
 ion-checkbox {
   --checkmark-color: #fafafa !important;
 }
-
 
 .ionicon {
   stroke: #aeb0b3 !important;
@@ -888,7 +879,7 @@ ion-select-popover {
 
 .select-label-placement-floating,
 .select-label-placement-stacked,
-.custom-infix-form-field{
+.custom-infix-form-field {
   min-height: 30px !important;
   padding-left: 5px !important;
   padding-right: 5px !important;
@@ -896,13 +887,17 @@ ion-select-popover {
 
 .mat-mdc-table {
   border-collapse: collapse;
-  .mat-mdc-cell, .mat-mdc-header-cell{
-    border-right: 1px solid rgba(0, 0, 0, .12);
+
+  .mat-mdc-cell,
+  .mat-mdc-header-cell {
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
   }
-  .mat-mdc-header-cell{
+
+  .mat-mdc-header-cell {
     white-space: nowrap;
   }
-  .mat-column-star{
+
+  .mat-column-star {
     white-space: nowrap;
   }
 }
@@ -913,11 +908,10 @@ ion-select-popover {
   display: inline-flex;
   align-items: center;
 
-  .cross{
-    opacity: .5;
+  .cross {
+    opacity: 0.5;
     margin-top: -15px !important;
   }
-
 }
 
 [hidden] {
@@ -937,15 +931,15 @@ svg.checkbox-icon {
   bottom: 6.5px !important;
 }
 
-.mat-mdc-chip-remove{
+.mat-mdc-chip-remove {
   border-width: 0px !important;
 }
 
-.date-input{
+.date-input {
   border-width: 0;
 }
 
-ion-skeleton-text{
+ion-skeleton-text {
   border-radius: inherit;
 }
 
@@ -957,18 +951,18 @@ ion-checkbox {
   --border-color: rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.23);
   --transition: none;
   --color-checked: var(--ion-color-primary, #3880ff);
-
 }
 
 ion-checkbox.checkbox-checked::part(container) {
- padding: 3px; 
+  padding: 3px;
 }
 
 ion-select {
   --ion-color-primary: transperent !important;
 }
 
-:host(.select-label-placement-stacked) .native-wrapper, :host(.select-label-placement-floating) .native-wrapper {
+:host(.select-label-placement-stacked) .native-wrapper,
+:host(.select-label-placement-floating) .native-wrapper {
   margin: -5px 0px 0px;
   flex-grow: 1;
   width: 100%;
