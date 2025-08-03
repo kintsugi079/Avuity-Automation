@@ -17,4 +17,5 @@ export class HighlightPipe implements PipeTransform {
         const regex = new RegExp(pattern, 'gi');
         return String(text).replace(regex, match => `<span style="color: #2dd36f; font-weight: 600;">${match}</span>`);
     }
+
 }

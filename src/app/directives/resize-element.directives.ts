@@ -19,6 +19,7 @@ export interface ResizeElementOptions {
   selector: '[resizeElement]'
 })
 export class ResizeElementDirective implements OnInit, OnDestroy {
+
   @Input('resizeElement') options: ResizeElementOptions = { directions: ['right'] };
 
   @Output() resizeStart = new EventEmitter<void>();
@@ -32,7 +33,7 @@ export class ResizeElementDirective implements OnInit, OnDestroy {
     private el: ElementRef,
     private renderer: Renderer2,
     private zone: NgZone
-  ) {}
+  ) { }
 
   ngOnInit() {
     const directions = this.options.directions || ['right'];

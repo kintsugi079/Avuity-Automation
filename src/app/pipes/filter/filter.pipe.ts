@@ -11,25 +11,25 @@ export class FilterPipe implements PipeTransform {
     }
     if (!searchText) {
       return value.filter(item => {
-        item.groups = item.backGroups ?  item.backGroups : item.groups;
+        item.groups = item.backGroups ? item.backGroups : item.groups;
         return true;
-      });  
+      });
     }
     searchText = searchText.toLowerCase();
-    
 
-    return value.filter(item => {
+
+    return value.filter((item: any) => {
       let match = false;
- 
+
       Object.keys(item).forEach(key => {
-        if (key!='AreaId' && key!='FloorId' && item[key] && item[key].toString().toLowerCase().includes(searchText)) {
+        if (key != 'AreaId' && key != 'FloorId' && item[key] && item[key].toString().toLowerCase().includes(searchText)) {
           match = true;
         }
       });
-      
-      item.groups = item.backGroups ?  item.backGroups : item.groups;
+
+      item.groups = item.backGroups ? item.backGroups : item.groups;
       item.backGroups = item.groups ? [...item.groups] : undefined;
-      item.groups = item.groups?.filter(item=>{
+      item.groups = item.groups?.filter((item: any) => {
         let cMatch = false;
         Object.keys(item).forEach(key => {
           if (item[key] && item[key].toString().toLowerCase().includes(searchText)) {
@@ -39,9 +39,9 @@ export class FilterPipe implements PipeTransform {
         });
         return cMatch;
       });
-      
+
       return match;
-    });  
+    });
   }
 
 }
@@ -51,9 +51,9 @@ export class FilterPipe implements PipeTransform {
 export class FindPipe implements PipeTransform {
   transform(arr: any, searchProp: string, searchValue: string, showProp: string) {
     if (arr && searchProp && searchValue && showProp) {
-      let itm =  arr.find(item => item[searchProp] == searchValue);
+      let itm = arr.find(item => item[searchProp] == searchValue);
       return itm ? itm[showProp] : '';
-    }else{
+    } else {
       return '';
     }
   }
@@ -64,9 +64,9 @@ export class FindPipe implements PipeTransform {
 export class GetLabelsPipe implements PipeTransform {
   transform(arr: any, searchProp: string, searchValue: any, showProp: string) {
     if (arr && searchProp && searchValue && showProp) {
-      let itms =  arr.filter(item => searchValue.includes(item[searchProp]));
+      let itms = arr.filter(item => searchValue.includes(item[searchProp]));
       return itms.map((obj) => { return obj[showProp] }).join(', ');
-    }else{
+    } else {
       return '';
     }
   }
