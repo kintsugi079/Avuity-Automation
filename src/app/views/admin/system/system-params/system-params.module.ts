@@ -7,7 +7,7 @@ import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sani
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { MaterialModule } from './material.module';
 import { SystemParamDialogComponent } from './system-param-dialog/system-param-dialog.component';
 import { SystemParamsRoutingModule } from './system-params-routing.module';
@@ -25,7 +25,7 @@ import { ViewSystemParamComponent } from './view-system-param/view-system-param.
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     MatSingleSelectModule,
     NoDataFoundComponent,

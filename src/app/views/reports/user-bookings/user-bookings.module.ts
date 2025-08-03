@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
-import { PagerModule } from '../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { MaterialModule } from './material.module';
 import { UserBookingsPageRoutingModule } from './user-bookings-routing.module';
 import { UserBookingsPage } from './user-bookings.page';
@@ -23,7 +23,7 @@ import { UserBookingsPage } from './user-bookings.page';
     NoDataFoundComponent,
     SingleSelectModule,
     MultiSelectModule,
-    PagerModule,
+    PagerComponent,
     UserBookingsPageRoutingModule
   ]
 })

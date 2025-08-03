@@ -4,7 +4,6 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { BasePage } from '../../../../../commons/base.page';
 import { Location } from '../../model';
 import { CreateEditLocationBll } from './create-edit-location.bll';
-import { flatMap } from 'rxjs';
 
 interface DialogData {
   type: string;

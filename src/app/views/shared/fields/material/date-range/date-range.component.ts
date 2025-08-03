@@ -6,7 +6,7 @@ import { focusElement } from '../../../../../utils/utils';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'mat-date-range',
   templateUrl: './date-range.component.html',
   styleUrls: ['./date-range.component.scss']

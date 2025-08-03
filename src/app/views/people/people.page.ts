@@ -12,7 +12,7 @@ import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-people',
   templateUrl: './people.page.html',
   styleUrls: ['./people.page.scss'],

@@ -6,7 +6,7 @@ import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
-import { PagerModule } from '../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { MaterialModule } from './material.module';
 import { OccupancySensorStatusRoutingModule } from './occupancy-sensor-status-routing.module';
 import { OccupancySensorStatusPage } from './occupancy-sensor-status.page';
@@ -21,7 +21,7 @@ import { OccupancySensorStatusPage } from './occupancy-sensor-status.page';
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
-    PagerModule,
+    PagerComponent,
     SingleSelectModule,
     MultiSelectModule,
     NoDataFoundComponent,

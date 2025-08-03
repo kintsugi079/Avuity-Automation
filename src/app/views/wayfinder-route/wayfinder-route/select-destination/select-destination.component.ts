@@ -7,7 +7,7 @@ import { FormGroup,FormBuilder } from '@angular/forms';
 
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-select-destination',
   templateUrl: './select-destination.component.html',
   styleUrls: ['./select-destination.component.scss']

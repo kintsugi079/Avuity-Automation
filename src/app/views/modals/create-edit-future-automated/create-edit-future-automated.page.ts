@@ -19,7 +19,7 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-create-edit-future-automated',
   templateUrl: './create-edit-future-automated.page.html',
   styleUrls: ['./create-edit-future-automated.page.scss']

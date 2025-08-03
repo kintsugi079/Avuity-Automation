@@ -4,7 +4,7 @@ import { LocationPerformanceBll } from '../../location-performance/location-perf
 import { WidgetComponent } from '../widget.component';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'location-performance-widget',
   templateUrl: './location-performance.widget.html',
   providers: [ChartService, LocationPerformanceBll],

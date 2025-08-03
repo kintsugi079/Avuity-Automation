@@ -25,7 +25,7 @@ import { focusElement } from '../../../../../utils/utils';
 import { Option } from '../../../models/options';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'mat-mix-multi-select',
   templateUrl: './mix-multi-select.component.html',
   styleUrls: ['./mix-multi-select.component.scss']

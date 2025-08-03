@@ -7,7 +7,7 @@ import { BookingDetails } from '../../calendar/calendar.model';
 import { BookingPopupBll } from './bookingpopup.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-booking-popup',
   templateUrl: './bookingpopup.page.html',
   styleUrls: ['./bookingpopup.page.scss'],

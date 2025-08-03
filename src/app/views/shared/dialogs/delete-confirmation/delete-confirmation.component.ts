@@ -12,7 +12,7 @@ export interface IDeleteDialogModel {
 }
 
 @Component({
-    standalone:true,
+    standalone: true,
     selector: 'delete-confirmation',
     templateUrl: './delete-confirmation.component.html',
     styleUrls: ['./delete-confirmation.component.scss'],

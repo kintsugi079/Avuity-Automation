@@ -2,15 +2,15 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
-import { DeleteConfirmationModule } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
+import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
 import { SingleSelectModule } from '../../../../views/shared/fields/single-select/single-select.module';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AreaCategoriesRoutingModule } from './area-categories-routing.module';
 import { AreaCategoriesPage } from './area-categories.page';
 import { AreaCategoryDialogComponent } from './area-category-dialog/area-category-dialog.component';
 import { MaterialModule } from './material.module';
-import { NoDataFoundComponent } from 'src/app/views/shared/fallback/no-data-found/no-data-found.component';
 
 @NgModule({
   declarations: [
@@ -23,11 +23,11 @@ import { NoDataFoundComponent } from 'src/app/views/shared/fallback/no-data-foun
     ReactiveFormsModule,
     NoDataFoundComponent,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     SingleSelectModule,
     MultiSelectModule,
-    DeleteConfirmationModule,
+    DeleteConfirmationComponent,
     AreaCategoriesRoutingModule
   ]
 })

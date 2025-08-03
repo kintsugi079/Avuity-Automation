@@ -9,7 +9,7 @@ import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-
 import { MatMultiSelectGrpModule } from '../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
 import { MatSearchMultiSelectModule } from '../../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { BookingRestrictionDialogComponent } from './booking-restriction-dialog/booking-restriction-dialog.component';
 import { BookingRestrictionsRoutingModule } from './booking-restrictions-routing.module';
 import { BookingRestrictionsPage } from './booking-restrictions.page';
@@ -31,7 +31,7 @@ import { ViewBookingRestrictionComponent } from './view-booking-restriction/view
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     MatMultiSelectGrpModule,
     MatSearchMultiSelectModule,

@@ -7,10 +7,9 @@ import { TemperatureAlertsBll } from './temperature-alerts.bll';
 import { Area, ModalData, TemperatureAlert } from './temperature-alerts.model';
 import { ViewAlertDialogComponent } from './view-alert-dialog/view-alert-dialog.component';
 import { ViewAlertInstancesDialogComponent } from './view-alert-instances-dialog/view-alert-instances-dialog.component';
-import { CommonModule } from '@angular/common';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-temperature-alerts',
   templateUrl: './temperature-alerts.page.html',
   styleUrls: ['./temperature-alerts.page.scss'],

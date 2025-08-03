@@ -10,7 +10,7 @@ import { BaseReport } from '../base.report';
 import { BookingDashboardBll } from './booking-dashboard.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-booking-dashboard',
   templateUrl: './booking-dashboard.page.html',
   styleUrls: ['./booking-dashboard.page.scss'],

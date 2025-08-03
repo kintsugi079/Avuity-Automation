@@ -6,11 +6,11 @@ import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { AuthImageModule } from '../../../../views/shared/auth-image/auth-image.module';
-import { DeleteConfirmationModule } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
+import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { ImageFileModule } from '../../../../views/shared/fields/img-file/img-file.module';
 import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { BookingImageDialogComponent } from './booking-image-dialog/booking-image-dialog.component';
 import { BookingImagesRoutingModule } from './booking-images-routing.module';
 import { BookingImagesPage } from './booking-images.page';
@@ -28,7 +28,7 @@ import { ViewBookingImageComponent } from './view-booking-image/view-booking-ima
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     MatSearchSelectModule,
     ImageFileModule,
@@ -37,7 +37,7 @@ import { ViewBookingImageComponent } from './view-booking-image/view-booking-ima
     DomSanitizerPipeModule,
     HighlightPipeModule,
     DirectivesModule,
-    DeleteConfirmationModule,
+    DeleteConfirmationComponent,
     BookingImagesRoutingModule
   ]
 })

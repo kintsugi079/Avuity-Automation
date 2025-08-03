@@ -9,7 +9,7 @@ import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delet
 import { EditGroupBll } from './edit-group.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-edit-group',
   templateUrl: './edit-group.page.html',
   styleUrls: ['./edit-group.page.scss'],

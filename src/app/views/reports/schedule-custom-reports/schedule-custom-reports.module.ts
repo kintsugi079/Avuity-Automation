@@ -14,9 +14,9 @@ import { MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
-import { DeleteConfirmationModule } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
 import { MultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
 import { NgxDualListboxModule } from '../../components/ngx-dual-listbox';
+import { DeleteConfirmationComponent } from '../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
 import { ScheduleCustomReportsPageRoutingModule } from './schedule-custom-reports-routing.module';
 import { ScheduleCustomReportsPage } from './schedule-custom-reports.page';
@@ -41,7 +41,7 @@ import { ScheduleCustomReportsPage } from './schedule-custom-reports.page';
     // Material
     FilterPipeModule,
     MultiSelectComponent,
-    DeleteConfirmationModule,
+    DeleteConfirmationComponent,
     NgxDualListboxModule,
     NgxDaterangepickerMd.forRoot(),
     ScheduleCustomReportsPageRoutingModule

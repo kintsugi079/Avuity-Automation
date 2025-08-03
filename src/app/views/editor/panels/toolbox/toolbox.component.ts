@@ -8,7 +8,7 @@ import { ViewGroup, ViewItem } from '../../models/view-groups';
 import { EditorService } from '../../services/editor.service';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'toolbox',
   templateUrl: './toolbox.component.html',
   styleUrls: ['./toolbox.component.scss'],

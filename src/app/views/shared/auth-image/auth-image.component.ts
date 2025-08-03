@@ -12,7 +12,7 @@ interface Image {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'auth-img',
   templateUrl: './auth-image.component.html',
   styleUrls: ['./auth-image.component.scss']

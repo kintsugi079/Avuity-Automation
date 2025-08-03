@@ -4,7 +4,7 @@ import { View } from '../../models/views/view';
 import { ViewComponent } from '../view.component';
 
 @Component({
-    standalone:false,
+    standalone: false,
     selector: 'linear-layout',
     templateUrl: './linear-layout.component.html',
     styleUrls: ['./linear-layout.component.scss'],

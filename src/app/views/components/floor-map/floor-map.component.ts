@@ -12,7 +12,7 @@ import { ApiService } from '../../../services/api/api.service';
 import {addSensorMarkers, makeVectorLayerSource, drawArea, createFeatureLabelStyle, DEFAULT_COLOR_FEATURE ,OVERLAY, LABEL_OVERLAY} from '../../../utils/map'
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'floor-map',
   templateUrl: './floor-map.component.html',
   styleUrls: ['./floor-map.component.scss'],

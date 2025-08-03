@@ -15,7 +15,7 @@ interface DialogData {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'create-layout',
   templateUrl: './create.component.html',
   styleUrls: ['./create.component.scss']

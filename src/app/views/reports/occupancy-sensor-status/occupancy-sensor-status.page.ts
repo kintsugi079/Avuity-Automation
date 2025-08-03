@@ -18,7 +18,7 @@ import {
 } from './occupancy-sensor-status.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-occupancy-sensor-status',
   templateUrl: './occupancy-sensor-status.page.html',
   styleUrls: ['./occupancy-sensor-status.page.scss'],

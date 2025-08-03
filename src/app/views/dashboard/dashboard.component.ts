@@ -3,7 +3,7 @@ import { RoutePage } from '../../commons/route.page';
 import { DashboardService } from './dashboard.service';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'dashboard',
   templateUrl: './dashboard.component.html',
   providers: [DashboardService],

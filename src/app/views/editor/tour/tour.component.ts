@@ -5,7 +5,7 @@ import { PageState, TourComponent as TourBase } from '../../../views/shared/tour
 import { HotkeysComponent } from '../dialogs/hotkeys/hotkeys.component';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'tour',
   templateUrl: '../../../views/shared/tour/tour.component.html',
   styleUrls: ['../../../views/shared/tour/tour.component.scss']

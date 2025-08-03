@@ -7,7 +7,7 @@ import { DomSanitizerPipeModule } from '../../../../../pipes/dom-sanitizer/dom-s
 import { FilterPipeModule } from '../../../../../pipes/filter/filter.pipe.module';
 import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pipe.module';
 import { ModalPanelModule } from '../../../../modals/modal-panel/modal-panel.module';
-import { PagerModule } from '../../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../../views/shared/pager/pager.component';
 import { MaterialModule } from '../material.module';
 import { UserLogsPageRoutingModule } from './user-logs-routing.module';
 import { UserLogsPage } from './user-logs.page';
@@ -18,10 +18,10 @@ import { UserLogsPage } from './user-logs.page';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     ModalPanelModule,
-    PagerModule,
+    PagerComponent,
     FilterPipeModule,
     DomSanitizerPipeModule,
     HighlightPipeModule,

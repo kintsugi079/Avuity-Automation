@@ -9,7 +9,7 @@ import { uid } from '../../../../utils/utils';
 import { SelectOption } from '../../models/options';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'single-select',
   templateUrl: './single-select.component.html',
   styleUrls: ['./single-select.component.scss']

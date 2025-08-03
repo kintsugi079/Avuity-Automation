@@ -16,7 +16,7 @@ import { DailyBookingBll } from './dailybooking.bll';
 import { UsageData, dailyBookingReport } from './dailybooking.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-dailybooking',
   templateUrl: './dailybooking.page.html',
   styleUrls: ['./dailybooking.page.scss'],

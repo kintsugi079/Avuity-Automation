@@ -11,7 +11,7 @@ import { BookingDetails, BuildingDetails, CommunityDetails, Data } from './calen
 import { DatePickerPage } from '../modals/date-picker/date-picker.page';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-calendar',
   templateUrl: './calendar.page.html',
   styleUrls: ['./calendar.page.scss'],

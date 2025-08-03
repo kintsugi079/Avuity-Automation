@@ -1,15 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatSelectModule } from '@angular/material/select';
 import { IonicModule } from '@ionic/angular';
-import { DeleteConfirmationModule } from '../../shared/dialogs/delete-confirmation/delete-confirmation.module';
+import { DeleteConfirmationComponent } from '../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../shared/fallback/no-data-found/no-data-found.component';
-import { PagerModule } from '../../shared/pager/pager.module';
+import { PagerComponent } from '../../shared/pager/pager.component';
+import { AssetDialogComponent } from './asset-dialog/asset-dialog.component';
 import { AssetsRoutingModule } from './assets-routing.module';
 import { AssetsPage } from './assets.page';
-import { AssetDialogComponent } from './asset-dialog/asset-dialog.component';
 import { MaterialModule } from './material.module';
-import { MatSelectModule } from '@angular/material/select';
 
 @NgModule({
   declarations: [
@@ -21,10 +21,10 @@ import { MatSelectModule } from '@angular/material/select';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     NoDataFoundComponent,
-    DeleteConfirmationModule,
+    DeleteConfirmationComponent,
     AssetsRoutingModule,
     MatSelectModule
   ]

@@ -4,7 +4,7 @@ import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-auth-bridge',
   templateUrl: './auth-bridge.page.html',
   styleUrls: ['./auth-bridge.page.scss']

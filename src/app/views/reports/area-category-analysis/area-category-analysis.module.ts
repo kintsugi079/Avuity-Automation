@@ -10,7 +10,7 @@ import { MatTimeRangeModule } from '../../../views/shared/fields/material/time-r
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
-import { PagerModule } from '../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { RoutingModule } from './area-category-analysis-routing.module';
 import { AreaCategoryAnalysisPage } from './area-category-analysis.page';
 import { MaterialModule } from './material.module';
@@ -32,7 +32,7 @@ import { MaterialModule } from './material.module';
     NoDataFoundComponent,
     DirectivesModule,
     BarChartModule,
-    PagerModule,
+    PagerComponent,
     RoutingModule
   ]
 })

@@ -15,7 +15,7 @@ import { AreaOccupancyBll } from './area-occupancy.bll';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-area-occupancy',
   templateUrl: './area-occupancy.page.html',
   styleUrls: ['./area-occupancy.page.scss'],

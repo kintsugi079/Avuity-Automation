@@ -8,7 +8,7 @@ import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AccessTreeComponent } from './access-tree/access-tree.component';
 import { MaterialModule } from './material.module';
 import { UserRoleDialogComponent } from './user-role-dialog/user-role-dialog.component';
@@ -28,7 +28,7 @@ import { ViewUserRoleComponent } from './view-user-role/view-user-role.component
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     MatSingleSelectModule,
     MultiSelectComponent,

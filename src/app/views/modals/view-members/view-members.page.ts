@@ -5,7 +5,7 @@ import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-view-members',
   templateUrl: './view-members.page.html',
   styleUrls: ['./view-members.page.scss']

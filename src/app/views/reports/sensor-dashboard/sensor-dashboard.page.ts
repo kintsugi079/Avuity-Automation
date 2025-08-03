@@ -14,7 +14,7 @@ import { MarkerClusterer } from '@googlemaps/markerclusterer';
   templateUrl: './sensor-dashboard.page.html',
   styleUrls: ['./sensor-dashboard.page.scss'],
   providers: [ChartService, SensorDashboardBll],
-  standalone:false,
+  standalone: false,
 })
 export class SensorDashboardPage extends BaseReport implements OnInit {
 

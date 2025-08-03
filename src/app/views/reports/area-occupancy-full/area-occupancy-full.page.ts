@@ -12,7 +12,7 @@ import { BaseReport } from '../base.report';
 import { AreaOccupancyFullBll } from './area-occupancy-full.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-area-occupancy-full',
   templateUrl: './area-occupancy-full.page.html',
   styleUrls: ['./area-occupancy-full.page.scss'],

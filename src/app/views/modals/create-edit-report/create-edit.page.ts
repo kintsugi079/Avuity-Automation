@@ -18,7 +18,7 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-create-edit',
   templateUrl: './create-edit.page.html',
   styleUrls: ['./create-edit.page.scss'],

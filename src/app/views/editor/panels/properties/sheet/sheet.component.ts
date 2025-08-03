@@ -7,7 +7,7 @@ import { EditorService } from '../../../services/editor.service';
 import { Fieldset, FieldType, Property, PropertyGroup } from '../properties.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'sheet',
   templateUrl: './sheet.component.html',
   styleUrls: ['./sheet.component.scss'],

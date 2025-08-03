@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
-import { PagerModule } from '../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { AreaOccupancyFullPageRoutingModule } from './area-occupancy-full-routing.module';
 import { AreaOccupancyFullPage } from './area-occupancy-full.page';
 import { MaterialModule } from './material.module';
@@ -22,7 +22,7 @@ import { MaterialModule } from './material.module';
     MaterialModule,
     SingleSelectModule,
     MultiSelectModule,
-    PagerModule,
+    PagerComponent,
     NgxDaterangepickerMd.forRoot(),
     AreaOccupancyFullPageRoutingModule
   ]

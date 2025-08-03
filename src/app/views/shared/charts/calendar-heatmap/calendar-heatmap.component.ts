@@ -3,7 +3,7 @@ import { Base } from '../../../../commons/base';
 import { ChartService } from '../../../../services/chart/chart.service';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'calendar-heatmap',
   templateUrl: './calendar-heatmap.component.html',
   styleUrls: ['./calendar-heatmap.component.scss'],

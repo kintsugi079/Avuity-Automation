@@ -23,7 +23,7 @@ import { CustomControl, DEFAULT_COLOR_FEATURE, DRAW_CONTROL, OVERLAY, createFeat
 import { MotionZoneEditComponent } from '../../reports/motion-zone-report/motion-zone-edit/motion-zone-edit.component';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'motion-zone-map',
   templateUrl: './motion-zone-map.component.html',
   styleUrls: ['./motion-zone-map.component.scss']

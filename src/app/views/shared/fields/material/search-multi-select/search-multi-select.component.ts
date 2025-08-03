@@ -22,7 +22,7 @@ import { focusElement } from '../../../../../utils/utils';
 import { Option } from '../../../models/options';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'mat-search-multi-select',
   templateUrl: './search-multi-select.component.html',
   styleUrls: ['./search-multi-select.component.scss']

@@ -6,7 +6,7 @@ interface DialogData {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'hotkeys',
   templateUrl: './hotkeys.component.html',
   styleUrls: ['./hotkeys.component.scss']

@@ -7,7 +7,7 @@ import { StorageService } from '../../../services/storage/storage.service';
 import { CreateGroupBll } from './create-group.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-create-group',
   templateUrl: './create-group.page.html',
   styleUrls: ['./create-group.page.scss'],

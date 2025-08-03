@@ -7,7 +7,7 @@ import { StorageService } from '../../../services/storage/storage.service';
 import { DetailBll } from './detail.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-people-detail',
   templateUrl: './detail.page.html',
   styleUrls: ['./detail.page.scss']

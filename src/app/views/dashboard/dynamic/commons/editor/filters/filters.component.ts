@@ -14,7 +14,7 @@ import { Filters } from '../../../models/filters/filters';
 import { IWidgetBll } from '../../../models/widget.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'filters',
   templateUrl: './filters.component.html',
   styleUrls: ['./filters.component.scss']

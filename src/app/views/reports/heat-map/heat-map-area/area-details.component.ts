@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { StorageService } from '../../../../services/storage/storage.service';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-area-details',
   templateUrl: './area-details.component.html',
   styleUrls: ['./area-details.component.scss']

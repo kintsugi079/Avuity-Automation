@@ -6,13 +6,13 @@ import { DirectivesModule } from '../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.module';
 import { FloorMapModule } from '../../../views/components/floor-map/floor-map.module';
-import { DeleteConfirmationModule } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
+import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectModule } from '../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectModule } from '../../../views/shared/fields/material/single-select/single-select.module';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
-import { PagerModule } from '../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { MatMultiSelectGrpModule } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
 import { MatSearchMultiSelectModule } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
 import { MaterialModule } from './material.module';
@@ -31,7 +31,7 @@ import { SensorMapPage } from './sensor-map.page';
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
-    PagerModule,
+    PagerComponent,
     MultiSelectModule,
     MultiSelectComponent,
     MatSingleSelectModule,
@@ -39,7 +39,7 @@ import { SensorMapPage } from './sensor-map.page';
     MatSearchMultiSelectModule,
     MatMultiSelectGrpModule,
     NoDataFoundComponent,
-    DeleteConfirmationModule,
+    DeleteConfirmationComponent,
     DirectivesModule,
     DomSanitizerPipeModule,
     HighlightPipeModule,

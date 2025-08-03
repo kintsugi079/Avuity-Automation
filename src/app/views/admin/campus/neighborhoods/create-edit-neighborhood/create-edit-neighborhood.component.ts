@@ -159,11 +159,11 @@ export class CreateEditNeighborhoodComponent extends BasePage implements OnInit 
     }));
 
     // Separate assigned and available areas
-    this.assignedAreas = allAreas.filter(area => 
+    this.assignedAreas = allAreas.filter(area =>
       this.neighborhoodAreas.includes(area.AreaId)
     );
-    
-    this.availableAreas = allAreas.filter(area => 
+
+    this.availableAreas = allAreas.filter(area =>
       !this.neighborhoodAreas.includes(area.AreaId) && !area.neighborhoodId
     );
 
@@ -174,10 +174,10 @@ export class CreateEditNeighborhoodComponent extends BasePage implements OnInit 
   }
 
   // Handle dual-listbox changes
-  onAreasChanged(event: {assigned: AreaItem[], available: AreaItem[]}) {
+  onAreasChanged(event: { assigned: AreaItem[], available: AreaItem[] }) {
     this.assignedAreas = event.assigned;
     this.availableAreas = event.available;
-    
+
     // Update legacy properties
     this.selectedAreaList = this.assignedAreas.map(area => area.AreaId);
   }
@@ -205,7 +205,7 @@ export class CreateEditNeighborhoodComponent extends BasePage implements OnInit 
         `This will change the assignment from ${currentAssignedCount} to ${newAssignedCount} areas. ` +
         `Are you sure you want to continue?`
       );
-      
+
       if (!confirmed) {
         return false;
       }
@@ -218,7 +218,7 @@ export class CreateEditNeighborhoodComponent extends BasePage implements OnInit 
   onSave() {
     if (this.type === 'edit') {
       // Save both form and area assignments
-      if(this.onUpdateAreas() ){
+      if (this.onUpdateAreas()) {
         this.bll.createUpdateNeighborhood({
           ...this.neighborhoodForm.value,
           assignedAreas: this.selectedAreaList

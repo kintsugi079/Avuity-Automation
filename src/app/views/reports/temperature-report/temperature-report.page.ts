@@ -15,7 +15,7 @@ import { TemperatureReportBll } from './temperature-report.bll';
 import { NestedTable } from './temperature-report.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-temperature-report',
   templateUrl: './temperature-report.page.html',
   styleUrls: ['./temperature-report.page.scss'],

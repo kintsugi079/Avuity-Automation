@@ -3,7 +3,7 @@ import { PopoverController } from '@ionic/angular';
 import { Observable, Subscription } from 'rxjs';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-search-select',
   templateUrl: './search-select.component.html',
   styleUrls: ['./search-select.component.scss']

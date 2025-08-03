@@ -15,7 +15,7 @@ import { ToastService } from '../../../../services/toast/toast.service';
 import { getFileExtension, getFileNameWithoutExtension } from '../../../../utils/utils';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'img-file',
   templateUrl: './img-file.component.html',
   styleUrls: ['./img-file.component.scss'],

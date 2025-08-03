@@ -16,7 +16,7 @@ import { FutureBookingBll } from './futurebooking.bll';
 import { UsageData, frequencyData, futureBookingReport } from './futurebooking.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-dailyareausage',
   templateUrl: './futurebooking.page.html',
   styleUrls: ['./futurebooking.page.scss'],

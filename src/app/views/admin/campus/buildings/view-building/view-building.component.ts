@@ -15,7 +15,7 @@ interface DialogData {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-view-building',
   templateUrl: './view-building.component.html',
   styleUrls: ['./view-building.component.scss'],

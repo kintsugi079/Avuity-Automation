@@ -9,7 +9,7 @@ import { DatePickerPage } from '../date-picker/date-picker.page';
 import { GeneralAdmissionBll } from './general-admission.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-general-admission',
   templateUrl: './general-admission.page.html',
   styleUrls: ['./general-admission.page.scss'],

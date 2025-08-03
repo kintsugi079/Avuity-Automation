@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
@@ -8,13 +8,13 @@ import { debounceTime, take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { copy } from '../../../../utils/copy';
 import { isNullOrEmpty, isUndefined } from '../../../../utils/utils';
+import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
+import { AlertDialogComponent } from './alert-dialog/alert-dialog.component';
 import { AlertsBll } from './alerts.bll';
 import { Alert, FilterParams } from './alerts.model';
 import { ViewAlertInstancesComponent } from './view-alert-instances/view-alert-instances.component';
 import { ViewAlertComponent } from './view-alert/view-alert.component';
-import { DeleteConfirmationComponent } from 'src/app/views/shared/dialogs/delete-confirmation/delete-confirmation.component';
-import { AlertDialogComponent } from './alert-dialog/alert-dialog.component';
 
 
 @Component({

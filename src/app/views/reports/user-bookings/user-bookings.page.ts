@@ -19,7 +19,7 @@ import {
 } from './user-bookings.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-user-bookings',
   templateUrl: './user-bookings.page.html',
   styleUrls: ['./user-bookings.page.scss'],

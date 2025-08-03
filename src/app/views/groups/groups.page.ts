@@ -12,7 +12,7 @@ import { GroupsBll } from './groups.bll';
 import { group } from './groups.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-groups',
   templateUrl: './groups.page.html',
   styleUrls: ['./groups.page.scss'],

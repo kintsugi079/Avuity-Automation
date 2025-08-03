@@ -13,7 +13,7 @@ import { difference } from './set';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'ngx-dual-listbox',
   styles: [
     `
