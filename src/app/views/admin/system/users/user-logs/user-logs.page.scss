@@ -17,12 +17,13 @@
     border-bottom: none;
     overflow: auto;
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
-        th {
+                th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         td span {

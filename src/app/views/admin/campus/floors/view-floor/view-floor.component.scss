@@ -4,7 +4,7 @@
   min-height: 300px;
 }
 
-.mat-table {
+.mat-mdc-table {
   width: 100%;
   border-top: 1px solid #e0e0e0;
   border-left: 1px solid #e0e0e0;
@@ -13,6 +13,7 @@
   th {
     font-weight: bold;
     font-size: 14px;
+    color: gray;
   }
 
   th,
@@ -73,7 +74,7 @@
   --width: 350px;
   --height: 500px;
   --border-radius: 12px;
-  
+
   .calendar-container {
     ::ng-deep .mat-calendar {
       width: 100%;

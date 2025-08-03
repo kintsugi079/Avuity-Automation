@@ -885,21 +885,29 @@ ion-select-popover {
   padding-right: 5px !important;
 }
 
-.mat-mdc-table {
-  border-collapse: collapse;
+// .mat-mdc-table {
+//   border-collapse: collapse;
 
-  .mat-mdc-cell,
-  .mat-mdc-header-cell {
-    border-right: 1px solid rgba(0, 0, 0, 0.12);
-  }
+//   .mat-mdc-cell,
+//   .mat-mdc-header-cell {
+//     border-right: 1px solid rgba(0, 0, 0, 0.12);
+//   }
 
-  .mat-mdc-header-cell {
-    white-space: nowrap;
-  }
+//   .mat-mdc-header-cell {
+//     white-space: nowrap;
+//   }
 
-  .mat-column-star {
-    white-space: nowrap;
-  }
+//   .mat-column-star {
+//     white-space: nowrap;
+//   }
+// }
+
+.mat-sort-header-arrow svg {
+  fill: gray !important;
+}
+
+.mat-sort-header-arrow svg:hover {
+  opacity: 0.8;
 }
 
 .mat-select-arrow-wrapper {

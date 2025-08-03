@@ -24,12 +24,13 @@ no-data-found {
     height: calc(100% - 50px);
     overflow: auto;
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
         th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         th,

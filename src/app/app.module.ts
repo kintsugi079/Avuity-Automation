@@ -24,7 +24,6 @@ import { AppSettings } from './services/app-settings/app-settings';
 import { TranslateHttpLoader } from './services/i18n/http.loader';
 import { AlertModule } from './views/modals/alert/alert.module';
 
-
 function initConfig(config: AppSettings): () => Promise<any> {
   return () => config.load(env);
 }
@@ -38,7 +37,6 @@ function initConfig(config: AppSettings): () => Promise<any> {
     BrowserModule,
     BrowserAnimationsModule,
     HttpClientModule,
-   
 
     // Material Module
     MatExpansionModule,

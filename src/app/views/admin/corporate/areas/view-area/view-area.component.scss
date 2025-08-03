@@ -18,7 +18,7 @@
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-bottom: none;
 
-  .mat-table {
+  .mat-mdc-table {
     width: 100%;
 
     .mat-column-label1,
@@ -64,12 +64,13 @@
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-bottom: none;
 
-  .mat-table {
+  .mat-mdc-table {
     width: 100%;
 
     th {
       font-weight: bold;
       font-size: 14px;
+      color: gray;
     }
 
     th,

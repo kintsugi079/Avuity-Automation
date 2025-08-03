@@ -35,7 +35,7 @@
     // border-bottom: none;
     overflow: hidden;
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
         .th-1 {
@@ -46,6 +46,7 @@
         th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         td {

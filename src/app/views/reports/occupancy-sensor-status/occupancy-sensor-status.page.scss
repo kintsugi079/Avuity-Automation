@@ -42,7 +42,7 @@
         hyphens: auto;
     }
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
         .mat-header-cell {
@@ -64,7 +64,7 @@
 
 @media only screen and (min-width: 1400px) {
     .table-container {
-        .mat-table {
+        .mat-mdc-table {
             .mat-cell,
             .mat-header-cell {
                 padding-right: 10px;

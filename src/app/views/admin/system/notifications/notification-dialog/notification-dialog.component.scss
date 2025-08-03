@@ -36,7 +36,7 @@
     height: var(--content-height);
     overflow: auto;
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
         .mat-row:hover {
@@ -50,6 +50,7 @@
         th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         th,

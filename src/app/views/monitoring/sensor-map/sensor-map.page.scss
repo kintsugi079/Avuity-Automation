@@ -134,7 +134,7 @@ ion-item::part(native) {
   min-height: 300px;
 }
 
-.mat-table {
+.mat-mdc-table {
   width: 100%;
   border-top: 1px solid #e0e0e0;
   border-left: 1px solid #e0e0e0;
@@ -147,7 +147,7 @@ ion-item::part(native) {
 
   th,
   td {
-    user-select: none;
+    // user-select: none;
     white-space: nowrap;
   }
 

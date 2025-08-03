@@ -111,12 +111,13 @@ ion-content {
   width: 13% !important;
 }
 
-.mat-table {
+.mat-mdc-table {
   width: 100%;
 
   th {
     font-weight: bold;
     font-size: 14px;
+    color: gray;
   }
 
   .mat-cell {
