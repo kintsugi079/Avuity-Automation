@@ -24,15 +24,30 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "allowedCommonJsDependencies": [
-              "pbf",
-              "raf",
               "core-js",
-              "xml-utils",
+              "css-element-queries",
+              "dayjs",
+              "dompurify",
+              "earcut",
+              "echarts",
+              "events",
+              "exceljs",
+              "file-saver",
+              "html2canvas",
+              "jquery",
               "json-ignore",
-              "moment-range",
               "jspdf-autotable",
+              "lerc",
+              "localforage",
+              "lodash",
+              "moment",
+              "moment-range",
               "moment-timezone",
-              "css-element-queries"
+              "raf",
+              "rbush",
+              "rgbcolor",
+              "xml-utils",
+              "pbf"
             ],
             "assets": [
               "src/settings/app.settings.prod.json",
@@ -53,7 +68,9 @@
               }
             ],
             "stylePreprocessorOptions": {
-              "includePaths": ["src"]
+              "includePaths": [
+                "src"
+              ]
             },
             "styles": [
               "src/global.scss",
