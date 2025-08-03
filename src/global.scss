@@ -9,7 +9,6 @@
  * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
-
 /* Core CSS required for Ionic components to work properly */
 @use "@ionic/angular/css/core.css";
 
@@ -32,7 +31,6 @@
 @use "./assets/icons/css/mat-icons.scss";
 @use "./assets/flag-icons/css/flag-icons.css";
 @use "./assets/editor/css/editor.scss";
-
 
 :root {
   .popover-content {
@@ -650,16 +648,25 @@ $small-icon-size: 18px;
 .small-icon-button {
   width: $small-icon-button-size !important;
   height: $small-icon-button-size !important;
-  line-height: $small-icon-button-size !important;
+  padding: 0px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
 
-  .mat-icon {
-    width: $small-icon-size !important;
-    height: $small-icon-size !important;
-    line-height: $small-icon-size !important;
+  & > *[role="img"] {
+    width: $small-icon-size;
+    height: $small-icon-size;
+    font-size: $small-icon-size;
+
+    svg {
+      width: $small-icon-size;
+      height: $small-icon-size;
+    }
   }
 
-  .material-icons {
-    font-size: $small-icon-size !important;
+  .mat-mdc-button-touch-target {
+    width: $small-icon-button-size !important;
+    height: $small-icon-button-size !important;
   }
 
   ion-icon {
@@ -867,6 +874,7 @@ input {
 .mat-tab-nav-bar.mat-primary .mat-ink-bar {
   background: var(--ion-color-primary);
 }
+
 /*
 ion-popover {
   --min-width: 250px !important;
@@ -877,6 +885,7 @@ ion-select-popover {
   --width: 300px; // or whatever you want
 }
 */
+
 .select-label-placement-floating,
 .select-label-placement-stacked,
 .custom-infix-form-field{
@@ -897,7 +906,6 @@ ion-select-popover {
     white-space: nowrap;
   }
 }
-
 
 .mat-select-arrow-wrapper {
   height: 16px;
@@ -966,38 +974,24 @@ ion-select {
   width: 100%;
 }
 
-.mat-warn mat-icon{
+.mat-warn mat-icon {
   --mat-icon-color: red;
 }
 
-.mat-primary mat-icon{
+.mat-primary mat-icon {
   --mat-icon-color: var(--primary);
 }
 
-.searchbar-input.sc-ion-searchbar-md{
+.searchbar-input.sc-ion-searchbar-md {
   line-height: 30px !important;
   background-color: rgba(0, 0, 0, 0.07);
   border-radius: 10px;
 }
 
-.sc-ion-searchbar-md-h{
+.sc-ion-searchbar-md-h {
   border-bottom: 1px solid #80808045;
 }
 
-.mat-mdc-icon-button{
-
-  .mat-mdc-button-ripple{
-    display: none !important;
-  }
-
-  .mat-focus-indicator{
-    display: none !important;
-  }
-  .mat-mdc-button-persistent-ripple{
-    display: none !important;
-  }
-}
-
-ion-button{
+ion-button {
   --ion-text-color: #ffffff !important;
 }
