@@ -22,11 +22,11 @@
     width: 100%;
     overflow: auto;
 
-    .mat-row:hover {
+    .mat-mdc-row:hover {
         background-color: #f5f7fa;
     }
 
-    .mat-row.highlighted {
+    .mat-mdc-row.highlighted {
         background-color: #fdf5e6 !important;
         font-weight: 600;
     }

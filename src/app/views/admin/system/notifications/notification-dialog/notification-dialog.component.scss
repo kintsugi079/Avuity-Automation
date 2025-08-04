@@ -39,11 +39,11 @@
     .mat-mdc-table {
         width: 100%;
 
-        .mat-row:hover {
+        .mat-mdc-row:hover {
             background-color: #f1f1f1;
         }
 
-        .mat-row.highlight {
+        .mat-mdc-row.highlight {
             background-color: #f5f7fa !important;
         }
 

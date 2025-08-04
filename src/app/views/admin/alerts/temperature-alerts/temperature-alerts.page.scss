@@ -53,29 +53,44 @@
 }
 
 .area-table {
-    border: 1px solid #e0e0e0;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-bottom: none;
     max-width: 500px;
     max-height: 111px;
     overflow: auto;
 
-    th {
-        font-weight: bold;
-        font-size: 12px;
-    }
+    .mat-mdc-table {
+        th {
+            font-weight: bold;
+            font-size: 14px;
+            color: gray;
+        }
 
-    th,
-    td {
-        font-size: 12px;
-    }
+        th,
+        td {
+            white-space: nowrap;
+        }
 
-    td.mat-column-star {
-        width: 40px;
-        padding: 0 8px;
-    }
+        td.mat-column-star {
+            width: 40px;
+            padding: 0 8px;
+        }
 
-    .mat-header-row,
-    .mat-row {
-        height: 36px !important;
+        .mat-mdc-header-row,
+        .mat-mdc-row {
+            height: 36px !important;
+        }
+
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
+            padding-right: 8px;
+            &:not(:last-child) {
+                border-right: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            &:not(:nth-child(1)) {
+                padding: 0 8px;
+            }
+        }
     }
 }
 
@@ -87,35 +102,52 @@
     border-right: 1px solid #e0e0e0;
 }
 
-.mat-row:nth-child(even) {
+.mat-mdc-row:nth-child(even) {
     background-color: rgb(250, 250, 250);
 }
 
 .alert-table {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-bottom: none;
     max-width: 100%;
     overflow: auto;
 
-    th {
-        font-weight: bold;
-        font-size: 14px;
-    }
+    .mat-mdc-table {
+        th {
+            font-weight: bold;
+            font-size: 14px;
+            color: gray;
+        }
 
-    td button {
-        margin: 0 -2px;
-    }
+        th,
+        td {
+            white-space: nowrap;
+        }
 
-    td.mat-column-id {
-        width: 64px;
-    }
+        td.mat-column-id {
+            width: 64px;
+        }
 
-    td.mat-column-star {
-        width: 110px;
-        padding: 0 8px !important;
-    }
+        td.mat-column-star {
+            width: 110px;
+            padding: 0 8px !important;
+        }
 
-    th.mat-column-title,
-    td.mat-column-title {
-        padding-left: 8px;
+        th.mat-column-title,
+        td.mat-column-title {
+            padding-left: 8px;
+        }
+
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
+            padding-right: 8px;
+            &:not(:last-child) {
+                border-right: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            &:not(:nth-child(1)) {
+                padding: 0 8px;
+            }
+        }
     }
 }
 

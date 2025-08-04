@@ -5,13 +5,13 @@ ion-popover {
 mat-table {
   overflow-x: scroll;
 
-  .mat-row {
+  .mat-mdc-row {
     min-width: 1540px;
   }
 
   ;
 
-  .mat-header-row {
+  .mat-mdc-header-row {
     min-width: 1540px;
   }
 

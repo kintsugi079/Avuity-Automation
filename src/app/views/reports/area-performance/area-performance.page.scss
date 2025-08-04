@@ -9,11 +9,11 @@ ion-popover {
 mat-table {
   overflow-x: scroll;
 
-  .mat-row {
+  .mat-mdc-row {
     min-width: 1800px;
   }
 
-  .mat-header-row {
+  .mat-mdc-header-row {
     min-width: 1800px;
   }
 

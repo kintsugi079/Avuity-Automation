@@ -33,12 +33,12 @@ textarea {
         font-size: 12px;
     }
 
-    .mat-row:nth-child(even) {
+    .mat-mdc-row:nth-child(even) {
         background-color: rgb(250, 250, 250);
     }
 
-    .mat-header-row,
-    .mat-row {
+    .mat-mdc-header-row,
+    .mat-mdc-row {
         height: 36px !important;
     }
 }

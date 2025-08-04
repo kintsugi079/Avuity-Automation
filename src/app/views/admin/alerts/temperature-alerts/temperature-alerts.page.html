@@ -129,20 +129,20 @@
           <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
           <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
             <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
-                  [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                    {{time.timeValue}}
-                  </mat-option>
-                </mat-select>
+              <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
+                [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                  {{time.timeValue}}
+                </mat-option>
+              </mat-select>
             </div>
             <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
-                  [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                    {{time.timeValue}}
-                  </mat-option>
-                </mat-select>
+              <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
+                [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                  {{time.timeValue}}
+                </mat-option>
+              </mat-select>
             </div>
           </div>
           <ion-text color="danger" *ngIf="bll.timeError">
@@ -245,7 +245,7 @@
       <div class="flex h-9 space-x-2">
         <span>Temperature Alerts</span>
       </div>
-      <mat-divider></mat-divider>
+      <!-- <mat-divider></mat-divider> -->
 
       <no-data-found *ngIf="!isLoading && !count"></no-data-found>
 
@@ -253,8 +253,8 @@
         <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
       </div>
 
-      <section *ngIf="count" class="alert-table mt-6 mat-elevation-z1">
-        <table class="w-full" mat-table [dataSource]="bll.dataSource">
+      <section *ngIf="count" class="alert-table mt-2 mat-elevation-z1">
+        <table mat-table [dataSource]="bll.dataSource" class="w-full">
 
           <!-- Id Column -->
           <ng-container matColumnDef="id" sticky>
