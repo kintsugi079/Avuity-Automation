@@ -59,7 +59,7 @@
   padding: 0px 10px;
 }
 
-.summary-table .mat-cell {
+.summary-table .mat-mdc-cell {
   font-size: 12px;
   padding: 5px 1px;
   width: 40px;
@@ -67,19 +67,19 @@
   display: inline-block;
 }
 
-.summary-table .mat-header-cell {
+.summary-table .mat-mdc-header-cell {
   display: inline-block;
   font-weight: 700;
 }
 
-.summary-table .mat-cell:first-of-type,
-.summary-table .mat-header-cell:first-of-type {
+.summary-table .mat-mdc-cell:first-of-type,
+.summary-table .mat-mdc-header-cell:first-of-type {
   padding: 5px 10px;
   text-align: left;
 }
 
-.summary-table .mat-cell:last-of-type,
-.summary-table .mat-header-cell:last-of-type {
+.summary-table .mat-mdc-cell:last-of-type,
+.summary-table .mat-mdc-header-cell:last-of-type {
   padding-right: 5px;
 }
 

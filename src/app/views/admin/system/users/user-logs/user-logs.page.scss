@@ -30,8 +30,8 @@
            line-break: anywhere;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
             &:not(:last-child) {
                 border-right: 1px solid rgba(0, 0, 0, 0.12);
@@ -41,8 +41,8 @@
             }
         }
 
-        .mat-header-cell:first-of-type,
-        .mat-cell:first-of-type, 
+        .mat-mdc-header-cell:first-of-type,
+        .mat-mdc-cell:first-of-type, 
         .mat-footer-cell:first-of-type {
             padding-left: 10px;
         }

@@ -69,8 +69,8 @@
             width: 64px;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
             &:not(:nth-child(1)) {
                 padding: 0 8px;

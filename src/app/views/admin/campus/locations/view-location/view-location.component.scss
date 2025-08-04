@@ -25,8 +25,8 @@
     text-align: center !important;
   }
 
-  .mat-cell,
-  .mat-header-cell {
+  .mat-mdc-cell,
+  .mat-mdc-header-cell {
     border-right: 1px solid rgba(0, 0, 0, 0.12);
 
     &:not(:nth-child(1)) {

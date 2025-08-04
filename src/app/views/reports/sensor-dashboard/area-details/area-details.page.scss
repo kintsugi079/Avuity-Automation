@@ -9,10 +9,10 @@ mat-table {
 		top: 0;
 		min-width: 1200px;
 	}
-	.mat-cell {
+	.mat-mdc-cell {
 		min-width: 180px;
 	};
-	.mat-header-cell{
+	.mat-mdc-header-cell{
 		min-width: 180px;
 	}
 }

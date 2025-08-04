@@ -66,7 +66,7 @@
   width: 100%;
   overflow-x: scroll;
 
-  .mat-cell {
+  .mat-mdc-cell {
     display: flex;
     flex-wrap: wrap;
     text-overflow: ellipsis;
@@ -80,8 +80,8 @@
     min-width: 3000px;
   }
 
-  .mat-cell,
-  .mat-header-cell {
+  .mat-mdc-cell,
+  .mat-mdc-header-cell {
     min-width: 160px;
     border-right: 1px solid rgba(0, 0, 0, 0.12);
 

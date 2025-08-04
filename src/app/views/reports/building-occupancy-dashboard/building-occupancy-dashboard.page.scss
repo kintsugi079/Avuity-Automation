@@ -120,7 +120,7 @@ ion-content {
     color: gray;
   }
 
-  .mat-cell {
+  .mat-mdc-cell {
     span {
       display: block;
       overflow: hidden;
@@ -128,12 +128,12 @@ ion-content {
     }
   }
 
-  .mat-header-cell {
+  .mat-mdc-header-cell {
     background-color: rgb(243 244 246 / var(--tw-bg-opacity));
   }
 
-  .mat-cell,
-  .mat-header-cell {
+  .mat-mdc-cell,
+  .mat-mdc-header-cell {
     &:not(:last-child) {
       border-right: 1px solid rgba(0, 0, 0, 0.12);
     }

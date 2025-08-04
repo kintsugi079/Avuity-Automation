@@ -34,7 +34,7 @@ ion-header {
             white-space: nowrap;
         }
 
-        .mat-cell {
+        .mat-mdc-cell {
             padding: 10px;
             &:not(:last-child) {
                 border-right: 1px solid rgba(0, 0, 0, 0.12);

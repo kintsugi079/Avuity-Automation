@@ -45,8 +45,8 @@
             width: 64px;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
             &:not(:last-child) {
                 border-right: 1px solid rgba(0, 0, 0, 0.12);

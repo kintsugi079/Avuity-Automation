@@ -20,14 +20,14 @@
   padding: 10px;
 }
 
-td.mat-cell,
-th.mat-header-cell {
+td.mat-mdc-cell,
+th.mat-mdc-header-cell {
   border-right: 1px solid rgba(0, 0, 0, 0.12);
   padding: 10px !important;
 }
 
-td.mat-cell:first-child,
-th.mat-header-cell:first-child {
+td.mat-mdc-cell:first-child,
+th.mat-mdc-header-cell:first-child {
   padding-left: 10px !important;
   border-left: 0px solid rgba(0, 0, 0, 0.12);
 }

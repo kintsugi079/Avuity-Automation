@@ -12,7 +12,7 @@
     margin: 4px 0 0 0;
 }
 
-.mat-header-cell ion-select {
+.mat-mdc-header-cell ion-select {
     color: #888 !important;
 }
 
@@ -57,8 +57,8 @@
             min-width: 170px;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
             &:not(:last-child) {
                 border-right: 1px solid rgba(0, 0, 0, 0.12);

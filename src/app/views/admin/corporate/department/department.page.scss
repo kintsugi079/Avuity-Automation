@@ -51,8 +51,8 @@ table {
       text-align: center !important;
     }
   
-    .mat-cell,
-    .mat-header-cell {
+    .mat-mdc-cell,
+    .mat-mdc-header-cell {
         border-right: 1px solid #e0e0e0;
   
         &:not(:nth-child(1)) {
@@ -60,7 +60,7 @@ table {
         }
     }
 
-    .second-row .mat-header-cell.mat-table-sticky {
+    .second-row .mat-mdc-header-cell.mat-table-sticky {
         top: 55px !important;
       }
   }

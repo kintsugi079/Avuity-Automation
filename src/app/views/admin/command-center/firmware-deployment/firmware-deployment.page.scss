@@ -59,8 +59,8 @@
         padding: 0 8px;
     }
 
-    .mat-cell,
-    .mat-header-cell {
+    .mat-mdc-cell,
+    .mat-mdc-header-cell {
         border-right: 1px solid #e0e0e0;
 
         &:not(:nth-child(1)) {
