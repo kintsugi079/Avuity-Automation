@@ -69,8 +69,8 @@
         </button>
       </div>
 
-      <section class="type-table">
-        <table class="w-full" mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+      <section class="types-table">
+        <table mat-table class="w-full" [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
 
           <!-- Firmware Type Id Column -->
           <ng-container matColumnDef="id" sticky>

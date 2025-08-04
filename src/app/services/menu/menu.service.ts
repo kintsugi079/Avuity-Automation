@@ -107,7 +107,7 @@ export class MenuService extends Base {
         });
       }
       this.storage.getUser().then(usr => {
-        if (!['ADMIN', 'SUPER_ADMIN'].includes(usr.role) || usr.role == 'SUPPORT') {
+        if (!['ADMIN', 'AVUITY_ADMIN', 'SUPER_ADMIN'].includes(usr.role) || usr.role == 'SUPPORT') {
           p.splice(p.findIndex(sub => sub.id === 'firmware-management'), 1);
           p.splice(p.findIndex(sub => sub.id === 'firmware-deployment'), 1);
           p.splice(p.findIndex(sub => sub.id === 'network-types'), 1);
