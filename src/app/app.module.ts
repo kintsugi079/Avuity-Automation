@@ -45,7 +45,7 @@ function initConfig(config: AppSettings): () => Promise<any> {
     // Material Module
 
     IonicModule.forRoot({
-      //mode: 'ios'
+      mode: 'ios'
     }),
     TranslateModule.forRoot({
       loader: {
