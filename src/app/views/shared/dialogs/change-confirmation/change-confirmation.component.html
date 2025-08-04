@@ -6,13 +6,13 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-    <button *ngIf="data.keepEditingButtonText" mat-button (click)="keepEditing()" cdkFocusRegionstart>
+    <button *ngIf="data.keepEditingButtonText" matButton (click)="keepEditing()" cdkFocusRegionstart>
         {{data.keepEditingButtonText}}
     </button>
-    <button *ngIf="data.discardButtonText" mat-stroked-button (click)="discard()" color="warn">
+    <button *ngIf="data.discardButtonText" matButton="outlined" (click)="discard()" color="warn">
         {{data.discardButtonText}}
     </button>
-    <button *ngIf="data.saveChangesButtonText" mat-flat-button (click)="saveChanges()" color="primary">
+    <button *ngIf="data.saveChangesButtonText" matButton="filled" (click)="saveChanges()" color="primary">
         {{data.saveChangesButtonText}}
     </button>
 </mat-dialog-actions>

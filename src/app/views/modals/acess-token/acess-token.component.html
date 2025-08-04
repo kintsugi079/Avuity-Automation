@@ -1,4 +1,4 @@
-<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+<button matIconButton tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
   <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
 
@@ -59,10 +59,10 @@
 </div>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+  <button matButton="outlined" mat-dialog-close cdkFocusInitial>
     Cancel
   </button>
-  <button mat-flat-button color="primary" (click)="openCreateTokenModal()">
+  <button matButton="filled" color="primary" (click)="openCreateTokenModal()">
     Add New Token
   </button>
 </mat-dialog-actions>

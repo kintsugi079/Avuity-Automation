@@ -120,10 +120,10 @@
       <div align="end" class="pt-4">
         <ng-container>
           <div class="flex space-x-2 items-center justify-end">
-            <button mat-stroked-button (click)="onCancel()">
+            <button matButton="outlined" (click)="onCancel()">
               Cancel
             </button>
-            <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onUpdateSensor()">
+            <button [disabled]="!canSave" matButton="filled" color="primary" (click)="onUpdateSensor()">
               Update
             </button>
           </div>
@@ -435,14 +435,14 @@
       <div align="end" class="pt-4">
         <ng-container>
           <div class="flex space-x-2 items-center justify-end">
-            <button mat-stroked-button (click)="onCancel()">
+            <button matButton="outlined" (click)="onCancel()">
               Cancel
             </button>
-            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" mat-flat-button color="primary"
+            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" matButton="filled" color="primary"
               (click)="onUpdateSensorConfiguration()">
               Update
             </button>
-            <button *ngIf="selectedIndex === 2" [disabled]="!canSave" mat-flat-button color="primary"
+            <button *ngIf="selectedIndex === 2" [disabled]="!canSave" matButton="filled" color="primary"
               (click)="onUpdateSensor()">
               Update
             </button>
@@ -805,18 +805,18 @@
       <div align="end" class="pt-4">
         <ng-container>
           <div class="flex space-x-2 items-center justify-end">
-            <button mat-stroked-button (click)="onCancel()">
+            <button matButton="outlined" (click)="onCancel()">
               Cancel
             </button>
-            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" mat-flat-button color="primary"
+            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" matButton="filled" color="primary"
               (click)="onUpdateVuAiSensor()">
               Update
             </button>
-            <button *ngIf="selectedIndex === 2" [disabled]="!canSave" mat-flat-button color="primary"
+            <button *ngIf="selectedIndex === 2" [disabled]="!canSave" matButton="filled" color="primary"
               (click)="onUpdateSensor()">
               Update
             </button>
-            <button *ngIf="selectedIndex === 3" [disabled]="!canSave" mat-flat-button color="primary"
+            <button *ngIf="selectedIndex === 3" [disabled]="!canSave" matButton="filled" color="primary"
               (click)="onUpdateAdvanceVuAISensor()">
               Update
             </button>
@@ -1116,14 +1116,14 @@
       <div align="end" class="pt-4">
         <ng-container>
           <div class="flex space-x-2 items-center justify-end">
-            <button mat-stroked-button (click)="onCancel()">
+            <button matButton="outlined" (click)="onCancel()">
               Cancel
             </button>
-            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" mat-flat-button color="primary"
+            <button *ngIf="selectedIndex === 0" [disabled]="!canSave" matButton="filled" color="primary"
               (click)="onUpdateSensorConfiguration()">
               Update
             </button>
-            <button *ngIf="selectedIndex === 1" [disabled]="!canSave" mat-flat-button color="primary"
+            <button *ngIf="selectedIndex === 1" [disabled]="!canSave" matButton="filled" color="primary"
               (click)="onUpdateSensor()">
               Update
             </button>

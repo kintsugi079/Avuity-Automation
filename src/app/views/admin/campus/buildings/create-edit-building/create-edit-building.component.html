@@ -165,11 +165,11 @@
   </form>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button  mat-stroked-button color="basic"
+  <button  matButton="outlined" color="basic"
     (click)="onCancel()" [disabled]="isLoading">
     Cancel
   </button>
-  <button  mat-flat-button color="primary"
+  <button  matButton="filled" color="primary"
     [disabled]="buildingForm.invalid || isLoading"
     (click)="onCreateUpdateBuilding()">
     Save

@@ -58,11 +58,11 @@
       </div>
 
       <div class="flex justify-end items-end h-full space-x-2">
-        <button  mat-stroked-button color="basic"
+        <button  matButton="outlined" color="basic"
           (click)="onCancel()">
           Cancel
         </button>
-        <button  mat-flat-button color="primary"
+        <button  matButton="filled" color="primary"
           [disabled]="form.invalid"
           (click)="createUpdateItem()">
           Save

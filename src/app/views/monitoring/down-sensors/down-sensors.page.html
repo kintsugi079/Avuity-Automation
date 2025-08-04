@@ -4,7 +4,7 @@
       Down Sensors
     </ion-label>
     <span class="flex-grow"></span>
-    <button *ngIf="bll.exporting" mat-flat-button color="warn" (click)="cancelExport()">
+    <button *ngIf="bll.exporting" matButton="filled" color="warn" (click)="cancelExport()">
       Cancel Export
     </button>
   </div>
@@ -19,7 +19,7 @@
     <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
       <div class="flex space-x-2 items-center pb-4">
         <div>
-          <button *ngIf="canUpdate" (click)="updateSensor()" mat-flat-button autofocus color="primary">
+          <button *ngIf="canUpdate" (click)="updateSensor()" matButton="filled" autofocus color="primary">
             <span>Update Sensors</span>
           </button>
         </div>
@@ -29,7 +29,7 @@
             [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
           </multi-select>
         </div>
-        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+        <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
           <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
             <div class="mat-select-arrow"></div>

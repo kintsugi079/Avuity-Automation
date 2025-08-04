@@ -1,4 +1,4 @@
-<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+<button matIconButton tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
     <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
 
@@ -10,13 +10,13 @@
 
     <mat-form-field class="w-full">
         <mat-label>Layout Name</mat-label>
-        <button matPrefix mat-icon-button class="small-icon-button" color="primary" (click)="addFiles($event)"
+        <button matPrefix matIconButton class="small-icon-button" color="primary" (click)="addFiles($event)"
             matTooltip="Attach layout file (.json)" matTooltipPosition="above">
             <mat-icon class="action-icon">attach_file</mat-icon>
         </button>
         <input title="" type="text" matInput #input required [minlength]="minLength" [maxlength]="maxLength"
             [formControl]="nameControl" autocomplete="off" (keydown.enter)="upload()" [class.lowercase]="lowsercase">
-        <button *ngIf="nameControl.value" matSuffix mat-icon-button class="small-icon-button" color="primary"
+        <button *ngIf="nameControl.value" matSuffix matIconButton class="small-icon-button" color="primary"
             (click)="clearField()">
             <mat-icon>close</mat-icon>
         </button>
@@ -64,10 +64,10 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-    <button mat-stroked-button mat-dialog-close>
+    <button matButton="outlined" mat-dialog-close>
         Cancel
     </button>
-    <button [disabled]="!canUpload" mat-flat-button color="primary" (click)="upload()">
+    <button [disabled]="!canUpload" matButton="filled" color="primary" (click)="upload()">
         Uplaod
     </button>
 </mat-dialog-actions>

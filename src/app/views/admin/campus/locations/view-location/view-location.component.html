@@ -66,7 +66,7 @@
     <div class="flex justify-between items-center pt-4">
       <h4>Buildings</h4>
       <div>
-        <button [disabled]="!canCreateBuilding || !allowed" mat-flat-button color="primary"
+        <button [disabled]="!canCreateBuilding || !allowed" matButton="filled" color="primary"
           (click)="createBuilding(location.LocationId)">
           Add Building
         </button>
@@ -86,15 +86,15 @@
         <ng-container matColumnDef="star" stickyEnd>
           <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
           <td class="items-center justify-center" mat-cell *matCellDef="let row;">
-            <button [disabled]="!canViewBuilding || !allowed" mat-icon-button color="primary" class="small-icon-button"
+            <button [disabled]="!canViewBuilding || !allowed" matIconButton color="primary" class="small-icon-button"
               (click)="viewBuilding(row)">
               <mat-icon>visibility</mat-icon>
             </button>
-            <button [disabled]="!canUpdateBuilding || !allowed" mat-icon-button color="primary"
+            <button [disabled]="!canUpdateBuilding || !allowed" matIconButton color="primary"
               class="small-icon-button" (click)="editBuilding(row)">
               <mat-icon>edit</mat-icon>
             </button>
-            <button [disabled]="!canDeleteBuilding || !allowed" mat-icon-button color="warn" class="small-icon-button"
+            <button [disabled]="!canDeleteBuilding || !allowed" matIconButton color="warn" class="small-icon-button"
               (click)="deleteBuilding(row)">
               <mat-icon>delete</mat-icon>
             </button>
@@ -115,7 +115,7 @@
   </div>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+  <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
 </mat-dialog-actions>

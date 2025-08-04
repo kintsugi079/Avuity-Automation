@@ -1,4 +1,4 @@
-<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+<button matIconButton tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
   mat-dialog-close>
   <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
@@ -86,16 +86,16 @@
 </div>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+  <button matButton="outlined" mat-dialog-close cdkFocusInitial>
     Cancel
   </button>
-  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" matButton="filled" color="primary" (click)="onEdit()">
     Edit
   </button>
-  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" matButton="outlined" (click)="onReset()">
     Reset
   </button>
-  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" matButton="filled" color="primary" (click)="onSave()">
     Save
   </button>
 </mat-dialog-actions>

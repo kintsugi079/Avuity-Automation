@@ -16,7 +16,7 @@
 
       <div class="flex space-x-2 items-center pb-4">
         <div>
-          <button mat-flat-button autofocus color="primary" (click)="updateGateway()">
+          <button matButton="filled" autofocus color="primary" (click)="updateGateway()">
             <span>Update Gateway</span>
           </button>
         </div>
@@ -27,7 +27,7 @@
           </multi-select>
         </div>
 
-        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+        <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
           <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
             <div class="mat-select-arrow"></div>
@@ -86,7 +86,7 @@
 
           <ng-container matColumnDef="header-LastLog" sticky>
             <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+              <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
               </button>

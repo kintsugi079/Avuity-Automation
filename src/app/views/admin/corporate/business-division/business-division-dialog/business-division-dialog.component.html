@@ -15,6 +15,6 @@
 
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button  color="basic" mat-dialog-close>{{viewOnly?'Ok':'Cancel'}}</button>
-  <button mat-flat-button *ngIf="!viewOnly" color="primary" [disabled]="!item.divisionName" class="text-white" cdkFocusInitial (click)="createUpdate()">Save</button>
+  <button matButton="outlined"  color="basic" mat-dialog-close>{{viewOnly?'Ok':'Cancel'}}</button>
+  <button matButton="filled" *ngIf="!viewOnly" color="primary" [disabled]="!item.divisionName" class="text-white" cdkFocusInitial (click)="createUpdate()">Save</button>
 </mat-dialog-actions>

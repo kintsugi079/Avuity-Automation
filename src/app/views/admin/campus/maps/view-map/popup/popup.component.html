@@ -12,7 +12,7 @@
           <ng-container *ngIf="headerValue">
             <ng-container *ngTemplateOutlet="copyBtn; context: {text: 'Area Name'}"></ng-container>
           </ng-container>
-          <button [disabled]="!canUpdateArea" mat-icon-button color="primary" (click)="editArea()"
+          <button [disabled]="!canUpdateArea" matIconButton color="primary" (click)="editArea()"
             matTooltip="{{canUpdateArea ? '' : 'Edit Area not allowed'}}" matTooltipPosition="above">
             <mat-icon>edit</mat-icon>
           </button>
@@ -22,7 +22,7 @@
           <ng-container *ngIf="headerValue">
             <ng-container *ngTemplateOutlet="copyBtn; context: {text: 'GatewayId'}"></ng-container>
           </ng-container>
-          <button [disabled]="!canManageGateway" mat-icon-button color="primary" [matMenuTriggerFor]="gatewayMenu"
+          <button [disabled]="!canManageGateway" matIconButton color="primary" [matMenuTriggerFor]="gatewayMenu"
             matTooltip="{{canManageGateway ? '' : 'Manage Gateway not allowed'}}" matTooltipPosition="above">
             <mat-icon>more_vert</mat-icon>
           </button>
@@ -32,7 +32,7 @@
           <ng-container *ngIf="headerValue">
             <ng-container *ngTemplateOutlet="copyBtn; context: {text: 'SensorId'}"></ng-container>
           </ng-container>
-          <button [disabled]="!canManageSensor" mat-icon-button color="primary" [matMenuTriggerFor]="sensorMenu"
+          <button [disabled]="!canManageSensor" matIconButton color="primary" [matMenuTriggerFor]="sensorMenu"
             matTooltip="{{canManageSensor ? '' : 'Manage Sensor not allowed'}}" matTooltipPosition="above">
             <mat-icon>more_vert</mat-icon>
           </button>
@@ -40,7 +40,7 @@
 
       </ng-container>
 
-      <button mat-icon-button color="primary" (click)="closePopover($event)">
+      <button matIconButton color="primary" (click)="closePopover($event)">
         <mat-icon>clear</mat-icon>
       </button>
     </div>
@@ -52,7 +52,7 @@
     <ng-container *ngIf="ctx == Context.Sensor">
       <div class="flex flex-row w-full items-center justify-between px-[10px]">
         <span class="text-sm single-line">Sensor Image</span>
-        <button [disabled]="!canManageImage" mat-icon-button color="primary" (click)="showSensorImage()"
+        <button [disabled]="!canManageImage" matIconButton color="primary" (click)="showSensorImage()"
           matTooltipPosition="above" matTooltip="{{canManageImage ? 'Show image' : 'View Sensor Image not allowed'}}">
           <mat-icon>open_in_new</mat-icon>
         </button>
@@ -80,7 +80,7 @@
 </div>
 
 <ng-template #copyBtn let-text="text">
-  <button mat-icon-button color="primary" [cdkCopyToClipboard]="headerValue" (click)="onCopy(text)"
+  <button matIconButton color="primary" [cdkCopyToClipboard]="headerValue" (click)="onCopy(text)"
     matTooltip="Copy {{text}} to clipboard" matTooltipPosition="above">
     <mat-icon>content_copy</mat-icon>
   </button>

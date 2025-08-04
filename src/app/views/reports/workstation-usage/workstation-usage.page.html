@@ -32,15 +32,16 @@
 
       <div class="flex flex-row space-x-6 field-row">
         <div class="field">
-          <mat-mix-multi-select [disabled]="!bll.building || bll.neighborhoods.length > 0" label="Floors" [max]="bll.maxFloors"
-            [control]="bll.floorsControl" [options]="bll.floorOptions" [allOptions]="bll.allFloorOptions"
-            (message)="bll.onMaxFloor($event)" (modelChange)="bll.onFloorsChanged()"
+          <mat-mix-multi-select [disabled]="!bll.building || bll.neighborhoods.length > 0" label="Floors"
+            [max]="bll.maxFloors" [control]="bll.floorsControl" [options]="bll.floorOptions"
+            [allOptions]="bll.allFloorOptions" (message)="bll.onMaxFloor($event)" (modelChange)="bll.onFloorsChanged()"
             [placeholder]="bll.floorOptions?.length > 0 ? 'Select Floors' : 'No Floors'">
           </mat-mix-multi-select>
         </div>
 
         <div class="field">
-          <multi-select [disabled]="!bll.building || bll.selectedFloors.length > 0" [options]="bll.allNeighborhoods" [model]="bll.neighborhoods"
+          <multi-select [disabled]="!bll.building || bll.selectedFloors.length > 0" [options]="bll.allNeighborhoods"
+            [model]="bll.neighborhoods"
             [placeholder]="bll.allNeighborhoods?.length > 0 ? 'Select Neighborhoods' : 'No Neighborhoods'"
             allSelectedText="All Neighborhoods" labelKey="name" valueKey="NeighborhoodId" label="Neighborhoods"
             (change)="bll.onNeighborhoodsChanged()">
@@ -186,12 +187,12 @@
             </span>
 
             <div class="flex flex-row items-center mr-1">
-              <button [disabled]="isOperationRunning" [class.invisible]="isDownloading(i)" mat-icon-button
+              <button [disabled]="isOperationRunning" [class.invisible]="isDownloading(i)" matIconButton
                 (click)="export(i)" class="disabled:contrast-50" matTooltip="Export as image"
                 matTooltipPosition="above">
                 <mat-icon class="action-icon">download</mat-icon>
               </button>
-              <button mat-icon-button (click)="toggleFullscreen(i)"
+              <button matIconButton (click)="toggleFullscreen(i)"
                 matTooltip="{{fullscreen ? 'Exit fullscreen' : 'Fullscreen'}}" matTooltipPosition="above">
                 <mat-icon class="text-zinc-500">{{fullscreen ? 'fullscreen_exit' : 'fullscreen'}}</mat-icon>
               </button>
@@ -357,11 +358,11 @@
 
     <div class="flex flex-col gap-y-2">
       <div class="flex flex-row justify-end">
-        <button mat-button [disabled]="isOperationRunning" (click)="exportToPdf('floors')" aria-label="export"
+        <button matButton [disabled]="isOperationRunning" (click)="exportToPdf('floors')" aria-label="export"
           class="disabled:contrast-50 icon-button">
           <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
         </button>
-        <button mat-button [disabled]="isOperationRunning" (click)="exportXlsx('floors')"
+        <button matButton [disabled]="isOperationRunning" (click)="exportXlsx('floors')"
           class="disabled:contrast-50 icon-button">
           <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
         </button>
@@ -429,11 +430,11 @@
 
     <div class="flex flex-col gap-y-2">
       <div class="flex flex-row justify-end">
-        <button mat-button [disabled]="isOperationRunning" (click)="exportToPdf('neighborhoods')" aria-label="export"
+        <button matButton [disabled]="isOperationRunning" (click)="exportToPdf('neighborhoods')" aria-label="export"
           class="disabled:contrast-50 icon-button">
           <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
         </button>
-        <button mat-button [disabled]="isOperationRunning" (click)="exportXlsx('neighborhoods')"
+        <button matButton [disabled]="isOperationRunning" (click)="exportXlsx('neighborhoods')"
           class="disabled:contrast-50 icon-button">
           <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
         </button>

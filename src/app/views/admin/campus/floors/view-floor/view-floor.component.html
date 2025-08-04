@@ -69,7 +69,7 @@
             <span *ngIf="floor.MapId" class="cursor-pointer hover:text-primary" (click)="viewMap(floor)">
               {{floor.mapName}}
             </span>
-            <button *ngIf="!floor.MapId" [disabled]="!canViewMap || !canCreateMap || !allowed" mat-flat-button
+            <button *ngIf="!floor.MapId" [disabled]="!canViewMap || !canCreateMap || !allowed" matButton="filled"
               color="primary" cdkFocusInitial (click)="addMap()">
               Add Map
             </button>
@@ -116,18 +116,18 @@
       <div class="flex items-center space-x-2">
         <button 
           [disabled]="!allowed" 
-          mat-stroked-button 
+          matButton="outlined" 
           color="primary"
           (click)="openMultiDatePicker()"
           class="flex items-center justify-center gap-x-2 px-4 py-2 min-w-[200px]">
           <mat-icon>calendar_today</mat-icon>
           <span>{{getSelectedDatesDisplay()}}</span>
         </button>
-        <button [disabled]="selectedDate?.length<1 || !allowed" mat-stroked-button color="basic"
+        <button [disabled]="selectedDate?.length<1 || !allowed" matButton="outlined" color="basic"
           (click)="clearDateList()">
           Clear
         </button>
-        <button [disabled]="selectedDate?.length<1 || !allowed" mat-flat-button color="primary"
+        <button [disabled]="selectedDate?.length<1 || !allowed" matButton="filled" color="primary"
           (click)="addDate(floor.FloorId)">
           Add
         </button>
@@ -151,7 +151,7 @@
         <ng-container matColumnDef="star" stickyEnd>
           <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
           <td class="items-center justify-center" mat-cell *matCellDef="let row;">
-            <button [disabled]="!allowed" id="delete-{{row.FloorId}}" mat-icon-button color="warn"
+            <button [disabled]="!allowed" id="delete-{{row.FloorId}}" matIconButton color="warn"
               class="small-icon-button" (click)="deleteDate(row)">
               <mat-icon>delete</mat-icon>
             </button>

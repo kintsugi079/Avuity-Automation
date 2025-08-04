@@ -74,10 +74,10 @@
   </form>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+  <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
-  <button [disabled]="isLoading" mat-flat-button color="primary" [disabled]="floorForm.invalid"
+  <button [disabled]="isLoading" matButton="filled" color="primary" [disabled]="floorForm.invalid"
     (click)="onCreateUpdateFloor()">
     Save
   </button>

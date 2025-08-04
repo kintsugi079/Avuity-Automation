@@ -1,4 +1,4 @@
-<button mat-icon-button class="close-button" [mat-dialog-close]="true">
+<button matIconButton class="close-button" [mat-dialog-close]="true">
   <mat-icon class="close-icon">close</mat-icon>
 </button>
 <div class="w-full h-1 bg-white">
@@ -130,10 +130,10 @@
             <tr>
               <td colspan="4">
                 <div class="flex justify-end items-end h-full space-x-2">
-                  <button mat-stroked-button color="basic" (click)="onCancel()">
+                  <button matButton="outlined" color="basic" (click)="onCancel()">
                     Cancel
                   </button>
-                  <button mat-flat-button matStepperNext color="primary" [disabled]="basicForm.invalid"
+                  <button matButton="filled" matStepperNext color="primary" [disabled]="basicForm.invalid"
                     (click)="goToSpaceSelection()">
                     Next
                   </button>
@@ -195,7 +195,7 @@
                       </th>
 
                       <td mat-cell *matCellDef="let cell">
-                        <button mat-icon-button [style.marginLeft.px]="cell.level * 10"
+                        <button matIconButton [style.marginLeft.px]="cell.level * 10"
                           (click)="bll.loadLocationTableData(cell);">
                           <mat-icon class="mat-icon-rtl-mirror" [style.visibility]="!cell.hasChildren ? 'hidden' : ''">
                             {{cell.expanded ? 'expand_more' : 'chevron_right'}}
@@ -288,10 +288,10 @@
             <tr>
               <td colspan="4">
                 <div class="flex justify-end items-end h-full space-x-2">
-                  <button mat-stroked-button color="basic" matStepperPrevious>
+                  <button matButton="outlined" color="basic" matStepperPrevious>
                     Prev
                   </button>
-                  <button mat-flat-button matStepperNext color="primary" (click)="goToFieldSelection()"
+                  <button matButton="filled" matStepperNext color="primary" (click)="goToFieldSelection()"
                     [disabled]="spaceForm.invalid || !validFloors">
                     Next
                   </button>
@@ -346,10 +346,10 @@
           <tr>
             <td colspan="4">
               <div class="flex justify-end items-end h-full space-x-2">
-                <button mat-stroked-button color="basic" matStepperPrevious>
+                <button matButton="outlined" color="basic" matStepperPrevious>
                   Prev
                 </button>
-                <button mat-flat-button matStepperNext color="primary"
+                <button matButton="filled" matStepperNext color="primary"
                   [disabled]="basicForm.invalid || selectedFields.length==0" (click)="goToDateTimePage()">
                   Next
                 </button>
@@ -402,10 +402,10 @@
           <tr>
             <td colspan="3">
               <div class="flex justify-end items-end h-full space-x-2">
-                <button mat-stroked-button color="basic" matStepperPrevious>
+                <button matButton="outlined" color="basic" matStepperPrevious>
                   Prev
                 </button>
-                <button mat-flat-button color="primary" matStepperNext [disabled]="bll.timeSlots.length==0">
+                <button matButton="filled" color="primary" matStepperNext [disabled]="bll.timeSlots.length==0">
                   Next
                 </button>
               </div>
@@ -429,7 +429,7 @@
                     <div class="mat-step-icon-content"><span class="text-white">1</span></div>
                   </div>
                   <div class="mat-step-text-label">Schedule Info</div>
-                  <button mat-icon-button color="primary" class="small-icon-button" (click)="goToStep(0)">
+                  <button matIconButton color="primary" class="small-icon-button" (click)="goToStep(0)">
                     <mat-icon>edit</mat-icon>
                   </button>
                 </div>
@@ -470,7 +470,7 @@
                     <div class="mat-step-icon-content"><span class="text-white">2</span></div>
                   </div>
                   <div class="mat-step-text-label">Space Selected </div>
-                  <button mat-icon-button color="primary" class="small-icon-button" (click)="goToStep(1)">
+                  <button matIconButton color="primary" class="small-icon-button" (click)="goToStep(1)">
                     <mat-icon>edit</mat-icon>
                   </button>
                 </div>
@@ -502,7 +502,7 @@
                     <div class="mat-step-icon-content"><span class="text-white">3</span></div>
                   </div>
                   <div class="mat-step-text-label">Selected Fields </div>
-                  <button mat-icon-button color="primary" class="small-icon-button" (click)="goToStep(2)">
+                  <button matIconButton color="primary" class="small-icon-button" (click)="goToStep(2)">
                     <mat-icon>edit</mat-icon>
                   </button>
                 </div>
@@ -523,7 +523,7 @@
                     <div class="mat-step-icon-content"><span class="text-white">4</span></div>
                   </div>
                   <div class="mat-step-text-label"> Selected Date & Time</div>
-                  <button mat-icon-button color="primary" class="small-icon-button" (click)="goToStep(3)">
+                  <button matIconButton color="primary" class="small-icon-button" (click)="goToStep(3)">
                     <mat-icon>edit</mat-icon>
                   </button>
                 </div>
@@ -550,10 +550,10 @@
           <tr>
             <td>
               <div class="flex justify-end items-end h-full space-x-2">
-                <button mat-stroked-button color="basic" matStepperPrevious>
+                <button matButton="outlined" color="basic" matStepperPrevious>
                   Prev
                 </button>
-                <button mat-flat-button color="primary" [disabled]="basicForm.invalid || !validFloors"
+                <button matButton="filled" color="primary" [disabled]="basicForm.invalid || !validFloors"
                   (click)="createUpdateItem()">
                   {{data?.ReportId?'Update':'Save'}}
                 </button>

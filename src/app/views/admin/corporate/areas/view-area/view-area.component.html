@@ -1,9 +1,9 @@
 <div class="top-actions">
-  <button [disabled]="!allowed" tabindex="-1" mat-icon-button color="primary" (click)="openQRCode()"
+  <button [disabled]="!allowed" tabindex="-1" matIconButton color="primary" (click)="openQRCode()"
     matTooltip="Generate QR code for Booking or Check-in">
     <mat-icon>qr_code</mat-icon>
   </button>
-  <button tabindex="-2" mat-icon-button class="ml-4" aria-label="close dialog" mat-dialog-close>
+  <button tabindex="-2" matIconButton class="ml-4" aria-label="close dialog" mat-dialog-close>
     <mat-icon style="opacity: 0.70;">close</mat-icon>
   </button>
 </div>
@@ -28,7 +28,7 @@
           <ng-container *ngVar="a.data[0] as x">
             {{x?.value}}
             <ng-container *ngIf="x?.key == 'motionZone' && x?.value && x?.value != '(not set)'">
-              <button mat-icon-button class="copy-btn small-icon-button" color="primary"
+              <button matIconButton class="copy-btn small-icon-button" color="primary"
                 (click)="$event.stopPropagation()" [cdkCopyToClipboard]="x.value">
                 <mat-icon>content_copy</mat-icon>
               </button>
@@ -65,7 +65,7 @@
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor ID </th>
         <td mat-cell *matCellDef="let s" class="sensor-id">
           <span>{{s.SensorId}}</span>
-          <button *ngIf="s.SensorId" mat-icon-button class="copy-btn small-icon-button" color="primary"
+          <button *ngIf="s.SensorId" matIconButton class="copy-btn small-icon-button" color="primary"
             (click)="$event.stopPropagation()" [cdkCopyToClipboard]="s.SensorId">
             <mat-icon>content_copy</mat-icon>
           </button>
@@ -114,11 +114,11 @@
       <ng-container matColumnDef="star" stickyEnd>
         <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
         <td class="items-center justify-center" mat-cell *matCellDef="let s">
-          <button [disabled]="!canManageSensor" mat-icon-button color="primary" class="small-icon-button"
+          <button [disabled]="!canManageSensor" matIconButton color="primary" class="small-icon-button"
             (click)="viewSensor(s)">
             <mat-icon>visibility</mat-icon>
           </button>
-          <button [disabled]="!canManageSensor" mat-icon-button color="primary" class="small-icon-button"
+          <button [disabled]="!canManageSensor" matIconButton color="primary" class="small-icon-button"
             (click)="editSensor(s)">
             <mat-icon>edit</mat-icon>
           </button>
@@ -139,10 +139,10 @@
 </div>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+  <button matButton="outlined" mat-dialog-close cdkFocusInitial>
     Cancel
   </button>
-  <button [disabled]="!canUpdate || !allowed" mat-flat-button color="primary" (click)="onEdit()">
+  <button [disabled]="!canUpdate || !allowed" matButton="filled" color="primary" (click)="onEdit()">
     Edit
   </button>
 </mat-dialog-actions>

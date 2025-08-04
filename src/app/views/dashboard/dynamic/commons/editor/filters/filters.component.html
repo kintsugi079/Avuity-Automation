@@ -1,5 +1,5 @@
 <div class="option-menu" [class.gone]="!active" (click)="stopEvent($event)">
-  <button mat-icon-button class="small-icon-button" [matMenuTriggerFor]="menu">
+  <button matIconButton class="small-icon-button" [matMenuTriggerFor]="menu">
     <mat-icon color="primary" class="opacity-90">more_horiz</mat-icon>
   </button>
 </div>
@@ -16,7 +16,7 @@
       (cdkDragStarted)="dragStart()" (cdkDragReleased)="dragRelease()">
 
       <div *ngIf="!lockFilters" class="row-menu" (click)="stopEvent($event)">
-        <button mat-icon-button class="small-icon-button" (click)="deleteRow($event, row)">
+        <button matIconButton class="small-icon-button" (click)="deleteRow($event, row)">
           <mat-icon color="warn" class="opacity-90">delete</mat-icon>
         </button>
       </div>

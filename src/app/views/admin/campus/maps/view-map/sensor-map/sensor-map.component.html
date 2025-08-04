@@ -1,4 +1,4 @@
-<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+<button matIconButton tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
   <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
 
@@ -36,13 +36,13 @@
 </div>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button mat-dialog-close>
+  <button matButton="outlined" mat-dialog-close>
     Cancel
   </button>
-  <button [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+  <button [disabled]="!canReset" matButton="outlined" (click)="onReset()">
     Reset
   </button>
-  <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+  <button [disabled]="!canSave" matButton="filled" color="primary" (click)="onSave()">
     Save
   </button>
 </mat-dialog-actions>

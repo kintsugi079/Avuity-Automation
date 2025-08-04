@@ -9,7 +9,7 @@
     (keydown.enter)="stopEvent($event)">
   <div class="mat-select-arrow-wrapper arrow float-right" [class.disabled]="disabled"
     (click)="stopEvent($event);input.focus()">
-    <button *ngIf="canClear" mat-icon-button class="cross small-icon-button" (click)="clearField()">
+    <button *ngIf="canClear" matIconButton class="cross small-icon-button" (click)="clearField()">
       <mat-icon>clear</mat-icon>
     </button>
     <div class="mat-select-arrow"></div>

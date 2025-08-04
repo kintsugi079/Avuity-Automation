@@ -2,7 +2,7 @@
   <!-- Control Buttons (Now above the dual-listbox-container) -->
   <div class="dual-listbox-actions">
     <button 
-      mat-flat-button 
+      matButton="filled" 
       color="primary" 
       class="move-button"
       [disabled]="availableSelectedCount === 0 || isLoading"
@@ -12,7 +12,7 @@
       <span>Add</span>
     </button>
     <button 
-      mat-flat-button 
+      matButton="filled" 
       color="warn" 
       class="move-button"
       [disabled]="assignedSelectedCount === 0 || isLoading"

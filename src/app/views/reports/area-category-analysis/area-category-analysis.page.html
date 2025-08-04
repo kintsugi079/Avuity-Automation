@@ -4,7 +4,7 @@
       Area Category Analysis
     </ion-label>
     <a [href]="getPageLink()">
-      <button mat-stroked-button (click)="openLegacyVersion()" class="w-[130px]"
+      <button matButton="outlined" (click)="openLegacyVersion()" class="w-[130px]"
         style="border-radius: 18px !important;">
         <span class="text-stone-500">Legacy Version</span>
       </button>
@@ -153,7 +153,7 @@
             </div>
           </div>
         </div>
-        <button mat-icon-button [disabled]="isOperationRunning" (click)="exportAreaCategories()"
+        <button matIconButton [disabled]="isOperationRunning" (click)="exportAreaCategories()"
           class="disabled:contrast-50" matTooltip="Export as image" matTooltipPosition="above">
           <mat-icon class="action-icon">download</mat-icon>
         </button>
@@ -226,7 +226,7 @@
           <!-- Expand Column -->
           <ng-container matColumnDef="expand">
             <td mat-cell *matCellDef="let row">
-              <button mat-icon-button (click)="expandRow(row, $event)">
+              <button matIconButton (click)="expandRow(row, $event)">
                 <mat-icon>
                   {{row.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'}}
                 </mat-icon>
@@ -262,7 +262,7 @@
           <ng-container matColumnDef="star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center center-text" mat-cell *matCellDef="let row">
-              <button *ngIf="row.expanded" mat-icon-button [disabled]="isOperationRunning"
+              <button *ngIf="row.expanded" matIconButton [disabled]="isOperationRunning"
                 (click)="stopEvent($event); exportAreaTypes(row)" class="disabled:contrast-50"
                 matTooltip="Export as image" matTooltipPosition="above">
                 <mat-icon class="action-icon">download</mat-icon>
@@ -291,7 +291,7 @@
       </div>
 
       <div class="flex justify-end pt-2 px-4">
-        <button mat-icon-button [disabled]="isOperationRunning" (click)="exportPopularTimesChart()"
+        <button matIconButton [disabled]="isOperationRunning" (click)="exportPopularTimesChart()"
           class="disabled:contrast-50" matTooltip="Export as image" matTooltipPosition="above">
           <mat-icon class="action-icon">download</mat-icon>
         </button>
@@ -305,7 +305,7 @@
               <ion-label class="text-md text-black single-line">
                 Popular Times
               </ion-label>
-              <button [disabled]="isAreasLoading" class="day-button" mat-stroked-button [matMenuTriggerFor]="dayMenu">
+              <button [disabled]="isAreasLoading" class="day-button" matButton="outlined" [matMenuTriggerFor]="dayMenu">
                 <span>{{bll.weekday}}</span>
                 <mat-icon>expand_more</mat-icon>
               </button>
@@ -389,7 +389,7 @@
               </div>
             </div>
           </div>
-          <button mat-button [disabled]="isOperationRunning || !areaCount" (click)="exportAreas()"
+          <button matButton [disabled]="isOperationRunning || !areaCount" (click)="exportAreas()"
             class="disabled:contrast-50 icon-button">
             <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
           </button>
@@ -545,10 +545,10 @@
 <ng-template #navigateDay let-loading="loading">
   <div class="flex flex-row" [class.invisible]="isDownloadingChart">
     <span class="flex-grow"></span>
-    <button [disabled]="loading" mat-icon-button (click)="bll.onPreviousDay()" matTooltip="Previous day">
+    <button [disabled]="loading" matIconButton (click)="bll.onPreviousDay()" matTooltip="Previous day">
       <mat-icon class="action-icon">chevron_left</mat-icon>
     </button>
-    <button [disabled]="loading" mat-icon-button (click)="bll.onNextDay()" matTooltip="Next day">
+    <button [disabled]="loading" matIconButton (click)="bll.onNextDay()" matTooltip="Next day">
       <mat-icon class="action-icon">chevron_right</mat-icon>
     </button>
   </div>

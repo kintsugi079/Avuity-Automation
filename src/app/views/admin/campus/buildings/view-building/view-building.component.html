@@ -130,7 +130,7 @@
     <div class="flex justify-between items-center pt-4">
       <h4>Floors</h4>
       <div>
-        <button [disabled]="!canCreateFloor || !allowed" mat-flat-button color="primary"
+        <button [disabled]="!canCreateFloor || !allowed" matButton="filled" color="primary"
           (click)="createFloor(building?.BuildingId)">
           Add Floor
         </button>
@@ -163,17 +163,17 @@
           <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
           <td class="items-center justify-center" mat-cell *matCellDef="let row;">
 
-            <button [disabled]="!canViewFloor || !allowed" mat-icon-button color="primary" class="small-icon-button"
+            <button [disabled]="!canViewFloor || !allowed" matIconButton color="primary" class="small-icon-button"
               (click)="viewFloor(row)">
               <mat-icon>visibility</mat-icon>
             </button>
 
-            <button [disabled]="!canUpdateFloor || !allowed" mat-icon-button color="primary" class="small-icon-button"
+            <button [disabled]="!canUpdateFloor || !allowed" matIconButton color="primary" class="small-icon-button"
               (click)="editFloor(row)">
               <mat-icon>edit</mat-icon>
             </button>
 
-            <button [disabled]="!canDeleteFloor || !allowed" id="delete-{{row.FloorId}}" mat-icon-button color="warn"
+            <button [disabled]="!canDeleteFloor || !allowed" id="delete-{{row.FloorId}}" matIconButton color="warn"
               class="small-icon-button" (click)="deleteFloor(row)">
               <mat-icon>delete</mat-icon>
             </button>
@@ -194,13 +194,13 @@
   </div>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+  <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
-  <!-- <button mat-flat-button color="primary" cdkFocusInitial (click)="openEditModal()">
+  <!-- <button matButton="filled" color="primary" cdkFocusInitial (click)="openEditModal()">
     Save
   </button>
-  <button mat-flat-button color="warn" cdkFocusInitial (click)="openDeleteDialog(building.BuildingId)">
+  <button matButton="filled" color="warn" cdkFocusInitial (click)="openDeleteDialog(building.BuildingId)">
     Delete
   </button> -->
 </mat-dialog-actions>

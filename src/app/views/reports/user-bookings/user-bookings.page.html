@@ -60,7 +60,7 @@
             [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
           </multi-select>
         </div>
-        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+        <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
           <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
             <div class="mat-select-arrow"></div>
@@ -230,7 +230,7 @@
 
           <ng-container matColumnDef="header-actions">
             <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+              <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
               </button>

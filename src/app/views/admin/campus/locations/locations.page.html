@@ -12,7 +12,7 @@
     <!--Content-->
     <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
       <div class="flex space-x-2 items-center pb-4 justify-end">
-        <button [disabled]="!canCreate" mat-flat-button autofocus color="primary"
+        <button [disabled]="!canCreate" matButton="filled" autofocus color="primary"
           (click)="createEditLocation('create')">
           <span>Create Location</span>
         </button>
@@ -51,7 +51,7 @@
 
           <ng-container matColumnDef="header-star" sticky>
             <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+              <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
               </button>
@@ -86,15 +86,15 @@
           <ng-container matColumnDef="star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let element;">
-              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+              <button [disabled]="!canView" matIconButton color="primary" class="small-icon-button"
                 (click)="viewLocation(element)">
                 <mat-icon>visibility</mat-icon>
               </button>
-              <button [disabled]="!canUpdate || !allowed(element)" mat-icon-button color="primary"
+              <button [disabled]="!canUpdate || !allowed(element)" matIconButton color="primary"
                 class="small-icon-button" (click)="createEditLocation('edit', element)">
                 <mat-icon>edit</mat-icon>
               </button>
-              <button [disabled]="!canDelete || !allowed(element)" mat-icon-button color="warn"
+              <button [disabled]="!canDelete || !allowed(element)" matIconButton color="warn"
                 class="small-icon-button" (click)="deleteLocation(element)">
                 <mat-icon>delete</mat-icon>
               </button>

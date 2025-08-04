@@ -1,4 +1,4 @@
-<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+<button matIconButton tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
   mat-dialog-close>
   <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
@@ -40,10 +40,10 @@
 </div>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+  <button matButton="outlined" mat-dialog-close cdkFocusInitial>
     Cancel
   </button>
-  <button [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+  <button [disabled]="!canUpdate" matButton="filled" color="primary" (click)="onEdit()">
     Edit
   </button>
 </mat-dialog-actions>

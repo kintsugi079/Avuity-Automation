@@ -1,4 +1,4 @@
-<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+<button matIconButton tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
     <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
 
@@ -12,7 +12,7 @@
             [options]="exportColumns" allSelectedText="All Columns" placeholder="Select Columns" valueKey="key"
             labelKey="name" height="35.86px" optionLabel hideVoidOption>
         </mat-multi-select>
-        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+        <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
             <span class="mr-[16px]">Export</span>
             <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
                 <div class="mat-select-arrow"></div>
@@ -100,7 +100,7 @@
             <ng-container matColumnDef="star" stickyEnd>
                 <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
                 <td class="items-center justify-center" mat-cell *matCellDef="let a">
-                    <button [disabled]="!canView(a)" mat-icon-button color="primary" class="small-icon-button"
+                    <button [disabled]="!canView(a)" matIconButton color="primary" class="small-icon-button"
                         (click)="viewSurvey(a, $event)">
                         <mat-icon>grade</mat-icon>
                     </button>
@@ -161,7 +161,7 @@
 
             <ng-container matColumnDef="header-star" stickyEnd>
                 <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-                    <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+                    <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                         (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}"
                         matTooltipPosition="above">
                         <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
@@ -183,7 +183,7 @@
 </div>
 
 <mat-dialog-actions align="end">
-    <button mat-stroked-button mat-dialog-close cdkFocusInitial>
+    <button matButton="outlined" mat-dialog-close cdkFocusInitial>
         Cancel
     </button>
 </mat-dialog-actions>

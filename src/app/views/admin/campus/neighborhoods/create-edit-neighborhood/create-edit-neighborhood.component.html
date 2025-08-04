@@ -91,14 +91,14 @@
   </div>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+  <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
-  <button *ngIf="type !== 'upload'" [disabled]="isLoading || neighborhoodForm.invalid" mat-flat-button color="primary"
+  <button *ngIf="type !== 'upload'" [disabled]="isLoading || neighborhoodForm.invalid" matButton="filled" color="primary"
     (click)="onSave()">
     Save
   </button>
-  <button *ngIf="type == 'upload'" [disabled]="isLoading || !url || csvError" mat-flat-button color="primary"
+  <button *ngIf="type == 'upload'" [disabled]="isLoading || !url || csvError" matButton="filled" color="primary"
     (click)="onUploadNeighborhood()">
     Upload
   </button>

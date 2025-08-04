@@ -14,11 +14,11 @@
         <div class="flex space-x-2 items-center pb-4 justify-between">
           <!-- Left-aligned buttons -->
           <div class="flex space-x-2 items-center justify-start">
-            <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+            <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
               (click)="onUpdate(gateway.GatewayId)">
               Update
             </button>
-            <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+            <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
               (click)="deleteGateway(gateway, $event)">
               Delete
             </button>
@@ -26,15 +26,15 @@
 
           <!-- Right-aligned buttons -->
           <div class="flex space-x-2 items-center justify-end">
-            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading || !allowed" mat-flat-button
+            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading || !allowed" matButton="filled"
               color="primary" cdkFocusInitial (click)="reclaimSensor(gateway.vuaiGateway.Id)">
               Reclaim Sensors
             </button>
-            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading || !allowed" mat-flat-button
+            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading || !allowed" matButton="filled"
               color="primary" cdkFocusInitial (click)="resetSensor(gateway.vuaiGateway.Id)">
               Reset Sensors
             </button>
-            <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+            <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
               Cancel
             </button>
           </div>
@@ -194,7 +194,7 @@
         <div class="flex justify-between items-center pt-4">
           <h4>Gateway Notes</h4>
           <div>
-            <button mat-flat-button color="primary" (click)="createNote(gateway?.GatewayId)">
+            <button matButton="filled" color="primary" (click)="createNote(gateway?.GatewayId)">
               New Note
             </button>
           </div>
@@ -226,12 +226,12 @@
               <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
               <td class="items-center justify-center" mat-cell *matCellDef="let row;">
 
-                <button [disabled]="!allowed" mat-icon-button color="primary" class="small-icon-button"
+                <button [disabled]="!allowed" matIconButton color="primary" class="small-icon-button"
                   (click)="editNote(row)">
                   <mat-icon>edit</mat-icon>
                 </button>
 
-                <button [disabled]="!allowed" id="delete-{{row.FloorId}}" mat-icon-button color="warn"
+                <button [disabled]="!allowed" id="delete-{{row.FloorId}}" matIconButton color="warn"
                   class="small-icon-button" (click)="deleteNote(row)">
                   <mat-icon>delete</mat-icon>
                 </button>
