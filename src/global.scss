@@ -836,8 +836,8 @@ ul {
 
 fieldset {
   width: 100%;
-  margin-bottom: 16px;
-  padding: 12px 24px 0 24px;
+  margin-bottom: 16px !important;
+  padding: 12px 24px 0 24px !important;
   border: solid;
   border-width: thin;
   border-color: #a8a8a8;
