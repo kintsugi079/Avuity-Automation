@@ -1,8 +1,8 @@
 <ng-container>
-<div *ngIf="showBackdrop" class="modal-overlay-backdrop"></div>
-<div #panelContainer class="modal-panel-container">
-    <div class="modal-panel-body">
-        <ng-content></ng-content>
+    <div *ngIf="showBackdrop" class="modal-overlay-backdrop"></div>
+    <div #panelContainer class="modal-panel-container">
+        <div class="modal-panel-body">
+            <ng-content></ng-content>
+        </div>
     </div>
-</div>
 </ng-container>
