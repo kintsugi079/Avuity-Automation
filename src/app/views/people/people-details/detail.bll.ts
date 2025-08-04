@@ -213,7 +213,6 @@ export class DetailBll {
 
   filterDates = (date: Date | null): boolean => {
     if (!date) return false;
-     console.log(this.endDate)
     // Check if date is today or later (basic filter)
     const today = new Date();
     today.setHours(0, 0, 0, 0);

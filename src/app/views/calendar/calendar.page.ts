@@ -211,7 +211,7 @@ export class CalendarPage extends BasePage {
   async openPopUpCalendar(opts = {}) {
     const popoverController = await this.popoverController.create({
       component: DatePickerPage,
-      cssClass: this.isMobileDevice ? 'popoverController-content-mobile' : 'popoverController-content-web',
+      cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-web',
       ...opts,
       side: "right",
       componentProps: {

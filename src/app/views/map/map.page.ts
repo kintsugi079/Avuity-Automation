@@ -729,7 +729,7 @@ export class MapPage extends BasePage implements AfterViewInit {
         bookingUID: this.UID,
         generalAdmissionId: this.generalAdmissionId,
         areaId: this.editAreaId,
-        timeZone: this.bll.timeZone,
+        timeZone: this.bll.timeZone || this._moment.tz.guess(),
         organizer: this.selectedOrganizer
       }
     });

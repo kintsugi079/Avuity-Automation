@@ -1,6 +1,6 @@
 ext {
-    versionName = '22.0'
-    versionCode = 999999999
+    versionName = '22.1'
+    versionCode = 3
     minSdkVersion = 23
     compileSdkVersion = 35
     targetSdkVersion = 35

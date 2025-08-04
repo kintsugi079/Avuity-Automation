@@ -14,7 +14,7 @@ export class GeneralAdmissionBll {
     private toast: ToastService
   ) { }
 
-  async checkInGeneralAdmission(floorId, dates,modal, organizer) {
+  async checkInGeneralAdmission(floorId, dates,modalController, organizer) {
     this.isLoading.next(true)
     let formData = new FormData();
     formData.append('FloorId', floorId);
@@ -26,7 +26,7 @@ export class GeneralAdmissionBll {
     this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
       if (res.statusCode == 200) {
         this.toast.presentToast('Booking Successfull!', 2000, 'success')
-        modal.dismiss()
+        modalController.dismiss()
         this.isLoading.next(false);
       }
     }, (error) => {
@@ -42,14 +42,14 @@ export class GeneralAdmissionBll {
       }
     });
   }
-  async deleteBooking(areaId, UID,modal) {
+  async deleteBooking(areaId, UID,modalController) {
     const formData = new FormData();
     formData.append('areaId', areaId);
     formData.append('UID', UID);
     let url = `booking/delete-event`
     this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
       if (res.statusCode == 200) {
-        modal.dismiss(true)
+        modalController.dismiss(true)
       } else {
         this.toast.presentToast('Please try again.', 4000, 'info');
       }
@@ -66,7 +66,7 @@ export class GeneralAdmissionBll {
       }
     });
   }
-  async deleteGeneralAdmission(Id,modal) {
+  async deleteGeneralAdmission(Id,modalController) {
     return new Promise(async (resolve,reject) => {
     const formData = new FormData();
     formData.append('Id', Id);
@@ -74,7 +74,7 @@ export class GeneralAdmissionBll {
     this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
       if (res.statusCode == 200) {
         resolve(true)
-        modal.dismiss(true)
+        modalController.dismiss(true)
       } else {
         reject();
         this.toast.presentToast('Please try again.', 4000, 'info');

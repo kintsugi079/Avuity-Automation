@@ -10,3 +10,7 @@
 ion-icon {
     font-size: 32px;
 }
+
+::ng-deep .popover-content-mobile {
+    --height: 500px;
+}

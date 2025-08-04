@@ -27,3 +27,7 @@
 ::ng-deep .popover-content-web {
   --width: 35% !important;
 }
+
+::ng-deep .popover-content-mobile {
+  --height: 500px;
+}
