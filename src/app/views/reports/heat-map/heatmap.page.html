@@ -438,7 +438,7 @@
                 <p class="text-gray-800 font-medium text-sm py-1">Filter By Area Type</p>
                 <ion-select [(ngModel)]="bll.selectedAreaTypes" (ionChange)="bll.applyFilters()"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
-                  placeholder="Select Area Type" [multiple]="true" interface="popover"
+                  placeholder="Select Area Type" [multiple]="true" interface="popover" label-placement="floating"
                   [interfaceOptions]="{size: 'cover'}">
                   <ion-select-option *ngFor="let areaType of bll.areaTypes" value="{{ areaType.AreaTypeId }}"
                     class="text-xs">

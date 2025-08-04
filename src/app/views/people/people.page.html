@@ -248,7 +248,9 @@
                 <mat-calendar
                   [selected]="selectedDate"
                   (selectedChange)="onDateClick($event)"
-                  class="w-full">
+                  [dateClass]="dbll.dateClass"
+                  [dateFilter]="dbll.filterDates"
+                  class="w-full d-cal">
                 </mat-calendar>
                 <div *ngIf="!(dbll.bookingsNotFound)">
                   <div *ngFor="let cb of dbll.bookings">

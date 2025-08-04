@@ -68,6 +68,9 @@
     border-left-style: inherit !important;
   }
 }*/
+button{
+  line-height: 1 !important;
+}
 
 ion-modal {
   --border-radius: 8px !important;
@@ -1025,6 +1028,6 @@ ion-button{
   border-width: 0px !important;
 }
 
-.border-primary, .border{
+.border-primary, .border, .border-2{
  border-style: solid;
 }
