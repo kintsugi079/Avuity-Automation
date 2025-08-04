@@ -141,12 +141,12 @@
                   <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
                     class="w-32 h-7 flex justify-center items-center m-2" (click)="followRequest('send', person.UserId)"
                     *ngIf="dbll.peopleDetail?.followStatus?.includes('follower') && !(dbll.peopleDetail?.followStatus?.includes('following') || dbll.peopleDetail?.followStatus?.includes('request_sent'))"
-                    size="small" color="primary"><span class="text-white text-base font-medium">{{'Community.people.buttons.follow-back'|translate}}</span>
+                    size="small" color="primary"><span class="text-white  font-medium">{{'Community.people.buttons.follow-back'|translate}}</span>
                   </ion-button>
                   <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
                     class="w-32 h-7 flex justify-center items-center m-2" (click)="followRequest('send', person.UserId)"
                     *ngIf="dbll.peopleDetail?.followStatus === null || dbll.peopleDetail?.followStatus?.length === 0"
-                    size="small" color="primary"><span class="text-white text-base font-medium ">{{'Community.people.buttons.follow'|translate}}</span>
+                    size="small" color="primary"><span class="text-white font-medium ">{{'Community.people.buttons.follow'|translate}}</span>
                   </ion-button>
                 </diV>
               </div>
@@ -248,7 +248,9 @@
                 <mat-calendar
                   [selected]="selectedDate"
                   (selectedChange)="onDateClick($event)"
-                  class="w-full">
+                  [dateClass]="dbll.dateClass"
+                  [dateFilter]="dbll.filterDates"
+                  class="w-full d-cal">
                 </mat-calendar>
                 <div *ngIf="!(dbll.bookingsNotFound)">
                   <div *ngFor="let cb of dbll.bookings">

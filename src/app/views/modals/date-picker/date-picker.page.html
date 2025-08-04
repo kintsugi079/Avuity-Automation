@@ -25,9 +25,8 @@
 
   <div class="calendar-container" style="position: relative;" [style.display]="isLoading ? 'none' : 'block'">
     <mat-calendar
-      [dateClass]="bll.dateClass"
+      [dateClass]="dateClass"
       [dateFilter]="bll.filterDates"
-      (activeDateChange)="onMonthChanged($event)"
       [selected]="isMultiSelect ? null : selectedDate"
       (selectedChange)="onDateClick($event)">
     </mat-calendar>

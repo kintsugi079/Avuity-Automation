@@ -121,6 +121,9 @@
 	--ion-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
 	
 
+	--border-radius: 50%;
+	--placeholder-opacity : 1;
+
 	--map-tooltip-panel-top: 0;
 	--map-tooltip-panel-left: 0;
 
@@ -140,7 +143,7 @@
 	--mat-button-filled-container-shape: 5px;
 	--mat-sys-primary: var(--primary);
 	--mat-select-trigger-text-font:  Roboto, "Helvetica Neue", Bangla554, sans-serif;
-	--border-radius: 50%;
+	
 
 	--mat-icon-button-touch-target-display:none;
 
@@ -153,11 +156,17 @@
 	--mat-datepicker-calendar-text-size : 18px;
 	--mat-datepicker-calendar-date-selected-state-background-color: var(--primary);
 	--mat-datepicker-calendar-date-today-outline-color: transparent;
+	--mat-datepicker-calendar-container-background-color: #ffffff;
 
 
 	--mat-menu-container-color: #ffffff;
 	--mat-menu-item-icon-color: var(--primary);
 	//--mat-menu-item-hover-state-layer-color: #ffffff;
+
+	--mat-snack-bar-container-color: transparent;
+
+	--mat-sys-label-large-size : 14px;
+	//--mat-button-outlined-label-text-color: #000000;
  }
 
 ion-popover {

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "739080723454",
+    "project_id": "vuspace-89cbf",
+    "storage_bucket": "vuspace-89cbf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:739080723454:android:3268067c61d55e44513eaf",
+        "android_client_info": {
+          "package_name": "com.avuity.vuo365mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANswlVEl5g1GBwF8wsuZp-y4XQW9y_HtA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

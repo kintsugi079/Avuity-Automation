@@ -17,12 +17,12 @@ export class SelectLanguage {
 
   constructor(
     private i18n: I18nService,
-    private modal: ModalController
+    private modalController: ModalController
   ) { }
 
   changeLanguage(lang: Language): void {
     this.i18n.changeLanguage(lang);
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
 }
