@@ -10,10 +10,11 @@ import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-
 import { MatDateRangeModule } from '../../../../views/shared/fields/material/date-range/date-range.module';
 import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
-import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
-import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
+import { SingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
+import { MatTimeRangeModule } from '../../../../views/shared/fields/material/time-range/time-range.module';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
+import { AlertDialogComponent } from './alert-dialog/alert-dialog.component';
 import { AlertsRoutingModule } from './alerts-routing.module';
 import { AlertsPage } from './alerts.page';
 import { MaterialModule } from './material.module';
@@ -23,6 +24,7 @@ import { ViewSurveyComponent } from './view-survey/view-survey.component';
 
 @NgModule({
   declarations: [
+    AlertDialogComponent,
     ViewAlertComponent,
     ViewSurveyComponent,
     ViewAlertInstancesComponent,
@@ -32,19 +34,19 @@ import { ViewSurveyComponent } from './view-survey/view-survey.component';
     CommonModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerComponent,
     MaterialModule,
-    MatDateRangeModule,
-    WeekdaysComponent,
-    MatSingleSelectModule,
+    SingleSelectComponent,
     MultiSelectComponent,
     MatSearchSelectModule,
-    MultiSelectModule,
+    MatDateRangeModule,
+    MatTimeRangeModule,
+    WeekdaysComponent,
+    PagerComponent,
+    DeleteConfirmationComponent,
+    NoDataFoundComponent,
     DomSanitizerPipeModule,
     HighlightPipeModule,
     DirectivesModule,
-    DeleteConfirmationComponent,
-    NoDataFoundComponent,
     AlertsRoutingModule
   ]
 })

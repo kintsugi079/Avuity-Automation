@@ -1,3 +1,10 @@
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+}
+
 .mat-dialog-content {
   display: flex !important;
   overflow-x: hidden;
@@ -176,6 +183,7 @@ th {
 td:last-child {
   width: 40%;
 }
+
 .container-items {
   height: 500px;
   overflow: auto;
@@ -186,14 +194,9 @@ td:last-child {
   margin-top: -35px;
   margin-right: -5px;
 }
+
 .mat-datepicker-close {
   margin-top: -25px;
   margin-right: 5px;
   cursor: pointer;
-}
-
-.close-button {
-  float: right;
-  top: -10px;
-  right: -10px;
 }
