@@ -1,14 +1,14 @@
-.button-container{
+.button-container {
     margin: 20px 0px;
     width: 100%;
     text-align: right;
 }
 
-.button-container>button{
- margin-left: 15px;
+.button-container > button {
+    margin-left: 15px;
 }
 
-::ng-deep .custom-item-label{
+::ng-deep .custom-item-label {
     height: 40px;
     font-size: 16px;
     font-weight: 500;
@@ -16,6 +16,7 @@
     margin-bottom: -5px;
     margin-left: -20px;
 }
+
 .gateway-table {
     border: 1px solid #e0e0e0;
     width: 100%;
@@ -68,25 +69,23 @@
         }
     }
 
-    // .mat-mdc-table-sticky-border-elem-right
-    .mat-table-sticky-border-elem-right {
+    .mat-mdc-table-sticky-border-elem-right {
         border-left: 1px solid #e0e0e0;
     }
 
-    // .mat-mdc-table-sticky-border-elem-left
-    .mat-table-sticky-border-elem-left {
+    .mat-mdc-table-sticky-border-elem-left {
         border-right: 1px solid #e0e0e0;
     }
 }
 
-::ng-deep .mat-step-icon-selected{
+::ng-deep .mat-step-icon-selected {
     background-color: var(--primary) !important;
-  }
-  
+}
+
 ::ng-deep ion-item {
-      --background-hover: none;
-    }
-  
-  ion-select {
-      padding-left: 10px;
-  }  
+    --background-hover: none;
+}
+
+ion-select {
+    padding-left: 10px;
+}

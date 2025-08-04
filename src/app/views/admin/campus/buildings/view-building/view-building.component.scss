@@ -4,7 +4,7 @@
   min-height: 300px;
 }
 
-.mat-table{
+.mat-mdc-table {
   width: 100%;
   border-top: 1px solid #e0e0e0;
   border-left: 1px solid #e0e0e0;
@@ -17,7 +17,7 @@
 
   th,
   td {
-      white-space: nowrap;
+    white-space: nowrap;
   }
 
   td.mat-column-star {
@@ -26,11 +26,11 @@
 
   .mat-mdc-cell,
   .mat-mdc-header-cell {
-      border-right: 1px solid rgba(0, 0, 0, 0.12);
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
 
-      &:not(:nth-child(1)) {
-          padding: 8px;
-      }
+    &:not(:nth-child(1)) {
+      padding: 8px;
+    }
   }
 }
 

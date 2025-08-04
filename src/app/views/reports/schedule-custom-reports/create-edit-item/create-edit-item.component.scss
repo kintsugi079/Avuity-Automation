@@ -85,8 +85,8 @@ mat-select {
   border-top: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-.mat-table td,
-.mat-table th {
+.mat-mdc-table td,
+.mat-mdc-table th {
   padding: 5px;
 }
 
@@ -102,20 +102,21 @@ th.mat-mdc-header-cell:first-child {
   border-left: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-.mat-table td,
+.mat-mdc-table td,
 th {
   padding: 15px;
 }
 
-.mat-table th {
+.mat-mdc-table th {
   font-size: 16px;
   font-weight: 700;
 }
-.mat-table th > span {
+
+.mat-mdc-table th > span {
   margin-left: 5px;
 }
 
-.mat-table button > div {
+.mat-mdc-table button > div {
   height: 24px;
   float: right;
   margin-top: 7px;

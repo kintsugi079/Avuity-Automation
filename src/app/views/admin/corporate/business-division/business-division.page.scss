@@ -48,8 +48,8 @@
     border-top: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-::ng-deep .mat-table td,
-.mat-table th {
+::ng-deep .mat-mdc-table td,
+.mat-mdc-table th {
     padding: 10px;
 }
 
@@ -65,12 +65,12 @@ th.mat-mdc-header-cell:first-child {
     border-left: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-::ng-deep .mat-table td,
+::ng-deep .mat-mdc-table td,
 th {
     padding: 15px;
 }
 
-::ng-deep .mat-table th {
+::ng-deep .mat-mdc-table th {
     font-size: 16px;
     font-weight: 700;
 }

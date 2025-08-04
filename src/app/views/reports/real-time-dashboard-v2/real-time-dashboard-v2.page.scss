@@ -11,13 +11,13 @@
   width: 100%;
 }
 
-.mat-table td,
-.mat-table th {
+.mat-mdc-table td,
+.mat-mdc-table th {
   padding: 10px;
 }
 
-.mat-table tr > th:last-child,
-.mat-table tr > td:last-child {
+.mat-mdc-table tr > th:last-child,
+.mat-mdc-table tr > td:last-child {
   padding: 0px !important;
   margin: 0px;
 }

@@ -15,8 +15,8 @@
   width: 100%;
 }
 
-.mat-table td,
-.mat-table th {
+.mat-mdc-table td,
+.mat-mdc-table th {
   padding: 10px;
 }
 
@@ -32,28 +32,28 @@ th.mat-mdc-header-cell:first-child {
   border-left: 0px solid rgba(0, 0, 0, 0.12);
 }
 
-.mat-table th {
+.mat-mdc-table th {
   font-size: 16px;
   font-weight: 700;
   top: -1px !important;
 }
 
-.mat-table button > div {
+.mat-mdc-table button > div {
   height: 24px;
   float: right;
   margin-top: 7px;
 }
 
-.mat-table .mat-button-wrapper {
+.mat-mdc-table .mat-button-wrapper {
   display: inline-block;
 }
 
-.mat-table .mat-button-wrapper > mat-icon {
+.mat-mdc-table .mat-button-wrapper > mat-icon {
   float: left;
   cursor: pointer;
 }
 
-.mat-table .mat-button-wrapper > div {
+.mat-mdc-table .mat-button-wrapper > div {
   margin-top: -7px;
   font-weight: 400;
 }
