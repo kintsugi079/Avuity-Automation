@@ -1,3 +1,6 @@
+::ng-deep .ol-custom-control.draw-polygon{
+    margin-top: 10px;
+}
 ::ng-deep .ol-custom-control {
     margin-top: 5px;
     width: 30px;
@@ -72,7 +75,8 @@
 }
 
 ::ng-deep .ol-full-screen {
-    display: contents;
+    background: transparent;
+    margin-left: 15px;
 }
 
 .mat-dialog-content {
