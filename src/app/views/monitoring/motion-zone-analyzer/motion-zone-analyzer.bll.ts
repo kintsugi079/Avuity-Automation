@@ -1,6 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable, take } from 'rxjs';
-import { BaseReportBll } from '../base.report.bll';
+import { BaseReportBll } from '../../reports/base.report.bll';
 import { PageEvent } from '@angular/material/paginator';
 
 @Injectable()

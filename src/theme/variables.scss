@@ -129,6 +129,8 @@
 
 	//--mat-icon-color: #ffffff;
 	--mat-form-field-filled-container-color: #ffffff;
+	--mat-form-field-container-vertical-padding: 2px;
+	
 	--mat-table-background-color:  #ffffff;
 	--mat-sys-surface: #ffffff;
 	--mat-table-row-item-outline-color: rgba(0,0,0,.12);
@@ -167,6 +169,9 @@
 
 	--mat-sys-label-large-size : 14px;
 	//--mat-button-outlined-label-text-color: #000000;
+
+	--mat-paginator-container-size : 30px;
+	--mat-paginator-form-field-container-height: 30px
  }
 
 ion-popover {

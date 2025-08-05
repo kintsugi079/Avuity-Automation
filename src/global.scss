@@ -755,6 +755,18 @@ $small-icon-size: 18px;
   color: #333;
 }
 
+.export-button-monitoring{
+  height: 37px;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+
+
 .mat-card-subtitle {
   display: flex;
   font-weight: 500;
@@ -1030,4 +1042,8 @@ ion-button{
 
 .border-primary, .border, .border-2{
  border-style: solid;
+}
+
+.mat-mdc-form-field-infix{
+  --mat-form-field-container-vertical-padding: 2px;
 }

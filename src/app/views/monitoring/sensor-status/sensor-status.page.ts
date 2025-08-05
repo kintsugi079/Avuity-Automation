@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import $ from 'jquery';
 import moment from 'moment';
-import { BaseReport } from '../base.report';
-import { DownGatewaysModalPage } from '../sensor-status/down-gateways-modal/down-gateways-modal.page';
+import { BaseReport } from '../../reports/base.report';
+import { DownGatewaysModalPage } from './down-gateways-modal/down-gateways-modal.page';
 import { SensorStatusdBll } from './sensor-status.bll';
 import { CommonModule } from '@angular/common';
 

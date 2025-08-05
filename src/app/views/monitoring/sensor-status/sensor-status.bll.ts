@@ -2,7 +2,7 @@ import { Injectable, Injector } from '@angular/core';
 import moment from 'moment-timezone';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import { guid } from '../../../utils/utils';
-import { BaseReportBll } from '../base.report.bll';
+import { BaseReportBll } from '../../reports/base.report.bll';
 
 @Injectable()
 export class SensorStatusdBll extends BaseReportBll {

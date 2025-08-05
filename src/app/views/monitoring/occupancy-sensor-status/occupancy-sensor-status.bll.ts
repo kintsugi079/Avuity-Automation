@@ -1,6 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
-import { BaseReportBll } from '../base.report.bll';
+import { BaseReportBll } from '../../reports/base.report.bll';
 import { OccupancySensorsResponse, QueryParams, sensorAssets } from './occupancy-sensor-status.model';
 
 @Injectable()

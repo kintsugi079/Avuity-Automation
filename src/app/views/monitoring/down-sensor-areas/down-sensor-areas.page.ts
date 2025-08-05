@@ -5,8 +5,8 @@ import { MatTableDataSource } from '@angular/material/table';
 import { debounceTime } from 'rxjs';
 import { ExportColumn, exportAs } from '../../../utils/export';
 import { isNullOrEmpty } from '../../../utils/utils';
-import { PagerComponent } from '../../../views/shared/pager/pager.component';
-import { BaseReport } from '../base.report';
+import { PagerComponent } from '../../shared/pager/pager.component';
+import { BaseReport } from '../../reports/base.report';
 import { DownSensorAreasBll } from './down-sensor-areas.bll';
 import { DownSensorArea, DownSensorAreaVM, FilterParams } from './down-sensor-areas.model';
 
