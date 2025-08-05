@@ -4,7 +4,6 @@ import { AlertController, NavController } from '@ionic/angular';
 import * as XLSX from 'xlsx';
 import { BasePage } from '../../commons/base.page';
 import { TabletSettingsBll } from './tablet-settings.bll';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,

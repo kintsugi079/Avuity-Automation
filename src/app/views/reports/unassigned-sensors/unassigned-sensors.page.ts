@@ -4,7 +4,6 @@ import { BehaviorSubject } from 'rxjs';
 import { SearchSelectComponent } from '../../../views/shared/fields/search-select/search-select.component';
 import { BaseReport } from '../base.report';
 import { UnassignedSensorBll } from './unassigned-sensors.bll';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,

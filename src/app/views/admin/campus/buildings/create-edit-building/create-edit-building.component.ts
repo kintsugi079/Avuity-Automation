@@ -6,7 +6,6 @@ import { toBoolean } from '../../../../../utils/utils';
 import { Building } from '../../model';
 import { CreateEditBuildingBll } from './create-edit-building.bll';
 
-
 interface DialogData {
   type: string;
   building: Building;

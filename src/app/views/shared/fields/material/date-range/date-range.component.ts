@@ -3,7 +3,6 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { BaseMoment } from '../../../../../commons/base.moment';
 import { DateRange, DatesSelection } from '../../../../../commons/dates';
 import { focusElement } from '../../../../../utils/utils';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,
