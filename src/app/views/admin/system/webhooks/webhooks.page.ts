@@ -47,7 +47,7 @@ export class WebhooksPage extends BasePage implements OnInit {
 
   buildingFilter = new FormControl();
 
-  typeFilter = new FormControl();
+  typeFilter = new FormControl('');
 
   reportTimeFilter = new FormControl();
 
@@ -76,7 +76,7 @@ export class WebhooksPage extends BasePage implements OnInit {
   ];
 
   readonly typeOptions: any[] = [
-    { label: 'All' },
+    { label: 'All', value: '' },
     { label: 'Real-Time', value: WebhookType.RealTime },
     { label: 'Historical', value: WebhookType.Historical }
   ];

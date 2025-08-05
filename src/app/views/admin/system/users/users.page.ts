@@ -56,11 +56,11 @@ export class UsersPage extends BasePage implements OnInit {
 
   emailFilter = new FormControl();
 
-  roleFilter = new FormControl();
+  roleFilter = new FormControl('');
 
-  emergencyPersonnelFilter = new FormControl();
+  emergencyPersonnelFilter = new FormControl('');
 
-  statusFilter = new FormControl();
+  statusFilter = new FormControl('');
 
   dataSource: MatTableDataSource<UserVM> = new MatTableDataSource([]);
 
@@ -137,7 +137,7 @@ export class UsersPage extends BasePage implements OnInit {
     this.emergencyPersonnels = this.bll.emergencyPersonnels.map((x: any, i: number) => {
       return {
         type: i == 0 ? 'All' : x.type,
-        value: x.value
+        value: i == 0 ? '' : x.value
       }
     });
   }
