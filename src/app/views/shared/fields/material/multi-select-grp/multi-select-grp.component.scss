@@ -39,13 +39,13 @@ input {
     border: 2px solid var(--primary);
 }
 
-::ng-deep .mat-chip-list-wrapper {
+::ng-deep .mat-mdc-chip-list-wrapper {
     padding-left: 2px;
     padding-right: 0;
     margin: 0 !important;
 }
 
-.mat-chip {
+.mat-mdc-chip {
     font-size: 12px;
     min-height: 22px;
     padding: 0 8px 0 12px !important;

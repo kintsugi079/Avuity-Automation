@@ -1842,7 +1842,7 @@ export class WayFinderBll extends BaseBll {
       component: NodeInfoComponent,
       backdropDismiss: true,
       event: event,
-      cssClass: 'entryIdPopup',
+      cssClass: 'entry-id-popup',
       translucent: true,
       side: 'right',
       alignment: 'center',
