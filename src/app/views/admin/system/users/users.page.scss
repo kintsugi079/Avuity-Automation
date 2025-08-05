@@ -58,9 +58,7 @@
         .mat-mdc-cell,
         .mat-mdc-header-cell {
             padding-right: 8px;
-            &:not(:last-child) {
-                border-right: 1px solid rgba(0, 0, 0, 0.12);
-            }
+            border-right: 1px solid rgba(0, 0, 0, 0.12);
             &:not(:nth-child(1)) {
                 padding: 0 8px;
             }
