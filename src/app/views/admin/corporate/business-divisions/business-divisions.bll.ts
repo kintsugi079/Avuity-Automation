@@ -8,7 +8,7 @@ export class BusinessDivision {
 }
 
 @Injectable()
-export class BusinessDivisionBll extends BaseBll {
+export class BusinessDivisionsBll extends BaseBll {
 
     private loadingSubject = new Subject<boolean>();
     public isLoading$ = this.loadingSubject.asObservable();
@@ -21,10 +21,9 @@ export class BusinessDivisionBll extends BaseBll {
 
     constructor(injector: Injector) {
         super(injector);
-        this.loadList();
     }
 
-    loadList(): void {
+    loadBusinessDivisions(): void {
         this.loadingSubject.next(true);
         const url: string = 'business-division';
         this.addSubscription(this.api.get(url)
@@ -34,7 +33,7 @@ export class BusinessDivisionBll extends BaseBll {
                     if (this.isDestroyed) {
                         return;
                     }
-                    this.table.dataSource = res.items;
+                    this.table.dataSource = res?.items || [];
                 },
                 error: (error: any) => {
                     switch (error.error?.statusCode) {
@@ -46,7 +45,7 @@ export class BusinessDivisionBll extends BaseBll {
                             break;
                     }
                 }
-            }), 'alertsSub');
+            }), 'divisionsSub');
     }
 
 
@@ -66,12 +65,12 @@ export class BusinessDivisionBll extends BaseBll {
                     if (this.isDestroyed) {
                         return;
                     }
-                    this.loadList();
+                    this.loadBusinessDivisions();
                 },
                 error: (_error: any) => {
                     this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
                 }
-            }));
+            }), 'updateDivisionSub');
     }
 
 
@@ -82,24 +81,25 @@ export class BusinessDivisionBll extends BaseBll {
             formData.append('BusinessDivisionId', `${item.BusinessDivisionId}`);
         }
         const url: string = `business-division/delete`;
-        this.addSubscription(this.api.post(url, formData)
-            .pipe(take(1))
-            .subscribe({
-                next: () => {
-                    this.loadList();
-                },
-                error: (error: any) => {
-                    this.loadingSubject.next(false);
-                    switch (error.error?.statusCode) {
-                        case 400:
-                            this.toast.presentToast(error.error?.message, 2000);
-                            break;
-                        default:
-                            this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
-                            break;
+        this.addSubscription(
+            this.api.post(url, formData)
+                .pipe(take(1))
+                .subscribe({
+                    next: () => {
+                        this.loadBusinessDivisions();
+                    },
+                    error: (error: any) => {
+                        this.loadingSubject.next(false);
+                        switch (error.error?.statusCode) {
+                            case 400:
+                                this.toast.presentToast(error.error?.message, 2000);
+                                break;
+                            default:
+                                this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+                                break;
+                        }
                     }
-                }
-            }));
+                }), 'deleteDivisionSub');
     }
 
 }

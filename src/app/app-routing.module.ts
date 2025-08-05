@@ -204,7 +204,7 @@ const routes: Routes = [
     data: { noMenu: true, noAuth: true },
     loadChildren: () => import('./views/admin/corporate/availability-dashboard/availability-dashboard.module').then(m => m.AvailabilityDashboardModule)
   },
- {
+  {
     path: 'availability-dashboard-configs',
     loadChildren: () => import('./views/admin/corporate/availability-dashboard/configs/availability-dashboard-configs.module').then(m => m.AvailabilityDashboardConfigsModule),
     canActivate: [AuthGuard]
@@ -370,9 +370,13 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'business-division',
-    loadChildren: () => import('./views/admin/corporate/business-division/business-division.module').then(m => m.BusinessDivisionPageModule),
+    path: 'business-divisions',
+    loadChildren: () => import('./views/admin/corporate/business-divisions/business-divisions.module').then(m => m.BusinessDivisionsPageModule),
     canActivate: [AuthGuard]
+  },
+  {
+    path: 'business-division',
+    redirectTo: 'business-divisions'
   },
   {
     path: 'locations',

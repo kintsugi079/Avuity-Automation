@@ -410,9 +410,9 @@ export const appPages: PageView[] = [
         selected: false,
         pages: [
           {
-            id: 'business-division',
-            title: 'Business Division',
-            url: '/business-division',
+            id: 'business-divisions',
+            title: 'Business Divisions',
+            url: '/business-divisions',
             selected: false
           },
           {

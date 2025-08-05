@@ -1,10 +1,10 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { BusinessDivision, BusinessDivisionBll } from '../business-division.bll';
+import { BusinessDivision, BusinessDivisionsBll } from '../business-divisions.bll';
 
 interface DialogData {
   item: BusinessDivision;
-  bll: BusinessDivisionBll;
+  bll: BusinessDivisionsBll;
   viewOnly: boolean;
 }
 
@@ -16,7 +16,7 @@ interface DialogData {
 })
 export class BusinessDivisionDialogComponent {
 
-  get bll(): BusinessDivisionBll {
+  get bll(): BusinessDivisionsBll {
     return this.data.bll;
   }
 
@@ -28,12 +28,12 @@ export class BusinessDivisionDialogComponent {
     return this.data.viewOnly;
   }
 
-  constructor(public dialogRef: MatDialogRef<BusinessDivisionDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: DialogData) {
-
+  constructor(
+    public dialogRef: MatDialogRef<BusinessDivisionDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: DialogData
+  ) {
+    // noop
   }
-
-  ngOnInit() { }
 
   createUpdate() {
     this.data.bll.createEditItem(this.data.item);
