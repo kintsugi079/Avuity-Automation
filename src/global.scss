@@ -524,6 +524,10 @@ button.cal-booked-highlight {
   color: white !important;
 }
 
+.mat-mdc-row:last-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
 ion-toggle {
   width: 60px;
 }
