@@ -478,10 +478,6 @@ button.cal-booked-highlight {
   border: none;
 }
 
-.mat-mdc-outlined-button:not(:disabled) {
-  --mat-button-outlined-outline-color: rgba(0, 0, 0, 0.12);
-}
-
 .mat-mdc-button-base:hover {
   opacity: 0.8;
 }
@@ -490,7 +486,6 @@ button.cal-booked-highlight {
 .mat-flat-button.mat-primary,
 .mat-mdc-fab.mat-primary,
 .mat-mdc-mini-fab.mat-primary {
-  // background-color: var(--primary) !important;
   color: white !important;
 }
 
@@ -776,15 +771,15 @@ $small-icon-size: 18px;
 }
 
 .info-snackbar {
-  background-color: var(--ion-color-secondary);
+  --mat-snack-bar-container-color: var(--ion-color-secondary);
 }
 
 .error-snackbar {
-  background-color: var(--ion-color-danger);
+  --mat-snack-bar-container-color: var(--ion-color-danger);
 }
 
 .warn-snackbar {
-  background-color: #f07818; // var(--ion-color-warning);
+  --mat-snack-bar-container-color: #f07818; // var(--ion-color-warning);
 }
 
 .resize-dialog {
@@ -969,12 +964,12 @@ ion-select {
   width: 100%;
 }
 
-.mat-warn mat-icon {
-  --mat-icon-color: red;
-}
-
 .mat-primary mat-icon {
   --mat-icon-color: var(--primary);
+}
+
+.mat-warn mat-icon {
+  --mat-icon-color: var(--error);
 }
 
 .searchbar-input.sc-ion-searchbar-md {

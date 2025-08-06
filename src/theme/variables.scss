@@ -122,6 +122,8 @@
 	--ion-color-light-tint: #f5f6f9;
 	--ion-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
 
+	--border-radius: 50%;
+
 	--map-tooltip-panel-top: 0;
 	--map-tooltip-panel-left: 0;
 
@@ -141,8 +143,6 @@
 	--mat-button-filled-container-shape: 5px;
 	--mat-sys-primary: var(--primary);
 	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", Bangla554, sans-serif;
-	--border-radius: 50%;
-
 	--mat-icon-button-touch-target-display: none;
 
 	--mat-fab-container-color: var(--primary);
@@ -157,4 +157,7 @@
 	--mat-menu-container-color: #ffffff;
 	--mat-menu-item-icon-color: var(--primary);
 	//--mat-menu-item-hover-state-layer-color: #ffffff;
+
+	--mat-expansion-header-indicator-color: white;
+	--mat-button-outlined-outline-color: rgba(0, 0, 0, 0.12);
 }
