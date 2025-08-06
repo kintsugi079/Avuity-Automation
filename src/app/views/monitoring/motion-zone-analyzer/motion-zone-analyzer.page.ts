@@ -7,7 +7,7 @@ import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 import { toBoolean } from '../../../utils/utils';
 import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
-import { BaseReport } from '../base.report';
+import { BaseReport } from '../../reports/base.report';
 import { MotionZoneAnalyzerBll } from './motion-zone-analyzer.bll';
 import { SensorMessageComponent } from './sensor-message/sensor-message.component';
 

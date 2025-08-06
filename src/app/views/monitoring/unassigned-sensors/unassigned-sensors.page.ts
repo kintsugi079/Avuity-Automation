@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PopoverController } from '@ionic/angular';
 import { BehaviorSubject } from 'rxjs';
-import { SearchSelectComponent } from '../../../views/shared/fields/search-select/search-select.component';
-import { BaseReport } from '../base.report';
+import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
+import { BaseReport } from '../../reports/base.report';
 import { UnassignedSensorBll } from './unassigned-sensors.bll';
 import { CommonModule } from '@angular/common';
 

@@ -1,6 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
 import { Subject, catchError, finalize, take, throwError } from 'rxjs';
-import { BaseReportBll } from '../base.report.bll';
+import { BaseReportBll } from '../../reports/base.report.bll';
 import { DownSensorArea, sensorAssets } from './down-sensor-areas.model';
 
 @Injectable()

@@ -346,27 +346,27 @@ const routes: Routes = [
   },
   {
     path: 'motion-zone-report',
-    loadChildren: () => import('./views/reports/motion-zone-report/motion-zone-report.module').then(m => m.MotionZoneReportPageModule),
+    loadChildren: () => import('./views/monitoring/motion-zone-report/motion-zone-report.module').then(m => m.MotionZoneReportPageModule),
     canActivate: [AuthGuard]
   },
   {
     path: 'down-sensor-areas',
-    loadChildren: () => import('./views/reports/down-sensor-areas/down-sensor-areas.module').then(m => m.DownSensorAreasModule),
+    loadChildren: () => import('./views/monitoring/down-sensor-areas/down-sensor-areas.module').then(m => m.DownSensorAreasModule),
     canActivate: [AuthGuard]
   },
   {
     path: 'occupancy-status',
-    loadChildren: () => import('./views/reports/occupancy-sensor-status/occupancy-sensor-status.module').then(m => m.OccupancySensorStatusModule),
+    loadChildren: () => import('./views/monitoring/occupancy-sensor-status/occupancy-sensor-status.module').then(m => m.OccupancySensorStatusModule),
     canActivate: [AuthGuard]
   },
   {
     path: 'unassigned-sensors',
-    loadChildren: () => import('./views/reports/unassigned-sensors/unassigned-sensors.module').then(m => m.UnassignedSensorsPageModule),
+    loadChildren: () => import('./views/monitoring/unassigned-sensors/unassigned-sensors.module').then(m => m.UnassignedSensorsPageModule),
     canActivate: [AuthGuard]
   },
   {
     path: 'sensor-status',
-    loadChildren: () => import('./views/reports/sensor-status/sensor-status.module').then(m => m.SensorStatusPageModule),
+    loadChildren: () => import('./views/monitoring/sensor-status/sensor-status.module').then(m => m.SensorStatusPageModule),
     canActivate: [AuthGuard]
   },
   {
@@ -537,7 +537,7 @@ const routes: Routes = [
   },
   {
     path: 'motion-zone-analyzer',
-    loadChildren: () => import('./views/reports/motion-zone-analyzer/motion-zone-analyzer.module').then(m => m.MotionZoneAnalyzerPageModule),
+    loadChildren: () => import('./views/monitoring/motion-zone-analyzer/motion-zone-analyzer.module').then(m => m.MotionZoneAnalyzerPageModule),
     canActivate: [AuthGuard]
   },
   {

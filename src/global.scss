@@ -550,20 +550,29 @@ ion-toggle {
   width: 60px;
 }
 
+.ol-control{
+  position: relative !important;
+}
 .ol-control button {
   border-radius: 10% !important;
-  background-color: var(--primary-background-light);
-  font-size: 25px;
-  border: 2px rgb(94, 94, 94);
-  color: rgb(79, 78, 78);
-  width: 28px;
-  display: block;
+  background-color: var(--primary-background-light)!important;
+  font-size: 25px!important;
+  font-weight: 400 !important;
+  border: 2px rgb(94, 94, 94)!important;
+  color: rgb(79, 78, 78)!important;
+  width: 28px!important;
+  display: block!important;
   //margin-left: 10px !important;
   margin-top: 5px !important;
+  border-top-style: inherit !important;
+  border-right-style: inherit !important;
+  border-bottom-style: inherit !important;
+  border-left-style: inherit !important;
 }
 
 div.ol-zoom {
   display: inline-block;
+  background-color: white;
 }
 
 ion-checkbox {
@@ -754,6 +763,18 @@ $small-icon-size: 18px;
   min-width: 100px !important;
   color: #333;
 }
+
+.export-button-monitoring{
+  height: 37px;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+
 
 .mat-card-subtitle {
   display: flex;
@@ -1030,4 +1051,8 @@ ion-button{
 
 .border-primary, .border, .border-2{
  border-style: solid;
+}
+
+.mat-mdc-form-field-infix{
+  --mat-form-field-container-vertical-padding: 2px;
 }

@@ -26,7 +26,7 @@
             [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
           </multi-select>
         </div>
-        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+        <button class="export-button export-button-monitoring" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
           <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
             <div class="mat-select-arrow"></div>
