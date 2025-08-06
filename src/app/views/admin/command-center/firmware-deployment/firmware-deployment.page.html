@@ -67,7 +67,7 @@
                 </ion-item>
                 <div class="item ios item-lines-none item-fill-none in-list hydrated">
                   <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.building" (ionChange)="buildingChanged()" color="primary" placeholder="Select Building"
-                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" [disabled]="!bll.form.client">
+                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" [disabled]="!bll.form.client" label-placement="floating">
                     <ion-select-option *ngFor="let item of bll.assets.buildings"  value="{{item.id}}">
                       {{item.name}}
                     </ion-select-option>
@@ -83,7 +83,8 @@
                                 interface="popover"
                                 [interfaceOptions]="{size: 'cover'}"
                                 [(ngModel)]="bll.form.floors"
-                                [disabled]="!bll.form.building">
+                                [disabled]="!bll.form.building"
+                                label-placement="floating">
                       <ion-select-option *ngFor="let item of bll.assets.floors" [value]="item.id">
                         {{item.name}}
                       </ion-select-option>
