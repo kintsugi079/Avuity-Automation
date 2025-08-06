@@ -22,7 +22,7 @@ export class SensorMessageComponent implements OnInit {
 
   constructor(
     public params: NavParams,
-    private popover: PopoverController,
+    private popoverController: PopoverController,
     private apiService: ApiService) {
     // noop
   }
@@ -34,9 +34,8 @@ export class SensorMessageComponent implements OnInit {
   }
 
   closePopover(): void {
-    this.popover.dismiss();
+    this.popoverController.dismiss();
   }
-
 
   fetchRecentMessages(): void {
     const url = `sensor/get-last-logs?SensorId=${this.sensor.layerName}`;

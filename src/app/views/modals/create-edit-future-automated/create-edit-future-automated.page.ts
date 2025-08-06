@@ -57,7 +57,7 @@ export class CreateEditFAPage implements OnInit {
   emails;
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     public bll: CreateEditFABll,
     private api: ApiService,
     private usageBooking: UsageBookingService,
@@ -96,7 +96,7 @@ export class CreateEditFAPage implements OnInit {
   toggleChange() { this.booking = this.toggle ? 1 : 0; }
 
   closeModal() {
-    this.modal.dismiss({
+    this.modalController.dismiss({
       reportCreated: false,
       modalClosed: true
     });
@@ -118,10 +118,10 @@ export class CreateEditFAPage implements OnInit {
     else url = `usage-and-booking/update-weekly-report`;
     this.api.post(url, formData).pipe(take(1)).subscribe((res: any) => {
       if (res.message == 'Success') {
-        this.modal.dismiss({ reportCreated: true, modalClosed: false })
+        this.modalController.dismiss({ reportCreated: true, modalClosed: false })
       }
       else {
-        this.modal.dismiss({ reportCreated: false, modalClosed: false })
+        this.modalController.dismiss({ reportCreated: false, modalClosed: false })
       }
     }, (error) => {
       switch (error.error?.statusCode) {
@@ -150,10 +150,10 @@ export class CreateEditFAPage implements OnInit {
     else url = `usage-and-booking/create-weekly-report`;
     this.api.post(url, formData).pipe(take(1)).subscribe((res: any) => {
       if (res.message == 'Success') {
-        this.modal.dismiss({ reportCreated: true, modalClosed: false })
+        this.modalController.dismiss({ reportCreated: true, modalClosed: false })
       }
       else {
-        this.modal.dismiss({ reportCreated: false, modalClosed: false })
+        this.modalController.dismiss({ reportCreated: false, modalClosed: false })
       }
     }, (error) => {
       switch (error.error?.statusCode) {

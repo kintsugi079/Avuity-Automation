@@ -36,7 +36,7 @@ export class WayFinderRouteBll {
     private mapService: MapService,
     private alert: AlertService,
     private device: DeviceService,
-    private modal: ModalController
+    private modalController: ModalController
   ) {
     this.isMobileDevice = this.device.isMobile()
   }
@@ -850,7 +850,7 @@ export class WayFinderRouteBll {
         initialBreakpoint: 1.0,
       }
     }
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       ...opts,
       component: SelectDestinationComponent,
       backdropDismiss: false,

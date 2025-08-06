@@ -11,12 +11,12 @@ export class AreaDetailsComponent {
 
   @Input() area: any;
 
-  constructor(private popover: PopoverController) {
+  constructor(private popoverController: PopoverController) {
     // noop
   }
 
   closePopover(): void {
-    this.popover.dismiss();
+    this.popoverController.dismiss();
   }
 
 }

@@ -30,7 +30,7 @@ export class EditGroupPage implements OnInit {
   }
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     public bll: EditGroupBll,
     private formBuilder: FormBuilder,
     private storage: StorageService,
@@ -84,7 +84,7 @@ export class EditGroupPage implements OnInit {
         if (!result) {
           return;
         }
-        this.bll.deleteGroup(this.group.GroupId, this.modal);
+        this.bll.deleteGroup(this.group.GroupId, this.modalController);
       });
 
   }
@@ -114,7 +114,7 @@ export class EditGroupPage implements OnInit {
   }
 
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
   //#endregion FORM GETTERS

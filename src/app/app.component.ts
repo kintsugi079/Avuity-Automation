@@ -87,7 +87,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     private device: DeviceService,
     private session: SessionService,
     private storage: StorageService,
-    private popover: PopoverController,
+    private popoverController: PopoverController,
     private remoteConfig: RemoteConfigProvider
   ) {
     super();
@@ -238,7 +238,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
   async openAlerts(event: any) {
     this.alert.refreshAlertCount();
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       event,
       component: Alert,
       cssClass: 'popover-web',

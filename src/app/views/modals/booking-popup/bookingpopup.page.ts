@@ -35,7 +35,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
   }
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     private device: DeviceService,
     private nav: NavController,
     public bll: BookingPopupBll
@@ -49,7 +49,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
   }
 
   navigateToMapfromBooking(date, booking) {
-    this.modal.dismiss({ isEditBooking: true })
+    this.modalController.dismiss({ isEditBooking: true })
     if (this.isMobileDevice) {
       this.nav.navigateForward('tabs/map',
         {
@@ -149,12 +149,12 @@ export class BookingPopupPage extends BasePage implements OnInit {
     } else {
       this.bll.cancelGeneralAdmission(mybooking.Id)
     }
-    this.modal.dismiss({ isEditBooking: false });
+    this.modalController.dismiss({ isEditBooking: false });
   }
 
   editBooking(myBooking) {
     let date = myBooking.areaId ? this.moment(myBooking.startDateTime).utc().tz(myBooking.timeZone).format('YYYY-MM-DD') : myBooking.date
-    this.modal.dismiss({ isEditBooking: true });
+    this.modalController.dismiss({ isEditBooking: true });
     if (this.device.isMobile())
       this.nav.navigateForward('tabs/map',
         {
@@ -191,7 +191,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
       this.bll.bookingCheckIn(mybooking.areaId, mybooking.UID);
     else
       this.bll.generalAdmissionCheckIn(mybooking.FloorId, mybooking.Id)
-    this.modal.dismiss({
+    this.modalController.dismiss({
       isEditBooking: false
     });
   }
@@ -225,9 +225,9 @@ export class BookingPopupPage extends BasePage implements OnInit {
             isFromCommunityGA: booking.AreaId ? false : true
           }
         });
-    this.modal.dismiss({ isEditBooking: true });
+    this.modalController.dismiss({ isEditBooking: true });
   }
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 }

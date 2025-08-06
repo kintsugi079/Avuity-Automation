@@ -24,7 +24,7 @@ export class UnassignedSensorsPage extends BaseReport implements OnInit {
 
   constructor(
     public bll: UnassignedSensorBll,
-    private popover: PopoverController
+    private popoverController: PopoverController
   ) {
     super();
   }
@@ -40,7 +40,7 @@ export class UnassignedSensorsPage extends BaseReport implements OnInit {
       return { id: item.SensorId, name: item.SensorId }
     });
 
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       component: SearchSelectComponent,
       event: event,
       cssClass: 'select-search-popover',

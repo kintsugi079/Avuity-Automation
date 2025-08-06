@@ -60,12 +60,12 @@ export class AreaDetailComponent {
     return this.layer.sensorStatusMessage;
   }
 
-  constructor(private popover: PopoverController, private storage: StorageService) {
+  constructor(private popoverController: PopoverController, private storage: StorageService) {
     // Do nothing
   }
 
   closePopover(): void {
-    this.popover.dismiss();
+    this.popoverController.dismiss();
   }
 
 }

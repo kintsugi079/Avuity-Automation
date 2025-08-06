@@ -57,7 +57,7 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   constructor(
     public bll: ViewFloorBll,
     private dialog: MatDialog,
-    private modal: ModalController,
+    private modalController: ModalController,
     private nav: NavController,
     private popoverController: PopoverController
   ) {
@@ -204,7 +204,7 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   }
 
   viewMap(floor: Floor): void {
-    this.modal.dismiss({ data: true });
+    this.modalController.dismiss({ data: true });
     this.nav.navigateForward(`maps/${floor.MapId}`, {
       state: {
         id: floor.MapId,
@@ -214,12 +214,12 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   }
 
   addMap(): void {
-    this.modal.dismiss({ data: true });
+    this.modalController.dismiss({ data: true });
     this.nav.navigateForward('maps');
   }
 
   cancel(): void {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
 }

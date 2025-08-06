@@ -29,7 +29,7 @@ export class CreateGroupPage implements OnInit {
   }
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     public bll: CreateGroupBll,
     private formBuilder: FormBuilder,
     private storage: StorageService,
@@ -83,7 +83,7 @@ export class CreateGroupPage implements OnInit {
   }
 
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
   //#endregion FORM GETTERS

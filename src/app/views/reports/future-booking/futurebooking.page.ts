@@ -44,7 +44,7 @@ export class FutureBookingPage extends BaseReport implements OnInit {
 
   constructor(
     private device: DeviceService,
-    private modal: ModalController,
+    private modalController: ModalController,
     public bll: FutureBookingBll,
     private api: ApiService,
     private toast: ToastService,
@@ -119,7 +119,7 @@ export class FutureBookingPage extends BaseReport implements OnInit {
     cssClass: 'create-edit-popup',
     canDismiss: true,
   }) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: CreateEditFAPage,
       ...opts,
       componentProps: {
@@ -173,7 +173,7 @@ export class FutureBookingPage extends BaseReport implements OnInit {
     cssClass: 'create-edit-popup',
     canDismiss: true,
   }) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: CreateEditFAPage,
       ...opts,
       componentProps: {

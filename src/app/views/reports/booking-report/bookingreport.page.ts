@@ -63,7 +63,7 @@ export class BookingReportPage extends BaseReport implements OnInit, AfterViewIn
   constructor(
     private device: DeviceService,
     private formBuilder: FormBuilder,
-    private popover: PopoverController,
+    private popoverController: PopoverController,
     public bll: BookingReportBll
   ) {
     super(bll);
@@ -213,7 +213,7 @@ export class BookingReportPage extends BaseReport implements OnInit, AfterViewIn
         })
       }
 
-      const popover = await this.popover.create({
+      const popover = await this.popoverController.create({
         component: SearchSelectComponent,
         event: event,
         cssClass: 'select-search-popover',

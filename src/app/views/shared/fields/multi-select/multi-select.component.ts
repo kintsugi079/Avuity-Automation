@@ -23,7 +23,7 @@ export class MultiSelectComponent extends Base implements OnChanges {
 
   @ViewChildren('listItem', { read: ElementRef }) listItems!: QueryList<ElementRef>;
 
-  @ViewChild('popover') popover!: IonPopover;
+  @ViewChild('popover') ionPopover!: IonPopover;
 
   @Output('change') change$ = new EventEmitter<any[]>();
 
@@ -203,8 +203,8 @@ export class MultiSelectComponent extends Base implements OnChanges {
   }
 
   closePopover(): void {
-    if (this.popover) {
-      this.popover.dismiss();
+    if (this.ionPopover) {
+      this.ionPopover.dismiss();
     }
   }
 

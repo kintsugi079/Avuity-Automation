@@ -22,7 +22,7 @@ export class ViewMembersPage {
 
   constructor(
     private storage: StorageService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private device: DeviceService,
     private nav: NavController
   ) {
@@ -30,7 +30,7 @@ export class ViewMembersPage {
   }
 
   navigateToMap(booking: any): void {
-    this.modal.dismiss();
+    this.modalController.dismiss();
     if (this.isMobileDevice)
       this.nav.navigateForward('tabs/map',
         {
@@ -60,7 +60,7 @@ export class ViewMembersPage {
   }
 
   closeModal(): void {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
 }

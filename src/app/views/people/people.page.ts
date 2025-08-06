@@ -46,7 +46,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
 
   constructor(
     private device: DeviceService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private storage: StorageService,
     private nav: NavController,
     private detailChangeService: DetailChangeService,
@@ -130,7 +130,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     initialBreakpoint: 1.0,
     canDismiss: true,
   }) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: DetailPage,
       ...opts,
       componentProps: {
@@ -149,7 +149,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
 
   async createGroup() {
     this.showGroups = false;
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: CreateGroupPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-ga-web',
       componentProps: {}

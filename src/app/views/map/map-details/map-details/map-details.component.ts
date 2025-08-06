@@ -107,7 +107,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     private modalController: ModalController,
     private storage: StorageService,
     private formBuilder: FormBuilder,
-    private popover: PopoverController,
+    private popoverController: PopoverController,
     public dmts: DayMonthTranslateService
   ) {
     super();
@@ -492,7 +492,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   async popupDatePicker(e: Event): Promise<any> {
     const opts = this.isMobileDevice ? {} : { event: e };
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       component: DatePickerPage,
       cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-web',
       ...opts,

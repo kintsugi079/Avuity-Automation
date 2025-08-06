@@ -14,13 +14,13 @@ export class SensorAreaDetailsComponent {
   @Input() selectedGateway: any;
   @Input() selectedPirGateway: any;
 
-  constructor(private popover: PopoverController) {
+  constructor(private popoverController: PopoverController) {
     // noop
   }
 
   closeModal() {
-    if (this.popover) {
-      this.popover.dismiss();
+    if (this.popoverController) {
+      this.popoverController.dismiss();
     }
   }
 

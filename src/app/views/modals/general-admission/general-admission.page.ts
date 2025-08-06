@@ -35,11 +35,11 @@ export class GeneralAdmissionPage implements OnInit {
 
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     private formBuilder: FormBuilder,
     private storage: StorageService,
     private bll: GeneralAdmissionBll,
-    private popover: PopoverController,
+    private popoverController: PopoverController,
     private device: DeviceService,
   ) {
     this.isMobileDevice = this.device.isMobile();
@@ -91,20 +91,20 @@ export class GeneralAdmissionPage implements OnInit {
 
   onBookGeneralAdmission() {
     if (this.bookingUID && this.areaId) {
-      this.bll.deleteBooking(this.areaId, this.bookingUID, this.modal)
+      this.bll.deleteBooking(this.areaId, this.bookingUID, this.modalController)
     }
     if (this.generalAdmissionId) {
-      this.bll.deleteGeneralAdmission(this.generalAdmissionId, this.modal).then(() => {
-        this.bll.checkInGeneralAdmission(this.floorId, this.selectedDates, this.modal, this.organizer);
+      this.bll.deleteGeneralAdmission(this.generalAdmissionId, this.modalController).then(() => {
+        this.bll.checkInGeneralAdmission(this.floorId, this.selectedDates, this.modalController, this.organizer);
       })
     } else {
-      this.bll.checkInGeneralAdmission(this.floorId, this.selectedDates, this.modal, this.organizer);
+      this.bll.checkInGeneralAdmission(this.floorId, this.selectedDates, this.modalController, this.organizer);
     }
   }
 
   async popUpDatePicker(e: Event) {
     let opts = this.isMobileDevice ? {} : { event: e }
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       component: DatePickerPage,
       cssClass: this.device.isMobile() ? 'popover-content-mobile' : 'popover-content-ga-web',
       ...opts,
@@ -128,7 +128,7 @@ export class GeneralAdmissionPage implements OnInit {
 
 
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
   //#endregion FORM GETTERS

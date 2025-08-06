@@ -37,7 +37,7 @@ export class SelectDestinationComponent implements OnInit {
 
   constructor(
     public bll: WayFinderRouteBll,
-    private modal: ModalController,
+    private modalController: ModalController,
     private device: DeviceService,
     private formBuilder: FormBuilder
   ) {
@@ -69,12 +69,12 @@ export class SelectDestinationComponent implements OnInit {
   closeModal(sendData) {
     if (sendData) {
       if (this.showPreference) {
-        this.modal.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, preference: this.selectedPreference, floorId: this.floorId })
+        this.modalController.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, preference: this.selectedPreference, floorId: this.floorId })
       } else {
-        this.modal.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, floorId: this.floorId })
+        this.modalController.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, floorId: this.floorId })
       }
     } else {
-      this.modal.dismiss()
+      this.modalController.dismiss()
     }
   }
 

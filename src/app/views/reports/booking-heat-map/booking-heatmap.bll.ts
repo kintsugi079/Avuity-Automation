@@ -85,7 +85,7 @@ export class BookingHeatMapBll extends BaseReportBll {
   constructor(
     injector: Injector,
     private mapService: HeatMapService,
-    private popover: PopoverController
+    private popoverController: PopoverController
   ) {
     super(injector);
     this.storage.getReportsWeekdays().then(((weekdays: string[]) => {
@@ -380,7 +380,7 @@ export class BookingHeatMapBll extends BaseReportBll {
   }
 
   private async dismissPopover() {
-    const popover = await this.popover.getTop();
+    const popover = await this.popoverController.getTop();
     if (popover) await popover.dismiss();
   }
 
@@ -495,7 +495,7 @@ export class BookingHeatMapBll extends BaseReportBll {
   }
 
   private async openBookingAreaDetails(event: Event) {
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       component: BookingAreaDetailsComponent,
       backdropDismiss: true,
       translucent: true,

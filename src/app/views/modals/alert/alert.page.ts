@@ -20,7 +20,7 @@ export class Alert implements OnInit {
   }
 
   constructor(
-    private modal: PopoverController,
+    private popoverController: PopoverController,
     public storage: StorageService,
     public bll: AlertBll
   ) { }
@@ -31,7 +31,7 @@ export class Alert implements OnInit {
   }
 
   closeModal(): void {
-    this.modal.dismiss();
+    this.popoverController.dismiss();
   }
 
 }

@@ -24,7 +24,7 @@ export class SearchSelectComponent implements OnInit, OnDestroy {
 
   listSubscription: Subscription;
 
-  constructor(private popover: PopoverController) {
+  constructor(private popoverController: PopoverController) {
     // Do nothing
   }
 
@@ -40,7 +40,7 @@ export class SearchSelectComponent implements OnInit, OnDestroy {
 
   selectItem(item: any) {
     this.selectedItem = item;
-    this.popover.dismiss(item);
+    this.popoverController.dismiss(item);
   }
 
   ngOnDestroy(): void {

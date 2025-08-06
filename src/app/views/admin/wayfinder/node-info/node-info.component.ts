@@ -15,7 +15,7 @@ export class NodeInfoComponent implements OnInit {
   @Input() type:string
 
   constructor(
-    private popover: PopoverController
+    private popoverController: PopoverController
   ) { }
 
   ngOnInit() {
@@ -34,7 +34,7 @@ export class NodeInfoComponent implements OnInit {
   }
 
   closePopover(){
-    this.popover.dismiss()
+    this.popoverController.dismiss()
   }
 
 }

@@ -20,7 +20,7 @@ export class ViewGroupMembersPage {
   }
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     private storage: StorageService,
     private device: DeviceService
   ) {
@@ -28,7 +28,7 @@ export class ViewGroupMembersPage {
   }
 
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
 }

@@ -141,7 +141,7 @@ export class HeatMapBll extends BaseReportBll {
     private system: SystemService,
     private snackbar: MatSnackBar,
     private mapService: HeatMapService,
-    private popover: PopoverController,
+    private popoverController: PopoverController,
     private assetsService: AssetsService
   ) {
     super(injector);
@@ -538,7 +538,7 @@ export class HeatMapBll extends BaseReportBll {
   }
 
   private async dismissPopover() {
-    const popover = await this.popover.getTop();
+    const popover = await this.popoverController.getTop();
     if (popover) await popover.dismiss();
   }
 
@@ -745,7 +745,7 @@ export class HeatMapBll extends BaseReportBll {
   }
 
   private async openAreaDetails(event: Event) {
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       component: AreaDetailsComponent,
       backdropDismiss: true,
       translucent: true,

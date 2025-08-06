@@ -61,7 +61,7 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit, Af
   constructor(
     private device: DeviceService,
     private formBuilder: FormBuilder,
-    private popover: PopoverController,
+    private popoverController: PopoverController,
     public bll: BookingReportBll
   ) {
     super();
@@ -201,7 +201,7 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit, Af
         })
       }
 
-      const popover = await this.popover.create({
+      const popover = await this.popoverController.create({
         component: SearchSelectComponent,
         event: event,
         cssClass: 'select-search-popover',

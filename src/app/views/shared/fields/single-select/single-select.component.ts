@@ -18,7 +18,7 @@ export class SingleSelectComponent extends Base implements OnChanges {
 
   @ViewChildren('listItem', { read: ElementRef }) listItems!: QueryList<ElementRef>;
 
-  @ViewChild('popover') popover!: IonPopover;
+  @ViewChild('popover') ionPopover!: IonPopover;
 
   @Output('modelChange') change$ = new EventEmitter<any>();
 
@@ -131,8 +131,8 @@ export class SingleSelectComponent extends Base implements OnChanges {
   }
 
   closePopover(): void {
-    if (this.popover) {
-      this.popover.dismiss();
+    if (this.ionPopover) {
+      this.ionPopover.dismiss();
     }
   }
 

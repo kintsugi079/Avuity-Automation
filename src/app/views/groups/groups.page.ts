@@ -36,7 +36,7 @@ export class GroupsPage implements OnInit {
   constructor(
     private device: DeviceService,
     private storage: StorageService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private api: ApiService,
     private toast: ToastService,
     public bll: GroupsBll
@@ -85,7 +85,7 @@ export class GroupsPage implements OnInit {
   }
 
   async createGroup() {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: CreateGroupPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-ga-web',
       componentProps: {}
@@ -97,7 +97,7 @@ export class GroupsPage implements OnInit {
   }
 
   async editGroup(Group) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: EditGroupPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-ga-web',
       componentProps: {
@@ -111,7 +111,7 @@ export class GroupsPage implements OnInit {
   }
 
   async viewGroupMembers(Group) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: ViewGroupMembersPage,
       cssClass: this.isMobileDevice ? "sc-ion-modal-md-h" : "",
       componentProps: {
