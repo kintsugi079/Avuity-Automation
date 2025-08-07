@@ -56,7 +56,7 @@
   
   /// time picker ///
   
-  .custom-infix-form-field .mat-form-field-infix {
+  .custom-infix-form-field .mat-mdc-form-field-infix {
     width: 106px !important;
     min-width: 75px !important;
     height: 20px !important;
@@ -64,35 +64,35 @@
     // width: fit-content !important;
   }
   
-  .mat-custom-form-field .mat-form-field {
+  .mat-custom-form-field .mat-mdc-form-field {
     display: flex !important;
     justify-content: center !important;
     font-size: 14px !important;
   }
   
-  .custom-form-field .mat-form-field-wrapper {
+  .custom-form-field .mat-mdc-form-field-wrapper {
     padding-bottom: 5px !important;
     padding-right: 10px !important;
   }
   
-  .custom-mat-select .mat-select-value {
+  .custom-mat-select .mat-mdc-select-value {
     display: flex !important;
     justify-content: center !important;
   }
   
-  .custom-form-field .mat-form-field-underline {
+  .custom-form-field .mat-mdc-form-field-underline {
     display: none !important;
   }
   
-  .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+  .mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
     transform: translateY(0%) !important;
   }
   
-  .custom-mat-select .mat-select-trigger {
+  .custom-mat-select .mat-mdc-select-trigger {
     bottom: 4px !important;
   }
   
-  .custom-infix-form-field .mat-form-field-appearance-fill .mat-form-field-flex {
+  .custom-infix-form-field .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-flex {
     background-color: white !important;
     padding: 0% !important;
     border-bottom: white transparent !important;
@@ -177,3 +177,13 @@
     right: 10px;
     z-index: 100;
   }
+
+ion-input{
+    min-height: auto;
+}
+
+:host{
+  ::ng-deep .native-input.sc-ion-input-ios {
+    margin-left: 10px !important;
+  }
+}
