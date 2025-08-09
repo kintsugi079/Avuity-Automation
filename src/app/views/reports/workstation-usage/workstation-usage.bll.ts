@@ -289,19 +289,21 @@ export class WorkstationUsageBll extends BaseReportBll {
               const a = fe[k];
               if (di.data.AreaId == a[0]) {
                 const o: any = a[1];
+                // New logic: If both active and passive mins are zero, treat as passive (unused)
+                const isUnused = (!o.activeMins || o.activeMins === 0) && (!o.passiveMins || o.passiveMins === 0);
                 const active = o.activePercentage >= o.passivePercentage;
                 if (total) {
-                  active ? total.activeCount++ : total.passiveCount++;
+                  (active && !isUnused) ? total.activeCount++ : total.passiveCount++;
                 }
                 switch (highlight) {
                   case 'both':
-                    di.color = active ? activeColor : passiveColor;
+                    di.color = isUnused ? passiveColor : (active ? activeColor : passiveColor);
                     break;
                   case 'active':
-                    di.color = active ? activeColor : undefined;
+                    di.color = isUnused ? passiveColor : (active ? activeColor : undefined);
                     break;
                   case 'passive':
-                    di.color = active ? undefined : passiveColor;
+                    di.color = isUnused ? passiveColor : (active ? undefined : passiveColor);
                     break;
                   case AVG_DAYS:
                     const val = o.daysUsedPerWeek || 0;

@@ -234,13 +234,7 @@
             <ion-icon class="text-xs ml-3"  src="./../../../../assets/icon/svg/alert-circle-outline.svg" color="danger" size="small"></ion-icon>
             <span>{{ 'Reserve-popup.time.errors.timeslot-error' | translate}}</span>
           </div>
-        </ion-text>
-        <ion-text color="primary" *ngIf="timeAdjusted">
-          <div class="text-sm font-bold text-red-600 flex items-center align-center gap-x-2 pt-2 mx-4">
-            <span class="align-center">⚠️ TIME ADJUSTED! The selected time is not available. Displaying the next available time.</span>
-          </div>
-        </ion-text>
-        
+        </ion-text>        
       </div>
       <div *ngIf="!(isLoading$ | async)" class="flex justify-around items-center px-2 py-2 mt-1">
         <div class="{{isMobileDevice ? 'bg-green-500 h-3 w-6 rounded-md' : 'bg-green-500 h-3 w-14 rounded-md'}}">

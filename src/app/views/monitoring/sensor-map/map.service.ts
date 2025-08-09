@@ -159,6 +159,9 @@ export class MapService extends Base {
         case 'pir':
           feature = this.createPirSensorFeature(layerData);
           break;
+        case 'ms_pir':
+            feature = this.createMsPirSensorFeature(layerData);
+            break;   
         case 'pirGateway':
           feature = this.createPirGatewayFeature(layerData);
           break;
@@ -512,6 +515,8 @@ export class MapService extends Base {
         featureType = 'occupancy';
       } else if (layer.SensorTypeName == "MONNIT_PIR") {
         featureType = 'pir';
+      } else if (layer.SensorTypeName == "MS_PIR") {
+        featureType = 'ms_pir';
       } else if (layer.SensorTypeName == "XOVIS_SENSOR") {
         featureType = 'occupancy';
       } else {
@@ -699,6 +704,46 @@ export class MapService extends Base {
 
     return feature;
   }
+
+  createMsPirSensorFeature(layer: any): Feature {
+
+    console.log('createMsPirSensorFeature')
+
+    const geometry = layer.geometry;
+    let x: number;
+    let y: number;
+    let radius: number = 30;
+
+    const numberPattern = /\d+(.\d+)*/g;
+
+    if (geometry && geometry.geometry && geometry.geometry.coordinates) {
+      [x, y] = geometry.geometry.coordinates.map(Number);
+    } else {
+      const coordinates = [...layer.layerLatLng.matchAll(numberPattern)];
+      x = parseFloat(coordinates[1]?.[0] || '0');
+      y = parseFloat(coordinates[0]?.[0] || '0');
+    }
+
+    const feature = new Feature();
+    const points = 5;
+    const angle = (2 * Math.PI) / points;
+    const coordinates = [];
+    for (let i = 0; i < points; i++) {
+      coordinates.push([
+        x + radius * Math.cos(i * angle - Math.PI / 2),
+        y + radius * Math.sin(i * angle - Math.PI / 2)
+      ]);
+    }
+    // Close the pentagon
+    coordinates.push(coordinates[0]);
+    feature.setGeometry(new Polygon([coordinates]));
+    feature.setStyle(new Style({
+      fill: new Fill({ color: '#fb4f89' }), // Use your desired color
+      stroke: new Stroke({ color: '#000', width: 2 })
+    }));
+    return feature;
+  }
+
 
   createPirGatewayFeature(layer: any): Feature {
     const numberPattern = /\d+(.\d+)*/g;

@@ -6,6 +6,8 @@ import { DeviceService } from '../../../services/device/device.service';
 import { ReserveBookingBll } from './reserve-booking.bll';
 import { AreaDetails } from './reserve-booking.model';
 import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
+import { AlertService } from '../../../services/alerts/alerts.service';
+import { N } from '@angular/cdk/keycodes';
 
 interface Times {
   timeValue: string;
@@ -158,7 +160,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
   isMobileDevice: boolean;
   timeError: boolean = false;
   timeSlotError: boolean = false;
-  timeAdjusted: boolean = false;
+  timeSlotUnavailable: boolean = false;
   restrictedStart: string[] = [];
   restrictedEnd: string[] = [];
   isResLoading: boolean = false;
@@ -186,7 +188,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
   constructor(
     private modalController: ModalController,
     private device: DeviceService,
-    public bll: ReserveBookingBll
+    public bll: ReserveBookingBll,
+    private alert: AlertService
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -241,7 +244,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
     let month = this.moment(this.sDates[0]).month() + 1;
     this.selectedMonth = month;
     this.bll.calDates = [];
-    this.timeAdjusted = false;
 
     //this.resetTimeSlots();
 
@@ -529,58 +531,34 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
     this.timeValuesEnd.forEach((timeSlot) => { timeSlot.disabled = !this.canBookInTime(timeSlot); });
   }
 
-  resetStartEndTime(){
-    if(!this.startTime || !this.endTime){
-       
-    }else if(!this.timeValuesStart.find(i=> i.timeValue==this.startTime).disabled && !this.timeValuesEnd.find(i=> i.timeValue==this.endTime).disabled && !this.hasBookedTimeBetween(this.startTime, this.endTime)){ 
-       //Do not change if selected start and end time do not have any issue
-       this.timeAdjusted = this.timeAdjusted || false;
-    }else if(!this.timeValuesStart.find(i=> i.timeValue==this.bookingStartTime).disabled && !this.timeValuesEnd.find(i=> i.timeValue==this.bookingEndTime).disabled && !this.hasBookedTimeBetween(this.bookingStartTime, this.bookingEndTime)){
-        this.startTime = this.bookingStartTime;
-        this.endTime = this.bookingEndTime;
-        this.timeAdjusted = this.timeAdjusted || true;
-    }else if(this.timeValuesStart.find(i=>i.disabled==false) && this.moment(this.timeValuesStart.find(i=>i.disabled==false).timeValue,'hh:mm A').isBefore(this.moment('11:30 PM','hh:mm A')) ){
-      this.timeAdjusted = this.timeAdjusted || true;
-      if(this.timeValuesStart.find(i=> i.timeValue == this.bookingStartTime).disabled == false){
-        this.startTime = this.bookingStartTime;
-      }else if(this.timeValuesStart.find(i=> this.moment(i.timeValue,'hh:mm A').isAfter(this.moment(this.bookingStartTime,'hh:mm A')))){
-        this.startTime = this.timeValuesStart.find(i=> this.moment(i.timeValue,'hh:mm A').isAfter(this.moment(this.bookingStartTime,'hh:mm A')) && i.disabled==false).timeValue;
-      }else{
-        this.startTime = this.timeValuesStart.find(i=>i.disabled==false).timeValue;
-      }
-
-      if(this.moment(this.startTime,'hh:mm A').isBefore(this.moment(this.bookingEndTime,'hh:mm A')) && this.hasBookedTimeBetween(this.startTime, this.bookingEndTime)){
-         let index = this.timeValuesEnd.findIndex(i=> this.moment(i.timeValue,'hh:mm A').isAfter(this.moment(this.startTime,'hh:mm A')) && i.disabled==false);
-         if(index>0){
-           this.endTime = this.timeValuesEnd[index].timeValue;
-         }
-      }else if(this.moment(this.startTime,'hh:mm A').isSameOrAfter(this.moment(this.bookingEndTime,'hh:mm A'))){
-        let endTimeSlot = this.timeValuesEnd.find(i=> this.moment(i.timeValue,'hh:mm A').isAfter(this.moment(this.startTime,'hh:mm A')) && this.canBookInTime(i));
-        if(endTimeSlot){
-          this.endTime = endTimeSlot.timeValue;
-        }else if(this.startTime=='11:30 PM' && this.timeValuesStart.find(i=> i.disabled==false)){
-          this.startTime = this.timeValuesStart.find(i=> i.disabled==false).timeValue;
-          let endTimeSlot = this.timeValuesEnd.find(i=> this.moment(i.timeValue,'hh:mm A').isAfter(this.moment(this.startTime,'hh:mm A')) && this.canBookInTime(i));
-          if(endTimeSlot){
-            this.endTime = endTimeSlot.timeValue;
-          }
-        }
-      }else if(!this.hasBookedTimeBetween(this.startTime, this.bookingEndTime)){
-        this.endTime = this.bookingEndTime;
-      }else{
-        this.startTime = null;
-        this.endTime =  null;
-      }
-   
-    }else{
+  resetStartEndTime() {
+    if (!this.startTime || !this.endTime) {
+      // Do nothing
+    } else if (
+      !this.timeValuesStart.find(i => i.timeValue == this.startTime).disabled &&
+      !this.timeValuesEnd.find(i => i.timeValue == this.endTime).disabled &&
+      !this.hasBookedTimeBetween(this.startTime, this.endTime)
+    ) {
+      // Do nothing
+    } else {
       this.startTime = null;
-      this.endTime =  null;
+      this.endTime = null;
+      this.alert.simpleAlert(
+        '',
+        '',
+        'The selected time slot is no longer available. Please choose a different time.',
+        'OK',
+        () => {
+          this.modalController.dismiss();
+        }
+      );
     }
     this.setTimeSlotError();
   }
 
 
   timeChange() {
+    this.timeError = false;
     let st = this.startTime? this.moment(this.startTime, 'hh:mm A').format('YYYY-MM-DDTHH:mm:ss'): null;
     let et = this.endTime? this.moment(this.endTime, 'hh:mm A').format('YYYY-MM-DDTHH:mm:ss'): null;
     if (this.moment(st).isAfter(et) || this.moment(st).isSame(et) ) {
@@ -590,7 +568,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
       this.restrictedStart = this.sortContainer();
 
       this.setTimeSlotError();
-      this.timeAdjusted = false;
    // this.setTimeSlots(st, et, this.restrictedStart, this.restrictedEnd);
   }
 
@@ -656,7 +633,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
 
   onDateSelected(sdate: Date) {
     console.log('onDateSelected', sdate)
-    this.timeAdjusted = false;
     const dateString = this.moment(sdate).format('YYYY-MM-DD')
     const index = this.sDates.findIndex(
       d => d === dateString

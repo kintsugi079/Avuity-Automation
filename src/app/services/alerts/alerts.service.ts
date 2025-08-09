@@ -38,7 +38,7 @@ export class AlertService extends BaseService {
     this.alertCount = '0'
   }
 
-  async simpleAlert(header: string, subtitle: string, message: string, buttonText: string) {
+  async simpleAlert(header: string, subtitle: string, message: string, buttonText: string, onOk?: () => void) {
 
     let translatedMessage = '', translatedButtonText = '', translatedSubtitle = '', translatedHeader = '';
 
@@ -66,7 +66,16 @@ export class AlertService extends BaseService {
       header: translatedHeader,
       subHeader: translatedSubtitle,
       message: translatedMessage,
-      buttons: [translatedButtonText]
+      buttons: [
+        {
+          text: translatedButtonText,
+          handler: () => {
+            if (onOk) {
+              onOk();
+            }
+          }
+        }
+      ]
     });
 
     await alert.present();
