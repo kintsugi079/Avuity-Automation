@@ -75,7 +75,7 @@
     padding-right: 10px !important;
   }
   
-  .custom-mat-select .mat-select-value {
+  .custom-mat-select .mat-mdc-select-value {
     display: flex !important;
     justify-content: center !important;
   }
@@ -84,11 +84,11 @@
     display: none !important;
   }
   
-  .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+  .mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
     transform: translateY(0%) !important;
   }
   
-  .custom-mat-select .mat-select-trigger {
+  .custom-mat-select .mat-mdc-select-trigger {
     bottom: 4px !important;
   }
   

@@ -783,7 +783,7 @@ $small-icon-size: 18px;
 }
 
 .resize-dialog {
-  .mat-dialog-container {
+  .mat-mdc-dialog-container {
     resize: both;
     overflow: hidden;
     background: #fff;
@@ -898,7 +898,7 @@ ion-select-popover {
   opacity: 0.8;
 }
 
-.mat-select-arrow-wrapper {
+.mat-mdc-select-arrow-wrapper {
   height: 16px;
   flex-shrink: 0;
   display: inline-flex;
@@ -918,12 +918,12 @@ svg.checkbox-icon {
   padding: 3px !important;
 }
 
-.custom-mat-select .mat-select-value {
+.custom-mat-select .mat-mdc-select-value {
   display: flex !important;
   justify-content: center !important;
 }
 
-.custom-mat-select .mat-select-trigger {
+.custom-mat-select .mat-mdc-select-trigger {
   bottom: 6.5px !important;
 }
 

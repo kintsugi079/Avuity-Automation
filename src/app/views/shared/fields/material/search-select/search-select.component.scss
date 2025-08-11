@@ -1,9 +1,9 @@
-::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+::ng-deep .mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
     transform: translateY(0%) !important;
     max-width: 24px !important;
 }
 
-::ng-deep .mat-select-arrow {
+::ng-deep .mat-mdc-select-arrow {
     width: 0;
     height: 0;
     border-left: 5px solid transparent;

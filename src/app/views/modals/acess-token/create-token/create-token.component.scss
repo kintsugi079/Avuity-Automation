@@ -30,7 +30,7 @@
   padding-right: 10px !important;
 }
 
-::ng-deep .custom-mat-select .mat-select-value {
+::ng-deep .custom-mat-select .mat-mdc-select-value {
   display: flex !important;
   margin-left: 15px;
 }
@@ -39,11 +39,11 @@
   display: none !important;
 }
 
-::ng-deep .mat-form-field-appearance-fill .mat-select-arrow-wrapper {
+::ng-deep .mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
   transform: translateY(0%) !important;
 }
 
-::ng-deep .custom-mat-select .mat-select-trigger {
+::ng-deep .custom-mat-select .mat-mdc-select-trigger {
   bottom: 4px !important;
 }
 

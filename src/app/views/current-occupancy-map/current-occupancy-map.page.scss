@@ -79,7 +79,7 @@
     }
   }
 
-  .mat-select-value, mat-label, .mat-input-element, ion-item {
+  .mat-mdc-select-value, mat-label, .mat-input-element, ion-item {
     color: var(--font-color) !important;
   }
 
@@ -127,10 +127,10 @@
     color: var(--button-color);
   }
 
-  .mat-form-field.mat-focused.mat-primary .mat-select-arrow {
+  .mat-form-field.mat-focused.mat-primary .mat-mdc-select-arrow {
     color: var(--button-color);
   }
-  .mat-select-arrow{
+  .mat-mdc-select-arrow{
     color: var(--button-color);
   }
   
