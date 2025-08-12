@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { CurrentOccupancyMapPage } from './current-occupancy-map.page';
 
 describe('CurrentOccupancyMapPage', () => {
@@ -9,7 +8,7 @@ describe('CurrentOccupancyMapPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ CurrentOccupancyMapPage ],
+      declarations: [CurrentOccupancyMapPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

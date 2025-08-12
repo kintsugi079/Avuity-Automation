@@ -1,11 +1,11 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { CurrentOccupancyMapBll } from './current-occupancy-map.bll';
-import { SearchSelectComponent } from '../shared/fields/search-select/search-select.component';
-import { BaseReport } from '../reports/base.report';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Area, Amenity, Layer, LayerData, AreaType, MapConfig, WayfinderConfig } from './current-occupancy-map.model';
-import { Option } from '../../views/shared/models/options';
 import { PopoverController } from '@ionic/angular';
+import { Option } from '../../views/shared/models/options';
+import { BaseReport } from '../reports/base.report';
+import { SearchSelectComponent } from '../shared/fields/search-select/search-select.component';
+import { CurrentOccupancyMapBll } from './current-occupancy-map.bll';
+import { LayerData, MapConfig, WayfinderConfig } from './current-occupancy-map.model';
 
 @Component({
   standalone: false,
@@ -18,8 +18,8 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
 
   mapConfig: MapConfig;
 
-  wayFinderConfig: WayfinderConfig; 
-  
+  wayFinderConfig: WayfinderConfig;
+
   mapId: string = null;
 
   floorId: string = null;
@@ -38,17 +38,17 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
     super(bll)
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.route.queryParams.subscribe(async params => {
       this.mapId = params.mapId;
       this.mapConfig = await this.bll.loadMapDetail(this.mapId);
-      this.floorId =  this.mapConfig.FloorId;
-      this.wayFinderConfig  = await this.bll.loadWayfinderConfig(params.mapId);
-      if(this.wayFinderConfig){
+      this.floorId = this.mapConfig.FloorId;
+      this.wayFinderConfig = await this.bll.loadWayfinderConfig(params.mapId);
+      if (this.wayFinderConfig) {
         document.documentElement.style.setProperty('--bg-color', this.wayFinderConfig.bgColor);
         document.documentElement.style.setProperty('--button-color', this.wayFinderConfig.buttonColor);
         document.documentElement.style.setProperty('--font-color', this.wayFinderConfig.fontColor);
-      }else{
+      } else {
         document.documentElement.style.setProperty('--bg-color', 'white');
         document.documentElement.style.setProperty('--button-color', 'grey');
         document.documentElement.style.setProperty('--font-color', '#333');
@@ -64,7 +64,7 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
           showCapacity: '1',
           showAmenities: '1',
           showAreaTypes: '1'
-        }; 
+        };
       }
       this.autoRefreshMap();
     }));
@@ -109,9 +109,9 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
       event: event,
       cssClass: 'select-search-popover',
       componentProps: {
-        items: this.bll.areas.map(room => ({ 
-          id: room.AreaId, 
-          name: room.areaName 
+        items: this.bll.areas.map(room => ({
+          id: room.AreaId,
+          name: room.areaName
         })),
         hasGroup: false
       }
@@ -123,7 +123,7 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
     this.bll.filter.area = data.name;
     this.bll.applyFilters();
   }
-  
+
   private autoRefreshMap(): void {
     this.refreshMap = setInterval(() => {
       if (this.isDestroyed) {
@@ -133,11 +133,11 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
     }, 1000 * 60); // 1 minute
   }
 
-
   protected onDestroy(): void {
     if (this.refreshMap) {
       clearInterval(this.refreshMap);
     }
     super.onDestroy();
   }
+
 }

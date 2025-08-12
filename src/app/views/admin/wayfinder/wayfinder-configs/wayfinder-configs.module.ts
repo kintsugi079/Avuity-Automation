@@ -8,8 +8,8 @@ import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.
 import { AuthImageModule } from '../../../../views/shared/auth-image/auth-image.module';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { ColorModule } from '../../../../views/shared/fields/color/color.module';
-import { ImageFileModule } from '../../../../views/shared/fields/img-file/img-file.module';
+import { ColorComponent } from '../../../../views/shared/fields/color/color.component';
+import { ImgFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
 import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { CopyWayfinderConfigComponent } from './copy-wayfinder-config/copy-wayfinder-config.component';
@@ -35,8 +35,8 @@ import { WayfinderConfigsPage } from './wayfinder-configs.page';
     MaterialModule,
     AuthImageModule,
     MatSearchSelectComponent,
-    ColorModule,
-    ImageFileModule,
+    ColorComponent,
+    ImgFileComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,
     HighlightPipeModule,

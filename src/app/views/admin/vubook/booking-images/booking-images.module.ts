@@ -8,7 +8,7 @@ import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.
 import { AuthImageModule } from '../../../../views/shared/auth-image/auth-image.module';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { ImageFileModule } from '../../../../views/shared/fields/img-file/img-file.module';
+import { ImgFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
 import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { BookingImageDialogComponent } from './booking-image-dialog/booking-image-dialog.component';
@@ -31,7 +31,7 @@ import { ViewBookingImageComponent } from './view-booking-image/view-booking-ima
     PagerComponent,
     MaterialModule,
     MatSearchSelectComponent,
-    ImageFileModule,
+    ImgFileComponent,
     AuthImageModule,
     NoDataFoundComponent,
     DomSanitizerPipeModule,

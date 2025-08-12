@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../../directives/directives.module';
-import { ImageFileModule } from '../../../../../views/shared/fields/img-file/img-file.module';
+import { ImgFileComponent } from '../../../../../views/shared/fields/img-file/img-file.component';
 import { MatMultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectComponent } from '../../../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
@@ -19,7 +19,7 @@ import { MaterialModule } from './material.module';
         MatSingleSelectComponent,
         MatMultiSelectComponent,
         MatSearchSelectComponent,
-        ImageFileModule,
+        ImgFileComponent,
         DirectivesModule
     ],
     declarations: [MapDialogComponent],
