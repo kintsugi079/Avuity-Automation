@@ -100,3 +100,7 @@ ion-icon {
 .sensor-id:hover > .copy-btn {
     display: inline-block;
 }
+
+::ng-deep ion-popover{
+    --width: 200px !important;
+}

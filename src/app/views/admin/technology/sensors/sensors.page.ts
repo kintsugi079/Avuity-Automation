@@ -257,7 +257,8 @@ export class SensorsPage extends BasePage implements OnInit {
       'VUAI_SENSOR': ['signalLvl'],
       'MONNIT_PIR': ['ip', 'firmware', 'mode'],
       'OCCUPANCY_SENSOR': ['signalLvl', 'batteryLvl'],
-      'XOVIS_SENSOR': ['signalLvl', 'batteryLvl']
+      'XOVIS_SENSOR': ['signalLvl', 'batteryLvl'],
+      'MS_PIR': ['ip', 'firmware', 'mode']
     };
 
     this.filterColumns(columnMap[sensorTypeName] || ['signalLvl']);

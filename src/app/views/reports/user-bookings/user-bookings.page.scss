@@ -7,7 +7,7 @@
   display: none !important;
 }
 
-::ng-deep .mat-selects .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-infix {
+::ng-deep .mat-mdc-selects .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-infix {
   padding: 0px !important;
   border-top: none !important;
   height: 20px !important;
@@ -25,7 +25,7 @@
   padding-left: 12px !important;
 }
 
-::ng-deep .mat-datepicker-toggle .mat-icon-button {
+::ng-deep .mat-mdc-datepicker-toggle .mat-mdc-icon-button {
   width: 24px;
   height: 24px;
   line-height: 24px;
@@ -46,16 +46,16 @@
   overflow: auto;
 }
 
-.mat-column-User,
-.mat-column-Building,
-.mat-column-Floor,
-.mat-column-Area,
-.mat-column-AreaType,
-.mat-column-CheckIn,
-.mat-column-Cancelled,
-.mat-column-Amenities,
-.mat-column-StartDateTime,
-.mat-column-EndDateTime {
+.mat-mdc-column-User,
+.mat-mdc-column-Building,
+.mat-mdc-column-Floor,
+.mat-mdc-column-Area,
+.mat-mdc-column-AreaType,
+.mat-mdc-column-CheckIn,
+.mat-mdc-column-Cancelled,
+.mat-mdc-column-Amenities,
+.mat-mdc-column-StartDateTime,
+.mat-mdc-column-EndDateTime {
   flex: 0 0 11% !important;
   width: 11% !important;
 
@@ -72,14 +72,14 @@
   hyphens: auto;
 }
 
-.mat-column-StartDateTime,
-.mat-column-EndDateTime {
+.mat-mdc-column-StartDateTime,
+.mat-mdc-column-EndDateTime {
   flex: 0 0 13% !important;
   width: 13% !important;
 }
 
-.mat-column-CheckIn,
-.mat-column-Cancelled {
+.mat-mdc-column-CheckIn,
+.mat-mdc-column-Cancelled {
   flex: 0 0 150px !important;
   width: 150px !important;
   max-width: 150px !important;

@@ -12,11 +12,11 @@
 
 <ion-content>
   <div class="w-full rounded-sm h-7 bg-gray-300 flex items-center justify-center">
-    <p class="text-gray-600 text-center font-medium text-lg">{{dateString | date: 'MMMM dd, YYYY'}}</p>
+    <p class="text-gray-600 text-center font-medium text-lg">{{dateString | date: 'MMMM dd, yyyy'}}</p>
   </div>
   <div *ngFor="let cb of (communityBookings$ | async)">
     <div
-      *ngIf="cb.AreaId !== null ? (cb.StartTs | date: 'YYYY-MM-dd') === (dateString) : (cb.date | date: 'YYYY-MM-dd') === (dateString)">
+      *ngIf="cb.AreaId !== null ? (cb.StartTs | date: 'yyyy-MM-dd') === (dateString) : (cb.date | date: 'yyyy-MM-dd') === (dateString)">
       <div class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
         <div *ngIf="(cb.AreaId === null)">
           <span class="text-gray-700 font-normal text-sm">{{ 'General.general-admission' | translate}}</span>
@@ -77,7 +77,7 @@
 
   <!--MyBookings-->
   <div *ngFor="let b of mybooking; let i = index">
-    <div *ngIf="(b.startDateTime | date: 'YYYY-MM-dd') === dateString">
+    <div *ngIf="(b.startDateTime | date: 'yyyy-MM-dd') === dateString">
       <div class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
         <div class="flex justify-between">
           <div class="mt-2 flex items-center gap-x-2">
@@ -90,7 +90,7 @@
                 fill="#AEB5C2" />
             </svg>
 
-            <a class="text-gray-500 text-sm font-normal">{{b.startDateTime | date: 'MMM dd, YYYY'}}</a>
+            <a class="text-gray-500 text-sm font-normal">{{b.startDateTime | date: 'MMM dd, yyyy'}}</a>
           </div>
           <div>
             <button id="{{i}}" type="button" (click)="ToggleMenuState(b)"
@@ -159,7 +159,7 @@
   </div>
   <!--General Admissions-->
   <div *ngFor="let b of generalAdmissions; let i = index;">
-    <div *ngIf="(b.date | date: 'YYYY-MM-dd') === dateString">
+    <div *ngIf="(b.date | date: 'yyyy-MM-dd') === dateString">
       <div class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
         <span class="text-gray-700 font-normal text-xs">{{ 'General.general-admission' | translate}}</span>
         <div class="flex justify-between">
@@ -173,7 +173,7 @@
                 fill="#AEB5C2" />
             </svg>
 
-            <a class="text-gray-500 text-sm font-normal">{{b.date | date: 'MMM dd, YYYY'}}</a>
+            <a class="text-gray-500 text-sm font-normal">{{b.date | date: 'MMM dd, yyyy'}}</a>
           </div>
           <div>
             <button id="{{b.Id}}" type="button" (click)="ToggleMenuState(b); $event.stopPropagation()"

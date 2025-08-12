@@ -1,0 +1,39 @@
+::ng-deep .table{
+    width: 100%;
+    border: 1px solid #e7e4e4;
+    font-size: 12px;
+    padding:15px;
+    padding-top: 0px;
+  }
+  
+  ::ng-deep .table>tr{
+    vertical-align: middle;
+  }
+  
+  ::ng-deep .table>tr>td{
+    border: 1px solid #e7e4e4;
+    padding: 10px;
+    font-size: 12px;
+  }
+  
+  ::ng-deep .table table{
+    width : 100%;
+  }
+  
+  ::ng-deep .table h3 {
+    display: block;
+    font-size: 1.17em;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+  }
+
+  ::ng-deep .padding-left-15>input{
+    padding-left: 15px !important;
+  }
+  
+  ::ng-deep .sc-ion-input-ios-h{
+    min-height: auto;
+  }

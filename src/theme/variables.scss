@@ -124,11 +124,18 @@
 
 	--border-radius: 50%;
 
+	--border-radius: 50%;
+	--placeholder-opacity: 1;
+
 	--map-tooltip-panel-top: 0;
 	--map-tooltip-panel-left: 0;
 
 	//--mat-icon-color: #ffffff;
 	--mat-form-field-filled-container-color: #ffffff;
+	--mat-table-background-color: #ffffff;
+	--mat-form-field-container-vertical-padding: 2px;
+	--mat-form-field-container-text-line-height: 20px;
+
 	--mat-table-background-color: #ffffff;
 	--mat-sys-surface: #ffffff;
 	--mat-table-row-item-outline-color: rgba(0, 0, 0, 0.12);
@@ -153,6 +160,7 @@
 	--mat-datepicker-calendar-text-size: 18px;
 	--mat-datepicker-calendar-date-selected-state-background-color: var(--primary);
 	--mat-datepicker-calendar-date-today-outline-color: transparent;
+	--mat-datepicker-calendar-container-background-color: #ffffff;
 
 	--mat-menu-container-color: #ffffff;
 	--mat-menu-item-icon-color: var(--primary);

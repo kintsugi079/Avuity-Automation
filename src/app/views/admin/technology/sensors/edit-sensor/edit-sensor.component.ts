@@ -162,6 +162,9 @@ export class EditSensorComponent extends BasePage implements OnInit {
         return !isNullOrWhitespace(this.sensor.NetworkId)
       }
     }
+    else if (this.sensor.sensorTypeName === 'MS_PIR') {
+      return !isNullOrWhitespace(this.sensor.sensorName)
+    }
     return false;
   }
 

@@ -20,7 +20,7 @@ import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
 import { Overlay } from 'ol';
 import { CustomControl, DEFAULT_COLOR_FEATURE, DRAW_CONTROL, OVERLAY, createFeatureLabelStyle, enableEditMode, makeVectorLayerSource, showOverlay } from '../../../utils/map';
-import { MotionZoneEditComponent } from '../../reports/motion-zone-report/motion-zone-edit/motion-zone-edit.component';
+import { MotionZoneEditComponent } from '../../monitoring/motion-zone-report/motion-zone-edit/motion-zone-edit.component';
 
 @Component({
   standalone: false,

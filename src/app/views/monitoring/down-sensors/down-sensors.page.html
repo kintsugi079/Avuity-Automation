@@ -208,7 +208,7 @@
           <ng-container matColumnDef="header-sensorType">
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
               <ion-select [formControl]="sensorTypeFilter" [interfaceOptions]="{size: 'cover'}"
-                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
+                class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white" placeholder="Select Type"
                 style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.sensorTypes"
                   value="{{option.SensorTypeId}}">

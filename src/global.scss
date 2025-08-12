@@ -67,7 +67,8 @@ body {
   background: #c0a0b9;
 }
 
-ion-modal {
+button {
+  line-height: 1 !important;
   --border-radius: 8px !important;
 }
 
@@ -99,7 +100,7 @@ ion-modal {
 }
 
 .map-ga-web {
-  --height: auto;
+  //--height: auto;
   --max-height: 90%;
   --min-height: 70%;
   --max-width: 60%;
@@ -529,23 +530,29 @@ ion-toggle {
 }
 
 .ol-control {
-  --ol-subtle-background-color: rgba(0, 0, 0, 0.12);
+  position: relative !important;
 }
 
 .ol-control button {
   border-radius: 10% !important;
-  background-color: var(--primary-background-light);
-  font-size: 25px;
-  border: 2px rgb(94, 94, 94);
-  color: rgb(79, 78, 78);
-  width: 28px;
-  display: block;
-  // margin-left: 10px !important;
+  background-color: var(--primary-background-light) !important;
+  font-size: 25px !important;
+  font-weight: 400 !important;
+  border: 2px rgb(94, 94, 94) !important;
+  color: rgb(79, 78, 78) !important;
+  width: 28px !important;
+  display: block !important;
+  //margin-left: 10px !important;
   margin-top: 5px !important;
+  border-top-style: inherit !important;
+  border-right-style: inherit !important;
+  border-bottom-style: inherit !important;
+  border-left-style: inherit !important;
 }
 
 div.ol-zoom {
   display: inline-block;
+  background-color: white;
 }
 
 ion-checkbox {
@@ -751,15 +758,11 @@ $small-icon-size: 18px;
   }
 }
 
-.mat-mdc-card-subtitle {
+.mat-card-subtitle {
   display: flex;
   font-weight: 500;
   height: 20px;
 }
-
-// .mat-mdc-button .mdc-button__label {
-//   color: rgba(255, 255, 255, 0.7);
-// }
 
 .mat-mdc-snack-bar-container .mdc-snackbar__label {
   white-space: pre-wrap !important;
@@ -956,6 +959,19 @@ ion-checkbox.checkbox-checked::part(container) {
 ion-select {
   --ion-color-primary: transperent !important;
 }
+/*
+.select-placeholder{
+  --placeholder-color : #757373 !important;
+  --placeholder-opacity : 1 !important;
+}*/
+
+ion-select::part(container) {
+  margin: -5px 0px 0px;
+}
+
+ion-select::part(placeholder) {
+  opacity: 0.35;
+}
 
 :host(.select-label-placement-stacked) .native-wrapper,
 :host(.select-label-placement-floating) .native-wrapper {
@@ -984,4 +1000,27 @@ ion-select {
 
 ion-button {
   --ion-text-color: #ffffff !important;
+}
+
+.customClass .mat-mdc-input-element {
+  border-width: 0px !important;
+}
+
+.border-primary,
+.border,
+.border-2 {
+  border-style: solid;
+}
+
+.mat-mdc-form-field-infix {
+  --mat-form-field-container-vertical-padding: 2px;
+}
+
+mat-paginator {
+  .mat-mdc-form-field-infix {
+    padding-top: 3px !important;
+  }
+  .mdc-notched-outline {
+    height: 30px;
+  }
 }

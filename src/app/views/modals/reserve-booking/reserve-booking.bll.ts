@@ -313,7 +313,7 @@ export class ReserveBookingBll extends BaseBll {
       let disable = areaBookedDates.filter((d) => { return this.disableWeeks.includes(this.moment(d).day()) })
       let enable = areaBookedDates.filter((d) => { return !this.disableWeeks.includes(this.moment(d).day()) })
       this.addToDaysConfig(_daysConfig, disable, true, 'cal-full-highlight');
-      this.addToDaysConfig(_daysConfig, enable, false, 'cal-full-highlight');
+      this.addToDaysConfig(_daysConfig, enable, true, 'cal-full-highlight');
     }
     //#endregion Taken checks
 

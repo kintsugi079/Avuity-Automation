@@ -54,7 +54,9 @@ export class UploadSensorsPage extends BasePage implements OnInit {
     this.addSubscription(this.bll.sensorTypes$.subscribe(res => {
       if (res) {
         this.sensorTypes = res;
-        this.sensorTypes = this.sensorTypes.filter(sensorType => sensorType.sensorTypeName == 'VUAI_SENSOR');
+        this.sensorTypes = this.sensorTypes.filter(sensorType => 
+          ['VUAI_SENSOR', 'MS_PIR'].includes(sensorType.sensorTypeName)
+        );
         if (this.sensorTypes.length) {
           this.setDefaultSensorSelection();
         }

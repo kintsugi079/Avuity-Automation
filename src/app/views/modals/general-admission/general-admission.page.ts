@@ -122,17 +122,14 @@ export class GeneralAdmissionPage implements OnInit {
     await popover.present();
 
     let data = await popover.onDidDismiss();
-    if (data.data)
+    if (data.data) {
       this.selectedDates = data.data;
+    }
   }
-
 
   closeModal() {
     this.modalController.dismiss();
   }
-
   //#endregion FORM GETTERS
 
-
 }
-

@@ -119,7 +119,7 @@ export class CalendarPage extends BasePage {
     const lighterColor = this.lightenHexColor(colorDark, 70);
     document.documentElement.style.setProperty('--event-branding-lighter', lighterColor);
     await this.bll.loadBuildingData();
-    this.addSubscription(this.buildingDetails$.pipe(skipWhile(data => data != null)).subscribe(buildingDetail => {
+    this.addSubscription(this.buildingDetails$.subscribe(buildingDetail => {
       if (buildingDetail) {
         if (!this.selectedLocation && !this.bll.isEditBooking) this.bll.loadCalendarBookings(this.timezone, this.start, this.end, null, null);
         if (this.bll.isEditBooking || this.isMobileDevice) {
@@ -210,7 +210,7 @@ export class CalendarPage extends BasePage {
   async openPopUpCalendar(opts = {}) {
     const popoverController = await this.popoverController.create({
       component: DatePickerPage,
-      cssClass: this.isMobileDevice ? 'popoverController-content-mobile' : 'popoverController-content-web',
+      cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-web',
       ...opts,
       side: "right",
       componentProps: {

@@ -27,6 +27,10 @@
   position: fixed !important;
   top: 112px !important;
 }
+.mat-drawer.mat-drawer-opened.mat-drawer-opened {
+  box-shadow: 0 8px 10px -5px #0003, 0 16px 24px 2px #00000024, 0 6px 30px 5px #0000001f;
+  border-radius: 0px;
+}
 
 :host ::ng-deep .custom-spinner circle {
   stroke: #1E90FF;
@@ -39,3 +43,8 @@
 .primary-svg path {
   fill: var(--primary);
 }
+
+  ::ng-deep .d-cal .mat-calendar-body-cell {
+    height: 50% !important;
+    width: 50% !important;
+  }

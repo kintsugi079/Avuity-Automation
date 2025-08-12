@@ -53,12 +53,15 @@
           </th>
 
           <td mat-cell *matCellDef="let cell">
-            <button matIconButton [style.marginLeft.px]="cell.level * 10" (click)="loadSensorTableData(cell);">
+            <button matIconButton [style.marginLeft.px]="cell.level * 10" (click)="loadSensorTableData(cell);"
+              class="flex items-center justify-start">
               <mat-icon class="mat-icon-rtl-mirror" [style.visibility]="!cell.hasChildren ? 'hidden' : ''">
                 {{cell.expanded ? 'expand_more' : 'chevron_right'}}
               </mat-icon>
-              <div>{{cell.name}}<mat-icon *ngIf="cell.client"
-                  (click)="gotoSensorMap(cell.client, cell.BuildingId, cell.FloorId)">place</mat-icon></div>
+              <div class="flex items-center justify-start">
+                {{cell.name}}<mat-icon *ngIf="cell.client"
+                  (click)="gotoSensorMap(cell.client, cell.BuildingId, cell.FloorId)">place</mat-icon>
+              </div>
             </button>
           </td>
 

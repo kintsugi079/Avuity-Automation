@@ -45,7 +45,7 @@
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
                 <ion-select (ionChange)="bll.onFloorsSelected()" [multiple]="true" [(ngModel)]="bll.selectedFloors"
-                  [disabled]="bll.selectedBuildings?.length ==  0"
+                  [disabled]="bll.selectedBuildings?.length ==  0" label-placement="floating"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   [interfaceOptions]="{size: 'cover'}">
                   <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
@@ -114,24 +114,24 @@
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
               <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-form-field class="custom-form-field flex-auto" appearance="fill">
-                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+              
+                    <mat-select class="custom-mat-select" disableOptionCentering  hideSingleSelectionIndicator panelClass="time-select-panel"
                       [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
                       <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
                         {{time.timeValue}}
                       </mat-option>
                     </mat-select>
-                  </mat-form-field>
+                
                 </div>
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-form-field class="custom-form-field flex-auto" appearance="fill">
-                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                 
+                    <mat-select class="custom-mat-select" disableOptionCentering hideSingleSelectionIndicator panelClass="time-select-panel"
                       [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
                       <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
                         {{time.timeValue}}
                       </mat-option>
                     </mat-select>
-                  </mat-form-field>
+                  
                 </div>
               </div>
               <ion-text color="danger" *ngIf="bll.timeError">

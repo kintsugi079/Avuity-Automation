@@ -4,7 +4,7 @@ import { first } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { DeviceService } from '../../../services/device/device.service';
 import { DatePickerBll } from './date-picker.bll';
-import { MatCalendar } from '@angular/material/datepicker';
+import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Component({
   standalone: false,
@@ -99,6 +99,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
       this.selectedDate = this.moment(date).format('YYYY-MM-DD');
       this.onChange(this.selectedDate);
     }
+    this.calendar?.updateTodaysDate();
   }
 
   get isMultiSelect(): boolean {
@@ -134,7 +135,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 
   async onMonthChanged(event: any): Promise<void> {
     console.log('onMonthChanged', event);
-    if(event?.newMonth?.months){
+    if(event?.newMonth?.months && this.floorId){
       this.selectedMonth = event.newMonth.months;
       this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.dateSelection, this.timeZone, this.selectedType, this.organizer, event.preselected);
     }
@@ -152,4 +153,17 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     this.popoverController.dismiss(data);
   }
 
+   // Date class function for mat-calendar
+   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+    // Only apply classes in month view
+    if (view !== 'month') {
+      return '';
+    }
+    const dateString = this.moment(cellDate).format('YYYY-MM-DD');
+    
+    if(this.isMultiSelect && this.selectedDates.some(selected => selected === dateString)) {
+      return 'cal-selected';
+    }
+    return this.bll.dateClass(cellDate, view);
+  };
 }

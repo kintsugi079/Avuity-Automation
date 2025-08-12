@@ -10,6 +10,7 @@ import { DetailChangeService } from './people-details/detail-change.service';
 import { DetailBll } from './people-details/detail.bll';
 import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
+import { MatCalendar } from '@angular/material/datepicker';
 
 @Component({
   standalone: false,
@@ -24,6 +25,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   @ViewChild('searchBar') searchBar: ElementRef;
   @ViewChild('searchBarMobile') searchBarMobile: ElementRef;
   @ViewChild(MatTabGroup) mtGroup: MatTabGroup;
+  @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
 
   // isDrawerOpen = false;
   selectedVal = 'profile';
@@ -61,6 +63,8 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   }
 
   onDateClick(date: Date) {
+    this.selectedDate = date;
+    this.calendar?.updateTodaysDate();
     if (this.dbll && this.dbll.onDateChange) {
       this.dbll.onDateChange(moment(date).format('YYYY-MM-DD'));
     }

@@ -475,4 +475,38 @@ export class EditGatewayComponent extends BasePage implements OnInit {
       }), 'saveGatewaySub');
   }
 
+  onUpdateMsPir(): void {
+    this.busy = true;
+    let url = 'gateway/update';
+    const formData = new FormData();
+
+    formData.append('NetworkId', this.NetworkId);
+    formData.append('GatewayId', this.GatewayId);
+    formData.append('gatewayName', this.GatewayName);
+    formData.append('isMapped', this.IsMapped ? '1' : '0');
+    formData.append('is_down', this.IsDown ? '1' : '0');
+    formData.append('isMonitored', this.Monitored ? '1' : '0');
+
+    this.addSubscription(this.api.post(url, formData)
+      .pipe(take(1), finalize(() => this.busy = false))
+      .subscribe({
+        next: () => {
+          const message: string = 'Updated successfully';
+          this.toast.showSnackbar({ message, panelClass: 'success' });
+
+          this.router.navigate(['/gateways/view-gateway', this.GatewayId]);
+        },
+        error: (error: any) => {
+          switch (error.error?.statusCode) {
+            case HttpStatusCode.BadRequest:
+              this.toast.presentToast(error.error?.message, 2000);
+              break;
+            default:
+              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              break;
+          }
+        }
+      }), 'saveGatewaySub');
+  }
+
 }

@@ -124,7 +124,7 @@
               <div class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
                 <ion-select [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
-                  [interfaceOptions]="{size: 'cover'}" color="primary"
+                  [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
                   <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
                     {{location.locationName}}</ion-select-option>
@@ -134,7 +134,7 @@
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
                 <ion-select [multiple]="true" (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
                   [attr.disabled]="(!bll.location || bll.location === '' || bll.location === undefined)"
-                  [interfaceOptions]="{size: 'cover'}"
+                  [interfaceOptions]="{size: 'cover'}"  placeholder="Select Building(s)" 
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
                   <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
                     {{building.buildingName}}
@@ -143,7 +143,7 @@
               </div>
               <div class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-                <ion-select [multiple]="true" [(ngModel)]="bll.selectedFloors"
+                <ion-select [multiple]="true" [(ngModel)]="bll.selectedFloors"  placeholder="Select Floor(s)" 
                   [disabled]="!bll.selectedBuilding || bll.selectedBuilding.length==0"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   [interfaceOptions]="{size: 'cover'}" label-placement="floating">
