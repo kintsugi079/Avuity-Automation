@@ -8,7 +8,7 @@ import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-fou
 import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
 import { MatTimeRangeComponent } from '../../../views/shared/fields/material/time-range/time-range.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { RoutingModule } from './area-category-analysis-routing.module';
@@ -27,7 +27,7 @@ import { MaterialModule } from './material.module';
     MatTimeRangeComponent,
     MatDateRangeModule,
     WeekdaysComponent,
-    SingleSelectModule,
+    SingleSelectComponent,
     MultiSelectModule,
     NoDataFoundComponent,
     DirectivesModule,

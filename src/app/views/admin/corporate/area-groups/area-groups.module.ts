@@ -10,7 +10,7 @@ import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-
 import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../../views/shared/fields/single-select/single-select.module';
+import { SingleSelectComponent } from '../../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AreaGroupDialogComponent } from './area-group-dialog/area-group-dialog.component';
@@ -34,7 +34,7 @@ import { ViewAreaGroupComponent } from './view-area-group/view-area-group.compon
     PagerComponent,
     MaterialModule,
     WeekdaysComponent,
-    SingleSelectModule,
+    SingleSelectComponent,
     MultiSelectModule,
     MatSingleSelectComponent,
     MatMultiSelectComponent,

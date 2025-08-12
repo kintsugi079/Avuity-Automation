@@ -8,7 +8,7 @@ import { MatDateRangeModule } from '../../../views/shared/fields/material/date-r
 import { MatMixMultiSelectComponent } from '../../../views/shared/fields/material/mix-multi-select/mix-multi-select.component';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 import { AreaDetailsComponent } from './area-details/area-details.component';
 import { MaterialModule } from './material.module';
@@ -28,7 +28,7 @@ import 'ol/ol.css';
     IonicModule,
     MaterialModule,
     MatDateRangeModule,
-    SingleSelectModule,
+    SingleSelectComponent,
     MultiSelectModule,
     WeekdaysComponent,
     MatSingleSelectComponent,

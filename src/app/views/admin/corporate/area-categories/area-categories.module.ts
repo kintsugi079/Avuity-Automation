@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../../views/shared/fields/single-select/single-select.module';
+import { SingleSelectComponent } from '../../../../views/shared/fields/single-select/single-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AreaCategoriesRoutingModule } from './area-categories-routing.module';
 import { AreaCategoriesPage } from './area-categories.page';
@@ -25,7 +25,7 @@ import { MaterialModule } from './material.module';
     IonicModule,
     PagerComponent,
     MaterialModule,
-    SingleSelectModule,
+    SingleSelectComponent,
     MultiSelectModule,
     DeleteConfirmationComponent,
     AreaCategoriesRoutingModule

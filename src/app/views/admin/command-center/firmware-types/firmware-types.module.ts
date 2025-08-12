@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../directives/directives.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { SingleSelectModule } from '../../../../views/shared/fields/single-select/single-select.module';
+import { SingleSelectComponent } from '../../../../views/shared/fields/single-select/single-select.component';
 import { ModalPanelModule } from '../../../modals/modal-panel/modal-panel.module';
 import { EditFirmwareDialogComponent } from './edit-firmware-dialog/edit-firmware-dialog.component';
 import { EditFirmwareTypeModalComponent } from './edit-firmware-type-modal/edit-firmware-type-modal.component';
@@ -25,7 +25,7 @@ import { MaterialModule } from './material.module';
     FormsModule,
     IonicModule,
     MaterialModule,
-    SingleSelectModule,
+    SingleSelectComponent,
     NoDataFoundComponent,
     ModalPanelModule,
     DirectivesModule,

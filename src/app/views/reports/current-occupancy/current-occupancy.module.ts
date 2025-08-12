@@ -16,10 +16,10 @@ import { MaterialModule } from './material.module';
   imports: [
     CommonModule,
     FormsModule,
-    MatSingleSelectComponent,
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
+    MatSingleSelectComponent,
     CurrentOccupancyPageRoutingModule
   ]
 })

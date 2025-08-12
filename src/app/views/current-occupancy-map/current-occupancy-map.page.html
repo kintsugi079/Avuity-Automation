@@ -1,6 +1,7 @@
 <mat-progress-bar *ngIf="bll.busy" mode="indeterminate" class="fixed"></mat-progress-bar>
 
-<div class="h-full" [style.--font-color]="wayFinderConfig?.fontColor" style="background: {{wayFinderConfig?.bgColor}};">
+<div class="h-full" [style.--font-color]="wayFinderConfig?.fontColor"
+  [style.background-color]="wayFinderConfig?.bgColor">
   <!-- Search and Filter Section -->
   <div class="search-section h-full">
     <div class="grid grid-cols-12 h-full">
@@ -11,7 +12,8 @@
           <div class="location-label">{{mapConfig.buildingName}}</div>
         </div>
 
-        <mat-form-field appearance="outline" class="w-full map-form-field mb-2" *ngIf="wayFinderConfig?.showResRooms=='1'">
+        <mat-form-field appearance="outline" class="w-full map-form-field mb-2"
+          *ngIf="wayFinderConfig?.showResRooms=='1'">
           <mat-label>Reservable Rooms</mat-label>
           <input matInput (focus)="openSearchSelect($event)" [(ngModel)]="bll.filter.area">
           <mat-icon matSuffix *ngIf="!bll.filter.area">search</mat-icon>
@@ -37,13 +39,15 @@
         <div class="mb-3" *ngIf="wayFinderConfig?.showAmenities=='1'">
           <mat-form-field appearance="outline" class="w-full">
             <mat-label>Amenities</mat-label>
-            <mat-select class="select-multiple" (selectionChange)="bll.applyFilters()" [(ngModel)]="bll.filter.amenities" disableOptionCentering multiple>
+            <mat-select class="select-multiple" (selectionChange)="bll.applyFilters()"
+              [(ngModel)]="bll.filter.amenities" disableOptionCentering multiple>
               <mat-option *ngFor="let amenity of uniqueAmenities" [value]="amenity.value">
                 {{amenity.name}}
               </mat-option>
             </mat-select>
             <div matSuffix>
-              <mat-icon *ngIf="bll.filter.amenities && bll.filter.amenities.length>0" (click)="bll.clearInput($event, 'amenities')">clear</mat-icon>
+              <mat-icon *ngIf="bll.filter.amenities && bll.filter.amenities.length>0"
+                (click)="bll.clearInput($event, 'amenities')">clear</mat-icon>
             </div>
           </mat-form-field>
         </div>
@@ -64,11 +68,11 @@
 
         </div>
 
-        <div class="footer-with-logo text-center" *ngIf="wayFinderConfig?.logoImage" >
+        <div class="footer-with-logo text-center" *ngIf="wayFinderConfig?.logoImage">
           <img-file auth [readonly]="true" [src]="wayFinderConfig?.logoImage"></img-file>
           <div>Copyright © Avuity 2025</div>
         </div>
-  
+
       </div>
 
       <div class="col-span-12 md:col-span-9" style="padding-left: 0px;z-index: 10;">

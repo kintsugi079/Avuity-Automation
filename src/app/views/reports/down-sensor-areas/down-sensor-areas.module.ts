@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { DownSensorAreasRoutingModule } from './down-sensor-areas-routing.module';
 import { DownSensorAreasPage } from './down-sensor-areas.page';
@@ -21,7 +21,7 @@ import { MaterialModule } from './material.module';
     IonicModule,
     PagerComponent,
     MaterialModule,
-    SingleSelectModule,
+    SingleSelectComponent,
     MultiSelectModule,
     NoDataFoundComponent,
     DownSensorAreasRoutingModule
