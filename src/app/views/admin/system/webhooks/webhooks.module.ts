@@ -6,7 +6,7 @@ import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { MaterialModule } from './material.module';
@@ -27,7 +27,7 @@ import { WebhooksPage } from './webhooks.page';
     PagerComponent,
     MaterialModule,
     MatSingleSelectComponent,
-    MultiSelectComponent,
+    MatMultiSelectComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,
     HighlightPipeModule,

@@ -21,7 +21,7 @@ import { MatSelectAllModule } from '../select-all/select-all.module';
     MatSelectAllModule
   ]
 })
-export class MultiSelectComponent extends Base implements AfterViewInit, OnChanges {
+export class MatMultiSelectComponent extends Base implements AfterViewInit, OnChanges {
 
   @Output('modelChange') change$ = new EventEmitter<any>();
 

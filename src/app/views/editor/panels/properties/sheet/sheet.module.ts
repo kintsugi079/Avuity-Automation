@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DirectivesModule } from '../../../../../directives/directives.module';
 import { ColorModule } from '../../../../../views/shared/fields/color/color.module';
 import { MatMultiSelectGrpComponent } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
-import { MultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatMultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
 import { MaterialModule } from './material.module';
 import { SheetComponent } from './sheet.component';
@@ -23,7 +23,7 @@ import { SheetComponent } from './sheet.component';
     DirectivesModule,
     MaterialModule,
     MatSingleSelectComponent,
-    MultiSelectComponent,
+    MatMultiSelectComponent,
     MatMultiSelectGrpComponent,
     ColorModule
   ]

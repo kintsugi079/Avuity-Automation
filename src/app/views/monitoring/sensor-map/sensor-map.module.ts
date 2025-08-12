@@ -9,7 +9,7 @@ import { FloorMapModule } from '../../../views/components/floor-map/floor-map.mo
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatMultiSelectGrpComponent } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
-import { MultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatMultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchMultiSelectComponent } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
 import { MatSearchSelectModule } from '../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
@@ -33,7 +33,7 @@ import { SensorMapPage } from './sensor-map.page';
     MaterialModule,
     PagerComponent,
     MultiSelectModule,
-    MultiSelectComponent,
+    MatMultiSelectComponent,
     MatSingleSelectComponent,
     MatSearchSelectModule,
     MatSearchMultiSelectComponent,

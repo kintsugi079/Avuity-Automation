@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../../directives/directives.module';
-import { MultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatMultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../../../views/shared/fields/multi-select/multi-select.module';
@@ -22,7 +22,7 @@ import { MaterialModule } from './material.module';
     MaterialModule,
     MultiSelectModule,
     MatSingleSelectComponent,
-    MultiSelectComponent,
+    MatMultiSelectComponent,
     MatSearchSelectModule,
     DirectivesModule
   ]

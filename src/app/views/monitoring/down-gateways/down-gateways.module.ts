@@ -13,7 +13,7 @@ import { DomSanitizerPipeModule } from '../../../pipes/dom-sanitizer/dom-sanitiz
 import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.module';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatMultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectModule } from '../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
@@ -39,7 +39,7 @@ import { DownGatewaysPage } from './down-gateways.page';
     MatSortModule,
     MatTableModule,
     // Material
-    MultiSelectComponent,
+    MatMultiSelectComponent,
     MatSingleSelectComponent,
     MatSearchSelectModule,
     NoDataFoundComponent,

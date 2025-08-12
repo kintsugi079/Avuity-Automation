@@ -6,7 +6,7 @@ import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AccessTreeComponent } from './access-tree/access-tree.component';
@@ -31,7 +31,7 @@ import { ViewUserRoleComponent } from './view-user-role/view-user-role.component
     PagerComponent,
     MaterialModule,
     MatSingleSelectComponent,
-    MultiSelectComponent,
+    MatMultiSelectComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,
     HighlightPipeModule,

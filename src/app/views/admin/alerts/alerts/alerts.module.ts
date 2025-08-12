@@ -8,7 +8,7 @@ import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatDateRangeModule } from '../../../../views/shared/fields/material/date-range/date-range.module';
-import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { MatTimeRangeComponent } from '../../../../views/shared/fields/material/time-range/time-range.component';
@@ -36,7 +36,7 @@ import { ViewSurveyComponent } from './view-survey/view-survey.component';
     IonicModule,
     MaterialModule,
     MatSingleSelectComponent,
-    MultiSelectComponent,
+    MatMultiSelectComponent,
     MatSearchSelectModule,
     MatDateRangeModule,
     MatTimeRangeComponent,
