@@ -1,6 +1,7 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
+import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
+import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
   Component,
@@ -12,25 +13,50 @@ import {
   SimpleChanges,
   ViewChild
 } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   MatAutocomplete,
+  MatAutocompleteModule,
   MatAutocompleteSelectedEvent,
   MatAutocompleteTrigger
 } from '@angular/material/autocomplete';
+import { MatChipsModule } from '@angular/material/chips';
 import { MatOption } from '@angular/material/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { debounceTime } from 'rxjs';
 import { Base } from '../../../../../commons/base';
+import { DomSanitizerPipeModule } from '../../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pipe.module';
 import { focusElement } from '../../../../../utils/utils';
 import { Option } from '../../../models/options';
+import { MatSelectAllModule } from '../select-all/select-all.module';
+
+import '../../../../../utils/ext';
 
 @Component({
-  standalone: false,
   selector: 'mat-mix-multi-select',
   templateUrl: './mix-multi-select.component.html',
-  styleUrls: ['./mix-multi-select.component.scss']
+  styleUrls: ['./mix-multi-select.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    DragDropModule,
+    MatAutocompleteModule,
+    MatChipsModule,
+    MatDividerModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatSelectAllModule,
+    DomSanitizerPipeModule,
+    HighlightPipeModule
+  ]
 })
-export class MixMultiSelectComponent extends Base implements AfterViewInit, OnChanges {
+export class MatMixMultiSelectComponent extends Base implements AfterViewInit, OnChanges {
 
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
 

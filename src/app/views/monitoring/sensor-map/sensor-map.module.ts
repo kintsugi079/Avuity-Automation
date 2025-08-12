@@ -8,13 +8,13 @@ import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.mod
 import { FloorMapModule } from '../../../views/components/floor-map/floor-map.module';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MatMultiSelectGrpComponent } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
 import { MultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatSearchMultiSelectModule } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
 import { MatSearchSelectModule } from '../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
-import { MatMultiSelectGrpModule } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
-import { MatSearchMultiSelectModule } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
 import { MaterialModule } from './material.module';
 import { SensorAreaDetailsComponent } from './sensor-map-area/sensor-area-details.component';
 import { SensorMapPageRoutingModule } from './sensor-map-routing.module';
@@ -37,7 +37,7 @@ import { SensorMapPage } from './sensor-map.page';
     MatSingleSelectComponent,
     MatSearchSelectModule,
     MatSearchMultiSelectModule,
-    MatMultiSelectGrpModule,
+    MatMultiSelectGrpComponent,
     NoDataFoundComponent,
     DeleteConfirmationComponent,
     DirectivesModule,

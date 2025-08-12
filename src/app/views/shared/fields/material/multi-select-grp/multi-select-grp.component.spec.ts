@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { MultiSelectGrpComponent } from './multi-select-grp.component';
+import { MatMultiSelectGrpComponent } from './multi-select-grp.component';
 
 describe('MultiSelectGrpComponent', () => {
-  let component: MultiSelectGrpComponent;
-  let fixture: ComponentFixture<MultiSelectGrpComponent>;
+  let component: MatMultiSelectGrpComponent;
+  let fixture: ComponentFixture<MatMultiSelectGrpComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [MultiSelectGrpComponent],
+      declarations: [MatMultiSelectGrpComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MultiSelectGrpComponent);
+    fixture = TestBed.createComponent(MatMultiSelectGrpComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

@@ -6,7 +6,7 @@ import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MatMultiSelectGrpModule } from '../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
+import { MatMultiSelectGrpComponent } from '../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
 import { MatSearchMultiSelectModule } from '../../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
@@ -33,7 +33,7 @@ import { ViewBookingRestrictionComponent } from './view-booking-restriction/view
     IonicModule,
     PagerComponent,
     MaterialModule,
-    MatMultiSelectGrpModule,
+    MatMultiSelectGrpComponent,
     MatSearchMultiSelectModule,
     WeekdaysComponent,
     NoDataFoundComponent,

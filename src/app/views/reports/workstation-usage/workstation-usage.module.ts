@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../directives/directives.module';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
-import { MatMixMultiSelectModule } from '../../../views/shared/fields/material/mix-multi-select/mix-multi-select.module';
+import { MatMixMultiSelectComponent } from '../../../views/shared/fields/material/mix-multi-select/mix-multi-select.component';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
@@ -32,7 +32,7 @@ import 'ol/ol.css';
     MultiSelectModule,
     WeekdaysComponent,
     MatSingleSelectComponent,
-    MatMixMultiSelectModule,
+    MatMixMultiSelectComponent,
     NoDataFoundComponent,
     DirectivesModule,
     RoutingModule

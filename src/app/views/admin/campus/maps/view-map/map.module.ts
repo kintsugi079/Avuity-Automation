@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../../directives/directives.module';
 import { AuthImageModule } from '../../../../../views/shared/auth-image/auth-image.module';
 import { ChangeConfirmationModule } from '../../../../../views/shared/dialogs/change-confirmation/change-confirmation.module';
-import { MatMultiSelectGrpModule } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
+import { MatMultiSelectGrpComponent } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
 import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
 import { MatTimeRangeComponent } from '../../../../../views/shared/fields/material/time-range/time-range.component';
@@ -37,7 +37,7 @@ import 'ol/ol.css';
     MaterialModule,
     MatSingleSelectComponent,
     MatSearchSelectModule,
-    MatMultiSelectGrpModule,
+    MatMultiSelectGrpComponent,
     MatTimeRangeComponent,
     AuthImageModule,
     AreaDialogModule,
