@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../../directives/directives.module';
-import { AuthImageModule } from '../../../../../views/shared/auth-image/auth-image.module';
+import { AuthImageComponent } from '../../../../../views/shared/auth-image/auth-image.component';
 import { ChangeConfirmationModule } from '../../../../../views/shared/dialogs/change-confirmation/change-confirmation.module';
 import { MatMultiSelectGrpComponent } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
 import { MatSearchSelectComponent } from '../../../../../views/shared/fields/material/search-select/search-select.component';
@@ -39,7 +39,7 @@ import 'ol/ol.css';
     MatSearchSelectComponent,
     MatMultiSelectGrpComponent,
     MatTimeRangeComponent,
-    AuthImageModule,
+    AuthImageComponent,
     AreaDialogModule,
     MapDialogModule,
     ChangeConfirmationModule,

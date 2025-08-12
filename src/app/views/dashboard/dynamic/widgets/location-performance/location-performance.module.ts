@@ -5,7 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { SkeletonModule } from '../../../../../views/shared/fallback/skeleton/skeleton.module';
+import { SkeletonComponent } from '../../../../../views/shared/fallback/skeleton/skeleton.component';
 import { FiltersInfoModule } from '../../commons/filters-info/filters-info.module';
 import { LocationPerformanceWidget } from './location-performance.widget';
 
@@ -23,7 +23,7 @@ import { LocationPerformanceWidget } from './location-performance.widget';
     MatTooltipModule,
     // Material
     FiltersInfoModule,
-    SkeletonModule
+    SkeletonComponent
   ]
 })
 export class LocationPerformanceModule { }

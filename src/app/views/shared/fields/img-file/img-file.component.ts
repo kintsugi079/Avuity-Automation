@@ -17,7 +17,7 @@ import {
 } from '../../../../commons/file-wrap';
 import { ToastService } from '../../../../services/toast/toast.service';
 import { getFileExtension, getFileNameWithoutExtension } from '../../../../utils/utils';
-import { AuthImageModule } from '../../auth-image/auth-image.module';
+import { AuthImageComponent } from '../../auth-image/auth-image.component';
 
 @Component({
   selector: 'img-file',
@@ -29,7 +29,7 @@ import { AuthImageModule } from '../../auth-image/auth-image.module';
     MatButtonModule,
     MatFormFieldModule,
     MatIconModule,
-    AuthImageModule
+    AuthImageComponent
   ],
   host: {
     '[style.--box-width]': 'box.width',

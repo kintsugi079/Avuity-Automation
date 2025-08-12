@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../directives/directives.module';
-import { BarChartModule } from '../../../views/shared/charts/bar-chart/bar-chart.module';
+import { BarChartComponent } from '../../../views/shared/charts/bar-chart/bar-chart.component';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
 import { MatTimeRangeComponent } from '../../../views/shared/fields/material/time-range/time-range.component';
@@ -31,7 +31,7 @@ import { MaterialModule } from './material.module';
     MultiSelectComponent,
     NoDataFoundComponent,
     DirectivesModule,
-    BarChartModule,
+    BarChartComponent,
     PagerComponent,
     RoutingModule
   ]

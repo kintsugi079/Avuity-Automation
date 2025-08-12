@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { SkeletonComponent } from './skeleton.component';
 
 describe('SkeletonComponent', () => {
@@ -9,7 +8,7 @@ describe('SkeletonComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SkeletonComponent ],
+      declarations: [SkeletonComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

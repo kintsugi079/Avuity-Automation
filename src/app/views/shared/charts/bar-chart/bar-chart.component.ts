@@ -1,12 +1,14 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { Base } from '../../../../commons/base';
 import { ChartService } from '../../../../services/chart/chart.service';
 
 @Component({
-  standalone: false,
   selector: 'bar-chart',
   templateUrl: './bar-chart.component.html',
   styleUrls: ['./bar-chart.component.scss'],
+  standalone: true,
+  imports: [CommonModule],
   providers: [ChartService]
 })
 export class BarChartComponent extends Base implements OnInit, OnChanges {

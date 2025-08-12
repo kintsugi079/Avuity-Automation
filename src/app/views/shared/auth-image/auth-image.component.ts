@@ -1,4 +1,5 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { CommonModule } from '@angular/common';
 import { HttpClient, HttpStatusCode } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -12,10 +13,11 @@ interface Image {
 }
 
 @Component({
-  standalone: false,
   selector: 'auth-img',
   templateUrl: './auth-image.component.html',
-  styleUrls: ['./auth-image.component.scss']
+  styleUrls: ['./auth-image.component.scss'],
+  standalone: true,
+  imports: [CommonModule]
 })
 export class AuthImageComponent extends Base implements OnChanges {
 
@@ -77,11 +79,11 @@ export class AuthImageComponent extends Base implements OnChanges {
             if (this.isDestroyed || !res) {
               return;
             }
-            if(res instanceof Blob){
+            if (res instanceof Blob) {
               img.url = await this.convertBlobToImage(res);
-            }else{
+            } else {
               const data = URL.createObjectURL(res);
-               img.data = <string>this.sanitizer.bypassSecurityTrustResourceUrl(data);
+              img.data = <string>this.sanitizer.bypassSecurityTrustResourceUrl(data);
             }
             this.img = img;
             this.loaded$.emit();
