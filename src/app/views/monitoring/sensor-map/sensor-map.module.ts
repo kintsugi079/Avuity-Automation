@@ -13,7 +13,7 @@ import { MatMultiSelectComponent } from '../../../views/shared/fields/material/m
 import { MatSearchMultiSelectComponent } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
 import { MatSearchSelectComponent } from '../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { MaterialModule } from './material.module';
 import { SensorAreaDetailsComponent } from './sensor-map-area/sensor-area-details.component';
@@ -32,7 +32,7 @@ import { SensorMapPage } from './sensor-map.page';
     IonicModule,
     MaterialModule,
     PagerComponent,
-    MultiSelectModule,
+    MultiSelectComponent,
     MatMultiSelectComponent,
     MatSingleSelectComponent,
     MatSearchSelectComponent,

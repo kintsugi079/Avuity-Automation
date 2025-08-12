@@ -6,7 +6,7 @@ import { DirectivesModule } from '../../../../../directives/directives.module';
 import { NoDataFoundComponent } from '../../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { ColorComponent } from '../../../../../views/shared/fields/color/color.component';
 import { ImgFileComponent } from '../../../../../views/shared/fields/img-file/img-file.component';
-import { MultiSelectModule } from '../../../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../../../views/shared/fields/multi-select/multi-select.component';
 import { ModalPanelModule } from '../../../../modals/modal-panel/modal-panel.module';
 import { RoutingModule } from './availability-dashboard-configs-routing.module';
 import { AvailabilityDashboardConfigsPage } from './availability-dashboard-configs.page';
@@ -27,7 +27,7 @@ import { MaterialModule } from './material.module';
     ImgFileComponent,
     NoDataFoundComponent,
     ModalPanelModule,
-    MultiSelectModule,
+    MultiSelectComponent,
     DirectivesModule,
     RoutingModule
   ]

@@ -34,7 +34,7 @@ import { AuthImageModule } from '../../auth-image/auth-image.module';
   host: {
     '[style.--box-width]': 'box.width',
     '[style.--box-height]': 'box.height'
-  },
+  }
 })
 export class ImgFileComponent extends Base {
 

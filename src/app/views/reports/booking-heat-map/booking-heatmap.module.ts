@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { BookingAreaDetailsComponent } from './booking-heat-map-area/booking-area-details.component';
 import { BookingHeapMapRoutingModule } from './booking-heatmap-routing.module';
@@ -21,7 +21,7 @@ import { MaterialModule } from './material.module';
     IonicModule,
     MaterialModule,
     SingleSelectComponent,
-    MultiSelectModule,
+    MultiSelectComponent,
     NgxDaterangepickerMd.forRoot(),
     BookingHeapMapRoutingModule
   ]

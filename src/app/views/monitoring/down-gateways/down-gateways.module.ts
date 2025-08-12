@@ -16,7 +16,7 @@ import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-fou
 import { MatMultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectComponent } from '../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { DownGatewaysPageRoutingModule } from './down-gateways-routing.module';
 import { DownGatewaysPage } from './down-gateways.page';
@@ -35,7 +35,7 @@ import { DownGatewaysPage } from './down-gateways.page';
     MatDividerModule,
     MatIconModule,
     MatMenuModule,
-    MultiSelectModule,
+    MultiSelectComponent,
     MatSortModule,
     MatTableModule,
     // Material

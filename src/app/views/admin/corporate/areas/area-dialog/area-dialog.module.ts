@@ -6,7 +6,7 @@ import { DirectivesModule } from '../../../../../directives/directives.module';
 import { MatMultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectComponent } from '../../../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
-import { MultiSelectModule } from '../../../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../../../views/shared/fields/multi-select/multi-select.component';
 import { AreaDialogComponent } from '../area-dialog/area-dialog.component';
 import { MaterialModule } from './material.module';
 
@@ -20,7 +20,7 @@ import { MaterialModule } from './material.module';
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
-    MultiSelectModule,
+    MultiSelectComponent,
     MatSingleSelectComponent,
     MatMultiSelectComponent,
     MatSearchSelectComponent,

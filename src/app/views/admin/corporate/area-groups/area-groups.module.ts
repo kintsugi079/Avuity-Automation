@@ -9,7 +9,7 @@ import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/de
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
-import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
 import { SingleSelectComponent } from '../../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
@@ -35,7 +35,7 @@ import { ViewAreaGroupComponent } from './view-area-group/view-area-group.compon
     MaterialModule,
     WeekdaysComponent,
     SingleSelectComponent,
-    MultiSelectModule,
+    MultiSelectComponent,
     MatSingleSelectComponent,
     MatMultiSelectComponent,
     DeleteConfirmationComponent,

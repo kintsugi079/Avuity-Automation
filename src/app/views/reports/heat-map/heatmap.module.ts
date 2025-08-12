@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { AreaDetailsComponent } from './heat-map-area/area-details.component';
 import { HeapMapPageRoutingModule } from './heatmap-routing.module';
 import { HeatMapPage } from './heatmap.page';
@@ -20,7 +20,7 @@ import { MaterialModule } from './material.module';
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
-    MultiSelectModule,
+    MultiSelectComponent,
     NgxDaterangepickerMd.forRoot(),
     HeapMapPageRoutingModule
   ]

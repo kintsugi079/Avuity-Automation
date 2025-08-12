@@ -7,7 +7,7 @@ import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-fou
 import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
 import { MatMixMultiSelectComponent } from '../../../views/shared/fields/material/mix-multi-select/mix-multi-select.component';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 import { AreaDetailsComponent } from './area-details/area-details.component';
@@ -29,7 +29,7 @@ import 'ol/ol.css';
     MaterialModule,
     MatDateRangeModule,
     SingleSelectComponent,
-    MultiSelectModule,
+    MultiSelectComponent,
     WeekdaysComponent,
     MatSingleSelectComponent,
     MatMixMultiSelectComponent,

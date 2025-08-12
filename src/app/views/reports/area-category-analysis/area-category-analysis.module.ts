@@ -7,7 +7,7 @@ import { BarChartModule } from '../../../views/shared/charts/bar-chart/bar-chart
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
 import { MatTimeRangeComponent } from '../../../views/shared/fields/material/time-range/time-range.component';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
@@ -28,7 +28,7 @@ import { MaterialModule } from './material.module';
     MatDateRangeModule,
     WeekdaysComponent,
     SingleSelectComponent,
-    MultiSelectModule,
+    MultiSelectComponent,
     NoDataFoundComponent,
     DirectivesModule,
     BarChartModule,

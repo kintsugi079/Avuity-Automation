@@ -10,7 +10,7 @@ import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-
 import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
-import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { GatewayDialogModule } from '../gateways/gateway-dialog/gateway-dialog.module';
 import { SensorDialogModule } from '../sensors/sensor-dialog/sensor-dialog.module';
@@ -28,7 +28,7 @@ import { ViewItemComponent } from './view-item/view-item.component';
     IonicModule,
     PagerComponent,
     MaterialModule,
-    MultiSelectModule,
+    MultiSelectComponent,
     MatMultiSelectComponent,
     MatSingleSelectComponent,
     MatSearchSelectComponent,

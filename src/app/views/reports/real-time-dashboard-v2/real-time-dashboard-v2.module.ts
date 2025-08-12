@@ -5,7 +5,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { RealTimeDashboardV2PageRoutingModule } from './real-time-dashboard-v2-routing.module';
 import { RealTimeDashboardV2Page } from './real-time-dashboard-v2.page';
 
@@ -17,7 +17,7 @@ import { RealTimeDashboardV2Page } from './real-time-dashboard-v2.page';
     MatDividerModule,
     MatIconModule,
     MatTableModule,
-    MultiSelectModule,
+    MultiSelectComponent,
     RealTimeDashboardV2PageRoutingModule
   ],
   declarations: [RealTimeDashboardV2Page]

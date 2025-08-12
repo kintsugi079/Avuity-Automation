@@ -11,7 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
 import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
-import { SearchSelectModule } from '../../../views/shared/fields/search-select/search-select.module';
+import { SearchSelectComponent } from '../../../views/shared/fields/search-select/search-select.component';
 import { BookingReportPageRoutingModule } from './bookingreport-routing.module';
 import { BookingReportPage } from './bookingreport.page';
 
@@ -32,7 +32,7 @@ import { BookingReportPage } from './bookingreport.page';
     MatTableModule,
     // Material
     FilterPipeModule,
-    SearchSelectModule,
+    SearchSelectComponent,
     BookingReportPageRoutingModule
   ],
   declarations: [BookingReportPage]
