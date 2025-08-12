@@ -8,7 +8,7 @@ import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
@@ -31,7 +31,7 @@ import { ViewItemComponent } from './view-item/view-item.component';
     MultiSelectModule,
     MatMultiSelectComponent,
     MatSingleSelectComponent,
-    MatSearchSelectModule,
+    MatSearchSelectComponent,
     NoDataFoundComponent,
     GatewayDialogModule,
     SensorDialogModule,

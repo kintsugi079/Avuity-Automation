@@ -9,7 +9,7 @@ import { AuthImageModule } from '../../../../views/shared/auth-image/auth-image.
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { ImageFileModule } from '../../../../views/shared/fields/img-file/img-file.module';
-import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { BookingImageDialogComponent } from './booking-image-dialog/booking-image-dialog.component';
 import { BookingImagesRoutingModule } from './booking-images-routing.module';
@@ -30,7 +30,7 @@ import { ViewBookingImageComponent } from './view-booking-image/view-booking-ima
     IonicModule,
     PagerComponent,
     MaterialModule,
-    MatSearchSelectModule,
+    MatSearchSelectComponent,
     ImageFileModule,
     AuthImageModule,
     NoDataFoundComponent,

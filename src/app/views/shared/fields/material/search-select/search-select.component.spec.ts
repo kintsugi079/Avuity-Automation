@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { SearchSelectComponent } from './search-select.component';
+import { MatSearchSelectComponent } from './search-select.component';
 
-describe('SearchSelectComponent', () => {
-  let component: SearchSelectComponent;
-  let fixture: ComponentFixture<SearchSelectComponent>;
+describe('MatSearchSelectComponent', () => {
+  let component: MatSearchSelectComponent;
+  let fixture: ComponentFixture<MatSearchSelectComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [SearchSelectComponent],
+      declarations: [MatSearchSelectComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SearchSelectComponent);
+    fixture = TestBed.createComponent(MatSearchSelectComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

@@ -13,7 +13,7 @@ import { CountdownModule } from 'ngx-countdown';
 import { DatePickerPageModule } from '../modals/date-picker/date-picker.module';
 import { GeneralAdmissionPageModule } from '../modals/general-admission/general-admission.module';
 import { ReserveBookingPageModule } from '../modals/reserve-booking/reserve-booking.module';
-import { MatSearchSelectModule } from '../shared/fields/material/search-select/search-select.module';
+import { MatSearchSelectComponent } from '../shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../shared/fields/material/single-select/single-select.component';
 import { MapDetailsComponent } from './map-details/map-details/map-details.component';
 import { MapFilterPageModule } from './map-filters/map-filters.module';
@@ -39,7 +39,7 @@ import { MapPage } from './map.page';
     MatSelectModule,
     // Material
     CountdownModule,
-    MatSearchSelectModule,
+    MatSearchSelectComponent,
     MatSingleSelectComponent,
     TranslateModule,
     // Page Modules

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 import { MatTimeRangeComponent } from './time-range.component';
 
-describe('TimeRangeComponent', () => {
+describe('MatTimeRangeComponent', () => {
   let component: MatTimeRangeComponent;
   let fixture: ComponentFixture<MatTimeRangeComponent>;
 

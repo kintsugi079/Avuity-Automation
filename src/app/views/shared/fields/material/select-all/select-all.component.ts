@@ -1,15 +1,16 @@
 import { Component, EventEmitter, Input, Output, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { MatCheckboxChange } from '@angular/material/checkbox';
+import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
-  standalone: false,
   selector: 'mat-select-all',
   templateUrl: './select-all.component.html',
   styleUrls: ['./select-all.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
+  standalone: true,
+  imports: [MatCheckboxModule]
 })
-export class SelectAllComponent {
+export class MatSelectAllComponent {
 
   @Input() model!: FormControl;
 

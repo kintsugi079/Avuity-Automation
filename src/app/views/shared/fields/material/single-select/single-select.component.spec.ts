@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 import { MatSingleSelectComponent } from './single-select.component';
 
-describe('SingleSelectComponent', () => {
+describe('MatSingleSelectComponent', () => {
   let component: MatSingleSelectComponent;
   let fixture: ComponentFixture<MatSingleSelectComponent>;
 

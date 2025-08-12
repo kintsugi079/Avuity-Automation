@@ -10,7 +10,7 @@ import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/de
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { ColorModule } from '../../../../views/shared/fields/color/color.module';
 import { ImageFileModule } from '../../../../views/shared/fields/img-file/img-file.module';
-import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { CopyWayfinderConfigComponent } from './copy-wayfinder-config/copy-wayfinder-config.component';
 import { MaterialModule } from './material.module';
@@ -34,7 +34,7 @@ import { WayfinderConfigsPage } from './wayfinder-configs.page';
     PagerComponent,
     MaterialModule,
     AuthImageModule,
-    MatSearchSelectModule,
+    MatSearchSelectComponent,
     ColorModule,
     ImageFileModule,
     NoDataFoundComponent,

@@ -11,7 +11,7 @@ import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-fou
 import { MatMultiSelectGrpComponent } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
 import { MatMultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchMultiSelectComponent } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
-import { MatSearchSelectModule } from '../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSearchSelectComponent } from '../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
@@ -35,7 +35,7 @@ import { SensorMapPage } from './sensor-map.page';
     MultiSelectModule,
     MatMultiSelectComponent,
     MatSingleSelectComponent,
-    MatSearchSelectModule,
+    MatSearchSelectComponent,
     MatSearchMultiSelectComponent,
     MatMultiSelectGrpComponent,
     NoDataFoundComponent,

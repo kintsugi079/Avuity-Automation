@@ -9,7 +9,7 @@ import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/de
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatDateRangeModule } from '../../../../views/shared/fields/material/date-range/date-range.module';
 import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { MatTimeRangeComponent } from '../../../../views/shared/fields/material/time-range/time-range.component';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
@@ -37,7 +37,7 @@ import { ViewSurveyComponent } from './view-survey/view-survey.component';
     MaterialModule,
     MatSingleSelectComponent,
     MatMultiSelectComponent,
-    MatSearchSelectModule,
+    MatSearchSelectComponent,
     MatDateRangeModule,
     MatTimeRangeComponent,
     WeekdaysComponent,

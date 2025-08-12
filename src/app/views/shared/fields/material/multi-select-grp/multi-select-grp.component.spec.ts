@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 import { MatMultiSelectGrpComponent } from './multi-select-grp.component';
 
-describe('MultiSelectGrpComponent', () => {
+describe('MatMultiSelectGrpComponent', () => {
   let component: MatMultiSelectGrpComponent;
   let fixture: ComponentFixture<MatMultiSelectGrpComponent>;
 

@@ -29,7 +29,7 @@ import { DomSanitizerPipeModule } from '../../../../../pipes/dom-sanitizer/dom-s
 import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pipe.module';
 import { focusElement } from '../../../../../utils/utils';
 import { Option } from '../../../models/options';
-import { MatSelectAllModule } from '../select-all/select-all.module';
+import { MatSelectAllComponent } from '../select-all/select-all.component';
 
 import '../../../../../utils/ext';
 
@@ -47,7 +47,7 @@ import '../../../../../utils/ext';
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatSelectAllModule,
+    MatSelectAllComponent,
     DomSanitizerPipeModule,
     HighlightPipeModule
   ]

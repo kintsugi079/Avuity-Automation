@@ -6,7 +6,7 @@ import { DirectivesModule } from '../../../../../directives/directives.module';
 import { AuthImageModule } from '../../../../../views/shared/auth-image/auth-image.module';
 import { ChangeConfirmationModule } from '../../../../../views/shared/dialogs/change-confirmation/change-confirmation.module';
 import { MatMultiSelectGrpComponent } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
-import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
+import { MatSearchSelectComponent } from '../../../../../views/shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
 import { MatTimeRangeComponent } from '../../../../../views/shared/fields/material/time-range/time-range.component';
 import { AreaDialogModule } from '../../../corporate/areas/area-dialog/area-dialog.module';
@@ -36,7 +36,7 @@ import 'ol/ol.css';
     ReactiveFormsModule,
     MaterialModule,
     MatSingleSelectComponent,
-    MatSearchSelectModule,
+    MatSearchSelectComponent,
     MatMultiSelectGrpComponent,
     MatTimeRangeComponent,
     AuthImageModule,
