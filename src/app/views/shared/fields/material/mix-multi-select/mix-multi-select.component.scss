@@ -1,4 +1,4 @@
-::ng-deep .mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
+::ng-deep .mat-mdc-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
     transform: translateY(0%) !important;
     max-width: 24px !important;
 }
@@ -46,7 +46,7 @@ input {
     padding: 0 8px 0 12px !important;
 }
 
-.mat-option {
+.mat-mdc-option {
     // font-size: 14px;
 
     .mat-icon {
@@ -62,7 +62,7 @@ input {
     }
 }
 
-.mat-option {
+.mat-mdc-option {
     border-bottom: 1px solid #e0e0e0;
 }
 

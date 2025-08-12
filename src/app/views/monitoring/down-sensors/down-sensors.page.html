@@ -31,8 +31,8 @@
         </div>
         <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
-          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
-            <div class="mat-select-arrow"></div>
+          <div class="mat-mdc-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-mdc-select-arrow"></div>
           </div>
         </button>
         <mat-menu #exportMenu="matMenu">

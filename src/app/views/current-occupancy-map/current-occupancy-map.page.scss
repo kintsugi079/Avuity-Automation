@@ -3,7 +3,7 @@
 }
 
 .leftcorner {
-  background-color:transparent;
+  background-color: transparent;
   padding: 10px;
   border-radius: 4px;
   margin-bottom: 10px;
@@ -26,9 +26,7 @@
     font-size: 14px;
     color: var(--font-color);
   }
-
 }
-
 
 .fixed {
   position: fixed;
@@ -43,25 +41,24 @@
   color: var(--button-color);
 }
 
-.footer-with-logo 
-{
+.footer-with-logo {
   position: fixed;
   bottom: 0px;
   width: 25%;
-  div{
+  div {
     color: #474141;
     font-size: 14px;
   }
 }
 
-.select-multiple{
+.select-multiple {
   border: none;
   background: transparent;
   padding: 0px;
 }
 // Material form field customizations
 ::ng-deep {
-  .mat-form-field {
+  .mat-mdc-form-field {
     width: 100%;
     background-color: transparent;
     border-radius: 4px;
@@ -69,78 +66,87 @@
     height: 50px;
   }
 
-  .mat-form-field-appearance-outline {
-    .mat-form-field-outline {
+  .mat-mdc-form-field-appearance-outline {
+    .mat-mdc-form-field-outline {
       color: #e0e0e0;
     }
 
-    .mat-form-field-outline-thick {
+    .mat-mdc-form-field-outline-thick {
       color: #2196f3;
     }
   }
 
-  .mat-mdc-select-value, mat-label, .mat-input-element, ion-item {
+  .mat-mdc-select-value,
+  mat-label,
+  .mat-mdc-input-element,
+  ion-item {
     color: var(--font-color) !important;
   }
 
-  .mat-option {
+  .mat-mdc-option {
     color: var(--font-color) !important;
   }
 
-  .mat-form-field-wrapper {
+  .mat-mdc-form-field-wrapper {
     padding-bottom: 0px;
   }
 
-  .mat-icon{
-      color: var(--button-color);
+  .mat-icon {
+    color: var(--button-color);
   }
 
-  img-file{
+  img-file {
     display: inline-grid;
-    .image>:first-child{
+    .image > :first-child {
       bottom: 0px;
       position: absolute;
     }
-    
-    .image-preview{
+
+    .image-preview {
       background-color: transparent !important;
-      auth-img{
+      auth-img {
         bottom: 0px;
         position: absolute;
       }
     }
-    
   }
 
-  .mat-form-field-appearance-outline .mat-form-field-infix {
+  .mat-mdc-form-field-appearance-outline .mat-mdc-form-field-infix {
     padding: 0.5em 0 0.5em 0 !important;
   }
 
-  .mat-form-field-appearance-outline .mat-form-field-wrapper {
+  .mat-mdc-form-field-appearance-outline .mat-mdc-form-field-wrapper {
     margin: 0 0;
-} 
-  .mat-form-field-appearance-outline .mat-form-field-outline{
+  }
+
+  .mat-mdc-form-field-appearance-outline .mat-mdc-form-field-outline {
     color: var(--button-color);
   }
 
-  .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick{
+  .mat-mdc-form-field-appearance-outline.mat-focused .mat-mdc-form-field-outline-thick {
     color: var(--button-color);
   }
 
-  .mat-form-field.mat-focused.mat-primary .mat-mdc-select-arrow {
+  .mat-mdc-form-field.mat-focused.mat-primary .mat-mdc-select-arrow {
     color: var(--button-color);
   }
-  .mat-mdc-select-arrow{
+
+  .mat-mdc-select-arrow {
     color: var(--button-color);
   }
-  
-  .mat-form-field-appearance-outline .mat-form-field-label {
+
+  .mat-mdc-form-field-appearance-outline .mat-mdc-form-field-label {
     top: 1em;
     margin-top: 0.25em;
   }
 
-  .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-label, .mat-form-field-appearance-outline.mat-form-field-can-float .mat-input-server:focus + .mat-form-field-label-wrapper .mat-form-field-label {
+  .mat-mdc-form-field-appearance-outline.mat-mdc-form-field-can-float.mat-mdc-form-field-should-float
+    .mat-mdc-form-field-label,
+  .mat-mdc-form-field-appearance-outline.mat-mdc-form-field-can-float
+    .mat-input-server:focus
+    + .mat-mdc-form-field-label-wrapper
+    .mat-mdc-form-field-label {
     transform: translateY(-1.35em) scale(0.75);
     width: 133.3333333333%;
-}
+  }
 }
