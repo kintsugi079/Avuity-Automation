@@ -913,6 +913,10 @@ ion-select-popover {
   }
 }
 
+.mat-mdc-select-arrow svg {
+  fill: #0000008a !important;
+}
+
 [hidden] {
   display: none !important;
 }
