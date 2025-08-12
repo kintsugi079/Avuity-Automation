@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 import { MatMixMultiSelectComponent } from './mix-multi-select.component';
 
-describe('MixMultiSelectComponent', () => {
+describe('MatMixMultiSelectComponent', () => {
   let component: MatMixMultiSelectComponent;
   let fixture: ComponentFixture<MatMixMultiSelectComponent>;
 

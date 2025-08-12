@@ -7,7 +7,7 @@ import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sani
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatMultiSelectGrpComponent } from '../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
-import { MatSearchMultiSelectModule } from '../../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
+import { MatSearchMultiSelectComponent } from '../../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { BookingRestrictionDialogComponent } from './booking-restriction-dialog/booking-restriction-dialog.component';
@@ -34,7 +34,7 @@ import { ViewBookingRestrictionComponent } from './view-booking-restriction/view
     PagerComponent,
     MaterialModule,
     MatMultiSelectGrpComponent,
-    MatSearchMultiSelectModule,
+    MatSearchMultiSelectComponent,
     WeekdaysComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,

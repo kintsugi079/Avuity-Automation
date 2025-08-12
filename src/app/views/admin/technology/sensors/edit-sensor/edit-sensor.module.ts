@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { MotionZoneMapModule } from '../../../../../views/components/motion-zone-map/motion-zone-map.module';
-import { MatSearchMultiSelectModule } from '../../../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
+import { MatSearchMultiSelectComponent } from '../../../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
 import { EditSensorRoutingModule } from './edit-sensor-routing.module';
 import { EditSensorComponent } from './edit-sensor.component';
 import { MaterialModule } from './material.module';
@@ -18,7 +18,7 @@ import { MaterialModule } from './material.module';
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
-    MatSearchMultiSelectModule,
+    MatSearchMultiSelectComponent,
     MotionZoneMapModule,
     EditSensorRoutingModule
   ]

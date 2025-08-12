@@ -10,7 +10,7 @@ import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delet
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatMultiSelectGrpComponent } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
 import { MultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSearchMultiSelectModule } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
+import { MatSearchMultiSelectComponent } from '../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
 import { MatSearchSelectModule } from '../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
@@ -36,7 +36,7 @@ import { SensorMapPage } from './sensor-map.page';
     MultiSelectComponent,
     MatSingleSelectComponent,
     MatSearchSelectModule,
-    MatSearchMultiSelectModule,
+    MatSearchMultiSelectComponent,
     MatMultiSelectGrpComponent,
     NoDataFoundComponent,
     DeleteConfirmationComponent,
