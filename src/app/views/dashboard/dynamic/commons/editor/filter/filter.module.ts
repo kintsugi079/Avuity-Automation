@@ -8,7 +8,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDateRangeModule } from '../../../../../../views/shared/fields/material/date-range/date-range.module';
 import { MultiSelectComponent } from '../../../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSingleSelectComponent } from '../../../../../../views/shared/fields/material/single-select/single-select.component';
-import { MatTimeRangeModule } from '../../../../../../views/shared/fields/material/time-range/time-range.module';
+import { MatTimeRangeComponent } from '../../../../../../views/shared/fields/material/time-range/time-range.component';
 import { WeekdaysComponent } from '../../../../../../views/shared/fields/weekdays/weekdays.component';
 import { FilterComponent } from './filter.component';
 
@@ -25,7 +25,7 @@ import { FilterComponent } from './filter.component';
     MatSingleSelectComponent,
     MultiSelectComponent,
     MatDateRangeModule,
-    MatTimeRangeModule,
+    MatTimeRangeComponent,
     WeekdaysComponent
   ]
 })

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { TimeRangeComponent } from './time-range.component';
+import { MatTimeRangeComponent } from './time-range.component';
 
 describe('TimeRangeComponent', () => {
-  let component: TimeRangeComponent;
-  let fixture: ComponentFixture<TimeRangeComponent>;
+  let component: MatTimeRangeComponent;
+  let fixture: ComponentFixture<MatTimeRangeComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [TimeRangeComponent],
+      declarations: [MatTimeRangeComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TimeRangeComponent);
+    fixture = TestBed.createComponent(MatTimeRangeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

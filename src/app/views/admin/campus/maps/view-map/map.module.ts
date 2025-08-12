@@ -8,7 +8,7 @@ import { ChangeConfirmationModule } from '../../../../../views/shared/dialogs/ch
 import { MatMultiSelectGrpModule } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
 import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
-import { MatTimeRangeModule } from '../../../../../views/shared/fields/material/time-range/time-range.module';
+import { MatTimeRangeComponent } from '../../../../../views/shared/fields/material/time-range/time-range.component';
 import { AreaDialogModule } from '../../../corporate/areas/area-dialog/area-dialog.module';
 import { MapDialogModule } from '../map-dialog/map-dialog.module';
 import { FloorConfigComponent } from './floor-config/floor-config.component';
@@ -38,7 +38,7 @@ import 'ol/ol.css';
     MatSingleSelectComponent,
     MatSearchSelectModule,
     MatMultiSelectGrpModule,
-    MatTimeRangeModule,
+    MatTimeRangeComponent,
     AuthImageModule,
     AreaDialogModule,
     MapDialogModule,

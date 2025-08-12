@@ -11,7 +11,7 @@ import { MatDateRangeModule } from '../../../../views/shared/fields/material/dat
 import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectModule } from '../../../../views/shared/fields/material/search-select/search-select.module';
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
-import { MatTimeRangeModule } from '../../../../views/shared/fields/material/time-range/time-range.module';
+import { MatTimeRangeComponent } from '../../../../views/shared/fields/material/time-range/time-range.component';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AlertDialogComponent } from './alert-dialog/alert-dialog.component';
@@ -39,7 +39,7 @@ import { ViewSurveyComponent } from './view-survey/view-survey.component';
     MultiSelectComponent,
     MatSearchSelectModule,
     MatDateRangeModule,
-    MatTimeRangeModule,
+    MatTimeRangeComponent,
     WeekdaysComponent,
     PagerComponent,
     DeleteConfirmationComponent,

@@ -6,7 +6,7 @@ import { DirectivesModule } from '../../../directives/directives.module';
 import { BarChartModule } from '../../../views/shared/charts/bar-chart/bar-chart.module';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
-import { MatTimeRangeModule } from '../../../views/shared/fields/material/time-range/time-range.module';
+import { MatTimeRangeComponent } from '../../../views/shared/fields/material/time-range/time-range.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
@@ -24,7 +24,7 @@ import { MaterialModule } from './material.module';
     FormsModule,
     IonicModule,
     MaterialModule,
-    MatTimeRangeModule,
+    MatTimeRangeComponent,
     MatDateRangeModule,
     WeekdaysComponent,
     SingleSelectModule,

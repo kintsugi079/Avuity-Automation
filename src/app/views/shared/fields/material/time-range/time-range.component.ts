@@ -1,6 +1,8 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { BaseMoment } from '../../../../../commons/base.moment';
 import {
   fullTime24hValues,
@@ -9,6 +11,7 @@ import {
   Time as TimeValue,
   timeValues
 } from '../../../../../commons/time-picker';
+import { MatSingleSelectComponent } from '../single-select/single-select.component';
 
 const DATE_TIME_FORMAT: string = 'YYYY-MM-DDTHH:mm:ss';
 
@@ -21,9 +24,15 @@ interface Time {
   selector: 'mat-time-range',
   templateUrl: './time-range.component.html',
   styleUrls: ['./time-range.component.scss'],
-  standalone: false
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatSingleSelectComponent
+  ]
 })
-export class TimeRangeComponent extends BaseMoment implements OnInit {
+export class MatTimeRangeComponent extends BaseMoment implements OnInit {
 
   @Output('change') change$ = new EventEmitter<any>();
 
