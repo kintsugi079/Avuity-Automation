@@ -7,7 +7,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatDateRangeModule } from '../../../../../../views/shared/fields/material/date-range/date-range.module';
 import { MultiSelectComponent } from '../../../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSingleSelectModule } from '../../../../../../views/shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../../../../../../views/shared/fields/material/single-select/single-select.component';
 import { MatTimeRangeModule } from '../../../../../../views/shared/fields/material/time-range/time-range.module';
 import { WeekdaysComponent } from '../../../../../../views/shared/fields/weekdays/weekdays.component';
 import { FilterComponent } from './filter.component';
@@ -22,7 +22,7 @@ import { FilterComponent } from './filter.component';
     MatIconModule,
     MatMenuModule,
     MatTooltipModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     MultiSelectComponent,
     MatDateRangeModule,
     MatTimeRangeModule,

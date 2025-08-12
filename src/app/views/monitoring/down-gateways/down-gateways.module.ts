@@ -15,7 +15,7 @@ import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delet
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectModule } from '../../../views/shared/fields/material/search-select/search-select.module';
-import { MatSingleSelectModule } from '../../../views/shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { DownGatewaysPageRoutingModule } from './down-gateways-routing.module';
@@ -40,7 +40,7 @@ import { DownGatewaysPage } from './down-gateways.page';
     MatTableModule,
     // Material
     MultiSelectComponent,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     MatSearchSelectModule,
     NoDataFoundComponent,
     DeleteConfirmationComponent,

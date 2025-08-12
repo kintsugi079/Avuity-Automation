@@ -7,7 +7,7 @@ import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sani
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AccessTreeComponent } from './access-tree/access-tree.component';
 import { MaterialModule } from './material.module';
@@ -30,7 +30,7 @@ import { ViewUserRoleComponent } from './view-user-role/view-user-role.component
     IonicModule,
     PagerComponent,
     MaterialModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     MultiSelectComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,

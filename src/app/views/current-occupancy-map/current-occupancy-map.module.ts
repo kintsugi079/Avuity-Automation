@@ -14,7 +14,7 @@ import { IonicModule } from '@ionic/angular';
 import { CurrentOccupancyMapPageRoutingModule } from './current-occupancy-map-routing.module';
 
 import { CurrentOccupancyMapPage } from './current-occupancy-map.page';
-import { MatSingleSelectModule } from '../shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../shared/fields/material/single-select/single-select.component';
 import { MaterialModule } from '../reports/current-occupancy/material.module';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatMixMultiSelectModule } from '../shared/fields/material/mix-multi-select/mix-multi-select.module';
@@ -29,7 +29,7 @@ import { ImageFileModule } from '../shared/fields/img-file/img-file.module';
   imports: [
     CommonModule,
     FormsModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     ReactiveFormsModule,
     MatAutocompleteModule,
     IonicModule,
@@ -41,7 +41,7 @@ import { ImageFileModule } from '../shared/fields/img-file/img-file.module';
     SingleSelectModule,
     MultiSelectModule,
     WeekdaysComponent,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     MatMixMultiSelectModule,
     NoDataFoundComponent,
     DirectivesModule,

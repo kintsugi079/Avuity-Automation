@@ -8,7 +8,7 @@ import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
 import { SingleSelectModule } from '../../../../views/shared/fields/single-select/single-select.module';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
@@ -36,7 +36,7 @@ import { ViewAreaGroupComponent } from './view-area-group/view-area-group.compon
     WeekdaysComponent,
     SingleSelectModule,
     MultiSelectModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     MultiSelectComponent,
     DeleteConfirmationComponent,
     DomSanitizerPipeModule,

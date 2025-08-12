@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../../directives/directives.module';
 import { MultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
 import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
-import { MatSingleSelectModule } from '../../../../../views/shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectModule } from '../../../../../views/shared/fields/multi-select/multi-select.module';
 import { AreaDialogComponent } from '../area-dialog/area-dialog.component';
 import { MaterialModule } from './material.module';
@@ -21,7 +21,7 @@ import { MaterialModule } from './material.module';
     IonicModule,
     MaterialModule,
     MultiSelectModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     MultiSelectComponent,
     MatSearchSelectModule,
     DirectivesModule

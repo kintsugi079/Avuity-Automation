@@ -5,7 +5,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { IonicModule } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
-import { MatSingleSelectModule } from '../../../views/shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { SelectDestinationComponent } from './select-destination/select-destination.component';
 import { WayfinderRoutePageRoutingModule } from './wayfinder-route-routing.module';
 import { WayfinderRoutePage } from './wayfinder-route.page';
@@ -18,7 +18,7 @@ import { WayfinderRoutePage } from './wayfinder-route.page';
     IonicModule,
     MatSidenavModule,
     FilterPipeModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     TranslateModule,
     WayfinderRoutePageRoutingModule
   ],

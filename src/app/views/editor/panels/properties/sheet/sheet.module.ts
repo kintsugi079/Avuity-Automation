@@ -5,7 +5,7 @@ import { DirectivesModule } from '../../../../../directives/directives.module';
 import { ColorModule } from '../../../../../views/shared/fields/color/color.module';
 import { MatMultiSelectGrpModule } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
 import { MultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSingleSelectModule } from '../../../../../views/shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
 import { MaterialModule } from './material.module';
 import { SheetComponent } from './sheet.component';
 
@@ -22,7 +22,7 @@ import { SheetComponent } from './sheet.component';
     ReactiveFormsModule,
     DirectivesModule,
     MaterialModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     MultiSelectComponent,
     MatMultiSelectGrpModule,
     ColorModule

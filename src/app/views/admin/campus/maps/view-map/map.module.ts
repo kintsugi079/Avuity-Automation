@@ -7,7 +7,7 @@ import { AuthImageModule } from '../../../../../views/shared/auth-image/auth-ima
 import { ChangeConfirmationModule } from '../../../../../views/shared/dialogs/change-confirmation/change-confirmation.module';
 import { MatMultiSelectGrpModule } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
 import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
-import { MatSingleSelectModule } from '../../../../../views/shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
 import { MatTimeRangeModule } from '../../../../../views/shared/fields/material/time-range/time-range.module';
 import { AreaDialogModule } from '../../../corporate/areas/area-dialog/area-dialog.module';
 import { MapDialogModule } from '../map-dialog/map-dialog.module';
@@ -35,7 +35,7 @@ import 'ol/ol.css';
     IonicModule,
     ReactiveFormsModule,
     MaterialModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     MatSearchSelectModule,
     MatMultiSelectGrpModule,
     MatTimeRangeModule,

@@ -14,7 +14,7 @@ import { DatePickerPageModule } from '../modals/date-picker/date-picker.module';
 import { GeneralAdmissionPageModule } from '../modals/general-admission/general-admission.module';
 import { ReserveBookingPageModule } from '../modals/reserve-booking/reserve-booking.module';
 import { MatSearchSelectModule } from '../shared/fields/material/search-select/search-select.module';
-import { MatSingleSelectModule } from '../shared/fields/material/single-select/single-select.module';
+import { MatSingleSelectComponent } from '../shared/fields/material/single-select/single-select.component';
 import { MapDetailsComponent } from './map-details/map-details/map-details.component';
 import { MapFilterPageModule } from './map-filters/map-filters.module';
 import { MapPageRoutingModule } from './map-routing.module';
@@ -40,7 +40,7 @@ import { MapPage } from './map.page';
     // Material
     CountdownModule,
     MatSearchSelectModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     TranslateModule,
     // Page Modules
     MapFilterPageModule,
