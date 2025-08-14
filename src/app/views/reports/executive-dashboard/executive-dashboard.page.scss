@@ -27,9 +27,9 @@
   transform: translateY(0%) !important;
 }
 
-::ng-deep .custom-mat-select .mat-mdc-select-trigger {
-  bottom: 6.5px !important;
-}
+// ::ng-deep .custom-mat-select .mat-mdc-select-trigger {
+//   bottom: 6.5px !important;
+// }
 
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-flex {
   background-color: white !important;

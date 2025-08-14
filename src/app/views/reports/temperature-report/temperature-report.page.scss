@@ -51,9 +51,9 @@ td.mat-footer-cell:last-of-type {
   transform: translateY(0%) !important;
 }
 
-::ng-deep .custom-mat-select .mat-mdc-select-trigger {
-  bottom: 4px !important;
-}
+// ::ng-deep .custom-mat-select .mat-mdc-select-trigger {
+//   bottom: 4px !important;
+// }
 
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
