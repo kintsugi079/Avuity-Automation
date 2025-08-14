@@ -34,16 +34,20 @@ input {
     border: 2px solid var(--primary);
 }
 
-::ng-deep .mat-mdc-chip-list-wrapper {
-    padding-left: 2px;
-    padding-right: 0;
-    margin: 0 !important;
+// ::ng-deep .mat-mdc-chip-list-wrapper {
+//     padding-left: 2px;
+//     padding-right: 0;
+//     margin: 0 !important;
+// }
+
+.mat-mdc-chip-set {
+    padding: 0 8px;
 }
 
 .mat-mdc-chip {
     font-size: 12px;
     min-height: 22px;
-    padding: 0 8px 0 12px !important;
+    // padding: 0 8px 0 12px !important;
 }
 
 .mat-mdc-option {

@@ -972,6 +972,11 @@ ion-select::part(placeholder) {
   width: 100%;
 }
 
+.mat-mdc-chip-edit .mat-icon,
+.mat-mdc-chip-remove .mat-icon {
+  --mat-icon-color: #ffffff;
+}
+
 .mat-primary mat-icon {
   --mat-icon-color: var(--primary);
 }
