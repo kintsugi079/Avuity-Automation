@@ -587,24 +587,24 @@ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
 }
 
 .app-tooltip {
-  max-width: 1000px !important;
-  max-height: calc(100vh - 50px) !important;
-  height: auto !important;
   white-space: pre !important;
-  // white-space: pre-line !important;
-  background-color: #f6f6f6 !important;
-  color: black !important;
-  font-weight: 500 !important;
-  font-size: 13px !important;
+  background-color: #f6f6f6;
   border: solid !important;
   border-width: 1px !important;
   border-color: var(--primary) !important;
-  padding: 7px !important;
+  border-radius: 4px !important;
+  padding: 4px;
   overflow-y: auto !important;
 }
 
 .mat-mdc-tooltip {
   @extend .app-tooltip;
+}
+
+.mat-mdc-tooltip-surface {
+  max-width: 1000px;
+  max-height: calc(100vh - 50px);
+  height: auto;
 }
 
 .tree-skeleton,
