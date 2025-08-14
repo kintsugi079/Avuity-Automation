@@ -1,7 +1,12 @@
 .mat-mdc-dialog-content {
-    display: flex !important;
-    overflow-x: hidden;
     min-height: 520px;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
 }
 
 .field {

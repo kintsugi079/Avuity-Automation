@@ -1,8 +1,14 @@
+<button matIconButton tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
 <h1 mat-dialog-title>Temperature Alert - {{title}}</h1>
 
+<mat-progress-bar [class.invisible]="!isLoading" mode="indeterminate"></mat-progress-bar>
+
 <mat-dialog-content>
-  <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner>
-  <div *ngIf="!isLoading" class="flex flex-col bg-white p-4 rounded-md border-2 border-[#EDEDED]">
+  <div class="flex flex-col bg-white p-4 rounded-md border-2 border-[#EDEDED]">
     <div class="flex flex-row space-x-2">
       <div class="field">
         <p class="text-gray-800 font-medium text-sm py-1">Title of Alert</p>
@@ -64,14 +70,14 @@
         <p class="text-gray-800 font-medium text-sm py-1">Start Time</p>
         <div class="relative rounded-md shadow-sm">
           <input disabled type="text" [value]="startTime"
-            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            class="block w-full h-8 rounded-md border-gray-300 focus:border-primary focus:ring-primary sm:text-sm">
         </div>
       </div>
       <div class="field">
         <p class="text-gray-800 font-medium text-sm py-1">End Time</p>
         <div class="relative rounded-md shadow-sm">
           <input disabled type="text" [value]="endTime"
-            class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+            class="block w-full h-8 rounded-md border-gray-300 focus:border-primary focus:ring-primary sm:text-sm">
         </div>
       </div>
       <div class="field">
@@ -92,7 +98,7 @@
       </div>
 
       <section *ngIf="selectedAreaCount" class="area-table mt-2">
-        <table mat-table [dataSource]="dataSource" class="mat-elevation-z1 w-full">
+        <table mat-table [dataSource]="dataSource" class="w-full">
 
           <!-- Floor Column -->
           <ng-container matColumnDef="floor">
@@ -124,5 +130,7 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button matButton="filled" color="primary" mat-dialog-close cdkFocusInitial>OK</button>
+  <button matButton="outlined" mat-dialog-close cdkFocusInitial>
+    Cancel
+  </button>
 </mat-dialog-actions>

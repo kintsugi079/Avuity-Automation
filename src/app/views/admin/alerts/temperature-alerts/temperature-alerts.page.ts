@@ -162,18 +162,12 @@ export class TemperatureAlertsPage extends BasePage implements OnInit {
 
   openAlert(alert: TemperatureAlert): void {
     const data = { alert, bll: this.bll };
-    this.dialog.open(ViewAlertDialogComponent, {
-      data,
-      width: '965px'
-    });
+    this.dialog.open(ViewAlertDialogComponent, { data, minWidth: '965px' });
   }
 
   showAlertInstances(alert: TemperatureAlert): void {
     const data = { alert, bll: this.bll };
-    this.dialog.open(ViewAlertInstancesDialogComponent, {
-      data,
-      width: '965px'
-    });
+    this.dialog.open(ViewAlertInstancesDialogComponent, { data, minWidth: '965px' });
   }
 
   editAlert(alert: TemperatureAlert): void {

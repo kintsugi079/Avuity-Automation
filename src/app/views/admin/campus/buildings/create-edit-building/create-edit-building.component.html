@@ -2,7 +2,7 @@
 <h1 mat-dialog-title *ngIf="type == 'edit'">Update Building: {{buildingData['BuildingId']}} - {{buildingData.buildingName}}</h1>
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
-<mat-dialog-content >
+<mat-dialog-content>
   <!-- <mat-spinner *ngIf="isLoading && !(bll.isAllowedBooking$ | async)" diameter="50" style="margin: auto;" ></mat-spinner> -->
   <form [hidden]="isLoading && !allowedBooking" [formGroup]="buildingForm" class="items-center w-full space-y-2">
     <div class="flex w-full space-x-2">

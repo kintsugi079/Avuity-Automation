@@ -1,3 +1,8 @@
+<button matIconButton tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+    mat-dialog-close>
+    <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
 <h1 mat-dialog-title>Temperature Alert Instances</h1>
 
 <mat-dialog-content>
@@ -6,7 +11,7 @@
 
     <no-data-found *ngIf="!isLoading && !dataSource?.length"></no-data-found>
 
-    <table *ngIf="dataSource?.length" mat-table [dataSource]="dataSource" class="mat-elevation-z1 w-full">
+    <table *ngIf="dataSource?.length" mat-table [dataSource]="dataSource" class="w-full">
 
         <!-- Alter Name Column -->
         <ng-container matColumnDef="alertName">
