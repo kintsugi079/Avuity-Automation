@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -29,8 +30,9 @@ import { DownGatewaysPage } from './down-gateways.page';
     CommonModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerComponent,
+
     // Material
+    MatButtonModule,
     MatCheckboxModule,
     MatDividerModule,
     MatIconModule,
@@ -39,9 +41,11 @@ import { DownGatewaysPage } from './down-gateways.page';
     MatSortModule,
     MatTableModule,
     // Material
+
     MatMultiSelectComponent,
     MatSingleSelectComponent,
     MatSearchSelectComponent,
+    PagerComponent,
     NoDataFoundComponent,
     DeleteConfirmationComponent,
     DirectivesModule,
