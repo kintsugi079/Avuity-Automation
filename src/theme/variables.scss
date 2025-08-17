@@ -1,39 +1,4 @@
-// Custom Theming for Angular Material
-// For more information: https://material.angular.io/guide/theming
-// Temporarily disabled due to Angular Material v19 compatibility issues
 @use "@angular/material" as mat;
-
-// Include the common styles for Angular Material. We include this here so that you only
-// have to load a single css file for Angular Material in your app.
-// Be sure that you only ever include this mixin once!
-//@include mat.core();
-
-// Define the palettes for your theme using the Material Design palettes available in palette.scss
-// (imported above). For each palette, you can optionally specify a default, lighter, and darker
-// hue. Available color palettes: https://material.io/design/color/
-//$app-primary: mat.m2-define-palette(mat.$indigo-palette);
-// $app-accent: mat.m2-define-palette(mat.m2-$pink-palette, A200, A100, A400);
-
-// The warn palette is optional (defaults to red).
-// $app-warn: mat.m2-define-palette(mat.m2-$red-palette);
-
-// Create the theme object. A theme consists of configurations for individual
-// theming systems such as "color" or "typography".
-// $app-theme: mat.m2-define-light-theme(
-// 	(
-// 		color: (
-// 			primary: $app-primary,
-// 			accent: $app-accent,
-// 			warn: $app-warn
-// 		)
-// 	)
-// );
-
-// Include theme styles for core and each component used in your app.
-// Alternatively, you can import and @include the theme mixins for each component
-// that you are using.
-// @include mat.all-component-themes($app-theme);
-//$app-accent: mat.m2-define-palette(mat.$orange-palette);
 
 @use "tailwindcss/base";
 @use "tailwindcss/components";
@@ -42,14 +7,13 @@
 @include mat.theme(
 	(
 		color: (
+			theme-type: light,
 			primary: mat.$violet-palette,
 			accent: mat.$cyan-palette,
-			//tertiary: mat.$orange-palette,
-			warn: mat.$red-palette,
-			theme-type: light,
-			typography: Roboto,
-			//density: 0
-		)
+			warn: mat.$red-palette
+		),
+		// typography: Roboto,
+		// density: 0
 	)
 );
 
@@ -127,8 +91,17 @@
 	--border-radius: 50%;
 	--placeholder-opacity: 1;
 
+	--mat-sys-surface: #ffffff;
+	--mat-sys-primary: var(--primary);
+
 	--map-tooltip-panel-top: 0;
 	--map-tooltip-panel-left: 0;
+
+	--mat-dialog-container-shape: 5px;
+
+	--mat-divider-color: rgba(0, 0, 0, 0.12);
+
+	--mat-expansion-header-indicator-color: white;
 
 	--mat-form-field-filled-container-color: #ffffff;
 	--mat-table-background-color: #ffffff;
@@ -136,8 +109,8 @@
 	--mat-form-field-container-text-line-height: 20px;
 
 	--mat-table-background-color: #ffffff;
-	--mat-sys-surface: #ffffff;
 	--mat-table-row-item-outline-color: rgba(0, 0, 0, 0.12);
+
 	--mat-autocomplete-background-color: #ffffff;
 	--mat-select-panel-background-color: #ffffff;
 	--mat-option-selected-state-layer-color: #ffffff;
@@ -146,10 +119,10 @@
 	--mat-chip-label-text-color: #ffffff;
 	--mat-chip-with-trailing-icon-trailing-icon-color: #ffffff;
 
-	--mat-dialog-container-shape: 5px;
 	--mat-button-outlined-container-shape: 5px;
 	--mat-button-filled-container-shape: 5px;
-	--mat-sys-primary: var(--primary);
+	--mat-button-outlined-outline-color: rgba(0, 0, 0, 0.12);
+
 	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", Bangla554, sans-serif;
 	--mat-icon-button-touch-target-display: none;
 
@@ -166,9 +139,6 @@
 	--mat-menu-container-color: #ffffff;
 	--mat-menu-item-icon-color: var(--primary);
 	//--mat-menu-item-hover-state-layer-color: #ffffff;
-
-	--mat-expansion-header-indicator-color: white;
-	--mat-button-outlined-outline-color: rgba(0, 0, 0, 0.12);
 
 	--mat-tooltip-container-color: #f6f6f6;
 	--mat-tooltip-supporting-text-color: black;
