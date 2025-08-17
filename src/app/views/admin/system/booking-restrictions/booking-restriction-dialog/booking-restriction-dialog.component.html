@@ -10,7 +10,7 @@
 <ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
 
 <div id="content" class="content">
-  <form [formGroup]="form">
+  <form [formGroup]="form" class="mb-12">
 
     <div class="flex flex-row space-x-4" [class.column]="singleColumn">
       <div class="field" [class.field-full]="singleColumn">
@@ -64,7 +64,7 @@
 
   <ng-container *ngIf="isEditFlow">
     <mat-divider></mat-divider>
-    <div class="flex flex-row w-full space-x-12 mt-6" [class.column]="singleColumn" [class.space-y-12]="singleColumn">
+    <div class="flex flex-row w-full space-x-12 mt-12" [class.column]="singleColumn" [class.space-y-12]="singleColumn">
       <div class="w-1/2" [class.field-full]="singleColumn">
         <search-users [bll]="bll"></search-users>
       </div>

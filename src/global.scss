@@ -681,8 +681,8 @@ $small-icon-size: 18px;
   cursor: default !important;
 }
 
-.mat-mdc-hint,
-.mat-mdc-error {
+mat-hint,
+mat-error {
   font-size: 12px;
 }
 
@@ -977,11 +977,13 @@ ion-select::part(placeholder) {
   --mat-icon-color: #ffffff;
 }
 
-.mat-primary mat-icon {
+.mat-primary mat-icon,
+mat-icon.mat-primary {
   --mat-icon-color: var(--primary);
 }
 
-.mat-warn mat-icon {
+.mat-warn mat-icon,
+mat-icon.mat-warn {
   --mat-icon-color: var(--error);
 }
 
