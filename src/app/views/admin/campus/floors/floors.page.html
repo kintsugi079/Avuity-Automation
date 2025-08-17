@@ -4,7 +4,7 @@
       Floors
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -14,7 +14,8 @@
     <!-- Area Types -->
     <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
       <div class="flex space-x-2 items-center pb-4 justify-end">
-        <button [disabled]="!canCreate" matButton="filled" autofocus color="primary" (click)="createEditFloor('create')">
+        <button [disabled]="!canCreate" matButton="filled" autofocus color="primary"
+          (click)="createEditFloor('create')">
           <span>Create Floor</span>
         </button>
       </div>
@@ -118,8 +119,8 @@
                 class="small-icon-button" (click)="createEditFloor('edit', element)">
                 <mat-icon>edit</mat-icon>
               </button>
-              <button [disabled]="!canDelete || !allowed(element)" matIconButton color="warn"
-                class="small-icon-button" (click)="deleteFloor(element)">
+              <button [disabled]="!canDelete || !allowed(element)" matIconButton color="warn" class="small-icon-button"
+                (click)="deleteFloor(element)">
                 <mat-icon>delete</mat-icon>
               </button>
             </td>

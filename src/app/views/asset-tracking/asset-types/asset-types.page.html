@@ -4,7 +4,7 @@
       Asset Type
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -87,8 +87,7 @@
           <ng-container matColumnDef="header-star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
               <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
-                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}"
-                matTooltipPosition="above">
+                (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
               </button>
             </th>

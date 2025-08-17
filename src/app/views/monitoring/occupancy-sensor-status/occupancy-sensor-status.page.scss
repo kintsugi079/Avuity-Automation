@@ -19,11 +19,7 @@
     th {
         font-weight: bold;
         font-size: 14px;
-    }
-
-    th,
-    td {
-        white-space: nowrap;
+        color: gray;
     }
 
     .mat-column-sensor {
@@ -78,10 +74,6 @@
     .filter-input {
         width: 100%;
     }
-}
-
-ion-progress-bar {
-    position: fixed;
 }
 
 ion-icon {
