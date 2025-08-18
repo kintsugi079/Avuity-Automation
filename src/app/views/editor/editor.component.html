@@ -10,7 +10,8 @@
 
         <div class="flex flex-col h-full left-viewer-content">
 
-            <div class="resize resize__right" [resizeElement]="{ targetElement: '#leftPanel', directions: ['right'] }" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
+            <div class="resize resize__right" [resizeElement]="{ targetElement: '#leftPanel', directions: ['right'] }"
+                (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
                 <button matFab class="panel-resize" [class.invisible]="!collapseSidePanel"
                     matTooltip="{{collapseSidePanel ? 'Expand (Ctrl + ])' : 'Collapse (Ctrl + [)'}}"
                     matTooltipPosition="above">
@@ -25,7 +26,7 @@
                     <ng-container *ngTemplateOutlet="panelsTemplate"></ng-container>
                 </div>
             </div>
-            
+
         </div>
 
     </div>
@@ -50,7 +51,8 @@
 
         <div class="flex flex-col h-full right-viewer-content">
 
-            <div  class="resize resize__left" [resizeElement]="{ targetElement: '#rightPanel', directions: ['left'] }" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
+            <div class="resize resize__left" [resizeElement]="{ targetElement: '#rightPanel', directions: ['left'] }"
+                (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
                 <button matFab class="panel-resize" [class.invisible]="!collapseSidePanel"
                     matTooltip="{{collapseSidePanel ? 'Expand (Ctrl+])' : 'Collapse (Ctrl+[)'}}"
                     matTooltipPosition="above">
@@ -169,8 +171,7 @@
             <mat-icon>add_circle</mat-icon>
         </button>
 
-        <button [disabled]="!canClone" matIconButton color="primary" (click)="clone()"
-            matTooltip="Clone (Alt+Shift+D)">
+        <button [disabled]="!canClone" matIconButton color="primary" (click)="clone()" matTooltip="Clone (Alt+Shift+D)">
             <mat-icon svgIcon="tab_inactive"></mat-icon>
         </button>
 

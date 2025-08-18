@@ -495,26 +495,13 @@ button.cal-booked-highlight {
   cursor: default !important;
 }
 
-// .mat-mdc-pseudo-checkbox-checked,
-// .mat-mdc-checkbox-ripple .mat-mdc-ripple-element
-// // .mat-mdc-checkbox-checked.mat-primary .mat-mdc-checkbox-background,
-// // .mat-mdc-checkbox-indeterminate.mat-primary .mat-mdc-checkbox-background
-// {
-//   background-color: var(--primary) !important;
-// }
-
 .mat-mdc-checkbox-disabled .mat-mdc-checkbox-label {
   color: #333 !important;
 }
 
 .mat-mdc-radio-button.mat-primary .mat-mdc-radio-inner-circle {
-  // background-color: var(--primary) !important;
   color: white !important;
 }
-
-// .mat-mdc-radio-button.mat-primary.mat-mdc-radio-checked .mat-mdc-radio-outer-circle {
-//   border-color: var(--primary) !important;
-// }
 
 .mat-mdc-chip.mat-standard-chip.mat-mdc-chip-selected.mat-primary {
   background-color: var(--primary) !important;
@@ -953,11 +940,6 @@ ion-checkbox.checkbox-checked::part(container) {
 ion-select {
   --ion-color-primary: transperent !important;
 }
-/*
-.select-placeholder{
-  --placeholder-color : #757373 !important;
-  --placeholder-opacity : 1 !important;
-}*/
 
 ion-select::part(container) {
   margin: -5px 0px 0px;
@@ -1012,16 +994,3 @@ ion-button {
 .border-2 {
   border-style: solid;
 }
-
-// .mat-mdc-form-field-infix {
-//   --mat-form-field-container-vertical-padding: 2px;
-// }
-
-// mat-paginator {
-//   .mat-mdc-form-field-infix {
-//     padding-top: 3px !important;
-//   }
-//   .mdc-notched-outline {
-//     height: 30px;
-//   }
-// }

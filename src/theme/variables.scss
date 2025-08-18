@@ -1,21 +1,27 @@
-@use "@angular/material" as mat;
-
 @use "tailwindcss/base";
 @use "tailwindcss/components";
 @use "tailwindcss/utilities";
 
-@include mat.theme(
-	(
-		color: (
-			theme-type: light,
-			primary: mat.$violet-palette,
-			accent: mat.$cyan-palette,
-			warn: mat.$red-palette
-		),
-		// typography: Roboto,
-		// density: 0
-	)
-);
+@use "@angular/material" as mat;
+
+body {
+	font-family: Roboto, "Helvetica Neue", sans-serif;
+	margin: 0;
+	height: 100%;
+
+	@include mat.theme(
+		(
+			color: (
+				theme-type: light,
+				primary: mat.$violet-palette,
+				accent: mat.$cyan-palette,
+				warn: mat.$red-palette
+			),
+			// typography: Roboto,
+			// density: 0
+		)
+	);
+}
 
 :root {
 	--primary: #ff9a00;
