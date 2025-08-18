@@ -3,7 +3,9 @@
   <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
 
-<h1 mat-dialog-title>Temperature Alert - {{title}}</h1>
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  Temperature Alert - {{title}}
+</h1>
 
 <mat-progress-bar [class.invisible]="!isLoading" mode="indeterminate"></mat-progress-bar>
 
