@@ -8,7 +8,6 @@ import { FilterPipeModule } from '../../../../pipes/filter/filter.pipe.module';
 @Component({
   selector: 'app-search-select',
   templateUrl: './search-select.component.html',
-  styleUrls: ['./search-select.component.scss'],
   standalone: true,
   imports: [
     CommonModule,

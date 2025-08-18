@@ -5,7 +5,6 @@ import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/p
   standalone: true,
   selector: 'pager',
   templateUrl: './pager.component.html',
-  styleUrls: ['./pager.component.scss'],
   imports: [MatPaginatorModule]
 })
 export class PagerComponent {

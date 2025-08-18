@@ -23,7 +23,6 @@ interface Time {
 @Component({
   selector: 'mat-time-range',
   templateUrl: './time-range.component.html',
-  styleUrls: ['./time-range.component.scss'],
   standalone: true,
   imports: [
     CommonModule,

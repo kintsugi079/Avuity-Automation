@@ -16,7 +16,7 @@
       <input #inputField type="text" matInput placeholder="{{placeholder}}" [formControl]="inputControl"
         [matAutocomplete]="auto" [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
         (focus)="onFocus()" (blur)="onBlur()">
-      <div class="mat-mdc-select-arrow-wrapper arrow float-right" [class.disabled]="disabled"
+      <div class="mat-mdc-select-arrow-wrapper arrow-wrapper float-right" [class.disabled]="disabled"
         (click)="inputField.focus()">
         <div class="mat-mdc-select-arrow"></div>
       </div>
