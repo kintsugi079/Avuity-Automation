@@ -1,7 +1,8 @@
 <h1 mat-dialog-title>{{data?.id ? 'Update' : 'Create'}} Booking Reminder Email</h1>
 
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
 <mat-dialog-content>
-  <!-- <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner> -->
   <form [hidden]="isLoading" [formGroup]="form" class="flex flex-col w-full space-y-2">
 
     <div>
@@ -55,18 +56,18 @@
       <div class="relative rounded-md shadow-sm">
         <textarea formControlName="note" id="noteField"
           class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
-          </textarea>
+        </textarea>
       </div>
-    </div>
-
-    <div class="flex justify-end items-end h-full space-x-2">
-      <button matButton="outlined" color="basic" (click)="onCancel()">
-        Cancel
-      </button>
-      <button matButton="filled" color="primary" [disabled]="form.invalid" (click)="createUpdateItem()">
-        Save
-      </button>
     </div>
 
   </form>
 </mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton="outlined" color="basic" (click)="onCancel()">
+    Cancel
+  </button>
+  <button matButton="filled" color="primary" [disabled]="form.invalid" (click)="createUpdateItem()">
+    Save
+  </button>
+</mat-dialog-actions>
