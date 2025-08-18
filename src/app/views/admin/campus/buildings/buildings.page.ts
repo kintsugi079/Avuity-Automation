@@ -100,7 +100,7 @@ export class BuildingsPage extends BasePage implements OnInit {
     super(bll)
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
 
     this.addSubscription(this.bll.locations$.subscribe(res => {

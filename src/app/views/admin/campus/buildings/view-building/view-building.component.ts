@@ -90,7 +90,7 @@ export class ViewBuildingComponent extends BasePage implements OnInit {
     this.building = this.buildingData;
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.buildings$.subscribe(res => {
       if (res) {

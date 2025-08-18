@@ -1,23 +1,25 @@
 <h1 mat-dialog-title *ngIf="type == 'create'">Create Building</h1>
-<h1 mat-dialog-title *ngIf="type == 'edit'">Update Building: {{buildingData['BuildingId']}} - {{buildingData.buildingName}}</h1>
+<h1 mat-dialog-title *ngIf="type == 'edit'">
+  Update Building: {{buildingData['BuildingId']}} - {{buildingData.buildingName}}
+</h1>
+
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
 <mat-dialog-content>
-  <!-- <mat-spinner *ngIf="isLoading && !(bll.isAllowedBooking$ | async)" diameter="50" style="margin: auto;" ></mat-spinner> -->
   <form [hidden]="isLoading && !allowedBooking" [formGroup]="buildingForm" class="items-center w-full space-y-2">
     <div class="flex w-full space-x-2">
       <div class="w-full">
         <p class="text-gray-800 font-medium text-sm py-1">Location Name</p>
-        <mat-select formControlName="LocationId" disableRipple  class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+        <mat-select formControlName="LocationId" disableRipple
+          class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
           <mat-option *ngFor="let location of locations" [value]="location.LocationId">
             {{location.locationName}}
           </mat-option>
         </mat-select>
-        <ion-text color="danger"
-            *ngIf="buildingForm.controls.LocationId.invalid  &&
+        <ion-text color="danger" *ngIf="buildingForm.controls.LocationId.invalid  &&
             (buildingForm.controls.LocationId.touched || buildingForm.controls.LocationId.dirty)">
-            <span class="text-xs">Location ID is Required</span>
-          </ion-text>
+          <span class="text-xs">Location ID is Required</span>
+        </ion-text>
       </div>
       <div class="w-full">
         <p class="text-gray-800 font-medium text-sm py-1">Building Name</p>
@@ -25,11 +27,10 @@
           <input formControlName="buildingName" type="text"
             class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
         </div>
-        <ion-text color="danger"
-            *ngIf="buildingForm.controls.buildingName.invalid  &&
+        <ion-text color="danger" *ngIf="buildingForm.controls.buildingName.invalid  &&
             (buildingForm.controls.buildingName.touched || buildingForm.controls.buildingName.dirty)">
-            <span class="text-xs">Building Name is Required</span>
-          </ion-text>
+          <span class="text-xs">Building Name is Required</span>
+        </ion-text>
       </div>
     </div>
     <div class="flex w-full space-x-2">
@@ -39,11 +40,10 @@
           <input formControlName="address" type="text"
             class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
         </div>
-        <ion-text color="danger"
-            *ngIf="buildingForm.controls.address.invalid  &&
+        <ion-text color="danger" *ngIf="buildingForm.controls.address.invalid  &&
             (buildingForm.controls.address.touched || buildingForm.controls.address.dirty)">
-            <span class="text-xs">Address is Required</span>
-          </ion-text>
+          <span class="text-xs">Address is Required</span>
+        </ion-text>
       </div>
       <div class="w-full">
         <p class="text-gray-800 font-medium text-sm py-1">Latlng</p>
@@ -69,7 +69,7 @@
         </div>
       </div>
     </div>
-    <div  class="flex w-full space-x-2">
+    <div class="flex w-full space-x-2">
       <div class="w-full">
         <p class="text-gray-800 font-medium text-sm py-1">Floor Separation</p>
         <div class="relative rounded-md shadow-sm">
@@ -98,7 +98,7 @@
             <ion-radio slot="start" value="2"></ion-radio>
           </ion-item>
 
-          <ion-item lines="none"  class="text-gray-800 font-normal text-sm py-1">
+          <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
             <ion-label>Both</ion-label>
             <ion-radio slot="start" value="0"></ion-radio>
           </ion-item>
@@ -124,7 +124,8 @@
     <div class="flex w-full space-x-2">
       <div class="w-1/2">
         <p class="text-gray-800 font-medium text-sm py-1">Booking Start Time</p>
-        <mat-select formControlName="bookingStartTime" class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+        <mat-select formControlName="bookingStartTime"
+          class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
           <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
             {{time.timeValue}}
           </mat-option>
@@ -132,7 +133,8 @@
       </div>
       <div class="w-1/2">
         <p class="text-gray-800 font-medium text-sm py-1">Booking End Time</p>
-        <mat-select formControlName="bookingEndTime" class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+        <mat-select formControlName="bookingEndTime"
+          class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
           <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
             {{time.timeValue}}
           </mat-option>
@@ -164,13 +166,12 @@
     </div>
   </form>
 </mat-dialog-content>
+
 <mat-dialog-actions align="end">
-  <button  matButton="outlined" color="basic"
-    (click)="onCancel()" [disabled]="isLoading">
+  <button [disabled]="isLoading" matButton="outlined" cdkFocusInitial color="basic" (click)="onCancel()">
     Cancel
   </button>
-  <button  matButton="filled" color="primary"
-    [disabled]="buildingForm.invalid || isLoading"
+  <button [disabled]="buildingForm.invalid || isLoading" matButton="filled" color="primary"
     (click)="onCreateUpdateBuilding()">
     Save
   </button>

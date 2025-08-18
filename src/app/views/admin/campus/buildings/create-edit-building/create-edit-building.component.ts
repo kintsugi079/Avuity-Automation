@@ -67,7 +67,7 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
     this.createForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.locations$.subscribe(res => {
       this.locations = res

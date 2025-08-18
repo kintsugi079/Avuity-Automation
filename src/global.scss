@@ -678,6 +678,7 @@ $small-icon-size: 18px;
 
 .disabled {
   opacity: 0.35 !important;
+  outline: none !important;
   cursor: default !important;
 }
 

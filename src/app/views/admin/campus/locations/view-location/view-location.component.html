@@ -1,4 +1,5 @@
 <h1 mat-dialog-title>{{locationData?.locationName}}</h1>
+
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
 <mat-dialog-content>
@@ -90,8 +91,8 @@
               (click)="viewBuilding(row)">
               <mat-icon>visibility</mat-icon>
             </button>
-            <button [disabled]="!canUpdateBuilding || !allowed" matIconButton color="primary"
-              class="small-icon-button" (click)="editBuilding(row)">
+            <button [disabled]="!canUpdateBuilding || !allowed" matIconButton color="primary" class="small-icon-button"
+              (click)="editBuilding(row)">
               <mat-icon>edit</mat-icon>
             </button>
             <button [disabled]="!canDeleteBuilding || !allowed" matIconButton color="warn" class="small-icon-button"
@@ -114,8 +115,9 @@
     </section>
   </div>
 </mat-dialog-content>
+
 <mat-dialog-actions align="end">
-  <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
+  <button [disabled]="isLoading" cdkFocusInitial matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
 </mat-dialog-actions>
