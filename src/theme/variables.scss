@@ -13,12 +13,12 @@ body {
 		(
 			color: (
 				theme-type: light,
-				primary: mat.$violet-palette,
-				accent: mat.$cyan-palette,
+				primary: mat.$azure-palette,
+				accent: mat.$violet-palette,
 				warn: mat.$red-palette
 			),
 			// typography: Roboto,
-			// density: 0
+			density: 0
 		)
 	);
 }
@@ -110,7 +110,7 @@ body {
 	--mat-expansion-header-indicator-color: white;
 
 	--mat-form-field-filled-container-color: #ffffff;
-	--mat-table-background-color: #ffffff;
+	--mat-form-field-container-height: 30px;
 	--mat-form-field-container-vertical-padding: 2px;
 	--mat-form-field-container-text-line-height: 20px;
 
@@ -131,9 +131,11 @@ body {
 	--mat-button-outlined-container-shape: 5px;
 	--mat-button-filled-container-shape: 5px;
 	--mat-button-outlined-outline-color: rgba(0, 0, 0, 0.12);
-
-	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", Bangla554, sans-serif;
 	--mat-icon-button-touch-target-display: none;
+	--mat-button-filled-container-color: var(--primary);
+	--mat-button-outlined-label-text-color: #333;
+
+	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", sans-serif;
 
 	--mat-fab-container-color: var(--primary);
 	--mat-fab-small-container-color: var(--primary);
