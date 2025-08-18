@@ -599,12 +599,12 @@ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
 
 .mat-mdc-tooltip {
   @extend .app-tooltip;
-}
 
-.mat-mdc-tooltip-surface {
-  max-width: 1000px;
-  max-height: calc(100vh - 50px);
-  height: auto;
+  .mat-mdc-tooltip-surface {
+    max-width: 1000px !important;
+    max-height: calc(100vh - 50px);
+    height: auto;
+  }
 }
 
 .tree-skeleton,
