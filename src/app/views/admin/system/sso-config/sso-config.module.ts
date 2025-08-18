@@ -12,8 +12,8 @@ import { SSOConfigPage } from './sso-config.page';
 @NgModule({
   imports: [
     CommonModule,
-    ReactiveFormsModule,
     FormsModule,
+    ReactiveFormsModule,
     IonicModule,
     MatButtonModule,
     MatDatepickerModule,

@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { SSOConfigPage } from './sso-config.page';
 
 describe('SSOConfigPage', () => {
@@ -9,7 +8,7 @@ describe('SSOConfigPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SSOConfigPage ],
+      declarations: [SSOConfigPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
