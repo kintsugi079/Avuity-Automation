@@ -9,8 +9,10 @@ import { MatSingleSelectComponent } from '../../../views/shared/fields/material/
 import { SelectDestinationComponent } from './select-destination/select-destination.component';
 import { WayfinderRoutePageRoutingModule } from './wayfinder-route-routing.module';
 import { WayfinderRoutePage } from './wayfinder-route.page';
+import { WayFinderRouteBll } from './wayfinder-route.bll';
 
 @NgModule({
+  providers: [WayFinderRouteBll],
   imports: [
     CommonModule,
     FormsModule,

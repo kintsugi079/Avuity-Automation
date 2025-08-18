@@ -16,8 +16,7 @@ import 'ol/ol.css';
   standalone: false,
   selector: 'app-wayfinder-route',
   templateUrl: './wayfinder-route.page.html',
-  styleUrls: ['./wayfinder-route.page.scss'],
-  providers: [WayFinderRouteBll]
+  styleUrls: ['./wayfinder-route.page.scss']
 })
 export class WayfinderRoutePage {
 

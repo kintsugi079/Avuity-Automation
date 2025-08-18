@@ -26,10 +26,10 @@ const MARKER_FEATURE = new Style({
   })
 });
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class WayFinderRouteBll {
 
-  isMobileDevice:boolean
+  isMobileDevice: boolean
 
   constructor(
     private api: ApiService,
@@ -1071,7 +1071,7 @@ export class WayFinderRouteBll {
       this.redrawOriginalLayers();
       if (this.destinationAreaId) {
         this.drawShortestRoute({ data: { areaId: this.destinationAreaId, areaName: this.destinationAreaName, floorId: this.floorId } })
-      } else{
+      } else {
         this.getEntryPoint(this.entryId)
       }
     }

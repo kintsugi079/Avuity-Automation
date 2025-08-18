@@ -33,18 +33,17 @@ export class SelectDestinationComponent implements OnInit {
   searchText
   form!: FormGroup;
 
-
-
   constructor(
-    public bll: WayFinderRouteBll,
     private modalController: ModalController,
-    private device: DeviceService,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    public bll: WayFinderRouteBll,
+    private device: DeviceService
   ) {
     this.isMobileDevice = this.device.isMobile()
     this.createForm()
   }
-  createForm() {
+
+  private createForm(): void {
     this.form = this.formBuilder.group({
       searchText: ['']
     });
