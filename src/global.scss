@@ -48,8 +48,23 @@ body {
   }
 }
 
+/* width */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: rgb(166, 166, 166);
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: lightgrey;
+}
+
 .scrollbar::-webkit-scrollbar {
-  width: 20px;
+  width: 16px;
 }
 
 .scrollbar::-webkit-scrollbar-track {
@@ -371,21 +386,6 @@ button.cal-booked-highlight {
     border: var(--primary) 1px solid !important;
     border-radius: 100% !important;
   }
-}
-
-/* width */
-::-webkit-scrollbar {
-  width: 3px;
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: rgb(166, 166, 166);
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: lightgrey;
 }
 
 .cal-blocked-dates-highlight {
