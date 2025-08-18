@@ -890,6 +890,10 @@ ion-popover {
   opacity: 0.8;
 }
 
+.mat-sort-header-container {
+  border: none !important;
+}
+
 .arrow-wrapper {
   transform: translateY(0%) !important;
   height: 16px !important;
