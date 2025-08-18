@@ -6,10 +6,8 @@ import { BaseBll } from '../../../../commons/base.bll';
 import { BookingReminder, Location } from './booking-reminder-email-config.model';
 import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
 
-
 @Injectable()
 export class BookingReminderEmailConfigBll extends BaseBll {
-
 
   itemsArray: BookingReminder[] = [];
 

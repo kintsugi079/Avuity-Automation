@@ -15,116 +15,122 @@
 <ion-content>
   <div class="w-full h-full flex flex-col overflow-scroll bg-[#ECECFB]">
     <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
-        <div class="flex h-9 space-x-2 my-1 w-full justify-end">
-          <button matButton="filled" autofocus color="primary" (click)="createEditItem()">
-            <span>Create Booking Reminder Email</span>
-          </button>
-        </div>
+      <div class="flex h-9 space-x-2 my-1 w-full justify-end">
+        <button matButton="filled" autofocus color="primary" (click)="createEditItem()">
+          <span>Create Booking Reminder Email</span>
+        </button>
+      </div>
 
-        <section class="mt-6">
-          
-          <table class="w-full" mat-table matSort [dataSource]="dataSource" multiTemplateDataRows (matSortChange)="onSortChange($event)">
+      <section class="mt-6">
 
-            <ng-container matColumnDef="header-id">
-              <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
-              </th>
-            </ng-container>
+        <table class="w-full" mat-table matSort [dataSource]="dataSource" multiTemplateDataRows
+          (matSortChange)="onSortChange($event)">
 
-            <ng-container matColumnDef="header-location">
-              <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              </th>
-            </ng-container>
+          <ng-container matColumnDef="header-id">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
 
-            <ng-container matColumnDef="header-language">
-              <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              </th>
-            </ng-container>
+          <ng-container matColumnDef="header-location">
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            </th>
+          </ng-container>
 
-            <ng-container matColumnDef="search-location">
-              <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
-                <input type="search"  class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
-                  [(ngModel)]="search.location" (input)="onSearch()">
-              </th>
-            </ng-container>
+          <ng-container matColumnDef="header-language">
+            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            </th>
+          </ng-container>
 
-            <ng-container matColumnDef="search-language">
-              <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
-                <input type="search" class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
-                  [(ngModel)]="search.language" (input)="onSearch()">
-              </th>
-            </ng-container>
+          <ng-container matColumnDef="search-location">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
+              <input type="search"
+                class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
+                [(ngModel)]="search.location" (input)="onSearch()">
+            </th>
+          </ng-container>
 
-            <ng-container matColumnDef="id" sticky>
-              <th mat-header-cell *matHeaderCellDef> # </th>
-              <td mat-cell *matCellDef="let element; let i = dataIndex">
-                {{ paginator.pageIndex*paginator.pageSize + (i + 1) }} </td>
-            </ng-container>
+          <ng-container matColumnDef="search-language">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
+              <input type="search"
+                class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
+                [(ngModel)]="search.language" (input)="onSearch()">
+            </th>
+          </ng-container>
 
-            <ng-container matColumnDef="location">
-              <th mat-header-cell mat-sort-header *matHeaderCellDef>
-                <span class="cursor-pointer hover:text-primary">
-                  Location
-                </span>
-              </th>
-              <td mat-cell *matCellDef="let item">
-                {{item.locationName}}
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="id" sticky>
+            <th mat-header-cell *matHeaderCellDef> # </th>
+            <td mat-cell *matCellDef="let element; let i = dataIndex">
+              {{ paginator.pageIndex*paginator.pageSize + (i + 1) }} </td>
+          </ng-container>
 
-            <ng-container matColumnDef="language">
-              <th mat-header-cell mat-sort-header *matHeaderCellDef>
-                <span class="cursor-pointer hover:text-primary">
-                  Language
-                </span>
-              </th>
-              <td mat-cell *matCellDef="let item">
-                {{item.language}}
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="location">
+            <th mat-header-cell mat-sort-header *matHeaderCellDef>
+              <span class="cursor-pointer hover:text-primary">
+                Location
+              </span>
+            </th>
+            <td mat-cell *matCellDef="let item">
+              {{item.locationName}}
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="notifyTime">
-              <th mat-header-cell *matHeaderCellDef>
-                <span>
-                  Notification Time
-                </span>
-              </th>
-              <td mat-cell *matCellDef="let item">
-                {{item.notifyTime}}
-              </td>
-            </ng-container>
+          <ng-container matColumnDef="language">
+            <th mat-header-cell mat-sort-header *matHeaderCellDef>
+              <span class="cursor-pointer hover:text-primary">
+                Language
+              </span>
+            </th>
+            <td mat-cell *matCellDef="let item">
+              {{item.language}}
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="actions" stickyEnd>
-              <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
-              <td class="items-center justify-center" mat-cell *matCellDef="let element;">
-              
-                <button matIconButton color="primary" class="small-icon-button" (click)="createEditItem(element)">
-                  <mat-icon>edit</mat-icon>
-                </button>
-                <button id="delete-{{element.id}}" matIconButton color="warn" class="small-icon-button"
+          <ng-container matColumnDef="notifyTime">
+            <th mat-header-cell *matHeaderCellDef>
+              <span>
+                Notification Time
+              </span>
+            </th>
+            <td mat-cell *matCellDef="let item">
+              {{item.notifyTime}}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+            <td class="items-center justify-center" mat-cell *matCellDef="let element;">
+
+              <button matIconButton color="primary" class="small-icon-button" (click)="createEditItem(element)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button id="delete-{{element.id}}" matIconButton color="warn" class="small-icon-button"
                 (click)="deleteItem(element)">
-                  <mat-icon>delete</mat-icon>
-                </button>
-              </td>
-            </ng-container>
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-            <ng-container matColumnDef="noRecords">
-              <td mat-footer-cell *matFooterCellDef>
-                No results found
-              </td>
-            </ng-container>
-  
-            <tr mat-header-row *matHeaderRowDef="['id', 'location', 'language', 'notifyTime', 'actions']; sticky: true"></tr>
-            <tr mat-header-row *matHeaderRowDef="['header-id', 'search-location', 'search-language', 'header-location', 'header-language']; sticky: true" class="second-row"></tr>
-            <tr mat-row *matRowDef="let element; columns: ['id', 'location', 'language', 'notifyTime', 'actions'];"
-              [class.example-element-row]="element.children?.length" [class.example-expanded-row]="element?.expanded"
-              >
-            </tr>
-  
-            <tr mat-footer-row *matFooterRowDef="!filterData?.length ? ['noRecords'] : []" colspan="2" [ngClass]="(!filterData?.length && !isLoading) ? '' : 'hidden'"></tr>
-          </table>
-          <mat-paginator #paginator [pageSizeOptions]="[10,20,50,100]" showFirstLastButtons></mat-paginator>
-        </section>
+          <ng-container matColumnDef="noRecords">
+            <td mat-footer-cell *matFooterCellDef>
+              No results found
+            </td>
+          </ng-container>
 
-    </div>    
+          <tr mat-header-row *matHeaderRowDef="['id', 'location', 'language', 'notifyTime', 'actions']; sticky: true">
+          </tr>
+          <tr mat-header-row
+            *matHeaderRowDef="['header-id', 'search-location', 'search-language', 'header-location', 'header-language']; sticky: true"
+            class="second-row"></tr>
+          <tr mat-row *matRowDef="let element; columns: ['id', 'location', 'language', 'notifyTime', 'actions'];"
+            [class.example-element-row]="element.children?.length" [class.example-expanded-row]="element?.expanded">
+          </tr>
+
+          <tr mat-footer-row *matFooterRowDef="!filterData?.length ? ['noRecords'] : []" colspan="2"
+            [ngClass]="(!filterData?.length && !isLoading) ? '' : 'hidden'"></tr>
+        </table>
+        <mat-paginator #paginator [pageSizeOptions]="[10,20,50,100]" showFirstLastButtons></mat-paginator>
+      </section>
+
+    </div>
   </div>
 </ion-content>
