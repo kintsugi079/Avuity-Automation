@@ -20,7 +20,7 @@ export class DualListboxComponent implements OnInit {
   @Input() availableAreas: AreaItem[] = [];
   @Input() assignedAreas: AreaItem[] = [];
   @Input() isLoading: boolean = false;
-  @Output() areasChanged = new EventEmitter<{assigned: AreaItem[], available: AreaItem[]}>();
+  @Output() areasChanged = new EventEmitter<{ assigned: AreaItem[], available: AreaItem[] }>();
 
   // Available areas (left side)
   availableDataSource: MatTableDataSource<AreaItem>;
@@ -96,8 +96,8 @@ export class DualListboxComponent implements OnInit {
   }
 
   isAvailableAllSelected(): boolean {
-    return this.availableDataSource.data.length > 0 && 
-           this.availableSelectedItems.length === this.availableDataSource.data.length;
+    return this.availableDataSource.data.length > 0 &&
+      this.availableSelectedItems.length === this.availableDataSource.data.length;
   }
 
   // Assigned areas methods
@@ -131,8 +131,8 @@ export class DualListboxComponent implements OnInit {
   }
 
   isAssignedAllSelected(): boolean {
-    return this.assignedDataSource.data.length > 0 && 
-           this.assignedSelectedItems.length === this.assignedDataSource.data.length;
+    return this.assignedDataSource.data.length > 0 &&
+      this.assignedSelectedItems.length === this.assignedDataSource.data.length;
   }
 
   // Move items between lists
@@ -140,7 +140,7 @@ export class DualListboxComponent implements OnInit {
     if (this.availableSelectedItems.length === 0) return;
 
     const newAssigned = [...this.assignedAreas, ...this.availableSelectedItems];
-    const newAvailable = this.availableAreas.filter(area => 
+    const newAvailable = this.availableAreas.filter(area =>
       !this.availableSelectedItems.some(selected => selected.AreaId === area.AreaId)
     );
 
@@ -157,7 +157,7 @@ export class DualListboxComponent implements OnInit {
     if (this.assignedSelectedItems.length === 0) return;
 
     const newAvailable = [...this.availableAreas, ...this.assignedSelectedItems];
-    const newAssigned = this.assignedAreas.filter(area => 
+    const newAssigned = this.assignedAreas.filter(area =>
       !this.assignedSelectedItems.some(selected => selected.AreaId === area.AreaId)
     );
 

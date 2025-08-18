@@ -1,8 +1,9 @@
 <h1 mat-dialog-title *ngIf="type == 'create'">Create Floor</h1>
 <h1 mat-dialog-title *ngIf="type == 'edit'">Update Floor: {{floorData.floorName}}</h1>
+
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
 <mat-dialog-content>
-  <!-- <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;" ></mat-spinner> -->
   <form [hidden]="isLoading" [formGroup]="floorForm" class="flex flex-col w-full space-y-2">
     <div class="pt-2">
       <p class="text-gray-800 font-medium text-sm py-1">Building ID</p>
@@ -73,8 +74,9 @@
     </div>
   </form>
 </mat-dialog-content>
+
 <mat-dialog-actions align="end">
-  <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
+  <button [disabled]="isLoading" matButton="outlined" cdkFocusInitial color="basic" (click)="onCancel()">
     Cancel
   </button>
   <button [disabled]="isLoading" matButton="filled" color="primary" [disabled]="floorForm.invalid"

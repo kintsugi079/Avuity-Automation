@@ -248,8 +248,8 @@ table {
   text-align: center;
 }
 
-.mat-mdc-checkbox{
-    margin-right: 10px;
+.mat-mdc-checkbox {
+  margin-right: 10px;
 }
 
 // Responsive design
@@ -337,7 +337,9 @@ table {
   width: 100%;
 }
 
-.control-buttons-top, .button-group-horizontal, .button-divider-vertical {
+.control-buttons-top,
+.button-group-horizontal,
+.button-divider-vertical {
   display: none !important;
 }
 
@@ -364,4 +366,4 @@ table {
   gap: 16px; /* space between buttons */
   justify-content: center;
   margin-bottom: 16px;
-} 
+}
