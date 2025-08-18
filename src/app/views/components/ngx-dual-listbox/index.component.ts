@@ -155,7 +155,7 @@ export class NgxDualListboxComponent implements OnInit {
   availableItems: ListSelection;
   selectedItems: ListSelection;
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.availableItems = new ListSelectionImpl(
       difference(this.items, this._selectedItems, this.key)
     );

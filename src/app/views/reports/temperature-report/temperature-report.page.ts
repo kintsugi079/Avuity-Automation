@@ -100,7 +100,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     this.isMobileDevice = this.device.isMobile();
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.subscribeData();
     this.start = this._moment(new Date()).format('YYYY-MM-DDTHH:mm:ss');
     this.end = this._moment(new Date()).add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');

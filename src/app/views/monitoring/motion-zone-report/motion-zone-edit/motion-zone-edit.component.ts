@@ -32,7 +32,7 @@ export class MotionZoneEditComponent implements OnInit {
 
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.isLoading.next(false);
   }
 

@@ -30,7 +30,7 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
     this.createForm();
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.addSubscription(this.data.bll.isLoading$.subscribe(res => this.isLoading = res));
 
     if (this.data.item?.NetworkId) {

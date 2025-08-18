@@ -51,7 +51,7 @@ export class DualListboxComponent implements OnInit {
     return this.assignedSelectedItems.length;
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.updateDataSources();
   }
 

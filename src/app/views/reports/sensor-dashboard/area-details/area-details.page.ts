@@ -60,7 +60,7 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
     this.isMobileDevice = this.device.isMobile();
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.isLoading = true
 
     await this.storage.getUser().then(async (res) => {

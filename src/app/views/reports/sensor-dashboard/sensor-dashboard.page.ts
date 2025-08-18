@@ -67,7 +67,7 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
     });
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.mapOptions = {
       styles: [
         {

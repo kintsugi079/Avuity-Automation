@@ -34,7 +34,7 @@ export class ViewNeighborhoodComponent extends BasePage implements OnInit {
     this.dialogRef.disableClose = true;
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.neighborhood$.subscribe(res => {
       if (res) {

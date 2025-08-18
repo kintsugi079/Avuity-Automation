@@ -36,11 +36,10 @@ export class ClientDashboardPage extends BaseReport implements OnInit, OnDestroy
     });
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     await this.bll.getSensorStatus();
   }
   
-
   merge(a, b, i=0) {
     return a.slice(0, i).concat(b, a.slice(i));
   }

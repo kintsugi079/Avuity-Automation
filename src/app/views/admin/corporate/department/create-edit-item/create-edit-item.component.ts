@@ -27,7 +27,7 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
     this.createForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.populateDivisions();
     if (this.data?.DepartmentId) {
       this.form.patchValue(this.data);

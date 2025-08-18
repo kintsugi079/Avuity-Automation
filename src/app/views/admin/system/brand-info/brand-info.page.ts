@@ -45,7 +45,7 @@ export class BrandInfoPage extends BasePage implements OnInit {
     this.createForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.addSubscription(this.bll.busy$.subscribe(x => this.busy = x));
     this.addSubscription(this.bll.brandInfo$.subscribe(x => {

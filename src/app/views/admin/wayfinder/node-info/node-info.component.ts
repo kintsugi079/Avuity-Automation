@@ -18,7 +18,7 @@ export class NodeInfoComponent implements OnInit {
     private popoverController: PopoverController
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     //Capitalize first letter
     this.type = this.type?.charAt(0).toUpperCase() + this.type?.slice(1);
     

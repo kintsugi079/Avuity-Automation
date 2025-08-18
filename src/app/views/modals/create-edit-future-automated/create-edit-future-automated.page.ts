@@ -64,7 +64,7 @@ export class CreateEditFAPage implements OnInit {
     private toast: ToastService
   ) { }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.locationList = this.usageBooking.locationList;
     if (this.actionType === 'Create') {
       this.selectedLocation = null;

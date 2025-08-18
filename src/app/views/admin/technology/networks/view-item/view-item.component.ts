@@ -39,7 +39,7 @@ export class ViewItemComponent extends BasePage implements OnInit {
     super();
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.loadNetwork();
   }

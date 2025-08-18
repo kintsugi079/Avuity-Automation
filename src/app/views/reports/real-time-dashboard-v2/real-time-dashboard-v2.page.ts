@@ -27,7 +27,7 @@ export class RealTimeDashboardV2Page extends BaseReport implements OnInit {
     super(bll);
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.bll.getWorkstationTypes().then((wkstnNames: any) => {
 
       this.bll.wkstnNames = wkstnNames;

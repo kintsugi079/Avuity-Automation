@@ -17,7 +17,7 @@ export class AreaDetailsComponent implements OnInit {
     // noop
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     await this.storage.getUser().then(async (res) => {
       if (res) {
         this.tempInF = res.unitOfTempInF == 1;

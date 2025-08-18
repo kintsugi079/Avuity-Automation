@@ -41,7 +41,7 @@ export class EditGroupPage implements OnInit {
     this.createForm()
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.isLoading$ = this.bll.isLoading$;
     this.peopleList$ = this.bll.peopleList$;
     this.isSearching$ = this.bll.isSearching$;

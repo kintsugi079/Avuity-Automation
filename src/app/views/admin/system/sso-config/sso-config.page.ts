@@ -38,7 +38,7 @@ export class SSOConfigPage extends BasePage implements OnInit {
     this.createConfigForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => {
       this.isLoading = x;
       this.updateForm();

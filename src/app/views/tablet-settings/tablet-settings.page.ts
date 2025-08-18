@@ -43,7 +43,7 @@ export class TabletSettingsPage extends BasePage implements OnInit {
     super(bll);
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.addSubscription(this.route.queryParams.subscribe(async params => {
       const areaIds = params.areas;

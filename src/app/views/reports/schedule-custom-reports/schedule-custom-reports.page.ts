@@ -42,7 +42,7 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
     super(bll)
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.reports$.subscribe(res => {
       this.reportsData = res;

@@ -26,7 +26,7 @@ export class SensorStatusPage extends BaseReport implements OnInit {
     super(bll);
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     await this.bll.getSensorStatus();
   }
 

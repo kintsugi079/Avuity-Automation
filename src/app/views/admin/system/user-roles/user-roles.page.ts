@@ -124,7 +124,7 @@ export class UserRolesPage extends BasePage implements OnInit {
     super(bll);
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.subscribeData();
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 

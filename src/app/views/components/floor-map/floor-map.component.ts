@@ -42,7 +42,7 @@ export class FloorMapComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   
 
-  ngOnInit() {
+  ngOnInit(): void {
 
   }
 

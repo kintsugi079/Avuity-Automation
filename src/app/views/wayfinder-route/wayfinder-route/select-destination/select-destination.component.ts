@@ -50,7 +50,7 @@ export class SelectDestinationComponent implements OnInit {
     });
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.areas$ = this.bll.allAreas$
     this.isLoading$ = this.bll.isLoading$
     this.isAreaLoading$ = this.bll.isAreaLoading$

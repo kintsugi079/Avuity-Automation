@@ -56,7 +56,7 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
     this.isMobileDevice = this.device.isMobile();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.getAreaUsageData();
   }
 

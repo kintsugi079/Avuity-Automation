@@ -76,7 +76,7 @@ export class NetworkPage extends BasePage implements OnInit {
     super(bll);
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.addSubscription(this.bll.networks$
       .subscribe((result: NetworksResponse) => {
