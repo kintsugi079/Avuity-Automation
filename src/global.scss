@@ -707,6 +707,10 @@ mat-error {
   font-size: 12px;
 }
 
+mat-error {
+  color: var(--error);
+}
+
 .field-hint {
   color: var(--ion-color-warning);
 }
@@ -743,6 +747,10 @@ mat-error {
   .cancel-button:hover {
     opacity: 0.8;
   }
+}
+
+div.color-picker.open {
+  visibility: visible !important;
 }
 
 .export-columns {

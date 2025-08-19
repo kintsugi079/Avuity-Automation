@@ -96,7 +96,9 @@ export class BrandInfoPage extends BasePage implements OnInit {
     const data = this.form.getRawValue();
     data.files = this.files;
     data.clientId = this.brandInfo.ClientId;
-    this.bll.saveBrandInfo(data);
+    this.bll.saveBrandInfo(data, () => {
+      this.form.reset(data, { emitEvent: false });
+    });
   }
 
 }
