@@ -1,9 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { HTTP_INTERCEPTORS, HttpClient, HttpClientModule } from '@angular/common/http';
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
-import { MatIconModule } from '@angular/material/icon';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouteReuseStrategy } from '@angular/router';
@@ -24,10 +22,6 @@ import { AppSettings } from './services/app-settings/app-settings';
 import { TranslateHttpLoader } from './services/i18n/http.loader';
 import { AlertModule } from './views/modals/alert/alert.module';
 
-function initConfig(config: AppSettings): () => Promise<any> {
-  return () => config.load(env);
-}
-
 @NgModule({
   declarations: [
     AppComponent
@@ -36,14 +30,7 @@ function initConfig(config: AppSettings): () => Promise<any> {
     CommonModule,
     BrowserModule,
     BrowserAnimationsModule,
-    HttpClientModule,
-
-    // Material Module
     MatExpansionModule,
-    MatIconModule,
-    MatSnackBarModule,
-    // Material Module
-
     IonicModule.forRoot({
       mode: 'ios'
     }),
@@ -60,18 +47,11 @@ function initConfig(config: AppSettings): () => Promise<any> {
     AppRoutingModule
   ],
   providers: [
-    {
-      provide: APP_INITIALIZER,
-      useFactory: initConfig,
-      deps: [AppSettings],
-      multi: true
-    },
-    Camera,
-    File,
-    {
-      provide: RouteReuseStrategy,
-      useClass: IonicRouteStrategy
-    },
+    provideHttpClient(withInterceptorsFromDi()),
+    provideAppInitializer(() => {
+      const config = inject(AppSettings);
+      return config.load(env);
+    }),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpRequestInterceptor,
@@ -82,6 +62,12 @@ function initConfig(config: AppSettings): () => Promise<any> {
       useClass: ErrorInterceptor,
       multi: true
     },
+    {
+      provide: RouteReuseStrategy,
+      useClass: IonicRouteStrategy
+    },
+    File,
+    Camera,
     InAppBrowser,
     DomSanitizerPipe
   ],
