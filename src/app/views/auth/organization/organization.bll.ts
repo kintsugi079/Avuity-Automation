@@ -274,7 +274,10 @@ export class OrganizationBll extends BaseBll {
             const item = res.items[0];
 
             const primaryColor = item.color;
-            this.storage.setTheme(primaryColor);
+            if (primaryColor) {
+              this.storage.setTheme(primaryColor);
+              this.theme.setTheme(primaryColor);
+            }
             this.storage.setSupportLink(item.supportConfigLink);
             this.storage.setSupportEmail(item.supportConfigEmail);
             const logo = item.mainLogo ?
@@ -282,9 +285,7 @@ export class OrganizationBll extends BaseBll {
               '../assets/logos/avuity-logo2.png';
             this.logoSubject.next(logo);
             this.storage.setLogo(logo);
-            if (primaryColor) {
-              this.theme.setTheme(primaryColor);
-            }
+
             this.i18n.storeLanguages(res.languages);
             if (this.isMobileDevice) {
               this.checkForSelectedLanguage();

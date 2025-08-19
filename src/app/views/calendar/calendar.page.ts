@@ -110,12 +110,7 @@ export class CalendarPage extends BasePage {
   }
 
   async initCalendarPage() {
-    let colorDark = '#656565';
-    await this.bll.storage.getTheme().then((res) => {
-      if (res) {
-        colorDark = res;
-      }
-    });
+    const colorDark = (await this.bll.storage.getTheme()) || '#656565';
     const lighterColor = this.lightenHexColor(colorDark, 70);
     document.documentElement.style.setProperty('--event-branding-lighter', lighterColor);
     await this.bll.loadBuildingData();

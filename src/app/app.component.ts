@@ -1,9 +1,9 @@
-import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, Injector, NgZone, OnInit } from '@angular/core';
-import { fromEvent } from 'rxjs';
+import { AfterViewInit, Component, Injector, NgZone, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { NavController, PopoverController } from '@ionic/angular';
+import { fromEvent } from 'rxjs';
 import { environment as env } from '../environments/environment';
 import { Destroyer } from './commons/destroyer';
 import { Language } from './commons/i18n.model';
@@ -98,16 +98,15 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
     this.i18n.setDefaultLang('en-US');
 
+    const theme = await this.storage.getTheme();
+    this.theme.setTheme(theme);
+
     await this.initialize();
 
     const isMobile = this.isMobile;
     if (isMobile) {
       this.checkForSelectedLanguage();
     }
-
-    this.storage.getTheme().then((color: string) => {
-      this.theme.setTheme(color || '#FF9A00');
-    });
 
     this.storage.getLogo().then((x: string) => {
       this.logo = x;

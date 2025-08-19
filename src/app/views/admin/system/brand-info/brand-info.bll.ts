@@ -66,8 +66,8 @@ export class BrandInfoBll extends BaseBll {
           this.brandInfoSubject.next(item);
 
           const primaryColor = item.color;
-          this.storage.setTheme(primaryColor);
           if (primaryColor) {
+            this.storage.setTheme(primaryColor);
             this.theme.setTheme(primaryColor);
           }
           this.storage.setSupportLink(item.supportConfigLink);

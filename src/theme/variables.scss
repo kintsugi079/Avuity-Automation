@@ -5,9 +5,10 @@
 @use "@angular/material" as mat;
 
 body {
-	font-family: Roboto, "Helvetica Neue", sans-serif;
 	margin: 0;
 	height: 100%;
+	font-family: Roboto, "Helvetica Neue", sans-serif;
+	color-scheme: light;
 
 	@include mat.theme(
 		(
@@ -30,10 +31,6 @@ body {
 	--primary-background-light: #f6f4f3;
 
 	--error: #eb445a;
-
-	--mat-color-primary: #3f51b5; // Indigo fallback
-	--mat-color-accent: #e91e63; // Pink fallback
-	--mat-color-warn: #f44336; // Red fallback
 
 	--ion-color-primary: var(--primary);
 	--ion-color-primary-rgb: 255, 154, 0;
@@ -100,9 +97,6 @@ body {
 	--mat-sys-surface: #ffffff;
 	--mat-sys-primary: var(--primary);
 
-	--map-tooltip-panel-top: 0;
-	--map-tooltip-panel-left: 0;
-
 	--mat-dialog-container-shape: 5px;
 
 	--mat-divider-color: rgba(0, 0, 0, 0.12);
@@ -149,8 +143,9 @@ body {
 
 	--mat-menu-container-color: #ffffff;
 	--mat-menu-item-icon-color: var(--primary);
-	//--mat-menu-item-hover-state-layer-color: #ffffff;
 
+	--map-tooltip-panel-top: 0;
+	--map-tooltip-panel-left: 0;
 	--mat-tooltip-container-color: #f6f6f6;
 	--mat-tooltip-supporting-text-color: black;
 	--mat-tooltip-supporting-text-font: Roboto, "Helvetica Neue", sans-serif;
