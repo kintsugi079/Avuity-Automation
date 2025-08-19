@@ -473,6 +473,20 @@ button.cal-booked-highlight {
   border: none !important;
 }
 
+.mat-primary mat-icon,
+mat-icon.mat-primary {
+  --mat-icon-color: var(--primary);
+}
+
+.mat-warn mat-icon,
+mat-icon.mat-warn {
+  --mat-icon-color: var(--error);
+}
+
+.mat-mdc-button-disabled .mat-icon {
+  --mat-icon-color: initial;
+}
+
 .mat-mdc-button-base {
   border: none;
 }
@@ -501,13 +515,34 @@ button.cal-booked-highlight {
   color: white !important;
 }
 
+.mat-mdc-unelevated-button:not(:disabled).mat-primary {
+  --mat-button-filled-container-color: var(--primary);
+}
+
+.mat-mdc-unelevated-button:not(:disabled).mat-warn {
+  --mat-button-filled-container-color: var(--error);
+}
+
 .mat-mdc-chip.mat-standard-chip.mat-mdc-chip-selected.mat-primary {
   background-color: var(--primary) !important;
   color: white !important;
 }
 
+.mat-mdc-chip-edit .mat-icon,
+.mat-mdc-chip-remove .mat-icon {
+  --mat-icon-color: #ffffff;
+}
+
+.mat-mdc-chip-remove {
+  border-width: 0px !important;
+}
+
 .mat-mdc-row:last-child {
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  background-color: #6362622b !important;
 }
 
 ion-toggle {
@@ -909,10 +944,6 @@ svg.checkbox-icon {
   padding: 3px !important;
 }
 
-.mat-mdc-chip-remove {
-  border-width: 0px !important;
-}
-
 .date-input {
   border-width: 0;
 }
@@ -952,21 +983,6 @@ ion-select::part(placeholder) {
   margin: -5px 0px 0px;
   flex-grow: 1;
   width: 100%;
-}
-
-.mat-mdc-chip-edit .mat-icon,
-.mat-mdc-chip-remove .mat-icon {
-  --mat-icon-color: #ffffff;
-}
-
-.mat-primary mat-icon,
-mat-icon.mat-primary {
-  --mat-icon-color: var(--primary);
-}
-
-.mat-warn mat-icon,
-mat-icon.mat-warn {
-  --mat-icon-color: var(--error);
 }
 
 .searchbar-input.sc-ion-searchbar-md {
