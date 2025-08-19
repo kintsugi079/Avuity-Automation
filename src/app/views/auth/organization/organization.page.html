@@ -57,16 +57,17 @@
         </div>
 
         <div class="mt-6 flex items-center justify-center" *ngIf="(bll.isIntune$ | async)">
-          <button (click)="onMsalLogin()" href="" class="w-full inline-flex items-center justify-center py-2 px-4 border gap-3 border-primary rounded-md shadow-sm bg-white text-lg font-medium text-gray-500 hover:bg-primary-background-light">
-            <img *ngIf="(bll.isOffice365$ | async)" class="h-8" src="/assets/logos/office.svg"/>
-            <img *ngIf="(bll.isGoogle$ | async)" class="h-8" src="/assets/logos/google.svg"/> 
+          <button (click)="onMsalLogin()" href=""
+            class="w-full inline-flex items-center justify-center py-2 px-4 border gap-3 border-primary rounded-md shadow-sm bg-white text-lg font-medium text-gray-500 hover:bg-primary-background-light">
+            <img *ngIf="(bll.isOffice365$ | async)" class="h-8" src="/assets/logos/office.svg" />
+            <img *ngIf="(bll.isGoogle$ | async)" class="h-8" src="/assets/logos/google.svg" />
 
             <!-- <label class="text-gray-500">{{'Auth.buttons.login'|translate}}</label> -->
             <label class="text-gray-500 font-semibold">MSAL Log In</label>
 
           </button>
         </div>
-        
+
       </div>
 
       <div>
@@ -92,7 +93,9 @@
       <div class="h-14 w-auto flex items-center mt-4 justify-center">
         <img [src]="logo" alt="Avuity" class="object-cover h-14 w-auto" />
       </div>
-      <h2 class="mt-12 text-3xl font-bold text-black "><strong>Sign in to your account</strong></h2>
+      <h2 class="mt-12 text-3xl font-normal text-black">
+        <strong>Sign in to your account</strong>
+      </h2>
       <div *ngIf="internal" class="mt-10 flex flex-col h-[70%]">
         <div class="space-y-12">
           <div class="mt-6 flex items-center justify-center"

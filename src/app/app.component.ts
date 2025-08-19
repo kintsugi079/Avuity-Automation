@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { NavController, PopoverController } from '@ionic/angular';
-import { fromEvent } from 'rxjs';
 import { environment as env } from '../environments/environment';
 import { Destroyer } from './commons/destroyer';
 import { Language } from './commons/i18n.model';
@@ -19,7 +18,6 @@ import { ThemeService } from './services/theme/theme.service';
 import { RemoteConfigProvider } from './services/version-control/version-control.service';
 import { getAbsoluteUrl, getOrganization, mailto } from './utils/utils';
 import { Alert } from './views/modals/alert/alert.page';
-
 
 @Component({
   standalone: false,
@@ -41,8 +39,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
   picture: string;
 
   logo: string;
-
-  windowWidth: number = window.innerWidth;
 
   private _alert: AlertService;
   private get alert(): AlertService {
@@ -87,8 +83,8 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     private device: DeviceService,
     private session: SessionService,
     private storage: StorageService,
-    private popoverController: PopoverController,
-    private remoteConfig: RemoteConfigProvider
+    private remoteConfig: RemoteConfigProvider,
+    private popoverController: PopoverController
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -119,9 +115,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
       setStatusBarStyleLight();
       await this.remoteConfig.init();
     }
-
-    // Add resize listener for menu state management
-    this.addResizeListener();
   }
 
   ngAfterViewInit(): void {
@@ -245,22 +238,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
       arrow: false
     });
     await popover.present();
-  }
-
-  private addResizeListener(): void {
-    this.addSubscription(fromEvent(window, 'resize').subscribe((event: any) => {
-      this.windowWidth = event.target.innerWidth;
-      this.updateMenuState();
-    }));
-    // Initialize menu state
-    this.updateMenuState();
-  }
-
-  private updateMenuState(): void {
-    if (!this.isMobileDevice) {
-      const enable = this.windowWidth >= 800;
-      this.menu.enable(enable);
-    }
   }
 
 }

@@ -65,22 +65,11 @@ export class MenuService extends Base {
     this.menu.enable(enable);
   }
 
-  isOpen(): Promise<boolean> {
-    return this.menu.isOpen();
-  }
-
   isEnabled(): Promise<boolean> {
     return this.menu.isEnabled();
   }
 
-  async collapseMenu() {
-    if (await this.isOpen()) {
-      await this.menu.close();
-    }
-  }
-
   changePage(url: string): void {
-    this.collapseMenu();
     if (url.startsWith('http')) {
       window.open(url, '_self');
     } else {

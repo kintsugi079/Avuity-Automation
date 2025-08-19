@@ -64,7 +64,9 @@
       <div class="h-14 w-auto flex items-center mt-4 justify-center">
         <img [src]="logo" alt="Avuity" class="object-cover h-14 w-auto" />
       </div>
-      <h2 class="mt-6 text-3xl font-bold text-black translate-y-12"><strong>Sign in to your account</strong></h2>
+      <h2 class="mt-6 text-3xl font-normal text-black translate-y-12">
+        <strong>Sign in to your account</strong>
+      </h2>
       <div class="space-y-8">
         <div class="space-y-10">
           <form [formGroup]="form" method="POST" class="space-y-6" (submit)="onLoginClicked()">

@@ -299,8 +299,6 @@ export class HomePage extends BasePage implements OnInit {
   private initHome(): void {
     this.bll.getUserName();
 
-    this.menu.collapseMenu();
-
     this.storage.getAccessRole().then(async (access) => {
       if (!access.BOOKING?.includes('generalBuidlingCheckIn')) {
         this.isGeneralAdmission = false
