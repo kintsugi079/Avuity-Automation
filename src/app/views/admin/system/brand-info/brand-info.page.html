@@ -8,8 +8,7 @@
 </ion-header>
 
 <ion-content>
-
-  <div class="w-full h-full flex flex-col bg-[#ececfb]">
+  <div class="w-full content flex flex-col bg-[#ececfb]">
     <form [formGroup]="form" class="bg-white m-4 p-4 rounded-md border-2 border-[#ededed]">
 
       <div class="flex flex-row mt-2 gap-x-12">
@@ -64,6 +63,9 @@
 </ion-content>
 
 <ion-footer class="flex justify-end py-3 px-4 gap-x-2">
+  <button [disabled]="!canReset" matButton="outlined" (click)="onReset()">
+    Reset
+  </button>
   <button [disabled]="!canSave" matButton="filled" color="primary" (click)="onSave()">
     Save
   </button>

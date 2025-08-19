@@ -1,3 +1,11 @@
+:host {
+    --content-height: calc(100vh - 48px - 64px);
+}
+
+.content {
+    min-height: var(--content-height);
+}
+
 .field {
     width: 80%;
     margin-top: 20px;
