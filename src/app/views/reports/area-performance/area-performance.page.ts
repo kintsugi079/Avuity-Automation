@@ -16,7 +16,7 @@ import { AreaPerformanceBll } from './area-performance.bll';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-area-performance',
   templateUrl: './area-performance.page.html',
   styleUrls: ['./area-performance.page.scss'],

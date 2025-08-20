@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
-import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { RealTimeDashboardPageRoutingModule } from './real-time-dashboard-routing.module';
 import { RealTimeDashboardPage } from './real-time-dashboard.page';
 
@@ -12,7 +12,7 @@ import { RealTimeDashboardPage } from './real-time-dashboard.page';
   imports: [
     CommonModule,
     IonicModule,
-    SingleSelectModule,
+    SingleSelectComponent,
     RealTimeDashboardPageRoutingModule
   ]
 })

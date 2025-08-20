@@ -16,7 +16,7 @@ export class DisableControlDirective implements AfterContentInit {
         const control = this.ngControl.control;
         if (control) {
             const action = this.disableControl ? 'disable' : 'enable';
-            this.ngControl.control[action]();
+            control[action]();
         }
     }
 

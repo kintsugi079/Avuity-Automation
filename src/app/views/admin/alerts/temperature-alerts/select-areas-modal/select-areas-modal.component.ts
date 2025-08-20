@@ -8,7 +8,6 @@ import { ApiService } from '../../../../../services/api/api.service';
 import { MapService } from '../../../../../services/map/map.service';
 import { ToastService } from '../../../../../services/toast/toast.service';
 import { Area, Layer, MapData, MapVM, ModalData } from '../temperature-alerts.model';
-import { CommonModule } from '@angular/common';
 
 const FLOOR_COLOR = 7;
 

@@ -5,7 +5,6 @@ import { BasePage } from '../../../../../commons/base.page';
 import { BookingReminderEmailConfigBll } from '../booking-reminder-email-config.bll';
 import { BookingReminder, Location } from '../booking-reminder-email-config.model';
 
-
 @Component({
   standalone: false,
   selector: 'app-create-edit-item',
@@ -16,19 +15,22 @@ import { BookingReminder, Location } from '../booking-reminder-email-config.mode
 export class CreateEditItemComponent extends BasePage implements OnInit {
 
   isLoading: boolean;
+
   locations: Location[];
+
   form: FormGroup;
 
   constructor(
     private dialogRef: MatDialogRef<CreateEditItemComponent>,
-    private formBuilder: FormBuilder,
+    @Inject(MAT_DIALOG_DATA) public data: BookingReminder,
     public bll: BookingReminderEmailConfigBll,
-    @Inject(MAT_DIALOG_DATA) public data: BookingReminder) {
-    super();
+    private formBuilder: FormBuilder
+  ) {
+    super(bll);
     this.createForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.locations$.subscribe(items => {
       this.locations = items;
@@ -41,7 +43,7 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
 
   }
 
-  createForm() {
+  private createForm(): void {
     this.form = this.formBuilder.group({
       id: [''],
       LocationId: ['', Validators.required],
@@ -51,11 +53,12 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
     });
   }
 
-  createUpdateItem() {
+  createUpdateItem(): void {
     this.bll.createUpdateItem(this.form.value, this.dialogRef);
   }
 
-  onCancel() {
-    this.dialogRef.close()
+  onCancel(): void {
+    this.dialogRef.close();
   }
+
 }

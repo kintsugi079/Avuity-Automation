@@ -6,10 +6,10 @@ import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MatMultiSelectGrpModule } from '../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
-import { MatSearchMultiSelectModule } from '../../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
+import { MatMultiSelectGrpComponent } from '../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
+import { MatSearchMultiSelectComponent } from '../../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { BookingRestrictionDialogComponent } from './booking-restriction-dialog/booking-restriction-dialog.component';
 import { BookingRestrictionsRoutingModule } from './booking-restrictions-routing.module';
 import { BookingRestrictionsPage } from './booking-restrictions.page';
@@ -31,10 +31,10 @@ import { ViewBookingRestrictionComponent } from './view-booking-restriction/view
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
     MaterialModule,
-    MatMultiSelectGrpModule,
-    MatSearchMultiSelectModule,
+    PagerComponent,
+    MatMultiSelectGrpComponent,
+    MatSearchMultiSelectComponent,
     WeekdaysComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,

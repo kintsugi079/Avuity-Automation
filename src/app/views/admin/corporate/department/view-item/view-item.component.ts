@@ -23,7 +23,7 @@ export class ViewItemComponent extends BasePage implements OnInit {
     super();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.populateDivisions();
   }
 

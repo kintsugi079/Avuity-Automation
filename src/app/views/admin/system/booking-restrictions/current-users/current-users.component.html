@@ -1,7 +1,7 @@
 <div class="flex space-x-2 items-center pb-4">
   <span>Current Users {{totalCount > 0 ? '(' + totalCount + ')' : '' }}</span>
   <span class="flex-grow"></span>
-  <button *ngIf="!readonly" [disabled]="!hasSelection" mat-flat-button color="warn" (click)="removeUsers()">
+  <button *ngIf="!readonly" [disabled]="!hasSelection" matButton="filled" color="warn" (click)="removeUsers()">
     Remove Users
   </button>
 </div>
@@ -81,7 +81,7 @@
 
     <ng-container matColumnDef="header-star" stickyEnd>
       <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-        <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+        <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
           (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
           <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
         </button>

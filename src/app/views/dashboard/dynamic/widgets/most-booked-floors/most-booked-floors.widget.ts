@@ -5,7 +5,7 @@ import { WidgetComponent } from '../widget.component';
 import { MostBookedFloorsBll } from './most-booked-floors.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'most-booked-floors-widget',
   templateUrl: './most-booked-floors.widget.html',
   providers: [ChartService, MostBookedFloorsBll],

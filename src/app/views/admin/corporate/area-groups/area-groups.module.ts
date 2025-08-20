@@ -5,19 +5,19 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
-import { DeleteConfirmationModule } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
-import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
-import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../../views/shared/fields/single-select/single-select.module';
+import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
+import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../../views/shared/fields/weekdays/weekdays.component';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AreaGroupDialogComponent } from './area-group-dialog/area-group-dialog.component';
 import { AreaGroupsRoutingModule } from './area-groups-routing.module';
 import { AreaGroupsPage } from './area-groups.page';
 import { MaterialModule } from './material.module';
 import { ViewAreaGroupComponent } from './view-area-group/view-area-group.component';
-import { NoDataFoundComponent } from 'src/app/views/shared/fallback/no-data-found/no-data-found.component';
 
 @NgModule({
   declarations: [
@@ -31,14 +31,14 @@ import { NoDataFoundComponent } from 'src/app/views/shared/fallback/no-data-foun
     ReactiveFormsModule,
     IonicModule,
     NoDataFoundComponent,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     WeekdaysComponent,
-    SingleSelectModule,
-    MultiSelectModule,
-    MatSingleSelectModule,
+    SingleSelectComponent,
     MultiSelectComponent,
-    DeleteConfirmationModule,
+    MatSingleSelectComponent,
+    MatMultiSelectComponent,
+    DeleteConfirmationComponent,
     DomSanitizerPipeModule,
     HighlightPipeModule,
     DirectivesModule,

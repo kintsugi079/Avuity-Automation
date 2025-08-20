@@ -34,8 +34,8 @@ export interface Building {
   address: string;
   locationName: string;
   floors: Floor[];
-  bookingStartTime:string;
-  bookingEndTime:string;
+  bookingStartTime: string;
+  bookingEndTime: string;
 }
 
 export interface ResBuilding {

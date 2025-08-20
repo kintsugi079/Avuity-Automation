@@ -1,9 +1,9 @@
 ::ng-deep .table-container {
   overflow: auto;
   margin-top: 15px;
-  border-left: 1px solid rgba(0,0,0,.12);
-  border-top: 1px solid rgba(0,0,0,.12);
-  border-bottom: 1px solid rgba(0,0,0,.12);
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
   background: white;
 }
 
@@ -11,21 +11,24 @@
   width: 100%;
 }
 
-::ng-deep .mat-mdc-table td, .mat-mdc-table th{
+::ng-deep .mat-mdc-table td,
+.mat-mdc-table th {
   padding: 10px;
 }
 
-::ng-deep td.mat-mdc-cell, th.mat-mdc-header-cell  {
-  border-right: 1px solid rgba(0,0,0,.12);
+::ng-deep td.mat-mdc-cell,
+th.mat-mdc-header-cell {
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
   padding: 10px !important;
- }
-
-::ng-deep td.mat-mdc-cell:first-child, th.mat-mdc-header-cell:first-child {
-  padding-left: 10px !important;
-  border-left: 0px solid rgba(0,0,0,.12);
 }
 
-::ng-deep .mat-mdc-table th{
+::ng-deep td.mat-mdc-cell:first-child,
+th.mat-mdc-header-cell:first-child {
+  padding-left: 10px !important;
+  border-left: 0px solid rgba(0, 0, 0, 0.12);
+}
+
+::ng-deep .mat-mdc-table th {
   font-size: 16px;
   font-weight: 700;
   top: -1px !important;
@@ -60,59 +63,59 @@
   margin-top: 5px;
 }
 
-::ng-deep .red{
+::ng-deep .red {
   width: 100%;
   padding: 10px;
   text-align: center;
-  background-color:rgba(240, 80, 80, 1.0);
-  color:#ffffff;
+  background-color: rgba(240, 80, 80, 1);
+  color: #ffffff;
   cursor: pointer;
 }
 
-::ng-deep .yellow{
+::ng-deep .yellow {
   width: 100%;
   padding: 10px;
-  background-color:yellow;
+  background-color: yellow;
   text-align: center;
-  color:#000000;
+  color: #000000;
   cursor: pointer;
 }
 
-::ng-deep .gray{
+::ng-deep .gray {
   width: calc(100% - 5px);
   padding: 10px;
-  background-color:rgb(145, 145, 141);
+  background-color: rgb(145, 145, 141);
   text-align: center;
-  color:#000000;
+  color: #000000;
   cursor: pointer;
 }
 
-::ng-deep .green{
+::ng-deep .green {
   width: 100%;
   padding: 10px;
-  background-color:rgb(14, 212, 3);
+  background-color: rgb(14, 212, 3);
   text-align: center;
-  color:#ffffff;
+  color: #ffffff;
   cursor: pointer;
 }
 
-::ng-deep .no-pointer{
+::ng-deep .no-pointer {
   cursor: unset;
 }
 
-::ng-deep .na{
+::ng-deep .na {
   padding: 10px;
   text-align: center;
 }
 
-::ng-deep .offline_hardware{
+::ng-deep .offline_hardware {
   color: #000000;
   font-weight: bold;
 }
 
 /// Timer Picker ///
 
-::ng-deep .custom-infix-form-field .mat-form-field-infix {
+::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
   height: 20px !important;
@@ -129,7 +132,6 @@
   padding-bottom: 5px !important;
   padding-right: 10px !important;
 }
-
 
 ::ng-deep .custom-form-field .mat-mdc-form-field-underline {
   display: none !important;

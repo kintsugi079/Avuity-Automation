@@ -1,10 +1,10 @@
-.mat-dialog-content {
+.mat-mdc-dialog-content {
   display: flex !important;
   overflow-x: hidden;
   min-height: 300px;
 }
 
-.mat-table {
+.mat-mdc-table {
   width: 100%;
   border-top: 1px solid #e0e0e0;
   border-left: 1px solid #e0e0e0;
@@ -25,8 +25,8 @@
     text-align: center !important;
   }
 
-  .mat-cell,
-  .mat-header-cell {
+  .mat-mdc-cell,
+  .mat-mdc-header-cell {
     border-right: 1px solid rgba(0, 0, 0, 0.12);
 
     &:not(:nth-child(1)) {
@@ -38,27 +38,27 @@
 .card {
   margin-top: 24px;
 
-  .mat-card-header {
+  .mat-mdc-card-header {
     height: 60px;
     padding-top: 12.5px;
   }
 
-  .mat-card-header .mat-card-title {
+  .mat-mdc-card-header .mat-mdc-card-title {
     height: 35px;
     margin-bottom: 0;
   }
 }
 
-.mat-card {
+.mat-mdc-card {
   padding: 0;
 }
 
-.mat-card-header {
+.mat-mdc-card-header {
   width: 100%;
   padding: 16px 4px 0 4px;
 }
 
-.mat-card-title {
+.mat-mdc-card-title {
   display: flex;
   align-items: center;
   font-size: 18px;
@@ -93,7 +93,7 @@ mat-icon {
   opacity: 0.7;
 }
 
-.mat-menu-item {
+.mat-mdc-menu-item {
   line-height: 38px;
   height: 38px;
 }
@@ -112,7 +112,7 @@ mat-icon {
     margin-top: 18px;
   }
 
-  .mat-card-title {
+  .mat-mdc-card-title {
     font-size: 16px;
   }
 
@@ -144,7 +144,7 @@ mat-icon {
     margin-top: 16px;
   }
 
-  .mat-card-title {
+  .mat-mdc-card-title {
     font-size: 14px;
   }
 

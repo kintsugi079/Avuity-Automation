@@ -5,10 +5,10 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
-import { DeleteConfirmationModule } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
+import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MultiSelectModule } from '../../../../views/shared/fields/multi-select/multi-select.module';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AreaDialogModule } from './area-dialog/area-dialog.module';
 import { AreasRoutingModule } from './areas-routing.module';
 import { AreasPage } from './areas.page';
@@ -24,12 +24,12 @@ import { ViewAreaComponent } from './view-area/view-area.component';
     CommonModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
     AreaDialogModule,
-    MultiSelectModule,
+    MultiSelectComponent,
     NoDataFoundComponent,
-    DeleteConfirmationModule,
+    DeleteConfirmationComponent,
     DirectivesModule,
     DomSanitizerPipeModule,
     HighlightPipeModule,

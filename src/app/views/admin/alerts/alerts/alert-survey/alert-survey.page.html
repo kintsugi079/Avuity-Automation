@@ -12,8 +12,8 @@
     <mat-divider inset></mat-divider>
     <mat-card-actions class="flex w-full items-center my-[16px]">
       <span class="flex-grow"></span>
-      <button [disabled]="!canReset" mat-stroked-button color="warn" (click)="reset()">Reset</button>
-      <button [disabled]="!canSave" mat-flat-button color="primary" (click)="submit()">Submit</button>
+      <button [disabled]="!canReset" matButton="outlined" color="warn" (click)="reset()">Reset</button>
+      <button [disabled]="!canSave" matButton="filled" color="primary" (click)="submit()">Submit</button>
     </mat-card-actions>
   </ng-container>
   <mat-card-footer>
@@ -167,7 +167,7 @@
 
 <ng-template #stepActions let-index="index">
   <div class="flex flex-row space-x-2 mt-2" [class.mt-6]="index == 0">
-    <button *ngIf="index != 0" mat-stroked-button (click)="stepper.previous()">Previous</button>
-    <button *ngIf="index != 5" mat-flat-button color="primary" (click)="stepper.next()">Next</button>
+    <button *ngIf="index != 0" matButton="outlined" (click)="stepper.previous()">Previous</button>
+    <button *ngIf="index != 5" matButton="filled" color="primary" (click)="stepper.next()">Next</button>
   </div>
 </ng-template>

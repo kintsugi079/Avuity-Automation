@@ -7,7 +7,7 @@ import { StorageService } from '../../../services/storage/storage.service';
 import { CreateGroupBll } from './create-group.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-create-group',
   templateUrl: './create-group.page.html',
   styleUrls: ['./create-group.page.scss'],
@@ -29,7 +29,7 @@ export class CreateGroupPage implements OnInit {
   }
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     public bll: CreateGroupBll,
     private formBuilder: FormBuilder,
     private storage: StorageService,
@@ -39,7 +39,7 @@ export class CreateGroupPage implements OnInit {
     this.createForm()
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.isLoading$ = this.bll.isLoading$;
     this.peopleList$ = this.bll.peopleList$;
     this.isSearching$ = this.bll.isSearching$;
@@ -83,7 +83,7 @@ export class CreateGroupPage implements OnInit {
   }
 
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
   //#endregion FORM GETTERS

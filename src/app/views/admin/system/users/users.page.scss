@@ -18,12 +18,13 @@
     height: var(--content-height);
     overflow: auto;
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
         th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         th,
@@ -54,12 +55,10 @@
             min-width: 125px;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
-            &:not(:last-child) {
-                border-right: 1px solid rgba(0, 0, 0, 0.12);
-            }
+            border-right: 1px solid rgba(0, 0, 0, 0.12);
             &:not(:nth-child(1)) {
                 padding: 0 8px;
             }

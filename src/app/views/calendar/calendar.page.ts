@@ -1,17 +1,17 @@
 import { Component, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { FullCalendarComponent } from '@fullcalendar/angular';
-import { ModalController, PopoverController } from '@ionic/angular';
+import { PopoverController } from '@ionic/angular';
 import { Observable, skipWhile } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
 import { Home } from '../home/home.model';
+import { DatePickerPage } from '../modals/date-picker/date-picker.page';
 import { CalendarBll } from './calendar.bll';
 import { BookingDetails, BuildingDetails, CommunityDetails, Data } from './calendar.model';
-import { DatePickerPage } from '../modals/date-picker/date-picker.page';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-calendar',
   templateUrl: './calendar.page.html',
   styleUrls: ['./calendar.page.scss'],
@@ -45,7 +45,6 @@ export class CalendarPage extends BasePage {
   }
 
   constructor(
-    private modalController: ModalController,
     private popoverController: PopoverController,
     private device: DeviceService,
     private formBuilder: FormBuilder,
@@ -111,12 +110,7 @@ export class CalendarPage extends BasePage {
   }
 
   async initCalendarPage() {
-    let colorDark = '#656565';
-    await this.bll.storage.getTheme().then((res) => {
-      if (res) {
-        colorDark = res;
-      }
-    });
+    const colorDark = (await this.bll.storage.getTheme()) || '#656565';
     const lighterColor = this.lightenHexColor(colorDark, 70);
     document.documentElement.style.setProperty('--event-branding-lighter', lighterColor);
     await this.bll.loadBuildingData();

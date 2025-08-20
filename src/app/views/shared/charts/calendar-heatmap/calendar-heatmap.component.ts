@@ -1,12 +1,14 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Base } from '../../../../commons/base';
 import { ChartService } from '../../../../services/chart/chart.service';
 
 @Component({
-  standalone:false,
   selector: 'calendar-heatmap',
   templateUrl: './calendar-heatmap.component.html',
   styleUrls: ['./calendar-heatmap.component.scss'],
+  standalone: true,
+  imports: [CommonModule],
   providers: [ChartService]
 })
 export class CalendarHeatmapComponent extends Base implements OnChanges {

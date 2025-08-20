@@ -13,6 +13,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
   selector: 'weekdays',
   templateUrl: './weekdays.component.html',
   styleUrls: ['./weekdays.component.scss'],
+  standalone: true,
   imports: [CommonModule, MatFormFieldModule]
 })
 export class WeekdaysComponent extends Base implements OnInit, OnChanges {

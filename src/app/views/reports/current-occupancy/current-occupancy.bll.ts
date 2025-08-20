@@ -73,7 +73,7 @@ export class CurrentOccupancyBll extends BaseReportBll {
   constructor(
     injector: Injector,
     private mapService: MapService,
-    private popover: PopoverController
+    private popoverController: PopoverController
   ) {
     super(injector);
     this.init();
@@ -332,7 +332,7 @@ export class CurrentOccupancyBll extends BaseReportBll {
   }
 
   async popupInfo(layer: layer, event: Event) {
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       component: AreaDetailComponent,
       cssClass: 'popover-current-occupancy',
       backdropDismiss: true,

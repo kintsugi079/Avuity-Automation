@@ -78,7 +78,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     backgroundColor: 'rgba(1, 101, 195, 1)'
   }
 
-  constructor(injector: Injector, private popover: PopoverController) {
+  constructor(injector: Injector, private popoverController: PopoverController) {
     super(injector);
   }
 
@@ -871,7 +871,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         this.preventAreaChange = true;
         this.selectedArea = a
         this.toast.presentToast('You can select maximum 10 Areas', 2000, 'warn');
-        const popover = this.popover.getTop();
+        const popover = this.popoverController.getTop();
         if (popover) (await popover).dismiss();
         return;
       }

@@ -95,7 +95,7 @@ export class FloorsPage extends BasePage implements OnInit {
   constructor(
     public bll: FloorsBll,
     private dialog: MatDialog,
-    private modal: ModalController,
+    private modalController: ModalController,
     private nav: NavController
   ) {
     super(bll)
@@ -175,7 +175,7 @@ export class FloorsPage extends BasePage implements OnInit {
   }
 
   async viewFloor(floor: Floor): Promise<void> {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: ViewFloorComponent,
       cssClass: 'sc-ion-modal-ga-web',
       componentProps: {

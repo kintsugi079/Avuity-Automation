@@ -57,7 +57,7 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   constructor(
     public bll: ViewFloorBll,
     private dialog: MatDialog,
-    private modal: ModalController,
+    private modalController: ModalController,
     private nav: NavController,
     private popoverController: PopoverController
   ) {
@@ -155,15 +155,15 @@ export class ViewFloorComponent extends BasePage implements OnInit {
     if (!this.selectedDate || this.selectedDate.length === 0) {
       return 'Select Date(s)...';
     }
-    
+
     if (this.selectedDate.length === 1) {
       return this.moment(this.selectedDate[0]).format('MMM DD, YYYY');
     }
-    
+
     if (this.selectedDate.length <= 3) {
       return this.selectedDate.map(date => this.moment(date).format('MMM DD')).join(', ');
     }
-    
+
     return `${this.selectedDate.length} date(s) selected`;
   }
 
@@ -204,7 +204,7 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   }
 
   viewMap(floor: Floor): void {
-    this.modal.dismiss({ data: true });
+    this.modalController.dismiss({ data: true });
     this.nav.navigateForward(`maps/${floor.MapId}`, {
       state: {
         id: floor.MapId,
@@ -214,12 +214,12 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   }
 
   addMap(): void {
-    this.modal.dismiss({ data: true });
+    this.modalController.dismiss({ data: true });
     this.nav.navigateForward('maps');
   }
 
   cancel(): void {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
 }

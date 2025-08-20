@@ -97,7 +97,9 @@ export class IconService {
     constructor(
         private sanitizer: DomSanitizer,
         private registry: MatIconRegistry
-    ) { }
+    ) {
+        // noop
+    }
 
     addIcons(): void {
         // Basic icons using across the application

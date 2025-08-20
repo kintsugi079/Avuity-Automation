@@ -1,13 +1,23 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { ColorPickerDirective } from 'ngx-color-picker';
 import { Base } from '../../../../commons/base';
 
 @Component({
-  standalone: false,
   selector: 'color-picker',
   templateUrl: './color.component.html',
-  styleUrls: ['./color.component.scss']
+  styleUrls: ['./color.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    ColorPickerDirective
+  ]
 })
 export class ColorComponent extends Base implements OnInit {
 

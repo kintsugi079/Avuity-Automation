@@ -7,7 +7,7 @@ import { Filter, TimeRangeFilter } from '../../../models/filters/filter';
 import { FilterType } from '../../../models/filters/filter-type';
 
 @Component({
-    standalone:false,
+    standalone: false,
     selector: 'filter',
     templateUrl: './filter.component.html'
 })

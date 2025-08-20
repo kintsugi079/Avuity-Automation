@@ -4,7 +4,7 @@
       Area Occupancy
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -33,7 +33,7 @@
           </div>
           <span class="flex-grow"></span>
           <div class="w-1/10 flex justify-end ml-1">
-            <button [disabled]="isOperationRunning" mat-button (click)="exportAsPdf()">
+            <button [disabled]="isOperationRunning" matButton (click)="exportAsPdf()">
               <ng-container *ngTemplateOutlet="imageTemp"></ng-container>
             </button>
           </div>
@@ -73,25 +73,25 @@
                 </div>
               </ion-text>
             </div>
-            
+
             <div style="width: 20rem" class="field">
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-              <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+              <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                      [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                      <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
+                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                    [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
                 </div>
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                      [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                      <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
+                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                    [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
                 </div>
               </div>
               <ion-text color="danger" *ngIf="bll.timeError">
@@ -178,7 +178,7 @@
     <div class="px-4 example-container mat-elevation-z rounded-sm border border-gray-100" [hidden]="!showTable">
       <div class="flex items-center justify-between border-2 border-b-0 border-white rounded-t-md px-2 py-3 bg-white">
         <span class="flex-grow"></span>
-        <button [disabled]="isOperationRunning" mat-button (click)="exportExcel()">
+        <button [disabled]="isOperationRunning" matButton (click)="exportExcel()">
           <img src="/assets/logos/exportTable.png" />
         </button>
       </div>

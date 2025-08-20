@@ -17,17 +17,17 @@
 </div>
 
 <div class="flex flex-row flex-grow items-center" style="height: 80px;">
-  <button [disabled]="isLoading" mat-stroked-button (click)="toggleAllSelection(false)" style="margin-right: 12px;">
+  <button [disabled]="isLoading" matButton="outlined" (click)="toggleAllSelection(false)" style="margin-right: 12px;">
     Deselect All
   </button>
-  <button [disabled]="isLoading" mat-stroked-button (click)="toggleAllSelection(true)">
+  <button [disabled]="isLoading" matButton="outlined" (click)="toggleAllSelection(true)">
     Select All
   </button>
   <span class="flex-grow"></span>
-  <button mat-stroked-button (click)="cancel()" style="margin-right: 12px;">
+  <button matButton="outlined" (click)="cancel()" style="margin-right: 12px;">
     Cancel
   </button>
-  <button [disabled]="isLoading || !hasSelection" mat-flat-button color="primary" cdkFocusInitial (click)="close()">
+  <button [disabled]="isLoading || !hasSelection" matButton="filled" color="primary" cdkFocusInitial (click)="close()">
     OK
   </button>
 </div>

@@ -117,9 +117,9 @@ export class ViewNotificationComponent extends Base implements OnInit {
   private openDialog(data: any): void {
     const dialog = this.dialog.open(NotificationDialogComponent, {
       data,
-      width: '94%',
-      height: '96%',
-      minWidth: '300px',
+      width: '50%',
+      height: '50%',
+      minWidth: '500px',
       maxWidth: '100%',
       maxHeight: '100%',
       disableClose: true,

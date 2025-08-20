@@ -13,14 +13,14 @@
     </div>
     <div *ngIf="canView" class="flex flex-row space-x-2 pr-2">
       <ng-container *ngIf="!isSmallScreen">
-        <button [disabled]="!canDelete" mat-icon-button color="warn" (click)="deleteMap()">
+        <button [disabled]="!canDelete" matIconButton color="warn" (click)="deleteMap()">
           <mat-icon>delete</mat-icon>
         </button>
-        <button [disabled]="!canUpdate" mat-icon-button color="primary" (click)="editMap()">
+        <button [disabled]="!canUpdate" matIconButton color="primary" (click)="editMap()">
           <mat-icon>edit</mat-icon>
         </button>
       </ng-container>
-      <button mat-icon-button color="primary" [matMenuTriggerFor]="actionMenu">
+      <button matIconButton color="primary" [matMenuTriggerFor]="actionMenu">
         <mat-icon>more_vert</mat-icon>
       </button>
     </div>
@@ -103,7 +103,7 @@
         <div id="map-wrapper" class="relative w-full h-full bg-white my-4 p-2 border-2 border-[#EDEDED]">
           <ion-progress-bar *ngIf="fullscreen && isOperationRunning" type="indeterminate"></ion-progress-bar>
           <div class="absolute top-0 right-0 z-10 p-2">
-            <button *ngIf="!isLoading" mat-icon-button (click)="toggleFullscreen()"
+            <button *ngIf="!isLoading" matIconButton (click)="toggleFullscreen()"
               matTooltip="{{fullscreen ? 'Exit fullscreen' : 'Fullscreen'}}" matTooltipPosition="above">
               <mat-icon class="text-zinc-500">{{fullscreen ? 'fullscreen_exit' : 'fullscreen'}}</mat-icon>
             </button>

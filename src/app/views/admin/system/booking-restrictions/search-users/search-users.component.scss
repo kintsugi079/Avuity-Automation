@@ -16,7 +16,7 @@
     max-height: 500px;
     overflow: auto;
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
         tr.element-row:not(.expanded-row):hover {
@@ -41,13 +41,14 @@
             height: 70px;
         }
 
-        .mat-row.highlight {
+        .mat-mdc-row.highlight {
             background-color: #f5f7fa !important;
         }
 
         th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         th,
@@ -68,8 +69,8 @@
             width: 64px;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
             &:not(:nth-child(1)) {
                 padding: 0 8px;

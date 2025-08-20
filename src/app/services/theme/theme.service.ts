@@ -1,40 +1,22 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { isValidColor } from '../../utils/forms';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ThemeService {
 
-  currentTheme: BehaviorSubject<string> = new BehaviorSubject<string>('default');
-  readonly currentTheme$: Observable<string> = this.currentTheme.asObservable();
+  readonly defaultColor: string = '#FF9A00';
 
   constructor() {
-    this.setTheme();
+    // noop
   }
 
   setTheme(color?: string): void {
-    let theme = localStorage.getItem('theme');
-    if (theme && theme !== 'undefined') {
-      this.currentTheme.next(theme);
-      if (theme === 'default') {
-        document.documentElement.style.setProperty('--primary', '#FF9A00');
-      } else {
-        document.documentElement.style.setProperty('--primary', theme);
-      }
+    if (!color || color == 'default' || !isValidColor(color)) {
+      color = this.defaultColor;
     }
-
-    if (color) {
-      if (color !== 'undefined') {
-        localStorage.setItem('theme', color);
-        this.currentTheme.next(color);
-        if (theme === 'default') {
-          document.documentElement.style.setProperty('--primary', '#FF9A00');
-        } else {
-          document.documentElement.style.setProperty('--primary', color);
-        }
-      }
-    }
+    document.documentElement.style.setProperty('--primary', color);
   }
 
 }

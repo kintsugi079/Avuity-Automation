@@ -13,7 +13,7 @@ import { difference } from './set';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'ngx-dual-listbox',
   styles: [
     `
@@ -155,7 +155,7 @@ export class NgxDualListboxComponent implements OnInit {
   availableItems: ListSelection;
   selectedItems: ListSelection;
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.availableItems = new ListSelectionImpl(
       difference(this.items, this._selectedItems, this.key)
     );

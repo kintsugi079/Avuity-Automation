@@ -3,7 +3,7 @@
   <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding cdkDrag [cdkDragData]="node"
     [cdkDragDisabled]="dragDisabled(node)" (mouseenter)="dragHoverStart(node)" (mouseleave)="dragHoverEnd(node)"
     (cdkDragStarted)="dragStart()" (cdkDragReleased)="dragRelease()" [class.cursor-move]="!dragDisabled(node)">
-    <button [disabled]="node.disabled" mat-button (click)="select(node)" class="!line-clamp-1"
+    <button [disabled]="node.disabled" matButton (click)="select(node)" class="!line-clamp-1"
       [class.!cursor-move]="!dragDisabled(node)" [class.highlighted]="isSelected(node)" [class.hover]="showMenu(node)"
       (contextmenu)="openContextMenu($event, node)">
       {{node.name}}
@@ -17,12 +17,12 @@
     [cdkDragDisabled]="dragDisabled(node)" (mouseenter)="dragHoverStart(node)" (mouseleave)="dragHoverEnd(node)"
     (cdkDragStarted)="dragStart()" (cdkDragReleased)="dragRelease()" [class.cursor-move]="!dragDisabled(node)"
     (contextmenu)="openContextMenu($event, node)">
-    <button mat-icon-button class="small-icon-button" matTreeNodeToggle (click)="toggleSelection(node)">
+    <button matIconButton class="small-icon-button" matTreeNodeToggle (click)="toggleSelection(node)">
       <mat-icon class="mat-icon-rtl-mirror">
         {{isExpanded(node) ? 'expand_more' : 'chevron_right'}}
       </mat-icon>
     </button>
-    <button [disabled]="node.disabled" mat-button (click)="select(node)" class="!line-clamp-1"
+    <button [disabled]="node.disabled" matButton (click)="select(node)" class="!line-clamp-1"
       [class.!cursor-move]="!dragDisabled(node)" [class.highlighted]="isSelected(node)" [class.hover]="showMenu(node)">
       {{node.name}}
     </button>
@@ -36,13 +36,13 @@
 
 <ng-template #quickMenu let-node="node">
   <div class="quick-menu items-center space-x-1 pl-2">
-    <button mat-icon-button class="small-icon-button" (click)="openContextMenu($event, node)">
+    <button matIconButton class="small-icon-button" (click)="openContextMenu($event, node)">
       <mat-icon>more_horiz</mat-icon>
     </button>
-    <button mat-icon-button class="small-icon-button" color="primary" (click)="editNode(node)">
+    <button matIconButton class="small-icon-button" color="primary" (click)="editNode(node)">
       <mat-icon>edit</mat-icon>
     </button>
-    <button [disabled]="!canDelete(node)" mat-icon-button class="small-icon-button" color="warn"
+    <button [disabled]="!canDelete(node)" matIconButton class="small-icon-button" color="warn"
       (click)="deleteNode(node)">
       <mat-icon>delete</mat-icon>
     </button>

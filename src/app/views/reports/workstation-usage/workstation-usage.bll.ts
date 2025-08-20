@@ -133,7 +133,7 @@ export class WorkstationUsageBll extends BaseReportBll {
 
   constructor(injector: Injector,
     private system: SystemService,
-    private popover: PopoverController,
+    private popoverController: PopoverController,
     private mapService: HeatMapService
   ) {
     super(injector);
@@ -744,7 +744,7 @@ export class WorkstationUsageBll extends BaseReportBll {
   }
 
   private async openAreaDetails(event: Event, area: any) {
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       component: AreaDetailsComponent,
       backdropDismiss: true,
       translucent: true,

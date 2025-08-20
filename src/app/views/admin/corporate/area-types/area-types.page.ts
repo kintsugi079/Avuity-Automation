@@ -39,7 +39,7 @@ export class AreaTypesPage extends BasePage implements OnInit {
   pageIndex: number = 0; // 0-based, default 0
 
   readonly capacityOptions: any[] = [
-    { label: 'All' },
+    { label: 'All', value: '' },
     { label: 'Yes', value: '1' },
     { label: 'No', value: '0' }
   ];
@@ -50,7 +50,7 @@ export class AreaTypesPage extends BasePage implements OnInit {
 
   descFilter = new FormControl();
 
-  useInCapacityFilter = new FormControl();
+  useInCapacityFilter = new FormControl('');
 
   dataSource: MatTableDataSource<AreaTypeVM>;
 

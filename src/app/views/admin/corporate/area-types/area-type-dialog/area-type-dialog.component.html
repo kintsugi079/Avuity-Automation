@@ -101,7 +101,7 @@
           <img *ngIf="hasImage" [src]="image" />
         </div>
       </div>
-      <button *ngIf="!isViewOnly" [disabled]="!hasImage" mat-stroked-button color="warn" class="delete-btn"
+      <button *ngIf="!isViewOnly" [disabled]="!hasImage" matButton="outlined" color="warn" class="delete-btn"
         (click)="clearImage()">
         Clear
       </button>
@@ -113,13 +113,13 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button mat-dialog-close>
+  <button matButton="outlined" mat-dialog-close>
     Cancel
   </button>
-  <button *ngIf="isViewOnly" mat-flat-button color="primary" cdkFocusInitial (click)="onEdit()">
+  <button *ngIf="isViewOnly" matButton="filled" color="primary" cdkFocusInitial (click)="onEdit()">
     Edit
   </button>
-  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" matButton="filled" color="primary" (click)="onSave()">
     Save
   </button>
 </mat-dialog-actions>

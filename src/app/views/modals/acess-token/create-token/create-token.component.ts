@@ -7,7 +7,7 @@ interface DialogData {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-create-token',
   templateUrl: './create-token.component.html',
   styleUrls: ['./create-token.component.scss'],

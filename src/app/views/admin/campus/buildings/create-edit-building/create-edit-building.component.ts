@@ -1,12 +1,10 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { BasePage } from '../../../../../commons/base.page';
 import { toBoolean } from '../../../../../utils/utils';
 import { Building } from '../../model';
 import { CreateEditBuildingBll } from './create-edit-building.bll';
-import { CommonModule } from '@angular/common';
-
 
 interface DialogData {
   type: string;
@@ -18,11 +16,11 @@ interface DialogData {
 function timeValidator(group: AbstractControl): ValidationErrors | null {
   const startTime = group.get('bookingStartTime')?.value;
   const endTime = group.get('bookingEndTime')?.value;
-  
+
   if (startTime && endTime) {
     const start = new Date(`2000-01-01 ${startTime}`);
     const end = new Date(`2000-01-01 ${endTime}`);
-    
+
     if (end <= start) {
       return { invalidTimeRange: true };
     }
@@ -32,7 +30,7 @@ function timeValidator(group: AbstractControl): ValidationErrors | null {
 
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-create-edit-building',
   templateUrl: './create-edit-building.component.html',
   styleUrls: ['./create-edit-building.component.scss'],
@@ -69,7 +67,7 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
     this.createForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.locations$.subscribe(res => {
       this.locations = res

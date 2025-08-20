@@ -1,0 +1,50 @@
+:host {
+    max-height: 100vh;
+    --content-height: calc(100vh - 52px - 16px - 56px * 2 - 16px);
+}
+
+.table-container {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-bottom: none;
+    height: var(--content-height);
+    overflow: auto;
+
+    .mat-mdc-table {
+        width: 100%;
+
+        th {
+            font-weight: bold;
+            font-size: 14px;
+            color: gray;
+        }
+
+        th,
+        td {
+            white-space: nowrap;
+        }
+
+        td.mat-column-star {
+            padding: 0 12px !important;
+        }
+
+        .mat-column-index {
+            width: 72px;
+            min-width: 72px;
+        }
+
+        .mat-column-star {
+            width: 64px;
+        }
+
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
+            padding-right: 8px;
+            &:not(:last-child) {
+                border-right: 1px solid rgba(0, 0, 0, 0.12);
+            }
+            &:not(:nth-child(1)) {
+                padding: 0 8px;
+            }
+        }
+    }
+}

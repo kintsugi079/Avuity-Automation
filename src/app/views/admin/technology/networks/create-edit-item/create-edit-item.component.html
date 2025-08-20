@@ -1,5 +1,5 @@
 <h1 mat-dialog-title>{{data?.item?.NetworkId?'Update':'Create'}} Network</h1>
-<mat-dialog-content >
+<mat-dialog-content>
     <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;" ></mat-spinner>
     <form [hidden]="isLoading" [formGroup]="form" class="flex flex-col w-full space-y-2">
 
@@ -71,11 +71,11 @@
       </div>
 
       <div class="flex justify-end items-end h-full space-x-2">
-        <button  mat-stroked-button color="basic"
+        <button  matButton="outlined" color="basic"
           (click)="onCancel()">
           Cancel
         </button>
-        <button  mat-flat-button color="primary"
+        <button  matButton="filled" color="primary"
           [disabled]="form.invalid"
           (click)="createUpdateItem()">
           Save

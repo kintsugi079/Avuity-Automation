@@ -6,8 +6,8 @@ import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { MaterialModule } from './material.module';
 import { UserDialogComponent } from './user-dialog/user-dialog.component';
 import { UsersRoutingModule } from './users-routing.module';
@@ -25,9 +25,9 @@ import { ViewUserComponent } from './view-user/view-user.component';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,
     HighlightPipeModule,

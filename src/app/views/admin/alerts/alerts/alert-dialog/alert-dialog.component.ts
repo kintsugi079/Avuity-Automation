@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ResizeSensor } from 'css-element-queries';
 import { finalize, take } from 'rxjs';
@@ -11,15 +11,6 @@ import { focusElement } from '../../../../../utils/utils';
 import { AlertDetailBll } from '../alert-detail.bll';
 import { AlertsBll } from '../alerts.bll';
 import { AlertDetail } from '../alerts.model';
-import { CommonModule } from '@angular/common';
-import { MaterialModule } from '../material.module';
-import { IonicModule } from '@ionic/angular';
-import { SingleSelectComponent } from '../../../../shared/fields/material/single-select/single-select.component';
-import { MultiSelectComponent } from '../../../../shared/fields/material/multi-select/multi-select.component';
-import { MatSearchSelectModule } from 'src/app/views/shared/fields/material/search-select/search-select.module';
-import { MatDateRangeModule } from '../../../../shared/fields/material/date-range/date-range.module';
-import { WeekdaysComponent } from '../../../../shared/fields/weekdays/weekdays.component';
-import { MatTimeRangeModule } from 'src/app/views/shared/fields/material/time-range/time-range.module';
 
 interface DialogData {
   alert: AlertDetail;
@@ -29,23 +20,11 @@ interface DialogData {
 }
 
 @Component({
-  standalone: true,
+  standalone: false,
   selector: 'app-alert-dialog',
   templateUrl: './alert-dialog.component.html',
   styleUrls: ['./alert-dialog.component.scss'],
-  providers: [AlertDetailBll],
-  imports: [
-    CommonModule, 
-    MaterialModule, 
-    SingleSelectComponent, 
-    MultiSelectComponent,
-    MatSearchSelectModule,
-    MatDateRangeModule,
-    MatTimeRangeModule,
-    WeekdaysComponent,
-    IonicModule, 
-    ReactiveFormsModule
-  ]
+  providers: [AlertDetailBll]
 })
 export class AlertDialogComponent extends BaseMoment implements OnInit {
 

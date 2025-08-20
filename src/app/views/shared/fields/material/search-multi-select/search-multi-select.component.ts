@@ -1,5 +1,6 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
+import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
   Component,
@@ -9,25 +10,49 @@ import {
   SimpleChanges,
   ViewChild
 } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   MatAutocomplete,
+  MatAutocompleteModule,
   MatAutocompleteSelectedEvent,
   MatAutocompleteTrigger
 } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatChipsModule } from '@angular/material/chips';
 import { MatOption } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { debounceTime } from 'rxjs';
 import { Base } from '../../../../../commons/base';
+import { DomSanitizerPipeModule } from '../../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pipe.module';
 import { focusElement } from '../../../../../utils/utils';
 import { Option } from '../../../models/options';
+import { MatSelectAllComponent } from '../select-all/select-all.component';
+
+import '../../../../../utils/ext';
 
 @Component({
-  standalone:false,
   selector: 'mat-search-multi-select',
   templateUrl: './search-multi-select.component.html',
-  styleUrls: ['./search-multi-select.component.scss']
+  styleUrls: ['./search-multi-select.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    MatChipsModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    MatSelectAllComponent,
+    DomSanitizerPipeModule,
+    HighlightPipeModule
+  ]
 })
-export class SearchMultiSelectComponent extends Base implements OnChanges, AfterViewInit {
+export class MatSearchMultiSelectComponent extends Base implements OnChanges, AfterViewInit {
 
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
 

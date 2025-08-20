@@ -59,7 +59,7 @@
             [pageSizeOptions]="[areaDataSource.data.length]" style="display: none;"></mat-paginator>
 
 
-          <button type="submit" mat-flat-button autofocus color="primary" [disabled]="!selectedFile || csvError"
+          <button type="submit" matButton="filled" autofocus color="primary" [disabled]="!selectedFile || csvError"
             style="margin-top: 15px;">
             <span>Upload</span>
           </button>

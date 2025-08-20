@@ -1,8 +1,9 @@
-mat-select-all {
+mat-select-all mat-checkbox {
+  display: flex !important;
+  padding-left: 6px;
   border-bottom: 1px solid #e0e0e0;
 }
 
-mat-select-all .mat-checkbox-layout,
-mat-select-all .mat-checkbox-label {
+mat-select-all .mdc-form-field .mat-internal-form-field {
   width: 100% !important;
 }

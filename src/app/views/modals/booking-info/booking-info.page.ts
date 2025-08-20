@@ -47,7 +47,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
 
   constructor(
     private reserveModal: ModalController,
-    private modal: ModalController,
+    private modalController: ModalController,
     private formBuilder: FormBuilder,
     private device: DeviceService,
     private nav: NavController,
@@ -209,7 +209,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
     else {
       this.bll.generalAdmissionCheckIn(this.myBooking.FloorId, this.myBooking.Id);
     }
-    this.modal.dismiss({ isEditBooking: false, isChanged: true });
+    this.modalController.dismiss({ isEditBooking: false, isChanged: true });
   }
 
   addFavorite(): void {
@@ -232,7 +232,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
     if (this.myBooking.date) {
       date = this.myBooking.areaId ? this.moment(this.startDate).format('YYYY-MM-DD') : this.myBooking.date;
     }
-    this.modal.dismiss({ isEditBooking: true });
+    this.modalController.dismiss({ isEditBooking: true });
     if (this.isMobileDevice)
       this.nav.navigateForward('tabs/map',
         {
@@ -296,7 +296,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
             isFromCommunityGA: booking.areaId ? false : true
           }
         });
-    this.modal.dismiss({ isEditBooking: true });
+    this.modalController.dismiss({ isEditBooking: true });
   }
 
   cancelBooking(): void {
@@ -325,9 +325,9 @@ export class BookingInfoPage extends BasePage implements OnInit {
         }
         this.isChanged = true;
         if (this.myBooking.areaId) {
-          this.bll.cancelBooking(this.myBooking.areaId, this.myBooking.UID, this.modal);
+          this.bll.cancelBooking(this.myBooking.areaId, this.myBooking.UID, this.modalController);
         } else {
-          this.bll.cancelGeneralAdmission(this.myBooking.Id, this.modal)
+          this.bll.cancelGeneralAdmission(this.myBooking.Id, this.modalController)
         }
       });
   }
@@ -343,7 +343,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
     });
     modal.onDidDismiss().then((data) => {
       if (!data.data) {
-        this.modal.dismiss({
+        this.modalController.dismiss({
           isFavorite: this.bll.isFav,
           removedFavorite: this.bll.remFav,
           isEditBooking: false,
@@ -358,7 +358,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
     if (this.isLoading) {
       return;
     }
-    this.modal.dismiss({
+    this.modalController.dismiss({
       isFavorite: this.bll.isFav,
       removedFavorite: this.bll.remFav,
       isEditBooking: false,

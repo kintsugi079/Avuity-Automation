@@ -45,27 +45,27 @@
         padding-right: 8px;
     }
 
-    .mat-cell {
+    .mat-mdc-cell {
         span {
             color: rgb(96, 98, 102);
         }
     }
 
-    .mat-header-cell {
+    .mat-mdc-header-cell {
         span {
             color: rgb(144, 147, 153);
         }
     }
 
-    .mat-header-cell {
+    .mat-mdc-header-cell {
         padding: 12px 0;
     }
 
-    td.mat-cell:last-of-type {
+    td.mat-mdc-cell:last-of-type {
         padding-right: 0 !important;
     }
 
-    .mat-row:hover {
+    .mat-mdc-row:hover {
         background-color: #f5f7fa;
     }
 

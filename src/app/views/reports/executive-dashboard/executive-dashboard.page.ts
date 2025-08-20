@@ -4,7 +4,7 @@ import { BaseReport } from '../base.report';
 import { ExecutiveDashboardBll } from './executive-dashboard.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-executive-dashboard',
   templateUrl: './executive-dashboard.page.html',
   styleUrls: ['./executive-dashboard.page.scss'],

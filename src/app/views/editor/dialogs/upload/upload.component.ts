@@ -19,7 +19,7 @@ class DialogData {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'upload',
   templateUrl: './upload.component.html',
   styleUrls: ['./upload.component.scss'],

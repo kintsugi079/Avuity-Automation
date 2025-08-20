@@ -2,11 +2,10 @@ import { Injectable, Injector } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import Map from 'ol/Map';
 import Vector from 'ol/layer/Vector';
-import { BehaviorSubject, Subject, finalize, take } from 'rxjs';
+import { BehaviorSubject, finalize, take } from 'rxjs';
 import { MapService } from '../../services/map/map.service';
-import { Option } from '../../views/shared/models/options';
 import { BaseReportBll } from '../reports/base.report.bll';
-import { Area, Layer, LayerData, MapConfig, MapData, WayfinderConfig } from './current-occupancy-map.model';
+import { Area, Layer, LayerData, MapConfig, WayfinderConfig } from './current-occupancy-map.model';
 
 @Injectable()
 export class CurrentOccupancyMapBll extends BaseReportBll {
@@ -21,17 +20,17 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
 
   private map: Map;
 
-  layers: Layer[]; 
+  layers: Layer[];
 
-  private colors: any[]; 
+  private colors: any[];
 
-  areas: Area[]; 
+  areas: Area[];
 
   private floorId: string;
 
   allFloors: any[];
 
-  filter: any = {area:'', capacity:'', amenities: [], areaType: null };
+  filter: any = { area: '', capacity: '', amenities: [], areaType: null };
 
   private busySubject = new BehaviorSubject<boolean>(false);
 
@@ -66,7 +65,7 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
       const url: string = `way-finder/way-finders-without-auth?MapId=${mapId}`;
       this.addSubscription(
         this.api.get(url)
-          .pipe(take(1), finalize(() => {}))
+          .pipe(take(1), finalize(() => { }))
           .subscribe({
             next: (res: any) => {
               if (this.isDestroyed) {
@@ -84,7 +83,7 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
           }), 'configDetailSub');
     });
   }
-  
+
   async loadMapDetail(mapId: string): Promise<MapConfig> {
     // Clear existing map before creating new one
     this.clearMap();
@@ -93,7 +92,7 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
     return new Promise((resolve, reject) => {
       this.addSubscription(
         this.api.get(url)
-          .pipe(take(1), finalize(() => {}))
+          .pipe(take(1), finalize(() => { }))
           .subscribe({
             next: (res: any) => {
               if (this.isDestroyed) {
@@ -105,7 +104,7 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
                 layer.AreaTypeId = layer.areaTypeName;
               });
               layers = layers.filter(layer => layer.isTrafficArea === '0');
-              layers = layers.filter((layer, index, self) => 
+              layers = layers.filter((layer, index, self) =>
                 index === self.findIndex(t => t.AreaId === layer.AreaId)
               );
 
@@ -151,7 +150,7 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
   }
 
   private labelFn = (l: any): string => {
-      return l.data.areaName;
+    return l.data.areaName;
   }
 
   private getAreaColors(floorId: string): void {
@@ -187,9 +186,9 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
             l.sensorStatus = c.sensorStatus;
             l.sensorStatusMessage = c.sensorStatusMessage;
 
-            if(l.occupancy == 0) {
+            if (l.occupancy == 0) {
               l.color = 0; // green
-            }else if (l.occupancy > 0) {
+            } else if (l.occupancy > 0) {
               l.color = 2; // red
             }
           }
@@ -218,10 +217,10 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
     map.setTarget(null);
     map.dispose();
     this.map = null;
-    this.layers = null; 
-    this.colors = null; 
-    this.areas = null; 
-  
+    this.layers = null;
+    this.colors = null;
+    this.areas = null;
+
   }
 
 
@@ -237,8 +236,8 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
     this.map.getLayers().extend(features);
   }
 
-  clearInput(event, prop): void{
-    this.filter[prop] = prop=='amenities' ? [] : null;
+  clearInput(event, prop): void {
+    this.filter[prop] = prop == 'amenities' ? [] : null;
     event.stopPropagation();
     this.redrawOriginalLayers();
     this.applyFilters();
@@ -253,7 +252,7 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
     let layersToRemove = [];
     this.layers.forEach(l => {
       if (area) {
-        if (l.data.areaName!=area) {
+        if (l.data.areaName != area) {
           layersToRemove.push(l.data.AreaId);
         }
       }
@@ -271,8 +270,8 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
         }
       }
 
-      if (amenities && amenities.length>0) {
-        if (!l.data.amenities || !amenities.every(a => l.data.amenities.find(i=>i.AmenityId.toString()==a))) {
+      if (amenities && amenities.length > 0) {
+        if (!l.data.amenities || !amenities.every(a => l.data.amenities.find(i => i.AmenityId.toString() == a))) {
           layersToRemove.push(l.data.AreaId);
         }
       }
@@ -303,5 +302,5 @@ export class CurrentOccupancyMapBll extends BaseReportBll {
     }
   }
 
-  
+
 }

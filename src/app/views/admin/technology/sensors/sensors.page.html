@@ -4,7 +4,7 @@
       Sensors
     </ion-label>
     <span class="flex-grow"></span>
-    <button *ngIf="bll?.exporting" mat-flat-button color="warn" (click)="cancelExport()">
+    <button *ngIf="bll?.exporting" matButton="filled" color="warn" (click)="cancelExport()">
       Cancel Export
     </button>
   </div>
@@ -19,10 +19,10 @@
     <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
       <div class="flex space-x-2 items-center pb-4">
         <div class="flex space-x-2 items-center pb-4 justify-end">
-          <button *ngIf="canUpdate" (click)="createSensor()" mat-flat-button autofocus color="primary">
+          <button *ngIf="canUpdate" (click)="createSensor()" matButton="filled" autofocus color="primary">
             <span>Create Sensor</span>
           </button>
-          <button *ngIf="canUpdate" (click)="uploadSensor()" mat-flat-button autofocus color="primary">
+          <button *ngIf="canUpdate" (click)="uploadSensor()" matButton="filled" autofocus color="primary">
             <span>Bulk Sensor Upload</span>
           </button>
         </div>
@@ -32,10 +32,10 @@
             [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
           </multi-select>
         </div>
-        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+        <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
-          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
-            <div class="mat-select-arrow"></div>
+          <div class="mat-mdc-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-mdc-select-arrow"></div>
           </div>
         </button>
         <mat-menu #exportMenu="matMenu">
@@ -163,15 +163,15 @@
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let a">
 
-              <button mat-icon-button color="primary" class="small-icon-button" (click)="viewSensor(a, $event)">
+              <button matIconButton color="primary" class="small-icon-button" (click)="viewSensor(a, $event)">
                 <mat-icon>visibility</mat-icon>
               </button>
 
-              <button mat-icon-button color="primary" class="small-icon-button" (click)="editSensor(a, $event)">
+              <button matIconButton color="primary" class="small-icon-button" (click)="editSensor(a, $event)">
                 <mat-icon>edit</mat-icon>
               </button>
 
-              <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteSensor(a, $event)">
+              <button matIconButton color="warn" class="small-icon-button" (click)="deleteSensor(a, $event)">
                 <mat-icon>delete</mat-icon>
               </button>
             </td>
@@ -301,7 +301,7 @@
 
           <ng-container matColumnDef="header-actions" sticky>
             <th class="custom-border-hide" mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+              <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
               </button>

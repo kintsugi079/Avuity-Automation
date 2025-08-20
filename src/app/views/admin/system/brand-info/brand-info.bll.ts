@@ -36,7 +36,7 @@ export class BrandInfoBll extends BaseBll {
       }), 'brandInfoSub');
   }
 
-  saveBrandInfo(data: any): void {
+  saveBrandInfo(data: any, onComplete: () => void): void {
     this.busySubject.next(true);
     const logo = data.files.logo?.file;
     const mainLogo = data.files.mainLogo?.file;
@@ -66,13 +66,21 @@ export class BrandInfoBll extends BaseBll {
           this.brandInfoSubject.next(item);
 
           const primaryColor = item.color;
-          this.storage.setTheme(primaryColor);
           if (primaryColor) {
+            this.storage.setTheme(primaryColor);
             this.theme.setTheme(primaryColor);
           }
           this.storage.setSupportLink(item.supportConfigLink);
           this.storage.setSupportEmail(item.supportConfigEmail);
           this.storage.setLogo(item.mainLogo || '../assets/logos/avuity-logo2.png');
+
+          if (!data.supportConfigLink && item.supportConfigLink) {
+            data.supportConfigLink = item.supportConfigLink;
+          }
+
+          if (onComplete) {
+            onComplete();
+          }
         },
         error: this.errorFn
       }), 'saveBrandInfoSub');

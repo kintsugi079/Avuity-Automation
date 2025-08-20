@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { MaterialModule } from '../material.module';
 import { BuildingsPageRoutingModule } from './buildings-routing.module';
 import { BuildingsPage } from './buildings.page';
@@ -22,7 +22,7 @@ import { ViewBuildingComponent } from './view-building/view-building.component';
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
-    PagerModule,
+    PagerComponent,
     NoDataFoundComponent,
     BuildingsPageRoutingModule
   ]

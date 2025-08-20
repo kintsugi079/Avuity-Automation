@@ -1,10 +1,4 @@
-.mat-dialog-content {
-  display: flex !important;
-  overflow-x: hidden;
-  min-height: 300px;
-}
-
-.mat-table {
+.mat-mdc-table {
   width: 100%;
   border-top: 1px solid #e0e0e0;
   border-left: 1px solid #e0e0e0;
@@ -13,19 +7,15 @@
   th {
     font-weight: bold;
     font-size: 14px;
-  }
-
-  th,
-  td {
-    white-space: nowrap;
+    color: gray;
   }
 
   td.mat-column-star {
     text-align: center !important;
   }
 
-  .mat-cell,
-  .mat-header-cell {
+  .mat-mdc-cell,
+  .mat-mdc-header-cell {
     border-right: 1px solid rgba(0, 0, 0, 0.12);
 
     &:not(:nth-child(1)) {
@@ -51,7 +41,7 @@
   background-color: rgba(240, 80, 80, 1);
 }
 
-.mat-menu-item {
+.mat-mdc-menu-item {
   height: 100%;
   width: 100%;
 }
@@ -73,7 +63,7 @@
   --width: 350px;
   --height: 500px;
   --border-radius: 12px;
-  
+
   .calendar-container {
     ::ng-deep .mat-calendar {
       width: 100%;

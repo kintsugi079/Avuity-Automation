@@ -1,5 +1,6 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
+import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
   Component,
@@ -11,27 +12,50 @@ import {
   SimpleChanges,
   ViewChild
 } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
   MatAutocomplete,
+  MatAutocompleteModule,
   MatAutocompleteSelectedEvent,
   MatAutocompleteTrigger
 } from '@angular/material/autocomplete';
-import { MatCheckboxChange } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
+import { MatChipsModule } from '@angular/material/chips';
 import { MatOption } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { debounceTime } from 'rxjs';
 import { Base } from '../../../../../commons/base';
+import { DomSanitizerPipeModule } from '../../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pipe.module';
 import { copy } from '../../../../../utils/copy';
 import { focusElement } from '../../../../../utils/utils';
 import { Option, OptionGroup } from '../../../models/options';
 
+import '../../../../../utils/ext';
+
 @Component({
-  standalone: false,
   selector: 'mat-multi-select-grp',
   templateUrl: './multi-select-grp.component.html',
-  styleUrls: ['./multi-select-grp.component.scss']
+  styleUrls: ['./multi-select-grp.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatChipsModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    DomSanitizerPipeModule,
+    HighlightPipeModule
+  ]
 })
-export class MultiSelectGrpComponent extends Base implements AfterViewInit, OnChanges {
+export class MatMultiSelectGrpComponent extends Base implements AfterViewInit, OnChanges {
 
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
 

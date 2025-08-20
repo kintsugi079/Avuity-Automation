@@ -71,7 +71,7 @@
         <ion-label class="text-sm border-2 text-[#555555] border-[#CCCCCC] bg-[#DDDDDD] rounded-md px-3 py-1">Can not
           calculate</ion-label>
 
-        <button mat-button style="float: right;" (click)="bll.exportExcel();">
+        <button matButton style="float: right;" (click)="bll.exportExcel();">
           <img src="/assets/logos/exportTable.png" />
         </button>
       </div>
@@ -86,7 +86,7 @@
             </th>
 
             <td mat-cell *matCellDef="let cell">
-              <button mat-icon-button [style.marginLeft.px]="cell.level * 10" (click)="loadTableData(cell);">
+              <button matIconButton [style.marginLeft.px]="cell.level * 10" (click)="loadTableData(cell);">
                 <mat-icon class="mat-icon-rtl-mirror" [style.visibility]="!cell.hasChildren ? 'hidden' : ''">
                   {{cell.expanded ? 'expand_more' : 'chevron_right'}}
                 </mat-icon>

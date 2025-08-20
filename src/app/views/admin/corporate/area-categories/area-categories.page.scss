@@ -31,13 +31,14 @@
         width: 35% !important;
     }
 
-    .mat-table {
+    .mat-mdc-table {
         border: 1px solid #e0e0e0;
         width: 100%;
 
         th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         td button {
@@ -49,8 +50,8 @@
             padding: 0 12px !important;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
             &:not(:last-child) {
                 border-right: 1px solid rgba(0, 0, 0, 0.12);
@@ -60,10 +61,6 @@
             }
         }
     }
-}
-
-ion-progress-bar {
-    position: fixed;
 }
 
 ion-icon {

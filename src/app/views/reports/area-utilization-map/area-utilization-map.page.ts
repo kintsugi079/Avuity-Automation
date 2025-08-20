@@ -33,7 +33,7 @@ export class AreaUtilizationMapPage extends BaseReport implements OnInit {
 
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.addSubscription(this.bll.route.queryParams.subscribe(async (params) => {
       this.selectedFloor = params.floorId;
       this.areas = params.areas ? params.areas.split(',') : [];

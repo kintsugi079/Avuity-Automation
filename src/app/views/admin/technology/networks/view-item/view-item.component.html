@@ -40,14 +40,14 @@
 
 
     <div class="flex space-x-2 items-center pb-4" style="margin-top: 15px;">
-      <button mat-flat-button color="primary" (click)="addGateway()">
+      <button matButton="filled" color="primary" (click)="addGateway()">
         Add Gateway
       </button>
       <span class="flex-grow"></span>
-      <button mat-stroked-button (click)="monitorUnmonitorNetwork(true)">
+      <button matButton="outlined" (click)="monitorUnmonitorNetwork(true)">
         Monitor Gateway & Sensors
       </button>
-      <button mat-flat-button color="warn" (click)="monitorUnmonitorNetwork(false)">
+      <button matButton="filled" color="warn" (click)="monitorUnmonitorNetwork(false)">
         Stop Monitoring Gateway & Sensors
       </button>
     </div>
@@ -66,16 +66,16 @@
         <td class="px-6 py-4 border">{{gateway.gatewayName}}</td>
         <td class="px-6 py-4 border">{{gateway.isMonitored}}</td>
         <td class="px-6 py-4 border">
-          <a mat-icon-button color="primary" class="small-icon-button"
+          <a matIconButton color="primary" class="small-icon-button"
             href="{{baseUrl}}/gateways/view-gateway/{{gateway.GatewayId}}" target="_blank">
             <mat-icon>visibility</mat-icon>
           </a>
-          <a mat-icon-button color="primary" class="small-icon-button"
+          <a matIconButton color="primary" class="small-icon-button"
             href="{{baseUrl}}/gateways/edit-gateway/{{gateway.GatewayId}}" target="_blank">
             <mat-icon>edit</mat-icon>
           </a>
 
-          <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteGateway(gateway)">
+          <button matIconButton color="warn" class="small-icon-button" (click)="deleteGateway(gateway)">
             <mat-icon>delete</mat-icon>
           </button>
         </td>
@@ -83,7 +83,7 @@
     </table>
 
     <div class="flex space-x-2 items-center pb-4" style="margin-top: 15px;">
-      <button mat-flat-button color="primary" (click)="addSensor()">
+      <button matButton="filled" color="primary" (click)="addSensor()">
         Add Sensor
       </button>
     </div>
@@ -104,16 +104,16 @@
         <td class="px-6 py-4 border"><img [src]="batteryLevel(sensor.batteryLvl)" style="height: 15px;" /></td>
         <td class="px-6 py-4 border">{{sensor.isMonitored}}</td>
         <td class="px-6 py-4 border" style="min-width: 130px;">
-          <a mat-icon-button color="primary" class="small-icon-button"
+          <a matIconButton color="primary" class="small-icon-button"
             href="{{baseUrl}}/sensors/view-sensor/{{sensor.SensorId}}" target="_blank">
             <mat-icon>visibility</mat-icon>
           </a>
-          <a mat-icon-button color="primary" class="small-icon-button"
+          <a matIconButton color="primary" class="small-icon-button"
             href="{{baseUrl}}/sensors/edit-sensor/{{sensor.SensorId}}" target="_blank">
             <mat-icon>edit</mat-icon>
           </a>
 
-          <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteSensor(sensor)">
+          <button matIconButton color="warn" class="small-icon-button" (click)="deleteSensor(sensor)">
             <mat-icon>delete</mat-icon>
           </button>
         </td>
@@ -123,7 +123,7 @@
   </section>
 
   <div class="flex justify-end items-end h-full space-x-2" style="margin-top: 20px;">
-    <button mat-stroked-button color="basic" (click)="onCancel()">
+    <button matButton="outlined" color="basic" (click)="onCancel()">
       OK
     </button>
   </div>

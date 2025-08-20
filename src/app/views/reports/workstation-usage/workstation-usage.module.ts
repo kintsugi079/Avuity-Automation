@@ -5,17 +5,17 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../directives/directives.module';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
-import { MatMixMultiSelectModule } from '../../../views/shared/fields/material/mix-multi-select/mix-multi-select.module';
-import { MatSingleSelectModule } from '../../../views/shared/fields/material/single-select/single-select.module';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { MatMixMultiSelectComponent } from '../../../views/shared/fields/material/mix-multi-select/mix-multi-select.component';
+import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 import { AreaDetailsComponent } from './area-details/area-details.component';
 import { MaterialModule } from './material.module';
+import { RoutingModule } from './workstation-usage-routing.module';
 import { WorkstationUsagePage } from './workstation-usage.page';
 
 import 'ol/ol.css';
-import { RoutingModule } from './workstation-usage-routing.module';
 
 @NgModule({
   declarations: [
@@ -28,11 +28,11 @@ import { RoutingModule } from './workstation-usage-routing.module';
     IonicModule,
     MaterialModule,
     MatDateRangeModule,
-    SingleSelectModule,
-    MultiSelectModule,
+    SingleSelectComponent,
+    MultiSelectComponent,
     WeekdaysComponent,
-    MatSingleSelectModule,
-    MatMixMultiSelectModule,
+    MatSingleSelectComponent,
+    MatMixMultiSelectComponent,
     NoDataFoundComponent,
     DirectivesModule,
     RoutingModule

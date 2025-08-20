@@ -1,28 +1,19 @@
 <div class="dual-listbox-vertical-container">
   <!-- Control Buttons (Now above the dual-listbox-container) -->
   <div class="dual-listbox-actions">
-    <button 
-      mat-flat-button 
-      color="primary" 
-      class="move-button"
-      [disabled]="availableSelectedCount === 0 || isLoading"
-      (click)="moveToAssigned()"
+    <button matButton="filled" color="primary" class="move-button"
+      [disabled]="availableSelectedCount === 0 || isLoading" (click)="moveToAssigned()"
       title="Move selected to assigned">
       <mat-icon>arrow_forward</mat-icon>
       <span>Add</span>
     </button>
-    <button 
-      mat-flat-button 
-      color="warn" 
-      class="move-button"
-      [disabled]="assignedSelectedCount === 0 || isLoading"
-      (click)="moveToAvailable()"
-      title="Move selected to available">
+    <button matButton="filled" color="warn" class="move-button" [disabled]="assignedSelectedCount === 0 || isLoading"
+      (click)="moveToAvailable()" title="Move selected to available">
       <mat-icon>arrow_back</mat-icon>
       <span>Remove</span>
     </button>
   </div>
-  
+
   <div class="dual-listbox-container">
     <!-- Available Areas (Left Side) -->
     <div class="listbox-section">
@@ -30,14 +21,10 @@
         <h3 class="listbox-title">Available Areas</h3>
         <span class="listbox-count">{{availableCount}} areas</span>
       </div>
-      
+
       <div class="search-container">
-        <input 
-          type="search" 
-          placeholder="Search available areas..."
-          class="search-input"
-          [(ngModel)]="availableSearchText"
-          (input)="onAvailableSearchChange()">
+        <input type="search" placeholder="Search available areas..." class="search-input"
+          [(ngModel)]="availableSearchText" (input)="onAvailableSearchChange()">
       </div>
 
       <div class="table-container">
@@ -45,17 +32,13 @@
           <!-- Select Column -->
           <ng-container matColumnDef="select">
             <th mat-header-cell *matHeaderCellDef class="select-header">
-              <mat-checkbox 
-                color="primary" 
-                [checked]="isAvailableAllSelected()"
+              <mat-checkbox color="primary" [checked]="isAvailableAllSelected()"
                 [indeterminate]="availableSelectedCount > 0 && availableSelectedCount < availableDataSource.data.length"
                 (change)="onAvailableSelectAll($event.checked)">
               </mat-checkbox>
             </th>
             <td mat-cell *matCellDef="let item" class="select-cell">
-              <mat-checkbox 
-                color="primary" 
-                [checked]="isAvailableItemSelected(item)"
+              <mat-checkbox color="primary" [checked]="isAvailableItemSelected(item)"
                 (change)="onAvailableItemSelect(item, $event.checked)">
               </mat-checkbox>
             </td>
@@ -92,9 +75,8 @@
           </ng-container>
 
           <tr mat-header-row *matHeaderRowDef="availableDisplayedColumns; sticky: true"></tr>
-          <tr mat-row *matRowDef="let item; columns: availableDisplayedColumns;" 
-              class="table-row"
-              [class.selected-row]="isAvailableItemSelected(item)">
+          <tr mat-row *matRowDef="let item; columns: availableDisplayedColumns;" class="table-row"
+            [class.selected-row]="isAvailableItemSelected(item)">
           </tr>
         </table>
 
@@ -120,14 +102,10 @@
         <h3 class="listbox-title">Assigned Areas</h3>
         <span class="listbox-count">{{assignedCount}} areas</span>
       </div>
-      
+
       <div class="search-container">
-        <input 
-          type="search" 
-          placeholder="Search assigned areas..."
-          class="search-input"
-          [(ngModel)]="assignedSearchText"
-          (input)="onAssignedSearchChange()">
+        <input type="search" placeholder="Search assigned areas..." class="search-input"
+          [(ngModel)]="assignedSearchText" (input)="onAssignedSearchChange()">
       </div>
 
       <div class="table-container">
@@ -135,17 +113,13 @@
           <!-- Select Column -->
           <ng-container matColumnDef="select">
             <th mat-header-cell *matHeaderCellDef class="select-header">
-              <mat-checkbox 
-                color="primary" 
-                [checked]="isAssignedAllSelected()"
+              <mat-checkbox color="primary" [checked]="isAssignedAllSelected()"
                 [indeterminate]="assignedSelectedCount > 0 && assignedSelectedCount < assignedDataSource.data.length"
                 (change)="onAssignedSelectAll($event.checked)">
               </mat-checkbox>
             </th>
             <td mat-cell *matCellDef="let item" class="select-cell">
-              <mat-checkbox 
-                color="primary" 
-                [checked]="isAssignedItemSelected(item)"
+              <mat-checkbox color="primary" [checked]="isAssignedItemSelected(item)"
                 (change)="onAssignedItemSelect(item, $event.checked)">
               </mat-checkbox>
             </td>
@@ -182,9 +156,8 @@
           </ng-container>
 
           <tr mat-header-row *matHeaderRowDef="assignedDisplayedColumns; sticky: true"></tr>
-          <tr mat-row *matRowDef="let item; columns: assignedDisplayedColumns;" 
-              class="table-row"
-              [class.selected-row]="isAssignedItemSelected(item)">
+          <tr mat-row *matRowDef="let item; columns: assignedDisplayedColumns;" class="table-row"
+            [class.selected-row]="isAssignedItemSelected(item)">
           </tr>
         </table>
 
@@ -204,4 +177,4 @@
       </div>
     </div>
   </div>
-</div> 
+</div>

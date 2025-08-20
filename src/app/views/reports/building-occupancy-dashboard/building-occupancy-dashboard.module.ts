@@ -6,7 +6,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { IonicModule } from '@ionic/angular';
-import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { BuildingOccupancyDashboardPageRoutingModule } from './building-occupancy-dashboard-routing.module';
 import { BuildingOccupancyDashboardPage } from './building-occupancy-dashboard.page';
 
@@ -22,7 +22,7 @@ import { BuildingOccupancyDashboardPage } from './building-occupancy-dashboard.p
     MatInputModule,
     MatSelectModule,
     // Material
-    SingleSelectModule,
+    SingleSelectComponent,
     BuildingOccupancyDashboardPageRoutingModule
   ],
   declarations: [BuildingOccupancyDashboardPage]

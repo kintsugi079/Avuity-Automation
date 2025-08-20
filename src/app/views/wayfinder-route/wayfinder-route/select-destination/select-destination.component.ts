@@ -1,27 +1,26 @@
-import { Component,Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ModalController } from '@ionic/angular';
 import { Observable } from 'rxjs';
-import { WayFinderRouteBll } from './../wayfinder-route.bll';
 import { DeviceService } from '../../../../services/device/device.service';
-import { FormGroup,FormBuilder } from '@angular/forms';
-
+import { WayFinderRouteBll } from './../wayfinder-route.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-select-destination',
   templateUrl: './select-destination.component.html',
   styleUrls: ['./select-destination.component.scss']
 })
 export class SelectDestinationComponent implements OnInit {
 
-   @Input() buildingId: number;
-   @Input() buildingName: number;
-   @Input() floorId;
+  @Input() buildingId: number;
+  @Input() buildingName: number;
+  @Input() floorId;
 
   areas$: Observable<[]>;
   isLoading$: Observable<boolean>;
   isAreaLoading$: Observable<boolean>;
-  showPreference:boolean = false
+  showPreference: boolean = false
   selectedPreference = 'elevator';
   searchTerm = '';
   selectedOption: any;
@@ -30,53 +29,52 @@ export class SelectDestinationComponent implements OnInit {
   floor
   selectedFloorText
   areaFloorName
-  isMobileDevice:boolean
+  isMobileDevice: boolean
   searchText
   form!: FormGroup;
 
-  
-
   constructor(
+    private modalController: ModalController,
+    private formBuilder: FormBuilder,
     public bll: WayFinderRouteBll,
-    private modal: ModalController,
-    private device: DeviceService,
-    private formBuilder: FormBuilder
+    private device: DeviceService
   ) {
     this.isMobileDevice = this.device.isMobile()
     this.createForm()
-   }
-   createForm(){
+  }
+
+  private createForm(): void {
     this.form = this.formBuilder.group({
       searchText: ['']
     });
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.areas$ = this.bll.allAreas$
     this.isLoading$ = this.bll.isLoading$
     this.isAreaLoading$ = this.bll.isAreaLoading$
     this.bll.getAreas(this.buildingId)
   }
 
-  onAreaChanged(area){
+  onAreaChanged(area) {
     this.area = area
     this.areaFloorName = area.floorName
-    if(this.floorId != area.FloorId)
-    this.showPreference = true
+    if (this.floorId != area.FloorId)
+      this.showPreference = true
     else
-    this.showPreference = false
+      this.showPreference = false
   }
-  
-  closeModal(sendData){
-    if(sendData){
-      if(this.showPreference){
-        this.modal.dismiss({areaId:this.area.AreaId, areaName:this.area.areaName, preference:this.selectedPreference,floorId:this.floorId})
-      }else{
-        this.modal.dismiss({areaId:this.area.AreaId, areaName:this.area.areaName,floorId:this.floorId })
+
+  closeModal(sendData) {
+    if (sendData) {
+      if (this.showPreference) {
+        this.modalController.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, preference: this.selectedPreference, floorId: this.floorId })
+      } else {
+        this.modalController.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, floorId: this.floorId })
       }
-    }else{
-      this.modal.dismiss()
-    }   
+    } else {
+      this.modalController.dismiss()
+    }
   }
 
 }

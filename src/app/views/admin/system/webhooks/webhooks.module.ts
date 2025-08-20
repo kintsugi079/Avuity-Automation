@@ -6,9 +6,9 @@ import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSingleSelectModule } from '../../../../views/shared/fields/material/single-select/single-select.module';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { MaterialModule } from './material.module';
 import { WebhookDialogComponent } from './webhook-dialog/webhook-dialog.component';
 import { WebhooksRoutingModule } from './webhooks-routing.module';
@@ -24,10 +24,10 @@ import { WebhooksPage } from './webhooks.page';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerModule,
+    PagerComponent,
     MaterialModule,
-    MatSingleSelectModule,
-    MultiSelectComponent,
+    MatSingleSelectComponent,
+    MatMultiSelectComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,
     HighlightPipeModule,

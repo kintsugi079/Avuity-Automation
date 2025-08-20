@@ -41,7 +41,7 @@ export class OrganizationPage extends BasePage implements OnInit {
     this.createForm();
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.addSubscription(this.bll.isLoading$.subscribe(x => {
       this.isLoading = x;
     }));
@@ -83,8 +83,9 @@ export class OrganizationPage extends BasePage implements OnInit {
     this.form.get('organization').setValue('');
     this.internal = false;
     this.logo = '/assets/logos/avuity-logo2.png';
-    this.theme.setTheme('#FF9A00');
-    this.storage.setTheme('#FF9A00');
+    const defaultColor = this.theme.defaultColor;
+    this.theme.setTheme(defaultColor);
+    this.storage.setTheme(defaultColor);
   }
 
   async setValues(org: string): Promise<void> {

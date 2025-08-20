@@ -48,12 +48,12 @@ export class UserRolesPage extends BasePage implements OnInit {
 
   descFilter = new FormControl();
 
-  hierarchyFilter = new FormControl();
+  hierarchyFilter = new FormControl('');
 
   dataSource: MatTableDataSource<UserRoleVM>;
 
   readonly hierarchyOptions: any[] = [
-    { label: 'All' },
+    { label: 'All', value: '' },
     { label: '1', value: 1 },
     { label: '2', value: 2 },
     { label: '3', value: 3 },
@@ -124,7 +124,7 @@ export class UserRolesPage extends BasePage implements OnInit {
     super(bll);
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.subscribeData();
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 

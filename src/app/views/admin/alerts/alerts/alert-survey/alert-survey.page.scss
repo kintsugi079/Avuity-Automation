@@ -27,11 +27,11 @@
   max-width: 480px;
 }
 
-.mat-card-actions {
+.mat-mdc-card-actions {
   display: flex;
 }
 
-.mat-radio-button ~ .mat-radio-button {
+.mat-mdc-radio-button ~ .mat-mdc-radio-button {
   margin-left: 36px;
 }
 
@@ -62,7 +62,7 @@
     max-width: 350px;
   }
 
-  .mat-radio-button ~ .mat-radio-button {
+  .mat-mdc-radio-button ~ .mat-mdc-radio-button {
     margin-left: 20px;
   }
 

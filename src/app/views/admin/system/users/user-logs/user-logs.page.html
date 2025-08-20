@@ -51,7 +51,7 @@
           <ng-container matColumnDef="star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let a">
-              <button *ngIf="a.old!=null || a.new!=null" mat-icon-button color="primary" class="small-icon-button"
+              <button *ngIf="a.old!=null || a.new!=null" matIconButton color="primary" class="small-icon-button"
                 (click)="viewLog(a, $event)">
                 <mat-icon>visibility</mat-icon>
               </button>
@@ -91,7 +91,7 @@
 
           <ng-container matColumnDef="header-star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+              <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
               </button>
@@ -162,7 +162,7 @@
 
   <div class="actions flex flex-row flex-grow items-center">
     <span class="flex-grow"></span>
-    <button mat-stroked-button style="margin-bottom: 15px;" (click)="onModalDismissed($event)">
+    <button matButton="outlined" style="margin-bottom: 15px;" (click)="onModalDismissed($event)">
       Ok
     </button>
   </div>

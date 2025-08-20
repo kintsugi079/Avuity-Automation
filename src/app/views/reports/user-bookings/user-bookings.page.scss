@@ -93,6 +93,7 @@
   th {
     font-weight: bold;
     font-size: 14px;
+    color: gray;
   }
 
   .mat-mdc-cell {
@@ -116,10 +117,6 @@
       padding: 0 10px;
     }
   }
-}
-
-ion-progress-bar {
-  position: fixed;
 }
 
 ion-icon {

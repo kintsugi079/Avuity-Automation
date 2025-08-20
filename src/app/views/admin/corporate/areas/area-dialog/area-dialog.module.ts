@@ -3,10 +3,10 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../../directives/directives.module';
-import { MultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
-import { MatSingleSelectModule } from '../../../../../views/shared/fields/material/single-select/single-select.module';
-import { MultiSelectModule } from '../../../../../views/shared/fields/multi-select/multi-select.module';
+import { MatMultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatSearchSelectComponent } from '../../../../../views/shared/fields/material/search-select/search-select.component';
+import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
+import { MultiSelectComponent } from '../../../../../views/shared/fields/multi-select/multi-select.component';
 import { AreaDialogComponent } from '../area-dialog/area-dialog.component';
 import { MaterialModule } from './material.module';
 
@@ -20,10 +20,10 @@ import { MaterialModule } from './material.module';
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
-    MultiSelectModule,
-    MatSingleSelectModule,
     MultiSelectComponent,
-    MatSearchSelectModule,
+    MatSingleSelectComponent,
+    MatMultiSelectComponent,
+    MatSearchSelectComponent,
     DirectivesModule
   ]
 })

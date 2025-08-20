@@ -23,7 +23,7 @@ import { CustomControl, DEFAULT_COLOR_FEATURE, DRAW_CONTROL, OVERLAY, createFeat
 import { MotionZoneEditComponent } from '../../monitoring/motion-zone-report/motion-zone-edit/motion-zone-edit.component';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'motion-zone-map',
   templateUrl: './motion-zone-map.component.html',
   styleUrls: ['./motion-zone-map.component.scss']
@@ -59,7 +59,7 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
   constructor(
     private api: ApiService,
     private toast: ToastService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private router: Router
   ) {
 
@@ -187,7 +187,7 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
       });
     }
 
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: MotionZoneEditComponent,
       canDismiss: true,
       componentProps: {

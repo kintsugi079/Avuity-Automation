@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
-import { MultiSelectModule } from '../../shared/fields/multi-select/multi-select.module';
+import { MultiSelectComponent } from '../../shared/fields/multi-select/multi-select.component';
 import { BuildingStackPlanPageRoutingModule } from './building-stack-plan-routing.module';
 import { BuildingStackPlanPage } from './building-stack-plan.page';
 
@@ -15,7 +15,7 @@ import { BuildingStackPlanPage } from './building-stack-plan.page';
     ReactiveFormsModule,
     IonicModule,
     MatSelectModule,
-    MultiSelectModule,
+    MultiSelectComponent,
     NgxDaterangepickerMd.forRoot(),
     BuildingStackPlanPageRoutingModule
   ],

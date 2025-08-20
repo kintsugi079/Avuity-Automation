@@ -9,7 +9,7 @@ import { DatePickerPage } from '../date-picker/date-picker.page';
 import { GeneralAdmissionBll } from './general-admission.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-general-admission',
   templateUrl: './general-admission.page.html',
   styleUrls: ['./general-admission.page.scss'],
@@ -104,7 +104,7 @@ export class GeneralAdmissionPage implements OnInit {
 
   async popUpDatePicker(e: Event) {
     let opts = this.isMobileDevice ? {} : { event: e }
-    const popoverController = await this.popoverController.create({
+    const popover = await this.popoverController.create({
       component: DatePickerPage,
       cssClass: this.device.isMobile() ? 'popover-content-mobile' : 'popover-content-ga-web',
       ...opts,
@@ -119,20 +119,17 @@ export class GeneralAdmissionPage implements OnInit {
       },
     });
 
-    await popoverController.present();
+    await popover.present();
 
-    let data = await popoverController.onDidDismiss();
-    if (data.data)
+    let data = await popover.onDidDismiss();
+    if (data.data) {
       this.selectedDates = data.data;
+    }
   }
-
 
   closeModal() {
     this.modalController.dismiss();
   }
-
   //#endregion FORM GETTERS
 
-
 }
-

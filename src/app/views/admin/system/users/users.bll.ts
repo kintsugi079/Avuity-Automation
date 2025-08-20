@@ -19,14 +19,14 @@ export class UsersBll extends BaseBll {
 
   private userRoleName: string;
 
-  userRoles: UserRole[] = [{ userRole: 'All' }];
+  userRoles: UserRole[] = [{ userRole: 'All', UserTypeId: '' }];
 
   filtertedUserRoles: UserRole[];
 
   bookingRestrictions: BookingRestriction[];
 
   readonly statusOptions: any[] = [
-    { label: 'All' },
+    { label: 'All', value: '' },
     { label: 'Active', value: '10' },
     { label: 'Inactive', value: '20' }
   ];

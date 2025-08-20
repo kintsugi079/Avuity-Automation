@@ -15,10 +15,10 @@ export class NodeInfoComponent implements OnInit {
   @Input() type:string
 
   constructor(
-    private popover: PopoverController
+    private popoverController: PopoverController
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     //Capitalize first letter
     this.type = this.type?.charAt(0).toUpperCase() + this.type?.slice(1);
     
@@ -34,7 +34,7 @@ export class NodeInfoComponent implements OnInit {
   }
 
   closePopover(){
-    this.popover.dismiss()
+    this.popoverController.dismiss()
   }
 
 }

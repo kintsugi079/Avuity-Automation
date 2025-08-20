@@ -4,32 +4,47 @@ import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { BusinessDivisionDialogComponent } from './business-division-dialog/business-division-dialog.component';
-import { BusinessDivision, BusinessDivisionBll } from './business-division.bll';
+import { BusinessDivision, BusinessDivisionsBll } from './business-divisions.bll';
+import { isUndefined } from 'src/app/utils/utils';
 
 @Component({
   standalone: false,
-  selector: 'app-business-division',
-  templateUrl: './business-division.page.html',
-  styleUrls: ['./business-division.page.scss'],
-  providers: [BusinessDivisionBll]
+  selector: 'app-business-divisions',
+  templateUrl: './business-divisions.page.html',
+  styleUrls: ['./business-divisions.page.scss'],
+  providers: [BusinessDivisionsBll]
 })
-export class BusinessDivisionPage extends BasePage implements OnInit {
+export class BusinessDivisionsPage extends BasePage implements OnInit {
 
   isLoading: boolean;
 
   busy: boolean;
 
-  constructor(public bll: BusinessDivisionBll,
-    private dialog: MatDialog) {
+  get tableData(): BusinessDivision[] {
+    return this.bll.dataSource;
+  }
+
+  get totalCount(): number | undefined {
+    return this.tableData?.length;
+  }
+
+  get hasTableData(): boolean {
+    return !isUndefined(this.totalCount);
+  }
+
+  constructor(
+    public bll: BusinessDivisionsBll,
+    private dialog: MatDialog
+  ) {
     super();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.bll.loadBusinessDivisions();
   }
 
-
-  showCreateItem(): void {
+  createItem(): void {
     const data = { item: new BusinessDivision(), bll: this.bll };
     this.dialog.open(BusinessDivisionDialogComponent, {
       data: data,
@@ -43,10 +58,6 @@ export class BusinessDivisionPage extends BasePage implements OnInit {
       data: data,
       width: '400px'
     });
-  }
-
-  editItem(alert: BusinessDivision): void {
-    //this.bll.editAlert(alert);
   }
 
   deleteItem(a: BusinessDivision): void {

@@ -1,8 +1,12 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { Base } from '../../../../commons/base';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { AcceptType } from '../../../../commons/accept-types';
+import { Base } from '../../../../commons/base';
 import {
   Dimension,
   FileSize,
@@ -13,12 +17,20 @@ import {
 } from '../../../../commons/file-wrap';
 import { ToastService } from '../../../../services/toast/toast.service';
 import { getFileExtension, getFileNameWithoutExtension } from '../../../../utils/utils';
+import { AuthImageComponent } from '../../auth-image/auth-image.component';
 
 @Component({
-  standalone:false,
   selector: 'img-file',
   templateUrl: './img-file.component.html',
   styleUrls: ['./img-file.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    AuthImageComponent
+  ],
   host: {
     '[style.--box-width]': 'box.width',
     '[style.--box-height]': 'box.height'

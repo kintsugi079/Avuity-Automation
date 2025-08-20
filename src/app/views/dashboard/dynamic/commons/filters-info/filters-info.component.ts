@@ -9,7 +9,7 @@ import { Filters } from '../../models/filters/filters';
 import { IWidgetBll } from '../../models/widget.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'filters-info',
   templateUrl: './filters-info.component.html',
   host: {

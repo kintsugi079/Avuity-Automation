@@ -1,12 +1,21 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule, PopoverController } from '@ionic/angular';
 import { Observable, Subscription } from 'rxjs';
+import { FilterPipeModule } from '../../../../pipes/filter/filter.pipe.module';
 
 @Component({
-  standalone:false,
   selector: 'app-search-select',
   templateUrl: './search-select.component.html',
-  styleUrls: ['./search-select.component.scss']
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    FilterPipeModule
+  ]
 })
 export class SearchSelectComponent implements OnInit, OnDestroy {
 
@@ -24,7 +33,7 @@ export class SearchSelectComponent implements OnInit, OnDestroy {
 
   listSubscription: Subscription;
 
-  constructor(private popover: PopoverController) {
+  constructor(private popoverController: PopoverController) {
     // Do nothing
   }
 
@@ -40,7 +49,7 @@ export class SearchSelectComponent implements OnInit, OnDestroy {
 
   selectItem(item: any) {
     this.selectedItem = item;
-    this.popover.dismiss(item);
+    this.popoverController.dismiss(item);
   }
 
   ngOnDestroy(): void {

@@ -15,7 +15,7 @@ interface DialogData {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'rename-layout',
   templateUrl: './rename.component.html',
   styleUrls: ['./rename.component.scss'],

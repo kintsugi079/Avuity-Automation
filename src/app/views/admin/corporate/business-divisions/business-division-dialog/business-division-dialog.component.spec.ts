@@ -1,19 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
+import { BusinessDivisionDialogComponent } from './business-division-dialog.component';
 
-import { BusinessDivisionPage } from './business-division.page';
-
-describe('BusinessDivisionPage', () => {
-  let component: BusinessDivisionPage;
-  let fixture: ComponentFixture<BusinessDivisionPage>;
+describe('BusinessDivisionDialogComponent', () => {
+  let component: BusinessDivisionDialogComponent;
+  let fixture: ComponentFixture<BusinessDivisionDialogComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ BusinessDivisionPage ],
+      declarations: [BusinessDivisionDialogComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(BusinessDivisionPage);
+    fixture = TestBed.createComponent(BusinessDivisionDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

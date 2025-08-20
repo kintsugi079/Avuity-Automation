@@ -19,6 +19,7 @@ export interface ResizeElementOptions {
   selector: '[resizeElement]'
 })
 export class ResizeElementDirective implements OnInit, OnDestroy {
+
   @Input('resizeElement') options: ResizeElementOptions = { directions: ['right'] };
 
   @Output() resizeStart = new EventEmitter<void>();
@@ -32,9 +33,9 @@ export class ResizeElementDirective implements OnInit, OnDestroy {
     private el: ElementRef,
     private renderer: Renderer2,
     private zone: NgZone
-  ) {}
+  ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     const directions = this.options.directions || ['right'];
     this.targetEl = this.resolveTargetElement();
 
@@ -77,7 +78,7 @@ export class ResizeElementDirective implements OnInit, OnDestroy {
     event.preventDefault();
     const startWidth = this.targetEl.offsetWidth;
     const startX = event.clientX;
-    const startLeft = this.targetEl.getBoundingClientRect().left;
+    // const startLeft = this.targetEl.getBoundingClientRect().left;
 
     this.zone.run(() => this.resizeStart.emit());
 
@@ -89,7 +90,7 @@ export class ResizeElementDirective implements OnInit, OnDestroy {
       } else if (direction === 'left') {
         const dx = e.clientX - startX;
         newWidth = startWidth - dx;
-        const newLeft = startLeft + dx;
+        // const newLeft = startLeft + dx;
         if (newWidth > 0) {
           //this.renderer.setStyle(this.targetEl, 'left', `${newLeft}px`);
         }
@@ -113,7 +114,8 @@ export class ResizeElementDirective implements OnInit, OnDestroy {
     document.addEventListener('mouseup', stopResize);
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.listeners.forEach(unlisten => unlisten());
   }
+
 }

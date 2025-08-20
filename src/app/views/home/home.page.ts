@@ -74,7 +74,7 @@ export class HomePage extends BasePage implements OnInit {
 
   constructor(
     private storage: StorageService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private device: DeviceService,
     private route: ActivatedRoute,
     private alert: AlertService,
@@ -250,7 +250,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   async bookingInfoScanSpace(areaId) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: BookingInfoPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-web',
       componentProps: {
@@ -272,7 +272,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   async openReserveAreaModal() {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: ReserveBookingPage,
       breakpoints: [0, 0.2, 0.5, 1],
       initialBreakpoint: 1.0,
@@ -298,8 +298,6 @@ export class HomePage extends BasePage implements OnInit {
 
   private initHome(): void {
     this.bll.getUserName();
-
-    this.menu.collapseMenu();
 
     this.storage.getAccessRole().then(async (access) => {
       if (!access.BOOKING?.includes('generalBuidlingCheckIn')) {
@@ -450,7 +448,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   async viewMembers(members) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: ViewMembersPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : '',
       componentProps: {
@@ -461,7 +459,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   async bookingInfo(booking) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: BookingInfoPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-web',
       backdropDismiss: false,
@@ -480,7 +478,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   async reserveFavorite(favorite) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: ReserveBookingPage,
       //cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h : 'sc-ion-modal-ga-web,
       breakpoints: [0, 0.2, 0.5, 1],
@@ -504,7 +502,7 @@ export class HomePage extends BasePage implements OnInit {
 
   async openAlerts() {
     this.alert.refreshAlertCount();
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: Alert,
     })
     await modal.present();

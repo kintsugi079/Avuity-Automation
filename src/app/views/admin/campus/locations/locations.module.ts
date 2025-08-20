@@ -4,13 +4,13 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../directives/directives.module';
-import { PagerModule } from '../../../../views/shared/pager/pager.module';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { MaterialModule } from '../material.module';
 import { CreateEditLocationComponent } from './create-edit-location/create-edit-location.component';
 import { LocationsPageRoutingModule } from './locations-routing.module';
 import { LocationsPage } from './locations.page';
 import { ViewLocationComponent } from './view-location/view-location.component';
-import { NoDataFoundComponent } from 'src/app/views/shared/fallback/no-data-found/no-data-found.component';
 
 @NgModule({
   declarations: [
@@ -25,7 +25,7 @@ import { NoDataFoundComponent } from 'src/app/views/shared/fallback/no-data-foun
     IonicModule,
     MaterialModule,
     MatSlideToggleModule,
-    PagerModule,
+    PagerComponent,
     DirectivesModule,
     NoDataFoundComponent,
     LocationsPageRoutingModule

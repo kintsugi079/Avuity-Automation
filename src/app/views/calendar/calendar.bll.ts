@@ -64,7 +64,7 @@ export class CalendarBll extends BaseBll {
 
   constructor(
     injector: Injector,
-    private modal: ModalController
+    private modalController: ModalController
   ) {
     super(injector);
   }
@@ -394,7 +394,7 @@ export class CalendarBll extends BaseBll {
   }
 
   async openMyBookingsModal(opts = {}) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: BookingPopupPage,
       ...opts,
     });
@@ -440,7 +440,7 @@ export class CalendarBll extends BaseBll {
   }
 
   async bookingInfo(booking) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: BookingInfoPage,
       cssClass: this.isMobile ? '' : 'sc-ion-modal-web',
       breakpoints: [0, 0.2, 0.85, 1],

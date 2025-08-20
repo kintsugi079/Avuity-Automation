@@ -36,7 +36,7 @@ export class AttachEntryElevatorComponent implements OnInit {
   constructor(
     private api: ApiService,
     private mapService: MapService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private alert: AlertService
   ) { }
 
@@ -363,9 +363,9 @@ export class AttachEntryElevatorComponent implements OnInit {
       floor.accessFloor = false
     })
     if (data)
-      this.modal.dismiss(this.selectedFloors)
+      this.modalController.dismiss(this.selectedFloors)
     else
-      this.modal.dismiss()
+      this.modalController.dismiss()
   }
 
 }

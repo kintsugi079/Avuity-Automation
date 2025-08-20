@@ -16,7 +16,7 @@ import { DailyBookingBll } from './dailybooking.bll';
 import { UsageData, dailyBookingReport } from './dailybooking.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-dailybooking',
   templateUrl: './dailybooking.page.html',
   styleUrls: ['./dailybooking.page.scss'],
@@ -37,7 +37,7 @@ export class DailyBookingPage extends BaseReport implements OnInit {
 
   constructor(
     private device: DeviceService,
-    private modal: ModalController,
+    private modalController: ModalController,
     public bll: DailyBookingBll,
     private api: ApiService,
     private toast: ToastService,
@@ -48,7 +48,7 @@ export class DailyBookingPage extends BaseReport implements OnInit {
     this.isMobileDevice = this.device.isMobile();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.getAreaUsageData();
   }
 
@@ -101,7 +101,7 @@ export class DailyBookingPage extends BaseReport implements OnInit {
     cssClass: 'create-edit-popup',
     canDismiss: true,
   }) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: CreateEditPage,
       ...opts,
       componentProps: {
@@ -155,7 +155,7 @@ export class DailyBookingPage extends BaseReport implements OnInit {
     cssClass: 'create-edit-popup',
     canDismiss: true,
   }) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: CreateEditPage,
       ...opts,
       componentProps: {

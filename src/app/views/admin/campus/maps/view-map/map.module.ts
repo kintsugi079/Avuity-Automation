@@ -3,12 +3,12 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../../directives/directives.module';
-import { AuthImageModule } from '../../../../../views/shared/auth-image/auth-image.module';
+import { AuthImageComponent } from '../../../../../views/shared/auth-image/auth-image.component';
 import { ChangeConfirmationModule } from '../../../../../views/shared/dialogs/change-confirmation/change-confirmation.module';
-import { MatMultiSelectGrpModule } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.module';
-import { MatSearchSelectModule } from '../../../../../views/shared/fields/material/search-select/search-select.module';
-import { MatSingleSelectModule } from '../../../../../views/shared/fields/material/single-select/single-select.module';
-import { MatTimeRangeModule } from '../../../../../views/shared/fields/material/time-range/time-range.module';
+import { MatMultiSelectGrpComponent } from '../../../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
+import { MatSearchSelectComponent } from '../../../../../views/shared/fields/material/search-select/search-select.component';
+import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
+import { MatTimeRangeComponent } from '../../../../../views/shared/fields/material/time-range/time-range.component';
 import { AreaDialogModule } from '../../../corporate/areas/area-dialog/area-dialog.module';
 import { MapDialogModule } from '../map-dialog/map-dialog.module';
 import { FloorConfigComponent } from './floor-config/floor-config.component';
@@ -35,11 +35,11 @@ import 'ol/ol.css';
     IonicModule,
     ReactiveFormsModule,
     MaterialModule,
-    MatSingleSelectModule,
-    MatSearchSelectModule,
-    MatMultiSelectGrpModule,
-    MatTimeRangeModule,
-    AuthImageModule,
+    MatSingleSelectComponent,
+    MatSearchSelectComponent,
+    MatMultiSelectGrpComponent,
+    MatTimeRangeComponent,
+    AuthImageComponent,
     AreaDialogModule,
     MapDialogModule,
     ChangeConfirmationModule,

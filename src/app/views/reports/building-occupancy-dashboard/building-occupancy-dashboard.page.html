@@ -4,7 +4,7 @@
       Building Occupancy Dashboard
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -27,15 +27,15 @@
           <p class="text-gray-800 font-medium text-sm py-1">Date</p>
           <div
             class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-           
-              <div class="flex flex-row h-5">
-                <input readonly class="date-input"  [matDatepicker]="startPicker" required
-                  [(ngModel)]="bll.startDate" [max]="bll.maxDate" (click)="startPicker.open()">
-                <mat-datepicker-toggle class="flex items-center" matIconSuffix
-                  [for]="startPicker"></mat-datepicker-toggle>
-                <mat-datepicker [startAt]="bll.startDate" #startPicker></mat-datepicker>
-              </div>
-            
+
+            <div class="flex flex-row h-5">
+              <input readonly class="date-input" [matDatepicker]="startPicker" required [(ngModel)]="bll.startDate"
+                [max]="bll.maxDate" (click)="startPicker.open()">
+              <mat-datepicker-toggle class="flex items-center" matIconSuffix
+                [for]="startPicker"></mat-datepicker-toggle>
+              <mat-datepicker [startAt]="bll.startDate" #startPicker></mat-datepicker>
+            </div>
+
           </div>
         </div>
 
@@ -43,12 +43,12 @@
           <p class="text-gray-800 font-medium text-sm py-1">Time</p>
           <div class="custom-form-field flex items-center rounded-md  h-8 shadow-sm border-gray-300 bg-white">
             <div class="custom-infix-form-field flex  rounded-md items-center h-8 border-2 border-gray-300">
-                <mat-select class="custom-mat-select" disableOptionCentering [(ngModel)]="bll.startTime"
-                  (selectionChange)="changeTimeValues()">
-                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                    {{time.timeValue}}
-                  </mat-option>
-                </mat-select>
+              <mat-select class="custom-mat-select" disableOptionCentering [(ngModel)]="bll.startTime"
+                (selectionChange)="changeTimeValues()">
+                <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                  {{time.timeValue}}
+                </mat-option>
+              </mat-select>
             </div>
           </div>
         </div>

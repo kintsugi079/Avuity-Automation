@@ -1,5 +1,6 @@
 <h1 mat-dialog-title *ngIf="type == 'create'">Create Location</h1>
 <h1 mat-dialog-title *ngIf="type == 'edit'">Update Location: {{locationData.locationName}}</h1>
+
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
 <mat-dialog-content>
@@ -60,11 +61,12 @@
     </div>
   </form>
 </mat-dialog-content>
+
 <mat-dialog-actions align="end">
-  <button mat-stroked-button color="basic" (click)="onCancel()" [disabled]="isLoading">
+  <button [disabled]="isLoading" cdkFocusInitial matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
-  <button mat-flat-button color="primary" [disabled]="locationForm.invalid || isLoading"
+  <button matButton="filled" color="primary" [disabled]="locationForm.invalid || isLoading"
     (click)="onCreateUpdateLocation()">
     Save
   </button>

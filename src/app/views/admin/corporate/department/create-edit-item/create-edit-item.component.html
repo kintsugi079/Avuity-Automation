@@ -1,74 +1,68 @@
 <h1 mat-dialog-title>{{data?.DepartmentId?'Update':'Create'}} Department</h1>
-<mat-dialog-content >
-    <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;" ></mat-spinner>
-    <form [hidden]="isLoading" [formGroup]="form" class="flex flex-col w-full space-y-2">
 
-      <div>
-        <p class="text-gray-800 font-medium text-sm py-1">Business Division</p>
-        <mat-select formControlName="BusinessDivisionId" disableRipple  class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
-            <mat-option *ngFor="let div of businessDivisions" [value]="div.BusinessDivisionId">
-                {{div.divisionName}}
-            </mat-option>
-        </mat-select>
-        <ion-text color="danger"
-            *ngIf="form.controls.BusinessDivisionId.invalid  &&
+<mat-dialog-content>
+  <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner>
+  <form [hidden]="isLoading" [formGroup]="form" class="flex flex-col w-full space-y-2">
+
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Business Division</p>
+      <mat-select formControlName="BusinessDivisionId" disableRipple
+        class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+        <mat-option *ngFor="let div of businessDivisions" [value]="div.BusinessDivisionId">
+          {{div.divisionName}}
+        </mat-option>
+      </mat-select>
+      <ion-text color="danger" *ngIf="form.controls.BusinessDivisionId.invalid  &&
             (form.controls.BusinessDivisionId.touched || form.controls.BusinessDivisionId.dirty)">
-            <span class="text-xs">Business Division is Required</span>
-        </ion-text>
+        <span class="text-xs">Business Division is Required</span>
+      </ion-text>
     </div>
 
-      <div>
-        <p class="text-gray-800 font-medium text-sm py-1">Department Name</p>
-        <div class="relative rounded-md shadow-sm">
-          <input formControlName="departmentName" type="text"
-            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
-        </div>
-        <ion-text color="danger"
-            *ngIf="form.controls.departmentName.invalid  &&
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Department Name</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="departmentName" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <ion-text color="danger" *ngIf="form.controls.departmentName.invalid  &&
             (form.controls.departmentName.touched || form.controls.departmentName.dirty)">
-            <span class="text-xs">Department Name is Required</span>
-          </ion-text>
-      </div>
+        <span class="text-xs">Department Name is Required</span>
+      </ion-text>
+    </div>
 
-      <div>
-        <p class="text-gray-800 font-medium text-sm py-1">Department Desc</p>
-        <div class="relative rounded-md shadow-sm">
-          <input formControlName="departmentDesc" id="descField" type="text"
-            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
-        </div>
-        <ion-text color="danger"
-            *ngIf="form.controls.departmentDesc.invalid  &&
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Department Desc</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="departmentDesc" id="descField" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <ion-text color="danger" *ngIf="form.controls.departmentDesc.invalid  &&
             (form.controls.departmentDesc.touched || form.controls.departmentDesc.dirty)">
-            <span class="text-xs">Department Desc is Required</span>
-          </ion-text>
-      </div>
-      
+        <span class="text-xs">Department Desc is Required</span>
+      </ion-text>
+    </div>
 
-      <div>
-        <p class="text-gray-800 font-medium text-sm py-1">Capacity</p>
-        <div class="relative rounded-md shadow-sm">
-          <input formControlName="capacity" id="capacityField" type="text"
-            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
-        </div>
-        <ion-text color="danger"
-            *ngIf="form.controls.capacity.invalid  &&
+
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Capacity</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="capacity" id="capacityField" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <ion-text color="danger" *ngIf="form.controls.capacity.invalid  &&
             (form.controls.capacity.touched || form.controls.capacity.dirty)">
-            <span class="text-xs">Capacity Name is Required</span>
-          </ion-text>
-      </div>
+        <span class="text-xs">Capacity Name is Required</span>
+      </ion-text>
+    </div>
 
-      <div class="flex justify-end items-end h-full space-x-2">
-        <button  mat-stroked-button color="basic"
-          (click)="onCancel()">
-          Cancel
-        </button>
-        <button  mat-flat-button color="primary"
-          [disabled]="form.invalid"
-          (click)="createUpdateItem()">
-          Save
-        </button>
-      </div>
+  </form>
+</mat-dialog-content>
 
-    </form>
-  </mat-dialog-content>
-  
+<mat-dialog-actions align="end">
+  <button matButton="outlined" color="basic" (click)="onCancel()">
+    Cancel
+  </button>
+  <button matButton="filled" color="primary" [disabled]="form.invalid" (click)="createUpdateItem()">
+    Save
+  </button>
+</mat-dialog-actions>

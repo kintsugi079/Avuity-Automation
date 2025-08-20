@@ -1,13 +1,13 @@
 :host {
   max-height: 100vh;
-  --content-height: calc(100vh - 52px - 16px - 56px * 2 - 13px);
+  --content-height: calc(100vh - 52px - 16px - 56px * 2 - 16px);
 }
 
 .content {
   overflow-x: hidden;
 }
 
-.mat-header-cell ion-select {
+.mat-mdc-header-cell ion-select {
   color: #888 !important;
 }
 
@@ -22,7 +22,7 @@
   height: var(--content-height);
   overflow: auto;
 
-  .mat-table {
+  .mat-mdc-table {
     width: 100%;
 
     .mat-column-select,
@@ -44,6 +44,7 @@
     th {
       font-weight: bold;
       font-size: 14px;
+      color: gray;
     }
 
     th,
@@ -60,8 +61,8 @@
       padding: 0 12px !important;
     }
 
-    .mat-cell,
-    .mat-header-cell {
+    .mat-mdc-cell,
+    .mat-mdc-header-cell {
       padding-right: 8px;
       &:not(:last-child) {
         border-right: 1px solid rgba(0, 0, 0, 0.12);
@@ -71,10 +72,6 @@
       }
     }
   }
-}
-
-ion-progress-bar {
-  position: fixed;
 }
 
 ion-icon {

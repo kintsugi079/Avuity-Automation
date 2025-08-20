@@ -29,7 +29,7 @@ export class DownGatewaysModalPage extends Base {
     super();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
   }
 
   public loadDownGateways(node): void {

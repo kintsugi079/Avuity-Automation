@@ -10,8 +10,9 @@
 
         <div class="flex flex-col h-full left-viewer-content">
 
-            <div class="resize resize__right" [resizeElement]="{ targetElement: '#leftPanel', directions: ['right'] }" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
-                <button mat-fab class="panel-resize" [class.invisible]="!collapseSidePanel"
+            <div class="resize resize__right" [resizeElement]="{ targetElement: '#leftPanel', directions: ['right'] }"
+                (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
+                <button matFab class="panel-resize" [class.invisible]="!collapseSidePanel"
                     matTooltip="{{collapseSidePanel ? 'Expand (Ctrl + ])' : 'Collapse (Ctrl + [)'}}"
                     matTooltipPosition="above">
                     <mat-icon>{{ collapseSidePanel ? 'chevron_right' : 'chevron_left' }}</mat-icon>
@@ -25,7 +26,7 @@
                     <ng-container *ngTemplateOutlet="panelsTemplate"></ng-container>
                 </div>
             </div>
-            
+
         </div>
 
     </div>
@@ -50,8 +51,9 @@
 
         <div class="flex flex-col h-full right-viewer-content">
 
-            <div  class="resize resize__left" [resizeElement]="{ targetElement: '#rightPanel', directions: ['left'] }" (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
-                <button mat-fab class="panel-resize" [class.invisible]="!collapseSidePanel"
+            <div class="resize resize__left" [resizeElement]="{ targetElement: '#rightPanel', directions: ['left'] }"
+                (resize)="onResize($event, View.Panel)" (click)="togglePanel($event)">
+                <button matFab class="panel-resize" [class.invisible]="!collapseSidePanel"
                     matTooltip="{{collapseSidePanel ? 'Expand (Ctrl+])' : 'Collapse (Ctrl+[)'}}"
                     matTooltipPosition="above">
                     <mat-icon>{{ collapseSidePanel ? 'chevron_left' : 'chevron_right' }}</mat-icon>
@@ -80,19 +82,19 @@
     <div class="flex flex-col space-y-4 justify-between tabs">
 
         <div class="flex flex-col items-center space-y-1 side-button-container">
-            <button mat-icon-button class="toolbar-button bar-button" (click)="home()">
+            <button matIconButton class="toolbar-button bar-button" (click)="home()">
                 <mat-icon>home</mat-icon>
             </button>
-            <button mat-icon-button class="toolbar-button bar-button" [matMenuTriggerFor]="accMenu"
+            <button matIconButton class="toolbar-button bar-button" [matMenuTriggerFor]="accMenu"
                 [matTooltip]="accInfo">
                 <mat-icon>account_circle</mat-icon>
             </button>
-            <button mat-icon-button class="toolbar-button bar-button"
+            <button matIconButton class="toolbar-button bar-button"
                 (click)="onDock(right ? DockSide.Left : DockSide.Right)"
                 matTooltip="{{right ? 'Dock at left side' : 'Dock at right side'}}">
                 <mat-icon svgIcon="{{right ? 'dock_to_right' : 'dock_to_left'}}"></mat-icon>
             </button>
-            <button mat-icon-button class="toolbar-button bar-button" [matMenuTriggerFor]="helpMenu" matTooltip="Help">
+            <button matIconButton class="toolbar-button bar-button" [matMenuTriggerFor]="helpMenu" matTooltip="Help">
                 <mat-icon>help</mat-icon>
             </button>
         </div>
@@ -142,92 +144,91 @@
 
         <mat-divider vertical></mat-divider>
 
-        <button [disabled]="!canAddChild" mat-icon-button color="primary" (click)="addLayout(Direction.Start)"
+        <button [disabled]="!canAddChild" matIconButton color="primary" (click)="addLayout(Direction.Start)"
             matTooltip="Add row above (Ctrl+Alt+↑)">
             <mat-icon svgIcon="add_row_above"></mat-icon>
         </button>
 
-        <button [disabled]="!canAddChild" mat-icon-button color="primary" (click)="addLayout(Direction.End)"
+        <button [disabled]="!canAddChild" matIconButton color="primary" (click)="addLayout(Direction.End)"
             matTooltip="Add row below (Ctrl+Alt+↓)">
             <mat-icon svgIcon="add_row_below"></mat-icon>
         </button>
 
         <!-- <mat-divider vertical></mat-divider>
 
-        <button [disabled]="!hasPrevious" mat-icon-button color="primary" (click)="previous()"
+        <button [disabled]="!hasPrevious" matIconButton color="primary" (click)="previous()"
             matTooltip="Previous (Ctrl+←)">
             <mat-icon>arrow_back</mat-icon>
         </button>
 
-        <button [disabled]="!hasNext" mat-icon-button color="primary" (click)="next()" matTooltip="Next (Ctrl+→)">
+        <button [disabled]="!hasNext" matIconButton color="primary" (click)="next()" matTooltip="Next (Ctrl+→)">
             <mat-icon>arrow_forward</mat-icon>
         </button> -->
 
         <mat-divider vertical></mat-divider>
 
-        <button mat-icon-button color="primary" (click)="create()" matTooltip="Create (Ctrl+Alt+N)">
+        <button matIconButton color="primary" (click)="create()" matTooltip="Create (Ctrl+Alt+N)">
             <mat-icon>add_circle</mat-icon>
         </button>
 
-        <button [disabled]="!canClone" mat-icon-button color="primary" (click)="clone()"
-            matTooltip="Clone (Alt+Shift+D)">
+        <button [disabled]="!canClone" matIconButton color="primary" (click)="clone()" matTooltip="Clone (Alt+Shift+D)">
             <mat-icon svgIcon="tab_inactive"></mat-icon>
         </button>
 
         <mat-divider vertical></mat-divider>
 
-        <button [disabled]="!canRename" mat-icon-button color="primary" (click)="rename()" matTooltip="Rename (F2)">
+        <button [disabled]="!canRename" matIconButton color="primary" (click)="rename()" matTooltip="Rename (F2)">
             <mat-icon>border_color</mat-icon>
         </button>
 
-        <button [disabled]="!canAction" mat-icon-button color="primary" (click)="markAsDefault()"
+        <button [disabled]="!canAction" matIconButton color="primary" (click)="markAsDefault()"
             matTooltip="{{isDefault ? 'This is the Default Layout' : 'Mark as Default (Alt+Shift+D)'}}"
             [disableRipple]="isDefault" [class.!cursor-default]="isDefault">
             <mat-icon>{{isDefault ? 'check_box' : 'check_box_outline_blank'}}</mat-icon>
         </button>
 
-        <button [disabled]="!canDelete" mat-icon-button color="warn" (click)="delete()"
+        <button [disabled]="!canDelete" matIconButton color="warn" (click)="delete()"
             matTooltip="{{isDefault ? 'Layout is in use, it can\'t be deleted' : 'Delete (Shift+Delete)'}}">
             <mat-icon>delete</mat-icon>
         </button>
 
         <mat-divider vertical></mat-divider>
 
-        <button [disabled]="!canUndo" mat-icon-button color="primary" (click)="undo()" matTooltip="Undo (Ctrl+Z)">
+        <button [disabled]="!canUndo" matIconButton color="primary" (click)="undo()" matTooltip="Undo (Ctrl+Z)">
             <mat-icon>undo</mat-icon>
         </button>
 
-        <button [disabled]="!canRedo" mat-icon-button color="primary" (click)="redo()"
+        <button [disabled]="!canRedo" matIconButton color="primary" (click)="redo()"
             matTooltip="Redo (Ctrl+Y or Ctrl+Shift+Z)">
             <mat-icon>redo</mat-icon>
         </button>
 
-        <button [disabled]="!canSave" mat-icon-button color="warn" (click)="discard()"
+        <button [disabled]="!canSave" matIconButton color="warn" (click)="discard()"
             matTooltip="Discard (Shift+Esc or Esc twice)">
             <mat-icon>clear_all</mat-icon>
         </button>
 
-        <button [disabled]="!canSave" mat-icon-button color="primary" (click)="save()" matTooltip="Save (Ctrl+S)">
+        <button [disabled]="!canSave" matIconButton color="primary" (click)="save()" matTooltip="Save (Ctrl+S)">
             <mat-icon>save</mat-icon>
         </button>
 
         <mat-divider vertical></mat-divider>
 
-        <button [disabled]="!canAction" mat-icon-button color="primary" (click)="download()"
+        <button [disabled]="!canAction" matIconButton color="primary" (click)="download()"
             matTooltip="Download (Ctrl+J)">
             <mat-icon color="primary" svgIcon="download"></mat-icon>
         </button>
 
         <mat-divider vertical></mat-divider>
 
-        <button [disabled]="!canAction" mat-icon-button color="primary" matTooltip="Preview Dashboard"
+        <button [disabled]="!canAction" matIconButton color="primary" matTooltip="Preview Dashboard"
             [matMenuTriggerFor]="previewMenu">
             <mat-icon>slideshow</mat-icon>
         </button>
 
         <mat-divider vertical></mat-divider>
 
-        <button class="toolbar-button more-menu-button" mat-icon-button color="primary" [matMenuTriggerFor]="moreMenu"
+        <button class="toolbar-button more-menu-button" matIconButton color="primary" [matMenuTriggerFor]="moreMenu"
             matTooltip="More actions">
             <mat-icon>more_horiz</mat-icon>
         </button>

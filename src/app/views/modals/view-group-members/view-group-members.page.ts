@@ -4,7 +4,7 @@ import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-view-group-members',
   templateUrl: './view-group-members.page.html',
   styleUrls: ['./view-group-members.page.scss'],
@@ -20,7 +20,7 @@ export class ViewGroupMembersPage {
   }
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     private storage: StorageService,
     private device: DeviceService
   ) {
@@ -28,7 +28,7 @@ export class ViewGroupMembersPage {
   }
 
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
 }

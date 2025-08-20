@@ -2,7 +2,8 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TourMatMenuModule } from 'ngx-ui-tour-md-menu';
-import { MatSingleSelectModule } from '../../views/shared/fields/material/single-select/single-select.module';
+import { ResizeElementDirective } from '../../directives/resize-element.directives';
+import { MatSingleSelectComponent } from '../../views/shared/fields/material/single-select/single-select.component';
 import { DashboardModule } from '../dashboard/editor/dashboard.module';
 import { CreateComponent } from './dialogs/create/create.component';
 import { HotkeysComponent } from './dialogs/hotkeys/hotkeys.component';
@@ -15,8 +16,6 @@ import { ExplorerModule } from './panels/explorer/explorer.module';
 import { PropertiesModule } from './panels/properties/properties.module';
 import { ToolboxModule } from './panels/toolbox/toolbox.module';
 import { TourModule } from './tour/tour.module';
-import { ResizeElementDirective } from 'src/app/directives/resize-element.directives';
-
 
 @NgModule({
   declarations: [
@@ -36,7 +35,7 @@ import { ResizeElementDirective } from 'src/app/directives/resize-element.direct
     ToolboxModule, // Toolbox Panel Module
     ExplorerModule, // Explorer Panel Module
     PropertiesModule, // Properties Panel Module
-    MatSingleSelectModule,
+    MatSingleSelectComponent,
     TourMatMenuModule,
     ResizeElementDirective,
     EditorRoutingModule

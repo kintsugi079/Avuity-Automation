@@ -4,7 +4,7 @@
       Gym Occupancy Configurations
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -21,7 +21,7 @@
       <div class="flex w-full mt-3">
         <!-- <span style="margin: auto 0;">Configurations:</span> -->
         <span class="flex-grow"></span>
-        <button [disabled]="!canCreate" mat-flat-button color="primary" (click)="createConfig()">
+        <button [disabled]="!canCreate" matButton="filled" color="primary" (click)="createConfig()">
           Create
         </button>
       </div>
@@ -67,15 +67,15 @@
           <ng-container matColumnDef="star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let config; let i = index">
-              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+              <button [disabled]="!canUpdate" matIconButton color="primary" class="small-icon-button"
                 (click)="editConfig(config)">
                 <mat-icon>edit</mat-icon>
               </button>
-              <button [disabled]="!canDelete" id="delete-{{i}}" mat-icon-button color="warn" class="small-icon-button"
+              <button [disabled]="!canDelete" id="delete-{{i}}" matIconButton color="warn" class="small-icon-button"
                 (click)="presentPopover(config)">
                 <mat-icon>delete</mat-icon>
               </button>
-              <button mat-icon-button color="primary" class="small-icon-button" (click)="openMap(config)">
+              <button matIconButton color="primary" class="small-icon-button" (click)="openMap(config)">
                 <mat-icon>location_on</mat-icon>
               </button>
 
@@ -85,10 +85,10 @@
                   <ion-content class="ion-padding">
                     Are you sure you want to delete this?
                     <div class="popover-actions">
-                      <button mat-icon-button color="normal" class="small-icon-button" (click)="closePopover(config)">
+                      <button matIconButton color="normal" class="small-icon-button" (click)="closePopover(config)">
                         <mat-icon>close</mat-icon>
                       </button>
-                      <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteConfig(config)">
+                      <button matIconButton color="warn" class="small-icon-button" (click)="deleteConfig(config)">
                         <mat-icon>done</mat-icon>
                       </button>
                     </div>

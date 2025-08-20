@@ -26,10 +26,16 @@ export class BrandInfoPage extends BasePage implements OnInit {
 
   brandInfo: any = { color: '#cccccc', color2: '#cccccc' };
 
+  private initialValues: any;
+
   private files: { [key: string]: IFile } = {};
 
   get isOperationRunning(): boolean {
     return this.busy || this.isLoading;
+  }
+
+  get canReset(): boolean {
+    return this.form.dirty;
   }
 
   get canSave(): boolean {
@@ -45,7 +51,7 @@ export class BrandInfoPage extends BasePage implements OnInit {
     this.createForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.addSubscription(this.bll.busy$.subscribe(x => this.busy = x));
     this.addSubscription(this.bll.brandInfo$.subscribe(x => {
@@ -67,6 +73,11 @@ export class BrandInfoPage extends BasePage implements OnInit {
       supportConfigLink: [a.supportConfigLink, Validators.pattern('https?://.+')],
       supportConfigEmail: [a.supportConfigEmail, Validators.email]
     });
+    this.storeValues();
+  }
+
+  private storeValues(): void {
+    this.initialValues = this.form.getRawValue();
   }
 
   private updateForm(brandInfo: any): void {
@@ -78,6 +89,7 @@ export class BrandInfoPage extends BasePage implements OnInit {
       const control = this.getControl(x);
       control.setValue(brandInfo[x]);
     });
+    this.storeValues();
   }
 
   getControl(key: string): FormControl {
@@ -92,11 +104,17 @@ export class BrandInfoPage extends BasePage implements OnInit {
     this.files[key] = file;
   }
 
+  onReset(): void {
+    this.form.reset(this.initialValues);
+  }
+
   onSave(): void {
     const data = this.form.getRawValue();
     data.files = this.files;
     data.clientId = this.brandInfo.ClientId;
-    this.bll.saveBrandInfo(data);
+    this.bll.saveBrandInfo(data, () => {
+      this.form.reset(data, { emitEvent: false });
+    });
   }
 
 }

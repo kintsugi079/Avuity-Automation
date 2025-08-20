@@ -158,7 +158,7 @@
 
       <div class="flex flex-row justify-between">
         
-        <button mat-button style="float: left;height: 30px;" (click)="exportToExcel();" [disabled]="isExporting">
+        <button matButton style="float: left;height: 30px;" (click)="exportToExcel();" [disabled]="isExporting">
           <img *ngIf="!isExporting" src="/assets/logos/exportTable.png" />
           <ion-spinner *ngIf="isExporting" style="font-size: 1.7em;"></ion-spinner>
         </button>

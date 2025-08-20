@@ -110,7 +110,7 @@ export class MapBll extends BaseBll {
     injector: Injector,
     private nav: NavController,
     private alert: AlertService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private mapService: MapService,
   ) {
     super(injector);
@@ -981,7 +981,7 @@ export class MapBll extends BaseBll {
   }
 
   private async popupScheduleInformation(areaId, _areaName, floorId, date, startTime, endTime, isHome?) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: ReserveBookingPage,
       breakpoints: [0, 0.2, 0.5, 1],
       initialBreakpoint: 1.0,

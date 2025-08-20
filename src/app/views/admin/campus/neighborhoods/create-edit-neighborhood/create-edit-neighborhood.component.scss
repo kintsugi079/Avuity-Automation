@@ -5,7 +5,7 @@ mat-select {
   padding-right: 0.75rem /* 12px */;
 }
 
-.mat-dialog-content {
+.mat-mdc-dialog-content {
   overflow-x: hidden;
   min-height: 100px;
   max-height: calc(100vh - 150px);
@@ -23,7 +23,7 @@ mat-select {
   &::-webkit-scrollbar-thumb {
     background: #c1c1c1;
     border-radius: 8px;
-    
+
     &:hover {
       background: #a8a8a8;
     }
@@ -49,13 +49,13 @@ mat-select {
   &::-webkit-scrollbar-thumb {
     background: #c1c1c1;
     border-radius: 8px;
-    
+
     &:hover {
       background: #a8a8a8;
     }
   }
 
-  .mat-table {
+  .mat-mdc-table {
     width: 100%;
     border-top: 1px solid #e0e0e0;
     border-left: 1px solid #e0e0e0;
@@ -64,6 +64,7 @@ mat-select {
     th {
       font-weight: bold;
       font-size: 14px;
+      color: gray;
     }
 
     th,
@@ -75,8 +76,8 @@ mat-select {
       text-align: center !important;
     }
 
-    .mat-cell,
-    .mat-header-cell {
+    .mat-mdc-cell,
+    .mat-mdc-header-cell {
       border-right: 1px solid rgba(0, 0, 0, 0.12);
 
       &:not(:nth-child(1)) {

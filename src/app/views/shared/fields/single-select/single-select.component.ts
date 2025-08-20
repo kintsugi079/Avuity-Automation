@@ -1,24 +1,35 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { CommonModule } from '@angular/common';
 import {
   Component, ElementRef, EventEmitter, Input, OnChanges,
   Output, QueryList, SimpleChanges, ViewChild, ViewChildren
 } from '@angular/core';
-import { IonPopover } from '@ionic/angular';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { IonicModule, IonPopover } from '@ionic/angular';
 import { Base } from '../../../../commons/base';
 import { uid } from '../../../../utils/utils';
 import { SelectOption } from '../../models/options';
 
 @Component({
-  standalone:false,
   selector: 'single-select',
   templateUrl: './single-select.component.html',
-  styleUrls: ['./single-select.component.scss']
+  styleUrls: ['./single-select.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule
+  ]
 })
 export class SingleSelectComponent extends Base implements OnChanges {
 
   @ViewChildren('listItem', { read: ElementRef }) listItems!: QueryList<ElementRef>;
 
-  @ViewChild('popover') popover!: IonPopover;
+  @ViewChild('popover') ionPopover!: IonPopover;
 
   @Output('modelChange') change$ = new EventEmitter<any>();
 
@@ -131,8 +142,8 @@ export class SingleSelectComponent extends Base implements OnChanges {
   }
 
   closePopover(): void {
-    if (this.popover) {
-      this.popover.dismiss();
+    if (this.ionPopover) {
+      this.ionPopover.dismiss();
     }
   }
 

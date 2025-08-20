@@ -9,7 +9,7 @@ import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delet
 import { EditGroupBll } from './edit-group.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-edit-group',
   templateUrl: './edit-group.page.html',
   styleUrls: ['./edit-group.page.scss'],
@@ -30,7 +30,7 @@ export class EditGroupPage implements OnInit {
   }
 
   constructor(
-    private modal: ModalController,
+    private modalController: ModalController,
     public bll: EditGroupBll,
     private formBuilder: FormBuilder,
     private storage: StorageService,
@@ -41,7 +41,7 @@ export class EditGroupPage implements OnInit {
     this.createForm()
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.isLoading$ = this.bll.isLoading$;
     this.peopleList$ = this.bll.peopleList$;
     this.isSearching$ = this.bll.isSearching$;
@@ -84,7 +84,7 @@ export class EditGroupPage implements OnInit {
         if (!result) {
           return;
         }
-        this.bll.deleteGroup(this.group.GroupId, this.modal);
+        this.bll.deleteGroup(this.group.GroupId, this.modalController);
       });
 
   }
@@ -114,7 +114,7 @@ export class EditGroupPage implements OnInit {
   }
 
   closeModal() {
-    this.modal.dismiss();
+    this.modalController.dismiss();
   }
 
   //#endregion FORM GETTERS

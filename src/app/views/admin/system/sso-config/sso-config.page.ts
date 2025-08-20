@@ -16,6 +16,12 @@ import { SSOConfigBll } from './sso-config.bll';
 })
 export class SSOConfigPage extends BasePage implements OnInit {
 
+  readonly types: any[] = [
+    { id: 'Internal', name: 'Internal' },
+    { id: 'Google', name: 'Google' },
+    { id: 'Microsoft Outlook 365', name: 'Microsoft Outlook 365' }
+  ];
+
   isLoading: boolean;
 
   configForm: FormGroup;
@@ -32,7 +38,7 @@ export class SSOConfigPage extends BasePage implements OnInit {
     this.createConfigForm();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => {
       this.isLoading = x;
       this.updateForm();

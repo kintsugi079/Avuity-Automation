@@ -37,7 +37,7 @@ const MIN_WIDTH: number = 410;
 const MIN_HEIGHT: number = 630;
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-editor',
   templateUrl: './editor.component.html',
   styleUrls: ['./editor.component.scss'],

@@ -9,7 +9,6 @@
  * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
-
 /* Core CSS required for Ionic components to work properly */
 @use "@ionic/angular/css/core.css";
 
@@ -25,14 +24,21 @@
 @use "@ionic/angular/css/text-alignment.css";
 @use "@ionic/angular/css/text-transformation.css";
 @use "@ionic/angular/css/flex-utils.css";
-// @import "~@angular/material/prebuilt-themes/deeppurple-amber.css";
-// @import "~@angular/material/prebuilt-themes/indigo-pink.css";
-// @import "~@angular/cdk/overlay-prebuilt.css";
+@use "@angular/cdk/overlay-prebuilt.css";
 
 @use "./assets/icons/css/mat-icons.scss";
 @use "./assets/flag-icons/css/flag-icons.css";
 @use "./assets/editor/css/editor.scss";
 
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
 :root {
   .popover-content {
@@ -40,8 +46,23 @@
   }
 }
 
+/* width */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: rgb(166, 166, 166);
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: lightgrey;
+}
+
 .scrollbar::-webkit-scrollbar {
-  width: 20px;
+  width: 16px;
 }
 
 .scrollbar::-webkit-scrollbar-track {
@@ -59,20 +80,8 @@
   background: #c0a0b9;
 }
 
-/*
-.field{
-  button {
-    border-top-style: inherit !important;
-    border-right-style: inherit !important;
-    border-bottom-style: inherit !important;
-    border-left-style: inherit !important;
-  }
-}*/
-button{
+button {
   line-height: 1 !important;
-}
-
-ion-modal {
   --border-radius: 8px !important;
 }
 
@@ -190,7 +199,7 @@ ion-modal {
   --offset-x: 135px;
 }
 
-.entryIdPopup {
+.entry-id-popup {
   --width: fit-content !important;
 }
 
@@ -314,38 +323,32 @@ ion-toolbar {
   }
 }
 
-
 button.cal-selected {
   background: var(--primary);
   border-radius: 100%;
-  .mat-calendar-body-cell-content{
+  .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
 }
 
-button.cal-full-highlight{
-  background:#eb445a !important;
+button.cal-full-highlight {
+  background: #eb445a !important;
   border-radius: 100%;
-  .mat-calendar-body-cell-content{
+  .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
 }
-
 
 button.cal-limit-highlight {
-
-  .mat-calendar-body-cell-content{
+  .mat-calendar-body-cell-content {
     color: rgba(0, 0, 0, 0.25) !important;
     font-weight: 600 !important;
     font-size: 1.2em;
     height: 35% !important;
   }
-
 }
 
-
 button.cal-booked-highlight {
-  
   color: white !important;
   background: #28ba62 !important;
   border: #28ba62 1px solid !important;
@@ -362,14 +365,12 @@ button.cal-booked-highlight {
     background: #28ba62 !important;
     border: #28ba62 1px solid !important;
     border-radius: 50% !important;
-  
+
     .mat-calendar-body-cell-content {
       color: white !important;
     }
-
   }
 }
-
 
 .on-selected {
   color: white !important;
@@ -383,21 +384,6 @@ button.cal-booked-highlight {
     border: var(--primary) 1px solid !important;
     border-radius: 100% !important;
   }
-}
-
-/* width */
-::-webkit-scrollbar {
-  width: 3px;
-}
-
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: rgb(166, 166, 166);
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: lightgrey;
 }
 
 .cal-blocked-dates-highlight {
@@ -464,11 +450,11 @@ button.cal-booked-highlight {
   overflow-y: auto;
 }
 
-.mat-tab-header-pagination {
+.mat-mdc-tab-header-pagination {
   border: var(--primary) !important;
 }
 
-.mat-tab-labels {
+.mat-mdc-tab-labels {
   display: flex !important;
   flex-wrap: wrap !important;
 }
@@ -487,81 +473,95 @@ button.cal-booked-highlight {
   border: none !important;
 }
 
-.mat-button,
-.mat-icon-button,
-.mat-mdc-icon-button,
-.mat-raised-button,
-.mat-flat-button,
-.mat-menu-item,
-.mat-mdc-fab,
-.mat-mdc-mini-fab {
-  border: none !important;
+.mat-primary mat-icon,
+mat-icon.mat-primary {
+  --mat-icon-color: var(--primary);
 }
 
-.mat-button:hover,
-.mat-icon-button:hover,
-.mat-mdc-icon-button:hover,
-.mat-raised-button:hover,
-.mat-flat-button:hover,
-.mat-mdc-fab:hover,
-.mat-mdc-mini-fab:hover {
+.mat-warn mat-icon,
+mat-icon.mat-warn {
+  --mat-icon-color: var(--error);
+}
+
+.mat-mdc-button-disabled .mat-icon {
+  --mat-icon-color: initial;
+}
+
+.mat-mdc-button-base {
+  border: none;
+}
+
+.mat-mdc-button-base:hover {
   opacity: 0.8;
-}
-
-.mat-chip.mat-standard-chip.mat-chip-selected.mat-primary {
-  background-color: var(--primary) !important;
-  color: white !important;
 }
 
 .mat-button-toggle-checked,
 .mat-flat-button.mat-primary,
 .mat-mdc-fab.mat-primary,
 .mat-mdc-mini-fab.mat-primary {
-  background-color: var(--primary) !important;
   color: white !important;
 }
 
-.mat-pseudo-checkbox-checked,
-.mat-checkbox-ripple .mat-ripple-element,
-.mat-checkbox-checked.mat-primary .mat-checkbox-background,
-.mat-checkbox-indeterminate.mat-primary .mat-checkbox-background {
-  background-color: var(--primary) !important;
-}
-
-.mat-radio-button.mat-primary .mat-radio-inner-circle {
-  background-color: var(--primary) !important;
-  color: white !important;
-}
-
-.mat-radio-button.mat-primary.mat-radio-checked .mat-radio-outer-circle {
-  border-color: var(--primary) !important;
-}
-
-.mat-flat-button.mat-button-disabled {
+.mat-mdc-flat-button.mat-mdc-button-disabled {
   opacity: 0.35 !important;
   cursor: default !important;
 }
 
-.mat-checkbox-disabled .mat-checkbox-label {
+.mat-mdc-checkbox-disabled .mat-mdc-checkbox-label {
   color: #333 !important;
+}
+
+.mat-mdc-radio-button.mat-primary .mat-mdc-radio-inner-circle {
+  color: white !important;
+}
+
+.mat-mdc-unelevated-button:not(:disabled).mat-primary {
+  --mat-button-filled-container-color: var(--primary);
+}
+
+.mat-mdc-unelevated-button:not(:disabled).mat-warn {
+  --mat-button-filled-container-color: var(--error);
+}
+
+.mat-mdc-chip.mat-standard-chip.mat-mdc-chip-selected.mat-primary {
+  background-color: var(--primary) !important;
+  color: white !important;
+}
+
+.mat-mdc-chip-edit .mat-icon,
+.mat-mdc-chip-remove .mat-icon {
+  --mat-icon-color: #ffffff;
+}
+
+.mat-mdc-chip-remove {
+  border-width: 0px !important;
+}
+
+.mat-mdc-row:last-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mat-mdc-option.mat-mdc-option-active.mdc-list-item {
+  background-color: #6362622b !important;
 }
 
 ion-toggle {
   width: 60px;
 }
 
-.ol-control{
+.ol-control {
   position: relative !important;
 }
+
 .ol-control button {
   border-radius: 10% !important;
-  background-color: var(--primary-background-light)!important;
-  font-size: 25px!important;
+  background-color: var(--primary-background-light) !important;
+  font-size: 25px !important;
   font-weight: 400 !important;
-  border: 2px rgb(94, 94, 94)!important;
-  color: rgb(79, 78, 78)!important;
-  width: 28px!important;
-  display: block!important;
+  border: 2px rgb(94, 94, 94) !important;
+  color: rgb(79, 78, 78) !important;
+  width: 28px !important;
+  display: block !important;
   //margin-left: 10px !important;
   margin-top: 5px !important;
   border-top-style: inherit !important;
@@ -578,7 +578,6 @@ div.ol-zoom {
 ion-checkbox {
   --checkmark-color: #fafafa !important;
 }
-
 
 .ionicon {
   stroke: #aeb0b3 !important;
@@ -608,24 +607,24 @@ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
 }
 
 .app-tooltip {
-  max-width: 1000px !important;
-  max-height: calc(100vh - 50px) !important;
-  height: auto !important;
   white-space: pre !important;
-  // white-space: pre-line !important;
-  background-color: #f6f6f6 !important;
-  color: black !important;
-  font-weight: 500 !important;
-  font-size: 13px !important;
+  background-color: #f6f6f6;
   border: solid !important;
   border-width: 1px !important;
   border-color: var(--primary) !important;
-  padding: 7px !important;
+  border-radius: 4px !important;
+  padding: 4px;
   overflow-y: auto !important;
 }
 
-.mat-tooltip {
+.mat-mdc-tooltip {
   @extend .app-tooltip;
+
+  .mat-mdc-tooltip-surface {
+    max-width: 1000px !important;
+    max-height: calc(100vh - 50px);
+    height: auto;
+  }
 }
 
 .tree-skeleton,
@@ -662,16 +661,25 @@ $small-icon-size: 18px;
 .small-icon-button {
   width: $small-icon-button-size !important;
   height: $small-icon-button-size !important;
-  line-height: $small-icon-button-size !important;
+  padding: 0px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
 
-  .mat-icon {
-    width: $small-icon-size !important;
-    height: $small-icon-size !important;
-    line-height: $small-icon-size !important;
+  & > *[role="img"] {
+    width: $small-icon-size;
+    height: $small-icon-size;
+    font-size: $small-icon-size;
+
+    svg {
+      width: $small-icon-size;
+      height: $small-icon-size;
+    }
   }
 
-  .material-icons {
-    font-size: $small-icon-size !important;
+  .mat-mdc-button-touch-target {
+    width: $small-icon-button-size !important;
+    height: $small-icon-button-size !important;
   }
 
   ion-icon {
@@ -682,10 +690,6 @@ $small-icon-size: 18px;
   }
 }
 
-.small-icon-button:not(.mat-button-disabled):hover {
-  opacity: 0.8;
-}
-
 .small-icon {
   width: $small-icon-size !important;
   height: $small-icon-size !important;
@@ -694,12 +698,17 @@ $small-icon-size: 18px;
 
 .disabled {
   opacity: 0.35 !important;
+  outline: none !important;
   cursor: default !important;
 }
 
-.mat-hint,
-.mat-error {
+mat-hint,
+mat-error {
   font-size: 12px;
+}
+
+mat-error {
+  color: var(--error);
 }
 
 .field-hint {
@@ -740,6 +749,10 @@ $small-icon-size: 18px;
   }
 }
 
+div.color-picker.open {
+  visibility: visible !important;
+}
+
 .export-columns {
   width: 220px;
 }
@@ -759,60 +772,50 @@ $small-icon-size: 18px;
 }
 
 .export-button {
-  width: 100px;
+  width: 100px !important;
   min-width: 100px !important;
-  color: #333;
+  color: #333 !important;
+
+  .mdc-button__label {
+    display: flex;
+    align-items: center;
+    padding-left: 16px;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(51, 51, 51);
+  }
 }
 
-.export-button-monitoring{
-  height: 37px;
-  border: 1px solid #e5e7eb;
-  border-radius: 5px;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-}
-
-
-
-.mat-card-subtitle {
+.mat-mdc-card-subtitle {
   display: flex;
   font-weight: 500;
   height: 20px;
 }
 
-.mat-mdc-simple-snackbar-action button {
-  color: rgba(255, 255, 255, 0.7);
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  white-space: pre-wrap !important;
+  color: white !important;
 }
 
-.mat-mdc-snack-bar-container.success {
-  background-color: var(--ion-color-success);
-  white-space: pre-wrap;
-  color: white;
-  .mdc-snackbar__surface .mat-mdc-snackbar-surface{
-    --mat-snack-bar-container-color: var(--ion-color-success) !important;
-  }
+.success-snackbar {
+  --mat-snack-bar-container-color: var(--ion-color-success);
 }
 
-.mat-mdc-snack-bar-container.info {
-  background-color: var(--ion-color-secondary);
-  white-space: pre-wrap;
+.info-snackbar {
+  --mat-snack-bar-container-color: var(--ion-color-secondary);
 }
 
-.mat-mdc-snack-bar-container.error {
-  background-color: var(--ion-color-danger);
-  white-space: pre-wrap;
+.error-snackbar {
+  --mat-snack-bar-container-color: var(--ion-color-danger);
 }
 
-.mat-mdc-snack-bar-container.warn {
-  background-color: #f07818; // var(--ion-color-warning);
-  white-space: pre-wrap;
-  color: white;
+.warn-snackbar {
+  --mat-snack-bar-container-color: #f07818; // var(--ion-color-warning);
 }
 
 .resize-dialog {
-  .mat-dialog-container {
+  .mat-mdc-dialog-container {
     resize: both;
     overflow: hidden;
     background: #fff;
@@ -866,8 +869,8 @@ ul {
 
 fieldset {
   width: 100%;
-  margin-bottom: 16px;
-  padding: 12px 24px 0 24px;
+  margin-bottom: 16px !important;
+  padding: 12px 24px 0 24px !important;
   border: solid;
   border-width: thin;
   border-color: #a8a8a8;
@@ -885,86 +888,75 @@ input {
 .menu-as-tooltip {
   min-height: 48px !important;
 
-  .mat-menu-content {
+  .mat-mdc-menu-content {
     padding: 0 !important;
   }
 }
 
-.mat-tab-group.mat-primary .mat-ink-bar,
-.mat-tab-nav-bar.mat-primary .mat-ink-bar {
+.mat-mdc-tab-group.mat-primary .mat-ink-bar,
+.mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
   background: var(--ion-color-primary);
 }
-/*
+
 ion-popover {
-  --min-width: 250px !important;
-  --width: auto !important;
+  --width: auto;
+  --max-width: 90vw;
 }
 
-ion-select-popover {
-  --width: 300px; // or whatever you want
-}
-*/
 .select-label-placement-floating,
 .select-label-placement-stacked,
-.custom-infix-form-field{
+.custom-infix-form-field {
   min-height: 30px !important;
   padding-left: 5px !important;
   padding-right: 5px !important;
 }
 
-.mat-mdc-table {
-  border-collapse: collapse;
-  .mat-mdc-cell, .mat-mdc-header-cell{
-    border-right: 1px solid rgba(0, 0, 0, .12);
+.mat-sort-header-arrow svg {
+  fill: gray !important;
+}
+
+.mat-sort-header-arrow svg:hover {
+  opacity: 0.8;
+}
+
+.mat-sort-header-container {
+  border: none !important;
+}
+
+.arrow-wrapper {
+  transform: translateY(0%) !important;
+  height: 16px !important;
+  margin-top: -23px;
+  cursor: pointer;
+
+  .mat-mdc-select-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid;
+    margin: 0 8px !important;
   }
-  .mat-mdc-header-cell{
-    white-space: nowrap;
-  }
-  .mat-column-star{
-    white-space: nowrap;
+
+  .mat-mdc-select-arrow svg {
+    display: none !important;
   }
 }
 
-
-.mat-select-arrow-wrapper {
-  height: 16px;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-
-  .cross{
-    opacity: .5;
-    margin-top: -15px !important;
-  }
-
-}
-
-[hidden] {
-  display: none !important;
+.mat-mdc-select-arrow svg {
+  fill: #0000008a !important;
+  // display: none !important;
 }
 
 svg.checkbox-icon {
   padding: 3px !important;
 }
 
-.custom-mat-select .mat-select-value {
-  display: flex !important;
-  justify-content: center !important;
-}
-
-.custom-mat-select .mat-select-trigger {
-  bottom: 6.5px !important;
-}
-
-.mat-mdc-chip-remove{
-  border-width: 0px !important;
-}
-
-.date-input{
+.date-input {
   border-width: 0;
 }
 
-ion-skeleton-text{
+ion-skeleton-text {
   border-radius: inherit;
 }
 
@@ -976,22 +968,15 @@ ion-checkbox {
   --border-color: rgba(var(--ion-text-color-rgb, 0, 0, 0), 0.23);
   --transition: none;
   --color-checked: var(--ion-color-primary, #3880ff);
-
 }
 
 ion-checkbox.checkbox-checked::part(container) {
- padding: 3px; 
+  padding: 3px;
 }
 
 ion-select {
   --ion-color-primary: transperent !important;
-
 }
-/*
-.select-placeholder{
-  --placeholder-color : #757373 !important;
-  --placeholder-opacity : 1 !important;
-}*/
 
 ion-select::part(container) {
   margin: -5px 0px 0px;
@@ -1001,58 +986,33 @@ ion-select::part(placeholder) {
   opacity: 0.35;
 }
 
-
-:host(.select-label-placement-stacked) .native-wrapper, :host(.select-label-placement-floating) .native-wrapper {
+:host(.select-label-placement-stacked) .native-wrapper,
+:host(.select-label-placement-floating) .native-wrapper {
   margin: -5px 0px 0px;
   flex-grow: 1;
   width: 100%;
 }
 
-.mat-warn mat-icon{
-  --mat-icon-color: red;
-}
-
-.mat-primary mat-icon{
-  --mat-icon-color: var(--primary);
-}
-
-.searchbar-input.sc-ion-searchbar-md{
+.searchbar-input.sc-ion-searchbar-md {
   line-height: 30px !important;
   background-color: rgba(0, 0, 0, 0.07);
   border-radius: 10px;
 }
 
-.sc-ion-searchbar-md-h{
+.sc-ion-searchbar-md-h {
   border-bottom: 1px solid #80808045;
 }
 
-.mat-mdc-icon-button{
-
-  .mat-mdc-button-ripple{
-    display: none !important;
-  }
-
-  .mat-focus-indicator{
-    display: none !important;
-  }
-  .mat-mdc-button-persistent-ripple{
-    display: none !important;
-  }
-}
-
-ion-button{
+ion-button {
   --ion-text-color: #ffffff !important;
 }
 
-
-.customClass .mat-mdc-input-element{
+.customClass .mat-mdc-input-element {
   border-width: 0px !important;
 }
 
-.border-primary, .border, .border-2{
- border-style: solid;
-}
-
-.mat-mdc-form-field-infix{
-  --mat-form-field-container-vertical-padding: 2px;
+.border-primary,
+.border,
+.border-2 {
+  border-style: solid;
 }

@@ -3,7 +3,7 @@
     <div class="flex items-center justify-start bg-white h-12 w-full">
       <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Temperature Alerts</ion-label>
     </div>
-    <ion-progress-bar *ngIf="isLoading || busy" type="indeterminate"></ion-progress-bar>
+    <ion-progress-bar class="fixed" *ngIf="isLoading || busy" type="indeterminate"></ion-progress-bar>
   </div>
 </ion-header>
 
@@ -127,22 +127,22 @@
 
         <div class="field">
           <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-          <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+          <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
             <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
-                  [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                    {{time.timeValue}}
-                  </mat-option>
-                </mat-select>
+              <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
+                [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                  {{time.timeValue}}
+                </mat-option>
+              </mat-select>
             </div>
             <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
-                  [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                    {{time.timeValue}}
-                  </mat-option>
-                </mat-select>
+              <mat-select [disabled]="!activeForm" class="custom-mat-select" panelClass="time-select-panel"
+                [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                  {{time.timeValue}}
+                </mat-option>
+              </mat-select>
             </div>
           </div>
           <ion-text color="danger" *ngIf="bll.timeError">
@@ -196,7 +196,7 @@
           <ng-container matColumnDef="star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let area; let i = index">
-              <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteArea(i)">
+              <button matIconButton color="warn" class="small-icon-button" (click)="deleteArea(i)">
                 <mat-icon>delete</mat-icon>
               </button>
             </td>
@@ -229,10 +229,10 @@
       </div>
 
       <div class="flex mt-3">
-        <button [disabled]="!activeForm" mat-stroked-button (click)="bll.onReset()" style="margin-right: 8px;">
+        <button [disabled]="!activeForm" matButton="outlined" (click)="bll.onReset()" style="margin-right: 8px;">
           {{bll.editMode ? 'Cancel' : 'Reset'}}
         </button>
-        <button mat-flat-button [disabled]="!canSave" (click)="bll.onSubmit()" color="primary">
+        <button matButton="filled" [disabled]="!canSave" (click)="bll.onSubmit()" color="primary">
           <span>{{bll.editMode ? 'Update' : 'Save'}}</span>
           <ion-spinner *ngIf="busy" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2" size="small">
           </ion-spinner>
@@ -245,7 +245,7 @@
       <div class="flex h-9 space-x-2">
         <span>Temperature Alerts</span>
       </div>
-      <mat-divider></mat-divider>
+      <!-- <mat-divider></mat-divider> -->
 
       <no-data-found *ngIf="!isLoading && !count"></no-data-found>
 
@@ -253,8 +253,8 @@
         <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
       </div>
 
-      <section *ngIf="count" class="alert-table mt-6 mat-elevation-z1">
-        <table class="w-full" mat-table [dataSource]="bll.dataSource">
+      <section *ngIf="count" class="alert-table mt-2">
+        <table mat-table [dataSource]="bll.dataSource" class="w-full">
 
           <!-- Id Column -->
           <ng-container matColumnDef="id" sticky>
@@ -296,19 +296,19 @@
           <ng-container matColumnDef="star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let alert; let i = index">
-              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+              <button [disabled]="!canView" matIconButton color="primary" class="small-icon-button"
                 (click)="openAlert(alert)">
                 <mat-icon>visibility</mat-icon>
               </button>
-              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+              <button [disabled]="!canUpdate" matIconButton color="primary" class="small-icon-button"
                 (click)="editAlert(alert)">
                 <mat-icon>edit</mat-icon>
               </button>
-              <button [disabled]="!canDelete" mat-icon-button color="warn" class="small-icon-button"
+              <button [disabled]="!canDelete" matIconButton color="warn" class="small-icon-button"
                 (click)="deleteAlert(alert, $event)">
                 <mat-icon>delete</mat-icon>
               </button>
-              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+              <button [disabled]="!canView" matIconButton color="primary" class="small-icon-button"
                 (click)="showAlertInstances(alert)">
                 <mat-icon>list</mat-icon>
               </button>

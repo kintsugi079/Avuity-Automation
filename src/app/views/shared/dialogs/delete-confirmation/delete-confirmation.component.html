@@ -6,10 +6,10 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button cdkFocusInitial (click)="confirmSelection(false)">
+  <button matButton="outlined" cdkFocusInitial (click)="confirmSelection(false)">
     {{ data.negativeButtonText }}
   </button>
-  <button mat-flat-button color="warn" (click)="confirmSelection(true)">
+  <button matButton="filled" color="warn" (click)="confirmSelection(true)">
     {{ data.positiveButtonText }}
   </button>
 </mat-dialog-actions>

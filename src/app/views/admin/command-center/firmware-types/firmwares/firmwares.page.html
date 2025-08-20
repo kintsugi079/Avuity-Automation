@@ -1,7 +1,7 @@
 <div class="flex w-full">
   <span style="margin: auto 0;">Firmwares:</span>
   <span class="flex-grow"></span>
-  <button [disabled]="!canCreate" mat-icon-button color="primary" (click)="createFirmware()" matTooltipPosition="above"
+  <button [disabled]="!canCreate" matIconButton color="primary" (click)="createFirmware()" matTooltipPosition="above"
     matTooltip="{{canCreate ? 'Create Firmware (' + deviceType + ')' : ''}}">
     <mat-icon>add</mat-icon>
   </button>
@@ -45,12 +45,12 @@
       <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
       <td class="items-center justify-center" mat-cell *matCellDef="let fw; let i = index">
 
-        <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+        <button [disabled]="!canUpdate" matIconButton color="primary" class="small-icon-button"
           (click)="editFirmware(fw)">
           <mat-icon>edit</mat-icon>
         </button>
 
-        <button [disabled]="!canDelete" id="delete-fw-{{i}}" mat-icon-button color="warn" class="small-icon-button"
+        <button [disabled]="!canDelete" id="delete-fw-{{i}}" matIconButton color="warn" class="small-icon-button"
           (click)="presentPopover(fw)">
           <mat-icon>delete</mat-icon>
         </button>
@@ -61,10 +61,10 @@
             <ion-content class="ion-padding">
               Are you sure you want to delete this?
               <div class="popover-actions">
-                <button mat-icon-button color="normal" class="small-icon-button" (click)="closePopover(fw)">
+                <button matIconButton color="normal" class="small-icon-button" (click)="closePopover(fw)">
                   <mat-icon>close</mat-icon>
                 </button>
-                <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteFirmware(fw)">
+                <button matIconButton color="warn" class="small-icon-button" (click)="deleteFirmware(fw)">
                   <mat-icon>done</mat-icon>
                 </button>
               </div>

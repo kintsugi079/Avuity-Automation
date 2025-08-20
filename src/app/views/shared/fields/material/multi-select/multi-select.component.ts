@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { Base } from '../../../../../commons/base';
 import { SelectOption } from '../../../models/options';
-import { MatSelectAllModule } from '../select-all/select-all.module';
+import { MatSelectAllComponent } from '../select-all/select-all.component';
 
 @Component({
   selector: 'mat-multi-select',
@@ -18,10 +18,10 @@ import { MatSelectAllModule } from '../select-all/select-all.module';
     ReactiveFormsModule,
     MatFormFieldModule,
     MatSelectModule,
-    MatSelectAllModule
+    MatSelectAllComponent
   ]
 })
-export class MultiSelectComponent extends Base implements AfterViewInit, OnChanges {
+export class MatMultiSelectComponent extends Base implements AfterViewInit, OnChanges {
 
   @Output('modelChange') change$ = new EventEmitter<any>();
 

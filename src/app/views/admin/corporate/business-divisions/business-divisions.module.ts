@@ -2,11 +2,11 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
-import { DeleteConfirmationModule } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.module';
+import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { BusinessDivisionDialogComponent } from './business-division-dialog/business-division-dialog.component';
-import { BusinessDivisionPageRoutingModule } from './business-division-routing.module';
-import { BusinessDivisionPage } from './business-division.page';
+import { BusinessDivisionPageRoutingModule } from './business-divisions-routing.module';
+import { BusinessDivisionsPage } from './business-divisions.page';
 import { MaterialModule } from './material.module';
 
 @NgModule({
@@ -16,12 +16,12 @@ import { MaterialModule } from './material.module';
     IonicModule,
     MaterialModule,
     NoDataFoundComponent,
-    DeleteConfirmationModule,
+    DeleteConfirmationComponent,
     BusinessDivisionPageRoutingModule
   ],
   declarations: [
-    BusinessDivisionPage,
+    BusinessDivisionsPage,
     BusinessDivisionDialogComponent
   ]
 })
-export class BusinessDivisionPageModule { }
+export class BusinessDivisionsPageModule { }

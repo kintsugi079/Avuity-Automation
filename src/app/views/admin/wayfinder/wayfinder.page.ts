@@ -40,7 +40,7 @@ export class WayfinderPage extends BasePage implements OnInit {
     super(bll);
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.isLoading$ = this.bll.isLoading$
     this.bll.getAssets();
   }
@@ -56,7 +56,7 @@ export class WayfinderPage extends BasePage implements OnInit {
     this.dataSource.filter = filterValue;
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.bll.allLocations = null
     this.bll.allAssets = null
     this.bll.allBuildings = null

@@ -19,7 +19,7 @@ import {
 } from './properties.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'properties',
   templateUrl: './properties.component.html'
 })

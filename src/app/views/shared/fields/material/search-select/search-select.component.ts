@@ -13,21 +13,31 @@ import {
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocomplete, MatAutocompleteModule, MatAutocompleteSelectedEvent, MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
+import { MatOption } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatOption } from '@angular/material/core';
 import { Base } from '../../../../../commons/base';
-import { SelectOption } from '../../../models/options';
 import { DomSanitizerPipeModule } from '../../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pipe.module';
+import { SelectOption } from '../../../models/options';
 
 @Component({
   selector: 'mat-search-select',
   templateUrl: './search-select.component.html',
   styleUrls: ['./search-select.component.scss'],
-  standalone: false
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIconModule,
+    DomSanitizerPipeModule,
+    HighlightPipeModule
+  ]
 })
-export class SearchSelectComponent extends Base implements OnChanges, AfterViewInit {
+export class MatSearchSelectComponent extends Base implements OnChanges, AfterViewInit {
 
   @Output('modelChange') change$ = new EventEmitter<any>();
 

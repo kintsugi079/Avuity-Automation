@@ -29,7 +29,7 @@
       <mat-card-header [ngStyle]="headerStyle">
         <mat-card-title>
           <span>Popular Times</span>
-          <button class="day-button" mat-stroked-button [matMenuTriggerFor]="dayMenu">
+          <button class="day-button" matButton="outlined" [matMenuTriggerFor]="dayMenu">
             <span>{{bll.weekday}}</span>
             <mat-icon>expand_more</mat-icon>
           </button>
@@ -73,12 +73,12 @@
 <ng-template #navigateDay>
   <div class="flex w-full px-2 z-10" [ngStyle]="fontStyle">
     <span *ngIf="!isSmallScreen" class="flex-grow"></span>
-    <button [disabled]="bll.isLoadingPoularTimes" mat-icon-button (click)="bll.onPreviousDay()"
+    <button [disabled]="bll.isLoadingPoularTimes" matIconButton (click)="bll.onPreviousDay()"
       matTooltip="Previous day">
       <mat-icon>chevron_left</mat-icon>
     </button>
     <span *ngIf="isSmallScreen" class="flex-grow"></span>
-    <button [disabled]="bll.isLoadingPoularTimes" mat-icon-button (click)="bll.onNextDay()" matTooltip="Next day">
+    <button [disabled]="bll.isLoadingPoularTimes" matIconButton (click)="bll.onNextDay()" matTooltip="Next day">
       <mat-icon>chevron_right</mat-icon>
     </button>
   </div>

@@ -13,7 +13,7 @@ import { LocationsBll } from './locations.bll';
 import { ViewLocationComponent } from './view-location/view-location.component';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-locations',
   templateUrl: './locations.page.html',
   styleUrls: ['./locations.page.scss'],

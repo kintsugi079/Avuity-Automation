@@ -11,7 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
-import { MatTimeRangeModule } from '../../shared/fields/material/time-range/time-range.module';
+import { MatTimeRangeComponent } from '../../shared/fields/material/time-range/time-range.component';
 import { WeekdaysComponent } from '../../shared/fields/weekdays/weekdays.component';
 import { LocationPerformancePageRoutingModule } from './location-performance-routing.module';
 import { LocationPerformancePage } from './location-performance.page';
@@ -31,7 +31,7 @@ import { LocationPerformancePage } from './location-performance.page';
     MatGridListModule,
     MatSelectModule,
     // Material
-    MatTimeRangeModule,
+    MatTimeRangeComponent,
     MatDateRangeModule,
     WeekdaysComponent,
     NgxDaterangepickerMd.forRoot(),

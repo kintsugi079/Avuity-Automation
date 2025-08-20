@@ -53,7 +53,7 @@ export class OrganizationBll extends BaseBll {
     private nav: NavController,
     private theme: ThemeService,
     private device: DeviceService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private loader: LoadingController
   ) {
     super(injector);
@@ -243,7 +243,7 @@ export class OrganizationBll extends BaseBll {
           this.nav.navigateRoot('tabs/home');
         } else {
           browser.close();
-          this.modal.dismiss();
+          this.modalController.dismiss();
         }
 
         this.loadingSubject.next(false);
@@ -274,7 +274,10 @@ export class OrganizationBll extends BaseBll {
             const item = res.items[0];
 
             const primaryColor = item.color;
-            this.storage.setTheme(primaryColor);
+            if (primaryColor) {
+              this.storage.setTheme(primaryColor);
+              this.theme.setTheme(primaryColor);
+            }
             this.storage.setSupportLink(item.supportConfigLink);
             this.storage.setSupportEmail(item.supportConfigEmail);
             const logo = item.mainLogo ?
@@ -282,9 +285,7 @@ export class OrganizationBll extends BaseBll {
               '../assets/logos/avuity-logo2.png';
             this.logoSubject.next(logo);
             this.storage.setLogo(logo);
-            if (primaryColor) {
-              this.theme.setTheme(primaryColor);
-            }
+
             this.i18n.storeLanguages(res.languages);
             if (this.isMobileDevice) {
               this.checkForSelectedLanguage();
@@ -298,7 +299,7 @@ export class OrganizationBll extends BaseBll {
   private checkForSelectedLanguage(): void {
     this.storage.getLanguage().then(async (lang: Language) => {
       if (!lang) {
-        const modal = await this.modal.create({
+        const modal = await this.modalController.create({
           component: SelectLanguage
         });
         return await modal.present();

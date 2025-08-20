@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
-import { MatSearchMultiSelectModule } from '../../../../../views/shared/fields/material/search-multi-select/search-multi-select.module';
+import { MatSearchMultiSelectComponent } from '../../../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
 import { EditGatewayRoutingModule } from './edit-gateway-routing.module';
 import { EditGatewayComponent } from './edit-gateway.component';
 import { MaterialModule } from './material.module';
@@ -17,7 +17,7 @@ import { MaterialModule } from './material.module';
     ReactiveFormsModule,
     IonicModule,
     MaterialModule,
-    MatSearchMultiSelectModule,
+    MatSearchMultiSelectComponent,
     EditGatewayRoutingModule
   ]
 })

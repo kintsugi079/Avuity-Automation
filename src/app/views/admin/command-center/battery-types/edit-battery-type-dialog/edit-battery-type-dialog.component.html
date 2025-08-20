@@ -20,10 +20,10 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button mat-dialog-close>
+  <button matButton="outlined" mat-dialog-close>
     Cancel
   </button>
-  <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+  <button [disabled]="!canSave" matButton="filled" color="primary" (click)="onSave()">
     Save
   </button>
 </mat-dialog-actions>

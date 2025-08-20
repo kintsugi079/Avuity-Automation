@@ -7,7 +7,7 @@ import { DatePickerBll } from './date-picker.bll';
 import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-date-picker',
   templateUrl: './date-picker.page.html',
   styleUrls: ['./date-picker.page.scss'],

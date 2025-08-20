@@ -4,7 +4,7 @@
       Occupancy Sensor Status
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -45,10 +45,10 @@
       </div>
 
       <div class="flex mt-6">
-        <button mat-stroked-button (click)="clearAll()" style="margin-right: 8px;">
+        <button matButton="outlined" (click)="clearAll()" style="margin-right: 8px;">
           Clear all
         </button>
-        <button mat-flat-button [disabled]="!canSearch" (click)="onSearch()" color="primary">
+        <button matButton="filled" [disabled]="!canSearch" (click)="onSearch()" color="primary">
           <span>Search</span>
           <ion-spinner *ngIf="busy" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2" size="small">
           </ion-spinner>
@@ -89,10 +89,10 @@
           </multi-select>
         </div>
 
-        <button class="export-button export-button-monitoring" [disabled]="!canExport" [matMenuTriggerFor]="exportMenu">
+        <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
-          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
-            <div class="mat-select-arrow"></div>
+          <div class="mat-mdc-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-mdc-select-arrow"></div>
           </div>
         </button>
         <mat-menu #exportMenu="matMenu">
@@ -194,7 +194,7 @@
           <ng-container matColumnDef="star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let sensor; let i = index">
-              <button mat-icon-button [matMenuTriggerFor]="menu">
+              <button matIconButton [matMenuTriggerFor]="menu">
                 <mat-icon color="primary">more_vert</mat-icon>
               </button>
               <mat-menu #menu="matMenu">
@@ -288,7 +288,7 @@
 
           <ng-container matColumnDef="header-star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+              <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
               </button>

@@ -3,9 +3,9 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
-import { BarChartModule } from '../../../views/shared/charts/bar-chart/bar-chart.module';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { BarChartComponent } from '../../../views/shared/charts/bar-chart/bar-chart.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { ExecutiveDashboardRoutingModule } from './executive-dashboard-routing.module';
 import { ExecutiveDashboardPage } from './executive-dashboard.page';
 import { MaterialModule } from './material.module';
@@ -19,9 +19,9 @@ import { MaterialModule } from './material.module';
     FormsModule,
     IonicModule,
     MaterialModule,
-    BarChartModule,
-    SingleSelectModule,
-    MultiSelectModule,
+    BarChartComponent,
+    SingleSelectComponent,
+    MultiSelectComponent,
     NgxDaterangepickerMd.forRoot(),
     ExecutiveDashboardRoutingModule
   ]

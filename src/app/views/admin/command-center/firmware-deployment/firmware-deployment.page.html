@@ -36,7 +36,7 @@
                 </div> 
                 <ion-item lines="none">
                   <div class="button-container">  
-                    <button mat-flat-button matStepperNext color="primary">Next</button>  
+                    <button matButton="filled" matStepperNext color="primary">Next</button>  
                   </div> 
                 </ion-item> 
               </div>    
@@ -92,8 +92,8 @@
                 </div> 
                 <ion-item lines="none">
                   <div class="button-container">  
-                    <button mat-stroked-button matStepperPrevious color="primary">Prev</button>  
-                    <button mat-flat-button matStepperNext color="primary"  [disabled]="bll.form.floors.length==0" (click)="showFirmwares()">Next</button>  
+                    <button matButton="outlined" matStepperPrevious color="primary">Prev</button>  
+                    <button matButton="filled" matStepperNext color="primary"  [disabled]="bll.form.floors.length==0" (click)="showFirmwares()">Next</button>  
                   </div> 
                 </ion-item> 
               </div>    
@@ -173,8 +173,8 @@
             
                 <ion-item lines="none">
                   <div class="button-container" *ngIf="!isTimerRunning">  
-                    <button mat-stroked-button matStepperPrevious color="primary">Prev</button>  
-                    <button mat-flat-button color="primary"  [disabled]="!bll.form.firmware" (click)="deploy()">Deploy</button>  
+                    <button matButton="outlined" matStepperPrevious color="primary">Prev</button>  
+                    <button matButton="filled" color="primary"  [disabled]="!bll.form.firmware" (click)="deploy()">Deploy</button>  
                   </div> 
                 </ion-item> 
 

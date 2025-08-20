@@ -50,7 +50,7 @@ export class ToastService {
     }
     const ref = this.snackbar.open(message, '✕', {
       duration: opts.duration || 4000,
-      panelClass: opts.panelClass || 'error',
+      panelClass: `${opts.panelClass || 'error'}-snackbar`,
       verticalPosition: opts.verticalPosition || 'bottom',
       horizontalPosition: opts.horizontalPosition || 'center',
     });

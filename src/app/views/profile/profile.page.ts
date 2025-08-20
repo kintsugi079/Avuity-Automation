@@ -16,7 +16,7 @@ import { ProfileBll } from './profile.bll';
 import { LocationDetails, User } from './profile.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-profile',
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],

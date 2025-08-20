@@ -18,7 +18,7 @@ interface DialogData {
 }
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-booking-restriction-dialog',
   templateUrl: './booking-restriction-dialog.component.html',
   styleUrls: ['./booking-restriction-dialog.component.scss'],

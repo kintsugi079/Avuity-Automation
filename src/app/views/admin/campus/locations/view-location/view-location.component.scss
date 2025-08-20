@@ -1,10 +1,4 @@
-.mat-dialog-content {
-  display: flex !important;
-  overflow-x: hidden;
-  min-height: 300px;
-}
-
-.mat-table {
+.mat-mdc-table {
   width: 100%;
   border-top: 1px solid #e0e0e0;
   border-left: 1px solid #e0e0e0;
@@ -13,6 +7,7 @@
   th {
     font-weight: bold;
     font-size: 14px;
+    color: gray;
   }
 
   th,
@@ -24,8 +19,8 @@
     text-align: center !important;
   }
 
-  .mat-cell,
-  .mat-header-cell {
+  .mat-mdc-cell,
+  .mat-mdc-header-cell {
     border-right: 1px solid rgba(0, 0, 0, 0.12);
 
     &:not(:nth-child(1)) {

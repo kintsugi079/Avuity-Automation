@@ -6,10 +6,8 @@ import { BaseBll } from '../../../../commons/base.bll';
 import { BookingReminder, Location } from './booking-reminder-email-config.model';
 import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
 
-
 @Injectable()
 export class BookingReminderEmailConfigBll extends BaseBll {
-
 
   itemsArray: BookingReminder[] = [];
 
@@ -44,7 +42,7 @@ export class BookingReminderEmailConfigBll extends BaseBll {
   getAllItems(): void {
     delete this.errorMessage;
     this.loadingSubject.next(true);
-    const url: string = `booking-reminder-email`;
+    const url: string = 'booking-reminder-email';
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
@@ -52,7 +50,7 @@ export class BookingReminderEmailConfigBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.itemsArray = res.items;//.sort((a, b) => a.id.localeCompare(b.id));
+          this.itemsArray = res.items;
           this.itemsArray.forEach(item => {
             let location = this.locationsArray.find(l => l.LocationId == item.LocationId);
             item.locationName = location.locationName;
@@ -150,14 +148,12 @@ export class BookingReminderEmailConfigBll extends BaseBll {
       }), 'dataSub');
   }
 
-
-
   deleteItem(id: string): void {
     delete this.errorMessage;
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('id', id);
-    const url: string = `booking-reminder-email/delete`;
+    const url: string = 'booking-reminder-email/delete';
     this.addSubscription(this.api.post(url, formData)
       .pipe(take(1), finalize(() => {
         this.toast.presentToast('Booking Reminder Email Deleted Successfully', 2000, 'success');
@@ -165,7 +161,7 @@ export class BookingReminderEmailConfigBll extends BaseBll {
         this.getAllItems()
       }))
       .subscribe({
-        next: (res: any) => {
+        next: (_res: any) => {
           if (this.isDestroyed) {
             return;
           }
@@ -183,7 +179,6 @@ export class BookingReminderEmailConfigBll extends BaseBll {
       }), 'dataSub');
   }
 
-
   transform(data: any[], filterProperty: string, filter: string): any[] {
     const filterValue = filter.toLowerCase();
     return filterValue
@@ -192,7 +187,7 @@ export class BookingReminderEmailConfigBll extends BaseBll {
   }
 
   sort(sortProperty: string) {
-    const sorted_data = this.itemsArray
+    const sorted_data = this.itemsArray;
     return sorted_data
       ? sorted_data.sort((a, b) => a[sortProperty].localeCompare(b[sortProperty]))
       : sorted_data;

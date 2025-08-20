@@ -35,7 +35,7 @@
     // border-bottom: none;
     overflow: hidden;
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
         .th-1 {
@@ -46,14 +46,15 @@
         th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         td {
             white-space: nowrap;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
             &:not(:last-child) {
                 border-right: 1px solid rgba(0, 0, 0, 0.12);
@@ -70,7 +71,7 @@
     min-width: 44px;
 }
 
-.mat-menu-item .mat-icon {
+.mat-mdc-menu-item .mat-icon {
     margin-left: 8px;
     margin-right: 0;
 }

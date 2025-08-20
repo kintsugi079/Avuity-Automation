@@ -13,11 +13,10 @@ import { area, building, floor, location } from './wayfinder-route.model';
 import 'ol/ol.css';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-wayfinder-route',
   templateUrl: './wayfinder-route.page.html',
-  styleUrls: ['./wayfinder-route.page.scss'],
-  providers: [WayFinderRouteBll]
+  styleUrls: ['./wayfinder-route.page.scss']
 })
 export class WayfinderRoutePage {
 

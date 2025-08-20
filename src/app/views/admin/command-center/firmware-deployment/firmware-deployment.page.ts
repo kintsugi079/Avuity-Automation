@@ -22,7 +22,7 @@ export class FirmwareDeploymentPage extends BasePage implements OnInit, OnDestro
     super(bll);
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.bll.loadClients();
   }
@@ -104,11 +104,10 @@ export class FirmwareDeploymentPage extends BasePage implements OnInit, OnDestro
     return moment(value).format('MM-DD-YYYY HH:mm:ss');
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     if (this.counters) {
       clearInterval(this.counters);
     }
   }
-
 
 }

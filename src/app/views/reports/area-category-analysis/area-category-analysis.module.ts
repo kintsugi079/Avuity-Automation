@@ -3,14 +3,14 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../directives/directives.module';
-import { BarChartModule } from '../../../views/shared/charts/bar-chart/bar-chart.module';
+import { BarChartComponent } from '../../../views/shared/charts/bar-chart/bar-chart.component';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
-import { MatTimeRangeModule } from '../../../views/shared/fields/material/time-range/time-range.module';
-import { MultiSelectModule } from '../../../views/shared/fields/multi-select/multi-select.module';
-import { SingleSelectModule } from '../../../views/shared/fields/single-select/single-select.module';
+import { MatTimeRangeComponent } from '../../../views/shared/fields/material/time-range/time-range.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
-import { PagerModule } from '../../../views/shared/pager/pager.module';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { RoutingModule } from './area-category-analysis-routing.module';
 import { AreaCategoryAnalysisPage } from './area-category-analysis.page';
 import { MaterialModule } from './material.module';
@@ -24,15 +24,15 @@ import { MaterialModule } from './material.module';
     FormsModule,
     IonicModule,
     MaterialModule,
-    MatTimeRangeModule,
+    MatTimeRangeComponent,
     MatDateRangeModule,
     WeekdaysComponent,
-    SingleSelectModule,
-    MultiSelectModule,
+    SingleSelectComponent,
+    MultiSelectComponent,
     NoDataFoundComponent,
     DirectivesModule,
-    BarChartModule,
-    PagerModule,
+    BarChartComponent,
+    PagerComponent,
     RoutingModule
   ]
 })

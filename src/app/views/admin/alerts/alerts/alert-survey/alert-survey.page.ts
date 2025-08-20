@@ -1,16 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatStepper } from '@angular/material/stepper';
 import { Params } from '@angular/router';
-import { IonDatetime, IonicModule } from '@ionic/angular';
+import { IonDatetime } from '@ionic/angular';
 import { BaseMoment } from '../../../../../commons/base.moment';
 import { IPage } from '../../../../../commons/page';
 import { isNullOrWhitespace } from '../../../../../utils/utils';
 import { AlertSurveryBll } from './alert-survey.bll';
 import { State } from './alert-survey.model';
-import { CommonModule } from '@angular/common';
-import { MaterialModule } from './material.module';
-import { MatCardModule } from '@angular/material/card';
 
 @Component({
   standalone: false,

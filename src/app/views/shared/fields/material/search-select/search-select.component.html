@@ -3,16 +3,15 @@
 </p>
 <div>
   <input type="text" #input matInput [formControl]="model" [matAutocomplete]="auto" placeholder="{{placeholder}}"
-    class="block h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
-    style="width: calc(100% - 55px);" [style.border]="styles['border']" [style.padding]="styles['padding']"
-    [style.height]="styles['height']" [style.font-size]="styles['font-size']" (focus)="input.select()"
-    (keydown.enter)="stopEvent($event)">
-  <div class="mat-select-arrow-wrapper arrow float-right" [class.disabled]="disabled"
+    class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+    [style.border]="styles['border']" [style.padding]="styles['padding']" [style.height]="styles['height']"
+    [style.font-size]="styles['font-size']" (focus)="input.select()" (keydown.enter)="stopEvent($event)">
+  <div class="mat-mdc-select-arrow-wrapper arrow-wrapper float-right" [class.disabled]="disabled"
     (click)="stopEvent($event);input.focus()">
-    <button *ngIf="canClear" mat-icon-button class="cross small-icon-button" (click)="clearField()">
+    <button *ngIf="canClear" matIconButton class="opacity-50 small-icon-button" (click)="clearField()">
       <mat-icon>clear</mat-icon>
     </button>
-    <div class="mat-select-arrow"></div>
+    <div class="mat-mdc-select-arrow"></div>
   </div>
 </div>
 <mat-autocomplete #auto="matAutocomplete" [autoActiveFirstOption]="activateFirst" [displayWith]="displayFn.bind(this)"

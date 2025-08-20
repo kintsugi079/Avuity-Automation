@@ -1,5 +1,4 @@
-import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, Injector, NgZone, OnInit } from '@angular/core';
-import { fromEvent } from 'rxjs';
+import { AfterViewInit, Component, Injector, NgZone, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
@@ -19,7 +18,6 @@ import { ThemeService } from './services/theme/theme.service';
 import { RemoteConfigProvider } from './services/version-control/version-control.service';
 import { getAbsoluteUrl, getOrganization, mailto } from './utils/utils';
 import { Alert } from './views/modals/alert/alert.page';
-
 
 @Component({
   standalone: false,
@@ -41,8 +39,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
   picture: string;
 
   logo: string;
-
-  windowWidth: number = window.innerWidth;
 
   private _alert: AlertService;
   private get alert(): AlertService {
@@ -87,8 +83,8 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     private device: DeviceService,
     private session: SessionService,
     private storage: StorageService,
-    private popover: PopoverController,
-    private remoteConfig: RemoteConfigProvider
+    private remoteConfig: RemoteConfigProvider,
+    private popoverController: PopoverController
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -98,16 +94,15 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
     this.i18n.setDefaultLang('en-US');
 
+    const theme = await this.storage.getTheme();
+    this.theme.setTheme(theme);
+
     await this.initialize();
 
     const isMobile = this.isMobile;
     if (isMobile) {
       this.checkForSelectedLanguage();
     }
-
-    this.storage.getTheme().then((color: string) => {
-      this.theme.setTheme(color || '#FF9A00');
-    });
 
     this.storage.getLogo().then((x: string) => {
       this.logo = x;
@@ -120,9 +115,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
       setStatusBarStyleLight();
       await this.remoteConfig.init();
     }
-
-    // Add resize listener for menu state management
-    this.addResizeListener();
   }
 
   ngAfterViewInit(): void {
@@ -238,7 +230,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
   async openAlerts(event: any) {
     this.alert.refreshAlertCount();
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       event,
       component: Alert,
       cssClass: 'popover-web',
@@ -246,22 +238,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
       arrow: false
     });
     await popover.present();
-  }
-
-  private addResizeListener(): void {
-    this.addSubscription(fromEvent(window, 'resize').subscribe((event: any) => {
-      this.windowWidth = event.target.innerWidth;
-      this.updateMenuState();
-    }));
-    // Initialize menu state
-    this.updateMenuState();
-  }
-
-  private updateMenuState(): void {
-    if (!this.isMobileDevice) {
-      const enable = this.windowWidth >= 800;
-      this.menu.enable(enable);
-    }
   }
 
 }

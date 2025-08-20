@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { MultiSelectComponent } from './multi-select.component';
+import { MatMultiSelectComponent } from './multi-select.component';
 
-describe('MultiSelectComponent', () => {
-  let component: MultiSelectComponent;
-  let fixture: ComponentFixture<MultiSelectComponent>;
+describe('MatMultiSelectComponent', () => {
+  let component: MatMultiSelectComponent;
+  let fixture: ComponentFixture<MatMultiSelectComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [MultiSelectComponent],
+      declarations: [MatMultiSelectComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MultiSelectComponent);
+    fixture = TestBed.createComponent(MatMultiSelectComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

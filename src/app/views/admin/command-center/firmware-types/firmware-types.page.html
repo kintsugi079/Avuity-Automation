@@ -4,7 +4,7 @@
       Firmware Management
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -63,14 +63,14 @@
           </span>
         </div>
         <span class="flex-grow"></span>
-        <button [disabled]="!canCreate" mat-icon-button color="primary" (click)="createFirmwareType()"
+        <button [disabled]="!canCreate" matIconButton color="primary" (click)="createFirmwareType()"
           matTooltipPosition="above" matTooltip="{{canCreate ? 'Create Firmware Type' : ''}}">
           <mat-icon>add</mat-icon>
         </button>
       </div>
 
-      <section class="type-table">
-        <table class="w-full" mat-table [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
+      <section class="types-table">
+        <table mat-table class="w-full" [dataSource]="dataSource" matSort (matSortChange)="onSortChange($event)">
 
           <!-- Firmware Type Id Column -->
           <ng-container matColumnDef="id" sticky>
@@ -101,12 +101,12 @@
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let type; let i = index">
 
-              <button [disabled]="!canUpdate" mat-icon-button color="primary" class="small-icon-button"
+              <button [disabled]="!canUpdate" matIconButton color="primary" class="small-icon-button"
                 (click)="editFirmwareType($event, type)">
                 <mat-icon>edit</mat-icon>
               </button>
 
-              <button [disabled]="!canDelete" id="delete-{{i}}" mat-icon-button color="warn" class="small-icon-button"
+              <button [disabled]="!canDelete" id="delete-{{i}}" matIconButton color="warn" class="small-icon-button"
                 (click)="presentPopover($event, type)">
                 <mat-icon>delete</mat-icon>
               </button>
@@ -117,10 +117,10 @@
                   <ion-content class="ion-padding">
                     Are you sure you want to delete this?
                     <div class="popover-actions">
-                      <button mat-icon-button color="normal" class="small-icon-button" (click)="closePopover(type)">
+                      <button matIconButton color="normal" class="small-icon-button" (click)="closePopover(type)">
                         <mat-icon>close</mat-icon>
                       </button>
-                      <button mat-icon-button color="warn" class="small-icon-button" (click)="deleteFirmwareType(type)">
+                      <button matIconButton color="warn" class="small-icon-button" (click)="deleteFirmwareType(type)">
                         <mat-icon>done</mat-icon>
                       </button>
                     </div>

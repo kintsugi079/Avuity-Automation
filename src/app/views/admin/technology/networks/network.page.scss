@@ -4,14 +4,14 @@
     height: var(--content-height);
     overflow: auto;
 
-    .mat-table {
+    .mat-mdc-table {
         width: 100%;
 
-        .mat-row:hover {
+        .mat-mdc-row:hover {
             background-color: #f1f1f1;
         }
 
-        .mat-row.highlight {
+        .mat-mdc-row.highlight {
             background-color: #f5f7fa !important;
         }
 
@@ -44,6 +44,7 @@
         th {
             font-weight: bold;
             font-size: 14px;
+            color: gray;
         }
 
         th,
@@ -60,8 +61,8 @@
             padding: 0 12px !important;
         }
 
-        .mat-cell,
-        .mat-header-cell {
+        .mat-mdc-cell,
+        .mat-mdc-header-cell {
             padding-right: 8px;
             &:not(:last-child) {
                 border-right: 1px solid rgba(0, 0, 0, 0.12);

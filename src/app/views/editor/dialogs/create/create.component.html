@@ -1,4 +1,4 @@
-<button mat-icon-button tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
+<button matIconButton tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
   <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
 
@@ -12,7 +12,7 @@
     <input title="" type="text" matInput #input required [minlength]="minLength" [maxlength]="maxLength"
       autocomplete="off" [formControl]="nameControl" placeholder="Enter Layout Name" (keydown.enter)="onSave()">
 
-    <button *ngIf="nameControl.value" matSuffix mat-icon-button class="small-icon-button" color="primary"
+    <button *ngIf="nameControl.value" matSuffix matIconButton class="small-icon-button" color="primary"
       (click)="clearField()">
       <mat-icon>close</mat-icon>
     </button>
@@ -53,10 +53,10 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button mat-dialog-close>
+  <button matButton="outlined" mat-dialog-close>
     Cancel
   </button>
-  <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+  <button [disabled]="!canSave" matButton="filled" color="primary" (click)="onSave()">
     {{clone ? 'Clone' : 'Create'}}
   </button>
 </mat-dialog-actions>

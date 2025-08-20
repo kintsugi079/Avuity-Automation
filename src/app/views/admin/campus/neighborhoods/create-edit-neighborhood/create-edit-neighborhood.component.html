@@ -3,6 +3,7 @@
 <h1 mat-dialog-title *ngIf="type == 'edit'">Update Neighborhood: {{neighborhoodData.neighborhoodName}}</h1>
 
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
 <mat-dialog-content>
   <div [hidden]="isLoading || type == 'upload'">
     <div>
@@ -53,30 +54,28 @@
         </div>
       </form>
     </div>
-    
+
     <!-- Dual-listbox for area assignment (edit mode only) -->
     <div *ngIf="type == 'edit'">
       <div class="mb-4">
         <h3 class="text-lg font-semibold text-gray-800 mb-2">Area Assignment</h3>
         <p class="text-sm text-gray-600">
-          Use the dual-listbox below to manage which areas are assigned to this neighborhood. 
+          Use the dual-listbox below to manage which areas are assigned to this neighborhood.
           Areas on the left are available to assign, areas on the right are currently assigned.
         </p>
       </div>
-      
-      <app-dual-listbox
-        [availableAreas]="availableAreas"
-        [assignedAreas]="assignedAreas"
-        [isLoading]="isLoading"
+
+      <app-dual-listbox [availableAreas]="availableAreas" [assignedAreas]="assignedAreas" [isLoading]="isLoading"
         (areasChanged)="onAreasChanged($event)">
       </app-dual-listbox>
     </div>
   </div>
-  
+
   <div class="flex space-x-2 mt-2" *ngIf="type == 'upload'">
     <div class="flex flex-col space-y-2">
       <span class="font-semibold">Select File</span>
-      <input style="display:none" class="ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv" (change)="uploadFile($event)" />
+      <input style="display:none" class="ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv"
+        (change)="uploadFile($event)" />
       <div class="flex space-x-2 items-center">
         <label for="file-upload" class="px-3 py-1 bg-transparent text-gray-500 border border-gray-500 rounded-md">
           Upload
@@ -90,15 +89,16 @@
     </div>
   </div>
 </mat-dialog-content>
+
 <mat-dialog-actions align="end">
-  <button [disabled]="isLoading" mat-stroked-button color="basic" (click)="onCancel()">
+  <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
-  <button *ngIf="type !== 'upload'" [disabled]="isLoading || neighborhoodForm.invalid" mat-flat-button color="primary"
-    (click)="onSave()">
+  <button *ngIf="type !== 'upload'" [disabled]="isLoading || neighborhoodForm.invalid" matButton="filled"
+    color="primary" (click)="onSave()">
     Save
   </button>
-  <button *ngIf="type == 'upload'" [disabled]="isLoading || !url || csvError" mat-flat-button color="primary"
+  <button *ngIf="type == 'upload'" [disabled]="isLoading || !url || csvError" matButton="filled" color="primary"
     (click)="onUploadNeighborhood()">
     Upload
   </button>

@@ -1,56 +1,29 @@
-// Custom Theming for Angular Material
-// For more information: https://material.angular.io/guide/theming
-// Temporarily disabled due to Angular Material v19 compatibility issues
-@use "@angular/material" as mat;
-
-// Include the common styles for Angular Material. We include this here so that you only
-// have to load a single css file for Angular Material in your app.
-// Be sure that you only ever include this mixin once!
-//@include mat.core();
-
-// Define the palettes for your theme using the Material Design palettes available in palette.scss
-// (imported above). For each palette, you can optionally specify a default, lighter, and darker
-// hue. Available color palettes: https://material.io/design/color/
-//$app-primary: mat.m2-define-palette(mat.$indigo-palette);
-// $app-accent: mat.m2-define-palette(mat.m2-$pink-palette, A200, A100, A400);
-
-// The warn palette is optional (defaults to red).
-// $app-warn: mat.m2-define-palette(mat.m2-$red-palette);
-
-// Create the theme object. A theme consists of configurations for individual
-// theming systems such as "color" or "typography".
-// $app-theme: mat.m2-define-light-theme(
-// 	(
-// 		color: (
-// 			primary: $app-primary,
-// 			accent: $app-accent,
-// 			warn: $app-warn
-// 		)
-// 	)
-// );
-
-// Include theme styles for core and each component used in your app.
-// Alternatively, you can import and @include the theme mixins for each component
-// that you are using.
-// @include mat.all-component-themes($app-theme);
-//$app-accent: mat.m2-define-palette(mat.$orange-palette);
-
-
 @use "tailwindcss/base";
 @use "tailwindcss/components";
 @use "tailwindcss/utilities";
 
-@include mat.theme((
-	  color: (
-		primary: mat.$violet-palette,
-		accent: mat.$cyan-palette,
-		//tertiary: mat.$orange-palette,
-		warn: mat.$red-palette,
-		theme-type: light,
-		typography: Roboto,
-		//density: 0
-	  )
-	));
+@use "@angular/material" as mat;
+
+body {
+	margin: 0;
+	height: 100%;
+	font-family: Roboto, "Helvetica Neue", sans-serif;
+	color-scheme: light;
+
+	@include mat.theme(
+		(
+			color: (
+				theme-type: light,
+				primary: mat.$azure-palette,
+				accent: mat.$violet-palette,
+				warn: mat.$red-palette
+			),
+			// typography: Roboto,
+			density: 0
+		)
+	);
+}
+
 :root {
 	--primary: #ff9a00;
 	--primary-background: #f5f5f5;
@@ -58,10 +31,6 @@
 	--primary-background-light: #f6f4f3;
 
 	--error: #eb445a;
-
-	--mat-color-primary: #3f51b5; // Indigo fallback
-	--mat-color-accent: #e91e63; // Pink fallback
-	--mat-color-warn: #f44336; // Red fallback
 
 	--ion-color-primary: var(--primary);
 	--ion-color-primary-rgb: 255, 154, 0;
@@ -119,92 +88,67 @@
 	--ion-color-light-shade: #d7d8da;
 	--ion-color-light-tint: #f5f6f9;
 	--ion-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
-	
 
 	--border-radius: 50%;
-	--placeholder-opacity : 1;
 
-	--map-tooltip-panel-top: 0;
-	--map-tooltip-panel-left: 0;
+	--border-radius: 50%;
+	--placeholder-opacity: 1;
 
-	//--mat-icon-color: #ffffff;
+	--mat-sys-surface: #ffffff;
+	--mat-sys-primary: var(--primary);
+
+	--mat-dialog-container-shape: 5px;
+
+	--mat-divider-color: rgba(0, 0, 0, 0.12);
+
+	--mat-expansion-header-indicator-color: white;
+
 	--mat-form-field-filled-container-color: #ffffff;
+	--mat-form-field-container-height: 30px;
 	--mat-form-field-container-vertical-padding: 2px;
 	--mat-form-field-container-text-line-height: 20px;
 
-	--mat-table-background-color:  #ffffff;
-	--mat-sys-surface: #ffffff;
-	--mat-table-row-item-outline-color: rgba(0,0,0,.12);
-	--mat-autocomplete-background-color:  #ffffff;
+	--mat-table-background-color: #ffffff;
+	--mat-table-row-item-outline-color: rgba(0, 0, 0, 0.12);
+
+	--mat-autocomplete-background-color: #ffffff;
 	--mat-select-panel-background-color: #ffffff;
 	--mat-option-selected-state-layer-color: #ffffff;
+
 	--mat-chip-elevated-container-color: var(--primary);
+	--mat-chip-label-text-size: 12px;
+	--mat-chip-label-text-line-height: 12px;
+	--mat-chip-label-text-weight: 500;
 	--mat-chip-label-text-color: #ffffff;
 	--mat-chip-with-trailing-icon-trailing-icon-color: #ffffff;
-	--mat-dialog-container-shape: 5px;
+
 	--mat-button-outlined-container-shape: 5px;
 	--mat-button-filled-container-shape: 5px;
-	--mat-sys-primary: var(--primary);
-	--mat-select-trigger-text-font:  Roboto, "Helvetica Neue", Bangla554, sans-serif;
-	
+	--mat-button-outlined-outline-color: rgba(0, 0, 0, 0.12);
+	--mat-icon-button-touch-target-display: none;
+	// --mat-button-filled-container-color: var(--primary);
+	--mat-button-outlined-label-text-color: #333;
 
-	--mat-icon-button-touch-target-display:none;
+	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", sans-serif;
 
 	--mat-fab-container-color: var(--primary);
 	--mat-fab-small-container-color: var(--primary);
 	--mat-fab-small-container-shape: 50%;
 	--mat-fab-container-shape: 50%;
 
-	
-	--mat-datepicker-calendar-text-size : 18px;
+	--mat-datepicker-calendar-text-size: 18px;
 	--mat-datepicker-calendar-date-selected-state-background-color: var(--primary);
 	--mat-datepicker-calendar-date-today-outline-color: transparent;
 	--mat-datepicker-calendar-container-background-color: #ffffff;
 
-
 	--mat-menu-container-color: #ffffff;
 	--mat-menu-item-icon-color: var(--primary);
-	//--mat-menu-item-hover-state-layer-color: #ffffff;
 
-	--mat-snack-bar-container-color: transparent;
-	--mat-sys-label-large-size : 14px;
-	//--mat-button-outlined-label-text-color: #000000;
-
-	--mat-paginator-container-size : 30px;
-	--mat-paginator-form-field-container-height: 30px
-
-	--mat-paginator-container-text-size: 14px;
-	--mat-form-field-container-height : 30px;
-	--mat-paginator-container-text-line-height :  14px;
- }
-
-ion-popover {
-  --width: auto;
-  --max-width: 90vw;
+	--map-tooltip-panel-top: 0;
+	--map-tooltip-panel-left: 0;
+	--mat-tooltip-container-color: #f6f6f6;
+	--mat-tooltip-supporting-text-color: black;
+	--mat-tooltip-supporting-text-font: Roboto, "Helvetica Neue", sans-serif;
+	--mat-tooltip-supporting-text-size: 13px;
+	--mat-tooltip-supporting-text-weight: 500;
 }
-
-.ol-control{
-  --ol-subtle-background-color: rgba(0,0,0,.12);
-}
-
-html,
-body {
-	height: 100%;
-}
-
-body {
-	margin: 0;
-	font-family: Roboto, "Helvetica Neue", sans-serif;
-}
-
-mat-paginator{
-	.mat-mdc-form-field-infix {
-		padding-top: 3px !important;
-	}
-	.mdc-notched-outline{
-		height: 30px;
-	}
-}
-
-	
-

@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { StorageService } from '../../../../services/storage/storage.service';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-area-details',
   templateUrl: './area-details.component.html',
   styleUrls: ['./area-details.component.scss']
@@ -17,7 +17,7 @@ export class AreaDetailsComponent implements OnInit {
     // noop
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     await this.storage.getUser().then(async (res) => {
       if (res) {
         this.tempInF = res.unitOfTempInF == 1;

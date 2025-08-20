@@ -81,7 +81,7 @@
             </div>
             <div style="width: 20rem;">
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-              <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+              <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
                     <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
                       [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
@@ -359,7 +359,7 @@
                 </ng-container>
               </div>
 
-              <button mat-button [disabled]="isOperationRunning" (click)="exportToPdf()" aria-label="export"
+              <button matButton [disabled]="isOperationRunning" (click)="exportToPdf()" aria-label="export"
                 class="disabled:contrast-50">
                 <svg width="48" height="27" viewBox="0 0 48 27" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M1 24.0421V14.9614" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"

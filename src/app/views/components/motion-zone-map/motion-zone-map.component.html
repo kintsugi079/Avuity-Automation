@@ -16,10 +16,10 @@
   <div class="pt-2">
     <ng-container>
       <div class="flex space-x-2 items-center justify-start">
-        <button mat-flat-button color="primary" (click)="applyCoordinates()">
+        <button matButton="filled" color="primary" (click)="applyCoordinates()">
           Set Coordinate
         </button>
-        <button mat-flat-button color="primary" (click)="clearCoordinate()">
+        <button matButton="filled" color="primary" (click)="clearCoordinate()">
           Clear Coordinate
         </button>
       </div>
@@ -33,7 +33,7 @@
 <div *ngIf="imageCapturedAt" class="flex space-x-2 items-center pb-4">
   <p class="text-gray-800 font-medium text-sm py-1 group-by">Image Captured at - {{imageCapturedAt}}</p>
   <span class="flex-grow"></span>
-  <button mat-flat-button color="primary" (click)="onPurgeImage()">
+  <button matButton="filled" color="primary" (click)="onPurgeImage()">
     Purge Image
   </button>
 </div>

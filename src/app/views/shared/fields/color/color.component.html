@@ -2,7 +2,7 @@
   {{label}} {{required ? '*' : ''}}
 </p>
 
-<button [disabled]="disabled" mat-button class="color-box" [class.disabled]="disabled" [(colorPicker)]="color"
+<button [disabled]="disabled" matButton class="color-box" [class.disabled]="disabled" [(colorPicker)]="color"
   [style.background]="color" [cpSaveClickOutside]="true" [cpCancelButton]="true" [cpCancelButtonClass]="'cancel-button'"
   [cpOKButton]="true" [cpOKButtonText]="'Select'" [cpOKButtonClass]="'ok-button'" [cpPosition]="'bottom'"
   (colorPickerChange)="onChange($event)">

@@ -26,7 +26,7 @@ ion-content {
   background: var(--primary) !important;
 }
 
-::ng-deep .mat-selects .mat-select-arrow {
+::ng-deep .mat-selects .mat-mdc-select-arrow {
   opacity: 0;
 }
 
@@ -37,7 +37,7 @@ ion-content {
   font-size: 14px;
 }
 
-::ng-deep .custom-form-field-reserve  .mat-form-field-infix {
+::ng-deep .custom-form-field-reserve  .mat-mdc-form-field-infix {
   padding: 0% !important;
 }
 

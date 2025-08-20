@@ -10,7 +10,7 @@ import { BaseReport } from '../base.report';
 import { HeatMapBll, TIME_USED } from './heatmap.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-heat-map',
   templateUrl: './heatmap.page.html',
   styleUrls: ['./heatmap.page.scss'],

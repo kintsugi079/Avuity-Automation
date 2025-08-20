@@ -1,14 +1,8 @@
 <ion-header>
-  <!--Header-->
-  <div>
-    <div class="flex items-center justify-start bg-white h-12 w-full">
-      <ion-label class="px-8 text-center text-lg font-bold text-gray-800">SSO Config</ion-label>
-    </div>
-    <div class="w-full h-1 bg-white">
-      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
-    </div>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">SSO Config</ion-label>
   </div>
-  <!--Header-->
+  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -16,7 +10,6 @@
     <div class="md:col-span-1">
       <div class="px-4 sm:px-0">
         <h3 class="text-lg font-medium leading-6 text-gray-900">SSO Configuration</h3>
-        <!-- <p class="mt-1 text-sm text-gray-600">This information will be displayed publicly so be careful what you share.</p> -->
       </div>
     </div>
     <div class="mt-5 md:mt-0 md:col-span-2 mr-8 -translate-x-10">
@@ -24,70 +17,70 @@
       <form [formGroup]="configForm" class="flex flex-col w-full space-y-2">
         <div class="shadow sm:rounded-md sm:overflow-hidden">
           <div class="px-4 py-5 bg-white space-y-6 sm:p-6">
-        
 
-              <div class="col-span-6 sm:col-span-3">
-                <label class="block text-sm font-medium text-gray-700">Type</label>
-                <ion-select formControlName="type" interface="popover" [interfaceOptions]="{'cssClass': 'wider-popover'}"  class="disabled:contrast-75 bg-primary-background text-gray-700  rounded-md">
-                  <ion-select-option  *ngFor="let item of [{id:'Internal', name:'Internal'}, {id:'Google', name:'Google'}, {id:'Microsoft Outlook 365', name:'Microsoft Outlook 365'}]"
-                  [value]="item.id">{{item.name}}
-                 </ion-select-option>
-                </ion-select>
-              </div>
+            <div class="field field-full">
+              <label class="block text-sm font-medium text-gray-700">Type</label>
+              <ion-select formControlName="type" interface="popover" [interfaceOptions]="{'cssClass': 'wider-popover'}"
+                class="disabled:contrast-75 bg-primary-background text-gray-700 rounded-md">
+                <ion-select-option [value]="item.id" *ngFor="let item of types">
+                  {{item.name}}
+                </ion-select-option>
+              </ion-select>
+            </div>
 
-              <div class="field field-full">
-                <label class="block text-sm font-medium text-gray-700">Primary Domain (ex: avuity.com) *</label>
-                <input type="text" formControlName="endpoint"
-                  class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
-              </div>
+            <div class="field field-full">
+              <label class="block text-sm font-medium text-gray-700">Primary Domain (ex: avuity.com) *</label>
+              <input type="text" formControlName="endpoint"
+                class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+            </div>
 
-              <div class="field field-full" *ngIf="configForm.controls.type.value=='Google'">
-                <label class="block text-sm font-medium text-gray-700">Configuration File</label>
-                <input type="file" formControlName="configFile" (change)="uploadConfigFile($event)"
-                  class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
-              </div>
+            <div class="field field-full" *ngIf="configForm.controls.type.value=='Google'">
+              <label class="block text-sm font-medium text-gray-700">Configuration File</label>
+              <input type="file" formControlName="configFile" (change)="uploadConfigFile($event)"
+                class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+            </div>
 
-              <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
-                <label class="block text-sm font-medium text-gray-700">Client ID</label>
-                <input type="text" formControlName="user"
-                  class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
-              </div>
+            <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
+              <label class="block text-sm font-medium text-gray-700">Client ID</label>
+              <input type="text" formControlName="user"
+                class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+            </div>
 
-              <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
-                <label class="block text-sm font-medium text-gray-700">Tenant ID</label>
-                <input type="text" formControlName="tenant_id"
-                  class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
-              </div>
+            <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
+              <label class="block text-sm font-medium text-gray-700">Tenant ID</label>
+              <input type="text" formControlName="tenant_id"
+                class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+            </div>
 
-              <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
-                <label class="block text-sm font-medium text-gray-700">Password</label>
-                <input type="text" formControlName="pass"
-                  class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
-                <p class="text-black-800 font-medium text-sm py-1">Enter for new setup or change password only.</p>
-              </div>
+            <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
+              <label class="block text-sm font-medium text-gray-700">Password</label>
+              <input type="text" formControlName="pass"
+                class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+              <p class="text-black-800 font-medium text-sm py-1">Enter for new setup or change password only.</p>
+            </div>
 
-              <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
-                <label class="block text-sm font-medium text-gray-700">Password Key Expiration</label>
-                <input type="text" placeholder="Select Exp Date" [matDatepicker]="keyExpirationDate"
-                  formControlName="keyExpirationDate" (focus)="keyExpirationDate.open()"
-                  class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
-                <mat-datepicker-toggle matIconSuffix [for]="keyExpirationDate"></mat-datepicker-toggle>
-                <mat-datepicker #keyExpirationDate></mat-datepicker>
-              </div>
+            <div class="field field-full" *ngIf="configForm.controls.type.value=='Microsoft Outlook 365'">
+              <label class="block text-sm font-medium text-gray-700">Password Key Expiration</label>
+              <input type="text" placeholder="Select Exp Date" [matDatepicker]="keyExpirationDate"
+                formControlName="keyExpirationDate" (focus)="keyExpirationDate.open()"
+                class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+              <mat-datepicker-toggle matIconSuffix [for]="keyExpirationDate"></mat-datepicker-toggle>
+              <mat-datepicker #keyExpirationDate></mat-datepicker>
+            </div>
 
-              <div class="field field-full" *ngIf="configForm.controls.type.value!='Internal'">
-                <label class="block text-sm font-medium text-gray-700">Contact</label>
-                <input type="text" formControlName="admin_email"
-                  class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
-              </div>
+            <div class="field field-full" *ngIf="configForm.controls.type.value!='Internal'">
+              <label class="block text-sm font-medium text-gray-700">Contact</label>
+              <input type="text" formControlName="admin_email"
+                class="text-gray-900 disabled:contrast-75 mt-1 bg-primary-background block w-full shadow-sm sm:text-sm border-transparent rounded-md focus:border-primary focus:ring-primary">
+            </div>
 
-              <div class="flex justify-end items-end h-full space-x-2">
-                <button mat-flat-button color="primary" [disabled]="configForm.invalid" (click)="createUpdateItem()">
-                  Save
-                </button>
-              </div>
+            <div class="flex justify-end items-end h-full space-x-2">
+              <button matButton="filled" color="primary" [disabled]="configForm.invalid" (click)="createUpdateItem()">
+                Save
+              </button>
+            </div>
 
-            
+
           </div>
         </div>
       </form>

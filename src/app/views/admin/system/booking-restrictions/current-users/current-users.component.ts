@@ -11,7 +11,7 @@ import { BookingRestrictionDetailBll } from '../booking-restriction-detail.bll';
 import { User, UserFilterParams } from '../booking-restrictions.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'current-users',
   templateUrl: './current-users.component.html',
   styleUrls: ['./current-users.component.scss']

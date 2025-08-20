@@ -22,7 +22,7 @@ import { SelectOption } from '../../../models/options';
     MatSelectModule
   ]
 })
-export class SingleSelectComponent extends Base implements OnChanges {
+export class MatSingleSelectComponent extends Base implements OnChanges {
 
   @Output('modelChange') change$ = new EventEmitter<any>();
 

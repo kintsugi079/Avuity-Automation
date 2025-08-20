@@ -19,7 +19,7 @@ import { hasChild, ignoreDrop } from '../../utils/dnd-util';
 import { Direction, FlatNode, IExplorer, KeyHandler, TreeControl } from './explorer.model';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'explorer',
   templateUrl: './explorer.component.html',
   styleUrls: ['./explorer.component.scss'],

@@ -57,7 +57,7 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
     this.createForm();
   }
 
-  async ngOnInit() {
+  async ngOnInit(): Promise<void> {
     this.styles = [
       {
         featureType: "poi",

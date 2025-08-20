@@ -1,4 +1,4 @@
-<button mat-icon-button tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+<button matIconButton tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
   (click)="cancel()">
   <mat-icon style="opacity: 0.70;">close</mat-icon>
 </button>
@@ -135,7 +135,8 @@
       <div class="flex flex-row items-center space-x-1">
         <p class="text-gray-800 font-medium text-sm py-1">Email Recipients *</p>
         <mat-icon class="small-icon" svgIcon="info" matTooltipPosition="right"
-          matTooltip="Enter comma separated email addresses of the recipients"></mat-icon>
+          matTooltip="Enter comma separated email addresses of the recipients">
+        </mat-icon>
       </div>
 
       <div class="relative rounded-md shadow-sm">
@@ -156,16 +157,16 @@
 </div>
 
 <mat-dialog-actions align="end">
-  <button mat-stroked-button cdkFocusInitial (click)="cancel()">
+  <button matButton="outlined" cdkFocusInitial (click)="cancel()">
     Cancel
   </button>
-  <button *ngIf="isViewOnly" [disabled]="!canUpdate" mat-flat-button color="primary" (click)="onEdit()">
+  <button *ngIf="isViewOnly" [disabled]="!canUpdate" matButton="filled" color="primary" (click)="onEdit()">
     Edit
   </button>
-  <button *ngIf="!isViewOnly" [disabled]="!canReset" mat-stroked-button (click)="onReset()">
+  <button *ngIf="!isViewOnly" [disabled]="!canReset" matButton="outlined" (click)="onReset()">
     Reset
   </button>
-  <button *ngIf="!isViewOnly" [disabled]="!canSave" mat-flat-button color="primary" (click)="onSave()">
+  <button *ngIf="!isViewOnly" [disabled]="!canSave" matButton="filled" color="primary" (click)="onSave()">
     Save
   </button>
 </mat-dialog-actions>

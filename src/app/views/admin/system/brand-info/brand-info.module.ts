@@ -4,8 +4,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { IonicModule } from '@ionic/angular';
-import { ColorModule } from '../../../../views/shared/fields/color/color.module';
-import { ImageFileModule } from '../../../../views/shared/fields/img-file/img-file.module';
+import { ColorComponent } from '../../../../views/shared/fields/color/color.component';
+import { ImgFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
 import { BrandInfoPageRoutingModule } from './brand-info-routing.module';
 import { BrandInfoPage } from './brand-info.page';
 
@@ -17,8 +17,8 @@ import { BrandInfoPage } from './brand-info.page';
     IonicModule,
     MatButtonModule,
     MatFormFieldModule,
-    ColorModule,
-    ImageFileModule,
+    ColorComponent,
+    ImgFileComponent,
     BrandInfoPageRoutingModule
   ],
   declarations: [BrandInfoPage]

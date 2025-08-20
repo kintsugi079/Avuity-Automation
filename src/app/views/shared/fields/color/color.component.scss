@@ -15,11 +15,3 @@
     clear: both !important;
     cursor: pointer;
 }
-
-.disabled {
-    outline: none !important;
-}
-
-::ng-deep div.color-picker.open{
-    visibility: visible !important;
-}

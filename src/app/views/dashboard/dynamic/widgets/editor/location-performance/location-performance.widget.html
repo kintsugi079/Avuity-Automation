@@ -7,7 +7,7 @@
     <mat-card-subtitle *ngIf="showFilters" [style.color]="subtitleColor">
       <filters-info [filters]="filters" [bll]="bll"></filters-info>
     </mat-card-subtitle>
-    <a *ngIf="showPageLink" [href]="getPageUrl()" mat-icon-button color="primary" matTooltip="Report Page"
+    <a *ngIf="showPageLink" [href]="getPageUrl()" matIconButton color="primary" matTooltip="Report Page"
       matTooltipPosition="above">
       <mat-icon>insert_chart</mat-icon>
     </a>

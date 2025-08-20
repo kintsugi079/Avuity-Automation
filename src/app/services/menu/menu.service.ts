@@ -65,22 +65,11 @@ export class MenuService extends Base {
     this.menu.enable(enable);
   }
 
-  isOpen(): Promise<boolean> {
-    return this.menu.isOpen();
-  }
-
   isEnabled(): Promise<boolean> {
     return this.menu.isEnabled();
   }
 
-  async collapseMenu() {
-    if (await this.isOpen()) {
-      await this.menu.close();
-    }
-  }
-
   changePage(url: string): void {
-    this.collapseMenu();
     if (url.startsWith('http')) {
       window.open(url, '_self');
     } else {
@@ -107,7 +96,7 @@ export class MenuService extends Base {
         });
       }
       this.storage.getUser().then(usr => {
-        if (!['ADMIN', 'SUPER_ADMIN'].includes(usr.role) || usr.role == 'SUPPORT') {
+        if (!['ADMIN', 'AVUITY_ADMIN', 'SUPER_ADMIN'].includes(usr.role) || usr.role == 'SUPPORT') {
           p.splice(p.findIndex(sub => sub.id === 'firmware-management'), 1);
           p.splice(p.findIndex(sub => sub.id === 'firmware-deployment'), 1);
           p.splice(p.findIndex(sub => sub.id === 'network-types'), 1);

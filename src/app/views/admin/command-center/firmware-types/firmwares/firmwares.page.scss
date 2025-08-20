@@ -12,7 +12,7 @@
     max-width: 100%;
     overflow: auto;
 
-    .mat-row:hover {
+    .mat-mdc-row:hover {
         background-color: #f5f7fa;
     }
 
@@ -23,8 +23,9 @@
     }
 
     th {
-        font-size: 14px;
         font-weight: bold;
+        font-size: 14px;
+        color: gray;
     }
 
     th.mat-sort-header-sorted {
@@ -40,8 +41,8 @@
         padding: 0 8px;
     }
 
-    .mat-cell,
-    .mat-header-cell {
+    .mat-mdc-cell,
+    .mat-mdc-header-cell {
         border-right: 1px solid #e0e0e0;
 
         &:not(:nth-child(1)) {
@@ -49,17 +50,11 @@
         }
     }
 
-    // .mat-mdc-table-sticky-border-elem-right
-    .mat-table-sticky-border-elem-right {
+    .mat-mdc-table-sticky-border-elem-right {
         border-left: 1px solid #e0e0e0;
     }
 
-    // .mat-mdc-table-sticky-border-elem-left
-    .mat-table-sticky-border-elem-left {
+    .mat-mdc-table-sticky-border-elem-left {
         border-right: 1px solid #e0e0e0;
     }
-}
-
-ion-progress-bar {
-    position: fixed;
 }

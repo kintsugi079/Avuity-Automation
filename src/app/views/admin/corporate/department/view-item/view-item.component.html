@@ -1,51 +1,49 @@
 <h1 mat-dialog-title> {{data?.departmentName}}</h1>
-<mat-dialog-content >
-    <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;" ></mat-spinner>
-    <section [hidden]="isLoading">
-      <table class="w-full text-sm text-left rtl:text-right text-gray-500">
-        <tr class="odd:bg-white even:bg-gray-50 ">
-          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
-            Business Division
-          </th>
-          <td class="px-6 py-4 border">
-            {{data?.businessDivisionName}}
-          </td>
-        </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
-            <th scope="row" class="px-6 py-4 whitespace-nowrap border">
-              Department Name
-            </th>
-            <td class="px-6 py-4 border">
-              {{data?.departmentName}}
-            </td>
-        </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
-          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
-            Department Desc
-          </th>
-          <td class="px-6 py-4 border">
-            {{data?.departmentDesc}}
-          </td>
+
+<mat-dialog-content>
+  <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner>
+  <section [hidden]="isLoading">
+    <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+      <tr class="odd:bg-white even:bg-gray-50 ">
+        <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          Business Division
+        </th>
+        <td class="px-6 py-4 border">
+          {{data?.businessDivisionName}}
+        </td>
       </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
-          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
-            Capacity
-          </th>
-          <td class="px-6 py-4 border">
-            {{data?.capacity}}
-          </td>
-        </tr>
-      </table>
+      <tr class="odd:bg-white even:bg-gray-50 ">
+        <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          Department Name
+        </th>
+        <td class="px-6 py-4 border">
+          {{data?.departmentName}}
+        </td>
+      </tr>
+      <tr class="odd:bg-white even:bg-gray-50 ">
+        <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          Department Desc
+        </th>
+        <td class="px-6 py-4 border">
+          {{data?.departmentDesc}}
+        </td>
+      </tr>
+      <tr class="odd:bg-white even:bg-gray-50 ">
+        <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          Capacity
+        </th>
+        <td class="px-6 py-4 border">
+          {{data?.capacity}}
+        </td>
+      </tr>
+    </table>
 
-    
-    </section>
+  </section>
 
-    <div class="flex justify-end items-end h-full space-x-2" style="margin-top: 20px;">
-      <button  mat-stroked-button color="basic"
-        (click)="onCancel()">
-        OK
-      </button>
-    </div>
+</mat-dialog-content>
 
-  </mat-dialog-content>
-  
+<mat-dialog-actions align="end">
+  <button matButton="outlined" color="basic" (click)="onCancel()">
+    Cancel
+  </button>
+</mat-dialog-actions>

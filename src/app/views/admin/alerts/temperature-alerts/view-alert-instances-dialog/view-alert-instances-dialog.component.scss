@@ -1,22 +1,32 @@
-.mat-dialog-content {
+.mat-mdc-dialog-content {
     display: flex !important;
     overflow-x: hidden;
     min-height: 200px;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
 }
 
 no-data-found {
     margin: auto;
 }
 
-th {
-    font-weight: bold;
-    font-size: 14px;
-}
+.mat-mdc-table {
+    th {
+        font-weight: bold;
+        font-size: 14px;
+        color: gray;
+    }
 
-.mat-row:nth-child(even) {
-    background-color: rgb(250, 250, 250);
-}
+    .mat-mdc-row:nth-child(even) {
+        background-color: rgb(250, 250, 250);
+    }
 
-td.mat-column-floor {
-    width: 100px;
+    td.mat-column-floor {
+        width: 100px;
+    }
 }

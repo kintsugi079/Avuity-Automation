@@ -42,7 +42,7 @@ export class MapFiltersPage implements OnInit, OnDestroy {
     '16+'
   ];
 
-  constructor(private modal: ModalController) { }
+  constructor(private modalController: ModalController) { }
 
   ngOnInit(): void {
     this.isFiltersLoading$ = this.bll.isFiltersLoading$;
@@ -226,18 +226,18 @@ export class MapFiltersPage implements OnInit, OnDestroy {
 
   applyFilter() {
     if (this.selectedFilter === 'capacity')
-      this.modal.dismiss(this.selectedCapacity);
+      this.modalController.dismiss(this.selectedCapacity);
     if (this.selectedFilter === 'neighborhood')
-      this.modal.dismiss(this.selectedNeighborhoods);
+      this.modalController.dismiss(this.selectedNeighborhoods);
     if (this.selectedFilter === 'amenities')
-      this.modal.dismiss(this.selectedAmenities);
+      this.modalController.dismiss(this.selectedAmenities);
     if (this.selectedFilter === 'areaType')
-      this.modal.dismiss(this.selectedAreaTypes);
+      this.modalController.dismiss(this.selectedAreaTypes);
   }
 
   clearFilter() {
     this.isCapacitySelected = false;
-    this.modal.dismiss(null)
+    this.modalController.dismiss(null)
   }
 
 }

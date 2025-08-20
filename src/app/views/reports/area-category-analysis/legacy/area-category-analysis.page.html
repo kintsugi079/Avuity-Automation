@@ -4,7 +4,7 @@
       Area Category Analysis
     </ion-label>
     <a [href]="getPageLink()">
-      <button mat-stroked-button (click)="openNewVersion()" class="w-[130px]" style="border-radius: 18px !important;">
+      <button matButton="outlined" (click)="openNewVersion()" class="w-[130px]" style="border-radius: 18px !important;">
         <span class="text-teal-500">New Version</span>
       </button>
     </a>
@@ -112,7 +112,7 @@
             </div>
             <div style="width: 18rem;">
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-              <div class=".mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+              <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
               
                     <mat-select class="custom-mat-select" disableOptionCentering  hideSingleSelectionIndicator panelClass="time-select-panel"

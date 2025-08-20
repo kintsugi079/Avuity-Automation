@@ -2,19 +2,16 @@ import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core
 import { MatPaginator, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
-  standalone:true,
+  standalone: true,
   selector: 'pager',
   templateUrl: './pager.component.html',
-  styleUrls: ['./pager.component.scss'],
-  imports: [
-    MatPaginatorModule
-],
+  imports: [MatPaginatorModule]
 })
 export class PagerComponent {
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  @Output('page') page$ = new EventEmitter<any>();
+  @Output('page') page$ = new EventEmitter<PageEvent>();
 
   @Input() length: number = 10; // default 10
 

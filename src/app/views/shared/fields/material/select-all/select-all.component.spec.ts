@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { SelectAllComponent } from './select-all.component';
+import { MatSelectAllComponent } from './select-all.component';
 
-describe('SelectAllComponent', () => {
-  let component: SelectAllComponent;
-  let fixture: ComponentFixture<SelectAllComponent>;
+describe('MatSelectAllComponent', () => {
+  let component: MatSelectAllComponent;
+  let fixture: ComponentFixture<MatSelectAllComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [SelectAllComponent],
+      declarations: [MatSelectAllComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SelectAllComponent);
+    fixture = TestBed.createComponent(MatSelectAllComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

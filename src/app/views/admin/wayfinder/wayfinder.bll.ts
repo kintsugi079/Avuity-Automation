@@ -25,8 +25,8 @@ export class WayFinderBll extends BaseBll {
     injector: Injector,
     private mapService: MapService,
     private alert: AlertService,
-    private modal: ModalController,
-    private popover: PopoverController
+    private modalController: ModalController,
+    private popoverController: PopoverController
   ) {
     super(injector);
   }
@@ -1710,7 +1710,7 @@ export class WayFinderBll extends BaseBll {
   }
 
   async openAttachEntryModal(type, accessFloors?) {
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       component: AttachEntryElevatorComponent,
       backdropDismiss: false,
       cssClass: 'attach-entry-modal',
@@ -1838,11 +1838,11 @@ export class WayFinderBll extends BaseBll {
   }
 
   async popUpNodeInfo(event: Event, entryId?, type?) {
-    const popover = await this.popover.create({
+    const popover = await this.popoverController.create({
       component: NodeInfoComponent,
       backdropDismiss: true,
       event: event,
-      cssClass: 'entryIdPopup',
+      cssClass: 'entry-id-popup',
       translucent: true,
       side: 'right',
       alignment: 'center',

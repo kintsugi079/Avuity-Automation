@@ -4,7 +4,7 @@
       Areas
     </ion-label>
     <span class="flex-grow"></span>
-    <button *ngIf="bll.exporting" mat-flat-button color="warn" (click)="cancelExport()">
+    <button *ngIf="bll.exporting" matButton="filled" color="warn" (click)="cancelExport()">
       Cancel Export
     </button>
   </div>
@@ -18,7 +18,7 @@
     <!-- Areas -->
     <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
       <div class="flex space-x-2 items-center pb-4">
-        <button *ngIf="viewTabletSettings" [disabled]="!enableTabletSettings" mat-flat-button color="primary"
+        <button *ngIf="viewTabletSettings" [disabled]="!enableTabletSettings" matButton="filled" color="primary"
           (click)="openTabletSetting()">
           Tablet Settings
         </button>
@@ -28,10 +28,10 @@
             [model]="headers" placeholder="Select Columns" labelKey="name" valueKey="key">
           </multi-select>
         </div>
-        <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+        <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
-          <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
-            <div class="mat-select-arrow"></div>
+          <div class="mat-mdc-select-arrow-wrapper" [class.disabled]="!canExport">
+            <div class="mat-mdc-select-arrow"></div>
           </div>
         </button>
         <mat-menu #exportMenu="matMenu">
@@ -45,7 +45,7 @@
             <span class="ml-4">Excel 2007+</span>
           </button>
         </mat-menu>
-        <!-- <button [disabled]="!canCreate" mat-flat-button color="primary" (click)="createArea()">
+        <!-- <button [disabled]="!canCreate" matButton="filled" color="primary" (click)="createArea()">
           Create
         </button> -->
       </div>
@@ -118,7 +118,7 @@
             <td mat-cell *matCellDef="let a" class="motion-zone">
               <ng-container
                 *ngTemplateOutlet="cellText; context: {value: a.motionZone, filter: motionZoneFilter}"></ng-container>
-              <button *ngIf="a.motionZone" mat-icon-button class="copy-btn small-icon-button" color="primary"
+              <button *ngIf="a.motionZone" matIconButton class="copy-btn small-icon-button" color="primary"
                 (click)="$event.stopPropagation()" [cdkCopyToClipboard]="a.motionZone">
                 <mat-icon>content_copy</mat-icon>
               </button>
@@ -131,7 +131,7 @@
             <td mat-cell *matCellDef="let a" class="sensor-id">
               <ng-container *ngTemplateOutlet="cellText; context: {value: a.sensor, filter: sensorFilter}">
               </ng-container>
-              <button *ngIf="a.sensor" mat-icon-button class="copy-btn small-icon-button" color="primary"
+              <button *ngIf="a.sensor" matIconButton class="copy-btn small-icon-button" color="primary"
                 (click)="$event.stopPropagation()" [cdkCopyToClipboard]="a.sensor">
                 <mat-icon>content_copy</mat-icon>
               </button>
@@ -143,17 +143,17 @@
             <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
             <td class="items-center justify-center" mat-cell *matCellDef="let a">
 
-              <button [disabled]="!canView" mat-icon-button color="primary" class="small-icon-button"
+              <button [disabled]="!canView" matIconButton color="primary" class="small-icon-button"
                 (click)="viewArea(a, $event)">
                 <mat-icon>visibility</mat-icon>
               </button>
 
-              <button [disabled]="!canUpdate || !allowed(a)" mat-icon-button color="primary" class="small-icon-button"
+              <button [disabled]="!canUpdate || !allowed(a)" matIconButton color="primary" class="small-icon-button"
                 (click)="editArea(a, $event)">
                 <mat-icon>edit</mat-icon>
               </button>
 
-              <button [disabled]="!canDelete || !allowed(a)" mat-icon-button color="warn" class="small-icon-button"
+              <button [disabled]="!canDelete || !allowed(a)" matIconButton color="warn" class="small-icon-button"
                 (click)="deleteArea(a, $event)">
                 <mat-icon>delete</mat-icon>
               </button>
@@ -226,7 +226,7 @@
 
           <ng-container matColumnDef="header-star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-              <button [disabled]="!hasFilter" mat-icon-button class="small-icon-button" color="primary"
+              <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
               </button>

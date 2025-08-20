@@ -104,27 +104,27 @@
 
 <mat-dialog-actions align="end">
   <ng-container *ngIf="isViewOnly">
-    <button mat-stroked-button mat-dialog-close>
+    <button matButton="outlined" mat-dialog-close>
       Cancel
     </button>
-    <button [disabled]="!canSave" mat-flat-button color="primary" cdkFocusInitial (click)="onEdit()">
+    <button [disabled]="!canSave" matButton="filled" color="primary" cdkFocusInitial (click)="onEdit()">
       Edit
     </button>
   </ng-container>
   <ng-container *ngIf="!isViewOnly">
-    <button mat-stroked-button mat-dialog-close>
+    <button matButton="outlined" mat-dialog-close>
       Cancel
     </button>
-    <button [disabled]="!canSave" *ngIf="isCreationFlow" mat-flat-button color="primary" (click)="onSave()">
+    <button [disabled]="!canSave" *ngIf="isCreationFlow" matButton="filled" color="primary" (click)="onSave()">
       Save
     </button>
-    <button [disabled]="!canSave" *ngIf="isCreateNoteFlow" mat-flat-button color="primary" (click)="onSaveNote()">
+    <button [disabled]="!canSave" *ngIf="isCreateNoteFlow" matButton="filled" color="primary" (click)="onSaveNote()">
       Save
     </button>
-    <button [disabled]="!canSave" *ngIf="isUpdateNoteFlow" mat-flat-button color="primary" (click)="onUpdateNote()">
+    <button [disabled]="!canSave" *ngIf="isUpdateNoteFlow" matButton="filled" color="primary" (click)="onUpdateNote()">
       Update
     </button>
-    <button [disabled]="busy || !url || csvError" *ngIf="isUploadFlow" mat-flat-button color="primary"
+    <button [disabled]="busy || !url || csvError" *ngIf="isUploadFlow" matButton="filled" color="primary"
       (click)="onUploadGateway()">
       Upload
     </button>

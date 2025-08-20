@@ -13,7 +13,7 @@ import { BaseReport } from '../base.report';
 import { WorkstationUsageBll } from './workstation-usage.bll';
 
 @Component({
-  standalone:false,
+  standalone: false,
   selector: 'app-workstation-usage',
   templateUrl: './workstation-usage.page.html',
   styleUrls: ['./workstation-usage.page.scss'],

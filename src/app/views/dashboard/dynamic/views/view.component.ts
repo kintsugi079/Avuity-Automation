@@ -3,7 +3,7 @@ import { BaseMoment } from '../../../../commons/base.moment';
 import { Orientation } from '../models/orientation';
 import { View } from '../models/views/view';
 
-@Directive({standalone:false})
+@Directive({ standalone: false })
 export abstract class ViewComponent<T extends View> extends BaseMoment implements OnInit {
 
     @Input() config: T;

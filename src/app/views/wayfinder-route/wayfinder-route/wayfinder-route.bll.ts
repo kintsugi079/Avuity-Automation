@@ -26,17 +26,17 @@ const MARKER_FEATURE = new Style({
   })
 });
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class WayFinderRouteBll {
 
-  isMobileDevice:boolean
+  isMobileDevice: boolean
 
   constructor(
     private api: ApiService,
     private mapService: MapService,
     private alert: AlertService,
     private device: DeviceService,
-    private modal: ModalController
+    private modalController: ModalController
   ) {
     this.isMobileDevice = this.device.isMobile()
   }
@@ -850,7 +850,7 @@ export class WayFinderRouteBll {
         initialBreakpoint: 1.0,
       }
     }
-    const modal = await this.modal.create({
+    const modal = await this.modalController.create({
       ...opts,
       component: SelectDestinationComponent,
       backdropDismiss: false,
@@ -1071,7 +1071,7 @@ export class WayFinderRouteBll {
       this.redrawOriginalLayers();
       if (this.destinationAreaId) {
         this.drawShortestRoute({ data: { areaId: this.destinationAreaId, areaName: this.destinationAreaName, floorId: this.floorId } })
-      } else{
+      } else {
         this.getEntryPoint(this.entryId)
       }
     }
