@@ -285,7 +285,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
                   this.unselectDisabledDates(); 
                   if (this.sDates?.length > 0) {
 
-                    this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => { 
+                    this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId, this.organizer).then(() => { 
                         this.resetTimeSlots();
                         this.resetStartEndTime();
                         this.sDates.forEach((d) => { this.getTimeRestrictions(d, start, end); });
@@ -316,7 +316,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
                   }
                   
 
-                  this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => { 
+                  this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId, this.organizer).then(() => { 
                       this.resetTimeSlots();
                       this.resetStartEndTime();
                       this.sDates.forEach((d) => { this.getTimeRestrictions(d, start, end); });
@@ -653,7 +653,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
     this.resetTimeSlots();
     this.sDates.forEach(async (d) => { 
      if(!this.bll.calDates.includes(d)){
-       this.bll.getCalendar(d, this.areaId, this.areaTypeId).then(() => { 
+       this.bll.getCalendar(d, this.areaId, this.areaTypeId, this.organizer).then(() => { 
          this.resetTimeSlots();
          this.resetStartEndTime();
          this.getTimeRestrictions(d, start, end); 

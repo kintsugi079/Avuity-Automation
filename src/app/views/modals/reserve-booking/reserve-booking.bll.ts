@@ -83,12 +83,15 @@ export class ReserveBookingBll extends BaseBll {
     })
   }
 
-  async getCalendar(date, areaId, areaTypeId) {
+  async getCalendar(date, areaId, areaTypeId, organizer: any) {
     return new Promise(async (resolve, reject) => {
       let start = date + ' T00:00:00';
       let end = date + ' T23:59:59';
       let timezone = this.zoneName;
       let url: string = `booking/get-calendar?start=${start}&end=${end}&timeZone=${timezone}&areaId=${areaId}`;
+      if (organizer) {
+        url += `&organizer=${organizer.UserId}`;
+      }
       this.api.get(url).pipe(take(1)).subscribe({
         next: (res: any) => {
           res.calendar.forEach(cal => {
