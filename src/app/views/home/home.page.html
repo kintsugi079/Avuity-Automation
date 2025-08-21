@@ -35,7 +35,7 @@
       </div>
       <div class="mt-4">
         <div *ngIf="!(isLoading$ | async)">
-          <ion-segment class="custom-segment w-fit" [(ngModel)]="selectedSegment" mode="ios">
+          <ion-segment class="custom-segment w-fit" [(ngModel)]="selectedSegment">
             <ion-segment-button value="bookings" class="w-fit p-1">
               <ion-label class="{{selectedSegment === 'bookings' ? 'text-primary' : 'text-white'}}">
                 {{'Home.header.card.bookings' | translate}}
@@ -497,7 +497,7 @@
           <!--tabs-->
 
           <div>
-            <ion-segment [(ngModel)]="selectedSegmentWeb" mode="ios">
+            <ion-segment [(ngModel)]="selectedSegmentWeb">
               <ion-segment-button value="all">
                 <ion-label> All </ion-label>
               </ion-segment-button>

@@ -41,7 +41,7 @@
     <!--View Toggle-->
     <div class="flex rounded-sm justify-center items-center bg-[#EFEFF0] m-2">
       <ion-segment (ionChange)="ChangeView()" class="custom-segment"
-        [(ngModel)]="selectedVal" mode="ios">
+        [(ngModel)]="selectedVal">
         <ion-segment-button value="Month">
           <ion-label>{{'Calendar.view.month'|translate}}</ion-label>
         </ion-segment-button>
