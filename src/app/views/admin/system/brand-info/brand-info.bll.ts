@@ -15,13 +15,17 @@ export class BrandInfoBll extends BaseBll {
   private brandInfoSubject = new Subject<any>();
   public brandInfo$ = this.brandInfoSubject.asObservable();
 
+  get client(): string {
+    return this.storage.organization;
+  }
+
   constructor(injector: Injector, private theme: ThemeService) {
     super(injector);
   }
 
   loadBrandInfo(): void {
     this.loadingSubject.next(true);
-    const url: string = `brand-info?client=${this.storage.organization}`;
+    const url: string = `brand-info?client=${this.client}`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
@@ -29,19 +33,19 @@ export class BrandInfoBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          const item = res.items[0];
-          this.brandInfoSubject.next(item);
+          const result = res.items[0];
+          this.brandInfoSubject.next(result);
         },
         error: this.errorFn
       }), 'brandInfoSub');
   }
 
-  saveBrandInfo(data: any, onComplete: () => void): void {
+  saveBrandInfo(data: any): void {
     this.busySubject.next(true);
     const logo = data.files.logo?.file;
     const mainLogo = data.files.mainLogo?.file;
     const formData = new FormData();
-    formData.append('client', data.clientId);
+    formData.append('client', this.client);
     formData.append('color', data.color);
     formData.append('color2', data.color2);
     formData.append('supportConfigLink', data.supportConfigLink || '');
@@ -62,25 +66,19 @@ export class BrandInfoBll extends BaseBll {
           }
           this.showMessage('Brand Info saved successfully');
 
-          const item = res.data;
-          this.brandInfoSubject.next(item);
+          const result = res.data;
+          result.reset = true;
+          data.supportConfigLink = result.supportConfigLink;
+          this.brandInfoSubject.next(result);
 
-          const primaryColor = item.color;
+          const primaryColor = result.color;
           if (primaryColor) {
             this.storage.setTheme(primaryColor);
             this.theme.setTheme(primaryColor);
           }
-          this.storage.setSupportLink(item.supportConfigLink);
-          this.storage.setSupportEmail(item.supportConfigEmail);
-          this.storage.setLogo(item.mainLogo || '../assets/logos/avuity-logo2.png');
-
-          if (!data.supportConfigLink && item.supportConfigLink) {
-            data.supportConfigLink = item.supportConfigLink;
-          }
-
-          if (onComplete) {
-            onComplete();
-          }
+          this.storage.setSupportLink(result.supportConfigLink);
+          this.storage.setSupportEmail(result.supportConfigEmail);
+          this.storage.setLogo(result.mainLogo || '../assets/logos/avuity-logo2.png');
         },
         error: this.errorFn
       }), 'saveBrandInfoSub');

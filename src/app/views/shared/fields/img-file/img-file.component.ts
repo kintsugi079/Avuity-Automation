@@ -16,7 +16,7 @@ import {
   ImageFileValidation
 } from '../../../../commons/file-wrap';
 import { ToastService } from '../../../../services/toast/toast.service';
-import { getFileExtension, getFileNameWithoutExtension } from '../../../../utils/utils';
+import { getFileNameWithoutExtension } from '../../../../utils/utils';
 import { AuthImageComponent } from '../../auth-image/auth-image.component';
 
 @Component({
@@ -204,7 +204,7 @@ export class ImgFileComponent extends Base {
   }
 
   private attachFiles(array: File[]): void {
-    this.clear();
+    delete this.file;
 
     const files = array.map((x: File) => new FileWrapper(x));
     if (!this.shouldUpload(files)) {
@@ -272,8 +272,7 @@ export class ImgFileComponent extends Base {
     const types = this.accept ? this.accept.split(',') : [];
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      const extension = getFileExtension(file.name);
-      if (!types.includes(file.type) && !types.includes(extension)) {
+      if (!types.includes(file.type)) {
         this.dropIndicator = false;
         this.failureMessage(`The file ${file.name} is not a valid type of file.`);
         return false;
@@ -327,9 +326,14 @@ export class ImgFileComponent extends Base {
     this.addFiles(event);
   }
 
-  clear(): void {
+  clear(external?: boolean): void {
+    if (this.readonly || !this.hasData) {
+      return;
+    }
     delete this.file;
-    this.updateControl(null);
+    if (!external) {
+      this.updateControl(null);
+    }
     this.load$.emit(null);
   }
 
