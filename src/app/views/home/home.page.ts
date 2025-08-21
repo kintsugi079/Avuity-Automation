@@ -91,7 +91,6 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   ngOnInit(): void {
-    this.storage.setMsalStatus('');
     this.initHome();
     if (this.isMobileDevice) {
       this.areaDetails$ = this.bll.areaDetails$;

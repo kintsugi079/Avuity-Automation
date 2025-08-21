@@ -1,11 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { InAppBrowser, InAppBrowserOptions} from '@awesome-cordova-plugins/in-app-browser/ngx';
+import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { NavController } from '@ionic/angular';
-import { Observable, Subscription } from 'rxjs';
-import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
+import { BasePage } from '../../../commons/base.page';
 import { mailto } from '../../../utils/utils';
 import { LoginBll } from './login.bll';
 
@@ -15,49 +12,42 @@ import { LoginBll } from './login.bll';
   templateUrl: './login.page.html',
   providers: [LoginBll]
 })
-export class LoginPage implements OnInit, OnDestroy {
+export class LoginPage extends BasePage implements OnInit, OnDestroy {
 
   isMobileDevice: boolean;
 
   form!: FormGroup;
 
-  isLoading$: Observable<boolean>;
-
-  isError$: Observable<boolean>;
-
-  redirectUrl: string;
+  isLoading: boolean;
 
   logo: string;
 
-  private sub: Subscription;
-
   constructor(
     private formBuilder: FormBuilder,
-    private storage: StorageService,
-    private device: DeviceService,
     private nav: NavController,
     private iab: InAppBrowser,
-    private router: Router,
-    private bll: LoginBll
+    public bll: LoginBll
   ) {
-    this.isMobileDevice = this.device.isMobile();
+    super(bll);
+    this.isMobileDevice = this.bll.device.isMobile();
     this.createForm();
   }
 
   ngOnInit(): void {
-    this.redirectUrl = history.state.redirectUrl;
-    this.storage.getLogo().then((x: string) => {
+    this.addSubscription(this.bll.isLoading$.subscribe(x => {
+      this.isLoading = x;
+    }));
+    this.addSubscription(this.bll.isError$.subscribe(x => {
+      if (x == true && this.form) {
+        this.form.reset();
+      }
+    }));
+    this.bll.storage.getLogo().then((x: string) => {
       this.logo = x;
       if (!x) {
-        this.router.navigate(['organization'], { replaceUrl: true, skipLocationChange: false });
+        this.nav.navigateRoot('organization', { replaceUrl: true });
       }
     });
-  }
-
-  ngOnDestroy(): void {
-    if (this.sub) {
-      this.sub.unsubscribe();
-    }
   }
 
   private createForm(): void {
@@ -72,18 +62,7 @@ export class LoginPage implements OnInit, OnDestroy {
     formData.append('username', this.form.value.username);
     formData.append('password', this.form.value.password);
     formData.append('applyPasswordPolicy', '1');
-    this.bll.userLogin(formData, this.redirectUrl);
-    this.initObservables();
-  }
-
-  initObservables(): void {
-    this.isError$ = this.bll.isError$;
-    this.isError$.subscribe(e => {
-      if (e == true) {
-        this.form.reset();
-      }
-    })
-    this.isLoading$ = this.bll.isLoading$;
+    this.bll.userLogin(formData);
   }
 
   toOrg(): void {
@@ -99,15 +78,15 @@ export class LoginPage implements OnInit, OnDestroy {
   }
 
   async openContactSupport(): Promise<void> {
-    const url = await this.storage.getSupportLink();
+    const url = await this.bll.storage.getSupportLink();
 
     if (!url) {
-      const email = await this.storage.getSupportEmail();
+      const email = await this.bll.storage.getSupportEmail();
       mailto(email);
       return;
     }
 
-    if (!this.device.isRealMobile) {
+    if (!this.bll.device.isRealMobile) {
       window.open(url, '_blank');
       return;
     }

@@ -1,7 +1,8 @@
 import { Injectable, Injector } from '@angular/core';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
+import { App } from '@capacitor/app';
 import { LoadingController, ModalController, NavController } from '@ionic/angular';
-import { BehaviorSubject, catchError, finalize, firstValueFrom, Subject, take, throwError } from 'rxjs';
+import { catchError, finalize, firstValueFrom, Subject, take, throwError } from 'rxjs';
 import { environment as env } from '../../../../environments/environment';
 import { BaseBll } from '../../../commons/base.bll';
 import { Language } from '../../../commons/i18n.model';
@@ -13,38 +14,45 @@ import { SelectLanguage } from '../../modals/select-language/select-language';
 @Injectable()
 export class OrganizationBll extends BaseBll {
 
-  isMobileDevice: boolean;
-
-  busy: boolean;
+  private loadingEl: HTMLIonLoadingElement;
 
   private useSystemBrowser: boolean = true; // default true
 
   private url: string;
 
-  private oAuthUrl: string;
+  private authUrl: string;
+
+  redirectUrl: string;
+
+  isMobileDevice: boolean;
+
+  loginType: string;
+
+  isInternal: boolean;
+
+  isIntune: boolean;
+
+  get isOffice365(): boolean {
+    return !this.isIntune && this.loginType == 'o365';
+  }
+
+  get isGoogle(): boolean {
+    return this.loginType == 'google';
+  }
+
+  get isOAuth2(): boolean {
+    return this.loginType == 'oauth2';
+  }
+
+  get isOkta(): boolean {
+    return this.loginType == 'okta';
+  }
 
   private loadingSubject = new Subject<boolean>();
   isLoading$ = this.loadingSubject.asObservable();
 
-  private isInternal = new Subject<boolean>();
-  isInternal$ = this.isInternal.asObservable();
-
-  private isOffice365 = new BehaviorSubject<boolean>(false);
-  isOffice365$ = this.isOffice365.asObservable();
-
-  private isIntune = new BehaviorSubject<boolean>(false);
-  isIntune$ = this.isIntune.asObservable();
-
-  private isGoogle = new BehaviorSubject<boolean>(false);
-  isGoogle$ = this.isGoogle.asObservable();
-
-  private isOAuth2 = new BehaviorSubject<boolean>(false);
-  isOAuth2$ = this.isOAuth2.asObservable();
-
   private logoSubject = new Subject<string>();
   logo$ = this.logoSubject.asObservable();
-
-  loginType = new BehaviorSubject<string>(null);
 
   constructor(
     injector: Injector,
@@ -53,14 +61,35 @@ export class OrganizationBll extends BaseBll {
     private nav: NavController,
     private theme: ThemeService,
     private device: DeviceService,
-    private modalController: ModalController,
+    private modal: ModalController,
     private loader: LoadingController
   ) {
     super(injector);
+    this.init();
+  }
+
+  private init(): void {
     this.isMobileDevice = this.device.isMobile();
+    App.addListener('appStateChange', async ({ isActive }) => {
+      if (!isActive && !this.isDestroyed) {
+        await this.dismissLoading();
+      }
+    });
+    this.addSubscription(this.route.queryParams.subscribe(params => {
+      this.redirectUrl = params['redirect'];
+    }));
+  }
+
+  protected async onDestroy(): Promise<void> {
+    await this.dismissLoading();
+    super.onDestroy();
   }
 
   getSocialLogin(): void {
+    delete this.url;
+    delete this.authUrl;
+    delete this.isIntune;
+    this.useSystemBrowser = true;
     this.loadingSubject.next(true);
     const url: string = 'user/get-app-login';
     this.addSubscription(
@@ -70,53 +99,42 @@ export class OrganizationBll extends BaseBll {
           finalize(() => this.loadingSubject.next(false)),
           catchError(err => {
             this.toast.presentToast('Auth.messages.no-organization-found', 2000);
-            this.isInternal.next(false);
             return throwError(() => err);
-          })).subscribe((res) => {
+          })).subscribe((res: any) => {
             if (res.statusCode == 200) {
-              this.useSystemBrowser = res.data.system_browser == 1;
+              const data = res.data;
+              this.useSystemBrowser = data.system_browser == 1;
               const state = this.device.isRealMobile ? 'mapp' : 'vuspace2';
-              this.storage.setAppLogin(res);
-              const type: string = res.type;
-              this.loginType.next(type);
-              switch (type) {
+              this.loginType = res.type;
+              switch (this.loginType) {
                 case 'google':
-                  this.url = `https://accounts.google.com/signin/oauth/identifier?client_id=${res.data.clientId}&response_type=code&redirect_uri=${res.data.redirect_uri}&xoauth_displayname=VuSpace&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events&state=${state}&o2v=2&as=Nxsp-APqFmZykEYYSDqSNQ&flowName=GeneralOAuthFlow&access_type=offline&prompt=consent`;
-                  this.isGoogle.next(true);
+                  this.url = `https://accounts.google.com/signin/oauth/identifier?client_id=${data.clientId}&response_type=code&redirect_uri=${data.redirect_uri}&xoauth_displayname=VuSpace&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events&state=${state}&o2v=2&as=Nxsp-APqFmZykEYYSDqSNQ&flowName=GeneralOAuthFlow&access_type=offline&prompt=consent`;
                   break;
 
                 case 'o365':
                   if (this.useSystemBrowser && this.isMobileDevice) {
                     const redirect: string = this.device.isIOS ? env.ios_redirect : env.android_redirect;
-                    this.url = `https://login.microsoftonline.com/${res.data.tenant_id}/oauth2/v2.0/authorize?client_id=${res.data.client_id}&response_type=code&redirect_uri=${redirect}&xoauth_displayname=VuSpace&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default&state=${state}&sso_reload=true`;
+                    this.url = `https://login.microsoftonline.com/${data.tenant_id}/oauth2/v2.0/authorize?client_id=${data.client_id}&response_type=code&redirect_uri=${redirect}&xoauth_displayname=VuSpace&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default&state=${state}&sso_reload=true`;
                   } else {
-                    this.url = `https://login.microsoftonline.com/${res.data.tenant_id}/oauth2/v2.0/authorize?client_id=${res.data.client_id}&response_type=code&redirect_uri=${res.data.redirect_uri}&xoauth_displayname=VuSpace&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default&state=${state}&sso_reload=true`;
+                    this.url = `https://login.microsoftonline.com/${data.tenant_id}/oauth2/v2.0/authorize?client_id=${data.client_id}&response_type=code&redirect_uri=${data.redirect_uri}&xoauth_displayname=VuSpace&scope=https%3A%2F%2Fgraph.microsoft.com%2F.default&state=${state}&sso_reload=true`;
                   }
-                  if (res.data.intune_app == 1 && this.isMobileDevice) {
-                    localStorage.setItem('isIntune', 'true');
-                    this.isOffice365.next(false);
-                    this.isIntune.next(true);
-                  } else {
-                    localStorage.setItem('isIntune', 'false');
-                    this.isOffice365.next(true);
-                    this.isIntune.next(false);
-                  }
+                  this.isIntune = data.intune_app == 1 && this.isMobileDevice;
+                  localStorage.setItem('isIntune', `${this.isIntune}`);
                   break;
 
+                case 'okta':
                 case 'oauth2':
-                  this.isOAuth2.next(true);
-                  this.oAuthUrl = res.data.oauth_url;
+                  this.authUrl = data.oauth_url;
                   break;
 
                 case 'internal':
-                  this.isInternal.next(true);
                   this.navigateToLogin();
                   break;
 
                 default:
                   break;
               }
-              this.isInternal.next(true);
+              this.isInternal = true;
             }
           }), 'socialLoginSub');
   }
@@ -124,8 +142,8 @@ export class OrganizationBll extends BaseBll {
   navigateToLogin(): void {
     this.nav.navigateRoot('login', {
       state: {
-        redirectUrl: this.route.snapshot.queryParamMap.get('redirect'),
-        type: this.loginType.getValue()
+        redirectUrl: this.redirectUrl,
+        type: this.loginType
       }
     });
   }
@@ -141,23 +159,17 @@ export class OrganizationBll extends BaseBll {
 
     try {
       const { IntuneMAM } = await import('@ionic-enterprise/intune'); // To avoid import on web
-      this.busy = true;
       // Proceed with user authentication
-      this.presentLoading();
-      let enrolled = await IntuneMAM.enrolledAccount(); // Check if already enrolled
+      await this.presentLoading();
+      const enrolled = await IntuneMAM.enrolledAccount(); // Check if already enrolled
       if (!enrolled.upn) {
-
         await IntuneMAM.loginAndEnrollAccount();
-        this.storage.setMsalStatus('true');
-
         await this.generateAccessToken(IntuneMAM);
       }
-    } catch (err) {
+    } catch (_) {
       this.toast.presentToast('Login failed. Try again.', 4000);
-      this.dismissLoading();
+      await this.dismissLoading();
     }
-
-    this.busy = false;
   }
 
   private async generateAccessToken(IntuneMAM: any): Promise<void> {
@@ -169,45 +181,48 @@ export class OrganizationBll extends BaseBll {
         upn: enrolled.upn,
         forceRefresh: false
       });
-    } catch (errors) {
+    } catch (_) {
       // If silent login fails, force interactive login
       authInfo = await IntuneMAM.acquireToken({
-        scopes: ['https://graph.microsoft.com/.default'],
+        scopes: ['https://graph.microsoft.com/.default']
       });
       this.toast.presentToast('Login failed. Try again.', 4000);
-      this.dismissLoading();
+      await this.dismissLoading();
+    }
+
+    if (this.isDestroyed) {
+      return;
     }
 
     const user = await this.getMSALUserInfo(authInfo.accessToken);
-    this.busy = false;
     this.storage.setUser(user); // Navigate user to home after login
     this.nav.navigateRoot('tabs/home');
-    this.dismissLoading();
-  }
-
-  private async dismissLoading(): Promise<void> {
-    try {
-      const topLoader = await this.loader.getTop(); // Get active loader
-      if (topLoader) {
-        await topLoader.dismiss();
-      } else {
-        console.warn('No active loader to dismiss');
-      }
-    } catch (error) {
-      console.error('Error dismissing loader:', error);
-    }
   }
 
   private async presentLoading(): Promise<void> {
-    const loading = await this.loader.create({
+    this.loadingEl = await this.loader.create({
       message: 'Loading...',
-      spinner: 'crescent', // Automatically dismiss after 2 seconds
+      spinner: 'crescent',
+      duration: 6000
     });
-    await loading.present();
+    await this.loadingEl.present();
+  }
+
+  private async dismissLoading(): Promise<void> {
+    if (this.loadingEl) {
+      await this.loadingEl.dismiss();
+    }
   }
   /*********************  MSAL / Intune Login End  ****************/
 
   onSocialLogin(): void {
+
+    if (this.isOAuth2 || this.isOkta) {
+      if (this.authUrl) {
+        window.open(this.authUrl, '_self');
+      }
+      return;
+    }
 
     if (!this.device.isRealMobile) {
       window.open(this.url, '_self');
@@ -243,28 +258,20 @@ export class OrganizationBll extends BaseBll {
           this.nav.navigateRoot('tabs/home');
         } else {
           browser.close();
-          this.modalController.dismiss();
+          this.modal.dismiss();
         }
-
         this.loadingSubject.next(false);
-
-        const redirectUrl: string = this.route.snapshot.queryParamMap.get('redirect');
-        if (redirectUrl) {
+        if (this.redirectUrl) {
           this.nav.navigateRoot('tabs/home');
         }
       });
     });
   }
 
-  onOAuthLogin(): void {
-    window.open(this.oAuthUrl, '_self');
-  }
-
   async loadBrandInfo(org: string): Promise<void> {
-    this.isInternal.next(false);
+    this.isInternal = false;
     this.logoSubject.next(null);
     this.loadingSubject.next(true);
-
     const url: string = `brand-info?client=${org}`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
@@ -272,12 +279,8 @@ export class OrganizationBll extends BaseBll {
         next: (res: any) => {
           if (res.statusCode == 200) {
             const item = res.items[0];
-
             const primaryColor = item.color;
-            if (primaryColor) {
-              this.storage.setTheme(primaryColor);
-              this.theme.setTheme(primaryColor);
-            }
+            this.storage.setTheme(primaryColor);
             this.storage.setSupportLink(item.supportConfigLink);
             this.storage.setSupportEmail(item.supportConfigEmail);
             const logo = item.mainLogo ?
@@ -285,7 +288,9 @@ export class OrganizationBll extends BaseBll {
               '../assets/logos/avuity-logo2.png';
             this.logoSubject.next(logo);
             this.storage.setLogo(logo);
-
+            if (primaryColor) {
+              this.theme.setTheme(primaryColor);
+            }
             this.i18n.storeLanguages(res.languages);
             if (this.isMobileDevice) {
               this.checkForSelectedLanguage();
@@ -299,7 +304,7 @@ export class OrganizationBll extends BaseBll {
   private checkForSelectedLanguage(): void {
     this.storage.getLanguage().then(async (lang: Language) => {
       if (!lang) {
-        const modal = await this.modalController.create({
+        const modal = await this.modal.create({
           component: SelectLanguage
         });
         return await modal.present();
@@ -310,23 +315,20 @@ export class OrganizationBll extends BaseBll {
   }
 
   private async getMSALUserInfo(accessToken: any) {
-    this.isInternal.next(false);
+    this.isInternal = false;
     this.logoSubject.next(null);
     this.loadingSubject.next(true);
     const url: string = `user/msalauth?accessToken=${accessToken}`;
     try {
       const res = await firstValueFrom(this.api.get(url).pipe(take(1)));
-
       if (res.statusCode == 200) {
         this.loadingSubject.next(false);
         return res.user; // Now it properly returns the user details
       }
-
       this.loadingSubject.next(false);
       return null;
     } catch (err: any) {
       this.loadingSubject.next(false);
-
       switch (err.status) {
         case 400:
           this.toast.presentToast(err.error?.message || 'Bad request', 2000);
@@ -335,7 +337,6 @@ export class OrganizationBll extends BaseBll {
           this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
           break;
       }
-
       return null;
     }
   }

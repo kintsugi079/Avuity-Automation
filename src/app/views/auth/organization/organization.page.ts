@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import { BasePage } from '../../../commons/base.page';
 import { StorageService } from '../../../services/storage/storage.service';
@@ -16,28 +15,38 @@ import { OrganizationBll } from './organization.bll';
 })
 export class OrganizationPage extends BasePage implements OnInit {
 
-  isMobileDevice: boolean;
+  form: FormGroup;
 
-  form!: FormGroup;
+  isMobileDevice: boolean;
 
   isLoading: boolean;
 
-  internal: boolean;
-
-  redirectUrl: string;
-
   logo: string = '/assets/logos/avuity-logo2.png';
+
+  get internal(): boolean {
+    return this.bll.isInternal;
+  }
+
+  get control(): AbstractControl | null {
+    return this.form?.get('organization');
+  }
+
+  get organization(): string | undefined {
+    return this.control?.value;
+  }
 
   constructor(
     private formBuilder: FormBuilder,
     private storage: StorageService,
-    private route: ActivatedRoute,
     private theme: ThemeService,
     private nav: NavController,
     public bll: OrganizationBll
   ) {
     super();
     this.isMobileDevice = bll.isMobileDevice;
+    if (!this.isMobileDevice) {
+      this.isLoading = true;
+    }
     this.createForm();
   }
 
@@ -45,10 +54,6 @@ export class OrganizationPage extends BasePage implements OnInit {
     this.addSubscription(this.bll.isLoading$.subscribe(x => {
       this.isLoading = x;
     }));
-    this.addSubscription(this.bll.isInternal$.subscribe(x => {
-      this.internal = x;
-    }));
-    this.redirectUrl = this.route.snapshot.queryParamMap.get('redirect');
     if (this.isMobileDevice) {
       this.storage.getLogo().then((x: string) => {
         this.logo = x;
@@ -56,12 +61,11 @@ export class OrganizationPage extends BasePage implements OnInit {
     } else {
       const orgz: string = getOrganization();
       await this.setValues(orgz);
-      this.storage.getUser().then((user) => {
-        if (user) {
-          const url = this.redirectUrl || '/home';
-          this.nav.navigateRoot(url);
-        }
-      });
+      const user = await this.storage.getUser();
+      if (user) {
+        const url = this.bll.redirectUrl || 'home';
+        this.nav.navigateRoot(url, { replaceUrl: true });
+      }
     }
   }
 
@@ -71,24 +75,27 @@ export class OrganizationPage extends BasePage implements OnInit {
     });
   }
 
-  trimValue(field: string): void {
-    const control = this.form.get(field);
-    if (control.value) {
-      const value = control.value.trim();
-      control.setValue(value, { emitEvent: false });
+  onBlur(): void {
+    const value = this.organization;
+    if (value) {
+      this.control.setValue(value.trim(), { emitEvent: false });
     }
   }
 
   onClear(): void {
-    this.form.get('organization').setValue('');
-    this.internal = false;
+    this.bll.isInternal = false;
+    this.form.reset();
     this.logo = '/assets/logos/avuity-logo2.png';
-    const defaultColor = this.theme.defaultColor;
-    this.theme.setTheme(defaultColor);
-    this.storage.setTheme(defaultColor);
+    this.theme.setTheme('#FF9A00');
+    this.storage.setTheme('#FF9A00');
   }
 
-  async setValues(org: string): Promise<void> {
+  async onSubmit(): Promise<void> {
+    const org = this.organization.trim();
+    await this.setValues(org);
+  }
+
+  private async setValues(org: string): Promise<void> {
     org = org.toLowerCase();
     await this.storage.setOrganization(org);
     await this.bll.loadBrandInfo(org).then(() => {
@@ -100,29 +107,6 @@ export class OrganizationPage extends BasePage implements OnInit {
           }
         }), 'brandSub');
     });
-  }
-
-  onMsalLogin(): void {
-    this.bll.onMsalLogin();
-  }
-
-  onSocialLogin(): void {
-    this.bll.onSocialLogin();
-  }
-
-  onOAuthLogin(): void {
-    this.bll.onOAuthLogin();
-  }
-
-  navigateToLogin(): void {
-    const loginType = this.bll.loginType.getValue();
-    this.nav.navigateRoot('login', {
-      state: {
-        redirectUrl: this.redirectUrl,
-        type: loginType
-      }
-    });
-    this.internal = false;
   }
 
   async openContactSupport(): Promise<void> {

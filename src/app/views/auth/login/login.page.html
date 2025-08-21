@@ -13,7 +13,7 @@
             placeholder="{{'Auth.form.enter-username'|translate}}">
         </div>
         <ion-text color="danger"
-          [hidden]="form.controls.username.valid || form.controls.username.untouched || (isLoading$|async)">
+          [hidden]="form.controls.username.valid || form.controls.username.untouched || isLoading">
           <span class="text-sm">{{'Auth.form.username-required'|translate}}</span>
         </ion-text>
       </div>
@@ -27,7 +27,7 @@
         <div class="flex flex-row justify-between">
           <div class="justify-start">
             <ion-text color="danger"
-              [hidden]="form.controls.password.valid || form.controls.password.untouched || (isLoading$|async)">
+              [hidden]="form.controls.password.valid || form.controls.password.untouched || isLoading">
               <span class="text-sm">{{'Auth.form.password-required'|translate}}</span>
             </ion-text>
           </div>
@@ -39,7 +39,7 @@
       </div>
       <div class="flex flex-col mt-12">
         <button type="submit" class="text-white w-full py-2 rounded-lg text-base bg-primary disabled:contrast-50"
-          [disabled]="form.invalid || (isLoading$|async)">Log In</button>
+          [disabled]="form.invalid || isLoading">Log In</button>
       </div>
     </form>
     <div class="flex flex-col">
@@ -58,15 +58,13 @@
   </div>
 </div>
 
-<div class="flex bg-white h-screen w-screen" *ngIf="!isMobileDevice">
+<div *ngIf="!isMobileDevice" class="flex bg-white h-screen w-screen">
   <div class="flex-1 flex flex-row py-4 sm:px-6">
     <div class="mx-auto w-5/6 h-fit">
       <div class="h-14 w-auto flex items-center mt-4 justify-center">
         <img [src]="logo" alt="Avuity" class="object-cover h-14 w-auto" />
       </div>
-      <h2 class="mt-6 text-3xl font-normal text-black translate-y-12">
-        <strong>Sign in to your account</strong>
-      </h2>
+      <h2 class="mt-6 text-3xl font-bold text-black translate-y-12"><strong>Sign in to your account</strong></h2>
       <div class="space-y-8">
         <div class="space-y-10">
           <form [formGroup]="form" method="POST" class="space-y-6" (submit)="onLoginClicked()">
@@ -76,7 +74,7 @@
                 <input formControlName="username" placeholder="Enter your Username" type="text" required
                   class="h-10 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-base text-gray-700">
                 <ion-text color="danger"
-                  [hidden]="form.controls.username.valid || form.controls.username.untouched || (isLoading$|async)">
+                  [hidden]="form.controls.username.valid || form.controls.username.untouched || isLoading">
                   <span class="text-sm">Username is required</span>
                 </ion-text>
               </div>
@@ -87,12 +85,14 @@
                 <div class="flex flex-row justify-between">
                   <div class="justify-start">
                     <ion-text color="danger"
-                      [hidden]="form.controls.password.valid || form.controls.password.untouched || (isLoading$|async)">
+                      [hidden]="form.controls.password.valid || form.controls.password.untouched || isLoading">
                       <span class="text-sm">Password is required</span>
                     </ion-text>
                   </div>
                   <div class="justify-end">
-                    <label class="text-gray-700 mt-1 text-sm" (click)="resetPassword()">Reset Password?</label>
+                    <label class="text-gray-700 mt-1 text-sm" (click)="resetPassword()">
+                      Reset Password?
+                    </label>
                   </div>
                 </div>
               </div>
@@ -100,7 +100,7 @@
             <div class="flex flex-col">
               <button type="submit"
                 class="text-white border-primary border-x border-y bg-primary w-full py-2 rounded-md text-sm disabled:contrast-75"
-                [disabled]="form.invalid || (isLoading$|async)"> Log In </button>
+                [disabled]="form.invalid || isLoading"> Log In </button>
             </div>
           </form>
         </div>
@@ -110,9 +110,11 @@
           <label class="font-semibold text-primary text-sm" (click)="registerNow()">Register Now</label>
         </div>
         <div class="mt-4 flex items-center justify-center gap-x-2">
-          <ion-icon src="./../../../../assets/icon/svg/help-circle-outline.svg" class="text-primary"
-            size="small"></ion-icon>
-          <label class="text-primary text-sm font-semibold" (click)="openContactSupport()">Contact Support</label>
+          <ion-icon src="./../../../../assets/icon/svg/help-circle-outline.svg" class="text-primary" size="small">
+          </ion-icon>
+          <label class="text-primary text-sm font-semibold" (click)="openContactSupport()">
+            Contact Support
+          </label>
         </div>
       </div>
     </div>
