@@ -169,15 +169,15 @@
 
 <ion-footer>
   <div class="flex justify-end p-2 gap-x-2">
-    <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+    <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
       (click)="rebatteryFloor(floor.FloorId, floor.BuildingId)">
       Rebattery Floor
     </button>
-    <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+    <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
       (click)="resetSensorStatusCount(floor.FloorId)">
       Reset Sensor Status Counts
     </button>
-    <button [disabled]="isLoading" mat-stroked-button color="basic" mat-dialog-close>
+    <button [disabled]="isLoading" matButton="outlined" color="basic" mat-dialog-close>
       Cancel
     </button>
   </div>

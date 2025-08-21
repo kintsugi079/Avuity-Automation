@@ -1222,10 +1222,10 @@
       <div align="end" class="pt-4">
         <ng-container>
           <div class="flex space-x-2 items-center justify-end">
-            <button mat-stroked-button (click)="onCancel()">
+            <button matButton="outlined" (click)="onCancel()">
               Cancel
             </button>
-            <button [disabled]="!canSave" mat-flat-button color="primary" (click)="onUpdateSensor()">
+            <button [disabled]="!canSave" matButton="filled" color="primary" (click)="onUpdateSensor()">
               Update
             </button>
           </div>
