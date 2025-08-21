@@ -9,6 +9,7 @@ import { Injectable } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { Observable, catchError, from, lastValueFrom, throwError } from 'rxjs';
 import { LogService } from '../services/log/log.service';
+import { SessionService } from '../services/session/session.service';
 import { StorageService } from '../services/storage/storage.service';
 import { ToastService } from '../services/toast/toast.service';
 import { ADMIN_API, KEY_API_PATH } from '../utils/const';
@@ -19,6 +20,7 @@ export class ErrorInterceptor implements HttpInterceptor {
   private objConcat: any; // for log dump
 
   constructor(
+    private session: SessionService,
     private storage: StorageService,
     private toast: ToastService,
     private nav: NavController,
@@ -53,9 +55,9 @@ export class ErrorInterceptor implements HttpInterceptor {
 
             if (status >= 400 && status < 500) {
               if (req.url.includes('access-roles') && status == HttpStatusCode.Unauthorized) {
-                this.clearSession();
+                this.session.close();
               } else if (this.isAdminApi(req) && (status == HttpStatusCode.Unauthorized || status == HttpStatusCode.Forbidden)) {
-                this.nav.navigateRoot('login');
+                this.nav.navigateRoot('login', { replaceUrl: true });
                 const message: string = 'You are not allowed to perform this operation';
                 this.toast.showSnackbar(message);
               } else if (status == HttpStatusCode.MethodNotAllowed) {
@@ -115,14 +117,6 @@ export class ErrorInterceptor implements HttpInterceptor {
 
   private logDump(data: any): void {
     this.log.logDump(data);
-  }
-
-  private clearSession(): void {
-    this.storage.clearTokenAndUser().then(() => {
-      this.storage.clearUser();
-      this.storage.setLanguage(null);
-      this.nav.navigateRoot('organization');
-    });
   }
 
 }

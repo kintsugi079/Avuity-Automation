@@ -147,10 +147,7 @@ export class UsersPage extends BasePage implements OnInit {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 
     this.addSubscription(this.bll.system.params$.subscribe((loaded: boolean) => {
-      if (!loaded) {
-        return;
-      }
-      if (this.bll.showEmergencyPersonnel) {
+      if (loaded && this.bll.showEmergencyPersonnel) {
         this.extraHeaderColumns.splice(6, 0, 'header-emergencyPersonnel');
         this.displayedColumns.splice(6, 0, 'emergencyPersonnel');
       }

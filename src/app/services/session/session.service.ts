@@ -23,7 +23,7 @@ export class SessionService extends Destroyer {
 
   private beforeUnloadSub: Subscription;
 
-  private focusSub: Subscription;
+  private tabActivetdSub: Subscription;
 
   constructor(
     private api: ApiService,
@@ -34,9 +34,9 @@ export class SessionService extends Destroyer {
     private system: SystemService,
     private device: DeviceService,
     private settings: AppSettings,
-    private modalController: ModalController,
+    private modal: ModalController,
     private storage: StorageService,
-    private popoverController: PopoverController
+    private popover: PopoverController
   ) {
     super();
     this.init();
@@ -48,11 +48,11 @@ export class SessionService extends Destroyer {
         if (user && !user?.disableSessionLogout) {
           this.subscribeParams();
         }
-      }));
+      }), 'userLoggedInSub');
     }
   }
 
-  onDestroy(): void {
+  protected onDestroy(): void {
     this.stopTimer();
     super.onDestroy();
   }
@@ -66,7 +66,6 @@ export class SessionService extends Destroyer {
   private stopTimer(): void {
     if (this.paramsSub) {
       this.paramsSub.unsubscribe();
-      this.paramsSub = null;
     }
     if (this.timeoutSub) {
       this.timeoutSub.unsubscribe();
@@ -74,11 +73,9 @@ export class SessionService extends Destroyer {
     }
     if (this.beforeUnloadSub) {
       this.beforeUnloadSub.unsubscribe();
-      this.beforeUnloadSub = null;
     }
-    if (this.focusSub) {
-      this.focusSub.unsubscribe();
-      this.focusSub = null;
+    if (this.tabActivetdSub) {
+      this.tabActivetdSub.unsubscribe();
     }
     this.idle.stopTimer();
   }
@@ -97,6 +94,12 @@ export class SessionService extends Destroyer {
       return;
     }
     return new Promise(async (resolve, _reject) => {
+      const user = await this.storage.getUser();
+      if (!user) {
+        this.clear(utype);
+        resolve(false);
+        return;
+      }
       this.api.post('site/logout')
         .pipe(take(1))
         .subscribe({
@@ -110,7 +113,7 @@ export class SessionService extends Destroyer {
           },
           error: (_error: any) => {
             this.clear(utype);
-            resolve(true);
+            resolve(false);
           }
         });
     });
@@ -121,7 +124,7 @@ export class SessionService extends Destroyer {
       this.storage.clearUser();
       this.storage.setLanguage(null);
       if (!redirectUrl) {
-        this.nav.navigateRoot('organization');
+        this.nav.navigateRoot('organization', { replaceUrl: true });
         return;
       }
       if (redirectUrl.includes('@redirectUrl')) {
@@ -154,7 +157,7 @@ export class SessionService extends Destroyer {
           const to = setTimeout(() => {
             clearTimeout(to);
             browser.close();
-            this.nav.navigateRoot('organization');
+            this.nav.navigateRoot('organization', { replaceUrl: true });
           }, 2000);
         }
       });
@@ -164,8 +167,8 @@ export class SessionService extends Destroyer {
 
   // Returns time in second
   private getMaxIdleTime(): number {
-    const maxIdleTime = this.system.maxIdleTime || 60; // Default 1 hour = 60 minutes
-    return maxIdleTime * 60;
+    const maxIdleTime = this.system.maxIdleTime;
+    return (maxIdleTime || 60) * 60; // Default 1 hour = 60 minutes
   }
 
   private subscribeParams(): void {
@@ -180,29 +183,25 @@ export class SessionService extends Destroyer {
       this.configureTimer(time);
       return;
     }
-    this.paramsSub = this.system.params$.subscribe((loaded: boolean) => {
-      if (!loaded) {
-        return;
-      }
+    this.paramsSub = this.system.paramsLoaded$.subscribe(() => {
       const time: number = this.getMaxIdleTime();
       this.configureTimer(time);
     });
     this.addSubscription(this.paramsSub, 'paramsSub');
   }
 
-  private configureTimer(time: number): void {
-    this.timeoutSub = this.idle.startWatching(time)
-      .subscribe((isTimedOut: boolean) => {
+  private configureTimer(timeOutSeconds: number): void {
+    this.timeoutSub = this.idle.startWatching(timeOutSeconds)
+      .subscribe(async (isTimedOut: boolean) => {
         if (!isTimedOut) {
           return;
         }
-        this.storage.getUser().then((user: any) => {
-          if (!user?.disableSessionLogout && sessionStorage.getItem('currentTabNo') == localStorage.getItem('lastActiveTabNo')) {
-            this.checkedLogout();
-          }
-        });
+        const user = await this.storage.getUser();
+        if (!user?.disableSessionLogout && sessionStorage.getItem('currentTabNo') == localStorage.getItem('lastActiveTabNo')) {
+          this.checkedLogout();
+        }
       });
-    this.addSubscription(this.timeoutSub);
+    this.addSubscription(this.timeoutSub, 'timeoutSub');
 
     const tabCount = this.storage.getTabCount();
     if (tabCount && parseInt(tabCount) > 0) {
@@ -211,7 +210,7 @@ export class SessionService extends Destroyer {
       this.storage.setTabCount(1);
       if (!sessionStorage.getItem('tabOpened')) {
         this.storage.getUser().then((user: any) => {
-          if (user?.utype === 'oauth2') { // internal, oauth2, office365 . default is oauth2
+          if (user?.utype == 'oauth2') { // internal, oauth2, office365. default is oauth2
             this.checkedLogout();
           }
         });
@@ -223,32 +222,35 @@ export class SessionService extends Destroyer {
     }
     sessionStorage.setItem('tabOpened', 'true');
 
-    this.beforeUnloadSub = fromEvent(window, 'beforeunload').subscribe((_) => {
+    this.beforeUnloadSub = fromEvent(window, 'beforeunload').subscribe(() => {
       const tabCount = this.storage.getTabCount();
       if (tabCount) {
         this.storage.setTabCount(parseInt(tabCount) - 1);
       }
     });
-    this.focusSub = fromEvent(window, 'focus').subscribe((_) => {
-      this.storage.getUser().then((user: any) => {
-        if (!user) {
-          this.checkedLogout();
-        }
-      });
+    this.tabActivetdSub = fromEvent(document, 'visibilitychange', { capture: false }).subscribe(async () => {
+      if (document.hidden) {
+        return;
+      }
+      const user = await this.storage.getUser();
+      if (user) {
+        return;
+      }
+      this.checkedLogout();
     });
-    this.addSubscription(this.beforeUnloadSub);
-    this.addSubscription(this.focusSub);
+    this.addSubscription(this.beforeUnloadSub, 'beforeUnloadSub');
+    this.addSubscription(this.tabActivetdSub, 'tabActivetdSub');
   }
 
   private async closePopups(): Promise<void> {
-    const top = await this.popoverController.getTop();
+    const top = await this.popover.getTop();
     top && await this.dismissAllPopups(top);
   }
 
   private dismissAllPopups(popup: HTMLIonPopoverElement): Promise<boolean> {
     return new Promise((resolve) => {
       popup.dismiss().then(async _res => {
-        const newTop = await this.popoverController.getTop();
+        const newTop = await this.popover.getTop();
         if (newTop) {
           resolve(this.dismissAllPopups(newTop));
         } else {
@@ -259,14 +261,14 @@ export class SessionService extends Destroyer {
   }
 
   private async closeModals(): Promise<void> {
-    const top = await this.modalController.getTop();
+    const top = await this.modal.getTop();
     top && await this.dismissAllModals(top);
   }
 
   private dismissAllModals(modal: HTMLIonModalElement): Promise<boolean> {
     return new Promise((resolve) => {
       modal.dismiss().then(async _res => {
-        const newTop = await this.modalController.getTop();
+        const newTop = await this.modal.getTop();
         if (newTop) {
           resolve(this.dismissAllModals(newTop));
         } else {

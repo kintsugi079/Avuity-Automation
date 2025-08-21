@@ -196,10 +196,9 @@ export class HeatMapBll extends BaseReportBll {
 
   onSearch(): void {
     this.addSubscription(this.system.params$.subscribe((loaded: boolean) => {
-      if (!loaded) {
-        return;
+      if (loaded) {
+        this.search();
       }
-      this.search();
     }), 'paramsSub');
   }
 

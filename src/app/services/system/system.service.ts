@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, take } from 'rxjs';
+import { BehaviorSubject, Subject, take } from 'rxjs';
 import { Destroyer } from '../../commons/destroyer';
 import { isValidColor } from '../../utils/forms';
 import { inRange, isFloat } from '../../utils/utils';
@@ -130,6 +130,9 @@ export class SystemService extends Destroyer {
   private paramsSubject = new BehaviorSubject<boolean>(false);
   public params$ = this.paramsSubject.asObservable();
 
+  private paramsLoadSubject = new Subject<void>();
+  public paramsLoaded$ = this.paramsLoadSubject.asObservable();
+
   constructor(
     private api: ApiService,
     private storage: StorageService
@@ -189,6 +192,7 @@ export class SystemService extends Destroyer {
           this.wokrstationUsageColorLegends = Object.values(this.wokrstationUsageParams);
           this.activeColor = this.getActiveColor();
           this.passiveColor = this.getPassiveColor();
+          this.paramsLoadSubject.next();
           this.paramsSubject.next(true);
         }
       }), 'loadParamsSub');

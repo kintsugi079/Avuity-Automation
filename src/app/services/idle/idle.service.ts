@@ -14,7 +14,7 @@ export class IdleService {
 
   private idleSubscription!: Subscription;
 
-  public expired$: Subject<boolean> = new Subject<boolean>();
+  private expired$: Subject<boolean> = new Subject<boolean>();
 
   constructor() {
     // noop
@@ -31,7 +31,7 @@ export class IdleService {
       fromEvent(document, 'touchmove'),
       fromEvent(document, 'MSPointerMove'),
       fromEvent(window, 'mousemove'),
-      fromEvent(window, 'resize'),
+      fromEvent(window, 'resize')
     );
 
     this.timeOutMilliSeconds = timeOutSeconds * 1000;
@@ -47,7 +47,8 @@ export class IdleService {
   }
 
   private startTimer(): void {
-    this.timer$ = timer(this.timeOutMilliSeconds, this.timeOutMilliSeconds).subscribe((_res) => {
+    const time = this.timeOutMilliSeconds;
+    this.timer$ = timer(time, time).subscribe((_res) => {
       this.expired$.next(true);
     });
   }
