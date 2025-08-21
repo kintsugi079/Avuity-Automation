@@ -22,7 +22,7 @@ export class AdminGuard implements CanActivate {
 
         return new Promise((resolve, _reject) => {
             const host = location.hostname;
-            const hosts = ['localhost', '127.0.0.1', 'sqa.', 'devsqa.', 'eusqa.', 'pdev.', 'pepdev2.', 'ltest.'];
+            const hosts = ['localhost', '127.0.0.1', 'sqa.', 'devsqa.', 'eusqa.', 'pdev.', 'pepdev2.', 'ltest.', 'ldev.'];
             if (hosts.every(x => !host.startsWith(x))) {
                 this.toast.presentToast('Command center is not available.', 2000, 'warn');
                 if (state.url.startsWith('/admin') && this.router.url == '/') {
