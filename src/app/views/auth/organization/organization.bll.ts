@@ -105,7 +105,7 @@ export class OrganizationBll extends BaseBll {
               const data = res.data;
               this.useSystemBrowser = data.system_browser == 1;
               const state = this.device.isRealMobile ? 'mapp' : 'vuspace2';
-              this.loginType = res.type;
+              this.loginType = 'okta'//res.type;
               switch (this.loginType) {
                 case 'google':
                   this.url = `https://accounts.google.com/signin/oauth/identifier?client_id=${data.clientId}&response_type=code&redirect_uri=${data.redirect_uri}&xoauth_displayname=VuSpace&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.profile%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fuserinfo.email%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar%20https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcalendar.events&state=${state}&o2v=2&as=Nxsp-APqFmZykEYYSDqSNQ&flowName=GeneralOAuthFlow&access_type=offline&prompt=consent`;
