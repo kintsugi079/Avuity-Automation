@@ -22,3 +22,7 @@ ion-popover {
 .radio-checked.ios::part(container) {
   border-color: #7b7a7c;
 }
+
+button {
+  line-height: unset !important;
+}

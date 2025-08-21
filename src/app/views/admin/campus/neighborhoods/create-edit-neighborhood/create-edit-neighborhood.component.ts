@@ -124,7 +124,7 @@ export class CreateEditNeighborhoodComponent extends BasePage implements OnInit 
     }
   }
 
-  createForm() {
+  private createForm(): void {
     this.neighborhoodForm = this.formBuilder.group({
       NeighborhoodId: [''],
       BuildingId: ['', Validators.required],

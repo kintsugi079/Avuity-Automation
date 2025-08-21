@@ -195,7 +195,7 @@ export class ViewBuildingComponent extends BasePage implements OnInit {
   }
 
   onCancel() {
-    this.dialogRef.close()
+    this.dialogRef.close();
   }
 
 

@@ -1,9 +1,10 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { BehaviorSubject, finalize, Subject, take } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
 import { boolToNumberStr, isUndefined } from '../../utils/utils';
-import { LocationDetails, User } from './profile.model';
+import { FloorDetails, User } from './profile.model';
 
 @Injectable()
 export class ProfileBll extends BaseBll {
@@ -14,8 +15,8 @@ export class ProfileBll extends BaseBll {
   private userSubject = new BehaviorSubject<User>(null);
   user$ = this.userSubject.asObservable();
 
-  private locationDetails = new Subject<LocationDetails>();
-  locationDetails$ = this.locationDetails.asObservable();
+  private floorDetailsSubject = new Subject<FloorDetails>();
+  floorDetails$ = this.floorDetailsSubject.asObservable();
 
   constructor(injector: Injector) {
     super(injector);
@@ -27,24 +28,27 @@ export class ProfileBll extends BaseBll {
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe(async (res: any) => {
-        if (res.statusCode == 200) {
+        if (this.isDestroyed) {
+          return;
+        }
+        if (res.statusCode == HttpStatusCode.Ok) {
           res.user.role = res.roleName;
           res.user.bookingRestrictionName = res.bookingRestrictionName;
           await this.storage.setUser(res.user);
         }
-        this.storage.getUser().then((res) => {
+        this.storage.getUser().then((res: any) => {
           if (res) {
             this.userSubject.next(res)
           }
         });
-        this.storage.getBuildingFloor().then((data) => {
+        this.storage.getBuildingFloor().then((data: any) => {
           if (data) {
-            this.locationDetails.next(data)
+            this.floorDetailsSubject.next(data)
           }
         });
       }, (error) => {
         switch (error.error?.statusCode) {
-          case 400:
+          case HttpStatusCode.BadRequest:
             this.toast.presentToast(error.error?.message, 2000);
             break;
           default:
@@ -54,28 +58,23 @@ export class ProfileBll extends BaseBll {
       }), 'loadProfileSub');
   }
 
-  public async updateUserProfile(group: FormGroup, autoAccept: boolean, imgPath: string, useCustomDashboard: boolean | null) {
+  updateUserProfile(group: FormGroup, autoAccept: boolean, image: Blob | string, useCustomDashboard: boolean | null, onComplete: () => void) {
     this.loadingSubject.next(true);
     const formData = new FormData();
-    if (group.get('userName').value) {
-      formData.append('userName', group.get('userName').value);
+    const username = group.get('userName');
+    if (username?.value) {
+      formData.append('userName', username.value);
     }
     formData.append('firstName', group.get('firstName').value);
     formData.append('lastName', group.get('lastName').value);
     formData.append('email', group.get('email').value);
     formData.append('unitOfTempInF', group.get('unitOfTempInF').value);
-    if (autoAccept == false) {
-      formData.append('optIn', '0')
+    if (image !== undefined) {
+      formData.append('profileImg', image || '');
     }
-    if (autoAccept == true) {
-      formData.append('optIn', '1')
+    if (!isUndefined(autoAccept)) {
+      formData.append('optIn', boolToNumberStr(autoAccept))
     }
-    formData.append('defaultBuilding', '58');
-    formData.append('defaultFloor', '74');
-    if (imgPath) {
-      formData.append('profileImg', imgPath);
-    }
-
     if (!isUndefined(useCustomDashboard)) {
       formData.append('useCustomDash', boolToNumberStr(useCustomDashboard));
     }
@@ -84,14 +83,31 @@ export class ProfileBll extends BaseBll {
     this.addSubscription(this.api.post(url, formData)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe((res: any) => {
-        if (res.statusCode == 200) {
-          this.storage.setUser(res.user);
-          window.location.reload();
-          this.toast.presentToast('Profile.messages.profile-updated', 2000, 'success')
+        if (this.isDestroyed) {
+          return;
+        }
+        if (res.statusCode == HttpStatusCode.Ok) {
+          this.toast.presentToast('Profile.messages.profile-updated', 2000, 'success');
+          const user = res?.user;
+          if (!user) {
+            return;
+          }
+          if (user?.picture) {
+            user.picture = `${user.picture}&ts=${Date.now()}`;
+          }
+          this.storage.setUser(user).then(() => {
+            this.storage.emitUser(user);
+          });
+          if (group.dirty) {
+            group.markAsPristine();
+          }
+          if (onComplete) {
+            onComplete();
+          }
         }
       }, (error) => {
         switch (error.error?.statusCode) {
-          case 400:
+          case HttpStatusCode.BadRequest:
             this.toast.presentToast(error.error?.message, 2000);
             break;
           default:
@@ -110,12 +126,15 @@ export class ProfileBll extends BaseBll {
       this.api.post(url, formData)
         .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe((res) => {
-          if (res.statusCode == 200) {
+          if (this.isDestroyed) {
+            return;
+          }
+          if (res.statusCode == HttpStatusCode.Ok) {
             this.toast.presentToast(res.message, 2000, 'success');
           }
         }, (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message, 2000);
               break;
             default:
@@ -132,7 +151,10 @@ export class ProfileBll extends BaseBll {
       this.api.get(url)
         .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe((res) => {
-          if (res.statusCode == 200) {
+          if (this.isDestroyed) {
+            return;
+          }
+          if (res.statusCode == HttpStatusCode.Ok) {
             const user = this.userSubject.value;
             user.access_token = res.access_token;
             this.userSubject.next(user);
@@ -140,7 +162,7 @@ export class ProfileBll extends BaseBll {
           }
         }, (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message, 2000);
               break;
             default:

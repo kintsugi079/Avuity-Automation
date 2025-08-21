@@ -9,7 +9,7 @@
 
 <ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
 
-<input #fileInput title="" class="gone file-input" type="file" [multiple]="false" accept="{{acceptTypes}}"
+<input #fileInput title="" class="gone" type="file" [multiple]="false" accept="{{acceptTypes}}"
   (change)="selectFiles($event)">
 
 <div id="content" class="content">

@@ -34,7 +34,7 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
     }
   }
 
-  createForm() {
+  private createForm(): void {
     this.form = this.formBuilder.group({
       DepartmentId: [''],
       BusinessDivisionId: ['', Validators.required],

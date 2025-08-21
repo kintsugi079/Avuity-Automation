@@ -80,7 +80,7 @@ export class GeneralAdmissionPage implements OnInit {
   ngOnDestroy(): void {
   }
 
-  createForm() {
+  private createForm(): void {
     this.gaForm = this.formBuilder.group({
       location: ['', [Validators.required]],
       building: ['', [Validators.required]],

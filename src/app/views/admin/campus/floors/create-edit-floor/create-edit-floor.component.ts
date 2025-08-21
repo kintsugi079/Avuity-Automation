@@ -77,7 +77,7 @@ export class CreateEditFloorComponent extends BasePage implements OnInit {
 
   }
 
-  createForm() {
+  private createForm(): void {
     this.floorForm = this.formBuilder.group({
       floorSpaceId: [],
       FloorId: [''],
