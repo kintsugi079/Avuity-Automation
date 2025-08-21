@@ -1,13 +1,12 @@
 import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
+import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { ModalController } from '@ionic/angular';
-import { first, skipWhile, Subscription, Observable, Subject } from 'rxjs';
+import { first, Observable, skipWhile, Subject, Subscription } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
+import { AlertService } from '../../../services/alerts/alerts.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { ReserveBookingBll } from './reserve-booking.bll';
 import { AreaDetails } from './reserve-booking.model';
-import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
-import { AlertService } from '../../../services/alerts/alerts.service';
-import { N } from '@angular/cdk/keycodes';
 
 interface Times {
   timeValue: string;
@@ -94,7 +93,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck{
     { timeValue: '10:30 PM', mappedTime: '22:30:00', disabled: false },
     { timeValue: '11:00 PM', mappedTime: '23:00:00', disabled: false },
     { timeValue: '11:30 PM', mappedTime: '23:30:00', disabled: false }
-  ]
+  ];
+  
   timeValuesEnd: Times[] = [
     { timeValue: '12:00 AM', mappedTime: '00:00:00', disabled: false },
     { timeValue: '12:30 AM', mappedTime: '00:30:00', disabled: false },
