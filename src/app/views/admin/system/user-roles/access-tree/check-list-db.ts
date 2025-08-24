@@ -12,6 +12,12 @@ import { AccessNode } from '../user-roles.model';
 @Injectable()
 export class CheckListDatabase extends BaseService {
 
+    private accessPermissionOrder = {
+        'Manage User Bookings': 79,
+        'Manage User Bookings - Bypass Restrictions': 79
+        // Add more access permissions here
+    };
+    
     dataChange = new BehaviorSubject<AccessNode[]>([]);
 
     private loadingSubject = new Subject<boolean>();
@@ -49,6 +55,16 @@ export class CheckListDatabase extends BaseService {
         // item node as children.
         const data = this.buildTree(items, 0);
 
+        
+        data.forEach(node => {
+            if (node.children) {
+                node.children.sort((a, b) => {
+                    const orderA = this.accessPermissionOrder[a.item] || a.id;
+                    const orderB = this.accessPermissionOrder[b.item] || b.id;
+                    return orderA - orderB;
+                });
+            }
+        });
         // Notify the change.
         this.dataChange.next(data);
     }

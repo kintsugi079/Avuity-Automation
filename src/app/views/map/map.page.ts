@@ -166,6 +166,7 @@ export class MapPage extends BasePage implements AfterViewInit {
 
   ionViewDidLeave(): void {
     this.bll.clearMap();
+    this.date = new Date();
   }
 
   private async initMap(): Promise<void> {
