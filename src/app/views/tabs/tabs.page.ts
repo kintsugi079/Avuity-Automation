@@ -14,12 +14,8 @@ export class TabsPage implements OnInit {
   constructor(private storage: StorageService) { }
 
   ngOnInit(): void {
-    this.storage.getUser().then(async (user) => {
-      if (!user) {
-        this.showTabs = false
-      } else {
-        this.showTabs = true
-      }
+    this.storage.getUser().then((user: any) => {
+      this.showTabs = !!user;
     })
   }
 

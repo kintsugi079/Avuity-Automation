@@ -112,7 +112,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
       const setStatusBarStyleLight = async () => {
         await StatusBar.setStyle({ style: Style.Light });
       };
-      setStatusBarStyleLight();
+      await setStatusBarStyleLight();
       await this.remoteConfig.init();
     }
   }
