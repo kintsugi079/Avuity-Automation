@@ -214,9 +214,9 @@ export class ProfilePage extends BasePage implements OnInit {
         const image = reader.result as string;
         this.picture = image;
         this.userData.picture = image;
+        this.userForm.markAsDirty();
       }
     }
-    this.userForm.markAsDirty();
     this.clearFileInput();
   }
 
@@ -242,6 +242,7 @@ export class ProfilePage extends BasePage implements OnInit {
     } else {
       this.picture = base64Image;
       this.userData.picture = base64Image;
+      this.userForm.markAsDirty();
     }
   }
 
