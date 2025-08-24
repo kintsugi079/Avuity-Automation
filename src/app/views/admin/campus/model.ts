@@ -60,6 +60,7 @@ export interface Floor {
   buildingName: string;
   MapId: string;
   mapName: string;
+  autoCancelOverride: string;
 }
 
 export interface ResFloor {

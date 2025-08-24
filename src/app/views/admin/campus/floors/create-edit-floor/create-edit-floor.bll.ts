@@ -78,6 +78,7 @@ export class CreateEditFloorBll extends BaseBll {
     formData.append('floorSpaceId', data.floorSpaceId || '');
     formData.append('booking', data.booking ? '1' : '0');
     formData.append('nightlyIssueCountReset', data.nightlyIssueCountReset ? '1' : '0');
+    formData.append('autoCancelOverride', data.autoCancelOverride ? '1' : '0');
 
     let url: string;
     if (data.FloorId == '') {
