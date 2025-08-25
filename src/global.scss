@@ -46,6 +46,10 @@ body {
   }
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 3px;
