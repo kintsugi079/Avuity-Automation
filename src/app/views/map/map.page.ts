@@ -431,10 +431,8 @@ export class MapPage extends BasePage implements AfterViewInit {
       {
         text: 'ok',
         handler: () => {
-          if (this.isMobileDevice) {
-            this.nav.navigateRoot('tabs/home');
-          } else
-            this.nav.navigateRoot('home');
+          const route = this.isMobileDevice ? 'tabs/home' : 'home';
+          this.nav.navigateRoot(route, { replaceUrl: true });
         }
       }
     ]

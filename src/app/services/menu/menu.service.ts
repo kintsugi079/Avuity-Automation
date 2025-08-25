@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, ActivationEnd, NavigationEnd, Router } from '@angular/router';
-import { MenuController } from '@ionic/angular';
+import { MenuController, NavController } from '@ionic/angular';
 import { take } from 'rxjs';
 import { Base } from '../../commons/base';
 import { copy } from '../../utils/copy';
@@ -28,6 +28,7 @@ export class MenuService extends Base {
   constructor(
     private router: Router,
     private api: ApiService,
+    private nav: NavController,
     private menu: MenuController,
     private route: ActivatedRoute,
     private storage: StorageService
@@ -73,13 +74,13 @@ export class MenuService extends Base {
     if (url.startsWith('http')) {
       window.open(url, '_self');
     } else {
-      this.router.navigate([url], { replaceUrl: true, skipLocationChange: false });
+      this.nav.navigateRoot(url);
     }
   }
 
-  initPages(force: boolean = false, loadCommadCenter: boolean = false): void {
+  updateMenu(force?: boolean, loadCommadCenter?: boolean): void {
 
-    if (this.initializing && force == false) {
+    if (this.initializing && !force) {
       return;
     }
 
@@ -96,7 +97,7 @@ export class MenuService extends Base {
         });
       }
       this.storage.getUser().then(usr => {
-        if (!['ADMIN', 'AVUITY_ADMIN', 'SUPER_ADMIN'].includes(usr.role) || usr.role == 'SUPPORT') {
+        if (!['ADMIN', 'SUPER_ADMIN', 'AVUITY_ADMIN'].includes(usr.role) || usr.role == 'SUPPORT') {
           p.splice(p.findIndex(sub => sub.id === 'firmware-management'), 1);
           p.splice(p.findIndex(sub => sub.id === 'firmware-deployment'), 1);
           p.splice(p.findIndex(sub => sub.id === 'network-types'), 1);

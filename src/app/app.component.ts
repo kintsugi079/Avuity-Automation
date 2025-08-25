@@ -195,7 +195,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
               }
               this.storage.Url = 'tabs/wayfinder-route/' + entryId;
               this.zone.run(() => {
-                this.router.navigateByUrl('/refresh', { skipLocationChange: true, replaceUrl: true },).then(() =>
+                this.router.navigateByUrl('/refresh', { skipLocationChange: true, replaceUrl: true }).then(() =>
                   this.nav.navigateRoot('tabs/wayfinder-route/' + entryId));
               });
             }

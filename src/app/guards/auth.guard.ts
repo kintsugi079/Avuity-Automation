@@ -1,8 +1,46 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot } from '@angular/router';
+import { DeviceService } from '../services/device/device.service';
 import { PageView } from '../services/menu/menu.pages';
 import { MenuService } from '../services/menu/menu.service';
 import { StorageService } from '../services/storage/storage.service';
+
+@Injectable()
+export class AuthRedirectionGuard implements CanActivate {
+
+    constructor(
+        private router: Router,
+        private device: DeviceService,
+        private storage: StorageService
+    ) {
+        // noop
+    }
+
+    canActivate(_next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {
+        return new Promise(async (resolve, _reject) => {
+            const isMobileDevice = this.device.isMobile();
+            if (isMobileDevice) {
+                resolve(true);
+                return;
+            }
+            const user = await this.storage.getUser();
+            if (user) {
+                const route = isMobileDevice ? '/tabs/home' : '/home';
+                this.router.navigate([route], { replaceUrl: true });
+                resolve(false);
+                return;
+            }
+            const url = state.url;
+            if (url == '/auth' || url == '/') {
+                this.router.navigate(['/organization'], { replaceUrl: true });
+                resolve(false);
+            } else {
+                resolve(true);
+            }
+        });
+    }
+
+}
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -21,11 +59,11 @@ export class AuthGuard implements CanActivate {
     ];
 
     constructor(
-        private storage: StorageService,
+        private router: Router,
         private menu: MenuService,
-        private router: Router
+        private storage: StorageService
     ) {
-        this.menu.initPages(false, false);
+        // this.menu.updateMenu(false, false);
     }
 
     canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Promise<boolean> {
@@ -41,10 +79,15 @@ export class AuthGuard implements CanActivate {
 
                 if (user) {
 
+                    if (next.data && next.data['noAuth']) {
+                        resolve(false);
+                        return;
+                    }
+
                     const nextUrl = next.url.toString();
 
                     if (this.menu.authPages.length == 0 || nextUrl == 'home') {
-                        this.menu.initPages();
+                        this.menu.updateMenu();
                     }
 
                     if (this.commonPages.find(path => nextUrl.includes(path))) {
@@ -74,7 +117,7 @@ export class AuthGuard implements CanActivate {
                                 });
                                 clearInterval(checkInterval);
                                 if (canAccess == false) {
-                                    this.router.navigate(['home']);
+                                    this.router.navigate(['/home']);
                                 }
                                 resolve(canAccess);
                             }
@@ -84,7 +127,7 @@ export class AuthGuard implements CanActivate {
                     }
 
                 } else {
-                    this.router.navigate(['organization'], {
+                    this.router.navigate(['/organization'], {
                         queryParams: {
                             redirect: state.url
                         },
