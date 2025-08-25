@@ -29,6 +29,8 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   @Input() mapBll?: MapBll;
 
+  isMobileDevice: boolean;
+
   isLoading: boolean;
 
   isOrgsLoading: boolean;
@@ -57,8 +59,6 @@ export class MapDetailsComponent extends BasePage implements OnInit {
   private sTime: any;
 
   private eTime: any;
-
-  private isMobileDevice: boolean;
 
   readonly timeValues: Time[] = timeValues;
 
