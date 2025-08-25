@@ -1,18 +1,22 @@
 import { Injectable, Injector } from '@angular/core';
-import { ModalController, NavController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular';
 import { extendMoment } from 'moment-range';
 import { CountdownComponent } from 'ngx-countdown';
 import Map from 'ol/Map';
 import Vector from 'ol/layer/Vector';
-import { BehaviorSubject, catchError, finalize, Observable, Subject, take, throwError } from 'rxjs';
+import { BehaviorSubject, catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
+import { TimeRange } from '../../commons/dates';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { MapService } from '../../services/map/map.service';
 import { copy } from '../../utils/copy';
 import { EmergencyPersonnel } from '../admin/system/users/users.model';
 import { ReserveBookingPage } from '../modals/reserve-booking/reserve-booking.page';
 import { recentBookings$ } from './../modals/reserve-booking/reserve-booking.shared';
-import { Amenity, Area, AreaType, EmergencyPersonnelBooking, Layer, MapData, Neighborhood } from './map.model';
+import {
+  Amenity, Area, AreaType, EmergencyPersonnelBooking,
+  Floor, Layer, LayerData, MapData, Neighborhood
+} from './map.model';
 
 @Injectable()
 export class MapBll extends BaseBll {
@@ -23,14 +27,30 @@ export class MapBll extends BaseBll {
   private filtersLoadingSubject = new Subject<boolean>();
   isFiltersLoading$ = this.filtersLoadingSubject.asObservable();
 
-  private layersSubject = new BehaviorSubject<Layer[]>([]);
-  layers$ = this.layersSubject.asObservable();
+  private clearCapacityFilterSubject = new Subject<void>();
+  clearCapacityFilter$ = this.clearCapacityFilterSubject.asObservable();
 
   private amenitiesSubject = new BehaviorSubject<Amenity[]>([]);
+  amenities$ = this.amenitiesSubject.asObservable();
+
   private areaTypesSubject = new BehaviorSubject<AreaType[]>([]);
+  areaTypes$ = this.areaTypesSubject.asObservable();
+
   private neighborhoodsSubject = new BehaviorSubject<Neighborhood[]>([]);
+  neighborhoods$ = this.neighborhoodsSubject.asObservable();
+
+  private timeRangeSubject = new Subject<TimeRange>();
+  timeRange$ = this.timeRangeSubject.asObservable();
+
+  private nowAllowedFloorSubject = new Subject<void>();
+  nowAllowedFloor$ = this.nowAllowedFloorSubject.asObservable();
+
+  private pageRefreshSubject = new Subject<void>();
+  pageRefresh$ = this.pageRefreshSubject.asObservable();
 
   private map: Map;
+
+  private container: string;
 
   private layers: Layer[] = [];
 
@@ -42,7 +62,7 @@ export class MapBll extends BaseBll {
 
   private floor: any
 
-  private countDown!: CountdownComponent;
+  private countdown: CountdownComponent;
 
   private fromCommunity: boolean;
 
@@ -52,7 +72,7 @@ export class MapBll extends BaseBll {
 
   private generalAdmissionId: any;
 
-  private fromPopupScheduleInfo: boolean = false;
+  // private fromPopupScheduleInfo: boolean;
 
   private floorId: any;
 
@@ -68,7 +88,7 @@ export class MapBll extends BaseBll {
 
   private groupId: any;
 
-  private Moment = extendMoment((this._moment as any).default || this._moment);
+  private Moment = extendMoment(this._moment as any);
 
   private filterList: any[]; // filter list either recent bookings or favorites
 
@@ -84,9 +104,9 @@ export class MapBll extends BaseBll {
 
   isNeighborhoodFilter: boolean = false;
 
-  noMapFound: boolean = false;
+  noMapFound: boolean;
 
-  isCountdownRunning: boolean = false;
+  isCountdownRunning: boolean;
 
   assets: any; // Storing for MapDetailsComponent
 
@@ -106,12 +126,15 @@ export class MapBll extends BaseBll {
     return this.floor?.floorName;
   }
 
+  get isHome(): boolean {
+    return this.container == 'home-map-container';
+  }
+
   constructor(
     injector: Injector,
-    private nav: NavController,
     private alert: AlertService,
     private modalController: ModalController,
-    private mapService: MapService,
+    private mapService: MapService
   ) {
     super(injector);
     recentBookings$.next([]);
@@ -138,12 +161,24 @@ export class MapBll extends BaseBll {
     this.organizer = organizer;
   }
 
-  getBookingRestrictions(floorId, organizer, month, selectedDate) {
+  setCountdownComponent(countdown: CountdownComponent): void {
+    this.countdown = countdown;
+  }
+
+  countdownEventHandler(event: any): void {
+    if (event.action == 'done') {
+      this.isCountdownRunning = false;
+    }
+  }
+
+  getBookingRestrictions(floorId: string, organizer: any, month: any, selectedDate: any): Promise<any> {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('FloorId', floorId);
     formData.append('month', month.toString());
-    if (organizer) formData.append('organizer', organizer.UserId);
+    if (organizer) {
+      formData.append('organizer', organizer.UserId);
+    }
     const url: string = 'user/booking-restriction';
     return new Promise(async (resolve, reject) => {
       this.addSubscription(
@@ -166,7 +201,7 @@ export class MapBll extends BaseBll {
             resolve(selectedDate);
           },
             (err) => {
-              reject()
+              reject();
               switch (err.error.statusCode) {
                 case 404:
                   this.toast.presentToast(err.error.message, 2000);
@@ -179,17 +214,17 @@ export class MapBll extends BaseBll {
     });
   }
 
-  checkIfValidDate(selectedDate, restrictions) {
+  private checkIfValidDate(selectedDate: any, restrictions: any): any {
     let resolve = true;
     if (!restrictions.weekdaysAllowed.includes(this.moment(selectedDate).locale('en').format('ddd'))) {
       resolve = false;
-      let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate, restrictions)
     }
     if (restrictions.datesBlocked && restrictions.datesBlocked.length > 0
       && restrictions.datesBlocked.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
-      let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate, restrictions)
     }
     if (restrictions.floorCapacity && restrictions.floorDates && restrictions.floorDates.length > 0
@@ -199,13 +234,13 @@ export class MapBll extends BaseBll {
       return this.checkIfValidDate(newDate, restrictions)
     }
     if (restrictions.userWeeklyLimit) {
-      let startWeek = this.moment(selectedDate).startOf('week');
-      let endWeek = this.moment(selectedDate).endOf('week');
-      let weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
-      let bookedCount = 0
+      const startWeek = this.moment(selectedDate).startOf('week');
+      const endWeek = this.moment(selectedDate).endOf('week');
+      const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+      let bookedCount = 0;
       weekRange.forEach((wr) => {
         if (restrictions.userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
-          bookedCount++
+          bookedCount++;
         }
       })
       if (bookedCount >= restrictions.userWeeklyLimit) {
@@ -213,7 +248,7 @@ export class MapBll extends BaseBll {
           resolve = true;
         } else {
           resolve = false;
-          let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+          const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
           return this.checkIfValidDate(newDate, restrictions);
         }
       }
@@ -221,302 +256,6 @@ export class MapBll extends BaseBll {
     if (resolve) {
       return selectedDate;
     }
-  }
-
-  clearRecentBookings(): void {
-    recentBookings$.next([]);
-  }
-
-  async getMapData(
-    floorId: number, date, startTime, endTime, container: string,
-    fromCommunity?: boolean, userId?: any, UID?: any, editAreaId?: any,
-    Id?: any, isHome?: boolean, groupId?: any, filterList?: any[]
-  ) {
-    if (this.isDestroyed || !this.loadingSubject) {
-      return;
-    }
-    this.loadingSubject.next(true);
-    this.noMapFound = false;
-    const d = this.moment(date).format('YYYY-MM-DD');
-    let url = `map/map-data?floorId=${floorId}&date=${d}`;
-    if (this.organizer) {
-      url += '&organizer=' + this.organizer.UserId;
-    }
-    this.floorId = floorId;
-    this._startTime = startTime;
-    this._endTime = endTime;
-    this.date = date;
-    this.userId = userId;
-    this.groupId = groupId;
-
-    this.filterList = filterList;
-
-    this.addSubscription(
-      this.api.get(url)
-        .pipe(
-          take(1),
-          catchError((error: any) => {
-            this.loadingSubject.next(false);
-            return throwError(() => error);
-          })
-        )
-        .subscribe((data: MapData) => {
-          if (this.isDestroyed) {
-            return;
-          }
-          this.areas = data?.areas || [];
-          const layers = (data?.layers || []).map((raw) => {
-            return { data: raw, isSensor: 0, color: null, waiting: null, occupancy: null };
-          });
-          this.layers = layers;
-          this.layersSubject.next(layers);
-          this.fromCommunity = fromCommunity;
-          this.bookingUID = UID;
-          this.generalAdmissionId = Id;
-          this.editAreaId = editAreaId;
-
-          if (isHome) {
-            startTime = this._moment.tz(this.date + ' ' + data.map.bookingStartTime, 'YYYY-MM-DD hh:mm A', this.timeZone).format('YYYY-MM-DDTHH:mm:ss');
-            endTime = this._moment.tz(this.date + ' ' + data.map.bookingEndTime, 'YYYY-MM-DD hh:mm A', this.timeZone).format('YYYY-MM-DDTHH:mm:ss');
-          }
-
-          this.map = this.mapService.generateMap(data.map, container);
-          const features = this.mapService.createFeatures(layers, null, true);
-          this.map.getLayers().extend([features]);
-
-          this.map.on('singleclick', (e: any) => {
-            this.map.forEachFeatureAtPixel(e.pixel, async (feature, _layer) => {
-              if (this.isCountdownRunning) {
-                this.storage.getUser().then((user) => {
-                  this.areas.forEach((a: Area) => {
-                    if (a.AreaId === +feature.getProperties().id) {
-                      let isAlert = false;
-                      this.layers.forEach((l: any) => {
-                        if (a.AreaId == l.data.AreaId) {
-                          if (l.color == 2) {
-                            isAlert = true;
-                            this.alert.simpleAlert('', '', 'This area is already booked', 'ok');
-                          } else if (l.color == 4) {
-                            isAlert = true;
-                          }
-                        }
-                      })
-                      if (!isAlert) {
-                        switch (user.utype) {
-                          case 'internal':
-                            if (!a.o365_name) {
-                              this.alert.simpleAlert('', '', 'This area is not bookable.', 'ok');
-                            } else if (isNaN(a.o365_name)) {
-                              if (a.o365_name.includes('google.com')) {
-                                this.alert.simpleAlert('', '', 'Please login via Google to book this area', 'ok');
-                              } else if (!a.o365_name.includes('google.com')) {
-                                this.alert.simpleAlert('', '', 'Please login via Office365 to book this area.', 'ok');
-                              } else {
-                                this.alert.simpleAlert('', '', 'This area is not bookable.', 'ok');
-                              }
-                            } else {
-                              if (isHome) {
-                                this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime, true);
-                              } else {
-                                this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime);
-                              }
-                            }
-                            break;
-                          case 'office365':
-                            if (!a.o365_name) {
-                              this.alert.simpleAlert('', '', 'This area is not bookable', 'ok');
-                            } else if (isNaN(a.o365_name)) {
-                              if (a.o365_name.includes('google.com')) {
-                                this.alert.simpleAlert('', '', 'Please login via Google to book this area', 'ok');
-                              } else if (!a.o365_name.includes('google.com')) {
-                                if (isHome) {
-                                  this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime, true);
-                                } else {
-                                  this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime);
-                                }
-                              }
-                            } else {
-                              if (isHome) {
-                                this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime, true);
-                              } else {
-                                this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime);
-                              }
-                            }
-                            break;
-                          case 'google':
-                            if (!a.o365_name) {
-                              this.alert.simpleAlert('', '', 'This area is not bookable', 'ok');
-                            } else if (isNaN(a.o365_name)) {
-                              if (a.o365_name.includes('google.com')) {
-                                this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime);
-                              } else if (!a.o365_name.includes('google.com')) {
-                                this.alert.simpleAlert('', '', 'Please login via Office365 to book this area.', 'ok');
-                              }
-                            } else {
-                              if (isHome) {
-                                this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime, true);
-                              } else {
-                                this.popupScheduleInformation(feature.getProperties().id, feature.getProperties().name, floorId, date, startTime, endTime);
-                              }
-                            }
-                            break;
-                        }
-                      }
-                    }
-                  });
-                });
-              } else {
-                this.alert.simpleAlert('', '', 'Refresh the map to confirm booking', 'Ok');
-              }
-            });
-          });
-
-          this.storage.getUser().then((user: any) => {
-            if (fromCommunity) {
-              this.getComminityMapAreaColors(floorId, date, user, userId, groupId);
-            } else {
-              this.getOccupancyLayers(floorId, date, startTime, endTime, user);
-            }
-          });
-          this.storage.setMapFound(true);
-        },
-          (err) => {
-            switch (err.error.statusCode) {
-              case 404:
-                this.toast.presentToast(err.error.message, 2000);
-                if (err.error.message == 'Map not found') {
-                  this.noMapFound = true;
-                }
-                this.storage.setMapFound(false);
-                break;
-              default:
-                this.toast.presentToast('Errors.Issue-connecting-to-server', 4000);
-                break;
-            }
-          }), 'mapDataSub');
-  }
-
-  private getOccupancyLayers(floorId, date, startTime, endTime, user): void {
-    this.loadingSubject.next(true);
-    delete this.emergencyPersonnel;
-    const tz = this.zoneName;
-    const dt = this.moment(date).format('YYYY-MM-DD');
-    const start = this.moment(startTime).add(1, 'minute').format('hh:mmA');
-    const end = this.moment(endTime).subtract(1, 'minute').format('hh:mmA');
-    // Added date as parameter to solve issue mentiond in APD-3735
-    const url = 'map/get-area-colors?date=' + dt + '&floorId=' + floorId + '&startTime=' + start + '&endTime=' + end + '&timeZone=' + tz
-    this.addSubscription(
-      this.api.get(url)
-        .pipe(take(1), finalize(() => {
-          this.updateFilters();
-          this.loadingSubject.next(false);
-        }))
-        .subscribe((areas: any) => {
-          if (this.isDestroyed) {
-            return;
-          }
-          const filters: string[] = (this.filterList || []).map(x => x.areaName);
-          let keys: string[] = Object.keys(areas.colors);
-          if (filters?.length) {
-            keys = keys.filter(x => filters.includes(x));
-          }
-
-          const av = this.areas;
-          const layers = this.layers;
-          for (let [index, _val] of layers.entries()) {
-
-            const li = layers[index];
-
-            keys.forEach((a: string) => {
-              if (li.data.areaName === a) {
-                let j = av?.findIndex(i => i.areaName === a)
-                li.waiting = areas.colors[a].waiting;
-                li.occupancy = areas.colors[a].occupancy;
-
-                if (li.waiting) {
-                  li.color = 1;
-                } else if (li.occupancy > 0) {
-                  li.color = 2;
-                }
-
-                if (!li.color && j != null && j != undefined && j > -1) {
-                  li.color = 0;
-                } else if (!li.color) {
-                  li.color = -1;
-                }
-
-                if (this.editAreaId) {
-                  if (li.data.AreaId == this.editAreaId) {
-                    li.color = 3;
-                  }
-                }
-                if (j != null && j != undefined && j > -1) {
-                  if (user.utype === 'internal') {
-                    if (!av[j].o365_name) {
-                      li.color = -1;
-                    } else if (isNaN(Number(av[j].o365_name))) {
-                      if (av[j].o365_name.includes('google.com')) {
-                        li.color = -1;
-                      } else if (!av[j].o365_name.includes('google.com')) {
-                        li.color = -1;
-                      }
-                      else {
-                        li.color = 0;
-                      }
-                    } else {
-                      this.addRecentColor(li, dt);
-                    }
-                  }
-                  else if (user.utype === 'office365') {
-                    if (!av[j].o365_name) {
-                      li.color = -1;
-                    } else if (isNaN(Number(av[j].o365_name))) {
-                      if (av[j].o365_name.includes('google.com')) {
-                        li.color = -1;
-                      } else {
-                        li.color = 0;
-                      }
-                    } else {
-                      this.addRecentColor(li, dt);
-                    }
-                  }
-                  else if (user.utype === 'google') {
-                    if (!av[j].o365_name) {
-                      li.color = -1;
-                    } else if (isNaN(Number(av[j].o365_name))) {
-                      if (!av[j].o365_name.includes('google.com')) {
-                        li.color = -1;
-                      } else {
-                        li.color = 0;
-                      }
-                    }
-                  }
-                }
-
-              }
-            });
-          }
-
-          this.redrawOriginalLayers();
-
-          if (this.fromPopupScheduleInfo) {
-            if (this.capacityFilter)
-              this.applyCapacityFilters(this.capacityFilter);
-            if (this.neighborhoodFilter)
-              this.applyNeighborhoodFilters(this.neighborhoodFilter);
-            if (this.amenityFilter)
-              this.applyAmenitiesFilters(this.amenityFilter);
-            if (this.areaTypeFilter)
-              this.applyAreaTypeFilters(this.areaTypeFilter);
-
-            this.fromPopupScheduleInfo = false;
-          }
-          if (this.countDown) {
-            this.countDown.restart();
-            this.countDown.begin();
-            this.isCountdownRunning = true;
-          }
-        }), 'areaColorsSub');
   }
 
   private addRecentColor(l: Layer, date: string): void {
@@ -535,31 +274,298 @@ export class MapBll extends BaseBll {
     }
   }
 
-  setCountDownComponent(countDown: CountdownComponent): void {
-    this.countDown = countDown;
+  clearRecentBookings(): void {
+    recentBookings$.next([]);
   }
 
-  refreshMap(): void {
-    this.isNeighborhoodFilter = false;
-    this.clearRecentBookings();
-    this.storage.getUser().then((user: any) => {
-      if (this.fromCommunity) {
-        this.getComminityMapAreaColors(this.floorId, this.date, user, this.userId, this.groupId);
-      } else {
-        this.getOccupancyLayers(this.floorId, this.date, this._startTime, this._endTime, user);
-      }
-    });
-  }
-
-  countdownEventHandler(event: any): void {
-    if (event.action === 'done') {
-      this.isCountdownRunning = false;
+  getMapData(floorId: string, date: any, startTime: any, endTime: any,
+    container: string, fromCommunity?: boolean, userId?: any, UID?: any,
+    editAreaId?: any, Id?: any, groupId?: any, filterList?: any[]): void {
+    if (this.isDestroyed || !this.loadingSubject) {
+      return;
     }
+    this.loadingSubject.next(true);
+    this.noMapFound = false;
+    this.container = container;
+    this.floorId = floorId;
+    this._startTime = startTime;
+    this._endTime = endTime;
+    this.date = date;
+    this.userId = userId;
+    this.groupId = groupId;
+    this.filterList = filterList;
+    this.fromCommunity = fromCommunity;
+    this.bookingUID = UID;
+    this.generalAdmissionId = Id;
+    this.editAreaId = editAreaId;
+
+    const dt = this.moment(date).format('YYYY-MM-DD');
+    let url = `map/map-data?floorId=${floorId}&date=${dt}`;
+    if (this.organizer) {
+      url += `&organizer=${this.organizer.UserId}`;
+    }
+
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(
+          take(1),
+          catchError((error: any) => {
+            this.loadingSubject.next(false);
+            return throwError(() => error);
+          })
+        )
+        .subscribe(async (data: MapData) => {
+          if (this.isDestroyed || !data) {
+            return;
+          }
+          const floor = data.floor;
+          const allowed = this.saveFloorDetails(floor);
+          if (!allowed) {
+            this.loadingSubject.next(false);
+            this.nowAllowedFloorSubject.next();
+            return;
+          }
+
+          if (startTime == null || endTime == null) {
+            const date = this.moment(this.date).format('YYYY-MM-DD');
+            startTime = this._moment.tz(date + ' ' + floor.bookingStartTime, 'YYYY-MM-DD hh:mm A', this.timeZone).format('YYYY-MM-DDTHH:mm:ss');
+            endTime = this._moment.tz(date + ' ' + floor.bookingEndTime, 'YYYY-MM-DD hh:mm A', this.timeZone).format('YYYY-MM-DDTHH:mm:ss');
+            this._startTime = startTime;
+            this._endTime = endTime;
+            this.timeRangeSubject.next({ startTime, endTime });
+          }
+
+          const user = await this.storage.getUser();
+          if (fromCommunity) {
+            this.getCommunityMapAreaColors(date, user, userId, groupId);
+          } else {
+            this.getAreaColors(date, startTime, endTime, user);
+          }
+
+          this.areas = data.areas || [];
+          const layers: Layer[] = (data.layers || []).map((raw: LayerData) => {
+            return { data: raw };
+          });
+          this.layers = layers;
+          if (!layers.length) {
+            this.clearCapacityFilterSubject.next();
+          }
+
+          const map = this.mapService.generateMap(data.map, container);
+          this.map = map;
+
+          map.on('singleclick', (e: any) => {
+            map.forEachFeatureAtPixel(e.pixel, async (feature) => {
+              if (this.countdown && !this.isCountdownRunning) {
+                this.alert.simpleAlert('', '', 'Refresh the map to confirm booking', 'OK');
+                return;
+              }
+              const areaId = feature.getProperties().id;
+
+              this.areas.forEach((a: Area) => {
+                if (a.AreaId == areaId) {
+                  let showAlert = false;
+                  this.layers.forEach((l: any) => {
+                    if (a.AreaId == l.data.AreaId) {
+                      if (l.color == 2) {
+                        showAlert = true;
+                        this.alert.simpleAlert('', '', 'This area is already booked', 'ok');
+                      } else if (l.color == 4) {
+                        showAlert = true;
+                      }
+                    }
+                  })
+                  if (!showAlert) {
+                    const o365Name = a.o365_name;
+                    switch (user.utype) {
+                      case 'internal':
+                        if (!o365Name) {
+                          this.alert.simpleAlert('', '', 'This area is not bookable.', 'ok');
+                        } else if (isNaN(o365Name)) {
+                          if (o365Name.includes('google.com')) {
+                            this.alert.simpleAlert('', '', 'Please login via Google to book this area', 'ok');
+                          } else {
+                            this.alert.simpleAlert('', '', 'Please login via Office365 to book this area.', 'ok');
+                          }
+                        } else {
+                          this.popupScheduleInformation(areaId);
+                        }
+                        break;
+
+                      case 'office365':
+                        if (!o365Name) {
+                          this.alert.simpleAlert('', '', 'This area is not bookable', 'ok');
+                        } else if (isNaN(o365Name)) {
+                          if (o365Name.includes('google.com')) {
+                            this.alert.simpleAlert('', '', 'Please login via Google to book this area', 'ok');
+                          } else {
+                            this.popupScheduleInformation(areaId);
+                          }
+                        } else {
+                          this.popupScheduleInformation(areaId);
+                        }
+                        break;
+
+                      case 'google':
+                        if (!o365Name) {
+                          this.alert.simpleAlert('', '', 'This area is not bookable', 'ok');
+                        } else if (isNaN(o365Name)) {
+                          if (o365Name.includes('google.com')) {
+                            this.popupScheduleInformation(areaId);
+                          } else {
+                            this.alert.simpleAlert('', '', 'Please login via Office365 to book this area.', 'ok');
+                          }
+                        } else {
+                          this.popupScheduleInformation(areaId);
+                        }
+                        break;
+
+                      default:
+                        break;
+                    }
+                  }
+                }
+              });
+            });
+          });
+
+          this.storage.setMapFound(true);
+        },
+          (err) => {
+            switch (err.error.statusCode) {
+              case 404:
+                this.toast.presentToast(err.error.message, 2000);
+                if (err.error.message == 'Map not found') {
+                  this.noMapFound = true;
+                }
+                this.storage.setMapFound(false);
+                break;
+              default:
+                this.toast.presentToast('Errors.Issue-connecting-to-server', 4000);
+                break;
+            }
+          }), 'mapDataSub');
   }
 
-  private getComminityMapAreaColors(floorId, date, user, userId, groupId): void {
-    this.loadingSubject.next(true);
-    let url = `community/highlight-map?date=${date}&floorId=${floorId}`;
+  private getAreaColors(date: any, startTime: any, endTime: any, user: any): void {
+    if (this.isDestroyed || !this.loadingSubject) {
+      return;
+    }
+    delete this.emergencyPersonnel;
+    const dateStr = this.moment(date).format('YYYY-MM-DD');
+    const start = this.moment(startTime).add(1, 'minute').format('hh:mmA');
+    const end = this.moment(endTime).subtract(1, 'minute').format('hh:mmA');
+    // Added date as parameter to solve issue mentiond in APD-3735
+    const url = `map/get-area-colors?floorId=${this.floorId}&date=${dateStr}&startTime=${start}&endTime=${end}&timeZone=${this.zoneName}`;
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(take(1), finalize(() => {
+          this.updateFilters();
+          this.loadingSubject.next(false);
+        }))
+        .subscribe((res: any) => {
+          if (this.isDestroyed) {
+            return;
+          }
+
+          const colors = res.colors;
+          const filters: string[] = (this.filterList || []).map(x => x.areaName);
+          let keys: string[] = Object.keys(colors);
+          if (filters.length) {
+            keys = keys.filter(x => filters.includes(x));
+          }
+
+          const size = keys.length;
+          const areas = this.areas;
+          const layers = this.layers;
+          const length = layers.length;
+
+          for (let i = 0; i < length; i++) {
+
+            const li = layers[i];
+            li.color = null;
+            li.waiting = null;
+            li.occupancy = null;
+
+            for (let j = 0; j < size; j++) {
+
+              const a = keys[j];
+              const c = colors[a];
+
+              if (li.data.areaName == a) {
+                const k = areas.findIndex(x => x.areaName == a);
+                li.waiting = c.waiting;
+                li.occupancy = c.occupancy;
+
+                if (li.waiting) {
+                  li.color = 1;
+                } else if (li.occupancy > 0) {
+                  li.color = 2;
+                }
+
+                if (!li.color) {
+                  li.color = k > -1 ? 0 : -1;
+                }
+
+                if (this.editAreaId) {
+                  if (li.data.AreaId == this.editAreaId) {
+                    li.color = 3;
+                  }
+                }
+
+                if (k > -1) {
+                  const o365Name = areas[k].o365_name;
+
+                  switch (user.utype) {
+                    case 'internal':
+                      if (!o365Name || isNaN(Number(o365Name))) {
+                        li.color = -1;
+                      } else {
+                        this.addRecentColor(li, dateStr);
+                      }
+                      break;
+
+                    case 'office365':
+                      if (!o365Name) {
+                        li.color = -1;
+                      } else if (isNaN(Number(o365Name))) {
+                        li.color = o365Name.includes('google.com') ? -1 : 0;
+                      } else {
+                        this.addRecentColor(li, dateStr);
+                      }
+                      break;
+
+                    case 'google':
+                      if (!o365Name) {
+                        li.color = -1;
+                      } else if (isNaN(Number(o365Name))) {
+                        li.color = o365Name.includes('google.com') ? 0 : -1;
+                      } else {
+                        this.addRecentColor(li, dateStr);
+                      }
+                      break;
+
+                    default:
+                      break;
+                  }
+                }
+
+                break;
+              }
+            }
+          }
+
+          this.redrawLayers();
+          this.startCount();
+
+        }), 'areaColorsSub');
+  }
+
+  private getCommunityMapAreaColors(date: any, user: any, userId: string, groupId: string): void {
+    if (this.isDestroyed || !this.loadingSubject) {
+      return;
+    }
+    let url = `community/highlight-map?floorId=${this.floorId}&date=${date}`;
     if (userId) {
       url += `&UserId=${userId}`;
     } else if (groupId) {
@@ -571,72 +577,76 @@ export class MapBll extends BaseBll {
           this.updateFilters();
           this.loadingSubject.next(false);
         }))
-        .subscribe((areas: any) => {
+        .subscribe((res: any) => {
           if (this.isDestroyed) {
             return;
           }
-          const keys = Object.keys(areas.colors);
-          const av = this.areas;
+
+          const colors = res.colors;
+          const keys = Object.keys(colors);
+          const size = keys.length;
+          const areas = this.areas;
           const layers = this.layers;
+          const length = layers.length;
 
-          for (let [index, _val] of layers.entries()) {
+          for (let i = 0; i < length; i++) {
 
-            const li = layers[index];
+            const li = layers[i];
+            li.color = null;
+            li.waiting = null;
+            li.occupancy = null;
 
-            keys.forEach((a) => {
+            for (let j = 0; j < size; j++) {
 
-              if (li.data.areaName === a) {
-                let j = av?.findIndex(i => i.areaName === a)
-                if (j != null && j != undefined && j > -1) {
-                  switch (user.utype) {
-                    case 'internal':
-                      if (!av[j].o365_name) {
-                        li.color = -1;
-                      } else if (isNaN(Number(av[j].o365_name))) {
-                        if (av[j].o365_name.includes('google.com')) {
-                          li.color = -1;
-                        } else if (!av[j].o365_name.includes('google.com')) {
-                          li.color = -1;
-                        } else {
-                          li.color = -1;
-                        }
-                      } else {
-                        li.color = 0;
-                      }
-                      break;
-                    case 'office365':
-                      if (!av[j].o365_name) {
-                        li.color = -1;
-                      } else if (isNaN(Number(av[j].o365_name))) {
-                        if (av[j].o365_name.includes('google.com')) {
-                          li.color = -1;
-                        } else {
-                          li.color = 0;
-                        }
-                      }
-                      break;
-                    case 'google':
-                      if (!av[j].o365_name) {
-                        li.color = -1;
-                      } else if (isNaN(Number(av[j].o365_name))) {
-                        if (!av[j].o365_name.includes('google.com')) {
-                          li.color = -1;
-                        } else {
-                          li.color = 0;
-                        }
-                      }
-                      break;
-                  }
-                }
-                li.waiting = areas.colors[a].waiting;
-                li.occupancy = areas.colors[a].occupancy;
+              const a = keys[j];
+              const c = colors[a];
+
+              if (li.data.areaName == a) {
+                const k = areas.findIndex(x => x.areaName == a);
+
+                li.waiting = c.waiting;
+                li.occupancy = c.occupancy;
 
                 if (li.waiting) {
                   li.color = 1;
                 } else if (li.occupancy > 0) {
                   li.color = 2;
                 }
-                const u = areas.colors[a].user;
+
+                if (!li.color) {
+                  li.color = k > -1 ? 0 : -1;
+                }
+
+                if (k > -1) {
+                  const o365Name = areas[k].o365_name;
+
+                  switch (user.utype) {
+                    case 'internal':
+                      li.color = (!o365Name || isNaN(Number(o365Name))) ? -1 : 0;
+                      break;
+
+                    case 'office365':
+                      if (!o365Name) {
+                        li.color = -1;
+                      } else if (isNaN(Number(o365Name))) {
+                        li.color = o365Name.includes('google.com') ? -1 : 0;
+                      }
+                      break;
+
+                    case 'google':
+                      if (!o365Name) {
+                        li.color = -1;
+                      } else if (isNaN(Number(o365Name))) {
+                        li.color = o365Name.includes('google.com') ? 0 : -1;
+                      }
+                      break;
+
+                    default:
+                      break;
+                  }
+                }
+
+                const u = c.user;
                 if (u) {
                   if (li.data.layerType != 'Image') {
                     li.color = 4;
@@ -650,23 +660,26 @@ export class MapBll extends BaseBll {
                   ll.data.userPicture = u.picture;
                 }
 
-                if (!li.color && j != null && j != undefined && j > -1) {
-                  li.color = 0;
-                } else if (!li.color) {
-                  li.color = -1;
-                }
+                break;
               }
-            });
-          };
-
-          this.redrawOriginalLayers();
-
-          if (this.countDown) {
-            this.countDown.restart();
-            this.countDown.begin();
-            this.isCountdownRunning = true;
+            }
           }
+
+          this.redrawLayers();
+          this.startCount();
+
         }), 'communityColorsSub');
+  }
+
+  private startCount(): void {
+    if (this.countdown) {
+      const to = setTimeout(() => {
+        clearTimeout(to);
+        this.countdown.restart();
+        this.countdown.begin();
+        this.isCountdownRunning = true;
+      });
+    }
   }
 
   clearAllFilters(): void {
@@ -676,88 +689,97 @@ export class MapBll extends BaseBll {
     this.areaTypeFilter = [];
   }
 
-  private redrawOriginalLayers(): void {
+  private redrawLayers(layers: Layer[] = this.layers): void {
     const map = this.map;
     if (!map) {
       return;
     }
     const array = [...map.getLayers().getArray()];
-    const length = array.length;
-    for (let j = 0; j < length; j++) {
+    for (let j = 0; j < array.length; j++) {
       const layer = array[j];
       if (layer instanceof Vector) {
         map.removeLayer(layer);
       }
     }
-    const features = this.mapService.createFeatures(this.layers, null, true);
+    const features = this.mapService.createFeatures(layers, null, true);
     map.getLayers().extend([features]);
   }
 
-  updateMap(floorId, date, startTime, endTime, container, fromCommunity, UID?, editAreaId?, Id?, isHome?) {
+  updateMap(floorId: string, date: any, startTime: any, endTime: any, container: string, fromCommunity?: boolean, UID?, editAreaId?, Id?) {
     if (this.isDestroyed) {
       return;
     }
     this.isNeighborhoodFilter = false;
     this.clearMap();
-    this.getMapData(floorId, date, startTime, endTime, container, fromCommunity, this.userId, UID, editAreaId, Id, isHome, this.groupId);
+    this.getMapData(floorId, date, startTime, endTime, container, fromCommunity, this.userId, UID, editAreaId, Id, this.groupId);
+  }
+
+  async refreshMap(): Promise<void> {
+    this.loadingSubject.next(true);
+    this.clearRecentBookings();
+    const user = await this.storage.getUser();
+    if (this.fromCommunity) {
+      this.getCommunityMapAreaColors(this.date, user, this.userId, this.groupId);
+    } else {
+      this.getAreaColors(this.date, this._startTime, this._endTime, user);
+    }
   }
 
   private updateFilters(): void {
-    if (this.areaTypeFilter && this.areaTypeFilter.length > 0) {
-      this.applyAreaTypeFilters(this.areaTypeFilter);
+    if (this.isHome) {
+      return;
     }
-    if (this.capacityFilter && this.capacityFilter.length > 0) {
+    if (this.capacityFilter?.length > 0) {
       this.applyCapacityFilters(this.capacityFilter);
     }
-    if (this.amenityFilter && this.amenityFilter.length > 0) {
+    if (this.neighborhoodFilter?.length > 0) {
+      this.applyNeighborhoodFilters(this.neighborhoodFilter);
+    }
+    if (this.areaTypeFilter?.length > 0) {
+      this.applyAreaTypeFilters(this.areaTypeFilter);
+    }
+    if (this.amenityFilter?.length > 0) {
       this.applyAmenitiesFilters(this.amenityFilter);
     }
+    this.getAmenitiesAreatypes();
   }
 
-  async getFloorDetail(floorId: any, organizer?: any): Promise<any> {
-    this.loadingSubject.next(true);
-    return new Promise(async (resolve, _reject) => {
-      let url = 'assets/get-floor-detail?floorId=' + floorId;
-      if (organizer) url += `&organizer=` + organizer.UserId;
-      this.addSubscription(
-        this.api.get(url)
-          .pipe(
-            take(1),
-            catchError((error: any) => {
-              this.loadingSubject.next(false);
-              return throwError(() => error);
-            })
-          )
-          .subscribe((res) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            const location = { locationId: res.data.LocationId, locationName: res.data.locationName, timeZone: this.timeZone }
-            const building = {
-              locationId: res.data.LocationId,
-              buildingId: res.data.BuildingId,
-              buildingName: res.data.buildingName,
-              bookingStartTime: res.data.bookingStartTime,
-              bookingEndTime: res.data.bookingEndTime
-            };
-            const floor = { buildingId: res.data.BuildingId, floorId: res.data.FloorId, floorName: res.data.floorName };
-            this.location = location;
-            this.building = building;
-            this.floor = floor;
-            if (!res.data.isAllowed) {
-              this.loadingSubject.next(false);
-              this.storage.saveBuildingFloor(undefined)
-              resolve(false);
-            } else {
-              this.storage.saveBuildingFloor({ location: location, building: building, floor: floor })
-              resolve(res.data);
-            }
-          }), 'floorsDataSub');
-    });
+  private saveFloorDetails(data: Floor): boolean {
+    if (!data) {
+      return true;
+    }
+    const location = {
+      locationId: data.LocationId,
+      locationName: data.locationName,
+      timeZone: this.timeZone
+    };
+    const building = {
+      locationId: data.LocationId,
+      buildingId: data.BuildingId,
+      buildingName: data.buildingName,
+      bookingStartTime: data.bookingStartTime,
+      bookingEndTime: data.bookingEndTime
+    };
+    const floor = {
+      buildingId: data.BuildingId,
+      floorId: data.FloorId,
+      floorName: data.floorName
+    };
+    this.location = location;
+    this.building = building;
+    this.floor = floor;
+
+    if (!data.isAllowed) {
+      this.storage.saveBuildingFloor(undefined);
+      return false;
+    }
+
+    this.storage.saveBuildingFloor({ location, building, floor });
+    return true;
   }
 
-  applyNeighborhoodFilters(neighborhoods): void {
-    this.clearFilter('neighborhood')
+  applyNeighborhoodFilters(neighborhoods: any[]): void {
+    this.clearFilter('neighborhood');
     this.neighborhoodFilter = neighborhoods;
     let layersToRemove = [];
 
@@ -766,7 +788,7 @@ export class MapBll extends BaseBll {
       if (neighborhoods && neighborhoods.length > 0) {
         let foundNEcounter = 0;
         neighborhoods.forEach((ne) => {
-          if (l.data.neighborhoodId === ne.Id) {
+          if (l.data.neighborhoodId == ne.Id) {
             foundNEcounter++;
           }
         });
@@ -783,7 +805,6 @@ export class MapBll extends BaseBll {
       });
 
       const mapLayers = [...this.map.getLayers().getArray()];
-
       mapLayers.forEach(layer => {
         if (layer instanceof Vector) {
           layersToRemove.forEach(r => {
@@ -801,12 +822,12 @@ export class MapBll extends BaseBll {
 
     this.layers.forEach(l => {
       // ===== Check for Capacity ====== //
-      if (amenities && amenities.length > 0) {
+      if (amenities?.length > 0) {
         let foundAMCounter = 0;
         amenities.forEach((am) => {
           if (l.data.amenities.length > 0) {
             l.data.amenities.forEach(a => {
-              if (a.Name.toLowerCase() === am.Name.toLowerCase()) {
+              if (a.AmenityId == am.AmenityId) {
                 foundAMCounter++;
               }
             })
@@ -825,7 +846,6 @@ export class MapBll extends BaseBll {
       });
 
       const mapLayers = [...this.map.getLayers().getArray()];
-
       mapLayers.forEach(layer => {
         if (layer instanceof Vector) {
           layersToRemove.forEach(r => {
@@ -836,7 +856,7 @@ export class MapBll extends BaseBll {
     }
   }
 
-  applyAreaTypeFilters(areaTypes): void {
+  applyAreaTypeFilters(areaTypes: any[]): void {
     this.clearFilter('areaType');
     this.areaTypeFilter = areaTypes;
     let layersToRemove = [];
@@ -844,8 +864,8 @@ export class MapBll extends BaseBll {
       // ===== Check for Capacity ====== //
       if (areaTypes && areaTypes.length > 0) {
         let foundARCounter = 0;
-        areaTypes.forEach((ar) => {
-          if (l.data.AreaTypeId === ar.AreaTypeId) {
+        areaTypes.forEach((ar: any) => {
+          if (l.data.AreaTypeId == ar.AreaTypeId) {
             foundARCounter++;
           }
         });
@@ -871,25 +891,24 @@ export class MapBll extends BaseBll {
     }
   }
 
-  applyCapacityFilters(capacity): void {
+  applyCapacityFilters(capacity: any): void {
     this.clearFilter('capacity');
     this.capacityFilter = capacity;
+    if (!capacity) {
+      return;
+    }
     let layersToRemove = [];
 
     this.layers.forEach(l => {
-      if (capacity) {
-        if (capacity === '16+') {
-          if (+l.data.capacity < 16) {
-            layersToRemove.push(l.data.AreaId);
-          }
-        } else {
-          const lowerCap = +capacity.split('-')[0];
-          const upperCap = +capacity.split('-')[1];
-          if (+l.data.capacity >= lowerCap && +l.data.capacity <= upperCap) {
-            // noop
-          } else {
-            layersToRemove.push(l.data.AreaId);
-          }
+      if (capacity == '16+') {
+        if (+l.data.capacity < 16) {
+          layersToRemove.push(l.data.AreaId);
+        }
+      } else {
+        const lowerCap = +capacity.split('-')[0];
+        const upperCap = +capacity.split('-')[1];
+        if (!(+l.data.capacity >= lowerCap && +l.data.capacity <= upperCap)) {
+          layersToRemove.push(l.data.AreaId);
         }
       }
     });
@@ -900,7 +919,6 @@ export class MapBll extends BaseBll {
       });
 
       const mapLayers = [...this.map.getLayers().getArray()];
-
       mapLayers.forEach(layer => {
         if (layer instanceof Vector) {
           layersToRemove.forEach(r => {
@@ -912,50 +930,50 @@ export class MapBll extends BaseBll {
   }
 
   clearFilter(filter: string): void {
-    if (filter === 'capacity') {
+    if (this.isHome) {
+      return;
+    }
+    this.redrawLayers();
+    if (filter == 'capacity') {
       this.capacityFilter = null;
-      this.redrawOriginalLayers();
       if (this.areaTypeFilter) {
-        this.applyAreaTypeFilters(this.areaTypeFilter)
+        this.applyAreaTypeFilters(this.areaTypeFilter);
       }
       if (this.amenityFilter) {
-        this.applyAmenitiesFilters(this.amenityFilter)
+        this.applyAmenitiesFilters(this.amenityFilter);
       }
       if (this.neighborhoodFilter) {
         this.applyNeighborhoodFilters(this.neighborhoodFilter);
       }
-    } else if (filter === 'neighborhood') {
+    } else if (filter == 'neighborhood') {
       this.neighborhoodFilter = null;
-      this.redrawOriginalLayers();
       if (this.areaTypeFilter) {
-        this.applyAreaTypeFilters(this.areaTypeFilter)
+        this.applyAreaTypeFilters(this.areaTypeFilter);
       }
       if (this.amenityFilter) {
-        this.applyAmenitiesFilters(this.amenityFilter)
+        this.applyAmenitiesFilters(this.amenityFilter);
       }
       if (this.capacityFilter) {
         this.applyCapacityFilters(this.capacityFilter);
       }
-    } else if (filter === 'areaType') {
+    } else if (filter == 'areaType') {
       this.areaTypeFilter = null;
-      this.redrawOriginalLayers();
       if (this.neighborhoodFilter) {
-        this.applyNeighborhoodFilters(this.neighborhoodFilter)
+        this.applyNeighborhoodFilters(this.neighborhoodFilter);
       }
       if (this.amenityFilter) {
-        this.applyAmenitiesFilters(this.amenityFilter)
+        this.applyAmenitiesFilters(this.amenityFilter);
       }
       if (this.capacityFilter) {
         this.applyCapacityFilters(this.capacityFilter);
       }
-    } else if (filter === 'amenities') {
+    } else if (filter == 'amenities') {
       this.amenityFilter = null;
-      this.redrawOriginalLayers();
       if (this.neighborhoodFilter) {
-        this.applyNeighborhoodFilters(this.neighborhoodFilter)
+        this.applyNeighborhoodFilters(this.neighborhoodFilter);
       }
       if (this.areaTypeFilter) {
-        this.applyAreaTypeFilters(this.areaTypeFilter)
+        this.applyAreaTypeFilters(this.areaTypeFilter);
       }
       if (this.capacityFilter) {
         this.applyCapacityFilters(this.capacityFilter);
@@ -963,13 +981,16 @@ export class MapBll extends BaseBll {
     }
   }
 
-  async getAmenitiesAreatypes(floorId: any): Promise<any> {
+  private getAmenitiesAreatypes(): void {
+    if (this.amenitiesSubject?.getValue()?.length) {
+      return;
+    }
     this.filtersLoadingSubject.next(true);
-    const url = `assets/get-amenities-areatypes?floorId=${floorId}`;
+    const url = `assets/get-amenities-areatypes?floorId=${this.floorId}`;
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => this.filtersLoadingSubject.next(false)))
-        .subscribe((res) => {
+        .subscribe((res: any) => {
           if (this.isDestroyed) {
             return;
           }
@@ -980,73 +1001,66 @@ export class MapBll extends BaseBll {
         }), 'amenitiesAreaTypesSub');
   }
 
-  private async popupScheduleInformation(areaId, _areaName, floorId, date, startTime, endTime, isHome?) {
+  private async popupScheduleInformation(areaId: string): Promise<any> {
     const modal = await this.modalController.create({
       component: ReserveBookingPage,
       breakpoints: [0, 0.2, 0.5, 1],
       initialBreakpoint: 1.0,
       canDismiss: true,
       componentProps: {
-        areaId: areaId,
-        floorId: floorId,
-        selectedDate: date,
-        startTime: startTime,
-        endTime: endTime,
+        areaId,
+        floorId: this.floorId,
+        selectedDate: this.date,
+        startTime: this._startTime,
+        endTime: this._endTime,
         timeZone: this.timeZone,
         bookingUID: this.bookingUID,
         generalAdmissionId: this.generalAdmissionId,
         editAreaId: this.editAreaId,
         organizer: this.organizer,
-        areas: this.areas,
         source: 'map'
       }
     });
     modal.onDidDismiss().then((data) => {
       if (!data.data) {
-        if (isHome) {
-          this.fromPopupScheduleInfo = true;
-          this.nav.navigateRoot('');
+        if (this.isHome) {
+          this.pageRefreshSubject.next();
+        } else if (this.editAreaId || this.generalAdmissionId) {
+          this.updateMap(this.floorId, this.date, this._startTime, this._endTime, this.container);
         } else {
-          if (this.editAreaId || this.generalAdmissionId) {
-            window.location.reload();
-          } else {
-            this.updateMap(floorId, date, startTime, endTime, 'map-container', this.fromCommunity);
-            this.fromPopupScheduleInfo = true;
-          }
+          // this.fromPopupScheduleInfo = true;
+          this.updateMap(this.floorId, this.date, this._startTime, this._endTime, this.container, this.fromCommunity);
         }
       }
     });
     await modal.present();
   }
 
-  async getLastBooking(organizer: any): Promise<any> {
-    const moment = this.moment();
-    const start: string = moment.format('YYYY-MM-DD');
-    const end: string = moment.add(1, 'month').format('YYYY-MM-DD');
-    return new Promise(async (resolve, _reject) => {
-      let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
-      if (organizer) {
-        url += `&organizer=${organizer.UserId}`;
-      }
+  async getLastBooking(): Promise<any> {
+    return new Promise((resolve, reject) => {
+      const url: string = 'booking/my-last-booking';
       this.addSubscription(
         this.api.get(url)
           .pipe(take(1))
-          .subscribe((res: any) => {
-            if (this.isDestroyed) {
+          .subscribe({
+            next: (res: any) => {
+              if (this.isDestroyed) {
+                reject();
+                return;
+              }
+              resolve(res.data);
+            },
+            error: (_error: any) => {
               resolve(null);
-              return;
             }
-            const bookings: any[] = (res.data || []).sort((a: any, b: any) => {
-              return a.bookedTime > b.bookedTime ? -1 : 1;
-            });
-            resolve(bookings[0]);
-          }), 'getLastBookingSub');
+          }
+          ), 'lastBookingSub');
     });
   }
 
   loadEmergencyPersonnelBookings(ep: EmergencyPersonnel): void {
     if (!ep?.value) {
-      this.redrawOriginalLayers();
+      this.redrawLayers();
       return;
     }
     this.isEPBookingsLoading = true;
@@ -1085,33 +1099,8 @@ export class MapBll extends BaseBll {
               ll.data.userPicture = booking.picture;
             }
           }
-
-          const array = [...map.getLayers().getArray()];
-          const length = array.length;
-          for (let j = 0; j < length; j++) {
-            const layer = array[j];
-            if (layer instanceof Vector) {
-              map.removeLayer(layer);
-            }
-          }
-
-          const features = this.mapService.createFeatures(layers, null, true);
-          map.getLayers().extend([features]);
+          this.redrawLayers(layers);
         }), 'epBookingsSub');
   }
-
-  //#region Observable Getters
-  public get amenities$(): Observable<Amenity[]> {
-    return this.amenitiesSubject.asObservable();
-  }
-
-  public get areaTypes$(): Observable<AreaType[]> {
-    return this.areaTypesSubject.asObservable();
-  }
-
-  public get neighborhoods$(): Observable<Neighborhood[]> {
-    return this.neighborhoodsSubject.asObservable();
-  }
-  //#endregion Observable Getters
 
 }

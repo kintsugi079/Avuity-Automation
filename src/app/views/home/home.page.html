@@ -467,7 +467,7 @@
       </div>
       <div id="home-map-container" class="{{floor ? 'mt-4 flex h-80 w-full' : 'h-0 w-0'}}">
       </div>
-      <button matTooltip="Refresh Map" *ngIf="floor" (click)="updateMap()"
+      <button matTooltip="Refresh Map" *ngIf="floor" (click)="refreshMap()"
         class="float-right w-8 h-8 mb-3 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl bg-primary">
         <ion-icon class='text-[16px]' src="./../../../assets/icon/svg/refresh-outline.svg"></ion-icon>
       </button>
@@ -497,7 +497,7 @@
           <!--tabs-->
 
           <div>
-            <ion-segment [(ngModel)]="selectedSegmentWeb">
+            <ion-segment class="bg-gray-100 text-gray-700" [(ngModel)]="selectedSegmentWeb">
               <ion-segment-button value="all">
                 <ion-label> All </ion-label>
               </ion-segment-button>

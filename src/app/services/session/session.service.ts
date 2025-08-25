@@ -34,9 +34,9 @@ export class SessionService extends Destroyer {
     private system: SystemService,
     private device: DeviceService,
     private settings: AppSettings,
-    private modal: ModalController,
+    private modalController: ModalController,
     private storage: StorageService,
-    private popover: PopoverController
+    private popoverController: PopoverController
   ) {
     super();
     this.init();
@@ -243,14 +243,14 @@ export class SessionService extends Destroyer {
   }
 
   private async closePopups(): Promise<void> {
-    const top = await this.popover.getTop();
+    const top = await this.popoverController.getTop();
     top && await this.dismissAllPopups(top);
   }
 
   private dismissAllPopups(popup: HTMLIonPopoverElement): Promise<boolean> {
     return new Promise((resolve) => {
       popup.dismiss().then(async _res => {
-        const newTop = await this.popover.getTop();
+        const newTop = await this.popoverController.getTop();
         if (newTop) {
           resolve(this.dismissAllPopups(newTop));
         } else {
@@ -261,14 +261,14 @@ export class SessionService extends Destroyer {
   }
 
   private async closeModals(): Promise<void> {
-    const top = await this.modal.getTop();
+    const top = await this.modalController.getTop();
     top && await this.dismissAllModals(top);
   }
 
   private dismissAllModals(modal: HTMLIonModalElement): Promise<boolean> {
     return new Promise((resolve) => {
       modal.dismiss().then(async _res => {
-        const newTop = await this.modal.getTop();
+        const newTop = await this.modalController.getTop();
         if (newTop) {
           resolve(this.dismissAllModals(newTop));
         } else {

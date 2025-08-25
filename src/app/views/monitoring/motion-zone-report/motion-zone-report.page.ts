@@ -327,16 +327,13 @@ export class MotionZoneReportPage extends BaseReport implements OnInit {
 
   private async getMotionZoneMapImage(areaId: string, sensorId: string): Promise<string | null> {
     try {
-      console.log('getMotionZoneMapImage ' + sensorId)
       // Get the motion zone map component for this area
       const mapComponent = await this.bll.getMotionZoneMapComponent(areaId, sensorId);
       if (!mapComponent) return null;
 
-      console.log('mapComponent found')
       // Convert the map canvas to base64 image
       const canvas = await mapComponent.getMapCanvas();
       if (!canvas) return null;
-      console.log('canvas found')
       return canvas.toDataURL('image/png').split(',')[1];
     } catch (error) {
       console.error('Error getting motion zone map image:', error);

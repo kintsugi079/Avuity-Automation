@@ -707,8 +707,6 @@ export class MapService extends Base {
 
   createMsPirSensorFeature(layer: any): Feature {
 
-    console.log('createMsPirSensorFeature')
-
     const geometry = layer.geometry;
     let x: number;
     let y: number;

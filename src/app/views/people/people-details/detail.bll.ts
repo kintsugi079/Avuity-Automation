@@ -224,10 +224,8 @@ export class DetailBll {
     const dayConfig = this._daysConfig?.find(config => 
       moment(config.date).format('YYYY-MM-DD') === dateString
     );
-    //console.log(dateString)
     // If date has a configuration and is marked as disabled, filter it out
     if (dayConfig){
-      //console.log(dayConfig)
       return dayConfig.disable ? false : true;
     }
     return true;

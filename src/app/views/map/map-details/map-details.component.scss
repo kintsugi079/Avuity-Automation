@@ -1,0 +1,25 @@
+.popover-width-mobile {
+  --width: 95%;
+}
+
+.popover-width-web {
+  --width: 30rem;
+}
+
+::ng-deep .days-btn.ng-star-inserted.on-selected {
+  background: var(--primary) !important;
+}
+
+::ng-deep .mat-selects .mat-select-arrow {
+  opacity: 0;
+}
+
+::ng-deep .custom-form-field-map .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: white !important;
+  padding: 0% !important;
+  border-bottom: white transparent !important;
+}
+
+::ng-deep .custom-form-field-map .mat-form-field-appearance-fill .mat-form-field-infix {
+  padding: 0% !important;
+}

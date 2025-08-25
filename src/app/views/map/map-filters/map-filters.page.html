@@ -5,44 +5,42 @@
     <ion-title *ngIf="selectedFilter === 'areaType'">{{'General.areatype'|translate}}</ion-title>
     <ion-title *ngIf="selectedFilter === 'amenities'">{{'General.amenities'|translate}}</ion-title>
   </ion-toolbar>
-  <ion-progress-bar *ngIf="(isFiltersLoading$ | async)" type="indeterminate" color="primary"></ion-progress-bar>
 </ion-header>
 
-
-
-<ion-content *ngIf="!(isFiltersLoading$ | async)">
+<ion-content>
   <div class="flex rounded-sm justify-around items-stretch divide-x-2 my-4">
     <!--Capacity-->
-    <div *ngIf="selectedFilter === 'capacity'">
+    <div *ngIf="selectedFilter == 'capacity'">
       <div class="custom-segment w-full flex flex-wrap justify-around">
-        <div class="p-2 border-gray-100 rounded-xl ml-2" *ngFor="let c of capacities" (click)="onCapacitySelect(c)"
-          id="{{c}}">
+        <div class="p-2 border-gray-100 rounded-xl ml-2 cursor-pointer" *ngFor="let c of capacities"
+          (click)="onCapacitySelect(c)" id="{{c}}">
           <ion-label class="pb-1" [ngClass]="checkSelectedCapacities(c) ? 'text-white' : 'text-black'">{{c}}</ion-label>
         </div>
       </div>
     </div>
     <!--Capacity-->
     <!--Neighborhood-->
-    <div *ngIf="selectedFilter === 'neighborhood'" class="custom-segment w-full flex flex-wrap justify-center">
-      <div *ngIf="(neighborhoods$ | async).length>0" class="flex overflow-auto">
-        <div class="p-2 ml-1 border-gray-100 rounded-xl min-w-fit" id="{{n.Id}}" *ngFor="let n of (neighborhoods$ | async)"
-          (click)="onNeighborhoodSelect(n)">
+    <div *ngIf="selectedFilter == 'neighborhood'" class="custom-segment w-full flex flex-wrap justify-center">
+      <div *ngIf="(bll.neighborhoods$ | async).length>0" class="flex overflow-auto">
+        <div class="p-2 ml-1 border-gray-100 rounded-xl min-w-fit cursor-pointer" id="{{n.Id}}"
+          *ngFor="let n of (bll.neighborhoods$ | async)" (click)="onNeighborhoodSelect(n)">
           <ion-label class="pb-1" [ngClass]="checkSelectedNeighborhood(n) ? 'text-white' : 'text-black'">
             {{n.neighborhoodName}}</ion-label>
         </div>
       </div>
-      <div class="flex items-center" *ngIf="(neighborhoods$ | async).length<1">
-        <ion-icon class="text-gray-400 text-md" src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+      <div class="flex items-center" *ngIf="(bll.neighborhoods$ | async).length<1">
+        <ion-icon class="text-gray-400 text-md"
+          src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
         <span class="text-gray-400 ml-2"> {{'Map.filters.no-neighborhoods-found'|translate}}</span>
       </div>
     </div>
     <!--Neighborhood-->
 
     <!--AreaType-->
-    <div *ngIf="selectedFilter === 'areaType'">
+    <div *ngIf="selectedFilter == 'areaType'">
       <div class="custom-segment w-full flex flex-wrap justify-center">
-        <div class="p-2 ml-1 border-gray-100 rounded-xl min-w-fit" *ngFor="let ar of (areaTypes$ | async)"
-          (click)="onAreaTypeSelect(ar)" id="{{ar.AreaTypeId}}">
+        <div class="p-2 ml-1 border-gray-100 rounded-xl min-w-fit cursor-pointer"
+          *ngFor="let ar of (bll.areaTypes$ | async)" (click)="onAreaTypeSelect(ar)" id="{{ar.AreaTypeId}}">
           <ion-label [ngClass]="checkSelectedAreaTypes(ar) ? 'text-white' : 'text-black'">{{ar.AreaTypeName}}
           </ion-label>
         </div>
@@ -51,15 +49,16 @@
     <!--AreaType-->
 
     <!--Amenities-->
-    <div *ngIf="selectedFilter === 'amenities'" class="custom-segment w-full flex flex-wrap justify-center">
-      <div class="flex" *ngIf="(amenities$ | async).length>0">
-        <div id="{{am.AmenityId}}" *ngFor="let am of (amenities$ | async)" (click)="onAmenitySelect(am)"
-          class="p-2 ml-1 border-gray-100 rounded-xl min-w-fit">
-          <ion-label [ngClass]="checkSelectedAmenities (am) ? 'text-white' : 'text-black'">{{am.Name}}</ion-label>
+    <div *ngIf="selectedFilter == 'amenities'" class="custom-segment w-full flex flex-wrap justify-center">
+      <div class="flex" *ngIf="(bll.amenities$ | async).length>0">
+        <div id="{{am.AmenityId}}" *ngFor="let am of (bll.amenities$ | async)" (click)="onAmenitySelect(am)"
+          class="p-2 ml-1 border-gray-100 rounded-xl min-w-fit cursor-pointer">
+          <ion-label [ngClass]="checkSelectedAmenities(am) ? 'text-white' : 'text-black'">{{am.Name}}</ion-label>
         </div>
       </div>
-      <div class="flex items-center" *ngIf="(amenities$ | async).length<1">
-        <ion-icon class="text-gray-400 text-md" src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+      <div class="flex items-center" *ngIf="(bll.amenities$ | async).length<1">
+        <ion-icon class="text-gray-400 text-md"
+          src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
         <span class="text-gray-400 ml-2"> {{'Map.filters.no-amenities-found'|translate}}</span>
       </div>
       <!--Amenities-->
@@ -67,15 +66,16 @@
   </div>
 
   <div class="flex justify-center items-center flex-col safe-bottom">
-    <button [disabled]="(selectedFilter === 'areaType' && (isAreaTypeSelected == false || (areaTypes$ | async).length < 1)) ||
+    <button
+      [disabled]="(selectedFilter === 'areaType' && (isAreaTypeSelected == false || (bll.areaTypes$ | async).length < 1)) ||
     (selectedFilter === 'capacity' && (isCapacitySelected == false || capacities.length < 1)) ||
-    (selectedFilter === 'amenities' && (isAmenitySelected == false || (amenities$ | async).length < 1)) ||
-    (selectedFilter === 'neighborhood' && (isNeighborhoodSelected == false || (neighborhoods$ | async).length < 1))"
-      (click)="applyFilter()" class="bg-primary w-3/4 h-11 rounded-md border mt-10 ">
+    (selectedFilter === 'amenities' && (isAmenitySelected == false || (bll.amenities$ | async).length < 1)) ||
+    (selectedFilter === 'neighborhood' && (isNeighborhoodSelected == false || (bll.neighborhoods$ | async).length < 1))"
+      (click)="applyFilter()" class="bg-primary w-3/4 h-11 rounded-md border mt-10">
       <span class="py-2 text-center text-lg text-white">{{'Map.filters.apply-filters'|translate}}</span>
     </button>
     <button
-      [disabled]="(selectedFilter === 'neighborhood' && (neighborhoods$ | async).length<1) || (selectedFilter === 'amenities' && (amenities$ | async).length<1) "
+      [disabled]="(selectedFilter === 'neighborhood' && (bll.neighborhoods$ | async).length<1) || (selectedFilter === 'amenities' && (bll.amenities$ | async).length<1)"
       (click)="clearFilter()" class="w-3/4 h-11 rounded-md border-2 my-1 border-primary bg-primary bg-white">
       <span class="py-2 text-center text-lg text-primary">{{'Map.filters.clear-filters'|translate}}</span>
     </button>

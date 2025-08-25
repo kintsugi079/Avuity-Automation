@@ -2,15 +2,14 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ModalController, PopoverController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
-import { BasePage } from '../../../../commons/base.page';
-import { Time, timeValues } from '../../../../commons/time-picker';
-import { ApiService } from '../../../../services/api/api.service';
-import { DeviceService } from '../../../../services/device/device.service';
-import { DayMonthTranslateService } from '../../../../services/i18n/day-month-translate.service';
-import { StorageService } from '../../../../services/storage/storage.service';
-import { DatePickerPage } from '../../../../views/modals/date-picker/date-picker.page';
-import { MapBll } from '../../map.bll';
-import { CommonModule } from '@angular/common';
+import { BasePage } from '../../../commons/base.page';
+import { Time, timeValues } from '../../../commons/time-picker';
+import { ApiService } from '../../../services/api/api.service';
+import { DeviceService } from '../../../services/device/device.service';
+import { DayMonthTranslateService } from '../../../services/i18n/day-month-translate.service';
+import { StorageService } from '../../../services/storage/storage.service';
+import { DatePickerPage } from '../../../views/modals/date-picker/date-picker.page';
+import { MapBll } from '../map.bll';
 
 @Component({
   standalone: false,
@@ -59,7 +58,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   private eTime: any;
 
-  isMobileDevice: boolean;
+  private isMobileDevice: boolean;
 
   readonly timeValues: Time[] = timeValues;
 
@@ -102,13 +101,13 @@ export class MapDetailsComponent extends BasePage implements OnInit {
   }
 
   constructor(
-    private api: ApiService,
-    private device: DeviceService,
-    private modalController: ModalController,
-    private storage: StorageService,
-    private formBuilder: FormBuilder,
     private popoverController: PopoverController,
-    public dmts: DayMonthTranslateService
+    private modalController: ModalController,
+    public dmts: DayMonthTranslateService,
+    private formBuilder: FormBuilder,
+    private storage: StorageService,
+    private device: DeviceService,
+    private api: ApiService
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -136,7 +135,6 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     if (this.isOrganizer) {
       const control = new FormControl(this.organizer?.UserId, [Validators.required]);
       this.form.addControl('organizer', control);
-      // this.loadOrganizers();
       this.addSubscription(control.valueChanges
         .pipe(debounceTime(200))
         .subscribe((value: any) => {
@@ -363,7 +361,9 @@ export class MapDetailsComponent extends BasePage implements OnInit {
       const formData = new FormData();
       formData.append('FloorId', floorId);
       formData.append('month', month.toString());
-      if (organizer) formData.append('organizer', organizer.UserId);
+      if (organizer) {
+        formData.append('organizer', organizer.UserId);
+      }
       this.isRestrictionsLoading = true;
       const url: string = 'user/booking-restriction';
       this.addSubscription(

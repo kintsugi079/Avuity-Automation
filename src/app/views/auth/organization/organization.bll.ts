@@ -61,7 +61,7 @@ export class OrganizationBll extends BaseBll {
     private nav: NavController,
     private theme: ThemeService,
     private device: DeviceService,
-    private modal: ModalController,
+    private modalController: ModalController,
     private loader: LoadingController
   ) {
     super(injector);
@@ -258,7 +258,7 @@ export class OrganizationBll extends BaseBll {
           this.nav.navigateRoot('tabs/home');
         } else {
           browser.close();
-          this.modal.dismiss();
+          this.modalController.dismiss();
         }
         this.loadingSubject.next(false);
         if (this.redirectUrl) {
@@ -304,7 +304,7 @@ export class OrganizationBll extends BaseBll {
   private checkForSelectedLanguage(): void {
     this.storage.getLanguage().then(async (lang: Language) => {
       if (!lang) {
-        const modal = await this.modal.create({
+        const modal = await this.modalController.create({
           component: SelectLanguage
         });
         return await modal.present();

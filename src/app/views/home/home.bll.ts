@@ -1,5 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, Observable, take } from 'rxjs';
+import { BehaviorSubject, catchError, finalize, Observable, take, throwError } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { DeviceService } from '../../services/device/device.service';
@@ -11,7 +11,7 @@ export class HomeBll extends BaseBll {
   isMobileDevice: boolean;
 
   private userName: BehaviorSubject<string> = new BehaviorSubject<string>(null);
-  private home: BehaviorSubject<Home> = new BehaviorSubject<Home>(null);
+  private homeSubject: BehaviorSubject<Home> = new BehaviorSubject<Home>(null);
   private recentBookings: BehaviorSubject<Booking[]> = new BehaviorSubject<Booking[]>([]);
   private allBookings: BehaviorSubject<Booking[]> = new BehaviorSubject<Booking[]>([]);
   private generalAdmissions: BehaviorSubject<GeneralAdmission[]> = new BehaviorSubject<GeneralAdmission[]>([]);
@@ -38,10 +38,8 @@ export class HomeBll extends BaseBll {
     this.isMobileDevice = this.device.isMobile();
   }
 
-  //#region Actions/Mutations
-
-  public async getHomeData(start: string, end: string, timezone: string) {
-    this.home.next(null);
+  async getHomeData(start: string, end: string, timezone: string) {
+    this.homeSubject.next(null);
     this.favorites.next([]);
     this.recentBookings.next([]);
     this.allBookings.next([]);
@@ -55,116 +53,111 @@ export class HomeBll extends BaseBll {
     this.datesList = [];
     this.uniqueData = new Map();
     this.isLoading.next(true);
-    return new Promise(async (resolve, _reject) => {
-      const url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}`;
-      this.addSubscription(
-        this.api.get(url)
-          .pipe(take(1))
-          .subscribe((res: Home) => {
-            if (this.isDestroyed) {
-              return;
+    const url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}`;
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(
+          take(1),
+          catchError((error: any) => {
+            this.isLoading.next(false);
+            return throwError(() => error);
+          })
+        )
+        .subscribe((res: Home) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          //convert utc timezone to local timezone
+          res.data.forEach((booking: any) => {
+            booking.startDateTime = this._moment.utc(booking.startDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
+            booking.endDateTime = this._moment.utc(booking.endDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
+          });
+          //convert utc timezone to local timezone
+          this.homeSubject.next(res);
+          for (let [i, b] of res.data.entries()) {
+            if (i <= 4) {
+              this.booking.push(b);
             }
-            //convert utc timezone to local timezone
-            res.data.forEach((booking: any) => {
-              booking.startDateTime = this._moment.utc(booking.startDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
-              booking.endDateTime = this._moment.utc(booking.endDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
-            });
-            //convert utc timezone to local timezone
-            this.home.next(res);
-            for (let [i, b] of res.data.entries()) {
-              if (i <= 4) {
-                this.booking.push(b);
-              }
-              //add dates to list
-              this.datesList.push(this.moment(b.startDateTime).format('YYYY-MM-DD'));
-              this.all_Bookings.push(b);
-            }
-            res.generalAdmissions.forEach((g) => {
-              this.datesList.push(g.date);
-            });
-            this.recentBookings.next(this.booking);
-            this.favorites.next(res.favorites);
-            this.allBookings.next(this.all_Bookings);
-            this.generalAdmissions.next(res.generalAdmissions);
-            //Community feed
+            //add dates to list
+            this.datesList.push(this.moment(b.startDateTime).format('YYYY-MM-DD'));
+            this.all_Bookings.push(b);
+          }
+          res.generalAdmissions.forEach((g) => {
+            this.datesList.push(g.date);
+          });
+          this.recentBookings.next(this.booking);
+          this.favorites.next(res.favorites);
+          this.allBookings.next(this.all_Bookings);
+          this.generalAdmissions.next(res.generalAdmissions);
 
-            let feed_url: string = `community/feed?start=${start}&end=${end}&timeZone=${timezone}`;
+          // Community feed
+          const feed_url: string = `community/feed?start=${start}&end=${end}&timeZone=${timezone}`;
+          this.addSubscription(
+            this.api.get(feed_url)
+              .pipe(take(1), finalize(() => this.isLoading.next(false)))
+              .subscribe((res: CommunityFeed) => {
+                if (this.isDestroyed) {
+                  return;
+                }
+                // res.feed['2022-08-19']['167'].push(res.feed['2022-08-19']['167'][0])
+                this.communityFeed.next(res);
 
-            this.addSubscription(
-              this.api.get(feed_url)
-                .pipe(take(1))
-                .subscribe((res: CommunityFeed) => {
-                  if (this.isDestroyed) {
-                    return;
-                  }
-                  // res.feed['2022-08-19']['167'].push(res.feed['2022-08-19']['167'][0])
-                  this.communityFeed.next(res);
+                //community groups
+                let feed_group: Group[] = []
+                for (let [i, g] of res.groups.entries()) {
+                  feed_group.push(g);
+                }
+                //community groups
 
-                  //community groups
-                  let feed_group: Group[] = []
-                  for (let [i, g] of res.groups.entries()) {
-                    feed_group.push(g);
-                  }
-                  //community groups
-
-                  //unique bookings (feed)
-                  for (let [date, feedArray] of Object.entries(res.feed)) {
-                    let arrayUnique;
-                    let unique: Map<string, Feed[]> = new Map();
-                    for (let [i, j] of Object.entries(feedArray)) {
-                      if (i != 'no_group') {
-                        arrayUnique = [...new Map(j.map(item => [item['UserId'], item])).values()];
-                        unique.set(i, arrayUnique);
-                      }
-                      //convert utc timezone to local timezone
-                      j.forEach((booking: any) => {
-                        booking.StartTs = this._moment.utc(booking.StartTs).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
-                        booking.EndTs = this._moment.utc(booking.EndTs).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
-                      })
-                      //convert utc timezone to local timezone
+                //unique bookings (feed)
+                for (let [date, feedArray] of Object.entries(res.feed)) {
+                  let arrayUnique;
+                  let unique: Map<string, Feed[]> = new Map();
+                  for (let [i, j] of Object.entries(feedArray)) {
+                    if (i != 'no_group') {
+                      arrayUnique = [...new Map(j.map(item => [item['UserId'], item])).values()];
+                      unique.set(i, arrayUnique);
                     }
-                    this.uniqueData.set(date, unique)
+                    //convert utc timezone to local timezone
+                    j.forEach((booking: any) => {
+                      booking.StartTs = this._moment.utc(booking.StartTs).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
+                      booking.EndTs = this._moment.utc(booking.EndTs).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
+                    })
+                    //convert utc timezone to local timezone
                   }
+                  this.uniqueData.set(date, unique)
+                }
 
-                  this.uniqueFeed.next(this.uniqueData);
-                  //unique bookings (feed)
+                this.uniqueFeed.next(this.uniqueData);
+                //unique bookings (feed)
 
-                  //add dates to array(dateList)
-                  for (let [date, _feedArray] of Object.entries(res.feed)) {
-                    this.datesList.push(this.moment(date).format('YYYY-MM-DD'));
-                  }
-                  //add dates to array
+                //add dates to array(dateList)
+                for (let [date, _feedArray] of Object.entries(res.feed)) {
+                  this.datesList.push(this.moment(date).format('YYYY-MM-DD'));
+                }
+                //add dates to array
 
-                  //sort and get distinct values from datelist
-                  this.datesList = [...new Set(this.datesList)];
-                  this.dates.next(this.datesList);
-                  this.datesList.sort();
-                  //sort and get distinct values from datelist
-
-                  this.groups.next(feed_group);
-                  this.isLoading.next(false);
-                  if (this.isLoading.value == false) {
-                    resolve(true);
-                  }
-                }), 'communityFeedSub');
-            //Community feed
-
-          }, (error) => {
-            switch (error.error?.statusCode) {
-              case 400:
-                this.toast.presentToast(error.error?.message, 2000);
-                this.isLoading.next(false);
-                break;
-              default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
-                this.isLoading.next(false);
-                break;
-            }
-          }), 'myBookingsSub');
-    });
+                //sort and get distinct values from datelist
+                this.datesList = [...new Set(this.datesList)];
+                this.dates.next(this.datesList);
+                this.datesList.sort();
+                //sort and get distinct values from datelist
+                this.groups.next(feed_group);
+              }), 'communityFeedSub');
+          //Community feed
+        }, (error) => {
+          switch (error.error?.statusCode) {
+            case 400:
+              this.toast.presentToast(error.error?.message, 2000);
+              break;
+            default:
+              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              break;
+          }
+        }), 'myBookingsSub');
   }
 
-  public async getAreaDetails(areaId, UID?: string) {
+  async getAreaDetails(areaId, UID?: string) {
     this.isLoading.next(true);
     let url: string = `assets/get-area?areaId=${areaId}`;
     if (UID) {
@@ -193,17 +186,16 @@ export class HomeBll extends BaseBll {
         }), 'areaDetailsSub');
   }
 
-
-  public async getUserName() {
+  async getUserName() {
     await this.storage.getUser().then(async (res) => {
       if (res) {
-        let name = res.firstName
-        this.userName.next(name)
+        const name = res.firstName;
+        this.userName.next(name);
       }
     })
   }
 
-  public async removeFavorite(areaId: string) {
+  async removeFavorite(areaId: string) {
     const formData = new FormData();
     formData.append('areaId', areaId);
     this.isFavoritesLoading.next(true);
@@ -244,16 +236,12 @@ export class HomeBll extends BaseBll {
     super.onDestroy();
   }
 
-  //#endregion Actions/Mutations
-
-  //#region Observable Getters
-
   public get userName$(): Observable<string> {
     return this.userName.asObservable();
   }
 
   public get home$(): Observable<Home> {
-    return this.home.asObservable();
+    return this.homeSubject.asObservable();
   }
 
   public get favorites$(): Observable<Favorite[]> {
@@ -295,9 +283,9 @@ export class HomeBll extends BaseBll {
   public get dates$(): Observable<string[]> {
     return this.dates.asObservable();
   }
+
   public get areaDetails$(): Observable<any> {
     return this.areaDetails.asObservable();
   }
-  //#endregion Observable Getters
 
 }
