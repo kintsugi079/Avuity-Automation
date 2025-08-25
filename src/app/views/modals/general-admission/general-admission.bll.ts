@@ -14,7 +14,7 @@ export class GeneralAdmissionBll extends BaseBll {
     super(injector)
   }
 
-  checkInGeneralAdmission(floorId: string, dates: any, modal: ModalController, organizer: any): void {
+  checkInGeneralAdmission(floorId: string, dates: any, modalController: ModalController, organizer: any): void {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('FloorId', floorId);
@@ -29,7 +29,7 @@ export class GeneralAdmissionBll extends BaseBll {
         .subscribe((res: any) => {
           if (res.statusCode == 200) {
             this.toast.presentToast('Booking Successfull!', 2000, 'success');
-            modal.dismiss();
+            modalController.dismiss();
           }
         }, (error) => {
           switch (error.error?.statusCode) {
@@ -43,7 +43,7 @@ export class GeneralAdmissionBll extends BaseBll {
         }), 'floorCheckInSub');
   }
 
-  deleteBooking(areaId: string, UID: string, modal: ModalController): void {
+  deleteBooking(areaId: string, UID: string, modalController: ModalController): void {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('areaId', areaId);
@@ -54,7 +54,7 @@ export class GeneralAdmissionBll extends BaseBll {
         .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe((res) => {
           if (res.statusCode == 200) {
-            modal.dismiss(true);
+            modalController.dismiss(true);
           } else {
             this.toast.presentToast('Please try again.', 4000, 'info');
           }
@@ -70,7 +70,7 @@ export class GeneralAdmissionBll extends BaseBll {
         }), 'deleteBookignSub');
   }
 
-  async deleteGeneralAdmission(Id: string, modal: ModalController): Promise<boolean> {
+  async deleteGeneralAdmission(Id: string, modalController: ModalController): Promise<boolean> {
     return new Promise(async (resolve, reject) => {
       const formData = new FormData();
       formData.append('Id', Id);
@@ -81,7 +81,7 @@ export class GeneralAdmissionBll extends BaseBll {
           .subscribe((res) => {
             if (res.statusCode == 200) {
               resolve(true);
-              modal.dismiss(true);
+              modalController.dismiss(true);
             } else {
               reject();
               this.toast.presentToast('Please try again.', 4000, 'info');
