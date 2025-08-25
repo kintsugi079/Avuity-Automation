@@ -149,7 +149,7 @@
   </ion-list>
 </ion-content>
 
-<ion-footer class="p-2">
+<ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
   <button [disabled]="!floor || timeError || !date" (click)="closeModal(true)" size="default" expand="block"
     class="text-white bg-primary w-full py-4 rounded-md disabled:contrast-50">
     {{'Map.select-floor.save-changes' | translate}}

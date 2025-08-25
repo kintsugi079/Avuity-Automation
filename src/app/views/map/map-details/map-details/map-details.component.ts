@@ -59,7 +59,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   private eTime: any;
 
-  private isMobileDevice: boolean;
+  isMobileDevice: boolean;
 
   readonly timeValues: Time[] = timeValues;
 
