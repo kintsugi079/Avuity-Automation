@@ -64,8 +64,8 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     return this.storage.baseUrl;
   }
 
-  get isMobile(): boolean {
-    return !this.device.isMobileWeb && this.isMobileDevice;
+  get isRealMobile(): boolean {
+    return this.device.isRealMobile;
   }
 
   get alertCount(): string {
@@ -99,8 +99,8 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
     await this.initialize();
 
-    const isMobile = this.isMobile;
-    if (isMobile) {
+    const isRealMobile = this.isRealMobile;
+    if (isRealMobile) {
       this.checkForSelectedLanguage();
     }
 
@@ -108,7 +108,11 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
       this.logo = x;
     });
 
-    if (isMobile) {
+    if (isRealMobile) {
+
+      document.documentElement.style.setProperty('--ion-safe-area-top', '40px');
+      document.documentElement.style.setProperty('--ion-safe-area-bottom', '40px');
+
       const setStatusBarStyleLight = async () => {
         await StatusBar.setStyle({ style: Style.Light });
       };
@@ -162,7 +166,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
       this.picture = user?.picture;
     }));
 
-    if (this.isMobile) {
+    if (this.isRealMobile) {
       Capacitor.addListener('App', 'appUrlOpen', (data: any) => {
         console.log('App URL Opened:', data);
         if (data) {
