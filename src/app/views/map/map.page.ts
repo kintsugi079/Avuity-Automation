@@ -86,8 +86,6 @@ export class MapPage extends BasePage implements AfterViewInit {
 
   isMobileDevice: boolean;
 
-  isIOS: boolean;
-
   isRealMobile: boolean;
 
   // Filters
@@ -143,7 +141,6 @@ export class MapPage extends BasePage implements AfterViewInit {
     super(bll);
     this.isMobileDevice = this.device.isMobile();
     this.isRealMobile = this.device.isRealMobile;
-    this.isIOS = this.device.isIOS;
   }
 
   ngAfterViewInit(): void {
