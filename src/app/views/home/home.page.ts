@@ -7,8 +7,6 @@ import { BasePage } from '../../commons/base.page';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
-import { MenuService } from '../../services/menu/menu.service';
-import { StorageService } from '../../services/storage/storage.service';
 import { ToastService } from '../../services/toast/toast.service';
 import { MapBll } from '../map/map.bll';
 import { Alert } from '../modals/alert/alert.page';
@@ -32,9 +30,9 @@ export class HomePage extends BasePage implements OnInit {
   userName$: Observable<string>;
   start: string;
   end: string;
-  timezone: string;
-  isOpen: Boolean = false;
+  private timeZone: string;
   selectedSegmentWeb: string = 'all';
+
   isLoading$: Observable<boolean>;
   isFavoritesLoading$: Observable<boolean>;
   home$: Observable<Home>;
@@ -48,24 +46,24 @@ export class HomePage extends BasePage implements OnInit {
   communityGroups$: Observable<Group[]>;
   areaDetails$: Observable<any>;
   uniqueFeed$: Observable<Map<string, Map<string, Feed[]>>>;
-  datesList$: Observable<string[]>
-  location;
-  building;
-  floor;
+  datesList$: Observable<string[]>;
+
+  location: any;
+  building: any;
+  floor: any;
   areaId: number = null;
   locationId: number;
   UID: any;
-  //WayFinder Variables
+
+  // WayFinder Variables
   entryId: any;
 
-  startTime = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
-  endTime = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
-
   isScanSpace: boolean = true;
+
   isGeneralAdmission: boolean = true;
 
   get baseUrl(): string {
-    return this.storage.baseUrl;
+    return this.bll.storage.baseUrl;
   }
 
   get alertCount(): string {
@@ -73,7 +71,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   constructor(
-    private storage: StorageService,
+    public dmts: DayMonthTranslateService,
     private modalController: ModalController,
     private device: DeviceService,
     private route: ActivatedRoute,
@@ -81,9 +79,7 @@ export class HomePage extends BasePage implements OnInit {
     private toast: ToastService,
     private qr: BarcodeScanner,
     private nav: NavController,
-    private menu: MenuService,
     private mapBll: MapBll,
-    public dmts: DayMonthTranslateService,
     public bll: HomeBll
   ) {
     super(bll);
@@ -91,12 +87,18 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   ngOnInit(): void {
-    this.storage.setMsalStatus('');
     this.initHome();
     if (this.isMobileDevice) {
       this.areaDetails$ = this.bll.areaDetails$;
-      this.getAreaDetailSubscription();
+      this.getAreaDetailsSubscription();
     }
+    this.addSubscription(this.mapBll.pageRefresh$.subscribe(() => {
+      if (this.isDestroyed) {
+        return;
+      }
+      this.initHome();
+      this.ionViewWillEnter();
+    }), 'pageRefreshSub');
   }
 
   async ionViewWillEnter(): Promise<void> {
@@ -121,14 +123,14 @@ export class HomePage extends BasePage implements OnInit {
       this.userName$ = this.bll.userName$;
       this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
       this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-      this.timezone = this.zoneName;
-      this.bll.getHomeData(this.start, this.end, this.timezone);
+      this.timeZone = this.zoneName;
+      this.bll.getHomeData(this.start, this.end, this.timeZone);
     }
-    const user = await this.storage.getUser();
+    const user = await this.bll.storage.getUser();
     user && this.alert.getAlertCount();
   }
 
-  getAreaDetailSubscription() {
+  getAreaDetailsSubscription() {
     this.addSubscription(this.areaDetails$.subscribe((data) => {
       if (this.isDestroyed) {
         return;
@@ -141,7 +143,7 @@ export class HomePage extends BasePage implements OnInit {
           this.toast.presentToast('Errors.area-not-allowed', 4000);
         }
         else {
-          this.storage.getUser().then((user) => {
+          this.bll.storage.getUser().then((user: any) => {
             let a = data.data;
             switch (user.utype) {
               case 'internal':
@@ -209,22 +211,21 @@ export class HomePage extends BasePage implements OnInit {
           if (barcodeData.text.search('MQR-') != -1) {
             this.locationId = +barcodeData.text.split("MQR-")[1];
             this.openMasterCheckIn(this.locationId);
-          }
-          else if (barcodeData.text.search('WF-') != -1) {
+          } else if (barcodeData.text.search('WF-') != -1) {
             this.entryId = +barcodeData.text.split("WF-")[1];
             this.navigateToWayFinder(this.entryId);
           } else if (barcodeData.text.search('wayfinder-route') != -1) {
-            let url: string = barcodeData.text.split('wayfinder-route/')[1];
+            const url: string = barcodeData.text.split('wayfinder-route/')[1];
             if (url.includes('/')) {
               this.entryId = url.split('/')[0]
-            } else this.entryId = url
+            } else {
+              this.entryId = url
+            }
             this.navigateToWayFinder(this.entryId);
-          }
-          else if (!isNaN(+barcodeData.text)) {
+          } else if (!isNaN(+barcodeData.text)) {
             this.areaId = +barcodeData.text;
             this.checkIfValidAreaID();
-          }
-          else {
+          } else {
             this.areaId = null;
             this.toast.presentToast('Scan-QR.messages.QR-validation-check', 2000);
             // this.scan();
@@ -234,13 +235,13 @@ export class HomePage extends BasePage implements OnInit {
           this.toast.presentToast('Scan-QR.messages.QR-code-check', 2000);
           // this.scan();
         }
-    }).catch(err => {
+    }).catch(() => {
       this.areaId = null;
       this.toast.presentToast('Scan-QR.messages.initiating-QR-error', 2000);
     });
   }
 
-  //redirect to wayfinder route
+  // redirect to wayfinder route
   navigateToWayFinder(entryId) {
     this.nav.navigateForward('tabs/wayfinder-route', {
       state: {
@@ -249,42 +250,42 @@ export class HomePage extends BasePage implements OnInit {
     })
   }
 
-  async bookingInfoScanSpace(areaId) {
+  async bookingInfoScanSpace(areaId: any): Promise<any> {
     const modal = await this.modalController.create({
       component: BookingInfoPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-web',
       componentProps: {
         isScanSpace: true,
-        areaId: areaId,
+        areaId: areaId
       }
     });
     modal.onDidDismiss().then((data) => {
       if (data.data?.isChanged) {
-        this.ionViewWillEnter()
-        this.initHome()
+        this.ionViewWillEnter();
+        this.initHome();
       }
     });
     await modal.present();
   }
 
   async checkIfValidAreaID() {
-    this.bll.getAreaDetails(this.areaId)
+    this.bll.getAreaDetails(this.areaId);
   }
 
-  async openReserveAreaModal() {
+  async openReserveAreaModal(): Promise<any> {
     const modal = await this.modalController.create({
       component: ReserveBookingPage,
       breakpoints: [0, 0.2, 0.5, 1],
       initialBreakpoint: 1.0,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-ga-web',
       componentProps: {
-        areaId: this.areaId,
+        areaId: this.areaId
       }
     });
     modal.onDidDismiss().then((data) => {
       if (data.data) {
-        this.initHome()
-        this.ionViewWillEnter()
+        this.initHome();
+        this.ionViewWillEnter();
       } else {
         this.areaId = null;
       }
@@ -299,9 +300,9 @@ export class HomePage extends BasePage implements OnInit {
   private initHome(): void {
     this.bll.getUserName();
 
-    this.storage.getAccessRole().then(async (access) => {
+    this.bll.storage.getAccessRole().then((access: any) => {
       if (!access.BOOKING?.includes('generalBuidlingCheckIn')) {
-        this.isGeneralAdmission = false
+        this.isGeneralAdmission = false;
       }
     })
 
@@ -323,17 +324,17 @@ export class HomePage extends BasePage implements OnInit {
 
       this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
       this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-      this.timezone = this.zoneName;
-      this.bll.getHomeData(this.start, this.end, this.timezone).then(() => {
+      this.timeZone = this.zoneName;
+      this.bll.getHomeData(this.start, this.end, this.timeZone).then(() => {
         this.getMap();
       });
     }
   }
 
   private getMap(): void {
-    this.storage.getMapFound().then(async (mapFound) => {
+    this.bll.storage.getMapFound().then((mapFound: any) => {
       if (mapFound) {
-        this.storage.getBuildingFloor().then(async (res) => {
+        this.bll.storage.getBuildingFloor().then((res: any) => {
           if (res) {
             this.location = res.location;
             this.building = res.building;
@@ -347,7 +348,8 @@ export class HomePage extends BasePage implements OnInit {
                 this.start = date;
               }
               if (this.mapBll) {
-                this.mapBll.getMapData(this.floor.floorId, this.moment(this.start).format('YYYY-MM-DD'), this.startTime, this.endTime, 'home-map-container', null, null, null, null, null, true, null);
+                const date = this.moment(this.start).format('YYYY-MM-DD');
+                this.mapBll.getMapData(this.floor.floorId, date, null, null, 'home-map-container');
               }
             });
           }
@@ -356,98 +358,79 @@ export class HomePage extends BasePage implements OnInit {
     });
   }
 
-  updateMap(): void {
-    this.mapBll.updateMap(this.floor.floorId, this.moment(this.start).format('YYYY-MM-DD'), this.startTime, this.endTime, 'home-map-container', null, null, null, null, true);
+  refreshMap(): void {
+    if (!this.mapBll) {
+      return;
+    }
+    this.mapBll.refreshMap();
   }
 
   async removeFavorite(areaId: string) {
     await this.bll.removeFavorite(areaId).then(() => {
-      this.ionViewWillEnter()
-      this.initHome()
+      this.ionViewWillEnter();
+      this.initHome();
     });
   }
 
   navigateToMapFromFavorites(fav: any): void {
-    this.nav.navigateForward('tabs/map',
-      {
-        state: {
-          buldingId: fav.BuildingId,
-          floorId: fav.FloorId,
-          favorites: [fav],
-          date: this.moment().format('YYYY-MM-DD'),
-          fromFavorites: fav.AreaId ? true : false
-        }
-      });
+    const route = this.isMobileDevice ? 'tabs/map' : 'map';
+    this.nav.navigateForward(route, {
+      state: {
+        buldingId: fav.BuildingId,
+        floorId: fav.FloorId,
+        favorites: [fav],
+        date: this.moment().format('YYYY-MM-DD'),
+        fromFavorites: fav.AreaId ? true : false
+      }
+    });
   }
 
   navigateToMapFromBookings(booking: any): void {
-    this.nav.navigateForward('tabs/map',
-      {
-        state: {
-          buldingId: booking.BuildingId,
-          floorId: booking.FloorId,
-          areaId: booking.areaId,
-          UID: booking.UID,
-          date: this.moment().format('YYYY-MM-DD'),
-          bookings: [booking],
-          fromBookings: (booking.areaId || booking.Id) ? true : false
-        }
-      });
+    const route = this.isMobileDevice ? 'tabs/map' : 'map';
+    const st = this.moment(booking.startDateTime).utc().tz(booking.timeZone);
+    const et = this.moment(booking.endDateTime).utc().tz(booking.timeZone);
+    this.nav.navigateForward(route, {
+      state: {
+        buldingId: booking.BuildingId,
+        floorId: booking.FloorId,
+        areaId: booking.areaId,
+        UID: booking.UID,
+        date: st.format('YYYY-MM-DD'),
+        startTime: st.format('YYYY-MM-DDTHH:mm:ss'),
+        endTime: et.format('YYYY-MM-DDTHH:mm:ss'),
+        bookings: [booking],
+        fromBookings: (booking.areaId || booking.Id) ? true : false
+      }
+    });
   }
 
   navigateToMapfromViewMap(booking: any): void {
-    if (this.isMobileDevice) {
-      this.nav.navigateForward('tabs/map',
-        {
-          state: {
-            floorId: booking.FloorId,
-            fromViewMap: true
-          }
-        });
-    }
-    else {
-      this.nav.navigateRoot('map',
-        {
-          state: {
-            floorId: booking.FloorId,
-            fromViewMap: true
-          }
-        });
-    }
+    const route = this.isMobileDevice ? 'tabs/map' : 'map';
+    this.nav.navigateForward(route, {
+      state: {
+        floorId: booking.FloorId,
+        fromViewMap: true
+      }
+    });
   }
 
-  navigateToMap(date, booking, groupId?) {
-    if (this.isMobileDevice)
-      this.nav.navigateForward('tabs/map',
-        {
-          state: {
-            floorId: booking.FloorId,
-            date: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DD') : date,
-            groupId: groupId,
-            userId: booking.UserId,
-            startTime: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.AreaId ? this.moment(booking.EndTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            fromCommunity: booking.AreaId ? true : false,
-            isFromCommunityGA: booking.AreaId ? false : true,
-          }
-        });
-    else
-      this.nav.navigateRoot('map',
-        {
-          state: {
-            floorId: booking.FloorId,
-            date: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DD') : date,
-            groupId: groupId,
-            userId: booking.UserId,
-            startTime: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.AreaId ? this.moment(booking.EndTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            fromCommunity: booking.AreaId ? true : false,
-            isFromCommunityGA: booking.AreaId ? false : true
-          }
-        });
+  navigateToMap(date: any, booking: any, groupId?: any): void {
+    const route = this.isMobileDevice ? 'tabs/map' : 'map';
+    this.nav.navigateForward(route, {
+      state: {
+        floorId: booking.FloorId,
+        groupId: groupId,
+        userId: booking.UserId,
+        date: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DD') : date,
+        startTime: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+        endTime: booking.AreaId ? this.moment(booking.EndTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+        fromCommunity: booking.AreaId ? true : false,
+        isFromCommunityGA: booking.AreaId ? false : true
+      }
+    });
   }
 
-  async viewMembers(members) {
+  async viewMembers(members: any): Promise<any> {
     const modal = await this.modalController.create({
       component: ViewMembersPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : '',
@@ -458,7 +441,7 @@ export class HomePage extends BasePage implements OnInit {
     await modal.present();
   }
 
-  async bookingInfo(booking) {
+  async bookingInfo(booking: any): Promise<any> {
     const modal = await this.modalController.create({
       component: BookingInfoPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-web',
@@ -468,7 +451,7 @@ export class HomePage extends BasePage implements OnInit {
         isGeneralAdmission: this.isGeneralAdmission
       }
     });
-    modal.onDidDismiss().then((data) => {
+    modal.onDidDismiss().then((data: any) => {
       if (data.data?.isChanged) {
         this.ionViewWillEnter();
         this.initHome();
@@ -477,7 +460,7 @@ export class HomePage extends BasePage implements OnInit {
     await modal.present();
   }
 
-  async reserveFavorite(favorite) {
+  async reserveFavorite(favorite: any): Promise<any> {
     const modal = await this.modalController.create({
       component: ReserveBookingPage,
       //cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h : 'sc-ion-modal-ga-web,
@@ -493,8 +476,8 @@ export class HomePage extends BasePage implements OnInit {
     });
     modal.onDidDismiss().then((data) => {
       if (!data.data) {
-        this.ionViewWillEnter()
-        this.initHome()
+        this.ionViewWillEnter();
+        this.initHome();
       }
     });
     await modal.present();
@@ -503,7 +486,7 @@ export class HomePage extends BasePage implements OnInit {
   async openAlerts() {
     this.alert.refreshAlertCount();
     const modal = await this.modalController.create({
-      component: Alert,
+      component: Alert
     })
     await modal.present();
   }

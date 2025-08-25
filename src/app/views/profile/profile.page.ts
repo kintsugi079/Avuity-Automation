@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+import { Device } from '@capacitor/device';
 import { ActionSheetController, AlertController, NavController } from '@ionic/angular';
+import { AcceptType } from '../../commons/accept-types';
 import { BasePage } from '../../commons/base.page';
 import { Language } from '../../commons/i18n.model';
 import { AppSettings } from '../../services/app-settings/app-settings';
@@ -13,7 +15,7 @@ import { getAbsoluteUrl, isUndefined, mailto, toBoolean } from '../../utils/util
 import { AcessTokenComponent } from '../modals/acess-token/acess-token.component';
 import { I18nService } from './../../services/i18n/i18n.service';
 import { ProfileBll } from './profile.bll';
-import { LocationDetails, User } from './profile.model';
+import { FloorDetails, User } from './profile.model';
 
 @Component({
   standalone: false,
@@ -24,11 +26,11 @@ import { LocationDetails, User } from './profile.model';
 })
 export class ProfilePage extends BasePage implements OnInit {
 
+  @ViewChild('fileInput') fileInput?: ElementRef;
+
   isMobileDevice: boolean;
 
   isLoading: boolean;
-
-  autoAccept: boolean;
 
   userForm: FormGroup;
 
@@ -38,50 +40,64 @@ export class ProfilePage extends BasePage implements OnInit {
 
   userData: User;
 
-  locationDetails: LocationDetails;
-
   language: string;
 
-  selected: boolean;
+  autoAccept: boolean; // 0/1 number
+
+  private autoAcceptSelected: boolean; // 0/1 number
 
   imagePickerOptions = {
     maximumImagesCount: 1,
     quality: 50
   };
 
-  picture: any = null;
+  picture: string; // selected image as Base64Image
 
-  url: any = null;
+  file: File; // selected image file
 
   canCreateAccessToken: boolean = false;
+
+  readonly acceptTypes: string = AcceptType.Image;
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
   }
 
   get apiDocUrl(): string {
-    return `/#/api-docs`;
+    return '/#/api-docs';
   }
 
   get languages(): Language[] {
     return this.i18n.languages;
   }
 
+  get hasPicture(): boolean {
+    return !!this.userData?.picture;
+  }
+
+  get userType(): string {
+    return this.userData?.utype || 'internal';
+  }
+
+  get isInternal(): boolean {
+    return this.userType == 'internal';
+  }
+
   constructor(
-    private settings: AppSettings,
-    private as: ActionSheetController,
-    private session: SessionService,
-    private device: DeviceService,
+    private actionSheet: ActionSheetController,
     private formBuilder: FormBuilder,
+    private session: SessionService,
+    private alert: AlertController,
+    private device: DeviceService,
+    private settings: AppSettings,
     private nav: NavController,
     private iab: InAppBrowser,
     private i18n: I18nService,
     private dialog: MatDialog,
-    private alert: AlertController,
     public bll: ProfileBll
   ) {
     super(bll);
-    this.isMobileDevice = this.device.isMobile();
+    this.isMobileDevice = device.isMobile();
     this.createUserForm();
     this.createAccountDetailsForm();
     this.createDashboardConfigForm();
@@ -89,8 +105,18 @@ export class ProfilePage extends BasePage implements OnInit {
 
   ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.storage.user$.subscribe((user: any) => {
+      if (this.isDestroyed || !user || !this.userData) {
+        return;
+      }
+      this.userData = user;
+      const picture = user.picture;
+      if (picture) {
+        this.userData.picture = picture.startsWith('http') ? picture : this.baseUrl + picture;
+      }
+    }));
     this.bll.storage.getAccessRole().then((access: any) => {
-      const system = access.SYSTEM as string[];
+      const system = access?.SYSTEM as string[];
       if (system?.includes('accessTokenCreate')) {
         this.canCreateAccessToken = true;
       }
@@ -98,7 +124,7 @@ export class ProfilePage extends BasePage implements OnInit {
   }
 
   ionViewDidEnter(): void {
-    this.bll.storage.getLanguage().then(async (lang) => {
+    this.bll.storage.getLanguage().then((lang: any) => {
       if (lang) {
         this.userForm.controls['language'].setValue(lang.LanguageName);
       }
@@ -107,103 +133,29 @@ export class ProfilePage extends BasePage implements OnInit {
     this.initProfile();
   }
 
-  changeLanguage(lang: any): void {
-    this.userForm.controls['language'].setValue(lang.LanguageName);
-    this.i18n.changeLanguage(lang);
-  }
-
-  resetAccessToken(): void {
-    this.bll.resetAccessToken();
-  }
-
-  onFileChanged(event: any): void {
-    this.url = event.target.files[0];
-    var reader = new FileReader();
-    reader.readAsDataURL(event.target.files[0]);
-
-    let changeImg: boolean = true;
-    if (event.target.files[0].size > 500000) {
-      changeImg = false
-      this.bll.toast.presentToast('Profile.messages.image-size', 2000, 'warn');
-    }
-    reader.onload = (_event) => {
-      if (changeImg) {
-        this.picture = reader.result;
-      }
-    }
-  }
-
-  async pickImage() {
-    const image = await Camera.getPhoto({
-      quality: 90,
-      allowEditing: false,
-      resultType: CameraResultType.DataUrl,
-      source: CameraSource.Photos
-    });
-
-    let base64Image = image.dataUrl;
-    let sizeInBytes = base64Image.length * (3 / 4);
-    let sizeInKB = sizeInBytes / 1024;
-
-    if (sizeInKB > 500) {
-      // Show error message
-      this.bll.toast.presentToast('Profile.messages.image-size', 2000, 'warn');
-    } else {
-      // Continue processing the image
-      this.picture = base64Image;
-      this.userData.picture = this.picture;
-    }
-  }
-
-  async selectImage() {
-    const actionSheet = await this.as.create({
-      header: 'Select Image source',
-      buttons: [{
-        text: 'Load from Library',
-        handler: async () => {
-          await this.pickImage();
-        }
-      },
-      {
-        text: 'Cancel',
-        role: 'cancel'
-      }
-      ]
-    });
-    await actionSheet.present();
-  }
-
-  refreshProfile(): void {
-    this.setProfileDetails();
-    this.initProfile();
-  }
-
-  private initProfile(): void {
-    this.bll.getUserProfile();
-  }
-
   private createUserForm(): void {
     this.userForm = this.formBuilder.group({
       userName: ['', [Validators.required]],
-      firstName: ['', [Validators.required]],
-      lastName: ['', [Validators.required]],
+      firstName: ['', [Validators.required, Validators.maxLength(45)]],
+      lastName: ['', [Validators.required, Validators.maxLength(45)]],
       email: ['', [Validators.required, Validators.email]],
-      location: ['', [Validators.required]],
-      building: ['', [Validators.required]],
-      floor: ['', [Validators.required]],
-      language: ['', [Validators.required]],
       role: ['', [Validators.required]],
-      companyName: ['', [Validators.required]],
-      department: ['', [Validators.required]],
+      location: [''],
+      building: [''],
+      floor: [''],
+      language: [''],
+      companyName: [''],
+      department: [''],
       unitOfTempInF: ['1', [Validators.required]]
     });
+    this.userForm.disable();
   }
 
   private createAccountDetailsForm(): void {
     this.accountForm = this.formBuilder.group({
-      bookingRestrictionName: ['', [Validators.required]],
+      bookingRestrictionName: [''],
       lastLogin: ['', [Validators.required]],
-      apiAccessToken: ['', [Validators.required]],
+      apiAccessToken: [''],
       auto_accept: []
     });
   }
@@ -222,25 +174,124 @@ export class ProfilePage extends BasePage implements OnInit {
     });
   }
 
+  changeLanguage(lang: any): void {
+    this.userForm.controls['language'].setValue(lang.LanguageName);
+    this.i18n.changeLanguage(lang);
+  }
+
+  resetAccessToken(): void {
+    this.bll.resetAccessToken();
+  }
+
+  deletePicture(): void {
+    this.file = null;
+    this.picture = null;
+    this.userData.picture = null;
+    this.userForm.markAsDirty();
+  }
+
+  // Clear the file input field to make sure the change event fire.
+  private clearFileInput(): void {
+    if (this.fileInput?.nativeElement) {
+      this.fileInput.nativeElement.value = '';
+    }
+  }
+
+  onFileSelect(event: any): void {
+    const file: File = event.target.files[0];
+    if (!file) {
+      return;
+    }
+    if (!this.acceptTypes.includes(file.type)) {
+      this.bll.toast.presentToast('Profile.messages.image-type', 2000, 'warn');
+    } else if (file.size > 500000) {
+      this.bll.toast.presentToast('Profile.messages.image-size', 2000, 'warn');
+    } else {
+      this.file = file;
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        const image = reader.result as string;
+        this.picture = image;
+        this.userData.picture = image;
+        this.userForm.markAsDirty();
+      }
+    }
+    this.clearFileInput();
+  }
+
+  private async pickImage(): Promise<void> {
+    const deviceInfo = await Device.getInfo();
+    const photosNotAllowed = deviceInfo.operatingSystem == 'android' && +deviceInfo.osVersion > 12;
+    const image = await Camera.getPhoto({
+      quality: 90,
+      allowEditing: true,
+      resultType: CameraResultType.DataUrl,
+      source: photosNotAllowed ? undefined : CameraSource.Photos
+    });
+
+    const base64Image = image.dataUrl;
+    const type = base64Image.split(';')[0].split(':')[1];
+    const sizeInBytes = base64Image.length * (3 / 4);
+    const sizeInKB = sizeInBytes / 1024;
+
+    if (!this.acceptTypes.includes(type)) {
+      this.bll.toast.presentToast('Profile.messages.image-type', 2000, 'warn');
+    } else if (sizeInKB > 500) {
+      this.bll.toast.presentToast('Profile.messages.image-size', 2000, 'warn');
+    } else {
+      this.picture = base64Image;
+      this.userData.picture = base64Image;
+      this.userForm.markAsDirty();
+    }
+  }
+
+  async selectImage(): Promise<void> {
+    const sheet = await this.actionSheet.create({
+      header: 'Select Image Source',
+      buttons: [
+        {
+          text: 'Load from library',
+          handler: async () => {
+            await this.pickImage();
+          }
+        },
+        {
+          text: 'Cancel',
+          role: 'cancel'
+        }
+      ]
+    });
+    await sheet.present();
+  }
+
+  refreshProfile(): void {
+    this.setProfileDetails();
+    this.initProfile();
+  }
+
+  private initProfile(): void {
+    this.bll.getUserProfile();
+  }
+
   private setProfileDetails(): void {
     this.accountForm.disable()
     if (!this.isMobileDevice) {
       this.accountForm.get('auto_accept').enable();
     }
-    const userSub = this.bll.user$.subscribe((user: User) => {
+    this.addSubscription(this.bll.user$.subscribe((user: User) => {
       this.userData = user;
 
       if (!user) {
         return;
       }
 
-      if (!user.picture?.includes('avuity.com')) {
-        this.userData.picture = this.baseUrl + user.picture;
+      const picture = user.picture;
+      if (picture) {
+        this.userData.picture = picture.startsWith('http') ? picture : this.baseUrl + picture;
       }
 
-      this.userForm.disable();
-
-      if (this.userData.utype == 'internal') {
+      if (this.isInternal) {
         this.userForm.get('firstName').enable();
         this.userForm.get('lastName').enable();
         this.userForm.get('unitOfTempInF').enable();
@@ -269,59 +320,42 @@ export class ProfilePage extends BasePage implements OnInit {
       }
 
       this.autoAccept = user.optIn;
-      this.selected = this.autoAccept;
-    });
-    this.addSubscription(userSub, 'userSub');
+      this.autoAcceptSelected = user.optIn;
+    }), 'userSub');
 
     if (this.isMobileDevice) {
-      const locationSub = this.bll.locationDetails$.subscribe((location: LocationDetails) => {
-        this.locationDetails = location;
-        if (location) {
-          this.userForm.get('location').setValue(location.location.locationName);
-          this.userForm.get('building').setValue(location.building.buildingName);
-          this.userForm.get('floor').setValue(location.floor.floorName);
+      this.addSubscription(this.bll.floorDetails$.subscribe((data: FloorDetails) => {
+        if (data) {
+          this.userForm.get('location').setValue(data.location.locationName);
+          this.userForm.get('building').setValue(data.building.buildingName);
+          this.userForm.get('floor').setValue(data.floor.floorName);
         }
-      });
-      this.addSubscription(locationSub, 'locationSub');
+      }), 'locationSub');
     }
   }
 
   onAutoAcceptChange(e: any): void {
-    this.selected = e.detail.value;
-  }
-
-  private base64ToBlob(base64String: string): Blob {
-    const byteString = atob(base64String.split(',')[1]);
-    const mimeString = base64String.split(',')[0].split(':')[1].split(';')[0];
-    const arrayBuffer = new ArrayBuffer(byteString.length);
-    const uint8Array = new Uint8Array(arrayBuffer);
-
-    for (let i = 0; i < byteString.length; i++) {
-      uint8Array[i] = byteString.charCodeAt(i);
-    }
-
-    return new Blob([uint8Array], { type: mimeString });
+    this.autoAcceptSelected = e.detail.value;
+    this.accountForm.markAsDirty();
   }
 
   updateProfileDetails(): void {
     if (this.isMobileDevice) {
-      let picture: any;
-      if (this.userData.picture.includes('avuity.com')) {
-        picture = this.userData.picture.replace('avuity.com', '');
-      } else {
-        picture = this.base64ToBlob(this.userData.picture);
-      }
-      this.updateUserProfile(picture);
+      const blob = base64ToBlob(this.picture);
+      this.updateUserProfile(blob);
     } else {
-      if (this.url != '') {
-        this.updateUserProfile(this.url);
-      }
+      this.updateUserProfile();
     }
   }
 
   updateAccountDetails(): void {
-    this.autoAccept = this.selected;
-    this.updateUserProfile(this.url);
+    this.autoAccept = this.autoAcceptSelected;
+    this.updateUserProfile(this.file, () => {
+      const form = this.accountForm;
+      if (form?.dirty) {
+        form.markAsPristine();
+      }
+    });
   }
 
   resetPassword(): void {
@@ -346,7 +380,7 @@ export class ProfilePage extends BasePage implements OnInit {
             sessionStorage.clear();
             await this.session.close();
             const isIntune = localStorage.getItem('isIntune');
-            if (this.userData?.utype == 'office365' && isIntune == 'true') {
+            if (this.userType == 'office365' && isIntune == 'true') {
               const { IntuneMAM } = await import('@ionic-enterprise/intune'); // To avoid import on web
               const enrolled = await IntuneMAM.enrolledAccount()
               console.log('Enrolled Account   ', enrolled);
@@ -407,13 +441,18 @@ export class ProfilePage extends BasePage implements OnInit {
   }
 
   saveDashboardConfig(): void {
-    this.updateUserProfile(this.url);
+    this.updateUserProfile(this.file, () => {
+      const form = this.dashboardConfigForm;
+      if (form?.dirty) {
+        form.markAsPristine();
+      }
+    });
   }
 
-  private updateUserProfile(imgPath: string): void {
+  private updateUserProfile(image: Blob | string = this.file, onComplete?: () => void): void {
     const form = this.dashboardConfigForm;
     const useCustomDashboard = form && form.get('useCustomDashboard')?.value;
-    this.bll.updateUserProfile(this.userForm, this.autoAccept, imgPath, useCustomDashboard);
+    this.bll.updateUserProfile(this.userForm, this.autoAccept, image, useCustomDashboard, onComplete);
   }
 
   viewAccessTokens(): void {
@@ -427,4 +466,18 @@ export class ProfilePage extends BasePage implements OnInit {
     });
   }
 
+}
+
+function base64ToBlob(base64String: string): Blob | string {
+  if (!base64String) {
+    return base64String;
+  }
+  const byteString = atob(base64String.split(',')[1]);
+  const mimeString = base64String.split(',')[0].split(':')[1].split(';')[0];
+  const arrayBuffer = new ArrayBuffer(byteString.length);
+  const uint8Array = new Uint8Array(arrayBuffer);
+  for (let i = 0; i < byteString.length; i++) {
+    uint8Array[i] = byteString.charCodeAt(i);
+  }
+  return new Blob([uint8Array], { type: mimeString });
 }

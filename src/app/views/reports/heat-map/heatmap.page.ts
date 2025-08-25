@@ -19,8 +19,6 @@ import { HeatMapBll, TIME_USED } from './heatmap.bll';
 })
 export class HeatMapPage extends BaseReport implements OnInit {
 
-  loading: HTMLIonLoadingElement;
-
   tooltipHeatmap: number; // 0/1
 
   selectedIcon: string = 'clock';
@@ -44,6 +42,8 @@ export class HeatMapPage extends BaseReport implements OnInit {
   private isDownloadingPdf: boolean;
 
   isDownloadingPng: boolean;
+
+  private loadingEl: HTMLIonLoadingElement;
 
   private isLoading: boolean;
 
@@ -355,18 +355,18 @@ export class HeatMapPage extends BaseReport implements OnInit {
   }
 
   private async presentLoading(): Promise<void> {
-    this.loading = await this.loader.create({
+    this.loadingEl = await this.loader.create({
       message: 'Downloading...',
       spinner: 'crescent',
       translucent: true,
       cssClass: 'custom-loading'
     });
-    await this.loading.present();
+    await this.loadingEl.present();
   }
 
   private async dismissLoading(): Promise<void> {
-    if (this.loading) {
-      await this.loading.dismiss();
+    if (this.loadingEl) {
+      await this.loadingEl.dismiss();
     } else {
       this.loader.dismiss();
     }

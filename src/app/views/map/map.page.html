@@ -63,8 +63,7 @@
         </div>
       </div>
 
-      <div *ngIf="showEmergencyPersonnel" class="fixed flex flex-col z-50 ep-menu"  [class.ep-menu-mbl]="isMobileDevice"
-        [class.!mt-28]="isIOS">
+      <div *ngIf="showEmergencyPersonnel" class="fixed flex flex-col z-50 ep-menu" [class.ep-menu-mbl]="isMobileDevice">
 
         <ng-container *ngIf="isMobileDevice">
           <button class="!flex !items-center !justify-center" [disabled]="isOperationRunning" matMiniFab color="primary"
@@ -108,20 +107,27 @@
           <button [disabled]="isLoading" matTooltip="Refresh Map" (click)="refreshMap()"
             class="relative w-11 h-11 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl hover:drop-shadow-2xl duration-300"
             [ngClass]="!bll.isCountdownRunning ? 'bg-red-500' : 'bg-primary'">
-            <ion-icon class="text-[22px]" src="./../../../assets/icon/svg/refresh-outline.svg"></ion-icon>
+            <!-- <ion-icon class="text-[22px]" src="./../../../assets/icon/svg/refresh-outline.svg"></ion-icon> -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="22px" height="22px" viewBox="0 -960 960 960" fill="#fff">
+              <path
+                d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z" />
+            </svg>
           </button>
 
           <button [disabled]="isLoading" matTooltip="General Admission" *ngIf="isGeneralAdmission"
             (click)="openGeneralAdmissionModal()"
             class="relative bg-primary w-11 h-11 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl hover:drop-shadow-2xl duration-300">
-
-            <ion-icon src="./../../../assets/icon/svg/reader-outline.svg" class="text-[22px]"></ion-icon>
+            <!-- <ion-icon class="text-[22px]" src="./../../../assets/icon/svg/reader-outline.svg"></ion-icon> -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="22px" height="22px" viewBox="0 -960 960 960" fill="#fff">
+              <path
+                d="M280-280h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Zm-80 480q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z" />
+            </svg>
           </button>
         </div>
         <div *ngIf="!isLoading" (click)="popupMapDetails()"
           class="{{isMobileDevice ? 'bg-transparent z-1 w-full' : 'bg-transparent z-1 fixed w-2/5 left-2 bottom-1'}}">
 
-          <ion-card class="h-fit items-center p-2">
+          <ion-card class="h-fit items-center p-2 !cursor-pointer min-w-[260px]">
             <div class="font-semibold flex w-full justify-between items-center text-sm p-0">
               <ng-container *ngIf="bll.floorName; else skeleton1">
                 {{bll.floorName}}
@@ -129,7 +135,12 @@
               <ng-template #skeleton1>
                 <ion-skeleton-text [animated]="isLoading" class="w-[120px]"></ion-skeleton-text>
               </ng-template>
-              <ion-icon src="./../../../assets/icon/svg/create-outline.svg" color="primary" class="h-5 w-5"></ion-icon>
+              <!-- <ion-icon src="./../../../assets/icon/svg/create-outline.svg" color="primary" class="h-5 w-5"></ion-icon> -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="22px" height="22px" viewBox="0 -960 960 960"
+                fill="var(--primary)">
+                <path
+                  d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h357l-80 80H200v560h560v-278l80-80v358q0 33-23.5 56.5T760-120H200Zm280-360ZM360-360v-170l367-367q12-12 27-18t30-6q16 0 30.5 6t26.5 18l56 57q11 12 17 26.5t6 29.5q0 15-5.5 29.5T897-728L530-360H360Zm481-424-56-56 56 56ZM440-440h56l232-232-28-28-29-28-231 231v57Zm260-260-29-28 29 28 28 28-28-28Z" />
+              </svg>
             </div>
             <div class="text-sm mb-1">
               <ng-container *ngIf="bll.locationName; else skeleton2">
@@ -152,13 +163,21 @@
           class="{{isGeneralAdmission ? 'fixed z-90 bottom-[7rem] right-8 w-16 h-16 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl hover:drop-shadow-2xl duration-300': 
       'fixed z-90 bottom-[1rem] right-8 w-16 h-16 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl hover:drop-shadow-2xl duration-300'}}"
           [ngClass]="!bll.isCountdownRunning ? 'bg-red-500' : 'bg-primary'">
-          <ion-icon class="text-[37px]" src="./../../../assets/icon/svg/refresh-outline.svg"></ion-icon>
+          <!-- <ion-icon class="text-[37px]" src="./../../../assets/icon/svg/refresh-outline.svg"></ion-icon> -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="37px" height="37px" viewBox="0 -960 960 960" fill="#fff">
+            <path
+              d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z" />
+          </svg>
         </button>
 
         <button [disabled]="isLoading" matTooltip="General Admission" *ngIf="isGeneralAdmission"
           (click)="openGeneralAdmissionModal()"
           class="fixed z-90 bottom-10 right-8 bg-primary w-16 h-16 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl hover:drop-shadow-2xl duration-300">
-          <ion-icon src="./../../../assets/icon/svg/reader-outline.svg" class="text-[38px]"></ion-icon>
+          <!-- <ion-icon src="./../../../assets/icon/svg/reader-outline.svg" class="text-[38px]"></ion-icon> -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="37px" height="37px" viewBox="0 -960 960 960" fill="#fff">
+            <path
+              d="M280-280h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Zm-80 480q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z" />
+          </svg>
         </button>
       </div>
     </ng-template>

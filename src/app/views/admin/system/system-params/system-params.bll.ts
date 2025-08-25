@@ -17,7 +17,7 @@ export class SystemParamsBll extends BaseBll {
   private groupsSubject = new Subject<boolean>();
   public groups$ = this.groupsSubject.asObservable();
 
-  private paramsSubject = new Subject<boolean>();
+  private paramsSubject = new Subject<void>();
   public params$ = this.paramsSubject.asObservable();
 
   constructor(injector: Injector) {
@@ -26,7 +26,7 @@ export class SystemParamsBll extends BaseBll {
 
   loadSystemParams(): void {
     this.loadingSubject.next(true);
-    const url: string = 'system-parameter';
+    const url: string = 'get-system-parameter';
     this.addSubscription(this.api
       .get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
@@ -47,7 +47,7 @@ export class SystemParamsBll extends BaseBll {
               isUserEditable: toBoolean(x.isUserEditable)
             };
           });
-          this.paramsSubject.next(true);
+          this.paramsSubject.next();
         },
         error: this.errorFn
       }), 'loadSystemParamsSub');

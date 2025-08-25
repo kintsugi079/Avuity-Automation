@@ -92,7 +92,7 @@
     <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.areas.length>0">
       <p class="text-gray-800 font-medium text-sm py-1">Filter Results By</p>
       <div style="width: 42rem;">
-        <ion-segment [(ngModel)]="bll.filterOptions.filterBy" (ionChange)="bll.filterSensor()" mode="ios">
+        <ion-segment [(ngModel)]="bll.filterOptions.filterBy" (ionChange)="bll.filterSensor()">
           <ion-segment-button value="All">
             <ion-label>All ({{bll.areaCount.all}})</ion-label>
           </ion-segment-button>

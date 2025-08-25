@@ -18,13 +18,13 @@
       </ng-template>
     </div>
   </div>
-  <button *ngIf="!readonly" [disabled]="!hasData" matButton="outlined" color="warn" class="delete-btn" (click)="clear()">
+  <button *ngIf="!readonly" [disabled]="!hasData" matButton="outlined" color="warn" class="delete-btn"
+    (click)="clear()">
     Clear
   </button>
 </div>
 
-<input #fileInput title="" class="gone file-input" type="file" [multiple]="false" [accept]="accept"
-  (change)="selectFiles($event)">
+<input #fileInput title="" class="gone" type="file" [multiple]="false" [accept]="accept" (change)="selectFiles($event)">
 
 <ng-container *ngIf="!readonly">
   <mat-hint *ngIf="maxSize; else dimensionHint" class="py-1">

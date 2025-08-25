@@ -33,10 +33,10 @@ export interface User {
     disableSessionLogout: number;
 }
 
-export interface LocationDetails {
+export interface FloorDetails {
+    location: Location;
     building: Building;
     floor: Floor;
-    location: Location;
 }
 
 export interface Building {

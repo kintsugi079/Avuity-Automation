@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ViewChildren } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -17,7 +17,6 @@ import { UserData } from './wayfinder.model';
 })
 export class WayfinderPage extends BasePage implements OnInit {
 
-  @ViewChildren('popover') popover;
   selectedTab: string = 'configure-routes';
   displayedColumns = ['#', 'map', 'logo-image', 'bg-color', 'btn-color', 'font-color', 'search-field', 'reservable', 'capacity', 'amenities', 'area-types', 'actions'];
   dataSource: MatTableDataSource<UserData>;
@@ -44,11 +43,6 @@ export class WayfinderPage extends BasePage implements OnInit {
     this.isLoading$ = this.bll.isLoading$
     this.bll.getAssets();
   }
-
-  // ngAfterViewInit() {
-  //   this.dataSource.paginator = this.paginator;
-  //   this.dataSource.sort = this.sort;
-  // }
 
   applyFilter(filterValue: string) {
     filterValue = filterValue.trim(); // Remove whitespace

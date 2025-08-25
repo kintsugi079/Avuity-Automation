@@ -49,6 +49,10 @@ export class WorkstationUsageBll extends BaseReportBll {
 
   wksByNeighborhoods: any[];
 
+  dpType1: string = 'count'; // day peak value type for floors table
+
+  dpType2: string = 'count'; // day peak value type for neighborhoods table
+
   selectedIndex: number;
 
   showMap: boolean;
@@ -181,7 +185,6 @@ export class WorkstationUsageBll extends BaseReportBll {
       this.floorOptions = floors.map(x => {
         return { name: x.floorName, value: x.floorId };
       });
-      
       // Load neighborhoods when building is selected
       this.loadNeighborhoods();
     }
@@ -433,88 +436,89 @@ export class WorkstationUsageBll extends BaseReportBll {
   loadSensorAssets(): void {
     this.loadingSubject.next(true);
     const url: string = 'assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0';
-    this.addSubscription(this.api.get(url)
-      .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
-      .subscribe({
-        next: (res: any) => {
-          if (this.isDestroyed) {
-            return;
-          }
-          const assets = { locations: [], buildings: [], floors: [] };
-          assets.locations = res.data.map((x: any) => {
-            return {
-              locationId: x.locationId,
-              locationName: x.locationName
-            };
-          });
-          assets.buildings = res.data.map((x: any) => {
-            return {
-              locationId: x.locationId,
-              buildingId: x.buildingId,
-              buildingName: x.buildingName
-            };
-          });
-          assets.floors = res.data.map((x: any) => {
-            return {
-              buildingId: x.buildingId,
-              buildingName: x.buildingName,
-              floorId: x.floorId,
-              floorName: x.floorName
-            };
-          });
-
-          // Filter assets to get unique obj
-          assets.locations = assets.locations.filter((thing, index) => {
-            const _thing = JSON.stringify(thing);
-            return (
-              index ===
-              assets.locations.findIndex(x => {
-                return JSON.stringify(x) === _thing;
-              })
-            );
-          });
-
-          assets.buildings = assets.buildings.filter((thing, index) => {
-            const _thing = JSON.stringify(thing);
-            return (
-              index ===
-              assets.buildings.findIndex(x => {
-                return JSON.stringify(x) === _thing;
-              })
-            );
-          });
-
-          assets.floors = assets.floors.filter((thing, index) => {
-            const _thing = JSON.stringify(thing);
-            return (
-              index ===
-              assets.floors.findIndex(x => {
-                return JSON.stringify(x) === _thing;
-              })
-            );
-          });
-
-          this.allBuildings = assets.buildings;
-          this.allFloors = assets.floors;
-
-          this.allFloorOptions = this.allFloors.map(x => {
-            return { name: x.floorName, value: x.floorId };
-          });
-
-          if (this.location) {
-            assets.buildings = assets.buildings.filter(x => {
-              return x.locationId == this.location;
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
+        .subscribe({
+          next: (res: any) => {
+            if (this.isDestroyed) {
+              return;
+            }
+            const assets = { locations: [], buildings: [], floors: [] };
+            assets.locations = res.data.map((x: any) => {
+              return {
+                locationId: x.locationId,
+                locationName: x.locationName
+              };
             });
-          }
+            assets.buildings = res.data.map((x: any) => {
+              return {
+                locationId: x.locationId,
+                buildingId: x.buildingId,
+                buildingName: x.buildingName
+              };
+            });
+            assets.floors = res.data.map((x: any) => {
+              return {
+                buildingId: x.buildingId,
+                buildingName: x.buildingName,
+                floorId: x.floorId,
+                floorName: x.floorName
+              };
+            });
 
-          this.assets = assets;
+            // Filter assets to get unique obj
+            assets.locations = assets.locations.filter((thing, index) => {
+              const _thing = JSON.stringify(thing);
+              return (
+                index ===
+                assets.locations.findIndex(x => {
+                  return JSON.stringify(x) === _thing;
+                })
+              );
+            });
 
-          if (this.assets.floors) {
-            this.restoreLocation();
-          }
-        },
-        error: this.errorFn
-      }), 'assetsSub');
+            assets.buildings = assets.buildings.filter((thing, index) => {
+              const _thing = JSON.stringify(thing);
+              return (
+                index ===
+                assets.buildings.findIndex(x => {
+                  return JSON.stringify(x) === _thing;
+                })
+              );
+            });
+
+            assets.floors = assets.floors.filter((thing, index) => {
+              const _thing = JSON.stringify(thing);
+              return (
+                index ===
+                assets.floors.findIndex(x => {
+                  return JSON.stringify(x) === _thing;
+                })
+              );
+            });
+
+            this.allBuildings = assets.buildings;
+            this.allFloors = assets.floors;
+
+            this.allFloorOptions = this.allFloors.map(x => {
+              return { name: x.floorName, value: x.floorId };
+            });
+
+            if (this.location) {
+              assets.buildings = assets.buildings.filter(x => {
+                return x.locationId == this.location;
+              });
+            }
+
+            this.assets = assets;
+
+            if (this.assets.floors) {
+              this.restoreLocation();
+            }
+          },
+          error: this.errorFn
+        }), 'assetsSub');
   }
 
   private restoreLocation(): void {
@@ -536,25 +540,26 @@ export class WorkstationUsageBll extends BaseReportBll {
       return;
     }
     this.loadingSubject.next(true);
-    this.api.get(`assets/neighborhoods?BuildingId=${this.building}`)
-      .pipe(
-        take(1),
-        finalize(() => this.loadingSubject.next(false))
-      )
-      .subscribe((res) => {
-        if (this.isDestroyed) {
-          return;
-        }
-        this.allNeighborhoods = res?.items || [];
-        this.neighborhoods = [];
-      });
+    const url: string = `assets/neighborhoods?BuildingId=${this.building}`;
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(
+          take(1),
+          finalize(() => this.loadingSubject.next(false))
+        )
+        .subscribe((res: any) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          this.allNeighborhoods = res?.items || [];
+          this.neighborhoods = [];
+        }), 'neighborhoodsSub');
   }
 
   onSearch(): void {
     if (!this.canSearch) {
       return;
     }
-
     this.responseLoadingSubject.next(true);
     this.total = {};
     this.showMap = false;
@@ -563,12 +568,12 @@ export class WorkstationUsageBll extends BaseReportBll {
     this.loadReportData();
   }
 
-  private getMapProcesses(floors = undefined): Observable<any>[] {
-    let batch: Observable<any>[] = [], selectedFloors = [];
+  private getMapProcesses(floors?: string[]): Observable<any>[] {
+    const batch: Observable<any>[] = [];
+    let selectedFloors: any[];
     if (this.isNeiborhoodSelected) {
-      // If searching by neighborhoods, get all floors for the building
-      selectedFloors = floors || this.allFloors.filter((x: any) => x.buildingId == this.building).map(f => parseInt(f.floorId));
-      console.dir(selectedFloors)
+      // If searching by neighborhoods, get all floors for the selected building
+      selectedFloors = floors || (this.assets.floors || []).map((x: any) => x.floorId);
     } else {
       selectedFloors = this.selectedFloors;
     }
@@ -576,7 +581,6 @@ export class WorkstationUsageBll extends BaseReportBll {
       const url = `map/sensor-data?floorId=${floor}`;
       batch.push(this.api.get(url));
     });
-    //let floors = this.params.floors.filter(floor => selectedFloors.includes(floor.floorId.toString()));
     this.copyParams(selectedFloors);
     this.storeParams();
     return batch;
@@ -600,7 +604,7 @@ export class WorkstationUsageBll extends BaseReportBll {
     this.layersData.length = 0;
   }
 
-  private copyParams(selectedFloors = undefined): void {
+  private copyParams(selectedFloors?: any[]): void {
     const params: any = {};
     params.isNeiborhoodSelected = this.isNeiborhoodSelected;
     params.startDate = this.moment(this.dateRange.from).format('YYYY-MM-DD');
@@ -609,7 +613,7 @@ export class WorkstationUsageBll extends BaseReportBll {
     params.building = this.building;
     params.buildings = this.findBuildings();
     params.floors = selectedFloors || this.selectedFloors;
-    params.plans = params.floors.map(x => this.getPlan(x));
+    params.plans = params.floors.map((x: any) => this.getPlan(x));
     params.neighborhoods = this.neighborhoods;
     this.params = params;
     Object.freeze(params);
@@ -650,31 +654,25 @@ export class WorkstationUsageBll extends BaseReportBll {
 
   private loadMapsData(batch: Observable<any>[]): void {
     this.responseLoadingSubject.next(true);
-    this.addSubscription(forkJoin(batch)
-      .pipe(
-        take(1),
-        catchError((error: any) => {
-          this.responseLoadingSubject.next(false);
-          return throwError(() => error);
-        }))
-      .subscribe({
-        next: (arr: any[]) => {
-          if (this.isDestroyed) {
-            return;
-          }
-          for (let i = 0; i < arr.length; i++) {
-            this.drawMap(arr[i], i);
-          }
-
-          this.showMap = true;
-          this.drawTable();
-          this.onHighlight();
-          this.onLabel();
-          this.redrawOriginalLayers();
-         
-        },
-        error: this.errorFn
-      }), 'mapDataSub');
+    this.addSubscription(
+      forkJoin(batch)
+        .pipe(take(1), finalize(() => this.responseLoadingSubject.next(false)))
+        .subscribe({
+          next: (arr: any[]) => {
+            if (this.isDestroyed) {
+              return;
+            }
+            for (let i = 0; i < arr.length; i++) {
+              this.drawMap(arr[i], i);
+            }
+            this.showMap = true;
+            this.drawTable();
+            this.onHighlight();
+            this.onLabel();
+            this.redrawOriginalLayers();
+          },
+          error: this.errorFn
+        }), 'mapDataSub');
   }
 
   private drawMap(res: any, index: number): void {
@@ -765,7 +763,7 @@ export class WorkstationUsageBll extends BaseReportBll {
     url = `${url}&wds=${params.weekdays}`;
     if (params.isNeiborhoodSelected) {
       url = `${url}&nbhs=${params.neighborhoods}`;
-    }else{
+    } else {
       url = `${url}&fls=${params.floors}`;
     }
     return url;
@@ -777,16 +775,30 @@ export class WorkstationUsageBll extends BaseReportBll {
     const url = this.getReportUrl();
     this.addSubscription(this.api
       .get(url)
-      .pipe(take(1), finalize(() => this.responseLoadingSubject.next(false)))
+      .pipe(
+        take(1),
+        catchError((error: any) => {
+          this.responseLoadingSubject.next(false);
+          return throwError(() => error);
+        })
+      )
       .subscribe({
         next: (res: any) => {
           if (this.isDestroyed) {
             return;
           }
-          const items = res?.items || [];
+          const items = res?.items || {};
+          const floors = Object.keys(items);
+          if (!floors?.length) {
+            this.responseLoadingSubject.next(false);
+            if (res.message) {
+              this.toast.showSnackbar({ message: res.message, panelClass: 'info' });
+            }
+            return;
+          }
           this.mapItems = items;
           Object.freeze(items);
-          let batch = this.getMapProcesses(Object.keys(this.mapItems));
+          const batch = this.getMapProcesses(floors);
           this.loadMapsData(batch);
         },
         error: this.errorFn
@@ -884,64 +896,68 @@ export class WorkstationUsageBll extends BaseReportBll {
     let url: string = 'report-heat-map/get-workstation-usage';
     url = `${url}?startDate=${params.startDate}&endDate=${params.endDate}`;
     url = `${url}&wds=${params.weekdays}&BuildingId=${building}`;
-    this.addSubscription(this.api.get(url)
-      .pipe(take(1), finalize(() => this.wksuSubject.next(false)))
-      .subscribe({
-        next: (res: any) => {
-          if (this.isDestroyed) {
-            return;
-          }
-          this.wksByFloors = (res.items.floors || []).map((x: any) => {
-            const avgWrkstnsUsedPerDay = parseInt(x.avgWrkstnsUsedPerDay);
-            const usage = (x.avgWrkstnsUsedPerDay / x.ttlWrkstns) * 100;
-            return {
-              floorId: x.FloorId,
-              floor: x.floorName,
-              ttlWrkstns: x.ttlWrkstns,
-              avgWrkstnsUsedPerDay: avgWrkstnsUsedPerDay,
-              usage: Math.round(usage) + '%',
-              notUsed: x.ttlWrkstns - avgWrkstnsUsedPerDay,
-              singleDayPeak: x.singleDayPeak,
-              peakDate: x.peakDate
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(take(1), finalize(() => this.wksuSubject.next(false)))
+        .subscribe({
+          next: (res: any) => {
+            if (this.isDestroyed) {
+              return;
             }
-          });
-          this.wksByNeighborhoods = (res.items.neighborhoods || []).map((x: any) => {
-            const avgWrkstnsUsedPerDay = parseInt(x.avgWrkstnsUsedPerDay);
-            const usage = (x.avgWrkstnsUsedPerDay / x.ttlWrkstns) * 100;
-            return {
-              neighborhoodId: x.NeighborhoodId,
-              neighborhood: x.neighborhoodName,
-              ttlWrkstns: x.ttlWrkstns,
-              avgWrkstnsUsedPerDay: avgWrkstnsUsedPerDay,
-              usage: Math.round(usage) + '%',
-              notUsed: x.ttlWrkstns - avgWrkstnsUsedPerDay,
-              singleDayPeak: x.singleDayPeak,
-              peakDate: x.peakDate
-            }
-          });
-        },
-        error: this.errorFn
-      }), 'workStationUsageSub');
+            this.wksByFloors = (res.items.floors || []).map((x: any) => {
+              const avgWrkstnsUsedPerDay = parseInt(x.avgWrkstnsUsedPerDay);
+              const usage = (x.avgWrkstnsUsedPerDay / x.ttlWrkstns) * 100;
+              return {
+                floorId: x.FloorId,
+                floor: x.floorName,
+                ttlWrkstns: x.ttlWrkstns,
+                avgWrkstnsUsedPerDay: avgWrkstnsUsedPerDay,
+                usage: Math.round(usage) + '%',
+                notUsed: x.ttlWrkstns - avgWrkstnsUsedPerDay,
+                singleDayPeak: x.singleDayPeak,
+                singleDayPeakInPercent: Math.round((x.singleDayPeak / x.ttlWrkstns) * 100) + '%',
+                peakDate: x.peakDate
+              }
+            });
+            this.wksByNeighborhoods = (res.items.neighborhoods || []).map((x: any) => {
+              const avgWrkstnsUsedPerDay = parseInt(x.avgWrkstnsUsedPerDay);
+              const usage = (x.avgWrkstnsUsedPerDay / x.ttlWrkstns) * 100;
+              return {
+                neighborhoodId: x.NeighborhoodId,
+                neighborhood: x.neighborhoodName,
+                ttlWrkstns: x.ttlWrkstns,
+                avgWrkstnsUsedPerDay: avgWrkstnsUsedPerDay,
+                usage: Math.round(usage) + '%',
+                notUsed: x.ttlWrkstns - avgWrkstnsUsedPerDay,
+                singleDayPeak: x.singleDayPeak,
+                singleDayPeakInPercent: Math.round((x.singleDayPeak / x.ttlWrkstns) * 100) + '%',
+                peakDate: x.peakDate
+              }
+            });
+          },
+          error: this.errorFn
+        }), 'workStationUsageSub');
   }
 
   async getFloors(neighborhoodId: string): Promise<string[]> {
     this.loadingSubject.next(true);
     return new Promise(async (resolve, reject) => {
       const url = `assets/get-floors-by-neighborhood?NeighborhoodId=${neighborhoodId}`;
-      this.addSubscription(this.api.get(url)
-        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
-        .subscribe({
-          next: async (res) => {
-            if (this.isDestroyed) {
-              return;
+      this.addSubscription(
+        this.api.get(url)
+          .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
+          .subscribe({
+            next: async (res) => {
+              if (this.isDestroyed) {
+                return;
+              }
+              const ids = (res.items || []).map((x: any) => x.FloorId);
+              resolve(ids);
+            },
+            error: (error) => {
+              reject(error)
             }
-            const ids = (res.items || []).map((x: any) => x.FloorId);
-            resolve(ids);
-          },
-          error: (error) => {
-            reject(error)
-          }
-        }));
+          }));
     });
   }
 

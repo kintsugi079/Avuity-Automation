@@ -1,13 +1,12 @@
 import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
 import localeData from 'dayjs/plugin/localeData';
+import utc from 'dayjs/plugin/utc';
+import moment, { Duration, Moment } from 'moment-timezone';
+import { Base } from './base';
+
 // Extend dayjs with the plugins
 dayjs.extend(utc);
 dayjs.extend(localeData);
-import moment from 'moment-timezone';
-import { extendMoment } from 'moment-range';
-import { Duration, Moment } from 'moment-timezone';
-import { Base } from './base';
 
 export abstract class BaseMoment extends Base {
 

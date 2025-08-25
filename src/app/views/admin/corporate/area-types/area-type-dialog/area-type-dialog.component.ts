@@ -238,7 +238,7 @@ export class AreaTypeDialogComponent extends Base implements OnInit {
   }
 
   // Clear the file input field to make sure the change event fire.
-  clearFileInput(): void {
+  private clearFileInput(): void {
     if (this.fileInput?.nativeElement) {
       this.fileInput.nativeElement.value = '';
     }

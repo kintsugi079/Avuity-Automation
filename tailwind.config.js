@@ -9,12 +9,15 @@ module.exports = {
         'primary-background-light': 'var(--primary-background-light)',
         'navbar-background': 'var(--navbar-background)',
       },
-      padding: { 'safe-top': 'var(--ion-safe-area-top)', 'safe-bottom': 'var(--ion-safe-area-bottom)' }
-    },
+      padding: {
+        'safe-top': 'var(--ion-safe-area-top)',
+        'safe-bottom': 'var(--ion-safe-area-bottom)'
+      }
+    }
   },
   plugins: [
     require('@tailwindcss/aspect-ratio'),
     require('@tailwindcss/forms'),
-    require('@tailwindcss/typography'),
-  ],
+    require('@tailwindcss/typography')
+  ]
 }

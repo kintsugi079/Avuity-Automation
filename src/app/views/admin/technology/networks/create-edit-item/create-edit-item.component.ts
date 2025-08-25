@@ -48,7 +48,7 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
     this.buildings = this.buildings.sort((a, b) => a.name.localeCompare(b.name));
   }
 
-  createForm() {
+  private createForm(): void {
     this.form = this.formBuilder.group({
       NetworkId: [''],
       BuildingId: [''],

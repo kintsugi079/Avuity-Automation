@@ -146,7 +146,7 @@ export class CreateEditItemComponent extends BaseReport implements OnInit {
     this.timeValues = [...fullTimeValues];
   }
 
-  createForm() {
+  private createForm(): void {
     this.basicForm = this.formBuilder.group({
       ReportId: [''],
       reportName: ['', Validators.required],

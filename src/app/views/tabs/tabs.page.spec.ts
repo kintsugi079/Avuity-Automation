@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { TabsPage } from './tabs.page';
 
 describe('TabsPage', () => {
@@ -9,7 +8,7 @@ describe('TabsPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ TabsPage ],
+      declarations: [TabsPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

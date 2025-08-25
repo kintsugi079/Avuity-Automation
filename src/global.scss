@@ -81,7 +81,6 @@ body {
 }
 
 button {
-  line-height: 1 !important;
   --border-radius: 8px !important;
 }
 
@@ -496,15 +495,9 @@ mat-icon.mat-warn {
 }
 
 .mat-button-toggle-checked,
-.mat-flat-button.mat-primary,
 .mat-mdc-fab.mat-primary,
 .mat-mdc-mini-fab.mat-primary {
   color: white !important;
-}
-
-.mat-mdc-flat-button.mat-mdc-button-disabled {
-  opacity: 0.35 !important;
-  cursor: default !important;
 }
 
 .mat-mdc-checkbox-disabled .mat-mdc-checkbox-label {

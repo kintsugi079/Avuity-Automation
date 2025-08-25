@@ -398,11 +398,14 @@
           </ng-container>
 
           <ng-container matColumnDef="peak">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Single Day Peak </th>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text">
+              Single Day Peak
+              <ng-container *ngTemplateOutlet="dpSegment; context: {key: 'dpType1'}"></ng-container>
+            </th>
             <td mat-cell *matCellDef="let row" class="center-text">
               <span (delayedHover)="openContextMenu($event, row)"
                 class="cursor-pointer hover:text-primary hover:underline underline-offset-4">
-                {{row.singleDayPeak}}
+                {{bll.dpType1 == 'percent' ? row.singleDayPeakInPercent : row.singleDayPeak}}
               </span>
             </td>
           </ng-container>
@@ -470,11 +473,14 @@
           </ng-container>
 
           <ng-container matColumnDef="peak">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Single Day Peak </th>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text">
+              Single Day Peak
+              <ng-container *ngTemplateOutlet="dpSegment; context: {key: 'dpType2'}"></ng-container>
+            </th>
             <td mat-cell *matCellDef="let row" class="center-text">
               <span (delayedHover)="openContextMenu($event, row)"
                 class="cursor-pointer hover:text-primary hover:underline underline-offset-4">
-                {{row.singleDayPeak}}
+                {{bll.dpType2 == 'percent' ? row.singleDayPeakInPercent : row.singleDayPeak}}
               </span>
             </td>
           </ng-container>
@@ -501,6 +507,17 @@
     </div>
 
   </div>
+</ng-template>
+
+<ng-template #dpSegment let-key="key">
+  <ion-segment [(ngModel)]="bll[key]" class="custom-segment">
+    <ion-segment-button value="percent">
+      <ion-label>%</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="count">
+      <ion-label>Count</ion-label>
+    </ion-segment-button>
+  </ion-segment>
 </ng-template>
 
 <ng-template #pdfIcon>

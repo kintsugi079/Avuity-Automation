@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NavController } from '@ionic/angular';
+import { Router } from '@angular/router';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 
@@ -11,32 +11,20 @@ import { StorageService } from '../../../services/storage/storage.service';
 })
 export class AuthBridgePage implements OnInit {
 
-  private isMobileDevice: boolean;
-
   constructor(
-    private nav: NavController,
+    private router: Router,
     private device: DeviceService,
     private storage: StorageService
   ) {
-    this.isMobileDevice = this.device.isMobile();
+    // noop
   }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+    const isMobileDevice = this.device.isMobile();
     this.storage.getUser().then((user: any) => {
-      if (user) {
-        this.proceedToLogin();
-      } else {
-        this.nav.navigateRoot('organization');
-      }
+      const route = user ? (isMobileDevice ? '/tabs/home' : '/home') : '/organization';
+      this.router.navigate([route], { replaceUrl: true });
     });
-  }
-
-  async proceedToLogin(): Promise<void> {
-    if (this.isMobileDevice) {
-      this.nav.navigateRoot('tabs/home');
-    } else {
-      this.nav.navigateRoot('home');
-    }
   }
 
 }

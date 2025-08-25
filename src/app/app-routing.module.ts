@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, Route, RouterModule, Routes } from '@angular/router';
 import { AdminGuard } from './guards/admin.guard';
-import { AuthGuard } from './guards/auth.guard';
+import { AuthGuard, AuthRedirectionGuard } from './guards/auth.guard';
 import { RouteGuard } from './guards/route.guard';
 
 const routes: Routes = [
@@ -9,6 +9,48 @@ const routes: Routes = [
     path: '',
     redirectTo: 'auth',
     pathMatch: 'full'
+  },
+  {
+    path: 'auth',
+    data: { noMenu: true, noAuth: true },
+    loadChildren: () => import('./views/auth/auth-bridge/auth-bridge.module').then(m => m.AuthBridgePageModule),
+    canActivate: [AuthRedirectionGuard]
+  },
+  {
+    path: 'organization',
+    data: { noMenu: true, noAuth: true },
+    loadChildren: () => import('./views/auth/organization/organization.module').then(m => m.OrganizationPageModule),
+    canActivate: [AuthRedirectionGuard]
+  },
+  {
+    path: 'login',
+    data: { noMenu: true, noAuth: true },
+    loadChildren: () => import('./views/auth/login/login.module').then(m => m.LoginPageModule),
+    canActivate: [AuthRedirectionGuard]
+  },
+  {
+    path: 'social-login-auth',
+    data: { noMenu: true, noAuth: true },
+    loadChildren: () => import('./views/auth/social-login-auth/social-login-auth.module').then(m => m.SocialLoginAuthPageModule),
+    canActivate: [AuthRedirectionGuard]
+  },
+  {
+    path: 'password-reset',
+    data: { noMenu: true, noAuth: true },
+    loadChildren: () => import('./views/auth/reset-password/request/password-reset.module').then(m => m.PasswordResetPageModule),
+    canActivate: [AuthRedirectionGuard]
+  },
+  {
+    path: 'reset-password',
+    data: { noMenu: true, noAuth: true },
+    loadChildren: () => import('./views/auth/reset-password/reset/reset-password.module').then(m => m.ResetPasswordPageModule),
+    canActivate: [AuthRedirectionGuard]
+  },
+  {
+    path: 'register',
+    data: { noMenu: true, noAuth: true },
+    loadChildren: () => import('./views/auth/register/register.module').then(m => m.RegisterPageModule),
+    canActivate: [AuthRedirectionGuard]
   },
   {
     path: 'home',
@@ -94,41 +136,6 @@ const routes: Routes = [
     path: 'temperature-report',
     loadChildren: () => import('./views/reports/temperature-report/temperature-report.module').then(m => m.TemperatureReportPageModule),
     canActivate: [AuthGuard]
-  },
-  {
-    path: 'auth',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/auth-bridge/auth-bridge.module').then(m => m.AuthBridgePageModule),
-  },
-  {
-    path: 'organization',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/organization/organization.module').then(m => m.OrganizationPageModule)
-  },
-  {
-    path: 'login',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/login/login.module').then(m => m.LoginPageModule)
-  },
-  {
-    path: 'social-login-auth',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/social-login-auth/social-login-auth.module').then(m => m.SocialLoginAuthPageModule)
-  },
-  {
-    path: 'password-reset',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/reset-password/request/password-reset.module').then(m => m.PasswordResetPageModule)
-  },
-  {
-    path: 'reset-password',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/reset-password/reset/reset-password.module').then(m => m.ResetPasswordPageModule)
-  },
-  {
-    path: 'register',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/register/register.module').then(m => m.RegisterPageModule)
   },
   {
     path: 'executive-dashboard',
@@ -434,13 +441,13 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
+    path: 'user-types',
+    redirectTo: 'user-roles'
+  },
+  {
     path: 'sso-config',
     loadChildren: () => import('./views/admin/system/sso-config/sso-config.module').then(m => m.SSOConfigPageModule),
     canActivate: [AuthGuard]
-  },
-  {
-    path: 'user-types',
-    redirectTo: 'user-roles'
   },
   {
     path: 'webhooks',
@@ -601,6 +608,7 @@ const fallBackRoute: Route = {
 
 @NgModule({
   providers: [
+    AuthRedirectionGuard,
     AuthGuard,
     RouteGuard,
     AdminGuard

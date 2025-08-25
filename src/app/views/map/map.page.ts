@@ -1,18 +1,17 @@
-import { AfterViewInit, ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AlertController, ModalController, NavController } from '@ionic/angular';
 import { CountdownComponent } from 'ngx-countdown';
-import { distinctUntilChanged, take } from 'rxjs';
+import { take } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
-import { Time, timeValues } from '../../commons/time-picker';
+import { TimeRange } from '../../commons/dates';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
-import { StorageService } from '../../services/storage/storage.service';
 import { SystemService } from '../../services/system/system.service';
 import { EmergencyPersonnel, emergencyPersonnels } from '../admin/system/users/users.model';
 import { GeneralAdmissionPage } from '../modals/general-admission/general-admission.page';
-import { MapDetailsComponent } from './map-details/map-details/map-details.component';
+import { MapDetailsComponent } from './map-details/map-details.component';
 import { MapFiltersPage } from './map-filters/map-filters.page';
 import { MapBll } from './map.bll';
 import { Amenity, AreaType, Neighborhood } from './map.model';
@@ -24,7 +23,7 @@ import { Amenity, AreaType, Neighborhood } from './map.model';
   styleUrls: ['./map.page.scss'],
   providers: [MapBll]
 })
-export class MapPage extends BasePage implements AfterViewInit {
+export class MapPage extends BasePage {
 
   @ViewChild('cd', { static: false }) private countdown: CountdownComponent;
 
@@ -32,33 +31,31 @@ export class MapPage extends BasePage implements AfterViewInit {
 
   isFiltersLoading: boolean;
 
-  selectedFilter: string;
+  private selectedFilter: string;
 
-  editAreaId: any;
+  private editAreaId: any;
 
   isGeneralAdmission: boolean = true;
 
-  filter: any;
-
-  floorId: number;
+  private floorId: string;
 
   date = new Date();
 
-  startTime: any = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
+  startTime: string;
 
-  endTime: any = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
+  endTime: string;
 
-  fromFavorites: boolean;
+  private fromFavorites: boolean;
 
-  fromBookings: boolean;
+  private fromBookings: boolean;
 
-  isFromCommunity: boolean;
+  private isFromCommunity: boolean;
 
-  isFromCommunityGA: boolean;
+  private isFromCommunityGA: boolean;
 
-  fromEditBooking: boolean;
+  private fromEditBooking: boolean;
 
-  fromViewMap: boolean;
+  private fromViewMap: boolean;
 
   noFloorSelected: boolean = false;
 
@@ -68,40 +65,36 @@ export class MapPage extends BasePage implements AfterViewInit {
 
   isCapacityFilter: boolean = false;
 
-  selectedAmenities: Amenity[];
+  private selectedAmenities: Amenity[];
 
-  updatedAmenities: Amenity[];
+  private updatedAmenities: Amenity[];
 
-  selectedAreaTypes: AreaType[];
+  private selectedAreaTypes: AreaType[];
 
-  updatedAreaTypes: AreaType[];
+  private updatedAreaTypes: AreaType[];
 
-  UID: any;
+  private UID: any;
 
-  generalAdmissionId: any;
+  private generalAdmissionId: any;
 
-  groupId: number;
+  private groupId: number;
 
-  userId: number;
+  private userId: number;
 
   isMobileDevice: boolean;
-
-  isIOS: boolean;
 
   isRealMobile: boolean;
 
   // Filters
-  capacityFilter: string;
+  private capacityFilter: string;
 
-  amenityFilter: Amenity[];
+  private neighborhoodFilter: Neighborhood[];
 
-  neighborhoodFilter: Neighborhood[];
+  private areaTypeFilter: AreaType[];
 
-  areaTypeFilter: AreaType[];
+  private amenityFilter: Amenity[];
 
-  selectedOrganizer: any;
-
-  readonly timeValues: Time[] = timeValues;
+  private selectedOrganizer: any;
 
   get emergencyPersonnel(): EmergencyPersonnel {
     return this.bll.emergencyPersonnel;
@@ -128,10 +121,9 @@ export class MapPage extends BasePage implements AfterViewInit {
   }
 
   constructor(
+    private modalController: ModalController,
     public dmts: DayMonthTranslateService,
     private alertCtl: AlertController,
-    private storage: StorageService,
-    private modalController: ModalController,
     private cdr: ChangeDetectorRef,
     private route: ActivatedRoute,
     private system: SystemService,
@@ -143,7 +135,6 @@ export class MapPage extends BasePage implements AfterViewInit {
     super(bll);
     this.isMobileDevice = this.device.isMobile();
     this.isRealMobile = this.device.isRealMobile;
-    this.isIOS = this.device.isIOS;
   }
 
   ngAfterViewInit(): void {
@@ -152,7 +143,7 @@ export class MapPage extends BasePage implements AfterViewInit {
       if (this.isDestroyed) {
         return;
       }
-      this.bll.setCountDownComponent(this.countdown);
+      this.bll.setCountdownComponent(this.countdown);
     }, 300);
   }
 
@@ -170,13 +161,15 @@ export class MapPage extends BasePage implements AfterViewInit {
   }
 
   private async initMap(): Promise<void> {
-    this.storage.getAccessRole().then((access: any) => {
+    this.bll.storage.getAccessRole().then((access: any) => {
       if (!access.BOOKING?.includes('generalBuidlingCheckIn')) {
         this.isGeneralAdmission = false;
       }
     });
+
     this.noFloorSelected = false;
-    this.addSubscription(this.bll.isLoading$.pipe(distinctUntilChanged()).subscribe(loading => {
+
+    this.addSubscription(this.bll.isLoading$.subscribe(loading => {
       if (this.isDestroyed) {
         return;
       }
@@ -184,18 +177,24 @@ export class MapPage extends BasePage implements AfterViewInit {
       if (!loading && this.isRealMobile) {
         this.cdr.detectChanges(); // Trigger change detection
       }
-      if (!loading && this.floorId) {
-        this.getAreaTypesAmenities(this.floorId);
-        this.addSubscription(this.bll.layers$.pipe(take(1)).subscribe(layers => {
-          if (this.isDestroyed) {
-            return;
-          }
-          if (layers.length <= 0) {
-            this.clearCapacityFilter();
-          }
-        }), 'lasyersSub');
-      }
     }), 'loadingSub');
+
+    this.subscribeFilters();
+
+    this.addSubscription(this.bll.clearCapacityFilter$.pipe(take(1)).subscribe(() => {
+      this.clearCapacityFilter();
+    }), 'clearCapacityFilterSub');
+
+    this.addSubscription(this.bll.timeRange$.subscribe((x: TimeRange) => {
+      if (x) {
+        this.startTime = x.startTime;
+        this.endTime = x.endTime;
+      }
+    }), 'timeRangeSub');
+
+    this.addSubscription(this.bll.nowAllowedFloor$.subscribe(() => {
+      this.showMessageAndGoToHome();
+    }), 'notAllowedSub');
 
     this.isFromCommunity = history.state.fromCommunity;
     this.isFromCommunityGA = history.state.isFromCommunityGA;
@@ -209,7 +208,6 @@ export class MapPage extends BasePage implements AfterViewInit {
     this.startTime = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
     this.endTime = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
     this.bll.timeZone = history.state.timeZone;
-    let data: any;
 
     if (this.isFromCommunity || this.isFromCommunityGA) {
       this.floorId = history.state.floorId;
@@ -221,22 +219,17 @@ export class MapPage extends BasePage implements AfterViewInit {
       this.userId = history.state.userId;
       this.groupId = history.state.groupId
 
-      this.bll.getFloorDetail(this.floorId).then((resolve) => {
-        if (resolve) {
-          let month = this.moment(this.date).month() + 1;
-          this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
-              this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok')
-              this.date = date;
-              this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, null, null, null, null, null);
-            } else
-              this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, this.userId, null, null, null, null, this.groupId);
-          })
+      const month = this.moment(this.date).month() + 1;
+      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+        if (this.isDestroyed) {
+          return;
+        }
+        if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
+          this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
+          this.date = date;
+          this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container');
         } else {
-          this.showMessageAndRedirectToHomePage();
+          this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, this.userId, null, null, null, this.groupId);
         }
       });
     } else if (this.fromEditBooking) {
@@ -246,22 +239,16 @@ export class MapPage extends BasePage implements AfterViewInit {
         this.startTime = history.state.startTime;
         this.endTime = history.state.endTime;
       }
-      this.bll.getFloorDetail(this.floorId).then((resolve) => {
-        if (resolve) {
-          let month = this.moment(this.date).month() + 1;
-          this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
-              this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok')
-              this.date = date;
-            }
-            this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, null, this.UID, this.editAreaId, this.generalAdmissionId, false);
-          })
-        } else {
-          this.showMessageAndRedirectToHomePage();
+      const month = this.moment(this.date).month() + 1;
+      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+        if (this.isDestroyed) {
+          return;
         }
+        if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
+          this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
+          this.date = date;
+        }
+        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, null, this.UID, this.editAreaId, this.generalAdmissionId);
       });
     } else if (this.fromBookings) {
       this.floorId = history.state.floorId;
@@ -271,79 +258,55 @@ export class MapPage extends BasePage implements AfterViewInit {
         this.endTime = history.state.endTime;
       }
       const bookings = history.state.bookings;
-
-      this.bll.getFloorDetail(this.floorId).then((resolve) => {
-        if (resolve) {
-          const month = this.moment(this.date).month() + 1;
-          this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
-              this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok')
-              this.date = date;
-            }
-            this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, null, this.generalAdmissionId, false, null, bookings);
-          })
-        } else {
-          this.showMessageAndRedirectToHomePage();
+      const month = this.moment(this.date).month() + 1;
+      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+        if (this.isDestroyed) {
+          return;
         }
+        if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
+          this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
+          this.date = date;
+        }
+        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, null, this.generalAdmissionId, null, bookings);
       });
     } else if (this.fromFavorites) {
-
-      const userid = await this.storage.getUser();
+      const user = await this.bll.storage.getUser();
       this.floorId = history.state.floorId;
       this.date = history.state.date;
       const favorites = history.state.favorites;
       this.editAreaId = history.state.areaId;
 
-      this.bll.getFloorDetail(this.floorId).then((resolve) => {
-        if (resolve) {
-          let month = this.moment(this.date).month() + 1;
-          this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            if (date) {
-              this.date = date;
-            }
-            this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, userid, null, null, null, false, null, favorites);
-          })
-        } else {
-          this.showMessageAndRedirectToHomePage();
+      const month = this.moment(this.date).month() + 1;
+      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+        if (this.isDestroyed) {
+          return;
         }
+        if (date) {
+          this.date = date;
+        }
+        this.bll.getMapData(this.floorId, this.date, null, null, 'map-container', false, user, null, null, null, null, favorites);
       });
     } else if (this.fromViewMap) {
-
       this.floorId = history.state.floorId;
       if (history.state.date) {
         this.date = history.state.date;
       }
-      this.bll.getFloorDetail(this.floorId).then((floorDetail: any) => {
-        if (floorDetail) {
-          let month = this.moment(this.date).month() + 1;
-          this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            if (date) {
-              this.date = date;
-              const st = floorDetail.bookingStartTime || '08:00 AM';
-              const et = floorDetail.bookingEndTime || '05:00 PM';
-              this.resetStartEndTime(st, et);
-            }
-            this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, null, null, null, false, null);
-          })
-        } else {
-          this.showMessageAndRedirectToHomePage();
+      const month = this.moment(this.date).month() + 1;
+      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+        if (this.isDestroyed) {
+          return;
         }
+        if (date) {
+          this.date = date;
+        }
+        this.bll.getMapData(this.floorId, this.date, null, null, 'map-container');
       });
     } else {
-      this.floorId = +this.route.snapshot.paramMap.get('floorId');
-      if (!this.floorId || this.floorId === -1) {
-        this.storage.getBuildingFloor().then(async (res: any) => {
+      this.floorId = this.route.snapshot.paramMap.get('floorId');
+      if (!this.floorId || this.floorId == '-1') {
+        this.bll.storage.getBuildingFloor().then(async (res: any) => {
           if (!res?.location) {
-            const booking = await this.bll.getLastBooking(this.selectedOrganizer);
+            const booking = await this.bll.getLastBooking();
             this.isLoading = false;
             if (booking) {
               this.floorId = booking.FloorId;
@@ -352,52 +315,28 @@ export class MapPage extends BasePage implements AfterViewInit {
               this.popupMapDetails(true);
             }
           } else {
+            const timeZone = res.location.timeZone;
             this.floorId = res.floor.floorId;
-            this.createMap(res.location.timeZone);
+            this.createMap(timeZone);
           }
         }).catch((e) => {
           console.error(e);
         })
       } else {
-
-        this.storage.getAccessRole().then((access: any) => {
-          if (access.BOOKING?.includes('manageUserBooking')) {
-            this.storage.getUser().then((user) => {
-              this.selectedOrganizer = { username: user.username, UserId: user.UserId, email: user.email }
-              this.bll.setOrganizer(this.selectedOrganizer);
-            });
-          } else {
-            this.selectedOrganizer = null;
-          }
-
-          this.bll.getFloorDetail(this.floorId).then((resolve) => {
-            if (resolve) {
-              let month = this.moment(this.date).month() + 1;
-              this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
-                if (this.isDestroyed) {
-                  return;
-                }
-                if (date) {
-                  this.date = date;
-                }
-                this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, null, null, null, null, false, null);
-              })
-            } else {
-              this.showMessageAndRedirectToHomePage();
-            }
-          });
-        });
+        this.createMap();
       }
     }
     this.bll.clearAllFilters();
   }
 
-  private createMap(timeZone: string): void {
-    this.date = this.moment(this.moment(this.date).tz(timeZone || this._moment.tz.guess()).format('YYYY-MM-DD')).toDate();
-    this.bll.timeZone = timeZone;
-    this.storage.getAccessRole().then(async (access: any) => {
+  private createMap(timeZone?: string): void {
+    if (timeZone) {
+      this.bll.timeZone = timeZone;
+      this.date = this.moment(this.moment(this.date).tz(timeZone).format('YYYY-MM-DD')).toDate();
+    }
+    this.bll.storage.getAccessRole().then((access: any) => {
       if (access.BOOKING?.includes('manageUserBooking')) {
-        this.storage.getUser().then((user: any) => {
+        this.bll.storage.getUser().then((user: any) => {
           this.selectedOrganizer = {
             username: user.username,
             UserId: user.UserId,
@@ -408,46 +347,35 @@ export class MapPage extends BasePage implements AfterViewInit {
       } else {
         this.selectedOrganizer = null;
       }
-      this.bll.getFloorDetail(this.floorId, this.selectedOrganizer).then((floorDetail: any) => {
-        if (floorDetail) {
-          let month = this.moment(this.date).month() + 1;
-          this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            if (date) {
-              this.date = date;
-              const st = floorDetail.bookingStartTime || '08:00 AM';
-              const et = floorDetail.bookingEndTime || '05:00 PM';
-              this.resetStartEndTime(st, et);
-            }
-            this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, null, null, null, null, false, null)
-          })
-        } else {
-          this.showMessageAndRedirectToHomePage();
+      const month = this.moment(this.date).month() + 1;
+      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+        if (this.isDestroyed) {
+          return;
         }
+        if (date) {
+          this.date = date;
+        }
+        this.bll.getMapData(this.floorId, this.date, null, null, 'map-container');
       });
     });
   }
 
-  private async showMessageAndRedirectToHomePage(): Promise<void> {
+  private async showMessageAndGoToHome(): Promise<void> {
     const buttons = [
       {
-        text: 'ok',
+        text: 'OK',
         handler: () => {
-          if (this.isMobileDevice) {
-            this.nav.navigateRoot('tabs/home');
-          } else
-            this.nav.navigateRoot('home');
+          const route = this.isMobileDevice ? 'tabs/home' : 'home';
+          this.nav.navigateRoot(route, { replaceUrl: true });
         }
       }
-    ]
+    ];
     if (!this.fromEditBooking && !this.fromFavorites && !this.fromBookings) {
       buttons.push(
         {
           text: 'Change Floor',
           handler: () => {
-            this.popupMapDetails(true)
+            this.popupMapDetails(true);
           }
         })
     }
@@ -470,51 +398,61 @@ export class MapPage extends BasePage implements AfterViewInit {
       ...opts,
     });
     modal.onDidDismiss().then((data: any) => {
-      if (data.data !== undefined) {
-        if (this.selectedFilter === 'capacity') {
-          this.capacityFilter = data.data;
-          if (data.data === null) {
-            this.bll.clearFilter(this.selectedFilter);
-            this.isCapacityFilter = false;
-          } else {
-            this.bll.applyCapacityFilters(data.data);
-            if (data.data.length > 0)
-              this.isCapacityFilter = true;
+      if (data.data == undefined) {
+        return;
+      }
+      if (this.selectedFilter == 'capacity') {
+        this.capacityFilter = data.data;
+        if (data.data == null) {
+          this.bll.clearFilter(this.selectedFilter);
+          this.isCapacityFilter = false;
+        } else {
+          this.bll.applyCapacityFilters(data.data);
+          if (data.data.length > 0) {
+            this.isCapacityFilter = true;
           }
         }
-        else if (this.selectedFilter === 'neighborhood') {
-          this.neighborhoodFilter = data.data;
-          if (data.data === null) {
-            this.bll.clearFilter(this.selectedFilter);
-            this.bll.isNeighborhoodFilter = false;
-          } else {
-            this.bll.applyNeighborhoodFilters(data.data);
-            if (data.data.length > 0)
-              this.bll.isNeighborhoodFilter = true;
+      } else if (this.selectedFilter == 'neighborhood') {
+        this.neighborhoodFilter = data.data;
+        if (data.data == null) {
+          this.bll.clearFilter(this.selectedFilter);
+          this.bll.isNeighborhoodFilter = false;
+        } else {
+          this.bll.applyNeighborhoodFilters(data.data);
+          if (data.data.length > 0) {
+            this.bll.isNeighborhoodFilter = true;
           }
         }
-        else if (this.selectedFilter === 'areaType') {
-          this.areaTypeFilter = data.data;
-          if (data.data === null) {
-            this.clearAreaTypeData();
-          } else {
-            this.bll.applyAreaTypeFilters(data.data);
-            if (data.data.length > 0) {
-              this.isAreaTypeFilter = true;
-              this.selectedAreaTypes = data.data.map(areaType => { return { AreaTypeId: areaType.AreaTypeId, AreaTypeName: areaType.AreaTypeName } });
-            }
+      } else if (this.selectedFilter == 'areaType') {
+        this.areaTypeFilter = data.data;
+        if (data.data == null) {
+          this.clearAreaTypeFilter();
+        } else {
+          this.bll.applyAreaTypeFilters(data.data);
+          if (data.data.length > 0) {
+            this.isAreaTypeFilter = true;
+            this.selectedAreaTypes = data.data.map((x: any) => {
+              return {
+                AreaTypeId: x.AreaTypeId,
+                AreaTypeName: x.AreaTypeName
+              }
+            });
           }
         }
-        else if (this.selectedFilter === 'amenities') {
-          this.amenityFilter = data.data;
-          if (data.data === null) {
-            this.clearAmenityData();
-          } else {
-            this.bll.applyAmenitiesFilters(data.data);
-            if (data.data.length > 0) {
-              this.isAmenitiesFilter = true;
-              this.selectedAmenities = data.data.map(amenity => { return { AmenityId: amenity.AmenityId, Name: amenity.Name } })
-            }
+      } else if (this.selectedFilter == 'amenities') {
+        this.amenityFilter = data.data;
+        if (data.data == null) {
+          this.clearAmenityFilter();
+        } else {
+          this.bll.applyAmenitiesFilters(data.data);
+          if (data.data.length > 0) {
+            this.isAmenitiesFilter = true;
+            this.selectedAmenities = data.data.map((x: any) => {
+              return {
+                AmenityId: x.AmenityId,
+                Name: x.Name
+              }
+            });
           }
         }
       }
@@ -536,7 +474,7 @@ export class MapPage extends BasePage implements AfterViewInit {
         selectedAmenities: this.amenityFilter,
         selectedAreaTypes: this.areaTypeFilter,
         bll: this.bll
-      },
+      }
     });
   }
 
@@ -570,116 +508,91 @@ export class MapPage extends BasePage implements AfterViewInit {
         this.endTime = data.data.endTime;
         this.selectedOrganizer = data.data.organizer;
         this.bll.setOrganizer(this.selectedOrganizer);
+        this.isFromCommunity = false;
         if (!firstEntry) {
-          this.isFromCommunity = false;
-          this.bll.getFloorDetail(this.floorId, this.selectedOrganizer).then((resolve) => {
-            if (resolve) {
-              this.bll.updateMap(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false);
-            } else {
-              this.showMessageAndRedirectToHomePage();
-            }
-          });
+          this.bll.updateMap(this.floorId, this.date, this.startTime, this.endTime, 'map-container');
         } else {
-          this.isFromCommunity = false;
-          this.bll.getFloorDetail(this.floorId, this.selectedOrganizer).then((resolve) => {
-            if (resolve) {
-              this.bll.clearMap();
-              this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, this.editAreaId, this.generalAdmissionId, false, null);
-            } else {
-              this.showMessageAndRedirectToHomePage();
-            }
-          });
+          this.bll.clearMap();
+          this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, this.editAreaId, this.generalAdmissionId);
         }
-      } else {
-        if (!this.floorId) {
-          this.noFloorSelected = true;
-        }
+      } else if (!this.floorId) {
+        this.noFloorSelected = true;
       }
     });
     return await modal.present();
   }
 
-  private getAreaTypesAmenities(floorId: any): void {
-    this.bll.getAmenitiesAreatypes(floorId).then(() => {
-      if (this.isDestroyed || !this.bll?.isFiltersLoading$) {
-        return;
-      }
-      this.addSubscription(this.bll.isFiltersLoading$.subscribe(isFiltersLoading => {
-        if (this.isDestroyed) {
-          return;
-        }
-        this.isFiltersLoading = isFiltersLoading;
-        if (!isFiltersLoading) {
-          this.addSubscription(this.bll.areaTypes$.pipe(take(1)).subscribe(areaType => {
-            if (this.isDestroyed) {
-              return;
+  private subscribeFilters(): void {
+
+    this.addSubscription(
+      this.bll.areaTypes$
+        .pipe(take(1))
+        .subscribe((areaTypes: any[]) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          if (!areaTypes?.length) {
+            this.clearAreaTypeFilter();
+          } else {
+            this.updatedAreaTypes = this.checkAreaTypes(areaTypes);
+            if (this.updatedAreaTypes?.length > 0) {
+              this.bll.areaTypeFilter = this.updatedAreaTypes;
+              this.areaTypeFilter = this.updatedAreaTypes;
+              this.selectedAreaTypes = this.updatedAreaTypes;
+            } else {
+              this.clearAreaTypeFilter();
             }
-            if (areaType.length <= 0) this.clearAreaTypeData();
-            else {
-              this.updatedAreaTypes = this.checkAreaTypes(areaType);
-              if (this.updatedAreaTypes?.length > 0) {
-                this.bll.areaTypeFilter = this.updatedAreaTypes;
-                this.areaTypeFilter = this.updatedAreaTypes;
-                this.selectedAreaTypes = this.updatedAreaTypes;
-              } else {
-                this.clearAreaTypeData();
-              }
+          }
+        }), 'areaTypesSub');
+
+    this.addSubscription(
+      this.bll.amenities$
+        .pipe(take(1))
+        .subscribe((amenities: any[]) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          if (!amenities?.length) {
+            this.clearAmenityFilter();
+          } else {
+            this.updatedAmenities = this.checkAmenities(amenities);
+            if (this.updatedAmenities?.length > 0) {
+              this.bll.amenityFilter = this.updatedAmenities;
+              this.amenityFilter = this.updatedAmenities;
+              this.selectedAmenities = this.updatedAmenities;
+            } else {
+              this.clearAmenityFilter();
             }
-          }), 'areaTypesSub');
-          this.addSubscription(this.bll.amenities$.pipe(take(1)).subscribe(amenity => {
-            if (this.isDestroyed) {
-              return;
-            }
-            if (amenity.length <= 0) {
-              this.clearAmenityData();
-            }
-            else {
-              this.updatedAmenities = this.checkAmenities(amenity);
-              if (this.updatedAmenities?.length > 0) {
-                this.bll.amenityFilter = this.updatedAmenities;
-                this.amenityFilter = this.updatedAmenities;
-                this.selectedAmenities = this.updatedAmenities;
-              } else {
-                this.clearAmenityData();
-              }
-            }
-          }), 'amenitiesSub');
-        }
-      }), 'isFilterLoadingSub');
-    });
+          }
+        }), 'amenitiesSub');
   }
 
-  checkAmenities(amenities: any[]) {
+  private checkAmenities(amenities: any[]): Amenity[] {
     const _amenities: Amenity[] = [];
     if (this.selectedAmenities?.length > 0) {
       amenities.forEach(_amenity => {
         this.selectedAmenities.forEach(amenity => {
-          if (_amenity.AmenityId === amenity.AmenityId)
+          if (_amenity.AmenityId == amenity.AmenityId) {
             _amenities.push(amenity);
-        })
-      })
+          }
+        });
+      });
     }
     return _amenities;
   }
 
-  checkAreaTypes(areaTypes: any[]) {
-    let _areaTypes: AreaType[] = [];
+  private checkAreaTypes(areaTypes: any[]): AreaType[] {
+    const _areaTypes: AreaType[] = [];
     if (this.selectedAreaTypes?.length > 0) {
       areaTypes.forEach(_areaType => {
         this.selectedAreaTypes.forEach(areaType => {
-          if (_areaType.AreaTypeId === areaType.AreaTypeId)
+          if (_areaType.AreaTypeId == areaType.AreaTypeId) {
             _areaTypes.push(areaType);
-        })
-      })
+          }
+        });
+      });
     }
     return _areaTypes;
-  }
-
-  private clearNeighborhoodFilter(): void {
-    this.bll.isNeighborhoodFilter = false;
-    this.neighborhoodFilter = null;
-    this.bll.neighborhoodFilter = null;
-    this.bll.clearFilter('neighborhood');
   }
 
   private clearCapacityFilter(): void {
@@ -691,7 +604,14 @@ export class MapPage extends BasePage implements AfterViewInit {
     }
   }
 
-  private clearAmenityData(): void {
+  private clearNeighborhoodFilter(): void {
+    this.bll.isNeighborhoodFilter = false;
+    this.neighborhoodFilter = null;
+    this.bll.neighborhoodFilter = null;
+    this.bll.clearFilter('neighborhood');
+  }
+
+  private clearAmenityFilter(): void {
     if (this.isAmenitiesFilter) {
       this.isAmenitiesFilter = false;
       this.amenityFilter = [];
@@ -701,7 +621,7 @@ export class MapPage extends BasePage implements AfterViewInit {
     }
   }
 
-  private clearAreaTypeData(): void {
+  private clearAreaTypeFilter(): void {
     if (this.isAreaTypeFilter) {
       this.isAreaTypeFilter = false;
       this.areaTypeFilter = [];
@@ -711,7 +631,7 @@ export class MapPage extends BasePage implements AfterViewInit {
     }
   }
 
-  async openGeneralAdmissionModal() {
+  async openGeneralAdmissionModal(): Promise<any> {
     let opts = {};
     if (this.isMobileDevice) {
       opts = {
@@ -730,49 +650,17 @@ export class MapPage extends BasePage implements AfterViewInit {
         bookingUID: this.UID,
         generalAdmissionId: this.generalAdmissionId,
         areaId: this.editAreaId,
-        timeZone: this.bll.timeZone || this._moment.tz.guess(),
+        timeZone: this.bll.timeZone,
         organizer: this.selectedOrganizer
       }
     });
     modal.onDidDismiss().then((data: any) => {
       if (data.data) {
-        window.location.reload();
+        this.bll.clearMap();
+        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, this.editAreaId, this.generalAdmissionId);
       }
     });
     return await modal.present();
-  }
-
-  private resetStartEndTime(startTime: any, endTime: any): void {
-    if (this.canBookInTime(startTime) == false && this.timeValues.find(i => this.canBookInTime(i.timeValue))) {
-      try {
-        this.startTime = this.timeValues.find(i => this.canBookInTime(i.timeValue)).timeValue;
-        if (this.moment(this.startTime, 'hh:mm A').isSameOrAfter(this.moment(endTime, 'hh:mm A'))) {
-          this.endTime = this.timeValues.find(i => this.moment(i.timeValue, 'hh:mm A').isAfter(this.moment(this.startTime, 'hh:mm A')) && this.canBookInTime(i.timeValue)).timeValue;
-        } else {
-          this.endTime = endTime;
-        }
-      } catch (e) {
-        this.startTime = startTime;
-        this.endTime = endTime;
-      }
-    } else {
-      this.startTime = startTime;
-      this.endTime = endTime;
-    }
-    this.startTime = this.moment(this.startTime, 'hh:mm A').toDate();
-    this.endTime = this.moment(this.endTime, 'hh:mm A').toDate();
-  }
-
-  private canBookInTime(time: any): boolean {
-    if (this.moment(this.date).format('YYYY-MM-DD') == this.moment().format('YYYY-MM-DD')) {
-      return true;
-    }
-    const tz = this.bll.timeZone;
-    if (this.date && time && tz) {
-      const tzTime = this._moment.tz(this.moment(this.date).format('YYYY-MM-DD') + ' ' + time, 'YYYY-MM-DD hh:mm A', tz);
-      return tzTime.isAfter(this._moment.tz(new Date(), tz));
-    }
-    return false;
   }
 
   isSelected(ep: EmergencyPersonnel): boolean {

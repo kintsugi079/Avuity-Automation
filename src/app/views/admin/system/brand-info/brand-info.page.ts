@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { BasePage } from '../../../../commons/base.page';
 import { IFile, ImageFileValidation } from '../../../../commons/file-wrap';
+import { ImgFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
 import { BrandInfoBll } from './brand-info.bll';
 
 @Component({
@@ -12,6 +13,8 @@ import { BrandInfoBll } from './brand-info.bll';
   providers: [BrandInfoBll]
 })
 export class BrandInfoPage extends BasePage implements OnInit {
+
+  @ViewChildren(ImgFileComponent) imgFiles!: QueryList<ImgFileComponent>;
 
   isLoading: boolean;
 
@@ -58,7 +61,11 @@ export class BrandInfoPage extends BasePage implements OnInit {
       this.brandInfo = x;
       x.logo = `data:${x.brandLogoImgType};base64,${x.logo}`;
       x.mainLogo = `data:${x.brandMainLogoImgType};base64,${x.mainLogo}`;
-      this.updateForm(x);
+      if (x.reset) {
+        this.onReset(x);
+      } else {
+        this.updateForm(x);
+      }
     }));
     this.bll.loadBrandInfo();
   }
@@ -70,7 +77,7 @@ export class BrandInfoPage extends BasePage implements OnInit {
       color2: [a.color2, Validators.required],
       logo: [a.logo, Validators.required],
       mainLogo: [a.mainLogo, Validators.required],
-      supportConfigLink: [a.supportConfigLink, Validators.pattern('https?://.+')],
+      supportConfigLink: [a.supportConfigLink, Validators.pattern('^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/[^\s]*)?$')],
       supportConfigEmail: [a.supportConfigEmail, Validators.email]
     });
     this.storeValues();
@@ -104,17 +111,15 @@ export class BrandInfoPage extends BasePage implements OnInit {
     this.files[key] = file;
   }
 
-  onReset(): void {
-    this.form.reset(this.initialValues);
+  onReset(data: any = this.initialValues): void {
+    this.form.reset(data, { emitEvent: false });
+    this.imgFiles.forEach(x => x.clear(true));
   }
 
   onSave(): void {
     const data = this.form.getRawValue();
     data.files = this.files;
-    data.clientId = this.brandInfo.ClientId;
-    this.bll.saveBrandInfo(data, () => {
-      this.form.reset(data, { emitEvent: false });
-    });
+    this.bll.saveBrandInfo(data);
   }
 
 }

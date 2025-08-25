@@ -18,7 +18,7 @@
     </ion-label>
     <div class="flex flex-row justify-between">
       <div class="flex justify-center ml-1.5 items-center w-5/12 bg-primary">
-        <ion-segment class="custom-segment w-fit" [(ngModel)]="bll.selectedGroup" (ionChange)="onChange()" mode="ios">
+        <ion-segment class="custom-segment w-fit" [(ngModel)]="bll.selectedGroup" (ionChange)="onChange()">
           <ion-segment-button value="people">
             <ion-label class="{{bll.selectedGroup === 'people' ? 'text-primary' : 'text-white'}}">{{'Community.header.buttons.people'|translate}}</ion-label>
           </ion-segment-button>
@@ -173,7 +173,7 @@
                 </div>
               </div>
               <ion-segment class="custom-segment w-fit my-2 " [(ngModel)]="selectedVal"
-                (ionChange)="segmentChanged ($event)" mode="ios">
+                (ionChange)="segmentChanged ($event)">
                 <ion-segment-button *ngIf="dbll.peopleDetail?.followStatus?.includes('following') else showLabel"
                   value="profile">
                   <ion-label>{{'General.profile'|translate}}</ion-label>

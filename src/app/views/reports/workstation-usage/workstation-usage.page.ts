@@ -204,15 +204,19 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
 
   exportXlsx(table: string): void {
     try {
+      const floorsTable: boolean = table == 'floors';
+      const dpType = floorsTable ? this.bll.dpType1 : this.bll.dpType2;
       const columns: ExportColumn[] = [
-        table == 'floors' ?
+        floorsTable ?
           { name: 'Floor', key: 'floor' } :
           { name: 'Neighborhood', key: 'neighborhood' },
         { name: 'Total Workstations', key: 'ttlWrkstns' },
         { name: 'Avg. Workstations Used Per Day', key: 'avgWrkstnsUsedPerDay' },
         { name: '% Used', key: 'usage' },
         { name: 'Not Used', key: 'notUsed' },
-        { name: 'Single Day Peak', key: 'singleDayPeak' }
+        dpType == 'percent' ?
+          { name: 'Single Day Peak (%)', key: 'singleDayPeakInPercent' } :
+          { name: 'Single Day Peak', key: 'singleDayPeak' }
       ];
       const fileName = `Workstation-Usage-by-${table.titlecase()}`;
       const data = this.bll[`wksBy${table.titlecase()}`];

@@ -1,12 +1,12 @@
 import { Injectable, Injector } from '@angular/core';
+import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
+import moment from 'moment-timezone';
 import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
 import { AreaDetails } from './reserve-booking.model';
 import { RecentBooking, recentBookings$ } from './reserve-booking.shared';
-import moment from 'moment-timezone';
-import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Injectable()
 export class ReserveBookingBll extends BaseBll {
@@ -83,12 +83,15 @@ export class ReserveBookingBll extends BaseBll {
     })
   }
 
-  async getCalendar(date, areaId, areaTypeId) {
+  async getCalendar(date, areaId, areaTypeId, organizer: any) {
     return new Promise(async (resolve, reject) => {
       let start = date + ' T00:00:00';
       let end = date + ' T23:59:59';
       let timezone = this.zoneName;
       let url: string = `booking/get-calendar?start=${start}&end=${end}&timeZone=${timezone}&areaId=${areaId}`;
+      if (organizer) {
+        url += `&organizer=${organizer.UserId}`;
+      }
       this.api.get(url).pipe(take(1)).subscribe({
         next: (res: any) => {
           res.calendar.forEach(cal => {
@@ -146,15 +149,15 @@ export class ReserveBookingBll extends BaseBll {
     await this.translateMonths()
 
     return new Promise(async (resolve, reject) => {
-
-      this.isCalendarLoading.next(true)
+      this.isCalendarLoading.next(true);
       const formData = new FormData();
       formData.append('FloorId', floorID);
       formData.append('month', month.toString());
       formData.append('AreaId', areaId);
-      if (organizer) formData.append('organizer', organizer.UserId);
-
-      let url: string = `user/booking-restriction`;
+      if (organizer) {
+        formData.append('organizer', organizer.UserId);
+      }
+      const url: string = 'user/booking-restriction';
       this.api.post(url, formData).pipe(take(1)).subscribe((res: any) => {
         this.bookingRestrictions = { ...res };
         let currentMoment = this.moment(this.moment().tz(areaTimeZone).format('YYYY-MM-DD'));
@@ -183,19 +186,19 @@ export class ReserveBookingBll extends BaseBll {
         if (res.weekdaysAllowed) {
           this.disableWeeks = [0, 1, 2, 3, 4, 5, 6];
           res.weekdaysAllowed.forEach((weekday: string) => {
-            if (weekday == "Sun")
+            if (weekday == 'Sun')
               this.disableWeeks = this.disableWeeks.filter((w) => { return w != 0 })
-            else if (weekday === "Mon")
+            else if (weekday === 'Mon')
               this.disableWeeks = this.disableWeeks.filter((w) => { return w != 1 })
-            else if (weekday === "Tue")
+            else if (weekday === 'Tue')
               this.disableWeeks = this.disableWeeks.filter((w) => { return w != 2 })
-            else if (weekday === "Wed")
+            else if (weekday === 'Wed')
               this.disableWeeks = this.disableWeeks.filter((w) => { return w != 3 })
-            else if (weekday === "Thu")
+            else if (weekday === 'Thu')
               this.disableWeeks = this.disableWeeks.filter((w) => { return w != 4 })
-            else if (weekday === "Fri")
+            else if (weekday === 'Fri')
               this.disableWeeks = this.disableWeeks.filter((w) => { return w != 5 })
-            else if (weekday === "Sat")
+            else if (weekday === 'Sat')
               this.disableWeeks = this.disableWeeks.filter((w) => { return w != 6 })
 
           })
@@ -396,21 +399,21 @@ export class ReserveBookingBll extends BaseBll {
       //End All weeks of month check
 
     }
-     
+
     //APD-3803
-    if(!this.editAreaId){ //APD-3855
+    if (!this.editAreaId) { //APD-3855
       this.allBookings.forEach(item => {
-        if(!item.organizer || item.organizer == organizer.email){
+        if (!item.organizer || item.organizer == organizer.email) {
           let startMoment = this._moment.utc(item.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
           let endMoment = this._moment.utc(item.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
           let d = startMoment.format('YYYY-MM-DD'), startTime = startMoment.format('HH:mm'), endTime = endMoment.format('HH:mm');
-          if((this.wkstnTypes.includes(this.areaTypeName) && this.wkstnTypes.includes(item.areaTypeName)) || this.areaTypeName == item.areaTypeName){
-            const startComparison = this._moment(startTime, 'HH:mm').isSameOrAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(startTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
-                                    || this._moment(this.startTime, 'HH:mm').isSameOrAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.startTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
-            const endComparison = this._moment(endTime, 'HH:mm').isAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(endTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
-                                    || this._moment(this.endTime, 'HH:mm').isAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.endTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm')) ;
-            if(startComparison || endComparison) {
-              this.addToDaysConfig(_daysConfig, [this._moment(d)] , true, 'cal-full-highlight');
+          if ((this.wkstnTypes.includes(this.areaTypeName) && this.wkstnTypes.includes(item.areaTypeName)) || this.areaTypeName == item.areaTypeName) {
+            const startComparison = this.moment(startTime, 'HH:mm').isSameOrAfter(this.moment(this.startTime, 'HH:mm')) && this.moment(startTime, 'HH:mm').isBefore(this.moment(this.endTime, 'HH:mm'))
+              || this.moment(this.startTime, 'HH:mm').isSameOrAfter(this.moment(startTime, 'HH:mm')) && this.moment(this.startTime, 'HH:mm').isBefore(this.moment(endTime, 'HH:mm'));
+            const endComparison = this.moment(endTime, 'HH:mm').isAfter(this.moment(this.startTime, 'HH:mm')) && this.moment(endTime, 'HH:mm').isBefore(this.moment(this.endTime, 'HH:mm'))
+              || this.moment(this.endTime, 'HH:mm').isAfter(this.moment(startTime, 'HH:mm')) && this.moment(this.endTime, 'HH:mm').isBefore(this.moment(endTime, 'HH:mm'));
+            if (startComparison || endComparison) {
+              this.addToDaysConfig(_daysConfig, [this.moment(d)], true, 'cal-full-highlight');
             }
           }
         }
@@ -419,7 +422,7 @@ export class ReserveBookingBll extends BaseBll {
 
     //#region Disable Dates based on Booking Limit and Advance Booking Days
     _daysConfig.forEach((dc, i) => {
-      if (dc.cssClass === "cal-booked-highlight" || dc.cssClass === "cal-full-highlight") {
+      if (dc.cssClass === 'cal-booked-highlight' || dc.cssClass === 'cal-full-highlight') {
 
         if (this.moment(dc.date).isBefore(this.moment(this.advanceBookingDate).subtract(1, 'day'))) {
           _daysConfig[i].disable = true;
@@ -446,7 +449,7 @@ export class ReserveBookingBll extends BaseBll {
     //#endregion Disable Dates based on Booking Limit and Advance Booking Days
 
     //#endregion Disable Dates based on Weekly Limit Check
-    
+
     // Store days config for FullCalendar conversion
     this.calOptions = {
       daysConfig: _daysConfig,
@@ -465,18 +468,18 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   generatePreviousMonthDates(month) {
-    let firstDayofStartWeek = this._moment(this._moment().month(month - 1).startOf('month')).startOf('week');
-    let lastDayofStartWeek = this._moment(this._moment().month(month - 1).startOf('month')).endOf('week');
+    let firstDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).startOf('week');
+    let lastDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).endOf('week');
     let firstWeekRange = Array.from(this.Moment.range(firstDayofStartWeek, lastDayofStartWeek).by('day'));
     return firstWeekRange.filter((d) => { return this.moment(d, 'YYYY-MM-DD').get('month') === month - 2 })
   }
-  generateNextMonthDates(month) {
-    let firstDayofEndWeek = this._moment(this._moment().month(month - 1).endOf('month')).startOf('week');
-    let lastDayofEndWeek = this._moment(this._moment().month(month - 1).endOf('month')).endOf('week');
-    let lastWeekRange = Array.from(this.Moment.range(firstDayofEndWeek, lastDayofEndWeek).by('day'));
-    return lastWeekRange.filter((d) => { return this.moment(d,'YYYY-MM-DD').get('month') === month })
-  }
 
+  generateNextMonthDates(month) {
+    let firstDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).startOf('week');
+    let lastDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).endOf('week');
+    let lastWeekRange = Array.from(this.Moment.range(firstDayofEndWeek, lastDayofEndWeek).by('day'));
+    return lastWeekRange.filter((d) => { return this.moment(d, 'YYYY-MM-DD').get('month') === month })
+  }
 
   // Add configured dates to days config
   addToDaysConfig(daysConfig, dates, disable: boolean, cssClass: string, subTitle?: string) {
@@ -702,12 +705,12 @@ export class ReserveBookingBll extends BaseBll {
       return '';
     }
     const dateString = this.moment(cellDate).format('YYYY-MM-DD');
-  
+
     // Find the day configuration for this date
-    const dayConfig = this.calOptions.daysConfig?.find(config => 
+    const dayConfig = this.calOptions.daysConfig?.find(config =>
       this.moment(config.date).format('YYYY-MM-DD') === dateString
     );
-    
+
     if (dayConfig) {
       return dayConfig.cssClass || '';
     }
@@ -718,22 +721,20 @@ export class ReserveBookingBll extends BaseBll {
 
   filterDates = (date: Date | null): boolean => {
     if (!date) return false;
-    
+
     // Check if date is today or later (basic filter)
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    if (date < today) {return false;}
-    if (date > this.bookingLimitDate) {return false;}
-    
+    if (date < today) { return false; }
+    if (date > this.bookingLimitDate) { return false; }
+
     // Check daysConfig for specific date restrictions
     const dateString = this.moment(date).format('YYYY-MM-DD');
-    const dayConfig = this.calOptions.daysConfig?.find(config => 
+    const dayConfig = this.calOptions.daysConfig?.find(config =>
       this.moment(config.date).format('YYYY-MM-DD') === dateString
     );
-    //console.log(dateString)
     // If date has a configuration and is marked as disabled, filter it out
-    if (dayConfig){
-      //console.log(dayConfig)
+    if (dayConfig) {
       return dayConfig.disable ? false : true;
     }
     return true;

@@ -50,7 +50,7 @@ export class CreateGroupPage implements OnInit {
     this.bll.getPeopleList(this.members);
   }
 
-  createForm() {
+  private createForm(): void {
     this.groupForm = this.formBuilder.group({
       groupName: ['', [Validators.required]]
     });

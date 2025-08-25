@@ -6,35 +6,38 @@
     <div *ngIf="!logo" class="h-2/3 w-2/3 flex items-center">
       <img src='/assets/logos/avuity-logo.png' alt="Avuity" class="object-cover" />
     </div>
-    <label for="name"
-      class="block text-lg font-semibold text-gray-800 pt-6">{{'Auth.header.login-to-account'|translate}}</label>
-    <label for="name"
-      class="block text-sm font-semibold text-gray-800">{{'Auth.header.message.enter-details'|translate}}</label>
+    <label for="name" class="block text-lg font-semibold text-gray-800 pt-6">
+      {{'Auth.header.login-to-account' | translate}}
+    </label>
+    <label for="name" class="block text-sm font-semibold text-gray-800">
+      {{'Auth.header.message.enter-details' | translate}}
+    </label>
   </div>
   <div class="flex flex-col gap-y-4 pt-14 h-2/3">
     <form [formGroup]="form">
       <div class="flex flex-col">
-        <label class="block text-lg font-semibold text-gray-800 pt-3">{{'Auth.form.organization'|translate}}</label>
+        <label class="block text-lg font-semibold text-gray-800 pt-3">
+          {{'Auth.form.organization' | translate}}
+        </label>
         <div class="relative mt-1 rounded-md shadow-sm">
-          <input [attr.disabled]="internal == true ? true : null" type="text" formControlName="organization"
+          <input [attr.disabled]="internal ? true : null" type="text" formControlName="organization"
             class="block p-3 w-full rounded-md border-primary-background pr-10 focus:border-primary focus:ring-primary text-gray-700 text-sm"
-            placeholder="{{'Auth.form.organization'|translate}}" (blur)="trimValue('organization')">
+            placeholder="{{'Auth.form.organization' | translate}}" (blur)="onBlur()">
         </div>
         <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
-        <ion-text color="danger" [hidden]="form.controls.organization.valid || form.controls.organization.untouched ">
-          <span class="text-sm">{{'Auth.form.organization-required'|translate}}</span>
+        <ion-text color="danger" [hidden]="control.valid || control.untouched">
+          <span class="text-sm">{{'Auth.form.organization-required' | translate}}</span>
         </ion-text>
         <ion-text color="danger" class="flex justify-end" [hidden]="!internal">
           <span (click)="onClear()" class="text-sm text-primary cursor-pointer">
-            {{'General.clear'|translate}}
+            {{'General.clear' | translate}}
           </span>
         </ion-text>
       </div>
       <div class="flex flex-col gap-y-16 mt-3" *ngIf="!internal">
-        <button
-          class="text-white disabled:contrast-50 bg-primary w-full py-2 rounded-lg text-base flex items-center justify-center"
-          (click)="setValues(form.get('organization').value)" [disabled]="form.invalid">
-          {{'Auth.buttons.proceed-to-login'|translate}}
+        <button [disabled]="form.invalid" (click)="onSubmit()"
+          class="text-white disabled:contrast-50 bg-primary w-full py-2 rounded-lg text-base flex items-center justify-center">
+          {{'Auth.buttons.proceed-to-login' | translate}}
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
             stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -44,35 +47,29 @@
     </form>
     <ng-container *ngIf="internal && !isLoading">
       <div>
-        <div class="mt-6 flex items-center justify-center"
-          *ngIf="(bll.isOffice365$ | async) || (bll.isGoogle$ | async)">
-          <button (click)="onSocialLogin()" href=""
+        <div class="mt-6 flex items-center justify-center" *ngIf="bll.isOffice365 || bll.isGoogle || bll.isOkta">
+          <button (click)="bll.onSocialLogin()" href=""
             class="w-full inline-flex items-center justify-center py-2 px-4 border gap-3 border-primary rounded-md shadow-sm bg-white text-lg font-medium text-gray-500 hover:bg-primary-background-light">
-            <img *ngIf="(bll.isOffice365$ | async)" class="h-8" src="/assets/logos/office.svg" />
-            <img *ngIf="(bll.isGoogle$ | async)" class="h-8" src="/assets/logos/google.svg" />
-
-            <label class="text-gray-500 font-semibold">Log In</label>
-
+            <img *ngIf="bll.isOffice365" class="h-8" src="/assets/logos/office.svg" />
+            <img *ngIf="bll.isGoogle" class="h-8" src="/assets/logos/google.svg" />
+            <img *ngIf="bll.isOkta" class="h-8" src="/assets/logos/okta.png" />
+            <label *ngIf="!bll.isOkta" class="text-gray-500 font-semibold">Log In</label>
           </button>
         </div>
 
-        <div class="mt-6 flex items-center justify-center" *ngIf="(bll.isIntune$ | async)">
-          <button (click)="onMsalLogin()" href=""
+        <div class="mt-6 flex items-center justify-center" *ngIf="bll.isIntune">
+          <button (click)="bll.onMsalLogin()" href=""
             class="w-full inline-flex items-center justify-center py-2 px-4 border gap-3 border-primary rounded-md shadow-sm bg-white text-lg font-medium text-gray-500 hover:bg-primary-background-light">
-            <img *ngIf="(bll.isOffice365$ | async)" class="h-8" src="/assets/logos/office.svg" />
-            <img *ngIf="(bll.isGoogle$ | async)" class="h-8" src="/assets/logos/google.svg" />
-
-            <!-- <label class="text-gray-500">{{'Auth.buttons.login'|translate}}</label> -->
-            <label class="text-gray-500 font-semibold">MSAL Log In</label>
-
+            <img *ngIf="bll.isOffice365" class="h-8" src="/assets/logos/office.svg" />
+            <img *ngIf="bll.isGoogle" class="h-8" src="/assets/logos/google.svg" />
+            <label class="text-gray-500 font-semibold">MSAL Login</label>
           </button>
         </div>
-
       </div>
 
-      <div>
-        <div class="mt-6 flex items-center justify-center" *ngIf="(bll.isOAuth2$ | async)">
-          <button (click)="onOAuthLogin()" href=""
+      <div *ngIf="bll.isOAuth2">
+        <div class="mt-6 flex items-center justify-center">
+          <button (click)="bll.onSocialLogin()" href=""
             class="w-full inline-flex items-center justify-center py-2 px-4 border gap-3 border-primary rounded-md shadow-sm bg-white text-lg font-medium text-gray-500 hover:bg-primary-background-light">
             <label class="text-gray-500 font-semibold p-1">OAuth2 Login</label>
           </button>
@@ -80,47 +77,46 @@
       </div>
 
       <div class="flex items-center justify-center gap-x-2 mt-auto">
-        <label class="text-primary text-base font-semibold " (click)="navigateToLogin()">Native Login</label>
+        <label class="text-primary text-base font-semibold" (click)="bll.navigateToLogin()">
+          Native Login
+        </label>
       </div>
     </ng-container>
   </div>
 </div>
 
-<div class="flex bg-white h-screen w-screen" *ngIf="!isMobileDevice">
+<div *ngIf="!isMobileDevice" class="flex bg-white h-screen w-screen">
   <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
   <div class="flex-1 flex flex-row py-4 sm:px-6" *ngIf="!isLoading">
     <div class="mx-auto w-5/6 h-full">
       <div class="h-14 w-auto flex items-center mt-4 justify-center">
         <img [src]="logo" alt="Avuity" class="object-cover h-14 w-auto" />
       </div>
-      <h2 class="mt-12 text-3xl font-normal text-black">
-        <strong>Sign in to your account</strong>
+      <h2 class="mt-12 text-3xl font-bold text-black">
+        Sign in to your account
       </h2>
       <div *ngIf="internal" class="mt-10 flex flex-col h-[70%]">
         <div class="space-y-12">
-          <div class="mt-6 flex items-center justify-center"
-            *ngIf="(bll.isOffice365$ | async) || (bll.isGoogle$ | async)">
-            <button (click)="onSocialLogin()" href=""
+          <div class="mt-6 flex items-center justify-center" *ngIf="bll.isOffice365 || bll.isGoogle || bll.isOkta">
+            <button (click)="bll.onSocialLogin()" href=""
               class="w-full inline-flex items-center justify-center py-2 px-4 border gap-3 border-primary rounded-md shadow-sm bg-white text-md font-medium text-gray-500 hover:bg-primary-background-light">
-              <img *ngIf="(bll.isGoogle$ | async)" class="h-7 w-auto" src="/assets/logos/google.svg" />
-              <img *ngIf="(bll.isOffice365$ | async)" class="h-7 w-auto" src="/assets/logos/office.svg" />
-              <label class="text-gray-500">Log In</label>
+              <img *ngIf="bll.isOffice365" class="h-7 w-auto" src="/assets/logos/office.svg" />
+              <img *ngIf="bll.isGoogle" class="h-7 w-auto" src="/assets/logos/google.svg" />
+              <img *ngIf="bll.isOkta" class="h-7 w-auto" src="/assets/logos/okta.png" />
+              <label *ngIf="!bll.isOkta" class="text-gray-500">Log In</label>
             </button>
           </div>
         </div>
 
-        <div class="space-y-12">
-          <div class="mt-6 flex items-center justify-center" *ngIf="(bll.isOAuth2$ | async)">
-            <button (click)="onOAuthLogin()" href=""
+        <div class="space-y-12" *ngIf="bll.isOAuth2">
+          <div class="mt-6 flex items-center justify-center">
+            <button (click)="bll.onSocialLogin()" href=""
               class="w-full inline-flex items-center justify-center py-2 px-4 border gap-3 border-primary rounded-md shadow-sm bg-white text-md font-medium text-gray-500 hover:bg-primary-background-light">
               <label class="text-gray-500 p-1">OAuth2 Login</label>
             </button>
           </div>
         </div>
 
-        <div class="mt-6 flex items-center justify-center">
-
-        </div>
         <div class="flex flex-col gap-y-4 mt-10">
           <div class="flex items-center justify-center gap-x-2">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -128,16 +124,16 @@
               <path stroke-linecap="round" stroke-linejoin="round"
                 d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
             </svg>
-            <label class="text-primary text-sm font-semibold " (click)="openContactSupport()">Contact Support</label>
+            <label class="text-primary text-sm font-semibold" (click)="openContactSupport()">Contact Support</label>
           </div>
         </div>
         <div class="mt-auto flex items-center justify-center gap-x-2">
-          <label class="text-primary text-sm font-semibold " (click)="navigateToLogin()">Native Login</label>
+          <label class="text-primary text-sm font-semibold" (click)="bll.navigateToLogin()">Native Login</label>
         </div>
       </div>
     </div>
   </div>
-  <div class="hidden lg:block relative w-0 flex-1  px-20" *ngIf="!isLoading">
+  <div class="hidden lg:block relative w-0 flex-1 px-20" *ngIf="!isLoading">
     <img class="absolute inset-0 h-full w-full object-cover" src="/assets/login-images/login.png" alt="">
   </div>
 </div>

@@ -21,7 +21,7 @@ export class SystemParamDetailBll extends BaseBll {
 
   loadParamDetail(id: string): void {
     this.loadingSubject.next(true);
-    const url: string = `system-parameter?SystemParameterId=${id}`;
+    const url: string = `get-system-parameter?SystemParameterId=${id}`;
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => this.loadingSubject.next(false)))

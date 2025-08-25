@@ -34,6 +34,8 @@ export class StorageService {
     await this.storage.remove('CalendarbuildingFloor');
     await this.storage.remove('user');
     await this.storage.remove('wkstnNames');
+    await this.storage.remove('supportLink');
+    await this.storage.remove('supportEmail');
   }
 
   async setAllLanguages(languages: any[]) {
@@ -68,12 +70,6 @@ export class StorageService {
     });
   }
 
-  emitUserData(): void {
-    this.storage.get('user').then((res: any) => {
-      res && this.emitUser(res);
-    });
-  }
-
   emitUser(user: any): void {
     this.userSubject.next(user);
   }
@@ -81,20 +77,6 @@ export class StorageService {
   clearUser(): void {
     this.setUser(null);
     this.emitUser(null);
-  }
-
-  async setFirstLogin() {
-    return await this.storage.set('firstLogin', false).then(_res => {
-      return true;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async getFirstLogin() {
-    return await this.storage.get('firstLogin').then((res) => {
-      return res;
-    })
   }
 
   async setUser(user: any): Promise<boolean> {
@@ -193,29 +175,8 @@ export class StorageService {
     return this.storage.get('organization');
   }
 
-  async saveBuildingFloor(buildingFloor) {
-    const stringify = JSON.stringify(buildingFloor);
-    return await this.storage.set('buildingFloor', stringify).then(_res => {
-      return true;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async setMsalStatus(status: string): Promise<boolean> {
-    return await this.storage.set('status', status).then((_res: string) => {
-      return true;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  getMsalStatus(): Promise<string> {
-    return this.storage.get('status');
-  }
-
-  async setMapFound(Map) {
-    const stringify = JSON.stringify(Map);
+  async setMapFound(found: boolean) {
+    const stringify = JSON.stringify(found);
     return await this.storage.set('Map', stringify).then(_res => {
       return true;
     }).catch((_) => {
@@ -274,6 +235,15 @@ export class StorageService {
     });
   }
 
+  async saveBuildingFloor(buildingFloor: any) {
+    const stringify = JSON.stringify(buildingFloor);
+    return await this.storage.set('buildingFloor', stringify).then(_res => {
+      return true;
+    }).catch((_) => {
+      return false;
+    });
+  }
+
   async getBuildingFloor() {
     return await this.storage.get('buildingFloor').then(res => {
       return JSON.parse(res);
@@ -290,57 +260,6 @@ export class StorageService {
     });
   }
 
-  async saveLocation(Location) {
-    const stringify = JSON.stringify(Location);
-    return await this.storage.set('Location', stringify).then(_res => {
-      return true;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async getLocation() {
-    return await this.storage.get('Location').then(res => {
-      return JSON.parse(res);
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async saveLocationBuildingCommunity(locationBuilding) {
-    const stringify = JSON.stringify(locationBuilding);
-    return await this.storage.set('locationBuilding', stringify).then(_res => {
-      return true;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async getLocationBuildingCommunity() {
-    return await this.storage.get('locationBuilding').then(res => {
-      return JSON.parse(res);
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async saveSearchSpaceSegment(segment) {
-    const stringify = JSON.stringify(segment);
-    return await this.storage.set('SearchMapSegment', stringify).then(_res => {
-      return true;
-    }).catch((_) => {
-      return false;
-    })
-  }
-
-  async getSearchSpaceSegment() {
-    return await this.storage.get('SearchMapSegment').then(res => {
-      return JSON.parse(res);
-    }).catch((_) => {
-      return false;
-    })
-  }
-
   async saveHighlightBy(highlightBy) {
     return await this.storage.set('HighlightBy', highlightBy).then(_res => {
       return true;
@@ -355,59 +274,6 @@ export class StorageService {
     }).catch((_) => {
       return false;
     })
-  }
-
-  async addSpaceToFavorites(space) {
-    return await this.storage.get('user').then((data) => {
-      let user = data;
-      user.favorites.push(space);
-      this.setUser(user).then((_res) => {
-        return true;
-      }).catch((_) => {
-        return false;
-      });
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async removeSpaceFromFavorites(space) {
-    return await this.storage.get('user').then((data) => {
-      let user = data
-      for (let [index, val] of user.favorites.entries()) {
-        if (val.AreaId === space)
-          user.favorites.splice(index, 1);
-      }
-      this.setUser(user).then((_res) => {
-        return true;
-      }).catch((_) => {
-        return false;
-      });
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async checkIfSpaceIsFavorite(areaId) {
-    return await this.storage.get('user').then((data) => {
-      let areamatched = 0;
-      data.favorites.forEach(area => {
-        if (area.AreaId === areaId) {
-          areamatched++;
-        }
-      });
-      return areamatched > 0;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async getListOfFavorites() {
-    return await this.storage.get('user').then((data) => {
-      return data?.favorites || [];
-    }).catch((_) => {
-      return [];
-    });
   }
 
   async getSelectedLanguage() {
@@ -435,23 +301,6 @@ export class StorageService {
 
   async getWkstnNames() {
     return await this.storage.get('wkstnNames').then(res => {
-      return JSON.parse(res);
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async setAppLogin(appLogin) {
-    const stringify = JSON.stringify(appLogin);
-    return await this.storage.set('appLogin', stringify).then(_res => {
-      return true;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async getAppLogin() {
-    return await this.storage.get('appLogin').then(res => {
       return JSON.parse(res);
     }).catch((_) => {
       return false;

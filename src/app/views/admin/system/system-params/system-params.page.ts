@@ -171,8 +171,8 @@ export class SystemParamsPage extends BasePage implements OnInit {
 
   private subscribeData(): void {
     this.addSubscription(this.bll.params$
-      .subscribe((res: boolean) => {
-        if (this.isDestroyed || !res) {
+      .subscribe(() => {
+        if (this.isDestroyed) {
           return;
         }
         this.updateTable();

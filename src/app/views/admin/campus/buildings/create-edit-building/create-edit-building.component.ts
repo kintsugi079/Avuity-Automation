@@ -101,7 +101,7 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
     }
   }
 
-  createForm() {
+  private createForm(): void {
     this.buildingForm = this.formBuilder.group({
       buildingSpaceId: [],
       BuildingId: [''],
@@ -133,7 +133,7 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
   }
 
   onCancel() {
-    this.bll.closeModal()
+    this.bll.closeModal();
   }
 
 }

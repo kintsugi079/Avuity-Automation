@@ -53,7 +53,7 @@ export class CreateEditLocationComponent extends BasePage implements OnInit {
     }
   }
 
-  createForm(): void {
+  private createForm(): void {
     this.locationForm = this.formBuilder.group({
       LocationId: [''],
       locationName: ['', Validators.required],

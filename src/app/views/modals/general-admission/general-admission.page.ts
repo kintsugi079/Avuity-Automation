@@ -1,10 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ModalController, PopoverController } from '@ionic/angular';
-import moment from 'moment-timezone';
-import { Observable } from 'rxjs';
+import { BasePage } from '../../../commons/base.page';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { DatePickerPage } from '../date-picker/date-picker.page';
 import { GeneralAdmissionBll } from './general-admission.bll';
 
@@ -15,73 +13,67 @@ import { GeneralAdmissionBll } from './general-admission.bll';
   styleUrls: ['./general-admission.page.scss'],
   providers: [GeneralAdmissionBll]
 })
-export class GeneralAdmissionPage implements OnInit {
+export class GeneralAdmissionPage extends BasePage implements OnInit {
 
-  floorName
-  buildingName
-  locationName
-  @Input() floorId
-  @Input() selectedDate
-  @Input() bookingUID
-  @Input() generalAdmissionId
-  @Input() areaId
+  @Input() floorId: string;
+
+  @Input() selectedDate: any;
+
+  @Input() bookingUID: string;
+
+  @Input() generalAdmissionId: string;
+
+  @Input() areaId: string;
+
   @Input() timeZone: string;
-  @Input() organizer
-  gaForm!: FormGroup;
-  isMobileDevice: boolean;
-  selectedDates
-  restrictionResponse;
-  isLoading$: Observable<boolean>;
 
+  @Input() organizer: any;
+
+  form!: FormGroup;
+
+  selectedDates: any[];
+
+  private isMobileDevice: boolean;
+
+  private restrictionResponse: any;
 
   constructor(
+    private popoverController: PopoverController,
     private modalController: ModalController,
     private formBuilder: FormBuilder,
-    private storage: StorageService,
-    private bll: GeneralAdmissionBll,
-    private popoverController: PopoverController,
     private device: DeviceService,
+    public bll: GeneralAdmissionBll
   ) {
+    super(bll);
     this.isMobileDevice = this.device.isMobile();
     this.createForm();
   }
 
   ngOnInit(): void {
-    this.isLoading$ = this.bll.isLoading$;
-    this.selectedDate = moment(this.selectedDate).format('YYYY-MM-DD');
-    if (this.organizer)
-      this.gaForm.get('organizer').setValue(this.organizer.username)
-
-    this.storage.getBuildingFloor().then((res: any) => {
-      this.gaForm.get('location').setValue(res.location.locationName);
-      this.gaForm.get('building').setValue(res.building.buildingName)
-      this.gaForm.get('floor').setValue(res.floor.floorName);
-    }).catch((e) => {
-    })
-    this.getBookingRestrictions()
-    this.gaForm.disable()
+    this.selectedDate = this.moment(this.selectedDate).format('YYYY-MM-DD');
+    if (this.organizer) {
+      this.form.get('organizer').setValue(this.organizer.username);
+    }
+    this.bll.storage.getBuildingFloor().then((res: any) => {
+      this.form.get('location').setValue(res.location.locationName);
+      this.form.get('building').setValue(res.building.buildingName);
+      this.form.get('floor').setValue(res.floor.floorName);
+    });
+    this.getBookingRestrictions();
+    this.form.disable();
   }
 
-  async getBookingRestrictions() {
-    let month = moment(this.selectedDate).month() + 1;
-    await this.bll.getBookingRestrictions(this.floorId, month, this.organizer, this.selectedDate).then((res: any) => {
-      this.restrictionResponse = res.response
-      this.selectedDate = res.date
-      if (res.date) {
-        this.selectedDates = [this.selectedDate];
-      } else {
-        this.selectedDates = [];
-      }
-
-    })
-
+  private getBookingRestrictions(): void {
+    const month = this.moment(this.selectedDate).month() + 1;
+    this.bll.getBookingRestrictions(this.floorId, month, this.organizer, this.selectedDate).then((res: any) => {
+      this.restrictionResponse = res.response;
+      this.selectedDate = res.date;
+      this.selectedDates = res.date ? [this.selectedDate] : [];
+    });
   }
 
-  ngOnDestroy(): void {
-  }
-
-  createForm() {
-    this.gaForm = this.formBuilder.group({
+  private createForm(): void {
+    this.form = this.formBuilder.group({
       location: ['', [Validators.required]],
       building: ['', [Validators.required]],
       floor: ['', [Validators.required]],
@@ -91,7 +83,7 @@ export class GeneralAdmissionPage implements OnInit {
 
   onBookGeneralAdmission() {
     if (this.bookingUID && this.areaId) {
-      this.bll.deleteBooking(this.areaId, this.bookingUID, this.modalController)
+      this.bll.deleteBooking(this.areaId, this.bookingUID, this.modalController);
     }
     if (this.generalAdmissionId) {
       this.bll.deleteGeneralAdmission(this.generalAdmissionId, this.modalController).then(() => {
@@ -108,7 +100,7 @@ export class GeneralAdmissionPage implements OnInit {
       component: DatePickerPage,
       cssClass: this.device.isMobile() ? 'popover-content-mobile' : 'popover-content-ga-web',
       ...opts,
-      side: "right",
+      side: 'right',
       componentProps: {
         floorId: this.floorId,
         selectedDates: this.selectedDates,
@@ -116,20 +108,19 @@ export class GeneralAdmissionPage implements OnInit {
         timeZone: this.timeZone,
         organizer: this.organizer,
         restrictionRes: this.restrictionResponse
-      },
+      }
     });
 
     await popover.present();
 
-    let data = await popover.onDidDismiss();
+    const data = await popover.onDidDismiss();
     if (data.data) {
       this.selectedDates = data.data;
     }
   }
 
-  closeModal() {
+  closeModal(): void {
     this.modalController.dismiss();
   }
-  //#endregion FORM GETTERS
 
 }
