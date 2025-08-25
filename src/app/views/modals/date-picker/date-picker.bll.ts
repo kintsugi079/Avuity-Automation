@@ -81,11 +81,11 @@ export class DatePickerBll extends BaseBll {
             let currentMoment = this.moment(this.moment().tz(this.timeZone).format('YYYY-MM-DD'), 'YYYY-MM-DD');
             this.advanceBookingDate = currentMoment.toDate();
             if (+res.building.advanceBookingdays && +res.building.advanceBookingdays > 0) {
-              this.advanceBookingDate = this._moment(currentMoment).add(+res.building.advanceBookingdays - 1, 'days').toDate();
+              this.advanceBookingDate = this.moment(currentMoment).add(+res.building.advanceBookingdays - 1, 'days').toDate();
               this.advanceBookingDateCount = +res.building.advanceBookingdays;
             }
             if (+res.building.bookingDays && +res.building.bookingDays > 0) {
-              this.bookingLimitDate = this._moment(currentMoment).add(+res.building.bookingDays - 1, 'days').toDate();
+              this.bookingLimitDate = this.moment(currentMoment).add(+res.building.bookingDays - 1, 'days').toDate();
               this.bookingLimitDateCount = +res.building.bookingDays;
             }
             if (res.userWeeklyLimit)

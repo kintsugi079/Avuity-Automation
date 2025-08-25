@@ -1,12 +1,12 @@
 import { Injectable, Injector } from '@angular/core';
+import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
+import moment from 'moment-timezone';
 import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
 import { AreaDetails } from './reserve-booking.model';
 import { RecentBooking, recentBookings$ } from './reserve-booking.shared';
-import moment from 'moment-timezone';
-import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Injectable()
 export class ReserveBookingBll extends BaseBll {
@@ -408,12 +408,12 @@ export class ReserveBookingBll extends BaseBll {
           let endMoment = this._moment.utc(item.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
           let d = startMoment.format('YYYY-MM-DD'), startTime = startMoment.format('HH:mm'), endTime = endMoment.format('HH:mm');
           if ((this.wkstnTypes.includes(this.areaTypeName) && this.wkstnTypes.includes(item.areaTypeName)) || this.areaTypeName == item.areaTypeName) {
-            const startComparison = this._moment(startTime, 'HH:mm').isSameOrAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(startTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
-              || this._moment(this.startTime, 'HH:mm').isSameOrAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.startTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
-            const endComparison = this._moment(endTime, 'HH:mm').isAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(endTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
-              || this._moment(this.endTime, 'HH:mm').isAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.endTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
+            const startComparison = this.moment(startTime, 'HH:mm').isSameOrAfter(this.moment(this.startTime, 'HH:mm')) && this.moment(startTime, 'HH:mm').isBefore(this.moment(this.endTime, 'HH:mm'))
+              || this.moment(this.startTime, 'HH:mm').isSameOrAfter(this.moment(startTime, 'HH:mm')) && this.moment(this.startTime, 'HH:mm').isBefore(this.moment(endTime, 'HH:mm'));
+            const endComparison = this.moment(endTime, 'HH:mm').isAfter(this.moment(this.startTime, 'HH:mm')) && this.moment(endTime, 'HH:mm').isBefore(this.moment(this.endTime, 'HH:mm'))
+              || this.moment(this.endTime, 'HH:mm').isAfter(this.moment(startTime, 'HH:mm')) && this.moment(this.endTime, 'HH:mm').isBefore(this.moment(endTime, 'HH:mm'));
             if (startComparison || endComparison) {
-              this.addToDaysConfig(_daysConfig, [this._moment(d)], true, 'cal-full-highlight');
+              this.addToDaysConfig(_daysConfig, [this.moment(d)], true, 'cal-full-highlight');
             }
           }
         }
@@ -468,18 +468,18 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   generatePreviousMonthDates(month) {
-    let firstDayofStartWeek = this._moment(this._moment().month(month - 1).startOf('month')).startOf('week');
-    let lastDayofStartWeek = this._moment(this._moment().month(month - 1).startOf('month')).endOf('week');
+    let firstDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).startOf('week');
+    let lastDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).endOf('week');
     let firstWeekRange = Array.from(this.Moment.range(firstDayofStartWeek, lastDayofStartWeek).by('day'));
     return firstWeekRange.filter((d) => { return this.moment(d, 'YYYY-MM-DD').get('month') === month - 2 })
   }
+
   generateNextMonthDates(month) {
-    let firstDayofEndWeek = this._moment(this._moment().month(month - 1).endOf('month')).startOf('week');
-    let lastDayofEndWeek = this._moment(this._moment().month(month - 1).endOf('month')).endOf('week');
+    let firstDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).startOf('week');
+    let lastDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).endOf('week');
     let lastWeekRange = Array.from(this.Moment.range(firstDayofEndWeek, lastDayofEndWeek).by('day'));
     return lastWeekRange.filter((d) => { return this.moment(d, 'YYYY-MM-DD').get('month') === month })
   }
-
 
   // Add configured dates to days config
   addToDaysConfig(daysConfig, dates, disable: boolean, cssClass: string, subTitle?: string) {

@@ -102,8 +102,8 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.subscribeData();
-    this.start = this._moment(new Date()).format('YYYY-MM-DDTHH:mm:ss');
-    this.end = this._moment(new Date()).add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
+    this.start = this.moment(new Date()).format('YYYY-MM-DDTHH:mm:ss');
+    this.end = this.moment(new Date()).add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
     this.isLoading$ = this.bll.isLoading$;
     this.isTableLoading$ = this.bll.isTableLoading$;
     this.isDaytimeTempLoading$ = this.bll.isDaytimeTempLoading$;
@@ -199,7 +199,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
       this.bll.dateRange.from = event.startDate.format('YYYY-MM-DD')
       this.bll.dateRange.to = event.endDate.format('YYYY-MM-DD')
     }
-    const duration = this._moment(this.bll.dateRange.to).diff(this._moment(this.bll.dateRange.from), 'days');
+    const duration = this.moment(this.bll.dateRange.to).diff(this.moment(this.bll.dateRange.from), 'days');
     if (duration > 31) {
       this.bll.dateSelection = {
         startDate: event.startDate,
@@ -284,7 +284,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     let url = this.router.serializeUrl(this.router.createUrlTree(['/heat-map'], {
       queryParams: {
         floorId: floor.id,
-        startDate: this._moment(this.bll.calendarChartData.selectedDate).format('YYYY-MM-DD'),
+        startDate: this.moment(this.bll.calendarChartData.selectedDate).format('YYYY-MM-DD'),
       }
     }))
     url = `${baseUrl}${url}`;
