@@ -69,6 +69,12 @@ export class CreateEditFloorComponent extends BasePage implements OnInit {
       } else {
         this.floorForm.controls['nightlyIssueCountReset'].setValue(true)
       }
+
+      if (this.floorData['autoCancelOverride'] == '0') {
+        this.floorForm.controls['autoCancelOverride'].setValue(false)
+      } else {
+        this.floorForm.controls['autoCancelOverride'].setValue(true)
+      }
     }
 
     if (this.buildingId) {
@@ -86,7 +92,8 @@ export class CreateEditFloorComponent extends BasePage implements OnInit {
       floorLevel: [''],
       capacity: [''],
       booking: [false],
-      nightlyIssueCountReset: [false]
+      nightlyIssueCountReset: [false],
+      autoCancelOverride: [false]
     });
   }
 

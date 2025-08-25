@@ -99,10 +99,30 @@
             </span>
           </td>
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Auto-Cancel Override
+          </th>
+          <td class="px-6 py-4 border">
+            <span class="bg-green-600 p-1 text-white" *ngIf="floor['autoCancelOverride'] == '1'">
+              Yes
+            </span>
+            <span class="bg-red-600 p-1 text-white" *ngIf="floor['autoCancelOverride']== '0'">
+              No
+            </span>
+          </td>
+        </tr>
+
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             Floor Space ID
           </th>
           <td class="px-6 py-4 border">
             {{floor?.floorSpaceId || '(not set)'}}
+          </td>
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            &nbsp;
+          </th>
+          <td class="px-6 py-4 border">
+            &nbsp;
           </td>
         </tr>
 
