@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
-import { ViewGatewayComponent } from './view-gateway.component';
+import { ViewGatewayBll } from './view-gateway.bll';
 
-describe('GatewayViewComponent', () => {
-  let service: ViewGatewayComponent;
+describe('ViewGatewayBll', () => {
+  let service: ViewGatewayBll;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ViewGatewayComponent);
+    service = TestBed.inject(ViewGatewayBll);
   });
 
   it('should be created', () => {

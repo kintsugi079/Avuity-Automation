@@ -82,7 +82,8 @@
                 {{ gateway?.isMapped === '1' ? 'Yes' : 'No' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='pir' || gateway?.gatewayType==='mspir'">
+            <tr class="odd:bg-white even:bg-gray-50 "
+              *ngIf="gateway?.gatewayType==='pir' || gateway?.gatewayType==='mspir'">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Signal
               </th>
@@ -94,7 +95,8 @@
                 </ng-template>
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='pir' || gateway?.gatewayType==='mspir'">
+            <tr class="odd:bg-white even:bg-gray-50 "
+              *ngIf="gateway?.gatewayType==='pir' || gateway?.gatewayType==='mspir'">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Power
               </th>
