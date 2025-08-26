@@ -2,7 +2,7 @@ import { Injectable, Injector } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../commons/base.bll';
-import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
+import { CreateEditNetworkComponent } from './create-edit-network/create-edit-network.component';
 import { Network, NetworksResponse, QueryParams } from './network.model';
 
 @Injectable()
@@ -95,7 +95,7 @@ export class NetworkBll extends BaseBll {
   }
 
 
-  createUpdateItem(data: Network, dialogRef: MatDialogRef<CreateEditItemComponent>): void {
+  createUpdateItem(data: Network, dialogRef: MatDialogRef<CreateEditNetworkComponent>): void {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('BuildingId', data.BuildingId ? data.BuildingId.toString() : '');

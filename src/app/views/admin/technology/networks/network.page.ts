@@ -9,10 +9,10 @@ import { BasePage } from '../../../../commons/base.page';
 import { SortColumn } from '../../../../utils/export';
 import { isNullOrEmpty } from '../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
-import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
+import { CreateEditNetworkComponent } from './create-edit-network/create-edit-network.component';
 import { NetworkBll } from './network.bll';
 import { FilterParams, Network, NetworksResponse, QueryParams } from './network.model';
-import { ViewItemComponent } from './view-item/view-item.component';
+import { ViewNetworkComponent } from './view-network/view-network.component';
 
 @Component({
   standalone: false,
@@ -165,7 +165,7 @@ export class NetworkPage extends BasePage implements OnInit {
   }
 
   createNetwork(item?: Network) {
-    const dialogRef = this.dialog.open(CreateEditItemComponent, {
+    const dialogRef = this.dialog.open(CreateEditNetworkComponent, {
       data: { bll: this.bll, item: item },
       width: '40rem'
     });
@@ -177,14 +177,14 @@ export class NetworkPage extends BasePage implements OnInit {
   }
 
   viewNetwork(network: Network, _event?: any) {
-    this.dialog.open(ViewItemComponent, {
+    this.dialog.open(ViewNetworkComponent, {
       data: network,
       width: '55rem'
     });
   }
 
   editNetwork(network: Network, _event?: any) {
-    const dialogRef = this.dialog.open(CreateEditItemComponent, {
+    const dialogRef = this.dialog.open(CreateEditNetworkComponent, {
       data: { bll: this.bll, item: network },
       width: '40rem'
     });

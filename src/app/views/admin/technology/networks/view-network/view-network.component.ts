@@ -3,7 +3,7 @@ import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dial
 import { take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { baseUrl } from '../../../../../utils/utils';
-import { DeleteConfirmationComponent } from '../../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { GatewayDialogComponent } from '../../gateways/gateway-dialog/gateway-dialog.component';
 import { SensorDialogComponent } from '../../sensors/sensor-dialog/sensor-dialog.component';
 import { NetworkBll } from '../network.bll';
@@ -11,12 +11,12 @@ import { Network } from '../network.model';
 
 @Component({
   standalone: false,
-  selector: 'app-view-item',
-  templateUrl: './view-item.component.html',
-  styleUrls: ['./view-item.component.scss'],
+  selector: 'app-view-network',
+  templateUrl: './view-network.component.html',
+  styleUrls: ['./view-network.component.scss'],
   providers: [NetworkBll]
 })
-export class ViewItemComponent extends BasePage implements OnInit {
+export class ViewNetworkComponent extends BasePage implements OnInit {
 
   isLoading: boolean;
 
@@ -31,7 +31,7 @@ export class ViewItemComponent extends BasePage implements OnInit {
   }
 
   constructor(
-    private dialogRef: MatDialogRef<ViewItemComponent>,
+    private dialogRef: MatDialogRef<ViewNetworkComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Network,
     private dialog: MatDialog,
     public bll: NetworkBll
@@ -39,7 +39,7 @@ export class ViewItemComponent extends BasePage implements OnInit {
     super();
   }
 
-  async ngOnInit(): Promise<void> {
+  ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.loadNetwork();
   }
@@ -91,9 +91,7 @@ export class ViewItemComponent extends BasePage implements OnInit {
         if (!result) {
           return;
         }
-        //this.bll.deleteNetwork(network, () => {
         this.bll.toast.showSnackbar({ message: 'Unmapped successfully', panelClass: 'success' });
-        //});
       });
 
   }

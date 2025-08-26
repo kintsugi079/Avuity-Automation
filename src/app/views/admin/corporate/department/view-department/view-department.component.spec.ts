@@ -1,19 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
+import { ViewDepartmentComponent } from './view-department.component';
 
-import { ViewItemComponent } from './view-item.component';
-
-describe('ViewItemComponent', () => {
-  let component: ViewItemComponent;
-  let fixture: ComponentFixture<ViewItemComponent>;
+describe('ViewDepartmentComponent', () => {
+  let component: ViewDepartmentComponent;
+  let fixture: ComponentFixture<ViewDepartmentComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ViewItemComponent ],
+      declarations: [ViewDepartmentComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ViewItemComponent);
+    fixture = TestBed.createComponent(ViewDepartmentComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

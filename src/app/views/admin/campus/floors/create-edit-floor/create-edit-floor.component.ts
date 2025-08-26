@@ -111,7 +111,7 @@ export class CreateEditFloorComponent extends BasePage implements OnInit {
     this.bll.createUpdateFloor(this.floorForm.value)
   }
 
-  onCancel() {
+  onCancel(): void {
     this.bll.closeModal()
   }
 

@@ -14,11 +14,11 @@ import { MultiSelectComponent } from '../../../../views/shared/fields/multi-sele
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { GatewayDialogModule } from '../gateways/gateway-dialog/gateway-dialog.module';
 import { SensorDialogModule } from '../sensors/sensor-dialog/sensor-dialog.module';
-import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
+import { CreateEditNetworkComponent } from './create-edit-network/create-edit-network.component';
 import { MaterialModule } from './material.module';
 import { NetworkPageRoutingModule } from './network-routing.module';
 import { NetworkPage } from './network.page';
-import { ViewItemComponent } from './view-item/view-item.component';
+import { ViewNetworkComponent } from './view-network/view-network.component';
 
 @NgModule({
   imports: [
@@ -26,8 +26,8 @@ import { ViewItemComponent } from './view-item/view-item.component';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    PagerComponent,
     MaterialModule,
+    PagerComponent,
     MultiSelectComponent,
     MatMultiSelectComponent,
     MatSingleSelectComponent,
@@ -43,8 +43,8 @@ import { ViewItemComponent } from './view-item/view-item.component';
   ],
   declarations: [
     NetworkPage,
-    CreateEditItemComponent,
-    ViewItemComponent
+    ViewNetworkComponent,
+    CreateEditNetworkComponent
   ]
 })
 export class NetworkPageModule { }

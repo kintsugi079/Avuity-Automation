@@ -1,19 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
+import { CreateEditDepartmentComponent } from './create-edit-department.component';
 
-import { CreateEditItemComponent } from './create-edit-item.component';
-
-describe('CreateEditItemComponent', () => {
-  let component: CreateEditItemComponent;
-  let fixture: ComponentFixture<CreateEditItemComponent>;
+describe('CreateEditDepartmentComponent', () => {
+  let component: CreateEditDepartmentComponent;
+  let fixture: ComponentFixture<CreateEditDepartmentComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ CreateEditItemComponent ],
+      declarations: [CreateEditDepartmentComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CreateEditItemComponent);
+    fixture = TestBed.createComponent(CreateEditDepartmentComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

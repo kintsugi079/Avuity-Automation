@@ -341,7 +341,7 @@ export class EditGatewayComponent extends BasePage implements OnInit {
            this.EnhaNumer >= 0 && this.EnhaNumer <= 1;
   }
 
-  onCancel() {
+  onCancel(): void {
     this.router.navigate(['/gateways']);
   }
 

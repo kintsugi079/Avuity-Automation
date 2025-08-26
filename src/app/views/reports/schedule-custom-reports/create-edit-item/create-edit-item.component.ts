@@ -266,7 +266,7 @@ export class CreateEditItemComponent extends BaseReport implements OnInit {
     return this.spaceForm.controls[key] as FormControl;
   }
 
-  onCancel() {
+  onCancel(): void {
     this.dialogRef.close()
   }
 

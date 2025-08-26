@@ -258,7 +258,7 @@ export class ViewGatewayComponent extends BasePage implements OnInit {
     this.bll.reclaimSensor(id);
   }
 
-  onCancel() {
+  onCancel(): void {
     this.router.navigate(['/gateways']);
   }
 

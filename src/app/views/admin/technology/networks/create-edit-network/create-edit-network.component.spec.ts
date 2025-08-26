@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
-import { CreateEditItemComponent } from './create-edit-item.component';
+import { CreateEditItemComponent } from './create-edit-network.component';
 
 describe('CreateEditItemComponent', () => {
   let component: CreateEditItemComponent;

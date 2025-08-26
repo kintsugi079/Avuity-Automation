@@ -7,19 +7,21 @@ import { department } from '../department.model';
 
 @Component({
   standalone: false,
-  selector: 'app-create-edit-item',
-  templateUrl: './create-edit-item.component.html',
-  styleUrls: ['./create-edit-item.component.scss'],
+  selector: 'app-create-edit-department',
+  templateUrl: './create-edit-department.component.html',
+  styleUrls: ['./create-edit-department.component.scss'],
   providers: [DepartmentBll]
 })
-export class CreateEditItemComponent extends BasePage implements OnInit {
+export class CreateEditDepartmentComponent extends BasePage implements OnInit {
 
   isLoading: boolean;
+
   businessDivisions: any[];
+
   form: FormGroup;
 
   constructor(
-    private dialogRef: MatDialogRef<CreateEditItemComponent>,
+    private dialogRef: MatDialogRef<CreateEditDepartmentComponent>,
     private formBuilder: FormBuilder,
     public bll: DepartmentBll,
     @Inject(MAT_DIALOG_DATA) public data: department) {
@@ -56,7 +58,7 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
     this.bll.createUpdateItem(this.form.value, this.dialogRef);
   }
 
-  onCancel() {
+  onCancel(): void {
     this.dialogRef.close()
   }
 }

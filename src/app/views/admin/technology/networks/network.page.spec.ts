@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { NetworkPage } from './network.page';
 
 describe('NetworkPage', () => {
@@ -9,7 +8,7 @@ describe('NetworkPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ NetworkPage ],
+      declarations: [NetworkPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

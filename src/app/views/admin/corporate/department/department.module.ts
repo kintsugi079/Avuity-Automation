@@ -3,11 +3,11 @@ import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
+import { CreateEditDepartmentComponent } from './create-edit-department/create-edit-department.component';
 import { DepartmentPageRoutingModule } from './department-routing.module';
 import { DepartmentPage } from './department.page';
 import { MaterialModule } from './material.module';
-import { ViewItemComponent } from './view-item/view-item.component';
+import { ViewDepartmentComponent } from './view-department/view-department.component';
 
 @NgModule({
   imports: [
@@ -19,6 +19,10 @@ import { ViewItemComponent } from './view-item/view-item.component';
     NoDataFoundComponent,
     DepartmentPageRoutingModule
   ],
-  declarations: [DepartmentPage, CreateEditItemComponent, ViewItemComponent]
+  declarations: [
+    DepartmentPage,
+    ViewDepartmentComponent,
+    CreateEditDepartmentComponent
+  ]
 })
 export class DepartmentPageModule { }

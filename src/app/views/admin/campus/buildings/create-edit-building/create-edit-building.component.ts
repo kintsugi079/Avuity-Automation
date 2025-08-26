@@ -132,7 +132,7 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
     this.bll.createUpdateBuilding(this.buildingForm.value)
   }
 
-  onCancel() {
+  onCancel(): void {
     this.bll.closeModal();
   }
 

@@ -1,8 +1,9 @@
 <h1 mat-dialog-title> {{data?.networkName}}</h1>
+
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
 <mat-dialog-content>
   <section>
-
     <table class="w-full text-sm text-left rtl:text-right text-gray-500">
       <tr class="odd:bg-white even:bg-gray-50 ">
         <th scope="row" class="px-6 py-4 whitespace-nowrap border">
@@ -37,7 +38,6 @@
         </td>
       </tr>
     </table>
-
 
     <div class="flex space-x-2 items-center pb-4" style="margin-top: 15px;">
       <button matButton="filled" color="primary" (click)="addGateway()">

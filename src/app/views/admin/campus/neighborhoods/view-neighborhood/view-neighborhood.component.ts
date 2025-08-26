@@ -48,7 +48,7 @@ export class ViewNeighborhoodComponent extends BasePage implements OnInit {
     return Object.values(this.neighborhood.areas).join(', ');
   }
 
-  onCancel() {
+  onCancel(): void {
     this.dialogRef.close()
   }
 

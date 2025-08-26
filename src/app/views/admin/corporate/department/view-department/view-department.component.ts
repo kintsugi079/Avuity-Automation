@@ -6,20 +6,22 @@ import { department } from '../department.model';
 
 @Component({
   standalone: false,
-  selector: 'app-view-item',
-  templateUrl: './view-item.component.html',
-  styleUrls: ['./view-item.component.scss'],
+  selector: 'app-view-department',
+  templateUrl: './view-department.component.html',
+  styleUrls: ['./view-department.component.scss'],
   providers: [DepartmentBll]
 })
-export class ViewItemComponent extends BasePage implements OnInit {
+export class ViewDepartmentComponent extends BasePage implements OnInit {
 
   isLoading: boolean;
+
   businessDivisions: any[];
 
   constructor(
-    private dialogRef: MatDialogRef<ViewItemComponent>,
-    public bll: DepartmentBll,
-    @Inject(MAT_DIALOG_DATA) public data: department) {
+    private dialogRef: MatDialogRef<ViewDepartmentComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: department,
+    public bll: DepartmentBll
+  ) {
     super();
   }
 
@@ -36,7 +38,7 @@ export class ViewItemComponent extends BasePage implements OnInit {
     this.bll.loadDivisionsList();
   }
 
-  onCancel() {
+  onCancel(): void {
     this.dialogRef.close()
   }
 

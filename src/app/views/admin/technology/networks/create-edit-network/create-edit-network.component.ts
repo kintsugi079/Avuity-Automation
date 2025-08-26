@@ -7,12 +7,12 @@ import { Network } from '../network.model';
 
 @Component({
   standalone: false,
-  selector: 'app-create-edit-item',
-  templateUrl: './create-edit-item.component.html',
-  styleUrls: ['./create-edit-item.component.scss'],
+  selector: 'app-create-edit-network',
+  templateUrl: './create-edit-network.component.html',
+  styleUrls: ['./create-edit-network.component.scss'],
   providers: [NetworkBll]
 })
-export class CreateEditItemComponent extends BasePage implements OnInit {
+export class CreateEditNetworkComponent extends BasePage implements OnInit {
 
   isLoading: boolean;
 
@@ -23,7 +23,7 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
   floors: { id: string, name: string }[] = [];
 
   constructor(
-    private dialogRef: MatDialogRef<CreateEditItemComponent>,
+    private dialogRef: MatDialogRef<CreateEditNetworkComponent>,
     private formBuilder: FormBuilder,
     @Inject(MAT_DIALOG_DATA) public data: { bll: NetworkBll, item: Network }) {
     super();
@@ -72,7 +72,7 @@ export class CreateEditItemComponent extends BasePage implements OnInit {
     this.data.bll.createUpdateItem(this.form.value, this.dialogRef);
   }
 
-  onCancel() {
+  onCancel(): void {
     this.dialogRef.close()
   }
 }
