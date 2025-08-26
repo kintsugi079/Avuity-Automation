@@ -7,8 +7,9 @@
   </div>
   <ion-progress-bar *ngIf="isLoading" class="fixed" type="indeterminate"></ion-progress-bar>
 </ion-header>
+
 <ion-content>
-  <div class="content w-full h-full flex flex-col bg-[#ECECFB]">
+  <div class="w-full h-full flex flex-col bg-[#ECECFB] overflow-x-hidden">
     <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
 
       <div class="flex space-x-2 items-center pb-4">
@@ -18,7 +19,7 @@
         </button>
       </div>
 
-      <section class="table-container">
+      <section class="table-container flex flex-col">
         <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)">
 
           <ng-container matColumnDef="NetworkId">
@@ -98,12 +99,10 @@
           <tr mat-header-row *matHeaderRowDef="searchColumns; sticky: true;"></tr>
           <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
         </table>
-
         <span class="flex-grow"></span>
         <pager [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
           (page)="handlePageEvent($event)">
         </pager>
-
       </section>
     </div>
   </div>
