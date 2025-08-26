@@ -122,10 +122,10 @@
 
   </section>
 
-  <div class="flex justify-end items-end h-full space-x-2" style="margin-top: 20px;">
-    <button matButton="outlined" color="basic" (click)="onCancel()">
-      OK
-    </button>
-  </div>
-
 </mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton="outlined" color="basic" cdkFocusInitial (click)="onCancel()">
+    Cancel
+  </button>
+</mat-dialog-actions>

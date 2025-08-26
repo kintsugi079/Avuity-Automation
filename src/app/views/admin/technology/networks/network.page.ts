@@ -179,7 +179,7 @@ export class NetworkPage extends BasePage implements OnInit {
   viewNetwork(network: Network, _event?: any) {
     this.dialog.open(ViewNetworkComponent, {
       data: network,
-      width: '55rem'
+      width: '65rem'
     });
   }
 

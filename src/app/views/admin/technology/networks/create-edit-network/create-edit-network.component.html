@@ -70,15 +70,14 @@
         <span class="text-xs">Network Name is Required</span>
       </ion-text>
     </div>
-
-    <div class="flex justify-end items-end h-full space-x-2">
-      <button matButton="outlined" color="basic" (click)="onCancel()">
-        Cancel
-      </button>
-      <button matButton="filled" color="primary" [disabled]="form.invalid" (click)="createUpdateItem()">
-        Save
-      </button>
-    </div>
-
   </form>
 </mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton="outlined" color="basic" cdkFocusInitial (click)="onCancel()">
+    Cancel
+  </button>
+  <button matButton="filled" color="primary" [disabled]="form.invalid" (click)="createUpdateNetwork()">
+    Save
+  </button>
+</mat-dialog-actions>

@@ -13,7 +13,6 @@ import { Network } from '../network.model';
   standalone: false,
   selector: 'app-view-network',
   templateUrl: './view-network.component.html',
-  styleUrls: ['./view-network.component.scss'],
   providers: [NetworkBll]
 })
 export class ViewNetworkComponent extends BasePage implements OnInit {

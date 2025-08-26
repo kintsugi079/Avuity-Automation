@@ -24,8 +24,9 @@ export class CreateEditNetworkComponent extends BasePage implements OnInit {
 
   constructor(
     private dialogRef: MatDialogRef<CreateEditNetworkComponent>,
-    private formBuilder: FormBuilder,
-    @Inject(MAT_DIALOG_DATA) public data: { bll: NetworkBll, item: Network }) {
+    @Inject(MAT_DIALOG_DATA) public data: { bll: NetworkBll, item: Network },
+    private formBuilder: FormBuilder
+  ) {
     super();
     this.createForm();
   }
@@ -68,8 +69,8 @@ export class CreateEditNetworkComponent extends BasePage implements OnInit {
     });
   }
 
-  createUpdateItem() {
-    this.data.bll.createUpdateItem(this.form.value, this.dialogRef);
+  createUpdateNetwork(): void {
+    this.data.bll.createUpdateNetwork(this.form.value, this.dialogRef);
   }
 
   onCancel(): void {

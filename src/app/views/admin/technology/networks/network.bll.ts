@@ -95,7 +95,7 @@ export class NetworkBll extends BaseBll {
   }
 
 
-  createUpdateItem(data: Network, dialogRef: MatDialogRef<CreateEditNetworkComponent>): void {
+  createUpdateNetwork(data: Network, dialogRef: MatDialogRef<CreateEditNetworkComponent>): void {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('BuildingId', data.BuildingId ? data.BuildingId.toString() : '');
