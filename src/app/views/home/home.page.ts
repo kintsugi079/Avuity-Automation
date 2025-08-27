@@ -13,7 +13,7 @@ import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
 import { ToastService } from '../../services/toast/toast.service';
 import { MapBll } from '../map/map.bll';
-import { Alert } from '../modals/alert/alert.page';
+import { AlertPage } from '../modals/alert/alert.page';
 import { BookingInfoPageModule } from '../modals/booking-info/booking-info.module';
 import { BookingInfoPage } from '../modals/booking-info/booking-info.page';
 import { ReserveBookingPageModule } from '../modals/reserve-booking/reserve-booking.module';
@@ -500,11 +500,11 @@ export class HomePage extends BasePage implements OnInit {
     await modal.present();
   }
 
-  async openAlerts() {
+  async openAlerts(): Promise<any> {
     this.alert.refreshAlertCount();
     const modal = await this.modalController.create({
-      component: Alert
-    })
+      component: AlertPage
+    });
     await modal.present();
   }
 

@@ -20,7 +20,6 @@ import { DomSanitizerPipe } from './pipes/dom-sanitizer/dom-sanitizer.pipe';
 import { DomSanitizerPipeModule } from './pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { AppSettings } from './services/app-settings/app-settings';
 import { TranslateHttpLoader } from './services/i18n/http.loader';
-import { AlertModule } from './views/modals/alert/alert.module';
 
 @NgModule({
   declarations: [
@@ -43,7 +42,6 @@ import { AlertModule } from './views/modals/alert/alert.module';
     }),
     IonicStorageModule.forRoot(),
     DomSanitizerPipeModule,
-    AlertModule,
     AppRoutingModule
   ],
   providers: [

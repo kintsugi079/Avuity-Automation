@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
-import { DeleteConfirmationComponent } from '../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../shared/fallback/no-data-found/no-data-found.component';
 import { PagerComponent } from '../../shared/pager/pager.component';
 import { AssetTypeDialogComponent } from './asset-type-dialog/asset-type-dialog.component';
@@ -23,7 +22,6 @@ import { MaterialModule } from './material.module';
     PagerComponent,
     MaterialModule,
     NoDataFoundComponent,
-    DeleteConfirmationComponent,
     AssetTypesRoutingModule
   ]
 })
