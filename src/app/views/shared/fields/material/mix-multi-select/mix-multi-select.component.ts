@@ -37,10 +37,10 @@ import { MatSelectAllComponent } from '../select-all/select-all.component';
 import '../../../../../utils/ext';
 
 @Component({
+  standalone: true,
   selector: 'mat-mix-multi-select',
   templateUrl: './mix-multi-select.component.html',
   styleUrls: ['./mix-multi-select.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

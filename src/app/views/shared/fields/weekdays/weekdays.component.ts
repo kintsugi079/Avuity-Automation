@@ -1,19 +1,19 @@
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import moment from 'moment';
 import { Base } from '../../../../commons/base';
 import { DateRange } from '../../../../commons/dates';
 import { Weekday } from '../../../../commons/days';
 import { ToastService } from '../../../../services/toast/toast.service';
-import { CommonModule } from '@angular/common';
-import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
+  standalone: true,
   selector: 'weekdays',
   templateUrl: './weekdays.component.html',
   styleUrls: ['./weekdays.component.scss'],
-  standalone: true,
   imports: [CommonModule, MatFormFieldModule]
 })
 export class WeekdaysComponent extends Base implements OnInit, OnChanges {

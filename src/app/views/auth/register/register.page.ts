@@ -1,6 +1,8 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NavController } from '@ionic/angular';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { IonicModule, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
@@ -8,9 +10,16 @@ import { mailto } from '../../../utils/utils';
 import { RegisterBll } from './register.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-register',
   templateUrl: './register.page.html',
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    TranslateModule
+  ],
   providers: [RegisterBll]
 })
 export class RegisterPage extends BasePage {

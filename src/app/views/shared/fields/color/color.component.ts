@@ -8,10 +8,10 @@ import { ColorPickerDirective } from 'ngx-color-picker';
 import { Base } from '../../../../commons/base';
 
 @Component({
+  standalone: true,
   selector: 'color-picker',
   templateUrl: './color.component.html',
   styleUrls: ['./color.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     MatButtonModule,

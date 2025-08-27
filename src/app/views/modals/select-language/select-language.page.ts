@@ -1,15 +1,19 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { Language } from '../../../commons/i18n.model';
 import { I18nService } from '../../../services/i18n/i18n.service';
 
 @Component({
-  standalone: false,
-  selector: 'select-language',
-  templateUrl: './select-language.html',
-  styleUrls: ['./select-language.scss']
+  standalone: true,
+  selector: 'select-language-page',
+  templateUrl: './select-language.page.html',
+  imports: [
+    CommonModule,
+    IonicModule
+  ]
 })
-export class SelectLanguage {
+export class SelectLanguagePage {
 
   get languages(): Language[] {
     return this.i18n.languages;

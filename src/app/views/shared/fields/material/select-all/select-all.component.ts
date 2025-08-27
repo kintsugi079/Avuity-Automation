@@ -3,11 +3,11 @@ import { FormControl } from '@angular/forms';
 import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
+  standalone: true,
   selector: 'mat-select-all',
   templateUrl: './select-all.component.html',
   styleUrls: ['./select-all.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  standalone: true,
   imports: [MatCheckboxModule]
 })
 export class MatSelectAllComponent {

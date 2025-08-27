@@ -9,10 +9,10 @@ import { SelectOption } from '../../../models/options';
 import { MatSelectAllComponent } from '../select-all/select-all.component';
 
 @Component({
+  standalone: true,
   selector: 'mat-multi-select',
   templateUrl: './multi-select.component.html',
   styleUrls: ['./multi-select.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

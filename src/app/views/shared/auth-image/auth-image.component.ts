@@ -13,10 +13,10 @@ interface Image {
 }
 
 @Component({
+  standalone: true,
   selector: 'auth-img',
   templateUrl: './auth-image.component.html',
   styleUrls: ['./auth-image.component.scss'],
-  standalone: true,
   imports: [CommonModule]
 })
 export class AuthImageComponent extends Base implements OnChanges {

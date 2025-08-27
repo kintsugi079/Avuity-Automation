@@ -1,15 +1,23 @@
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
-import { NavController } from '@ionic/angular';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { IonicModule, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Base } from '../../../../commons/base';
 import { DeviceService } from '../../../../services/device/device.service';
 import { focusElement } from '../../../../utils/utils';
 import { PasswordResetBll } from './password-reset.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-password-reset',
   templateUrl: './password-reset.page.html',
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    TranslateModule
+  ],
   providers: [PasswordResetBll]
 })
 export class PasswordResetPage extends Base implements AfterViewInit {

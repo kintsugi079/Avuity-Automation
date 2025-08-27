@@ -13,11 +13,12 @@ export const AdminGuard: CanActivateFn = (
     const toast = inject(ToastService);
     const storage = inject(StorageService);
     return new Promise(async (resolve, _reject) => {
+        const url = state.url;
         const host = location.hostname;
         const hosts = ['localhost', '127.0.0.1', 'sqa.', 'devsqa.', 'eusqa.', 'pdev.', 'pepdev2.', 'ltest.', 'ldev.'];
         if (hosts.every(x => !host.startsWith(x))) {
             toast.presentToast('Command center is not available.', 2000, 'warn');
-            if (state.url.startsWith('/admin') && router.url == '/') {
+            if (url.startsWith('/admin') && router.url == '/') {
                 router.navigate(['/home']);
             }
             resolve(false);
@@ -33,7 +34,7 @@ export const AdminGuard: CanActivateFn = (
             } else {
                 toast.presentToast('You don\'t have access to command center.', 2000, 'warn')
                 // menu.updateMenu();
-                if (state.url.startsWith('/admin') && router.url == '/') {
+                if (url.startsWith('/admin') && router.url == '/') {
                     router.navigate(['home']);
                 }
                 resolve(false);

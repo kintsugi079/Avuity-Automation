@@ -34,10 +34,10 @@ import { MatSelectAllComponent } from '../select-all/select-all.component';
 import '../../../../../utils/ext';
 
 @Component({
+  standalone: true,
   selector: 'mat-search-multi-select',
   templateUrl: './search-multi-select.component.html',
   styleUrls: ['./search-multi-select.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

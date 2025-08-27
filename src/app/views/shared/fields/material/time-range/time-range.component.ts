@@ -21,9 +21,9 @@ interface Time {
 }
 
 @Component({
+  standalone: true,
   selector: 'mat-time-range',
   templateUrl: './time-range.component.html',
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

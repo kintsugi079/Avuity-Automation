@@ -9,7 +9,7 @@ import { Language } from '../../../commons/i18n.model';
 import { DeviceService } from '../../../services/device/device.service';
 import { I18nService } from '../../../services/i18n/i18n.service';
 import { ThemeService } from '../../../services/theme/theme.service';
-import { SelectLanguage } from '../../modals/select-language/select-language';
+import { SelectLanguagePage } from '../../modals/select-language/select-language.page';
 
 @Injectable()
 export class OrganizationBll extends BaseBll {
@@ -305,7 +305,7 @@ export class OrganizationBll extends BaseBll {
     this.storage.getLanguage().then(async (lang: Language) => {
       if (!lang) {
         const modal = await this.modalController.create({
-          component: SelectLanguage
+          component: SelectLanguagePage
         });
         return await modal.present();
       } else {

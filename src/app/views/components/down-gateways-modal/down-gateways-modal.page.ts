@@ -1,12 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef } from '@angular/core';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import moment from 'moment';
 import { take } from 'rxjs';
 import { Base } from '../../../commons/base';
 import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
-import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
-import { MatTableModule } from '@angular/material/table';
 import { ModalPanelModule } from '../../modals/modal-panel/modal-panel.module';
 
 @Component({
@@ -19,7 +19,7 @@ import { ModalPanelModule } from '../../modals/modal-panel/modal-panel.module';
     IonicModule,
     MatTableModule,
     ModalPanelModule
-]
+  ]
 })
 export class DownGatewaysModalPage extends Base {
 

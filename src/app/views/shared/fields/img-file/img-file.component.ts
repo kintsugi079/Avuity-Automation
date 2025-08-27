@@ -20,10 +20,10 @@ import { getFileNameWithoutExtension } from '../../../../utils/utils';
 import { AuthImageComponent } from '../../auth-image/auth-image.component';
 
 @Component({
+  standalone: true,
   selector: 'img-file',
   templateUrl: './img-file.component.html',
   styleUrls: ['./img-file.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     MatButtonModule,

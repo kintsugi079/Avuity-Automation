@@ -1,15 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AlertController, NavController } from '@ionic/angular';
+import { AlertController, IonicModule, NavController } from '@ionic/angular';
 import * as XLSX from 'xlsx';
 import { BasePage } from '../../commons/base.page';
 import { TabletSettingsBll } from './tablet-settings.bll';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-tablet-settings',
   templateUrl: './tablet-settings.page.html',
   styleUrls: ['./tablet-settings.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule
+  ],
   providers: [TabletSettingsBll]
 })
 export class TabletSettingsPage extends BasePage implements OnInit {

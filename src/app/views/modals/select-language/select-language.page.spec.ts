@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { SelectLanguage } from './select-language';
+import { SelectLanguagePage } from './select-language.page';
 
-describe('SelectLanguage', () => {
-  let component: SelectLanguage;
-  let fixture: ComponentFixture<SelectLanguage>;
+describe('SelectLanguagePage', () => {
+  let component: SelectLanguagePage;
+  let fixture: ComponentFixture<SelectLanguagePage>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [SelectLanguage],
+      declarations: [SelectLanguagePage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SelectLanguage);
+    fixture = TestBed.createComponent(SelectLanguagePage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

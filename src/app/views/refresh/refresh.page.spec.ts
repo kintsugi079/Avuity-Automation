@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { RefreshPage } from './refresh.page';
 
 describe('RefreshPage', () => {
@@ -9,7 +8,7 @@ describe('RefreshPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ RefreshPage ],
+      declarations: [RefreshPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

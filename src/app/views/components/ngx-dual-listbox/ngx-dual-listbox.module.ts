@@ -1,7 +1,6 @@
-import { NgModule, ModuleWithProviders } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NgxDualListboxComponent } from './index.component'; 
-
+import { ModuleWithProviders, NgModule } from '@angular/core';
+import { NgxDualListboxComponent } from './index.component';
 
 @NgModule({
   declarations: [NgxDualListboxComponent],

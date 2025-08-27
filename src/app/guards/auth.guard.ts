@@ -31,7 +31,7 @@ export const AuthGuard: CanActivateFn = (
         if (href.includes('wayfinder-route')) {
             resolve(true);
         } else {
-            const user = await storage.getUser();
+            const user: any = await storage.getUser();
 
             storage.emitUser(user);
 
@@ -95,6 +95,39 @@ export const AuthGuard: CanActivateFn = (
     });
 }
 
+export const HomeGuard: CanActivateFn = (
+    _route: ActivatedRouteSnapshot,
+    _state: RouterStateSnapshot
+) => {
+    const router = inject(Router);
+    const device = inject(DeviceService);
+    const storage = inject(StorageService);
+    return new Promise(async (resolve, _reject) => {
+        if (device.isMobile()) {
+            router.navigate(['/tabs/home'], { replaceUrl: true });
+            resolve(false);
+            return;
+        }
+        const user: any = await storage.getUser();
+        if (user?.useCustomDash == 1) {
+            router.navigate(['/dashboard'], { replaceUrl: true });
+            resolve(false);
+        } else {
+            resolve(true);
+        }
+    });
+}
+
+export const AuthRedirectionFn = async () => {
+    const device = inject(DeviceService);
+    const storage = inject(StorageService);
+    const user: any = await storage.getUser();
+    const route = user ? (device.isMobile() ? 'tabs/home'
+        : ((user.useCustomDash == 1) ? 'dashboard' : 'home'))
+        : 'organization';
+    return route;
+};
+
 export const AuthRedirectionGuard: CanActivateFn = (
     _route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
@@ -108,7 +141,7 @@ export const AuthRedirectionGuard: CanActivateFn = (
             resolve(true);
             return;
         }
-        const user = await storage.getUser();
+        const user: any = await storage.getUser();
         if (user) {
             const route = isMobileDevice ? '/tabs/home' : '/home';
             router.navigate([route], { replaceUrl: true });

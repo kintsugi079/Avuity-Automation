@@ -1,15 +1,23 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
-import { NavController } from '@ionic/angular';
+import { IonicModule, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { mailto } from '../../../utils/utils';
 import { LoginBll } from './login.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-login',
   templateUrl: './login.page.html',
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    TranslateModule
+  ],
   providers: [LoginBll]
 })
 export class LoginPage extends BasePage implements OnInit, OnDestroy {
