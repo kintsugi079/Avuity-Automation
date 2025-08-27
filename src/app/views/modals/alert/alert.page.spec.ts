@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { Alert } from './alert.page';
+import { AlertPage } from './alert.page';
 
 describe('Alert', () => {
-  let component: Alert;
-  let fixture: ComponentFixture<Alert>;
+  let component: AlertPage;
+  let fixture: ComponentFixture<AlertPage>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [Alert],
+      declarations: [AlertPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Alert);
+    fixture = TestBed.createComponent(AlertPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

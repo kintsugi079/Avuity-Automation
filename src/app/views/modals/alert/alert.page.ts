@@ -1,37 +1,48 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
-import { Observable } from 'rxjs';
-import { StorageService } from '../../../services/storage/storage.service';
-import { AlertBll } from './alert.bll';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { IonicModule, ModalController, PopoverController } from '@ionic/angular';
+import { Base } from 'src/app/commons/base';
+import { AlertPageBll } from './alert.page.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-alert',
   templateUrl: './alert.page.html',
   styleUrls: ['./alert.page.scss'],
-  providers: [AlertBll]
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatProgressSpinnerModule
+  ],
+  providers: [AlertPageBll]
 })
-export class Alert implements OnInit {
+export class AlertPage extends Base implements OnInit {
 
-  isLoading$: Observable<boolean>;
+  isMobileDevice: boolean;
+
+  isLoading: boolean;
 
   get baseUrl(): string {
-    return this.storage.baseUrl;
+    return this.bll.storage.baseUrl;
   }
 
   constructor(
     private popoverController: PopoverController,
-    public storage: StorageService,
-    public bll: AlertBll
-  ) { }
+    private modalController: ModalController,
+    public bll: AlertPageBll
+  ) {
+    super();
+    this.isMobileDevice = bll.isMobileDevice;
+  }
 
   ngOnInit(): void {
-    this.isLoading$ = this.bll.isLoading$;
-    this.bll.getCommunityAlerts();
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.bll.loadCommunityAlerts();
   }
 
   closeModal(): void {
-    this.popoverController.dismiss();
+    this.isMobileDevice ? this.modalController.dismiss() : this.popoverController.dismiss();
   }
 
 }

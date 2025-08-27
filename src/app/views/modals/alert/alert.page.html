@@ -1,30 +1,28 @@
 <ion-header class="pt-safe-top bg-primary">
-  <!-- <mat-spinner color="primary" class="custom-spinner" *ngIf="(isLoading$ | async)" diameter="20">
-  </mat-spinner> -->
   <div id="header" class="flex w-[100%] h-12 bg-primary">
     <div class="flex justify-between p-2 items-center w-[100%]">
       <label class="text-white font-bold text-lg">
         Notifications
       </label>
-      <button (click)="closeModal()" style="float: right; " aria-label="close">
+      <button (click)="closeModal()" style="float: right;" aria-label="close">
         <ion-icon class="text-white font-bold" size="large"
-         src="./../../../../assets/icon/svg/close-outline.svg"></ion-icon>
+          src="./../../../../assets/icon/svg/close-outline.svg"></ion-icon>
       </button>
     </div>
   </div>
 </ion-header>
+
+<div *ngIf="isLoading" class="w-full h-32 flex flex-col items-center justify-center p-4 gap-y-2">
+  <p class="font-normal text-lg text-gray-800">
+    Fetching Notifications
+  </p>
+  <mat-spinner color="primary" diameter="25"></mat-spinner>
+</div>
+
 <ion-content>
-  <div *ngIf="(isLoading$ | async)" class="w-full h-32 flex flex-col items-center justify-center p-4 gap-y-2">
-    <p class="font-normal text-lg text-gray-800">
-      Fetching Notifications
-    </p>
-    <!-- <ion-spinner class="w-8 h-8" name="crescent" type="indeterminate" color="primary"></ion-spinner> -->
-    <mat-spinner color="primary" class="custom-spinner" *ngIf="(isLoading$ | async)" diameter="25">
-    </mat-spinner>
-  </div>
   <div class="w-[100%] h-full flex p-2 justify-center"
     [ngStyle]="{'align-items': (bll.alerts.length > 0) ? 'start' : 'center'}">
-    <ion-list class="flex-1 flex-col flex-wrap w-full" *ngIf="!(isLoading$ | async) && (bll.alerts.length > 0 )">
+    <ion-list class="flex-1 flex-col flex-wrap w-full" *ngIf="!isLoading && (bll.alerts.length > 0 )">
       <ng-container *ngFor="let item of bll.alerts; let i = index">
         <ng-container *ngIf="item.type === 'request_received' ; then requestReceived"></ng-container>
         <ng-container *ngIf="item.type === 'request_accepted' ; then requestAccepted"></ng-container>
@@ -99,8 +97,8 @@
             </ion-label>
             <ion-note>
               <button style="--background-hover: transparent; --background-hover-opacity: 0;" fill="solid"
-                (click)="bll.navigateToMap(item)"
-                class="text-primary"><span class="text-white font-medium text-base">Reserve</span>
+                (click)="bll.navigateToMap(item)" class="text-primary"><span
+                  class="text-white font-medium text-base">Reserve</span>
               </button>
             </ion-note>
           </ion-item>
@@ -124,7 +122,7 @@
         </ng-template>
       </ng-container>
     </ion-list>
-    <div class="data-not-found-container" *ngIf="!(isLoading$ | async) && bll.alerts.length < 1">
+    <div class="data-not-found-container" *ngIf="!isLoading && bll.alerts.length < 1">
       <ion-icon src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
       <div>
         <ion-label class="title"> No Data Found </ion-label>

@@ -17,7 +17,7 @@ import { StorageService } from './services/storage/storage.service';
 import { ThemeService } from './services/theme/theme.service';
 import { RemoteConfigProvider } from './services/version-control/version-control.service';
 import { getAbsoluteUrl, getOrganization, mailto } from './utils/utils';
-import { Alert } from './views/modals/alert/alert.page';
+import { AlertPage } from './views/modals/alert/alert.page';
 
 @Component({
   standalone: false,
@@ -236,7 +236,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     this.alert.refreshAlertCount();
     const popover = await this.popoverController.create({
       event,
-      component: Alert,
+      component: AlertPage,
       cssClass: 'popover-web',
       alignment: 'start',
       arrow: false
