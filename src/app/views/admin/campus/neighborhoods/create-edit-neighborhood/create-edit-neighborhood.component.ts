@@ -264,7 +264,7 @@ export class CreateEditNeighborhoodComponent extends BasePage implements OnInit 
     // Kept for backward compatibility
   }
 
-  onCancel() {
+  onCancel(): void {
     this.bll.closeModal()
   }
 }

@@ -6,9 +6,9 @@ import { Observable, Subscription } from 'rxjs';
 import { FilterPipeModule } from '../../../../pipes/filter/filter.pipe.module';
 
 @Component({
+  standalone: true,
   selector: 'app-search-select',
   templateUrl: './search-select.component.html',
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

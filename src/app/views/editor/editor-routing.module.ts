@@ -14,7 +14,6 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  providers: [ChangeGuard],
   imports: [
     ChangeConfirmationModule,
     RouterModule.forChild(routes)

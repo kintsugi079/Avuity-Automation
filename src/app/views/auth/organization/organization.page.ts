@@ -1,6 +1,8 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NavController } from '@ionic/angular';
+import { AbstractControl, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { IonicModule, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { StorageService } from '../../../services/storage/storage.service';
 import { ThemeService } from '../../../services/theme/theme.service';
@@ -8,9 +10,16 @@ import { getOrganization, mailto } from '../../../utils/utils';
 import { OrganizationBll } from './organization.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-organization',
   templateUrl: './organization.page.html',
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    TranslateModule
+  ],
   providers: [OrganizationBll]
 })
 export class OrganizationPage extends BasePage implements OnInit {

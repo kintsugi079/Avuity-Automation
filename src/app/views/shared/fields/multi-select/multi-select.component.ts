@@ -18,10 +18,10 @@ enum TriggerDisplay {
 }
 
 @Component({
+  standalone: true,
   selector: 'multi-select',
   templateUrl: './multi-select.component.html',
   styleUrls: ['./multi-select.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     IonicModule,

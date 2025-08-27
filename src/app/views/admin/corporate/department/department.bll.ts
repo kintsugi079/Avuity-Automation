@@ -2,12 +2,11 @@ import { Injectable, Injector } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../commons/base.bll';
-import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
+import { CreateEditDepartmentComponent } from './create-edit-department/create-edit-department.component';
 import { department } from './department.model';
 
 @Injectable()
 export class DepartmentBll extends BaseBll {
-
 
   departmentsArray: department[] = [];
 
@@ -18,10 +17,6 @@ export class DepartmentBll extends BaseBll {
   get dataSource(): any[] {
     return this.data.items || [];
   }
-
-  // get dataSourceBuildings(): any[] {
-  //   return this.dataBuildings.items || [];
-  // }
 
   get hasError(): boolean {
     return !!this.errorMessage;
@@ -94,7 +89,15 @@ export class DepartmentBll extends BaseBll {
       }), 'alertsSub');
   }
 
-  createUpdateItem(data: { DepartmentId: string, departmentName: string, departmentDesc: string, capacity: string, BusinessDivisionId: string }, dialogRef: MatDialogRef<CreateEditItemComponent>): void {
+  createUpdateItem(data: {
+    DepartmentId: string,
+    departmentName: string,
+    departmentDesc: string,
+    capacity: string,
+    BusinessDivisionId: string
+  },
+    dialogRef: MatDialogRef<CreateEditDepartmentComponent>
+  ): void {
     delete this.errorMessage;
     this.loadingSubject.next(true);
     const formData = new FormData();
@@ -122,7 +125,7 @@ export class DepartmentBll extends BaseBll {
         dialogRef.close(true);
       }))
       .subscribe({
-        next: (res: any) => {
+        next: (_res: any) => {
           if (this.isDestroyed) {
             return;
           }
@@ -139,8 +142,6 @@ export class DepartmentBll extends BaseBll {
         }
       }), 'dataSub');
   }
-
-
 
   deleteItem(id: string): void {
     delete this.errorMessage;
@@ -172,7 +173,6 @@ export class DepartmentBll extends BaseBll {
         }
       }), 'dataSub');
   }
-
 
   transform(data: any[], filterProperty: string, filter: string): any[] {
     const filterValue = filter.toLowerCase();

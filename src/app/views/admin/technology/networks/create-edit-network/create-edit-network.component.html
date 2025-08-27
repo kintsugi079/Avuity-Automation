@@ -1,0 +1,83 @@
+<h1 mat-dialog-title>{{data?.item?.NetworkId?'Update':'Create'}} Network</h1>
+
+<mat-dialog-content>
+  <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner>
+  <form [hidden]="isLoading" [formGroup]="form" class="flex flex-col w-full space-y-2">
+
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+      <mat-select formControlName="BuildingId" disableRipple
+        class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm"
+        (selectionChange)="changeBuilding()">
+        <mat-option *ngFor="let buiding of buildings" [value]="buiding.id">
+          {{buiding.name}}
+        </mat-option>
+      </mat-select>
+      <ion-text color="danger" *ngIf="form.controls.BuildingId.invalid  &&
+            (form.controls.BuildingId.touched || form.controls.BuildingId.dirty)">
+        <span class="text-xs">Building is Required</span>
+      </ion-text>
+    </div>
+
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Floor</p>
+      <mat-select formControlName="FloorId" disableRipple
+        class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+        <mat-option *ngFor="let floor of floors" [value]="floor.id">
+          {{floor.name}}
+        </mat-option>
+      </mat-select>
+      <ion-text color="danger" *ngIf="form.controls.FloorId.invalid  &&
+            (form.controls.FloorId.touched || form.controls.FloorId.dirty)">
+        <span class="text-xs">Floor is Required</span>
+      </ion-text>
+    </div>
+
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Additional Floors</p>
+      <mat-select formControlName="otherFloors" disableRipple
+        class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm" #select
+        multiple>
+        <mat-option *ngFor="let floor of floors" [value]="floor.id">
+          {{floor.name}}
+        </mat-option>
+      </mat-select>
+    </div>
+
+
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Network Type</p>
+      <mat-select formControlName="NetworkTypeId" disableRipple
+        class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">
+        <mat-option *ngFor="let network of data.bll?.networkTypes" [value]="network.NetworkTypeId">
+          {{network.networkTypeName}}
+        </mat-option>
+      </mat-select>
+      <ion-text color="danger" *ngIf="form.controls.NetworkTypeId.invalid  &&
+            (form.controls.NetworkTypeId.touched || form.controls.NetworkTypeId.dirty)">
+        <span class="text-xs">Network Type is Required</span>
+      </ion-text>
+    </div>
+
+    <div>
+      <p class="text-gray-800 font-medium text-sm py-1">Network Name</p>
+      <div class="relative rounded-md shadow-sm">
+        <input formControlName="networkName" type="text"
+          class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+      </div>
+      <ion-text color="danger" *ngIf="form.controls.networkName.invalid  &&
+            (form.controls.networkName.touched || form.controls.networkName.dirty)">
+        <span class="text-xs">Network Name is Required</span>
+      </ion-text>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton="outlined" color="basic" cdkFocusInitial (click)="onCancel()">
+    Cancel
+  </button>
+  <button matButton="filled" color="primary" [disabled]="form.invalid" (click)="createUpdateNetwork()">
+    Save
+  </button>
+</mat-dialog-actions>

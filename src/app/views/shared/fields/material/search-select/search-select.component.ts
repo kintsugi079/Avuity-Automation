@@ -22,10 +22,10 @@ import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pi
 import { SelectOption } from '../../../models/options';
 
 @Component({
+  standalone: true,
   selector: 'mat-search-select',
   templateUrl: './search-select.component.html',
   styleUrls: ['./search-select.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

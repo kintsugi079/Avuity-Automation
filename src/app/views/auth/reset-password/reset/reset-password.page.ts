@@ -1,14 +1,25 @@
+import { CommonModule } from '@angular/common';
 import { Component, isDevMode } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { NavController } from '@ionic/angular';
 import { fromEvent } from 'rxjs';
 import { Base } from '../../../../commons/base';
+import { DirectivesModule } from '../../../../directives/directives.module';
 import { ResetPasswordBll } from './reset-password.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-reset-password',
   templateUrl: './reset-password.page.html',
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatProgressBarModule,
+    DirectivesModule,
+  ],
   providers: [ResetPasswordBll]
 })
 export class ResetPasswordPage extends Base {

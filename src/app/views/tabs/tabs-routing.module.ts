@@ -10,17 +10,21 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'calendar',
-        pathMatch: 'full'
+        pathMatch: 'full',
+        redirectTo: 'calendar'
+      },
+      {
+        path: 'social-login-auth',
+        loadComponent: () => import('./../../views/auth/social-login-auth/social-login-auth.page').then(m => m.SocialLoginAuthPage)
       },
       {
         path: 'home/:location',
-        loadChildren: () => import('../home/home.module').then(m => m.HomePageModule),
+        loadComponent: () => import('../home/home.page').then(m => m.HomePage),
         canActivate: [AuthGuard]
       },
       {
         path: 'home',
-        loadChildren: () => import('../home/home.module').then(m => m.HomePageModule),
+        loadComponent: () => import('../home/home.page').then(m => m.HomePage),
         canActivate: [AuthGuard]
       },
       {
@@ -45,7 +49,7 @@ const routes: Routes = [
       },
       {
         path: 'profile',
-        loadChildren: () => import('../profile/profile.module').then(m => m.ProfilePageModule),
+        loadComponent: () => import('../profile/profile.page').then(m => m.ProfilePage),
         canActivate: [AuthGuard]
       },
       {
@@ -57,16 +61,11 @@ const routes: Routes = [
         path: 'wayfinder-route/:entry',
         loadChildren: () => import('../wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule),
         canActivate: [AuthGuard]
-
       },
       {
         path: 'wayfinder-route/:entry/:organization',
         loadChildren: () => import('../wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule),
         canActivate: [AuthGuard]
-      },
-      {
-        path: 'social-login-auth',
-        loadChildren: () => import('./../../views/auth/social-login-auth/social-login-auth.module').then(m => m.SocialLoginAuthPageModule)
       },
       {
         path: '**',

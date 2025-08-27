@@ -5,15 +5,9 @@
 
 mat-select {
   display: flex;
-  height: 2rem
-    /* 32px */
-  ;
-  padding-left: 0.75rem
-    /* 12px */
-  ;
-  padding-right: 0.75rem
-    /* 12px */
-  ;
+  height: 2rem /* 32px */;
+  padding-left: 0.75rem /* 12px */;
+  padding-right: 0.75rem /* 12px */;
 }
 
 .custom-segment {
@@ -97,7 +91,7 @@ textarea {
 }
 
 :host ::ng-deep .custom-spinner circle {
-  stroke: #1E90FF;
+  stroke: #1e90ff;
 }
 
 ::ng-deep .days-btn.ng-star-inserted.on-selected {

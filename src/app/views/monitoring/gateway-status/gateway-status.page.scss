@@ -3,10 +3,6 @@
   --content-height: calc(100vh - 52px - 16px - 56px * 2 - 16px);
 }
 
-.content {
-  overflow-x: hidden;
-}
-
 .mat-mdc-header-cell ion-select {
   color: #888 !important;
 }
@@ -76,30 +72,6 @@
 
 ion-icon {
   pointer-events: none;
-}
-
-.box {
-  width: 36px;
-  text-align: center;
-  padding: 4px 0;
-  margin: 0 auto;
-  color: white;
-  font-size: 12px;
-}
-
-.green {
-  background-color: rgba(102, 189, 120, 1);
-}
-
-.red {
-  background-color: rgba(240, 80, 80, 1);
-}
-
-mat-select {
-  display: flex !important;
-  height: 2rem /* 32px */ !important;
-  padding-left: 0.75rem /* 12px */ !important;
-  padding-right: 0.75rem /* 12px */ !important;
 }
 
 ::ng-deep .mat-button-focus-overlay {

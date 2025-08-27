@@ -1,16 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-refresh',
   templateUrl: './refresh.page.html',
-  styleUrls: ['./refresh.page.scss']
+  imports: [IonicModule]
 })
-export class RefreshPage implements OnInit {
+export class RefreshPage {
 
   constructor() { }
-
-  ngOnInit(): void {
-  }
 
 }

@@ -1,10 +1,14 @@
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Device } from '@capacitor/device';
-import { ActionSheetController, AlertController, NavController } from '@ionic/angular';
+import { ActionSheetController, AlertController, IonicModule, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { AcceptType } from '../../commons/accept-types';
 import { BasePage } from '../../commons/base.page';
 import { Language } from '../../commons/i18n.model';
@@ -12,16 +16,27 @@ import { AppSettings } from '../../services/app-settings/app-settings';
 import { DeviceService } from '../../services/device/device.service';
 import { SessionService } from '../../services/session/session.service';
 import { getAbsoluteUrl, isUndefined, mailto, toBoolean } from '../../utils/utils';
+import { AccessTokenComponentModule } from '../modals/acess-token/access-token.component.module';
 import { AcessTokenComponent } from '../modals/acess-token/acess-token.component';
 import { I18nService } from './../../services/i18n/i18n.service';
 import { ProfileBll } from './profile.bll';
 import { FloorDetails, User } from './profile.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-profile',
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatFormFieldModule,
+    MatCheckboxModule,
+    TranslateModule,
+    AccessTokenComponentModule
+  ],
   providers: [ProfileBll]
 })
 export class ProfilePage extends BasePage implements OnInit {

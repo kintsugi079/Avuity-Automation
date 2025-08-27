@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 import { ViewGatewayComponent } from './view-gateway.component';
 
-describe('GatewayViewComponent', () => {
+describe('ViewGatewayComponent', () => {
   let component: ViewGatewayComponent;
   let fixture: ComponentFixture<ViewGatewayComponent>;
 

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { IonicModule, NavController } from '@ionic/angular';
 import { take } from 'rxjs';
 import { ApiService } from '../../../services/api/api.service';
 import { DeviceService } from '../../../services/device/device.service';
@@ -8,10 +8,11 @@ import { StorageService } from '../../../services/storage/storage.service';
 import { ToastService } from '../../../services/toast/toast.service';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-social-login-auth',
   templateUrl: './social-login-auth.page.html',
-  styleUrls: ['./social-login-auth.page.scss']
+  styleUrls: ['./social-login-auth.page.scss'],
+  imports: [IonicModule]
 })
 export class SocialLoginAuthPage implements OnInit {
 
@@ -42,7 +43,7 @@ export class SocialLoginAuthPage implements OnInit {
         this.toast.presentToast('Login Successful', 2000, 'success');
         this.storage.setUser(res.user).then(() => {
           // this.menu.updateMenu(true);
-          const redirectUrl = this.route?.snapshot?.queryParamMap?.get('redirect');
+          const redirectUrl = this.route.snapshot.queryParamMap.get('redirect');
           const route = this.isMobileDevice ? 'tabs/home' : (redirectUrl || 'home');
           this.nav.navigateRoot(route, { replaceUrl: true });
         });

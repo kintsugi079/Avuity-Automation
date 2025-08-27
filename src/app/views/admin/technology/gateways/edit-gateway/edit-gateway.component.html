@@ -233,9 +233,9 @@
           <div class="relative rounded-md shadow-sm">
             <input type="number" [(ngModel)]="G_mvmt_threshold" min="0" max="100" [value]="95"
               class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
-              <mat-hint *ngIf="G_mvmt_threshold < 0 || G_mvmt_threshold > 100">
-                <span class="field-hint">Value must be between 0 and 100.</span>
-              </mat-hint>  
+            <mat-hint *ngIf="G_mvmt_threshold < 0 || G_mvmt_threshold > 100">
+              <span class="field-hint">Value must be between 0 and 100.</span>
+            </mat-hint>
           </div>
         </div>
         <div class="field">
@@ -243,9 +243,9 @@
           <div class="relative rounded-md shadow-sm">
             <input type="number" [(ngModel)]="gmvmt_lower" min="0" max="100" [value]="70"
               class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
-              <mat-hint *ngIf="gmvmt_lower < 0 || gmvmt_lower > 100" >
-                <span class="field-hint">Value must be between 0 and 100.</span>
-              </mat-hint>  
+            <mat-hint *ngIf="gmvmt_lower < 0 || gmvmt_lower > 100">
+              <span class="field-hint">Value must be between 0 and 100.</span>
+            </mat-hint>
           </div>
         </div>
         <div class="field">
@@ -253,9 +253,9 @@
           <div class="relative rounded-md shadow-sm">
             <input type="number" [(ngModel)]="gmvmt_upper" min="0" max="100" [value]="100"
               class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
-              <mat-hint *ngIf="gmvmt_upper < 0 || gmvmt_upper > 100">
-                <span class="field-hint">Value must be between 0 and 100.</span>
-              </mat-hint>  
+            <mat-hint *ngIf="gmvmt_upper < 0 || gmvmt_upper > 100">
+              <span class="field-hint">Value must be between 0 and 100.</span>
+            </mat-hint>
           </div>
         </div>
         <div class="field">
@@ -264,8 +264,8 @@
             <input type="number" [(ngModel)]="confidence_lower" min="0" max="1" step="0.01" [value]="0.1"
               class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
             <mat-hint *ngIf="confidence_lower < 0 || confidence_lower > 1">
-              <span class="field-hint">  Value must be between 0 and 1.</span>
-            </mat-hint>    
+              <span class="field-hint"> Value must be between 0 and 1.</span>
+            </mat-hint>
           </div>
         </div>
         <div class="field">
@@ -273,10 +273,10 @@
           <div class="relative rounded-md shadow-sm">
             <input type="number" [(ngModel)]="confidence_upper" min="0" max="1" step="0.01" [value]="0.5"
               class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
-           
+
             <mat-hint *ngIf="confidence_upper < 0 || confidence_upper > 1">
-              <span class="field-hint">  Value must be between 0 and 1.</span>
-            </mat-hint>    
+              <span class="field-hint"> Value must be between 0 and 1.</span>
+            </mat-hint>
 
           </div>
         </div>
@@ -285,9 +285,9 @@
           <div class="relative rounded-md shadow-sm">
             <input type="number" [(ngModel)]="NMSThreshold" min="0" max="1" step="0.01" [value]="0.2"
               class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
-            <mat-hint  *ngIf="NMSThreshold < 0 || NMSThreshold > 1">
-              <span class="field-hint">  Value must be between 0 and 1.</span>
-            </mat-hint> 
+            <mat-hint *ngIf="NMSThreshold < 0 || NMSThreshold > 1">
+              <span class="field-hint"> Value must be between 0 and 1.</span>
+            </mat-hint>
           </div>
         </div>
         <div class="field">
@@ -296,8 +296,8 @@
             <input type="number" [(ngModel)]="EnhaNumer" min="0" max="1" step="0.01" [value]="0.5"
               class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
             <mat-hint *ngIf="EnhaNumer < 0 || EnhaNumer > 1">
-              <span class="field-hint">  Value must be between 0 and 1.</span>
-            </mat-hint> 
+              <span class="field-hint"> Value must be between 0 and 1.</span>
+            </mat-hint>
           </div>
         </div>
         <div class="field">
@@ -456,7 +456,7 @@
             <span class="field-hint">* Required</span>
           </mat-hint>
         </div>
-       
+
         <div class="field">
           <p class="text-gray-800 font-medium text-sm py-1">Gateway Name</p>
           <div class="relative rounded-md shadow-sm">

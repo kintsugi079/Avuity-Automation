@@ -1,0 +1,131 @@
+<h1 mat-dialog-title> {{data?.networkName}}</h1>
+
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content>
+  <section>
+    <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+      <tr class="odd:bg-white even:bg-gray-50 ">
+        <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          Network ID
+        </th>
+        <td class="px-6 py-4 border">
+          {{data?.NetworkId}}
+        </td>
+      </tr>
+      <tr class="odd:bg-white even:bg-gray-50 ">
+        <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          Network Type Name
+        </th>
+        <td class="px-6 py-4 border">
+          {{data?.networkTypeName}}
+        </td>
+      </tr>
+      <tr class="odd:bg-white even:bg-gray-50 ">
+        <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          Floor Name
+        </th>
+        <td class="px-6 py-4 border">
+          {{data?.floorName}}
+        </td>
+      </tr>
+      <tr class="odd:bg-white even:bg-gray-50 ">
+        <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+          Network Name
+        </th>
+        <td class="px-6 py-4 border">
+          {{data?.networkName}}
+        </td>
+      </tr>
+    </table>
+
+    <div class="flex space-x-2 items-center pb-4" style="margin-top: 15px;">
+      <button matButton="filled" color="primary" (click)="addGateway()">
+        Add Gateway
+      </button>
+      <span class="flex-grow"></span>
+      <button matButton="outlined" (click)="monitorUnmonitorNetwork(true)">
+        Monitor Gateway & Sensors
+      </button>
+      <button matButton="filled" color="warn" (click)="monitorUnmonitorNetwork(false)">
+        Stop Monitoring Gateway & Sensors
+      </button>
+    </div>
+
+    <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+      <tr>
+        <th class="px-6 py-4 whitespace-nowrap border">Gateway ID</th>
+        <th class="px-6 py-4 whitespace-nowrap border">Gateway Code</th>
+        <th class="px-6 py-4 whitespace-nowrap border">Gateway Name</th>
+        <th class="px-6 py-4 whitespace-nowrap border">Monitored?</th>
+        <th class="px-6 py-4 whitespace-nowrap border"></th>
+      </tr>
+      <tr *ngFor="let gateway of gateways">
+        <td class="px-6 py-4 border">{{gateway.GatewayId}}</td>
+        <td class="px-6 py-4 border">{{gateway.gatewayCode}}</td>
+        <td class="px-6 py-4 border">{{gateway.gatewayName}}</td>
+        <td class="px-6 py-4 border">{{gateway.isMonitored}}</td>
+        <td class="px-6 py-4 border">
+          <a matIconButton color="primary" class="small-icon-button"
+            href="{{baseUrl}}/gateways/view-gateway/{{gateway.GatewayId}}" target="_blank">
+            <mat-icon>visibility</mat-icon>
+          </a>
+          <a matIconButton color="primary" class="small-icon-button"
+            href="{{baseUrl}}/gateways/edit-gateway/{{gateway.GatewayId}}" target="_blank">
+            <mat-icon>edit</mat-icon>
+          </a>
+
+          <button matIconButton color="warn" class="small-icon-button" (click)="deleteGateway(gateway)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+    </table>
+
+    <div class="flex space-x-2 items-center pb-4" style="margin-top: 15px;">
+      <button matButton="filled" color="primary" (click)="addSensor()">
+        Add Sensor
+      </button>
+    </div>
+
+    <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+      <tr>
+        <th class="px-6 py-4 whitespace-nowrap border">Sensor ID</th>
+        <th class="px-6 py-4 whitespace-nowrap border">Last Logged Message</th>
+        <th class="px-6 py-4 whitespace-nowrap border">Signal Lvl</th>
+        <th class="px-6 py-4 whitespace-nowrap border">Battery Lvl</th>
+        <th class="px-6 py-4 whitespace-nowrap border">Monitored?</th>
+        <th class="px-6 py-4 whitespace-nowrap border"></th>
+      </tr>
+      <tr *ngFor="let sensor of sensors">
+        <td class="px-6 py-4 border">{{sensor.SensorId}}</td>
+        <td class="px-6 py-4 border">{{sensor.lastLogTs}}</td>
+        <td class="px-6 py-4 border"> <img [src]="signalLevel(sensor.signalLvl)" style="height: 20px;" /></td>
+        <td class="px-6 py-4 border"><img [src]="batteryLevel(sensor.batteryLvl)" style="height: 15px;" /></td>
+        <td class="px-6 py-4 border">{{sensor.isMonitored}}</td>
+        <td class="px-6 py-4 border" style="min-width: 130px;">
+          <a matIconButton color="primary" class="small-icon-button"
+            href="{{baseUrl}}/sensors/view-sensor/{{sensor.SensorId}}" target="_blank">
+            <mat-icon>visibility</mat-icon>
+          </a>
+          <a matIconButton color="primary" class="small-icon-button"
+            href="{{baseUrl}}/sensors/edit-sensor/{{sensor.SensorId}}" target="_blank">
+            <mat-icon>edit</mat-icon>
+          </a>
+
+          <button matIconButton color="warn" class="small-icon-button" (click)="deleteSensor(sensor)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </tr>
+    </table>
+
+  </section>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton="outlined" color="basic" cdkFocusInitial (click)="onCancel()">
+    Cancel
+  </button>
+</mat-dialog-actions>

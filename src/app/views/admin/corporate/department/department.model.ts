@@ -1,9 +1,9 @@
 export interface department {
-  DepartmentId : string;
-  departmentName : string;
-  departmentDesc : string;
-  capacity : string;
-  sqft : string;
+  DepartmentId: string;
+  departmentName: string;
+  departmentDesc: string;
+  capacity: string;
+  sqft: string;
   BusinessDivisionId: string;
   businessDivisionName: string;
 }

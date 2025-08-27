@@ -13,10 +13,10 @@ import { uid } from '../../../../utils/utils';
 import { SelectOption } from '../../models/options';
 
 @Component({
+  standalone: true,
   selector: 'single-select',
   templateUrl: './single-select.component.html',
   styleUrls: ['./single-select.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     IonicModule,

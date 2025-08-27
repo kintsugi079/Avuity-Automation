@@ -4,10 +4,10 @@ import { Base } from '../../../../commons/base';
 import { ChartService } from '../../../../services/chart/chart.service';
 
 @Component({
+  standalone: true,
   selector: 'calendar-heatmap',
   templateUrl: './calendar-heatmap.component.html',
   styleUrls: ['./calendar-heatmap.component.scss'],
-  standalone: true,
   imports: [CommonModule],
   providers: [ChartService]
 })

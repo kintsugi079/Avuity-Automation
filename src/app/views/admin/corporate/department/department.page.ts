@@ -6,10 +6,10 @@ import { MatTableDataSource } from '@angular/material/table';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
-import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
+import { CreateEditDepartmentComponent } from './create-edit-department/create-edit-department.component';
 import { DepartmentBll } from './department.bll';
 import { department } from './department.model';
-import { ViewItemComponent } from './view-item/view-item.component';
+import { ViewDepartmentComponent } from './view-department/view-department.component';
 
 @Component({
   standalone: false,
@@ -116,14 +116,14 @@ export class DepartmentPage extends BasePage implements OnInit {
   }
 
   viewItem(item?: department) {
-    const dialogRef = this.dialog.open(ViewItemComponent, {
+    this.dialog.open(ViewDepartmentComponent, {
       data: item,
       width: '40rem'
     });
   }
 
   createEditItem(item?: department) {
-    const dialogRef = this.dialog.open(CreateEditItemComponent, {
+    const dialogRef = this.dialog.open(CreateEditDepartmentComponent, {
       data: item,
       width: '40rem'
     });
@@ -134,9 +134,7 @@ export class DepartmentPage extends BasePage implements OnInit {
     })
   }
 
-
   deleteItem(item: department) {
-
     const dialogId = 'delete-confirmation-dialog';
     let dialogRef = this.dialog.getDialogById(dialogId);
     if (dialogRef) {

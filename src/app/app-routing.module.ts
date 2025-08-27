@@ -1,61 +1,54 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, Route, RouterModule, Routes } from '@angular/router';
 import { AdminGuard } from './guards/admin.guard';
-import { AuthGuard, AuthRedirectionGuard } from './guards/auth.guard';
-import { RouteGuard } from './guards/route.guard';
+import { AuthGuard, AuthRedirectionFn, AuthRedirectionGuard, HomeGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'auth',
-    pathMatch: 'full'
-  },
-  {
-    path: 'auth',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/auth-bridge/auth-bridge.module').then(m => m.AuthBridgePageModule),
-    canActivate: [AuthRedirectionGuard]
+    pathMatch: 'full',
+    redirectTo: AuthRedirectionFn
   },
   {
     path: 'organization',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/organization/organization.module').then(m => m.OrganizationPageModule),
+    loadComponent: () => import('./views/auth/organization/organization.page').then(m => m.OrganizationPage),
     canActivate: [AuthRedirectionGuard]
   },
   {
     path: 'login',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/login/login.module').then(m => m.LoginPageModule),
+    loadComponent: () => import('./views/auth/login/login.page').then(m => m.LoginPage),
     canActivate: [AuthRedirectionGuard]
   },
   {
     path: 'social-login-auth',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/social-login-auth/social-login-auth.module').then(m => m.SocialLoginAuthPageModule),
+    loadComponent: () => import('./views/auth/social-login-auth/social-login-auth.page').then(m => m.SocialLoginAuthPage),
     canActivate: [AuthRedirectionGuard]
   },
   {
     path: 'password-reset',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/reset-password/request/password-reset.module').then(m => m.PasswordResetPageModule),
+    loadComponent: () => import('./views/auth/reset-password/request/password-reset.page').then(m => m.PasswordResetPage),
     canActivate: [AuthRedirectionGuard]
   },
   {
     path: 'reset-password',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/reset-password/reset/reset-password.module').then(m => m.ResetPasswordPageModule),
+    loadComponent: () => import('./views/auth/reset-password/reset/reset-password.page').then(m => m.ResetPasswordPage),
     canActivate: [AuthRedirectionGuard]
   },
   {
     path: 'register',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/auth/register/register.module').then(m => m.RegisterPageModule),
+    loadComponent: () => import('./views/auth/register/register.page').then(m => m.RegisterPage),
     canActivate: [AuthRedirectionGuard]
   },
   {
     path: 'home',
-    loadChildren: () => import('./views/home/home.module').then(m => m.HomePageModule),
-    canActivate: [AuthGuard, RouteGuard]
+    loadComponent: () => import('./views/home/home.page').then(m => m.HomePage),
+    canActivate: [AuthGuard, HomeGuard]
   },
   {
     path: 'dashboard',
@@ -99,7 +92,7 @@ const routes: Routes = [
   },
   {
     path: 'profile',
-    loadChildren: () => import('./views/profile/profile.module').then(m => m.ProfilePageModule),
+    loadComponent: () => import('./views/profile/profile.page').then(m => m.ProfilePage),
     canActivate: [AuthGuard]
   },
   {
@@ -340,15 +333,15 @@ const routes: Routes = [
   },
   {
     path: 'refresh',
-    loadChildren: () => import('./views/refresh/refresh.module').then(m => m.RefreshPageModule)
+    loadComponent: () => import('./views/refresh/refresh.page').then(m => m.RefreshPage)
   },
   {
     path: 'update-app',
-    loadChildren: () => import('./views/placeholder/update-app/update-app.module').then(m => m.UpdateAppPageModule)
+    loadComponent: () => import('./views/placeholder/update-app/update-app.page').then(m => m.UpdateAppPage)
   },
   {
     path: 'tablet-settings',
-    loadChildren: () => import('./views/tablet-settings/tablet-settings.module').then(m => m.TabletSettingsPageModule),
+    loadComponent: () => import('./views/tablet-settings/tablet-settings.page').then(m => m.TabletSettingsPage),
     canActivate: [AuthGuard]
   },
   {
@@ -607,16 +600,9 @@ const fallBackRoute: Route = {
 };
 
 @NgModule({
-  providers: [
-    AuthRedirectionGuard,
-    AuthGuard,
-    RouteGuard,
-    AdminGuard
-  ],
   imports: [
     RouterModule.forRoot([...routes, commandCenterRoutes, fallBackRoute],
       {
-        //enableTracing: true,
         useHash: true,
         preloadingStrategy: PreloadAllModules,
         onSameUrlNavigation: 'reload'

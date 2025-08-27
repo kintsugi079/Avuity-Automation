@@ -1,7 +1,11 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute } from '@angular/router';
 import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
-import { ModalController, NavController } from '@ionic/angular';
+import { IonicModule, ModalController, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { AlertService } from '../../services/alerts/alerts.service';
@@ -10,17 +14,30 @@ import { DayMonthTranslateService } from '../../services/i18n/day-month-translat
 import { ToastService } from '../../services/toast/toast.service';
 import { MapBll } from '../map/map.bll';
 import { Alert } from '../modals/alert/alert.page';
+import { BookingInfoPageModule } from '../modals/booking-info/booking-info.module';
 import { BookingInfoPage } from '../modals/booking-info/booking-info.page';
+import { ReserveBookingPageModule } from '../modals/reserve-booking/reserve-booking.module';
 import { ReserveBookingPage } from '../modals/reserve-booking/reserve-booking.page';
+import { ViewMembersPageModule } from '../modals/view-members/view-members.module';
 import { ViewMembersPage } from '../modals/view-members/view-members.page';
 import { HomeBll } from './home.bll';
 import { Booking, CommunityFeed, Favorite, Feed, GeneralAdmission, Group, Home } from './home.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatIconModule,
+    TranslateModule,
+    BookingInfoPageModule,
+    ViewMembersPageModule,
+    ReserveBookingPageModule
+  ],
   providers: [BarcodeScanner, MapBll, HomeBll]
 })
 export class HomePage extends BasePage implements OnInit {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Injectable, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
 import { FloorMapComponent } from './floor-map.component';
 
@@ -11,5 +11,4 @@ import { FloorMapComponent } from './floor-map.component';
     declarations: [FloorMapComponent],
     exports: [FloorMapComponent]
 })
-
 export class FloorMapModule { }

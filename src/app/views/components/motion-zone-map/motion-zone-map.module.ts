@@ -3,8 +3,8 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { IonicModule } from '@ionic/angular';
-import { MotionZoneMapComponent } from './motion-zone-map.component';
 import { MaterialModule } from '../../admin/technology/sensors/material.module';
+import { MotionZoneMapComponent } from './motion-zone-map.component';
 
 @NgModule({
     imports: [

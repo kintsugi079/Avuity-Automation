@@ -107,7 +107,7 @@ export class EditGatewayComponent extends BasePage implements OnInit {
   confidence_upper: number = 0.5; // Default value: 0.5, Range: 0-1 (float)
   NMSThreshold: number = 0.2; // Default value: 0.2, Range: 0-1 (float)
   EnhaNumer: number = 0.5; // Default value: 0.5, Range: 0-1 (float)
-  livefw:number = 1;
+  livefw: number = 1;
 
   channels: any[];
 
@@ -204,8 +204,8 @@ export class EditGatewayComponent extends BasePage implements OnInit {
           this.NMSThreshold = this.gateway.vuaiGateway.NMSThreshold ?? 0.2;
           this.EnhaNumer = this.gateway.vuaiGateway.EnhaNumer ?? 0.5;
           this.livefw = this.gateway.vuaiGateway.livefw ?? 1;
-         
-  
+
+
 
           this.GatewayId = this.gateway.GatewayId;
           this.NetworkId = this.gateway.NetworkId;
@@ -332,16 +332,16 @@ export class EditGatewayComponent extends BasePage implements OnInit {
 
   get valid(): boolean {
     return !isNullOrWhitespace(this.Channel) &&
-           this.G_mvmt_threshold >= 0 && this.G_mvmt_threshold <= 100 &&
-           this.gmvmt_lower >= 0 && this.gmvmt_lower <= 100 &&
-           this.gmvmt_upper >= 0 && this.gmvmt_upper <= 100 &&
-           this.confidence_lower >= 0 && this.confidence_lower <= 1 &&
-           this.confidence_upper >= 0 && this.confidence_upper <= 1 &&
-           this.NMSThreshold >= 0 && this.NMSThreshold <= 1 &&
-           this.EnhaNumer >= 0 && this.EnhaNumer <= 1;
+      this.G_mvmt_threshold >= 0 && this.G_mvmt_threshold <= 100 &&
+      this.gmvmt_lower >= 0 && this.gmvmt_lower <= 100 &&
+      this.gmvmt_upper >= 0 && this.gmvmt_upper <= 100 &&
+      this.confidence_lower >= 0 && this.confidence_lower <= 1 &&
+      this.confidence_upper >= 0 && this.confidence_upper <= 1 &&
+      this.NMSThreshold >= 0 && this.NMSThreshold <= 1 &&
+      this.EnhaNumer >= 0 && this.EnhaNumer <= 1;
   }
 
-  onCancel() {
+  onCancel(): void {
     this.router.navigate(['/gateways']);
   }
 
@@ -380,8 +380,8 @@ export class EditGatewayComponent extends BasePage implements OnInit {
       formData.append('enable_wifi', this.EnableWifi ? '1' : '0');
       formData.append('wifi_ssid', this.WifiSSID);
       formData.append('wifi_password', this.WifiPassword);
-     
-    }else if (this.selectedIndex === 2) {
+
+    } else if (this.selectedIndex === 2) {
       if (this.vuai_gateway_id != '') {
         url = 'vuai-gateway/advance-config-update';
         formData.append('GatewayId', this.GatewayId);

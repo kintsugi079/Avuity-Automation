@@ -1,16 +1,14 @@
 import {
   Component,
-  OnInit,
-  Input,
-  Output,
-  EventEmitter,
   ContentChild,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
   TemplateRef
 } from '@angular/core';
-
 import { ListSelection, ListSelectionImpl } from './list-selection';
 import { difference } from './set';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   standalone: false,
@@ -136,6 +134,7 @@ import { MatIconModule } from '@angular/material/icon';
 </table>`
 })
 export class NgxDualListboxComponent implements OnInit {
+
   @Input() key = 'id';
   @Input() items: any[];
   @Input('selectedItems') _selectedItems: any[];
@@ -170,18 +169,18 @@ export class NgxDualListboxComponent implements OnInit {
   }
 
   toggleAvailable() {
-    if(this.availableItems.isAllSelected()){
+    if (this.availableItems.isAllSelected()) {
       this.availableItems.unSelectAll();
-    }else{
+    } else {
       this.availableItems.selectAll();
     }
-   
+
   }
 
   toggleSelected() {
-    if(this.selectedItems.isAllSelected()){
+    if (this.selectedItems.isAllSelected()) {
       this.selectedItems.unSelectAll();
-    }else{
+    } else {
       this.selectedItems.selectAll();
     }
   }
@@ -192,6 +191,7 @@ export class NgxDualListboxComponent implements OnInit {
     this.availableItems = to;
     this.selectedItemsChange.emit(this.selectedItems.totalItems);
   }
+
 }
 
 const transfer = (from: ListSelection, to: ListSelection) => {

@@ -37,10 +37,10 @@ import { Option, OptionGroup } from '../../../models/options';
 import '../../../../../utils/ext';
 
 @Component({
+  standalone: true,
   selector: 'mat-multi-select-grp',
   templateUrl: './multi-select-grp.component.html',
   styleUrls: ['./multi-select-grp.component.scss'],
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

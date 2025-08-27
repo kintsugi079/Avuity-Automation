@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { GatewayEditComponent } from './edit-gateway.component';
+import { EditGatewayComponent } from './edit-gateway.component';
 
-describe('GatewayEditComponent', () => {
-  let component: GatewayEditComponent;
-  let fixture: ComponentFixture<GatewayEditComponent>;
+describe('EditGatewayComponent', () => {
+  let component: EditGatewayComponent;
+  let fixture: ComponentFixture<EditGatewayComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [GatewayEditComponent],
+      declarations: [EditGatewayComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(GatewayEditComponent);
+    fixture = TestBed.createComponent(EditGatewayComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));
