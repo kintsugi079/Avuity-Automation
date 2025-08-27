@@ -607,16 +607,9 @@ const fallBackRoute: Route = {
 };
 
 @NgModule({
-  providers: [
-    AuthRedirectionGuard,
-    AuthGuard,
-    RouteGuard,
-    AdminGuard
-  ],
   imports: [
     RouterModule.forRoot([...routes, commandCenterRoutes, fallBackRoute],
       {
-        //enableTracing: true,
         useHash: true,
         preloadingStrategy: PreloadAllModules,
         onSameUrlNavigation: 'reload'
