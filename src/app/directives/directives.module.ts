@@ -17,9 +17,6 @@ import { ResizeElementDirective } from './resize-element.directives';
         VarDirective,
         ResizeElementDirective
     ],
-    declarations: [
-       
-    ],
     exports: [
         AutoFocusDirective,
         DisableControlDirective,
