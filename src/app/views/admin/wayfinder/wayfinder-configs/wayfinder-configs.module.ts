@@ -6,7 +6,6 @@ import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { AuthImageComponent } from '../../../../views/shared/auth-image/auth-image.component';
-import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { ColorComponent } from '../../../../views/shared/fields/color/color.component';
 import { ImgFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
@@ -41,7 +40,6 @@ import { WayfinderConfigsPage } from './wayfinder-configs.page';
     DomSanitizerPipeModule,
     HighlightPipeModule,
     DirectivesModule,
-    DeleteConfirmationComponent,
     WayfinderConfigsRoutingModule
   ]
 })

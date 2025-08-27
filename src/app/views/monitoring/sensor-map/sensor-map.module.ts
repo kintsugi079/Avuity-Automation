@@ -6,7 +6,6 @@ import { DirectivesModule } from '../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.module';
 import { FloorMapModule } from '../../../views/components/floor-map/floor-map.module';
-import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatMultiSelectGrpComponent } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
 import { MatMultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
@@ -39,7 +38,6 @@ import { SensorMapPage } from './sensor-map.page';
     MatSearchMultiSelectComponent,
     MatMultiSelectGrpComponent,
     NoDataFoundComponent,
-    DeleteConfirmationComponent,
     DirectivesModule,
     DomSanitizerPipeModule,
     HighlightPipeModule,
