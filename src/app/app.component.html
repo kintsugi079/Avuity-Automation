@@ -1,10 +1,9 @@
 <ion-app>
-  <ion-content *ngIf="isMobileDevice" id="main">
-    <ion-router-outlet></ion-router-outlet>
+  <ion-content *ngIf="isMobileDevice">
+    <ion-router-outlet id="main"></ion-router-outlet>
   </ion-content>
   <ion-split-pane *ngIf="!isMobileDevice" contentId="main" when="xs">
     <ion-menu type="overlay" contentId="main" [disabled]="true">
-
       <div class="bg-navbar-background h-full w-[280px] overflow-y-auto">
         <div class="w-full">
           <!-- HEADER BAR -->
@@ -151,7 +150,6 @@
           <!-- NAVIGATION AREA -->
         </div>
       </div>
-
     </ion-menu>
     <ion-router-outlet id="main"></ion-router-outlet>
   </ion-split-pane>
