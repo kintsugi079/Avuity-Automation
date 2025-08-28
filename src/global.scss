@@ -791,7 +791,7 @@ div.color-picker.open {
 }
 
 .mat-mdc-snack-bar-handset {
-  margin-bottom: 40px !important;
+  margin-bottom: var(--ion-safe-area-bottom) !important;
 }
 
 .mat-mdc-snack-bar-container .mdc-snackbar__label {
