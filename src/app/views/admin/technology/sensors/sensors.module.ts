@@ -9,7 +9,6 @@ import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-
 import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { MaterialModule } from './material.module';
-import { SensorDialogModule } from './sensor-dialog/sensor-dialog.module';
 import { SensorsPageRoutingModule } from './sensors-routing.module';
 import { SensorsPage } from './sensors.page';
 
@@ -25,7 +24,6 @@ import { SensorsPage } from './sensors.page';
     PagerComponent,
     MaterialModule,
     MultiSelectComponent,
-    SensorDialogModule,
     NoDataFoundComponent,
     DirectivesModule,
     DomSanitizerPipeModule,

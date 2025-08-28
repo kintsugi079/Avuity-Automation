@@ -3,7 +3,7 @@
 <ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
 
 <mat-dialog-content class="flex-col">
-  
+
   <div *ngIf="!isUploadFlow">
     <div class="field">
       <p class="text-gray-800 font-medium text-sm py-1">Name</p>
@@ -28,7 +28,8 @@
   <div class="flex space-x-2 mt-2" *ngIf="isUploadFlow">
     <div class="flex flex-col space-y-2">
       <span class="font-semibold">Select File</span>
-      <input  style="display:none" class="ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv" (change)="uploadFile($event)" />
+      <input class="gone ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv"
+        (change)="uploadFile($event)" />
       <div class="flex space-x-2 items-center">
         <label for="file-upload" class="px-3 py-1 bg-transparent text-gray-500 border border-gray-500 rounded-md">
           Upload
@@ -36,8 +37,7 @@
         <span *ngIf="!url">No file chosen</span>
         <span *ngIf="url">{{fileName}}</span>
       </div>
-      <ion-text color="danger"
-        *ngIf="csvError">
+      <ion-text color="danger" *ngIf="csvError">
         <span class="text-xs">Only files with these extensions are allowed: csv.</span>
       </ion-text>
     </div>
@@ -61,12 +61,12 @@
     <button [disabled]="!canSave" *ngIf="!isUploadFlow" matButton="filled" color="primary" (click)="onSave()">
       Save
     </button>
-    <button  [disabled]="busy || !url || csvError" *ngIf="isUploadFlow" matButton="filled" color="primary"
+    <button [disabled]="busy || !url || csvError" *ngIf="isUploadFlow" matButton="filled" color="primary"
       (click)="onUploadAmenity()">
       Upload
     </button>
   </ng-container>
 
-  
+
 
 </mat-dialog-actions>

@@ -5,7 +5,7 @@ import { BaseBll } from 'src/app/commons/base.bll';
 import { DeviceService } from '../../../services/device/device.service';
 
 @Injectable()
-export class AlertPageBll extends BaseBll {
+export class AlertsBll extends BaseBll {
 
   isMobileDevice: boolean;
 

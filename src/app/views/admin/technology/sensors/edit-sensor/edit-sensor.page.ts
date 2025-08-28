@@ -1,28 +1,47 @@
+import { CommonModule } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { MatTabGroup } from '@angular/material/tabs';
+import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute, Router } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
 import { finalize, Subject, take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { ApiService } from '../../../../../services/api/api.service';
 import { ToastService } from '../../../../../services/toast/toast.service';
 import { isNullOrWhitespace, isUndefined } from '../../../../../utils/utils';
-import { Option } from '../../../../../views/shared/models/options';
-import { SensorsBll } from '../../sensors/sensors.bll';
-import { AdvanceVuAiSensor, Network, Sensor, SensorConfiguration, VuAiSensor } from '../../sensors/sensors.model';
+import { MotionZoneMapModule } from '../../../../components/motion-zone-map/motion-zone-map.module';
+import { MatSearchMultiSelectComponent } from '../../../../shared/fields/material/search-multi-select/search-multi-select.component';
+import { Option } from '../../../../shared/models/options';
+import { SensorsBll } from '../sensors.bll';
+import { AdvanceVuAiSensor, Network, Sensor, SensorConfiguration, VuAiSensor } from '../sensors.model';
 import { EditSensorBll } from './edit-sensor.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-edit-sensor',
-  templateUrl: './edit-sensor.component.html',
-  styleUrls: ['./edit-sensor.component.scss'],
+  templateUrl: './edit-sensor.page.html',
+  styleUrls: ['./edit-sensor.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSelectModule,
+    MatTabsModule,
+    MatSearchMultiSelectComponent,
+    MotionZoneMapModule
+  ],
   providers: [SensorsBll, EditSensorBll]
 })
-export class EditSensorComponent extends BasePage implements OnInit {
+export class EditSensorPage extends BasePage implements OnInit {
 
   @ViewChild(MatTabGroup) mtGroup: MatTabGroup;
 

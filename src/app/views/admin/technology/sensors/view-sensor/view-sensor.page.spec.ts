@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { EditSensorComponent } from './edit-sensor.component';
+import { ViewSensorPage } from './view-sensor.page';
 
-describe('EditSensorComponent', () => {
-  let component: EditSensorComponent;
-  let fixture: ComponentFixture<EditSensorComponent>;
+describe('ViewSensorPage', () => {
+  let component: ViewSensorPage;
+  let fixture: ComponentFixture<ViewSensorPage>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [EditSensorComponent],
+      declarations: [ViewSensorPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(EditSensorComponent);
+    fixture = TestBed.createComponent(ViewSensorPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));
