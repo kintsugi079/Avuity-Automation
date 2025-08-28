@@ -1,29 +1,44 @@
-import { DatePipe } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
-import { Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
 import Map from 'ol/Map';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { MapService } from '../../../../../services/map/map.service';
 import { SortColumn } from '../../../../../utils/export';
-import { DeleteConfirmationComponent } from '../../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/no-data-found.component';
+import { PagerComponent } from '../../../../shared/pager/pager.component';
 import { SensorDialogComponent } from '../sensor-dialog/sensor-dialog.component';
 import { SensorsBll } from '../sensors.bll';
 import { FilterParams, LastSensorMessage, MapData, Note, QueryParams, Sensor, SensorsResponse } from '../sensors.model';
 import { ViewSensorBll } from './view-sensor.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-view-sensor',
-  templateUrl: './view-sensor.component.html',
-  styleUrls: ['./view-sensor.component.scss'],
+  templateUrl: './view-sensor.page.html',
+  styleUrls: ['./view-sensor.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    PagerComponent,
+    NoDataFoundComponent
+  ],
   providers: [SensorsBll, ViewSensorBll]
 })
-export class SensorViewComponent extends BasePage implements OnInit {
+export class ViewSensorPage extends BasePage implements OnInit {
 
   id: string | null = null;
 

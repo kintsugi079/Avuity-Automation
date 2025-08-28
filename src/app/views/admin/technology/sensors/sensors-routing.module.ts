@@ -9,15 +9,15 @@ const routes: Routes = [
   },
   {
     path: 'upload-sensors',
-    loadChildren: () => import('./upload-sensors/upload-sensors.module').then( m => m.UploadSensorsPageModule)
+    loadComponent: () => import('./upload-sensors/upload-sensors.page').then(m => m.UploadSensorsPage)
   },
   {
     path: 'edit-sensor/:id',
-    loadChildren: () => import('./edit-sensor/edit-sensor.module').then(m => m.EditSensorModule)
+    loadComponent: () => import('./edit-sensor/edit-sensor.page').then(m => m.EditSensorPage)
   },
   {
     path: 'view-sensor/:id',
-    loadChildren: () => import('./view-sensor/view-sensor.module').then(m => m.ViewSensorModule)
+    loadComponent: () => import('./view-sensor/view-sensor.page').then(m => m.ViewSensorPage)
   }
 ];
 

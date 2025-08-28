@@ -398,7 +398,7 @@ export class MapPage extends BasePage {
       ...opts,
     });
     modal.onDidDismiss().then((data: any) => {
-      if (data.data == undefined) {
+      if (data.data === undefined) {
         return;
       }
       if (this.selectedFilter == 'capacity') {

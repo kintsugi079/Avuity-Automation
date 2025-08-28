@@ -1,14 +1,33 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { MatTableDataSource } from '@angular/material/table';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatRippleModule } from '@angular/material/core';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { finalize, take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { SensorsBll } from '../sensors.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-upload-sensors',
   templateUrl: './upload-sensors.page.html',
   styleUrls: ['./upload-sensors.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatRippleModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    MatPaginatorModule
+  ],
   providers: [SensorsBll]
 })
 export class UploadSensorsPage extends BasePage implements OnInit {
@@ -54,7 +73,7 @@ export class UploadSensorsPage extends BasePage implements OnInit {
     this.addSubscription(this.bll.sensorTypes$.subscribe(res => {
       if (res) {
         this.sensorTypes = res;
-        this.sensorTypes = this.sensorTypes.filter(sensorType => 
+        this.sensorTypes = this.sensorTypes.filter(sensorType =>
           ['VUAI_SENSOR', 'MS_PIR'].includes(sensorType.sensorTypeName)
         );
         if (this.sensorTypes.length) {

@@ -75,7 +75,7 @@
     <div class="flex space-x-2 mt-2">
       <div class="flex flex-col space-y-2">
         <p class="text-gray-800 font-medium text-sm py-1">Select File</p>
-        <input style="display:none" class="ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv"
+        <input class="gone ml-2" type="file" name="file" id="file-upload" accept=".csv, text/csv"
           (change)="uploadFile($event)" />
         <div class="flex space-x-2 items-center">
           <label for="file-upload" class="px-3 py-1 bg-transparent text-gray-500 border border-gray-500 rounded-md">
@@ -145,7 +145,8 @@
     <button [disabled]="!canSave" *ngIf="isUpdateNoteFlow" matButton="filled" color="primary" (click)="onUpdateNote()">
       Update
     </button>
-    <button [disabled]="!canSave" *ngIf="isReplaceSensor" matButton="filled" color="primary" (click)="onReplaceSensor()">
+    <button [disabled]="!canSave" *ngIf="isReplaceSensor" matButton="filled" color="primary"
+      (click)="onReplaceSensor()">
       Submit
     </button>
     <button [disabled]="busy || !url || csvError" *ngIf="isUploadFlow" matButton="filled" color="primary"

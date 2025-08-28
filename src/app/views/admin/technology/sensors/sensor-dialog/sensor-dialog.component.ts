@@ -1,7 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
 import { finalize, take } from 'rxjs';
 import { Base } from '../../../../../commons/base';
 import { ApiService } from '../../../../../services/api/api.service';
@@ -18,10 +23,18 @@ interface DialogData {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-sensor-dialog',
   templateUrl: './sensor-dialog.component.html',
   styleUrls: ['./sensor-dialog.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatSelectModule
+  ],
   providers: [SensorsBll]
 })
 export class SensorDialogComponent extends Base implements OnInit {
@@ -234,7 +247,7 @@ export class SensorDialogComponent extends Base implements OnInit {
     this.showSensorCode = selectedSensorTypeName === 'MONNIT_PIR';
 
     // Check if the selected sensor type is 'MS_PIR'
-    this.showSensorId= selectedSensorTypeName === 'MS_PIR';
+    this.showSensorId = selectedSensorTypeName === 'MS_PIR';
 
     if (!this.showSensorCode) {
       this.SensorCode = '';

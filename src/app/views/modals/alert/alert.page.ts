@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { IonicModule, ModalController, PopoverController } from '@ionic/angular';
 import { Base } from 'src/app/commons/base';
-import { AlertPageBll } from './alert.page.bll';
+import { AlertsBll } from './alerts.bll';
 
 @Component({
   standalone: true,
@@ -15,7 +15,7 @@ import { AlertPageBll } from './alert.page.bll';
     IonicModule,
     MatProgressSpinnerModule
   ],
-  providers: [AlertPageBll]
+  providers: [AlertsBll]
 })
 export class AlertPage extends Base implements OnInit {
 
@@ -30,7 +30,7 @@ export class AlertPage extends Base implements OnInit {
   constructor(
     private popoverController: PopoverController,
     private modalController: ModalController,
-    public bll: AlertPageBll
+    public bll: AlertsBll
   ) {
     super();
     this.isMobileDevice = bll.isMobileDevice;
