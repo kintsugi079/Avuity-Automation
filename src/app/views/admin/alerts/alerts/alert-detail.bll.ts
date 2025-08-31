@@ -229,8 +229,8 @@ export class AlertDetailBll extends BaseAlertBll {
     }
   }
 
-  onAreasChanged(value: any[]): void {
-    this.areas = value;
+  onAreasChanged(value: any): void {
+    this.areas = value as any[];
   }
 
   onAlertTypeChanged(value: number): void {

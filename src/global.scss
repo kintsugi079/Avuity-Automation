@@ -752,6 +752,7 @@ div.color-picker.open {
 
 .export-columns {
   width: 220px;
+  font-size: 14px;
 }
 
 .export-columns .form-field {
@@ -759,7 +760,7 @@ div.color-picker.open {
   border-width: 1px;
   border-color: #e5e7eb;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  font-size: 14px;
+  font-size: inherit;
   font-weight: 500;
   color: #333;
 }
@@ -771,7 +772,6 @@ div.color-picker.open {
 .export-button {
   width: 100px !important;
   min-width: 100px !important;
-  color: #333 !important;
 
   .mdc-button__label {
     display: flex;
@@ -780,7 +780,6 @@ div.color-picker.open {
     font-family: Roboto, "Helvetica Neue", sans-serif;
     font-size: 14px;
     font-weight: 500;
-    color: rgb(51, 51, 51);
   }
 }
 
@@ -944,9 +943,12 @@ ion-popover {
   }
 }
 
+.mat-mdc-select-arrow-wrapper svg {
+  fill: #0000008a !important;
+}
+
 .mat-mdc-select-arrow svg {
   fill: #0000008a !important;
-  // display: none !important;
 }
 
 svg.checkbox-icon {

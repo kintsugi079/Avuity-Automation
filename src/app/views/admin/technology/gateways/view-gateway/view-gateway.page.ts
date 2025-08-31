@@ -32,11 +32,7 @@ import { ViewGatewayBll } from './view-gateway.bll';
     MatTableModule,
     NoDataFoundComponent
   ],
-  providers: [
-    DatePipe,
-    GatewaysBll,
-    ViewGatewayBll
-  ]
+  providers: [GatewaysBll, ViewGatewayBll]
 })
 export class ViewGatewayPage extends BasePage implements OnInit {
 

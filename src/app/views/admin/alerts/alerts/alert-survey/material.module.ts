@@ -6,12 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatStepperModule } from '@angular/material/stepper';
-import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
-    imports: [
-        ReactiveFormsModule
-    ],
     exports: [
         MatButtonModule,
         MatCardModule,

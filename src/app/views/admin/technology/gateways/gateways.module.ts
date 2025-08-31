@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
@@ -13,6 +13,7 @@ import { GatewaysPage } from './gateways.page';
 import { MaterialModule } from './material.module';
 
 @NgModule({
+  providers: [DatePipe],
   declarations: [
     GatewaysPage
   ],
