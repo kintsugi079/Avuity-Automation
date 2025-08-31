@@ -1,9 +1,12 @@
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
@@ -31,8 +34,11 @@ interface DialogData {
     CommonModule,
     FormsModule,
     IonicModule,
+    DragDropModule,
+    ScrollingModule,
     MatButtonModule,
     MatDialogModule,
+    MatIconModule,
     MatSelectModule
   ],
   providers: [GatewaysBll]

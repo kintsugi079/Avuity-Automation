@@ -629,7 +629,8 @@ export class GatewaysPage extends BasePage implements OnInit {
     const dialog = this.dialog.open(GatewayDialogComponent, {
       data: data,
       width: '520px',
-      disableClose: true
+      disableClose: true,
+      panelClass: 'resize-dialog'
     });
     dialog.afterClosed()
       .pipe(take(1))

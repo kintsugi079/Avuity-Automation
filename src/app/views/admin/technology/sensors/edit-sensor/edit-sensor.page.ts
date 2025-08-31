@@ -8,12 +8,10 @@ import { MatSelectModule } from '@angular/material/select';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { finalize, Subject, take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
-import { ApiService } from '../../../../../services/api/api.service';
-import { ToastService } from '../../../../../services/toast/toast.service';
 import { isNullOrWhitespace, isUndefined } from '../../../../../utils/utils';
 import { MotionZoneMapModule } from '../../../../components/motion-zone-map/motion-zone-map.module';
 import { MatSearchMultiSelectComponent } from '../../../../shared/fields/material/search-multi-select/search-multi-select.component';
@@ -50,8 +48,6 @@ export class EditSensorPage extends BasePage implements OnInit {
   form: FormGroup;
 
   busy: boolean;
-
-  id: string | null = null;
 
   isLoading: boolean;
 
@@ -199,15 +195,16 @@ export class EditSensorPage extends BasePage implements OnInit {
     return false;
   }
 
+  get sensorId(): string {
+    return this.bll.route.snapshot.paramMap.get('id');
+  }
+
   constructor(
-    public bll: EditSensorBll,
-    private route: ActivatedRoute,
     private router: Router,
+    public bll: EditSensorBll,
     public sensorsBll: SensorsBll,
-    private formBuilder: FormBuilder,
-    private toast: ToastService,
-    private api: ApiService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private formBuilder: FormBuilder
   ) {
     super(bll);
   }
@@ -216,10 +213,7 @@ export class EditSensorPage extends BasePage implements OnInit {
 
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
 
-    this.id = this.route.snapshot.paramMap.get('id');
-
     this.createForm();
-    const sensorsControl = this.getControl('issues');
 
     this.addSubscription(
       this.sensorsBll.issues$.subscribe(res => {
@@ -384,6 +378,9 @@ export class EditSensorPage extends BasePage implements OnInit {
 
           const to = setTimeout(() => {
             clearTimeout(to);
+            if (this.isDestroyed) {
+              return;
+            }
             this.selectedIndex = 0;
             this.cdr.detectChanges();  // Ensure Angular detects changes
             if (this.mtGroup) {
@@ -405,7 +402,7 @@ export class EditSensorPage extends BasePage implements OnInit {
     );
 
     // Start the process by getting the gateway data
-    this.bll.getSensor(this.id);
+    this.bll.loadSensor(this.sensorId);
     this.bll.generateTimeOptions();
   }
 
@@ -486,22 +483,22 @@ export class EditSensorPage extends BasePage implements OnInit {
     formData.append('image_upload', this.imageUpload ? '1' : '0');
     formData.append('acr', this.acr ? '1' : '0');
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: any = 'Updated successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
           this.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -536,22 +533,22 @@ export class EditSensorPage extends BasePage implements OnInit {
     formData.append('batterySupport', this.batterySupport ? '1' : '0');
     formData.append('issue', selectedIssueIds);
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: any = 'Updated successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
           this.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -599,22 +596,22 @@ export class EditSensorPage extends BasePage implements OnInit {
     formData.append('diff_trig_timeout', this.sensorConfiguration.diff_trig_timeout);
     formData.append('diff_trig_sensitivity', this.sensorConfiguration.diff_trig_sensitivity);
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: any = 'Updated successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
           this.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -634,22 +631,22 @@ export class EditSensorPage extends BasePage implements OnInit {
     formData.append('used_amp_hours', this.advanceVuAiSensor.used_amp_hours);
     formData.append('resolution', this.advanceVuAiSensor.resolution.toString());
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: any = 'Updated successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
           this.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -663,22 +660,22 @@ export class EditSensorPage extends BasePage implements OnInit {
 
     formData.append('SensorId', this.sensor.SensorId);
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: any = 'Images cleared';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
           this.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }

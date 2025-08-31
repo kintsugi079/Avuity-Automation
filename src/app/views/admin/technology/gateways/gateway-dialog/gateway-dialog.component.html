@@ -1,8 +1,15 @@
-<h1 mat-dialog-title>{{title}}</h1>
+<button matIconButton tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
 
 <ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
 
-<mat-dialog-content class="flex-col">
+<div id="content" class="content" cdkScrollable>
 
   <ng-container *ngIf="isCreationFlow">
     <div class="field">
@@ -100,7 +107,7 @@
     </div>
   </div>
 
-</mat-dialog-content>
+</div>
 
 <mat-dialog-actions align="end">
   <ng-container *ngIf="isViewOnly">

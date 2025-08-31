@@ -789,7 +789,7 @@ export class MapBll extends BaseBll {
     onFinalized?: () => void
   ): void {
 
-    const url: string = `sensor?singleData=1&SensorId=${id}`;
+    const url: string = `sensor/view?SensorId=${id}`;
     this.addSubscription(this.api
       .get(url)
       .pipe(take(1), finalize(() => {
