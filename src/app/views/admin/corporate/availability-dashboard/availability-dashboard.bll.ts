@@ -54,7 +54,7 @@ export class AvailabilityDashboardBll extends BaseBll {
           this.data = res;
         },
         error: this.errorFn
-      }), 'dataSub');
+      }), 'loadDataSub');
   }
 
 }

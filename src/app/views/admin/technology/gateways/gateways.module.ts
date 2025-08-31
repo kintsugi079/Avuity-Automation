@@ -1,4 +1,4 @@
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
@@ -8,13 +8,11 @@ import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
-import { GatewayDialogModule } from './gateway-dialog/gateway-dialog.module';
 import { GatewaysPageRoutingModule } from './gateways-routing.module';
 import { GatewaysPage } from './gateways.page';
 import { MaterialModule } from './material.module';
 
 @NgModule({
-  providers: [DatePipe],
   declarations: [
     GatewaysPage
   ],
@@ -25,7 +23,6 @@ import { MaterialModule } from './material.module';
     MaterialModule,
     MultiSelectComponent,
     PagerComponent,
-    GatewayDialogModule,
     NoDataFoundComponent,
     DirectivesModule,
     DomSanitizerPipeModule,

@@ -116,7 +116,7 @@ export class NetworkBll extends BaseBll {
         this.loadingSubject.next(false);
       }))
       .subscribe({
-        next: (res: any) => {
+        next: () => {
           if (this.isDestroyed) {
             return;
           }
@@ -139,7 +139,7 @@ export class NetworkBll extends BaseBll {
               break;
           }
         }
-      }), 'dataSub');
+      }), 'saveNetworkSub');
   }
 
 

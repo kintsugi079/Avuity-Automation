@@ -1,27 +1,44 @@
-import { DatePipe } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { ActivatedRoute, Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
 import Map from 'ol/Map';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { MapService } from '../../../../../services/map/map.service';
-import { DeleteConfirmationComponent } from '../../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/no-data-found.component';
 import { GatewayDialogComponent } from '../gateway-dialog/gateway-dialog.component';
 import { GatewaysBll } from '../gateways.bll';
 import { Gateway, GatewayVM, MapData, Note } from '../gateways.model';
 import { ViewGatewayBll } from './view-gateway.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-view-gateway',
-  templateUrl: './view-gateway.component.html',
-  styleUrls: ['./view-gateway.component.scss'],
-  providers: [GatewaysBll, ViewGatewayBll]
+  templateUrl: './view-gateway.page.html',
+  styleUrls: ['./view-gateway.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    NoDataFoundComponent
+  ],
+  providers: [
+    DatePipe,
+    GatewaysBll,
+    ViewGatewayBll
+  ]
 })
-export class ViewGatewayComponent extends BasePage implements OnInit {
+export class ViewGatewayPage extends BasePage implements OnInit {
 
   id: string | null = null;
 
@@ -54,13 +71,12 @@ export class ViewGatewayComponent extends BasePage implements OnInit {
   ];
 
   constructor(
-    public bll: ViewGatewayBll,
-    private route: ActivatedRoute,
     private router: Router,
     private dialog: MatDialog,
-    public gatewaysBll: GatewaysBll,
+    private datePipe: DatePipe,
+    public bll: ViewGatewayBll,
     private mapService: MapService,
-    private datePipe: DatePipe
+    public gatewaysBll: GatewaysBll
   ) {
     super(bll);
   }
@@ -111,8 +127,8 @@ export class ViewGatewayComponent extends BasePage implements OnInit {
       this.dataSourceNotes = new MatTableDataSource(res);
     }));
 
-    this.id = this.route.snapshot.paramMap.get('id');
-    this.bll.getGateway(this.id);
+    this.id = this.bll.route.snapshot.paramMap.get('id');
+    this.bll.loadGateway(this.id);
   }
 
   onSortChange(sort: Sort): void {
@@ -150,7 +166,7 @@ export class ViewGatewayComponent extends BasePage implements OnInit {
         if (!result) {
           return;
         }
-        this.bll.getNotes(data.gateway.GatewayId);
+        this.bll.loadNotes(data.gateway.GatewayId);
       });
   }
 

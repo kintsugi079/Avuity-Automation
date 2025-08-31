@@ -1,28 +1,43 @@
+import { CommonModule } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { MatTabGroup } from '@angular/material/tabs';
-import { ActivatedRoute, Router } from '@angular/router';
+import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
+import { Router } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
 import { finalize, Subject, take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
-import { ApiService } from '../../../../../services/api/api.service';
-import { ToastService } from '../../../../../services/toast/toast.service';
 import { isNullOrWhitespace } from '../../../../../utils/utils';
+import { MatSearchMultiSelectComponent } from '../../../../../views/shared/fields/material/search-multi-select/search-multi-select.component';
 import { Option } from '../../../../../views/shared/models/options';
 import { GatewaysBll } from '../gateways.bll';
 import { Gateway, Network } from '../gateways.model';
 import { EditGatewayBll } from './edit-gateway.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-edit-gateway',
-  templateUrl: './edit-gateway.component.html',
-  styleUrls: ['./edit-gateway.component.scss'],
+  templateUrl: './edit-gateway.page.html',
+  styleUrls: ['./edit-gateway.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSelectModule,
+    MatTabsModule,
+    MatSearchMultiSelectComponent
+  ],
   providers: [GatewaysBll, EditGatewayBll]
 })
-export class EditGatewayComponent extends BasePage implements OnInit {
+export class EditGatewayPage extends BasePage implements OnInit {
 
   @ViewChild(MatTabGroup) mtGroup?: MatTabGroup;
 
@@ -99,6 +114,7 @@ export class EditGatewayComponent extends BasePage implements OnInit {
   mvmt_threshold: string;
 
   VUAI_ADV_CONFIG: boolean = false;
+
   // New fields
   G_mvmt_threshold: number = 95; // Default value: 95, Range: 0-100
   gmvmt_lower: number = 70; // Default value: 70, Range: 0-100
@@ -121,25 +137,38 @@ export class EditGatewayComponent extends BasePage implements OnInit {
 
   dataSourceNotes: MatTableDataSource<any>;
 
-  get gatewayData(): Gateway {
-    return this.gateway;
-  }
-
   innerDisplayedColumns: string[] = [
     'note',
     'ts',
     'star'
   ];
 
+  get gatewayData(): Gateway {
+    return this.gateway;
+  }
+
+  get canSave(): boolean {
+    const canSave = !this.busy && this.valid;
+    return canSave;
+  }
+
+  get valid(): boolean {
+    return !isNullOrWhitespace(this.Channel) &&
+      this.G_mvmt_threshold >= 0 && this.G_mvmt_threshold <= 100 &&
+      this.gmvmt_lower >= 0 && this.gmvmt_lower <= 100 &&
+      this.gmvmt_upper >= 0 && this.gmvmt_upper <= 100 &&
+      this.confidence_lower >= 0 && this.confidence_lower <= 1 &&
+      this.confidence_upper >= 0 && this.confidence_upper <= 1 &&
+      this.NMSThreshold >= 0 && this.NMSThreshold <= 1 &&
+      this.EnhaNumer >= 0 && this.EnhaNumer <= 1;
+  }
+
   constructor(
-    public bll: EditGatewayBll,
-    private route: ActivatedRoute,
     private router: Router,
     public gatewaysBll: GatewaysBll,
     private formBuilder: FormBuilder,
-    private toast: ToastService,
-    private api: ApiService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public bll: EditGatewayBll
   ) {
     super(bll);
   }
@@ -148,7 +177,7 @@ export class EditGatewayComponent extends BasePage implements OnInit {
 
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
 
-    this.id = this.route.snapshot.paramMap.get('id');
+    this.id = this.bll.route.snapshot.paramMap.get('id');
 
     this.createForm();
     const sensorsControl = this.getControl('sensors');
@@ -205,8 +234,6 @@ export class EditGatewayComponent extends BasePage implements OnInit {
           this.EnhaNumer = this.gateway.vuaiGateway.EnhaNumer ?? 0.5;
           this.livefw = this.gateway.vuaiGateway.livefw ?? 1;
 
-
-
           this.GatewayId = this.gateway.GatewayId;
           this.NetworkId = this.gateway.NetworkId;
           this.GatewayCode = this.getValidValue(this.gateway.gatewayCode);
@@ -229,6 +256,9 @@ export class EditGatewayComponent extends BasePage implements OnInit {
 
           const to = setTimeout(() => {
             clearTimeout(to);
+            if (this.isDestroyed) {
+              return;
+            }
             this.selectedIndex = 0;
             this.cdr.detectChanges();  // Ensure Angular detects changes
             if (this.mtGroup) {
@@ -325,23 +355,7 @@ export class EditGatewayComponent extends BasePage implements OnInit {
     return ts ? this.moment(ts).format('MMM DD, YYYY, hh:mm A') : '';
   }
 
-  get canSave(): boolean {
-    const canSave = !this.busy && this.valid;
-    return canSave;
-  }
-
-  get valid(): boolean {
-    return !isNullOrWhitespace(this.Channel) &&
-      this.G_mvmt_threshold >= 0 && this.G_mvmt_threshold <= 100 &&
-      this.gmvmt_lower >= 0 && this.gmvmt_lower <= 100 &&
-      this.gmvmt_upper >= 0 && this.gmvmt_upper <= 100 &&
-      this.confidence_lower >= 0 && this.confidence_lower <= 1 &&
-      this.confidence_upper >= 0 && this.confidence_upper <= 1 &&
-      this.NMSThreshold >= 0 && this.NMSThreshold <= 1 &&
-      this.EnhaNumer >= 0 && this.EnhaNumer <= 1;
-  }
-
-  onCancel(): void {
+  onCancel() {
     this.router.navigate(['/gateways']);
   }
 
@@ -413,22 +427,22 @@ export class EditGatewayComponent extends BasePage implements OnInit {
       formData.append('isMonitored', this.Monitored ? '1' : '0');
     }
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: string = 'Updated successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
           this.router.navigate(['/gateways/view-gateway', this.GatewayId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -453,22 +467,22 @@ export class EditGatewayComponent extends BasePage implements OnInit {
     formData.append('is_down', this.IsDown ? '1' : '0');
     formData.append('isMonitored', this.Monitored ? '1' : '0');
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: string = 'Updated successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
           this.router.navigate(['/gateways/view-gateway', this.GatewayId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -487,22 +501,20 @@ export class EditGatewayComponent extends BasePage implements OnInit {
     formData.append('is_down', this.IsDown ? '1' : '0');
     formData.append('isMonitored', this.Monitored ? '1' : '0');
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
-          const message: string = 'Updated successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
-
+          this.bll.toast.showSnackbar({ message: 'Updated successfully', panelClass: 'success' });
           this.router.navigate(['/gateways/view-gateway', this.GatewayId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }

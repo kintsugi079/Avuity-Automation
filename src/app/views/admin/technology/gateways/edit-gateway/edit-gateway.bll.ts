@@ -1,3 +1,4 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../../commons/base.bll';
@@ -16,8 +17,6 @@ export class EditGatewayBll extends BaseBll {
 
   allowedLocations: string[] = [];
 
-  errorMessage: string;
-
   gatewayData: any = {};
 
   channels: Channel[] = [];
@@ -35,15 +34,11 @@ export class EditGatewayBll extends BaseBll {
   private powersSubject = new Subject<Power[]>();
   public powers$ = this.powersSubject.asObservable();
 
-  get hasError(): boolean {
-    return !!this.errorMessage;
-  }
-
   private loadingSubject = new Subject<boolean>();
   public isLoading$ = this.loadingSubject.asObservable();
 
-  private gateway = new Subject<any>();
-  public gateway$ = this.gateway.asObservable();
+  private gatewaySubject = new Subject<any>();
+  public gateway$ = this.gatewaySubject.asObservable();
 
   constructor(injector: Injector) {
     super(injector);
@@ -51,7 +46,6 @@ export class EditGatewayBll extends BaseBll {
   }
 
   getGateway(id: string): void {
-    delete this.errorMessage;
     this.loadingSubject.next(true);
     const url: string = `gateway?GatewayId=${id}&singleData=1`;
     this.addSubscription(this.api.get(url)
@@ -62,7 +56,7 @@ export class EditGatewayBll extends BaseBll {
             return;
           }
           this.gatewayData = res.items
-          this.gateway.next(this.gatewayData);
+          this.gatewaySubject.next(this.gatewayData);
 
           const sensors = res.gatewaySensors || {};
           this.sensors = sensors;
@@ -70,9 +64,8 @@ export class EditGatewayBll extends BaseBll {
         },
         error: (error: any) => {
           switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+            case HttpStatusCode.BadRequest:
+              this.toast.showSnackbar({ message: error.error.message, panelClass: 'error' });
               break;
             default:
               this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
@@ -83,9 +76,8 @@ export class EditGatewayBll extends BaseBll {
   }
 
   getChannels(): void {
-    delete this.errorMessage;
     this.loadingSubject.next(true);
-    const url: string = `/vuai-gateway/channels`;
+    const url: string = 'vuai-gateway/channels';
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
@@ -99,9 +91,8 @@ export class EditGatewayBll extends BaseBll {
         },
         error: (error: any) => {
           switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+            case HttpStatusCode.BadRequest:
+              this.toast.showSnackbar({ message: error.error.message, panelClass: 'error' });
               break;
             default:
               this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
@@ -112,9 +103,8 @@ export class EditGatewayBll extends BaseBll {
   }
 
   getPowers(): void {
-    delete this.errorMessage;
     this.loadingSubject.next(true);
-    const url: string = `/vuai-gateway/powers`;
+    const url: string = 'vuai-gateway/powers';
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
@@ -128,9 +118,8 @@ export class EditGatewayBll extends BaseBll {
         },
         error: (error: any) => {
           switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+            case HttpStatusCode.BadRequest:
+              this.toast.showSnackbar({ message: error.error.message, panelClass: 'error' });
               break;
             default:
               this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
@@ -139,4 +128,5 @@ export class EditGatewayBll extends BaseBll {
         }
       }), 'powersSub');
   }
+
 }

@@ -9,11 +9,11 @@ const routes: Routes = [
   },
   {
     path: 'edit-gateway/:id',
-    loadChildren: () => import('./edit-gateway/edit-gateway.module').then(m => m.EditGatewayModule)
+    loadComponent: () => import('./edit-gateway/edit-gateway.page').then(m => m.EditGatewayPage)
   },
   {
     path: 'view-gateway/:id',
-    loadChildren: () => import('./view-gateway/view-gateway.module').then(m => m.ViewGatewayModule)
+    loadComponent: () => import('./view-gateway/view-gateway.page').then(m => m.ViewGatewayPage)
   }
 ];
 
