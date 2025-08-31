@@ -58,7 +58,7 @@ export class ViewSensorBll extends BaseBll {
           this.laodNotes(id);
         },
         error: (error: any) => {
-          switch (error.error?.statusCode) {
+          switch (error.status) {
             case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               break;

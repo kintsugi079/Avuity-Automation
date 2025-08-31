@@ -44,7 +44,7 @@ export class EditSensorBll extends BaseBll {
           this.sensorSubject.next(data);
         },
         error: (error: any) => {
-          switch (error.error?.statusCode) {
+          switch (error.status) {
             case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               break;

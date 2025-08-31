@@ -23,7 +23,7 @@ export class UserRolesBll extends BaseBll {
   private rolesSubject = new Subject<boolean>();
   public roles$ = this.rolesSubject.asObservable();
 
-  userRoleName:string = '';
+  userRoleName: string = '';
 
   constructor(injector: Injector) {
     super(injector);
@@ -50,8 +50,8 @@ export class UserRolesBll extends BaseBll {
               hierarchy: x.hierarchy || 0
             };
           });
-          if(this.userRoleName!='AVUITY_ADMIN'){
-            this.roles = this.roles.filter(item=> item.name!='AVUITY_ADMIN');
+          if (this.userRoleName != 'AVUITY_ADMIN') {
+            this.roles = this.roles.filter(item => item.name != 'AVUITY_ADMIN');
           }
           this.rolesSubject.next(true);
         },
