@@ -2,6 +2,118 @@
 
 ///Time Picker ///
 
+// Fix for table header overlapping with tooltips
+::ng-deep .mat-table {
+  .mat-header-row {
+    z-index: 1 !important;
+    position: relative;
+  }
+  
+  .mat-header-cell {
+    z-index: 1 !important;
+    position: relative;
+  }
+}
+
+// Ensure tooltips have higher z-index than table headers
+.tooltip-container {
+  position: relative;
+  
+  [role="tooltip"] {
+    z-index: 1000 !important;
+    position: absolute;
+  }
+}
+
+// Fix for Material table sticky headers if they exist
+::ng-deep .mat-table-sticky {
+  z-index: 1 !important;
+}
+
+// Ensure proper layering for all tooltips in the page
+[role="tooltip"] {
+  z-index: 1000 !important;
+  position: absolute;
+}
+
+// Additional table styling to prevent conflicts
+::ng-deep .mat-table {
+  width: 100%;
+  overflow-x: auto;
+  
+  .mat-header-row {
+    background-color: #f3f4f6;
+    border-bottom: 2px solid #ededed;
+  }
+  
+  .mat-header-cell {
+    background-color: #f3f4f6;
+    font-weight: 500;
+    color: #374151;
+    padding: 12px 8px;
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+    
+    &:last-child {
+      border-right: none;
+    }
+  }
+  
+  .mat-cell {
+    padding: 8px;
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+    
+    &:last-child {
+      border-right: none;
+    }
+  }
+  
+  .mat-row {
+    &:hover {
+      background-color: #f9fafb;
+    }
+  }
+}
+
+// Ensure paginator doesn't interfere with tooltips
+::ng-deep .mat-paginator {
+  z-index: 1;
+  position: relative;
+}
+
+// Override any Material Table default z-index values
+::ng-deep .cdk-overlay-container {
+  z-index: 1000 !important;
+}
+
+::ng-deep .mat-sort-header-container {
+  z-index: 1 !important;
+}
+
+// Force tooltips to be on top of everything
+.tooltip-container [role="tooltip"] {
+  z-index: 9999 !important;
+  position: absolute !important;
+}
+
+// Additional positioning fixes for tooltips
+.tooltip-container {
+  overflow: visible !important;
+  
+  [role="tooltip"] {
+    pointer-events: auto !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    max-width: 24rem !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  }
+}
+
+// Ensure parent containers don't clip tooltips
+ion-content, .ion-content, .ion-padding {
+  overflow: visible !important;
+}
+
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
