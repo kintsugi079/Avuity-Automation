@@ -230,7 +230,6 @@ export class SensorDialogComponent extends Base implements OnInit {
   }
 
   private updateFieldVisibility(sensorTypeName: string): void {
-
     this.showSensorId = ['VUAI_SENSOR', 'MONNIT_PIR', 'OCCUPANCY_SENSOR', 'XOVIS_SENSOR', 'MS_PIR'].includes(sensorTypeName);
 
     this.showSensorCode = ['MONNIT_PIR'].includes(sensorTypeName);
@@ -257,7 +256,6 @@ export class SensorDialogComponent extends Base implements OnInit {
   // This method is called when the sensor type dropdown value is changed
   onSensorTypeChange(event: any): void {
     const selectedSensorTypeName = this.sensorTypes.find(sensor => sensor.SensorTypeId === event.value)?.sensorTypeName;
-
     if (selectedSensorTypeName) {
       this.updateFieldVisibility(selectedSensorTypeName);
     }

@@ -524,6 +524,7 @@ export class BookingAnalysisBll extends BaseReportBll {
             return;
           }
           let data: any = Object.values(res.data);
+          data.sort((a, b) => this.moment(a.date, 'YYYY-MM-DD').diff(this.moment(b.date, 'YYYY-MM-DD')));
 
           let workstation_booked_data_Points = [];
           let total_bookable_data_Points = [];
@@ -535,7 +536,7 @@ export class BookingAnalysisBll extends BaseReportBll {
             workstation_booked_data_Points.push(data[i].totalBooked);
             total_bookable_data_Points.push(data[i].totalBookable);
             people_with_bookings_data_Points.push(data[i].totalPeople);
-            x_axis_points.push(this.moment(data[i].date).format('MM-DD-YYYY'))
+            x_axis_points.push(this.moment(data[i].date,'YYYY-MM-DD').format('MM-DD-YYYY'))
           }
 
           dataToPlot = [
@@ -674,6 +675,8 @@ export class BookingAnalysisBll extends BaseReportBll {
             return;
           }
           let data: any = Object.values(res.data);
+          
+          data.sort((a, b) => this.moment(a.date, 'YYYY-MM-DD').diff(this.moment(b.date, 'YYYY-MM-DD')));
 
           let hours_booked_data_Points = [];
           let hours_used_data_Points = [];
@@ -689,7 +692,7 @@ export class BookingAnalysisBll extends BaseReportBll {
             hours_used_withOut_booking_data_Points.push(
               data[i].totalUsedTimeWithoutBooking ? parseFloat((data[i].totalUsedTimeWithoutBooking / 60).toFixed(1)) : 0);
 
-            x_axis_points.push(this.moment(data[i].date).format('MM-DD-YYYY'))
+            x_axis_points.push(this.moment(data[i].date,'YYYY-MM-DD').format('MM-DD-YYYY'))
           }
           // ["Hours Booked", "Hours Used (requires sensors)", "Hours Used Without Booking(requires sensors)"]
 
@@ -828,6 +831,7 @@ export class BookingAnalysisBll extends BaseReportBll {
             return;
           }
           let data: any = Object.values(res.data);
+          data.sort((a, b) => this.moment(a.date, 'YYYY-MM-DD').diff(this.moment(b.date, 'YYYY-MM-DD')));
           let o_days_data_Points = [];
           let o1_to_02_days_data_Points = [];
           let o3_to_04_days_data_Points = [];

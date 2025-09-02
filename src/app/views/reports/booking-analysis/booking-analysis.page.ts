@@ -82,7 +82,7 @@ export class BookingAnalysisPage extends BaseReport implements OnInit {
   displyWoBkngFloorTbl: boolean = false;
 
   withoutBookingByFloorColumnsTableData
-  withoutBookingByFloorColumns = ['sort', 'date', 'building', 'floor', 'hrsBooked', 'hrsUsed', 'timeUsed'];
+  withoutBookingByFloorColumns = ['sort', 'date', 'building', 'floor', 'hrsBooked', 'hrsUsed'];
   displayedwithoutBookingByFloorColumns = [...this.withoutBookingByFloorColumns.slice(1)];
   withoutBookingByFloorDataSource: MatTableDataSource<any>;
 
@@ -93,7 +93,7 @@ export class BookingAnalysisPage extends BaseReport implements OnInit {
   displyWoBkngAreaTbl: boolean = false;
 
   withoutBookingByAreaColumnsTableData
-  withoutBookingByAreaColumns = ['sort', 'date', 'building', 'floor', 'areaName', 'hrsBooked', 'hrsUsed', 'timeUsed'];
+  withoutBookingByAreaColumns = ['sort', 'date', 'building', 'floor', 'areaName', 'hrsBooked', 'hrsUsed'];
   displayedwithoutBookingByAreaColumns = [...this.withoutBookingByAreaColumns.slice(1)];
   withoutBookingByAreaDataSource: MatTableDataSource<any>;
 
@@ -419,7 +419,7 @@ export class BookingAnalysisPage extends BaseReport implements OnInit {
         'Floor': obj.floor,
         'Hrs Booked': obj.hrsBooked,
         'Hrs Used': obj.hrsUsed,
-        'Time Used(%)': obj.timeUsed,
+        
         'Total Bookable Hrs': obj.totalBookableHrs,
         'Wkstn Booked': obj.wkstnBooked,
         'Total Wkstn': obj.totalWkstn,
@@ -472,7 +472,7 @@ export class BookingAnalysisPage extends BaseReport implements OnInit {
         'Area': obj.areaName,
         'Hrs Booked': obj.hrsBooked,
         'Hrs Used': obj.hrsUsed,
-        'Time Used(%)': obj.timeUsed,
+        
         'Amenities': obj.amenities,
 
       }));

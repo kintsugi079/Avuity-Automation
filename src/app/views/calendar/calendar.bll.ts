@@ -237,7 +237,7 @@ export class CalendarBll extends BaseBll {
       }
     })
     this.isLoading.next(true);
-    const url: string = 'assets/get-assets?include_all_locations=1';
+    const url: string = 'assets/get-assets?include_all_locations=0';
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1))
