@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { IonicModule, ModalController, PopoverController } from '@ionic/angular';
-import { Base } from 'src/app/commons/base';
+import { Base } from '../../../commons/base';
 import { AlertsBll } from './alerts.bll';
 
 @Component({

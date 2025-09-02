@@ -59,13 +59,13 @@ export interface VuaiGateway {
   enable_wifi: string;
   wifi_ssid: string | null;
   wifi_password: string | null;
-  G_mvmt_threshold: number; 
-  gmvmt_lower: number; 
-  gmvmt_upper: number; 
-  confidence_lower: number; 
-  confidence_upper: number; 
-  NMSThreshold: number; 
-  EnhaNumer: number; 
+  G_mvmt_threshold: number;
+  gmvmt_lower: number;
+  gmvmt_upper: number;
+  confidence_lower: number;
+  confidence_upper: number;
+  NMSThreshold: number;
+  EnhaNumer: number;
   livefw: number;
 }
 

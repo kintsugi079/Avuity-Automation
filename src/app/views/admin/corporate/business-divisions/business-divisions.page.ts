@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
+import { isUndefined } from '../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { BusinessDivisionDialogComponent } from './business-division-dialog/business-division-dialog.component';
 import { BusinessDivision, BusinessDivisionsBll } from './business-divisions.bll';
-import { isUndefined } from 'src/app/utils/utils';
 
 @Component({
   standalone: false,

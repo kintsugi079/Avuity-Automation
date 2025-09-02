@@ -1,7 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { finalize, Subject, take } from 'rxjs';
-import { BaseBll } from 'src/app/commons/base.bll';
+import { BaseBll } from '../../../commons/base.bll';
 import { DeviceService } from '../../../services/device/device.service';
 
 @Injectable()

@@ -1,3 +1,4 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../../commons/base.bll';
@@ -7,32 +8,26 @@ export class EditSensorBll extends BaseBll {
 
   allowedLocations: string[] = [];
 
-  errorMessage: string;
-
-  sensorData: any = {};
+  notFound: boolean;
 
   startTimeOptions: { key: string, value: string }[] = [];
   endTimeOptions: { key: string, value: string }[] = [];
 
-  get hasError(): boolean {
-    return !!this.errorMessage;
-  }
-
   private loadingSubject = new Subject<boolean>();
-  public isLoading$ = this.loadingSubject.asObservable();
+  isLoading$ = this.loadingSubject.asObservable();
 
-  private sensor = new Subject<any>();
-  public sensor$ = this.sensor.asObservable();
+  private sensorSubject = new Subject<any>();
+  sensor$ = this.sensorSubject.asObservable();
 
   constructor(injector: Injector) {
     super(injector);
     this.storage.getAllowedLocations().then(x => this.allowedLocations = x || []);
   }
 
-  getSensor(id: string): void {
-    delete this.errorMessage;
+  loadSensor(id: string): void {
+    delete this.notFound;
     this.loadingSubject.next(true);
-    const url: string = `sensor?SensorId=${id}&singleData=1`;
+    const url: string = `sensor/view?SensorId=${id}`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
@@ -40,21 +35,28 @@ export class EditSensorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.sensorData = res.items;
-          this.sensor.next(this.sensorData);
+          const items = res?.items || [];
+          const data = items[0];
+          if (!data?.SensorId) {
+            this.notFound = true;
+            return;
+          }
+          this.sensorSubject.next(data);
         },
         error: (error: any) => {
-          switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+          switch (error.status) {
+            case HttpStatusCode.BadRequest:
+              this.toast.presentToast(error.error?.message);
+              break;
+            case HttpStatusCode.NotFound:
+              this.notFound = true;
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
-      }), 'dataSub');
+      }), 'loadSensorSub');
   }
 
   // Generate time options for both start and end dropdowns
@@ -74,4 +76,5 @@ export class EditSensorBll extends BaseBll {
     const mins = minutes < 10 ? '0' + minutes : minutes.toString();
     return `${hrs}:${mins}`;
   }
+
 }

@@ -8,7 +8,6 @@ import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
-import { GatewayDialogModule } from './gateway-dialog/gateway-dialog.module';
 import { GatewaysPageRoutingModule } from './gateways-routing.module';
 import { GatewaysPage } from './gateways.page';
 import { MaterialModule } from './material.module';
@@ -25,7 +24,6 @@ import { MaterialModule } from './material.module';
     MaterialModule,
     MultiSelectComponent,
     PagerComponent,
-    GatewayDialogModule,
     NoDataFoundComponent,
     DirectivesModule,
     DomSanitizerPipeModule,

@@ -8,14 +8,18 @@
 
 <div id="content" class="content">
     <div class="flex flex-row space-x-4 items-center justify-end pb-3">
-        <mat-multi-select class="w-[160px]" [disabled]="isOperationRunning" [model]="headersControl"
+        <mat-multi-select class="export-columns w-[160px]" [disabled]="isOperationRunning" [model]="headersControl"
             [options]="exportColumns" allSelectedText="All Columns" placeholder="Select Columns" valueKey="key"
             labelKey="name" height="35.86px" optionLabel hideVoidOption>
         </mat-multi-select>
         <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
             <span class="mr-[16px]">Export</span>
             <div class="mat-mdc-select-arrow-wrapper" [class.disabled]="!canExport">
-                <div class="mat-mdc-select-arrow"></div>
+                <div class="mat-mdc-select-arrow">
+                    <svg viewBox="0 0 24 24" width="24px" height="24px" focusable="false" aria-hidden="true">
+                        <path d="M7 10l5 5 5-5z"></path>
+                    </svg>
+                </div>
             </div>
         </button>
         <mat-menu #exportMenu="matMenu">

@@ -1,16 +1,16 @@
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
-import { Router } from '@angular/router';
-import { IonicModule } from '@ionic/angular';
+import { IonicModule, NavController } from '@ionic/angular';
 import { finalize, take } from 'rxjs';
 import { Base } from '../../../../../commons/base';
-import { ApiService } from '../../../../../services/api/api.service';
-import { ToastService } from '../../../../../services/toast/toast.service';
 import { focusElement, isNullOrWhitespace } from '../../../../../utils/utils';
 import { SensorsBll } from '../sensors.bll';
 import { Note, SensorVM } from '../sensors.model';
@@ -31,8 +31,11 @@ interface DialogData {
     CommonModule,
     FormsModule,
     IonicModule,
+    DragDropModule,
+    ScrollingModule,
     MatButtonModule,
     MatDialogModule,
+    MatIconModule,
     MatSelectModule
   ],
   providers: [SensorsBll]
@@ -182,24 +185,22 @@ export class SensorDialogComponent extends Base implements OnInit {
   constructor(
     private dialogRef: MatDialogRef<SensorDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: DialogData,
-    private toast: ToastService,
-    private api: ApiService,
-    public sensorsBll: SensorsBll,
-    private router: Router
+    private nav: NavController,
+    public bll: SensorsBll
   ) {
     super();
   }
 
   ngOnInit(): void {
 
-    this.addSubscription(this.sensorsBll.isLoading$.subscribe(res => this.isLoading = res));
-    this.addSubscription(this.sensorsBll.networks$.subscribe(res => {
+    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.networks$.subscribe(res => {
       if (res) {
         this.networks = res;
       }
     }));
 
-    this.addSubscription(this.sensorsBll.sensorTypes$.subscribe(res => {
+    this.addSubscription(this.bll.sensorTypes$.subscribe(res => {
       if (res) {
         this.sensorTypes = res;
         if (this.sensorTypes.length) {
@@ -208,7 +209,7 @@ export class SensorDialogComponent extends Base implements OnInit {
       }
     }));
 
-    this.sensorsBll.loadAssets();
+    this.bll.loadAssets();
 
     this.NetworkId = this.VMNetworkId;
     this.SensorId = this.VMSensorId;
@@ -233,6 +234,7 @@ export class SensorDialogComponent extends Base implements OnInit {
 
     this.showSensorCode = ['MONNIT_PIR'].includes(sensorTypeName);
 
+    // Clear Sensor Code if not showing it
     if (!this.showSensorCode) {
       this.SensorCode = '';
     }
@@ -254,7 +256,6 @@ export class SensorDialogComponent extends Base implements OnInit {
   // This method is called when the sensor type dropdown value is changed
   onSensorTypeChange(event: any): void {
     const selectedSensorTypeName = this.sensorTypes.find(sensor => sensor.SensorTypeId === event.value)?.sensorTypeName;
-    
     if (selectedSensorTypeName) {
       this.updateFieldVisibility(selectedSensorTypeName);
     }
@@ -282,7 +283,7 @@ export class SensorDialogComponent extends Base implements OnInit {
 
     const url: string = 'sensor/bulk-upload';
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => {
         this.busy = false;
       }))
@@ -292,7 +293,7 @@ export class SensorDialogComponent extends Base implements OnInit {
             return;
           }
           if (res.statusCode == 200) {
-            this.toast.showSnackbar({
+            this.bll.toast.showSnackbar({
               message: 'Sensors Uploaded Successfully.',
               panelClass: 'success'
             });
@@ -302,10 +303,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error.statusCode) {
             case 400:
-              this.toast.showSnackbar({ message: error.error?.message, panelClass: 'error' });
+              this.bll.toast.showSnackbar({ message: error.error?.message, panelClass: 'error' });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.bll.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
               break;
           }
         }
@@ -321,25 +322,25 @@ export class SensorDialogComponent extends Base implements OnInit {
     formData.append('SensorId', this.SensorId);
     formData.append('SensorTypeId', this.SensorTypeId);
     formData.append('sensorCode', this.SensorCode);
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: any = this.isEditFlow ? 'Updated successfully' : `Sensor Id '${this.SensorId}' created`;
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
           this.close();
 
           if (!this.isExternal) {
-            this.router.navigate(['/sensors/view-sensor', this.SensorId]);
+            this.nav.navigateForward(`sensors/view-sensor/${this.SensorId}`);
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -352,21 +353,21 @@ export class SensorDialogComponent extends Base implements OnInit {
     const formData = new FormData();
     formData.append('SensorId', this.VMSensorId);
     formData.append('note', this.Note);
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: any = 'Sensor Note Created Successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
           this.close();
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -380,21 +381,21 @@ export class SensorDialogComponent extends Base implements OnInit {
     formData.append('id', this.noteId);
     formData.append('SensorId', this.VMSensorId);
     formData.append('note', this.Note);
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {
           const message: any = 'Sensor Note Updated Successfully';
-          this.toast.showSnackbar({ message, panelClass: 'success' });
+          this.bll.toast.showSnackbar({ message, panelClass: 'success' });
           this.close();
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }
@@ -407,7 +408,7 @@ export class SensorDialogComponent extends Base implements OnInit {
     const formData = new FormData();
     formData.append('newSensorId', this.NewSensorId);
     formData.append('oldSensorId', this.VMSensorId);
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: (res: any) => {
@@ -415,20 +416,18 @@ export class SensorDialogComponent extends Base implements OnInit {
             return;
           }
           if (res.statusCode == 200) {
-            const message: any = res.message;
-            this.toast.showSnackbar({ message, panelClass: 'success' });
+            this.bll.toast.showSnackbar({ message: res.message, panelClass: 'success' });
             this.close();
-
-            this.router.navigate(['/sensors/view-sensor', this.NewSensorId]);
+            this.nav.navigateRoot(`sensors/view-sensor/${this.NewSensorId}`, { replaceUrl: true });
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message, 2000);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
               break;
           }
         }

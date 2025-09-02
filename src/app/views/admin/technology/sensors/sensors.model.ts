@@ -75,7 +75,11 @@ export interface FilterParams {
 
 export interface SensorsResponse {
   response: any;
-  isExport: boolean;
+  isExport?: boolean;
+}
+
+export interface MessagesResponse {
+  response: any;
 }
 
 export class Note {
@@ -334,7 +338,6 @@ export interface MapItem {
   geometry: Geometry;
 }
 
-
 export interface LastSensorMessage {
   ip: string;
   inCount: string;
@@ -357,9 +360,3 @@ export class AdvanceVuAiSensor {
   used_amp_hours: string;
   resolution: number;
 }
-
-
-
-
-
-

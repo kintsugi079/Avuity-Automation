@@ -1,7 +1,15 @@
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { ScrollingModule } from '@angular/cdk/scrolling';
+import { CommonModule } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
 import { Router } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
 import { finalize, take } from 'rxjs';
 import { Base } from '../../../../../commons/base';
 import { ApiService } from '../../../../../services/api/api.service';
@@ -18,10 +26,21 @@ interface DialogData {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-gateway-dialog',
   templateUrl: './gateway-dialog.component.html',
   styleUrls: ['./gateway-dialog.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    DragDropModule,
+    ScrollingModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatIconModule,
+    MatSelectModule
+  ],
   providers: [GatewaysBll]
 })
 export class GatewayDialogComponent extends Base implements OnInit {

@@ -76,6 +76,10 @@ export class SensorsBll extends BaseBll {
 
   issues: any[] = [];
 
+  channels: Channel[] = [];
+
+  powers: Power[] = [];
+
   private issuesSubject = new Subject<any>();
   public issues$ = this.issuesSubject.asObservable();
 
@@ -90,10 +94,6 @@ export class SensorsBll extends BaseBll {
 
   private sensorTypesSubject = new Subject<SensorType[]>();
   public sensorTypes$ = this.sensorTypesSubject.asObservable();
-
-  channels: Channel[] = [];
-
-  powers: Power[] = [];
 
   private channelsSubject = new Subject<Channel[]>();
   public channels$ = this.channelsSubject.asObservable();
@@ -129,7 +129,7 @@ export class SensorsBll extends BaseBll {
           this.sensorsSubject.next({ response, isExport });
         },
         error: this.errorFn
-      }), isExport ? 'networksExportSub' : 'networksSub');
+      }), isExport ? 'sensorsExportSub' : 'sensorsSub');
   }
 
   loadAssets(networkId?: string, sensorId?: string, callback?: () => void): void {
@@ -235,7 +235,7 @@ export class SensorsBll extends BaseBll {
           }
         },
         error: this.errorFn
-      }));
+      }), 'loadAssetsSub');
   }
 
   deleteSensor(sensor: Sensor, onDelete: () => void): void {
@@ -257,7 +257,7 @@ export class SensorsBll extends BaseBll {
           }
         },
         error: this.errorFn
-      }), 'sensorDeleteSub');
+      }), 'deleteSensorSub');
   }
 
 }

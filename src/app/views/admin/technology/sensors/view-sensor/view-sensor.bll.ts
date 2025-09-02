@@ -1,49 +1,44 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../../commons/base.bll';
-import { MapData, Note, QueryParams, SensorsResponse } from '../sensors.model';
+import { MapData, MessagesResponse, Note, QueryParams } from '../sensors.model';
 
 @Injectable()
 export class ViewSensorBll extends BaseBll {
 
   allowedLocations: string[] = [];
 
-  errorMessage: string;
-
-  sensorData: any = {};
+  notFound: boolean;
 
   mapData: MapData[];
 
   notesData: any = {};
 
-  get hasError(): boolean {
-    return !!this.errorMessage;
-  }
-
   private loadingSubject = new Subject<boolean>();
-  public isLoading$ = this.loadingSubject.asObservable();
+  isLoading$ = this.loadingSubject.asObservable();
 
-  private sensor = new Subject<any>();
-  public sensor$ = this.sensor.asObservable();
+  private sensorSubject = new Subject<any>();
+  sensor$ = this.sensorSubject.asObservable();
 
-  private map = new Subject<any>();
-  public map$ = this.map.asObservable();
+  private mapSubject = new Subject<any>();
+  map$ = this.mapSubject.asObservable();
 
-  private notes = new Subject<Note[]>();
-  public notes$ = this.notes.asObservable();
+  private notesSubject = new Subject<Note[]>();
+  notes$ = this.notesSubject.asObservable();
 
-  private areasSubject = new Subject<SensorsResponse>();
-  public areas$ = this.areasSubject.asObservable();
+  private recentMessagesSubject = new Subject<MessagesResponse>();
+  recentMessages$ = this.recentMessagesSubject.asObservable();
 
   constructor(injector: Injector) {
     super(injector);
     this.storage.getAllowedLocations().then(x => this.allowedLocations = x || []);
   }
 
-  getSensor(id: string): void {
-    delete this.errorMessage;
+  loadSensor(id: string): void {
+    delete this.notFound;
     this.loadingSubject.next(true);
-    const url: string = `sensor?SensorId=${id}&singleData=1`;
+    const url: string = `sensor/view?SensorId=${id}`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
@@ -51,30 +46,34 @@ export class ViewSensorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.sensorData = res.items;
-          this.mapData = res.items[0].map;
-
-          this.sensor.next(this.sensorData);
-          this.map.next(this.mapData);
-
-          this.getNotes(id);
+          const items = res?.items || [];
+          const data = items[0];
+          if (!data?.SensorId) {
+            this.notFound = true;
+            return;
+          }
+          this.mapData = data.map;
+          this.sensorSubject.next(data);
+          this.mapSubject.next(this.mapData);
+          this.laodNotes(id);
         },
         error: (error: any) => {
-          switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+          switch (error.status) {
+            case HttpStatusCode.BadRequest:
+              this.toast.presentToast(error.error?.message);
+              break;
+            case HttpStatusCode.NotFound:
+              this.notFound = true;
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
-      }), 'dataSub');
+      }), 'sensorSub');
   }
 
-  getNotes(id?: string): void {
-    delete this.errorMessage;
+  laodNotes(id?: string): void {
     this.loadingSubject.next(true);
     const url: string = `/sensor-note?SensorId=${id}`;
     this.addSubscription(this.api.get(url)
@@ -84,58 +83,34 @@ export class ViewSensorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.notesData = res.items
-          this.notes.next(this.notesData);
+          this.notesData = res.items;
+          this.notesSubject.next(this.notesData);
         },
-        error: (error: any) => {
-          switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
-              break;
-            default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
-              break;
-          }
-        }
+        error: this.errorFn
       }), 'dataSub');
   }
 
   deleteNote(id: string, sensorId: string): void {
-    delete this.errorMessage;
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('id', id);
     const url: string = `sensor-note/delete`;
     this.addSubscription(this.api.post(url, formData)
       .pipe(take(1), finalize(() => {
-        this.getNotes(sensorId)
+        this.laodNotes(sensorId)
       }))
       .subscribe({
-        next: (res: any) => {
+        next: () => {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
-            this.toast.showSnackbar({ message: 'Note Deleted Successfully.', panelClass: 'success' });
-          }
+          this.toast.showSnackbar({ message: 'Note deleted successfully.', panelClass: 'success' });
         },
-        error: (error: any) => {
-          switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
-              break;
-            default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
-              break;
-          }
-        }
+        error: this.errorFn
       }), 'dataSub');
   }
 
   resetBattery(id: string): void {
-    delete this.errorMessage;
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('SensorId', id);
@@ -147,26 +122,13 @@ export class ViewSensorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
-            this.toast.showSnackbar({ message: 'Battery reset successfully.', panelClass: 'success' });
-          }
+          this.toast.showSnackbar({ message: 'Battery reset successfully.', panelClass: 'success' });
         },
-        error: (error: any) => {
-          switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
-              break;
-            default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
-              break;
-          }
-        }
+        error: this.errorFn
       }), 'dataSub');
   }
 
   reclaimSensor(id: string): void {
-    delete this.errorMessage;
     this.loadingSubject.next(true);
     const url: string = `vuai-gateway/reclaim-sensors?Id=${id}`;
     this.addSubscription(this.api.get(url)
@@ -176,28 +138,15 @@ export class ViewSensorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
-            this.toast.showSnackbar({ message: 'Sensors Reclaim Successfully.', panelClass: 'success' });
-          }
+          this.toast.showSnackbar({ message: 'Sensors reclaim successfully.', panelClass: 'success' });
         },
-        error: (error: any) => {
-          switch (error.error.statusCode) {
-            case 400:
-              this.errorMessage = error.error.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
-              break;
-            default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
-              break;
-          }
-        }
+        error: this.errorFn
       }), 'dataSub');
   }
 
-  loadSensorRecentMessages(params: QueryParams, id: string): void {
+  loadSensorRecentMessages(params: QueryParams): void {
     this.loadingSubject.next(true);
     const url = this.appendFilters('sensor/recent-messages?', params);
-    const isExport = false;
     this.addSubscription(this.api
       .get(url)
       .pipe(take(1), finalize(() => {
@@ -208,9 +157,10 @@ export class ViewSensorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.areasSubject.next({ response, isExport });
+          this.recentMessagesSubject.next({ response });
         },
         error: this.errorFn
-      }), isExport ? 'areasExportSub' : 'areasSub');
+      }), 'recentMessagesSub');
   }
+
 }

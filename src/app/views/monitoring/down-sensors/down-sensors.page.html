@@ -32,7 +32,11 @@
         <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
           <div class="mat-mdc-select-arrow-wrapper" [class.disabled]="!canExport">
-            <div class="mat-mdc-select-arrow"></div>
+            <div class="mat-mdc-select-arrow">
+              <svg viewBox="0 0 24 24" width="24px" height="24px" focusable="false" aria-hidden="true">
+                <path d="M7 10l5 5 5-5z"></path>
+              </svg>
+            </div>
           </div>
         </button>
         <mat-menu #exportMenu="matMenu">

@@ -11,7 +11,6 @@ import { MatSearchSelectComponent } from '../../../../views/shared/fields/materi
 import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
-import { GatewayDialogModule } from '../gateways/gateway-dialog/gateway-dialog.module';
 import { CreateEditNetworkComponent } from './create-edit-network/create-edit-network.component';
 import { MaterialModule } from './material.module';
 import { NetworkPageRoutingModule } from './network-routing.module';
@@ -31,7 +30,6 @@ import { ViewNetworkComponent } from './view-network/view-network.component';
     MatSingleSelectComponent,
     MatSearchSelectComponent,
     NoDataFoundComponent,
-    GatewayDialogModule,
     DirectivesModule,
     DomSanitizerPipeModule,
     HighlightPipeModule,

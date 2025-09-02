@@ -1,5 +1,5 @@
 <ion-header>
-  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
+  <div *ngIf="sensor?.SensorId" class="flex items-center justify-start bg-white h-12 w-full px-8">
     <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
       Sensor View - {{sensor?.SensorId}}
     </ion-label>
@@ -8,13 +8,20 @@
 </ion-header>
 
 <ion-content>
-  <div class="content w-full flex flex-col bg-[#ECECFB]">
+
+  <div *ngIf="bll.notFound" class="bg-red-400 m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+    <ion-label class="text-center text-lg text-white single-line">
+      Sensor not found for SensorId <strong>{{sensorId}}</strong>
+    </ion-label>
+  </div>
+
+  <div *ngIf="!bll.notFound && !isLoading" class="content w-full flex flex-col bg-[#ECECFB]">
     <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
       <div class="flex flex-col w-full space-y-2">
         <div class="flex space-x-2 items-center pb-4 justify-between">
           <!-- Left-aligned buttons -->
           <div class="flex space-x-2 items-center justify-start">
-            <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
+            <button [disabled]="isLoading" matButton="filled" color="primary" cdkFocusInitial
               (click)="onUpdate(sensor.SensorId)">
               Edit Configuration
             </button>
@@ -22,11 +29,11 @@
 
           <!-- Right-aligned buttons -->
           <div class="flex space-x-2 items-center justify-end">
-            <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
+            <button [disabled]="isLoading" matButton="filled" color="primary" cdkFocusInitial
               (click)="replaceSensor(sensor?.SensorId)">
               Replace
             </button>
-            <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
+            <button [disabled]="isLoading" matButton="filled" color="primary" cdkFocusInitial
               (click)="deleteSensor(sensor, $event)">
               Delete
             </button>
@@ -284,13 +291,11 @@
               <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
               <td class="items-center justify-center" mat-cell *matCellDef="let row;">
 
-                <button [disabled]="!allowed" matIconButton color="primary" class="small-icon-button"
-                  (click)="editNote(row)">
+                <button matIconButton color="primary" class="small-icon-button" (click)="editNote(row)">
                   <mat-icon>edit</mat-icon>
                 </button>
 
-                <button [disabled]="!allowed" id="delete-{{row.FloorId}}" matIconButton color="warn"
-                  class="small-icon-button" (click)="deleteNote(row)">
+                <button matIconButton color="warn" class="small-icon-button" (click)="deleteNote(row)">
                   <mat-icon>delete</mat-icon>
                 </button>
               </td>
@@ -385,7 +390,7 @@
             <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
           </section>
           <span class="flex-grow"></span>
-          <pager *ngIf="!isLoading && totalCount > 0" [disabled]="isOperationRunning" [length]="totalCount || 10"
+          <pager *ngIf="!isLoading && totalCount > 0" [disabled]="isLoading" [length]="totalCount || 10"
             [pageSize]="pageSize" [pageIndex]="pageIndex" (page)="handlePageEvent($event)">
           </pager>
         </div>

@@ -18,7 +18,7 @@ import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/
 import { PagerComponent } from '../../../../shared/pager/pager.component';
 import { SensorDialogComponent } from '../sensor-dialog/sensor-dialog.component';
 import { SensorsBll } from '../sensors.bll';
-import { FilterParams, LastSensorMessage, MapData, Note, QueryParams, Sensor, SensorsResponse } from '../sensors.model';
+import { FilterParams, LastSensorMessage, MapData, MessagesResponse, Note, QueryParams, Sensor } from '../sensors.model';
 import { ViewSensorBll } from './view-sensor.bll';
 
 @Component({
@@ -40,11 +40,7 @@ import { ViewSensorBll } from './view-sensor.bll';
 })
 export class ViewSensorPage extends BasePage implements OnInit {
 
-  id: string | null = null;
-
   isLoading: boolean;
-
-  busy: boolean;
 
   hasMap: boolean = true;
 
@@ -76,14 +72,6 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   pageIndex: number = 0; // 0-based, default 0
 
-  get sensorData(): Sensor {
-    return this.sensor;
-  }
-
-  get allowed(): boolean {
-    return true;
-  }
-
   innerDisplayedColumns = [
     'note',
     'ts',
@@ -101,9 +89,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
     'uptime'
   ];
 
-  sortColumns: SortColumn[] = [
-    { name: 'SensorId', key: 'SensorId' }
-  ];
+  sortColumns: SortColumn[] = [{ name: 'SensorId', key: 'SensorId' }];
 
   get hasFilter(): boolean {
     return !!Object.keys(this.filters).length;
@@ -117,34 +103,34 @@ export class ViewSensorPage extends BasePage implements OnInit {
     return !!this.tableData;
   }
 
-  get isOperationRunning(): boolean {
-    return this.isLoading || this.busy;
+  get sensorId(): string {
+    return this.bll.route.snapshot.paramMap.get('id');
   }
 
   constructor(
-    public bll: ViewSensorBll,
     private router: Router,
     private dialog: MatDialog,
+    private datePipe: DatePipe,
     public sensorsBll: SensorsBll,
     private mapService: MapService,
-    private datePipe: DatePipe,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public bll: ViewSensorBll
   ) {
     super(bll);
   }
 
   ngOnInit(): void {
 
-    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 
     this.addSubscription(this.bll.route.params.subscribe(params => {
-      this.id = params['id'];
-      this.bll.getSensor(this.id);
+      const id = params['id'];
+      this.bll.loadSensor(id);
     }));
 
     this.addSubscription(this.bll.sensor$.subscribe(res => {
       if (res) {
-        this.sensor = res[0];
+        this.sensor = res;
         this.cdr.detectChanges(); // Trigger change detection
         this.loadSensorsLastMessage();
         this.subscribeData();
@@ -153,14 +139,13 @@ export class ViewSensorPage extends BasePage implements OnInit {
     }));
 
     this.addSubscription(this.bll.map$.subscribe(res => {
-      if (res && res.length > 0) {
+      if (res?.length > 0) {
 
         this.hasMap = true;
 
         this.mapData = res[0];
 
-        const id: string = 'sensor-map';
-        this.map = this.mapService.generateMap(this.mapData, id);
+        this.map = this.mapService.generateMap(this.mapData, 'sensor-map');
 
         const layerInfoArray: any[] = [];
 
@@ -179,8 +164,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
         const features = this.mapService.createFeatures(layerInfoArray);
         this.map.getLayers().extend([features]);
-      }
-      else {
+      } else {
         this.hasMap = false;
       }
     }));
@@ -237,7 +221,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
     const dialog = this.dialog.open(SensorDialogComponent, {
       data: data,
       width: '520px',
-      disableClose: true
+      disableClose: true,
+      panelClass: 'resize-dialog'
     });
     dialog.afterClosed()
       .pipe(take(1))
@@ -245,7 +230,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
         if (!result) {
           return;
         }
-        this.bll.getNotes(data.sensor.SensorId);
+        this.bll.laodNotes(data.sensor.SensorId);
       });
   }
 
@@ -422,7 +407,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
     params.page = this.pageIndex + 1; // page is 1-based
     params.limit = this.pageSize;
 
-    this.filters['SensorId'] = this.id;
+    this.filters['SensorId'] = this.sensorId;
     params.filters = this.filters;
 
     if (this.sortColumn && this.sortDirection) {
@@ -430,18 +415,17 @@ export class ViewSensorPage extends BasePage implements OnInit {
       params.order = this.sortDirection;
     }
 
-    this.bll.loadSensorRecentMessages(params, this.id);
+    this.bll.loadSensorRecentMessages(params);
   }
 
   private subscribeData(): void {
-    this.addSubscription(this.bll.areas$
-      .subscribe((result: SensorsResponse) => {
+    this.addSubscription(this.bll.recentMessages$
+      .subscribe((result: MessagesResponse) => {
         if (this.isDestroyed) {
           return;
         }
         const response = result.response;
-        let items: LastSensorMessage[] = response?.items || [];
-
+        const items: LastSensorMessage[] = response?.items || [];
         const data = items.map((x: LastSensorMessage) => {
           return {
             SensorId: x.SensorId,
@@ -453,11 +437,10 @@ export class ViewSensorPage extends BasePage implements OnInit {
             uptime: this.sensor?.sensorTypeName === 'MONNIT_PIR' ? '' : x.uptime
           };
         });
-
         this.totalCount = response?.totalCount;
         this.dataSource = new MatTableDataSource(data);
         this.scrollToLogs();
-      }));
+      }), 'subscribeData');
   }
 
   private scrollToLogs(): void {

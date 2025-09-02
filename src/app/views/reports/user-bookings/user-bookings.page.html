@@ -16,14 +16,15 @@
           <div class="mat-selects w-full flex flex-wrap items-center justify-start gap-x-2">
             <div class="w-[18.6rem]">
               <p class="text-gray-800 font-medium text-sm py-1">Start Date</p>
-              <div class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-                  <div class="flex flex-row h-5">
-                    <input readonly class="date-input mat-input" matInput [matDatepicker]="startPicker" required
-                      (dateChange)="onDateChange()" [(ngModel)]="startDate" (click)="startPicker.open()">
-                    <mat-datepicker-toggle class="flex items-center" matIconSuffix
-                      [for]="startPicker"></mat-datepicker-toggle>
-                    <mat-datepicker [startAt]="startDate" #startPicker></mat-datepicker>
-                  </div>
+              <div
+                class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+                <div class="flex flex-row h-5">
+                  <input readonly class="date-input mat-input" matInput [matDatepicker]="startPicker" required
+                    (dateChange)="onDateChange()" [(ngModel)]="startDate" (click)="startPicker.open()">
+                  <mat-datepicker-toggle class="flex items-center" matIconSuffix
+                    [for]="startPicker"></mat-datepicker-toggle>
+                  <mat-datepicker [startAt]="startDate" #startPicker></mat-datepicker>
+                </div>
               </div>
               <mat-hint class="py-1 pl-4">
                 <span>MM/DD/YYYY</span>
@@ -31,14 +32,15 @@
             </div>
             <div class="w-[18.6rem]">
               <p class="text-gray-800 font-medium text-sm py-1">End Date</p>
-              <div class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-                  <div class="flex flex-row h-5">
-                    <input readonly class="date-input mat-input" matInput [matDatepicker]="endPicker" required
-                      (dateChange)="onDateChange()" [(ngModel)]="endDate" (click)="endPicker.open()">
-                    <mat-datepicker-toggle class="flex items-center" matIconSuffix
-                      [for]="endPicker"></mat-datepicker-toggle>
-                    <mat-datepicker [startAt]="endDate" #endPicker></mat-datepicker>
-                  </div>
+              <div
+                class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+                <div class="flex flex-row h-5">
+                  <input readonly class="date-input mat-input" matInput [matDatepicker]="endPicker" required
+                    (dateChange)="onDateChange()" [(ngModel)]="endDate" (click)="endPicker.open()">
+                  <mat-datepicker-toggle class="flex items-center" matIconSuffix
+                    [for]="endPicker"></mat-datepicker-toggle>
+                  <mat-datepicker [startAt]="endDate" #endPicker></mat-datepicker>
+                </div>
               </div>
               <mat-hint class="py-1 pl-4">
                 <span>MM/DD/YYYY</span>
@@ -63,7 +65,11 @@
         <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
           <span class="mr-[16px]">Export</span>
           <div class="mat-mdc-select-arrow-wrapper" [class.disabled]="!canExport">
-            <div class="mat-mdc-select-arrow"></div>
+            <div class="mat-mdc-select-arrow">
+              <svg viewBox="0 0 24 24" width="24px" height="24px" focusable="false" aria-hidden="true">
+                <path d="M7 10l5 5 5-5z"></path>
+              </svg>
+            </div>
           </div>
         </button>
         <mat-menu #exportMenu="matMenu">

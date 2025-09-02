@@ -5,7 +5,6 @@ import { IonicModule } from '@ionic/angular';
 import { AlertSurveyRoutingModule } from './alert-survey-routing.module';
 import { AlertSurveyPage } from './alert-survey.page';
 import { MaterialModule } from './material.module';
-import { MatCardModule } from '@angular/material/card';
 
 @NgModule({
   declarations: [
@@ -13,11 +12,9 @@ import { MatCardModule } from '@angular/material/card';
   ],
   imports: [
     CommonModule,
-    CommonModule, 
-    MaterialModule, 
-    MatCardModule,
-    ReactiveFormsModule, 
+    ReactiveFormsModule,
     IonicModule,
+    MaterialModule,
     AlertSurveyRoutingModule
   ]
 })

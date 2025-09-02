@@ -1,8 +1,15 @@
-<h1 mat-dialog-title>{{title}}</h1>
+<button matIconButton tabindex="-1" class="close-button" [class.invisible]="isLoading" aria-label="close dialog"
+  mat-dialog-close>
+  <mat-icon style="opacity: 0.70;">close</mat-icon>
+</button>
+
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  {{title}}
+</h1>
 
 <ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
 
-<mat-dialog-content class="flex-col">
+<div id="content" class="content" cdkScrollable>
 
   <ng-container *ngIf="isCreationFlow">
     <div class="field">
@@ -20,6 +27,7 @@
       </mat-hint>
     </div>
   </ng-container>
+
   <ng-container *ngIf="isCreationFlow">
     <div class="field">
       <p class="text-gray-800 font-medium text-sm py-1">Sensor Type</p>
@@ -36,6 +44,7 @@
       </mat-select>
     </div>
   </ng-container>
+
   <ng-container *ngIf="isCreationFlow && showSensorId">
     <div class="field">
       <p class="text-gray-800 font-medium text-sm py-1">Sensor ID</p>
@@ -48,6 +57,7 @@
       </mat-hint>
     </div>
   </ng-container>
+
   <ng-container *ngIf="isCreationFlow && showSensorCode">
     <div class="field">
       <p class="text-gray-800 font-medium text-sm py-1">Sensor Code</p>
@@ -121,7 +131,7 @@
     </ng-container>
   </div>
 
-</mat-dialog-content>
+</div>
 
 <mat-dialog-actions align="end">
   <ng-container *ngIf="isViewOnly">
@@ -154,7 +164,4 @@
       Upload
     </button>
   </ng-container>
-
-
-
 </mat-dialog-actions>

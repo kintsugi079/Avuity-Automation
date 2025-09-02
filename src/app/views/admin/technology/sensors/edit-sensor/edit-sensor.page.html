@@ -1,10 +1,19 @@
 <ion-header>
-  <div class="flex items-center justify-start bg-white h-12 w-full">
-    <ion-label class="px-4 text-center text-lg font-bold text-gray-800"> Update Sensor -
-      {{sensor?.SensorId}}</ion-label>
+  <div *ngIf="sensor?.SensorId" class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-4 text-center text-lg font-bold text-gray-800">
+      Update Sensor - {{sensor?.SensorId}}
+    </ion-label>
   </div>
   <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
+
+<ion-content *ngIf="bll.notFound">
+  <div class="bg-red-400 m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+    <ion-label class="text-center text-lg text-white single-line">
+      Sensor not found for SensorId <strong>{{sensorId}}</strong>
+    </ion-label>
+  </div>
+</ion-content>
 
 <ion-content *ngIf="sensor?.sensorTypeName === 'MONNIT_PIR'">
   <div class="content w-full flex flex-col bg-[#ECECFB]">
