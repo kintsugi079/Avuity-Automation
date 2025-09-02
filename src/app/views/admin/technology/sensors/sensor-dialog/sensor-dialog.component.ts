@@ -222,8 +222,20 @@ export class SensorDialogComponent extends Base implements OnInit {
       const sensor = this.sensorTypes.find(x => x.sensorTypeName == 'VUAI_SENSOR');
       if (sensor) {
         this.SensorTypeId = sensor.SensorTypeId;
+        // Trigger the field visibility logic for the default sensor type
+        this.updateFieldVisibility(sensor.sensorTypeName);
       }
     });
+  }
+
+  private updateFieldVisibility(sensorTypeName: string): void {
+    this.showSensorId = ['VUAI_SENSOR', 'MONNIT_PIR', 'OCCUPANCY_SENSOR', 'XOVIS_SENSOR', 'MS_PIR'].includes(sensorTypeName);
+
+    this.showSensorCode = ['MONNIT_PIR'].includes(sensorTypeName);
+
+    if (!this.showSensorCode) {
+      this.SensorCode = '';
+    }
   }
 
   cancel(): void {
@@ -242,15 +254,9 @@ export class SensorDialogComponent extends Base implements OnInit {
   // This method is called when the sensor type dropdown value is changed
   onSensorTypeChange(event: any): void {
     const selectedSensorTypeName = this.sensorTypes.find(sensor => sensor.SensorTypeId === event.value)?.sensorTypeName;
-
-    // Check if the selected sensor type is 'MONNIT_PIR'
-    this.showSensorCode = selectedSensorTypeName === 'MONNIT_PIR';
-
-    // Check if the selected sensor type is 'MS_PIR'
-    this.showSensorId = selectedSensorTypeName === 'MS_PIR';
-
-    if (!this.showSensorCode) {
-      this.SensorCode = '';
+    
+    if (selectedSensorTypeName) {
+      this.updateFieldVisibility(selectedSensorTypeName);
     }
   }
 
