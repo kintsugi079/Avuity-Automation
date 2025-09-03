@@ -21,7 +21,7 @@ elif [[ $2 = $SKIP_BUILD ]]; then
 fi
 
 if [[ "${HOSTS}" = "" ]]; then
-  HOSTS="172.21.1.38" # Filled with default host for ltest3
+  HOSTS="172.21.1.38,172.21.1.25" # Filled with default host for ltest3, pdev
 else
   HOSTS=$(echo "$HOSTS" | tr ';' ',') # Repace delimeters
 fi
