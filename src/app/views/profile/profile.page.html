@@ -227,7 +227,7 @@
         (click)="refreshProfile()">
         {{'General.refresh'|translate}}
       </button>
-      <button type="button"
+      <button type="button" [disabled]="!isInternal"
         class="inline-flex items-center justify-center  border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary"
         (click)="resetPassword()">
         {{'Profile.buttons.reset-password'|translate}}

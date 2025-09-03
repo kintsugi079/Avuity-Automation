@@ -227,6 +227,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
         });
     this.modalController.dismiss({ isEditBooking: true });
   }
+
   closeModal() {
     this.modalController.dismiss();
   }

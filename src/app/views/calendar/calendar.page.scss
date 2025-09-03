@@ -5,8 +5,3 @@
 .dark-class {
   background: var(--event-branding-lighter) !important;
 }
-
-::ng-deep .popover-content-mobile {
-  --height: 460px;
-  --width: 100% !important;
-}

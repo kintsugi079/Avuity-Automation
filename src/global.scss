@@ -98,21 +98,15 @@ button {
   --max-width: 60%;
 }
 
-.popover-content-mobile {
-  --width: 96% !important;
-  --height: auto;
-  --max-height: 90%;
-  --min-height: auto;
-
-  > .ion-page {
-    position: static;
-    contain: initial;
-  }
-}
-
 .map-details-web {
   --height: 75.5%;
   --max-width: 60%;
+}
+
+.map-ga-mobile {
+  --height: 75%;
+  --max-height: 90%;
+  --min-height: 70%;
 }
 
 .map-ga-web {
@@ -165,6 +159,14 @@ button {
   --width: 350px !important;
   --height: auto;
   max-width: 0%;
+}
+
+.popover-content-mobile {
+  --width: 95% !important;
+  --min-height: auto;
+  --max-height: 522px;
+  --offset-x: 3.75%;
+  --offset-y: -22%;
 }
 
 .popover-content-web {

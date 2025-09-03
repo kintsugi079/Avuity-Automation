@@ -2,7 +2,8 @@
   <ion-toolbar>
     <div class="bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
       <div class="flex flex-row items-center">
-        <label class="text-gray-700 font-semibold pt-2 text-lg">{{'Wayfinder-route.popup.select-destination'|translate}}</label>
+        <label
+          class="text-gray-700 font-semibold pt-2 text-lg">{{'Wayfinder-route.popup.select-destination'|translate}}</label>
       </div>
       <button (click)="closeModal(false)">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-gray-700" fill="none" viewBox="0 0 24 24"
@@ -13,9 +14,9 @@
     </div>
     <ion-progress-bar *ngIf="(isLoading$ | async) || (isAreaLoading$ | async)" type="indeterminate"></ion-progress-bar>
     <div>
-      <form [formGroup]="form" >
+      <form [formGroup]="form">
         <ion-searchbar #search formControlName="searchText"></ion-searchbar>
-     </form>
+      </form>
     </div>
   </ion-toolbar>
 </ion-header>
@@ -25,28 +26,41 @@
     <table class="relative min-w-full divide-y divide-gray-300 m-3">
       <thead>
         <tr class="pr-2">
-          <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 sm:pl-0 w-[25%] pl-1">{{'General.area'|translate}}</th>
-          <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 w-[25%]">{{'General.areatype'|translate}}</th>
-          <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 w-[25%]">{{'General.capacity'|translate}}</th>
-          <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 w-[25%]">{{'General.floor'|translate}}</th>
+          <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 sm:pl-0 w-[25%] pl-1">
+            {{'General.area'|translate}}</th>
+          <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 w-[25%]">
+            {{'General.areatype'|translate}}</th>
+          <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 w-[25%]">
+            {{'General.capacity'|translate}}</th>
+          <th scope="col" class="py-3.5 text-left text-sm font-semibold text-gray-900 w-[25%]">
+            {{'General.floor'|translate}}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-200 p-2">
-        <tr class="{{$any(ar).AreaId === area?.AreaId? 'bg-primary':''}} rounded-md pr-2" *ngFor="let ar of (areas$ | async) | filter:form.controls['searchText'].value" (click)="onAreaChanged(ar)" >
-          <td class="py-4 text-sm font-medium sm:pl-0 pl-1 {{$any(ar).AreaId === area?.AreaId? 'text-white':'text-gray-900'}}">{{$any(ar).areaName}}</td>
-          <td class="py-4 text-sm {{$any(ar).AreaId === area?.AreaId? 'text-white':'text-gray-500'}}">{{$any(ar).areaTypeName}}</td>
-          <td class="py-4 text-sm {{$any(ar).AreaId === area?.AreaId? 'text-white':'text-gray-500'}}">{{$any(ar).capacity}}</td>
-          <td class="py-4 text-sm {{$any(ar).AreaId === area?.AreaId? 'text-white':'text-gray-500'}}">{{$any(ar).floorName}}</td>
+        <tr class="{{$any(ar).AreaId === area?.AreaId? 'bg-primary':''}} rounded-md pr-2"
+          *ngFor="let ar of (areas$ | async) | filter:form.controls['searchText'].value" (click)="onAreaChanged(ar)">
+          <td
+            class="py-4 text-sm font-medium sm:pl-0 pl-1 {{$any(ar).AreaId === area?.AreaId? 'text-white':'text-gray-900'}}">
+            {{$any(ar).areaName}}</td>
+          <td class="py-4 text-sm {{$any(ar).AreaId === area?.AreaId? 'text-white':'text-gray-500'}}">
+            {{$any(ar).areaTypeName}}</td>
+          <td class="py-4 text-sm {{$any(ar).AreaId === area?.AreaId? 'text-white':'text-gray-500'}}">
+            {{$any(ar).capacity}}</td>
+          <td class="py-4 text-sm {{$any(ar).AreaId === area?.AreaId? 'text-white':'text-gray-500'}}">
+            {{$any(ar).floorName}}</td>
         </tr>
       </tbody>
     </table>
- </div>
+  </div>
 </ion-content>
-<ion-footer>
-  <div class="px-2 pt-2 pb-safe-bottom flex justify-between items-center">
+
+<ion-footer [class.pb-safe-bottom]="isMobileDevice">
+  <div class="px-2 pt-2 flex justify-between items-center">
     <div>
-      <ion-segment class="ml-3 bg-primary px-1 w-48 text-gray-500" *ngIf="showPreference"  [(ngModel)]="selectedPreference">
-        <ion-segment-button value="elevator" class="{{selectedPreference === 'elevator' ? 'text-primary' : 'text-white'}}">
+      <ion-segment class="ml-3 bg-primary px-1 w-48 text-gray-500" *ngIf="showPreference"
+        [(ngModel)]="selectedPreference">
+        <ion-segment-button value="elevator"
+          class="{{selectedPreference === 'elevator' ? 'text-primary' : 'text-white'}}">
           <ion-label> {{'Wayfinder-route.popup.form.elevator'|translate}} </ion-label>
         </ion-segment-button>
         <ion-segment-button value="stairs" class="{{selectedPreference === 'stairs' ? 'text-primary' : 'text-white'}}">

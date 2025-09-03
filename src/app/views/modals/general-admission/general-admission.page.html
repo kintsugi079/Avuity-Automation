@@ -63,13 +63,13 @@
         </ion-item>
       </div>
     </form>
-
-  </div>
-  <div class="p-1">
-    <button [disabled]="(bll.isLoading$ | async) || selectedDates?.length < 1"
-      class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50" (click)="onBookGeneralAdmission()"
-      expand='block'>
-      {{ 'General-admission.buttons.book-now'| translate}}
-    </button>
   </div>
 </ion-content>
+
+<ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
+  <button [disabled]="(bll.isLoading$ | async) || selectedDates?.length < 1"
+    class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50" (click)="onBookGeneralAdmission()"
+    expand='block'>
+    {{ 'General-admission.buttons.book-now'| translate}}
+  </button>
+</ion-footer>
