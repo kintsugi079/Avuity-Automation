@@ -33,7 +33,7 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
 
   selectedDates: any[];
 
-  private isMobileDevice: boolean;
+  isMobileDevice: boolean;
 
   private restrictionResponse: any;
 
@@ -98,7 +98,7 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
     let opts = this.isMobileDevice ? {} : { event: e }
     const popover = await this.popoverController.create({
       component: DatePickerPage,
-      cssClass: this.device.isMobile() ? 'popover-content-mobile' : 'popover-content-ga-web',
+      cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-ga-web',
       ...opts,
       side: 'right',
       componentProps: {

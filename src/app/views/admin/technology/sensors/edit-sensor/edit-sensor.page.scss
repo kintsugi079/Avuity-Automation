@@ -118,8 +118,3 @@ ion-radio.ios::part(container) {
 ion-toggle {
   zoom: 0.6;
 }
-
-::ng-deep.mat-mdc-tab-label.mat-mdc-tab-label-active {
-  background-color: #e5e5e5;
-  opacity: 1;
-}

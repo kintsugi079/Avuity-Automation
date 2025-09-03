@@ -643,7 +643,7 @@ export class MapPage extends BasePage {
       ...opts,
       component: GeneralAdmissionPage,
       backdropDismiss: false,
-      cssClass: this.isMobileDevice ? '' : 'map-ga-web',
+      cssClass: this.isMobileDevice ? 'map-ga-mobile' : 'map-ga-web',
       componentProps: {
         floorId: this.floorId,
         selectedDate: this.date,

@@ -7,11 +7,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { IonicModule } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
-// import { CalendarModule } from 'ion2-calendar';
 import { DatePickerPageModule } from '../../modals/date-picker/date-picker.module';
-import { MapDetailsComponent } from './map-details.component';
 import { MatSearchSelectComponent } from '../../shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../shared/fields/material/single-select/single-select.component';
+import { MapDetailsComponent } from './map-details.component';
 
 @NgModule({
   imports: [

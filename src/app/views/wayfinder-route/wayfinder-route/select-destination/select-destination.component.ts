@@ -39,7 +39,7 @@ export class SelectDestinationComponent implements OnInit {
     public bll: WayFinderRouteBll,
     private device: DeviceService
   ) {
-    this.isMobileDevice = this.device.isMobile()
+    this.isMobileDevice = this.device.isMobile();
     this.createForm()
   }
 

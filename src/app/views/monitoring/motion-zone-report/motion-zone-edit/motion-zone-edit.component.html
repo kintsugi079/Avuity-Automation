@@ -42,8 +42,7 @@
 
 </ion-content>  
 
-
-<ion-footer class="pb-safe-bottom p-2">
+<ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
   <ion-row>
     <ion-col no-padding>
       <button ion-button *ngIf="motionZoneId" class="text-white bg-red-500 w-full py-3 rounded-md disabled:contrast-50"

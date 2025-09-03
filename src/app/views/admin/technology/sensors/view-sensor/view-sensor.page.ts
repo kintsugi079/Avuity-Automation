@@ -128,7 +128,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
       this.bll.loadSensor(id);
     }));
 
-    this.addSubscription(this.bll.sensor$.subscribe(res => {
+    this.addSubscription(this.bll.sensor$.subscribe((res: any) => {
       if (res) {
         this.sensor = res;
         this.cdr.detectChanges(); // Trigger change detection

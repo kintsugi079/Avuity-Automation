@@ -98,21 +98,15 @@ button {
   --max-width: 60%;
 }
 
-.popover-content-mobile {
-  --width: 96% !important;
-  --height: auto;
-  --max-height: 90%;
-  --min-height: auto;
-
-  > .ion-page {
-    position: static;
-    contain: initial;
-  }
-}
-
 .map-details-web {
   --height: 75.5%;
   --max-width: 60%;
+}
+
+.map-ga-mobile {
+  --height: 75%;
+  --max-height: 90%;
+  --min-height: 70%;
 }
 
 .map-ga-web {
@@ -165,6 +159,14 @@ button {
   --width: 350px !important;
   --height: auto;
   max-width: 0%;
+}
+
+.popover-content-mobile {
+  --width: 95% !important;
+  --min-height: auto;
+  --max-height: 522px;
+  --offset-x: 3.75%;
+  --offset-y: -22%;
 }
 
 .popover-content-web {
@@ -451,15 +453,6 @@ button.cal-booked-highlight {
   top: 0% !important;
   max-height: 95%;
   overflow-y: auto;
-}
-
-.mat-mdc-tab-header-pagination {
-  border: var(--primary) !important;
-}
-
-.mat-mdc-tab-labels {
-  display: flex !important;
-  flex-wrap: wrap !important;
 }
 
 .mat-drawer.mat-drawer-end {
@@ -893,9 +886,17 @@ input {
   }
 }
 
+.mat-mdc-tab-header-pagination {
+  border: var(--primary) !important;
+}
+
 .mat-mdc-tab-group.mat-primary .mat-ink-bar,
 .mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
   background: var(--ion-color-primary);
+}
+
+.mdc-tab.mdc-tab--active {
+  background-color: #e5e5e5;
 }
 
 ion-popover {

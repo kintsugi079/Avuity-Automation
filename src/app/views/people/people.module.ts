@@ -18,11 +18,11 @@ import { PeoplePage } from './people.page';
     CommonModule,
     FormsModule,
     IonicModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
     MatProgressSpinnerModule,
     MatSidenavModule,
     MatTabsModule,
-    MatDatepickerModule,
-    MatNativeDateModule,
     TranslateModule,
     GroupsModule,
     PeoplePageRoutingModule

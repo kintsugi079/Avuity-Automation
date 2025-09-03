@@ -115,19 +115,14 @@ export class EditSensorPage extends BasePage implements OnInit {
 
   coordinate: string;
 
-  get allowed(): boolean {
-    return true;
-  }
-
-  innerDisplayedColumns = [
+  innerDisplayedColumns: string[] = [
     'note',
     'ts',
     'star'
   ];
 
   get canSave(): boolean {
-    const canSave = !this.busy && this.valid;
-    return canSave;
+    return !this.busy && this.valid;
   }
 
   get valid(): boolean {
@@ -240,10 +235,10 @@ export class EditSensorPage extends BasePage implements OnInit {
 
     // Subscribe to sensor$ to trigger channel fetching after sensor data is loaded
     this.addSubscription(
-      this.bll.sensor$.subscribe(res => {
+      this.bll.sensor$.subscribe((res: any) => {
         if (res) {
 
-          this.sensor = res[0];
+          this.sensor = res;
           this.sensorsBll.loadAssets(this.sensor.NetworkId, this.sensor.SensorId);
 
           this.sensorIdValue = this.sensor.SensorId;

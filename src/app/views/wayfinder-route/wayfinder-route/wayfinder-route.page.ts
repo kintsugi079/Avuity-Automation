@@ -46,9 +46,9 @@ export class WayfinderRoutePage {
   ) {
     this.platform.ready().then(() => {
       if (platform.width() >= 600 && platform.height() >= 800) {
-        this.isMobileDevice = false
+        this.isMobileDevice = false;
       } else {
-        this.isMobileDevice = true
+        this.isMobileDevice = true;
       }
     });
     this.createForm()

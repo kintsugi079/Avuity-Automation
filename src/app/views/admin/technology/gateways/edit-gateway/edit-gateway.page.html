@@ -1,7 +1,8 @@
 <ion-header>
   <div class="flex items-center justify-start bg-white h-12 w-full">
-    <ion-label class="px-4 text-center text-lg font-bold text-gray-800"> Update Gateway -
-      {{gateway?.GatewayId}}</ion-label>
+    <ion-label class="px-4 text-center text-lg font-bold text-gray-800">
+      Update Gateway - {{gateway?.GatewayId}}
+    </ion-label>
   </div>
   <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
@@ -9,8 +10,7 @@
 <ion-content *ngIf="gateway?.gatewayType === 'vuai'">
   <div class="content w-full flex flex-col bg-[#ECECFB]">
     <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
-      <mat-tab-group style="width: 100%" mat-stretch-tabs fitInkBarToContent="true"
-        class="example-stretched-tabs mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
+      <mat-tab-group mat-stretch-tabs class="mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
         [selectedIndex]="selectedIndex">
         <mat-tab label="VuAi Gateway Configuration"></mat-tab>
         <mat-tab label="Gateway"></mat-tab>

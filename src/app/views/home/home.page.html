@@ -60,9 +60,8 @@
     <!-- SLIDER -->
     <div class="relative -top-[4.2rem]">
       <!-- BOOKINGS -->
-      <div class="overflow-x-auto pb-4"
-        *ngIf="!(isLoading$ | async) && recentBookings && selectedSegment === 'bookings'">
-        <div class="flex gap-2 px-4" *ngIf="recentBookings?.length">
+      <div class="pb-4" *ngIf="!(isLoading$ | async) && recentBookings && selectedSegment === 'bookings'">
+        <div class="overflow-x-auto w-full flex gap-x-2 p-4" *ngIf="recentBookings?.length">
           <div *ngFor="let b of recentBookings" class="min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
             <div class="flex justify-between">
               <div class="flex items-center gap-x-2">
@@ -111,11 +110,13 @@
             </div>
           </div>
         </div>
-        <div class="flex gap-2 px-4" *ngIf="!recentBookings?.length">
+
+        <div class="flex p-4" *ngIf="!recentBookings?.length">
           <div class="h-24 rounded-xl bg-white py-2 px-4 shadow-lg">
             <div class="flex flex-col items-center justify-center h-full">
               <span class="text-gray-500 text-xs font-bold">
-                {{'Home.messages.no-recent-found'|translate}}</span>
+                {{'Home.messages.no-recent-found' | translate}}
+              </span>
             </div>
           </div>
         </div>
@@ -123,8 +124,8 @@
       <!-- BOOKINGS -->
 
       <!-- FAVORITES -->
-      <div class="overflow-x-auto pb-4" *ngIf="!(isLoading$ | async) && selectedSegment === 'favorites'">
-        <div class="flex gap-2 px-4" *ngIf="(home$ | async).favorites.length > 0">
+      <div class="pb-4" *ngIf="!(isLoading$ | async) && selectedSegment === 'favorites'">
+        <div class="overflow-x-auto flex gap-x-2 p-4" *ngIf="(home$ | async).favorites.length > 0">
           <div *ngFor="let f of favorites" class=" min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
 
             <div class="mt-2 grid">
@@ -162,11 +163,12 @@
           </div>
         </div>
 
-        <div class="flex gap-2 px-4" *ngIf="(home$ | async).favorites.length < 1">
+        <div class="flex p-4" *ngIf="(home$ | async).favorites.length < 1">
           <div class="h-24 rounded-xl bg-white py-2 px-4 shadow-lg">
             <div class="flex flex-col items-center justify-center h-full">
               <span class="text-gray-500 text-xs font-bold">
-                {{'Home.messages.no-favorite-found'|translate}}</span>
+                {{'Home.messages.no-favorite-found' | translate}}
+              </span>
             </div>
           </div>
         </div>

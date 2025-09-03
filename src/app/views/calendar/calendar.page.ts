@@ -202,17 +202,17 @@ export class CalendarPage extends BasePage {
     })
   }
 
-  async openPopUpCalendar(opts = {}) {
+  async openPopupCalendar(opts = {}) {
     const popoverController = await this.popoverController.create({
       component: DatePickerPage,
       cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-web',
       ...opts,
-      side: "right",
+      side: 'right',
       componentProps: {
         selectedDate: this.bll.date,
         selectedType: 'single',
         timeZone: this.timezone
-      },
+      }
     });
     await popoverController.present();
 
@@ -225,9 +225,9 @@ export class CalendarPage extends BasePage {
     }
   }
 
-  public async OpenCalendarModal(val) {
+  public async openCalendarModal(val) {
     if (val === 'Day') {
-      await this.openPopUpCalendar({
+      await this.openPopupCalendar({
         breakpoints: [0, 0.2, 0.5, 1],
         initialBreakpoint: 0.5,
         canDismiss: true

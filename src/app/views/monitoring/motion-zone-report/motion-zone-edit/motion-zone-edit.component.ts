@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { PopoverController } from '@ionic/angular';
 import { BehaviorSubject, take } from 'rxjs';
 import { ApiService } from '../../../../services/api/api.service';
+import { DeviceService } from '../../../../services/device/device.service';
 
 @Component({
   standalone: false,
@@ -20,22 +21,21 @@ export class MotionZoneEditComponent implements OnInit {
   @Input() associatedAreas: string;
   @Input() onSaveMotionZone: Function;
 
+  isMobileDevice: boolean;
 
   isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
-
-
   constructor(
-    private popoverController: PopoverController,
     private api: ApiService,
+    private device: DeviceService,
+    private popoverController: PopoverController
   ) {
-
+    this.isMobileDevice = this.device.isMobile();
   }
 
   ngOnInit(): void {
     this.isLoading.next(false);
   }
-
 
   async saveMotionZone() {
     this.isLoading.next(true);
