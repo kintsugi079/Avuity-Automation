@@ -455,15 +455,6 @@ button.cal-booked-highlight {
   overflow-y: auto;
 }
 
-.mat-mdc-tab-header-pagination {
-  border: var(--primary) !important;
-}
-
-.mat-mdc-tab-labels {
-  display: flex !important;
-  flex-wrap: wrap !important;
-}
-
 .mat-drawer.mat-drawer-end {
   width: 550px;
 }
@@ -895,9 +886,17 @@ input {
   }
 }
 
+.mat-mdc-tab-header-pagination {
+  border: var(--primary) !important;
+}
+
 .mat-mdc-tab-group.mat-primary .mat-ink-bar,
 .mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
   background: var(--ion-color-primary);
+}
+
+.mdc-tab.mdc-tab--active {
+  background-color: #e5e5e5;
 }
 
 ion-popover {

@@ -145,8 +145,7 @@
 <ion-content *ngIf="sensor?.sensorTypeName === 'OCCUPANCY_SENSOR'">
   <div class="content w-full flex flex-col bg-[#ECECFB]">
     <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
-      <mat-tab-group style="width: 100%" mat-stretch-tabs fitInkBarToContent="true"
-        class="example-stretched-tabs mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
+      <mat-tab-group mat-stretch-tabs class="mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
         [selectedIndex]="selectedIndex">
         <mat-tab label="Sensor Configuration"></mat-tab>
         <mat-tab label="Motion Zone Mapping"></mat-tab>
@@ -465,8 +464,7 @@
 <ion-content *ngIf="sensor?.sensorTypeName === 'VUAI_SENSOR'">
   <div class="content w-full flex flex-col bg-[#ECECFB]">
     <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
-      <mat-tab-group style="width: 100%" mat-stretch-tabs fitInkBarToContent="true"
-        class="example-stretched-tabs mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
+      <mat-tab-group mat-stretch-tabs class="mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
         [selectedIndex]="selectedIndex">
         <mat-tab label="VuAI Sensor Configuration"></mat-tab>
         <mat-tab label="Motion Zone Mapping"></mat-tab>
@@ -839,8 +837,7 @@
 <ion-content *ngIf="sensor?.sensorTypeName === 'XOVIS_SENSOR'">
   <div class="content w-full flex flex-col bg-[#ECECFB]">
     <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
-      <mat-tab-group style="width: 100%" mat-stretch-tabs fitInkBarToContent="true"
-        class="example-stretched-tabs mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
+      <mat-tab-group mat-stretch-tabs class="mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
         [selectedIndex]="selectedIndex">
         <mat-tab label="Sensor Configuration"></mat-tab>
         <mat-tab label="Update Sensor"></mat-tab>

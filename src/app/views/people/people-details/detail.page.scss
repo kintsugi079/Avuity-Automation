@@ -8,10 +8,12 @@
   color: white;
   font-size: xx-large;
 }
+
 .primary-svg path {
   fill: var(--primary);
 }
-::ng-deep button.mat-calendar-body-cell{
+
+::ng-deep button.mat-calendar-body-cell {
   width: 70%;
   height: 70%;
 }
