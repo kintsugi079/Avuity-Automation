@@ -454,7 +454,12 @@
                 </ng-container>
 
                 <!-- Progress Column -->
-                
+                <ng-container matColumnDef="timeUsed">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear>
+                    <span class="text-gray-800 font-medium text-sm text-center">Time Used(%)</span>
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row['timeUsed']}} </mat-cell>
+                </ng-container>
 
                 <!-- Progress Column -->
                 <ng-container matColumnDef="totalBookableHrs">
@@ -608,7 +613,12 @@
                 </ng-container>
 
                 <!-- Progress Column -->
-                
+                <ng-container matColumnDef="timeUsed">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear>
+                    <span class="text-gray-800 font-medium text-sm text-center">Time Used(%)</span>
+                  </mat-header-cell>
+                  <mat-cell *matCellDef="let row"> {{row['timeUsed']}} </mat-cell>
+                </ng-container>
 
                 <!-- Progress Column -->
                 <ng-container matColumnDef="amenities">

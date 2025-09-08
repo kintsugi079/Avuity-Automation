@@ -57,7 +57,8 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
   createEditItem(item?: CustomReport) {
     const dialogRef = this.dialog.open(CreateEditItemComponent, {
       data: item,
-      width: '60rem'
+      width: '60rem',
+      panelClass: 'resize-dialog'
     });
     dialogRef.afterClosed().subscribe((confirmed: boolean) => {
       if (confirmed) {

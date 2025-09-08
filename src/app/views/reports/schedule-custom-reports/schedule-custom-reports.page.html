@@ -14,8 +14,7 @@
         <ion-searchbar style="padding-top: 0px; padding-bottom: 0px; background-color: white;" debounce="1000"
           (ionChange)="applyFilter($event)" #searchBar placeholder="Search">
         </ion-searchbar>
-        <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;" (click)="createEditItem()"
-          class="h-[34px] w-40 mr-4" size="large">
+        <ion-button (click)="createEditItem()" class="h-[20px] w-40 mr-4 scheduled-report-button">
           <ion-icon size="small" class="px-1 text-white font-medium" src="./../../../../assets/icon/svg/add-outline.svg"></ion-icon>
           <span class="text-white text-center font-semibold text-sm">Create New</span>
         </ion-button>

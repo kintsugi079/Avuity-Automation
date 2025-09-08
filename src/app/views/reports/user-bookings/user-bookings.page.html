@@ -18,9 +18,9 @@
               <p class="text-gray-800 font-medium text-sm py-1">Start Date</p>
               <div
                 class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-                <div class="flex flex-row h-5">
+                <div class="flex w-full justify-between flex-row h-5" (click)="startPicker.open()">
                   <input readonly class="date-input mat-input" matInput [matDatepicker]="startPicker" required
-                    (dateChange)="onDateChange()" [(ngModel)]="startDate" (click)="startPicker.open()">
+                    (dateChange)="onDateChange()" [(ngModel)]="startDate" >
                   <mat-datepicker-toggle class="flex items-center" matIconSuffix
                     [for]="startPicker"></mat-datepicker-toggle>
                   <mat-datepicker [startAt]="startDate" #startPicker></mat-datepicker>
@@ -34,9 +34,9 @@
               <p class="text-gray-800 font-medium text-sm py-1">End Date</p>
               <div
                 class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-                <div class="flex flex-row h-5">
+                <div class="flex w-full justify-between flex-row h-5" (click)="endPicker.open()">
                   <input readonly class="date-input mat-input" matInput [matDatepicker]="endPicker" required
-                    (dateChange)="onDateChange()" [(ngModel)]="endDate" (click)="endPicker.open()">
+                    (dateChange)="onDateChange()" [(ngModel)]="endDate">
                   <mat-datepicker-toggle class="flex items-center" matIconSuffix
                     [for]="endPicker"></mat-datepicker-toggle>
                   <mat-datepicker [startAt]="endDate" #endPicker></mat-datepicker>
