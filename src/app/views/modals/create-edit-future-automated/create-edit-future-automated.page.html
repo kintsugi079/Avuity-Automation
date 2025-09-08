@@ -10,7 +10,7 @@
     </button>
   </div>
 </ion-header>
-<ion-content>
+<div class="modal-wrapper" scroll-y="false">
   <!--content-->
   <div class="flex flex-row items-center p-6 justify-between gap-x-2">
     <div class="w-1/2">
@@ -18,7 +18,7 @@
       <ion-select [selectedText]="selectedLocation" [(ngModel)]="selectedLocation" [value]="selectedLocation"
         [interfaceOptions]="{size: 'cover'}" color="primary"
         class="border-2 rounded-md w-full h-8 shadow-sm border-gray-400 bg-white" interface="popover"
-        placeholder='Select Location'>
+        placeholder='Select Location' label-placement="floating">
         <ion-select-option *ngFor="let location of locationList" value="{{location.locationName }}">
           {{location.locationName}}</ion-select-option>
       </ion-select>
@@ -47,7 +47,7 @@
       <ion-select [selectedText]="selectedFrequency" [(ngModel)]="selectedFrequency" [value]="selectedFrequency"
         [interfaceOptions]="{size: 'cover'}" color="primary"
         class="border-2 rounded-md w-full h-8 shadow-sm border-gray-400 bg-white" interface="popover"
-        placeholder='Select Frequency'>
+        placeholder='Select Frequency' label-placement="floating">
         <ion-select-option *ngFor="let frequency of frequency" value="{{frequency.name }}">
           {{frequency.name}}</ion-select-option>
       </ion-select>
@@ -57,7 +57,7 @@
       <ion-select [selectedText]="dayOfWeek" [(ngModel)]="dayOfWeek" [value]="dayOfWeek"
         [interfaceOptions]="{size: 'cover'}" color="primary"
         class="border-2 rounded-md w-full h-8 shadow-sm border-gray-400 bg-white" interface="popover"
-        placeholder='Select Day'>
+        placeholder='Select Day' label-placement="floating">
         <ion-select-option *ngFor="let day of days" value="{{day.name }}">
           {{day.name}}</ion-select-option>
       </ion-select>
@@ -78,18 +78,15 @@
       </mat-form-field>
     </form>
   </div>
-  <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
+  <ion-button
     *ngIf="actionType === 'Create' else updateReportButton"
-    [disabled]="(selectedLocation == null || emails == undefined)" (click)="CreateReport()" class="h-8 w-28 m-6"
-    size="large">
+    [disabled]="(selectedLocation == null || emails == undefined)" (click)="CreateReport()" class="h-8 w-28 m-6 scheduled-report-button">
     <span class="text-white text-center font-medium text-lg">{{actionType}}</span>
   </ion-button>
   <ng-template #updateReportButton>
-    <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
-      [disabled]="(selectedLocation == null || emails == undefined)" (click)="UpdateReport()" class="h-8 w-28 m-6"
-      size="large">
+    <ion-button [disabled]="(selectedLocation == null || emails == undefined)" (click)="UpdateReport()" class="h-8 w-28 m-6 scheduled-report-button">
       <span class="text-white text-center font-medium text-lg">{{actionType}}</span>
     </ion-button>
   </ng-template>
   <!--content-->
-</ion-content>
+</div>

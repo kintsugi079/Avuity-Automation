@@ -95,7 +95,15 @@ button {
 }
 
 .create-edit-popup {
-  --max-width: 60%;
+  --height: auto;
+  --min-height: auto;
+  --max-height: 90%; /* safety cap */
+  
+  .modal-wrapper {
+    height: auto;
+    display: inline-block;
+  }
+  
 }
 
 .popover-content-mobile {
@@ -1018,4 +1026,12 @@ ion-button {
 .border,
 .border-2 {
   border-style: solid;
+}
+
+.scheduled-report-button {
+  --background-hover: transparent; 
+  --background-hover-opacity: 0; 
+  --padding-top : 0px; 
+  --padding-bottom : 0px;
+  min-height: 40px;
 }

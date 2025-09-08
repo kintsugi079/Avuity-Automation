@@ -55,14 +55,12 @@
                     <div
                       class="custom-infix-form-field flex w-full rounded-md items-center h-8 border-2 border-gray-300"
                       style="border-width: 1px;">
-                      <mat-form-field class="custom-form-field flex-auto" appearance="fill">
                         <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
                           formControlName="deliveryTime" (selectionChange)="changeTimeValues()">
                           <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
                             {{time.timeValue}}
                           </mat-option>
                         </mat-select>
-                      </mat-form-field>
                     </div>
                   </div>
                   <ion-text color="danger" *ngIf="basicForm.controls.deliveryTime.invalid  &&
