@@ -17,12 +17,8 @@
   padding-bottom: 0px !important;
 }
 
-::ng-deep .custom-form-field .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-flex {
-  background-color: white !important;
-  padding: 0% !important;
-  border-bottom: white transparent !important;
-  height: 0px !important;
-  padding-left: 12px !important;
+::ng-deep .custom-form-field .mat-datepicker-toggle {
+  margin-left: auto;
 }
 
 ::ng-deep .mat-mdc-datepicker-toggle .mat-mdc-icon-button {

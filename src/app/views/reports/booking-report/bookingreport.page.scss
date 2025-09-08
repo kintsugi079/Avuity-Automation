@@ -41,11 +41,8 @@
   display: flex !important;
 }
 
-::ng-deep .customClass .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-flex {
-  background-color: white !important;
-  padding: 0% !important;
-  border-bottom: white transparent !important;
-  height: 0px !important;
+::ng-deep .customClass .mat-datepicker-toggle {
+  margin-left: auto;
 }
 
 .select-all {
