@@ -78,6 +78,7 @@ ion-radio.radio-checked::part(mark) {
     border-bottom: 1px solid #CCC !important;
 }
 
-.item-inner{
-    border: none;
+ion-item{
+    --border-color: transparent;
+    user-select: none;
 }
