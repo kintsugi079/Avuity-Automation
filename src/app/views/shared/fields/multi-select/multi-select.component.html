@@ -35,13 +35,13 @@
           <ion-checkbox color="primary" [checked]="isAllSelected" (ionChange)="selectAll($event)" (ionFocus)="onFocus()"
             (ionBlur)="onBlur()" (click)="$event.stopPropagation()" slot="start">
           </ion-checkbox>
-          <ion-label>{{selectAllText}}</ion-label>
+         {{selectAllText}}
         </ion-item>
         <ion-item [disabled]="isOptionDisabled(option)" #listItem *ngFor="let option of options">
           <ion-checkbox color="primary" [value]="getValue(option)" (ionChange)="onChange($event)"
             [checked]="isChecked(option)" (click)="$event.stopPropagation()" slot="start">
           </ion-checkbox>
-          <ion-label class="option-text">{{getLabel(option)}}</ion-label>
+         {{getLabel(option)}}
         </ion-item>
       </ion-list>
       <ion-item *ngIf="!count">

@@ -43,6 +43,14 @@
     padding-left: 12px !important;
 }
 
+.item-lines-default{
+    border-bottom: 1px solid #CCC !important;
+}
+
+.item-inner{
+    border: none;
+}
+
 ion-popover {
     --max-height: 280px;
     --min-width: 260px;

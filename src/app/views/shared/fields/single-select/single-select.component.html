@@ -31,7 +31,7 @@
         <ion-radio-group [value]="model" (ionChange)="onChange($event)">
           <ion-item #listItem *ngFor="let option of options" [class.selected-item]="isSelected(option)"
             [disabled]="isOptionDisabled(option)">
-            <ion-label class="option-text">{{getLabel(option)}}</ion-label>
+            {{getLabel(option)}}
             <ion-radio justify="end" [value]="getValue(option)"></ion-radio>
           </ion-item>
         </ion-radio-group>

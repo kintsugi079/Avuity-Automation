@@ -559,8 +559,11 @@ ion-toggle {
   border: 2px rgb(94, 94, 94) !important;
   color: rgb(79, 78, 78) !important;
   width: 28px !important;
+  padding: 0px;
+  margin: 0px;
+  line-height: 20px;
+  height: 28px !important;
   display: block !important;
-  //margin-left: 10px !important;
   margin-top: 5px !important;
   border-top-style: inherit !important;
   border-right-style: inherit !important;
@@ -570,7 +573,7 @@ ion-toggle {
 
 div.ol-zoom {
   display: inline-block;
-  background-color: white;
+  background-color: transparent;
 }
 
 ion-checkbox {

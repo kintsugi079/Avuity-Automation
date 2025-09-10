@@ -78,7 +78,7 @@ export class DatePickerBll extends BaseBll {
         .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe({
           next: (res: any) => {
-            let currentMoment = this.moment(this.moment().tz(this.timeZone).format('YYYY-MM-DD'), 'YYYY-MM-DD');
+            let currentMoment = this.moment(this.moment().tz(this.timeZone || this.zoneName).format('YYYY-MM-DD'), 'YYYY-MM-DD');
             this.advanceBookingDate = currentMoment.toDate();
             if (+res.building.advanceBookingdays && +res.building.advanceBookingdays > 0) {
               this.advanceBookingDate = this.moment(currentMoment).add(+res.building.advanceBookingdays - 1, 'days').toDate();
