@@ -73,3 +73,11 @@ ion-radio.radio-checked::part(mark) {
     border-color: var(--ion-color-primary);
     transform: rotate(45deg);
 }
+
+.item-lines-default{
+    border-bottom: 1px solid #CCC !important;
+}
+
+.item-inner{
+    border: none;
+}
