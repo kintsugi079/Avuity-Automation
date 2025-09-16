@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -7,6 +7,7 @@ import { BasePage } from '../../../../../commons/base.page';
 import { Neighborhood } from '../../model';
 import { CreateEditNeighborhoodBll } from './create-edit-neighborhood.bll';
 import { AreaItem } from './dual-listbox/dual-listbox.component';
+import { integerValidator } from '../../../../../commons/validators';
 
 interface DialogData {
   type: string;
@@ -130,6 +131,7 @@ export class CreateEditNeighborhoodComponent extends BasePage implements OnInit 
       BuildingId: ['', Validators.required],
       neighborhoodName: ['', Validators.required],
       maxAllowableOccupancy: ['', Validators.required],
+      headcount: ['', integerValidator],
       directoryListing: [''],
     });
   }

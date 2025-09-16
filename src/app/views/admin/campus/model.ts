@@ -36,6 +36,7 @@ export interface Building {
   floors: Floor[];
   bookingStartTime: string;
   bookingEndTime: string;
+  headcount?: string;
 }
 
 export interface ResBuilding {
@@ -78,4 +79,5 @@ export interface Neighborhood {
   floorName: string;
   buildingName: string;
   areas: any;
+  headcount?: string;
 }

@@ -48,10 +48,28 @@
         </tr>
         <tr class="odd:bg-white even:bg-gray-50 ">
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
+            Headcount
+          </th>
+          <td class="px-6 py-4 border">
+            {{neighborhood?.headcount || '(not set)'}}
+          </td>
+        </tr>
+        <tr class="odd:bg-white even:bg-gray-50 ">
+          <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             Areas
           </th>
           <td class="px-6 py-4 border">
-            {{getAreasString()}}
+            <div *ngIf="floorNames.length; else noAreas">
+              <div *ngFor="let floor of floorNames" class="mb-2">
+                <div class="font-semibold text-gray-700">{{floor}}</div>
+                <div class="text-gray-600">
+                  {{ groupedAreas[floor].join(', ') }}
+                </div>
+              </div>
+            </div>
+            <ng-template #noAreas>
+              (no areas)
+            </ng-template>
           </td>
         </tr>
       </table>

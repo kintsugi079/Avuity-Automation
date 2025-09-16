@@ -99,6 +99,7 @@ export class CreateEditBuildingBll extends BaseBll {
     formData.append('is_allowed_booking', data.is_allowed_booking);
     formData.append('mapHighlighting', data.mapHighlighting);
     formData.append('buildingSpaceId', data.buildingSpaceId || '');
+    formData.append('headcount', data.headcount || 0);
 
     let url: string;
     if (data.BuildingId == '') {

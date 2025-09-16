@@ -366,7 +366,16 @@ export class CalendarBll extends BaseBll {
       }
       this.generalAdmisions = [];
       for (let [_i, g] of res.generalAdmissions.entries()) {
-        this.generalAdmisions.push(g);
+        let shouldInclude = true;
+        if (this.selectedLocation?.locationName && g.locationName && g.locationName !== this.selectedLocation.locationName) {
+          shouldInclude = false;
+        }
+        if (this.selectedBuilding?.buildingName && g.buildingName && g.buildingName !== this.selectedBuilding.buildingName) {
+          shouldInclude = false;
+        }
+        if (shouldInclude) {
+          this.generalAdmisions.push(g);
+        }
       }
       this.initCalendar();
       this.isLoading.next(false);

@@ -183,6 +183,7 @@ export class HomePage extends BasePage implements OnInit {
                 }
                 break;
               case 'office365':
+              case 'okta':
                 if (!a.o365_name) {
                   this.areaId = null;
                   this.toast.presentToast('Errors.area-not-bookable', 4000);

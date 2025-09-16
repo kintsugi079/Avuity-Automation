@@ -49,6 +49,10 @@ export class WorkstationUsageBll extends BaseReportBll {
 
   wksByNeighborhoods: any[];
 
+  dailyUsageByFloors: any[];
+
+  dailyUsageByNeighborhoods: any[];
+
   dpType1: string = 'count'; // day peak value type for floors table
 
   dpType2: string = 'count'; // day peak value type for neighborhoods table
@@ -128,6 +132,8 @@ export class WorkstationUsageBll extends BaseReportBll {
 
   private responseLoadingSubject = new Subject<boolean>();
   public isResponseLoading$ = this.responseLoadingSubject.asObservable();
+  private isExportingSubject = new Subject<boolean>();
+  public isExporting$ = this.isExportingSubject.asObservable();
 
   private wksuSubject = new BehaviorSubject<boolean>(false);
 
@@ -888,20 +894,37 @@ export class WorkstationUsageBll extends BaseReportBll {
     }
   }
 
-  loadWorkStationUsage(building: string): void {
-    delete this.wksByFloors;
-    delete this.wksByNeighborhoods;
-    this.wksuSubject.next(true);
+  loadWorkStationUsage(building: string, isExport: boolean = false): void {
+    if(isExport){
+      delete this.dailyUsageByFloors;
+      delete this.dailyUsageByNeighborhoods;
+      this.isExportingSubject.next(true);
+    }else{
+      delete this.wksByFloors;
+      delete this.wksByNeighborhoods;  
+      this.wksuSubject.next(true);
+    }
     const { params } = this;
-    let url: string = 'report-heat-map/get-workstation-usage';
+    let url: string = `report-heat-map/get-workstation-usage`;
     url = `${url}?startDate=${params.startDate}&endDate=${params.endDate}`;
-    url = `${url}&wds=${params.weekdays}&BuildingId=${building}`;
+    url = `${url}&wds=${params.weekdays}&BuildingId=${building}&isExport=${isExport}`;
     this.addSubscription(
       this.api.get(url)
-        .pipe(take(1), finalize(() => this.wksuSubject.next(false)))
+        .pipe(take(1), finalize(() => {
+          if(isExport){
+            this.isExportingSubject.next(false);
+          }else{
+            this.wksuSubject.next(false);
+          }
+        }))
         .subscribe({
           next: (res: any) => {
             if (this.isDestroyed) {
+              return;
+            }
+            if(isExport){
+              this.dailyUsageByFloors = res.items.byFloor;
+              this.dailyUsageByNeighborhoods = res.items.byNeighborhood;
               return;
             }
             this.wksByFloors = (res.items.floors || []).map((x: any) => {

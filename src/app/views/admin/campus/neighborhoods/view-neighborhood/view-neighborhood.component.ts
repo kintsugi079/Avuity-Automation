@@ -21,6 +21,9 @@ export class ViewNeighborhoodComponent extends BasePage implements OnInit {
 
   neighborhood: Neighborhood;
 
+  groupedAreas: { [floorName: string]: string[] } = {};
+  floorNames: string[] = [];
+
   get neighborhoodData(): Neighborhood {
     return this.data.neighborhood;
   }
@@ -39,13 +42,34 @@ export class ViewNeighborhoodComponent extends BasePage implements OnInit {
     this.addSubscription(this.bll.neighborhood$.subscribe(res => {
       if (res) {
         this.neighborhood = res[0]
+        this.buildGroupedAreas();
       }
     }));
     this.bll.loadNeighborhood(this.neighborhoodData.id)
   }
 
-  getAreasString() {
-    return Object.values(this.neighborhood.areas).join(', ');
+  private buildGroupedAreas(): void {
+    this.groupedAreas = {};
+    this.floorNames = [];
+    const areasObject: any = this.neighborhood?.areas || {};
+    const areaItems: any[] = Object.values(areasObject);
+    for (const area of areaItems) {
+      if (!area) {
+        continue;
+      }
+      const floorName: string = area.floorName || 'Unknown Floor';
+      const areaName: string = area.areaName || '';
+      if (!this.groupedAreas[floorName]) {
+        this.groupedAreas[floorName] = [];
+        this.floorNames.push(floorName);
+      }
+      if (areaName) {
+        this.groupedAreas[floorName].push(areaName);
+      }
+    }
+    for (const floor of Object.keys(this.groupedAreas)) {
+      this.groupedAreas[floor].sort((a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    }
   }
 
   onCancel(): void {
