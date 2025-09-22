@@ -98,12 +98,11 @@ button {
   --height: auto;
   --min-height: auto;
   --max-height: 90%; /* safety cap */
-  
+
   .modal-wrapper {
     height: auto;
     display: inline-block;
   }
-  
 }
 
 .map-details-web {
@@ -577,12 +576,11 @@ div.ol-zoom {
   margin-left: 10px;
 }
 
-div.ol-full-screen  {
+div.ol-full-screen {
   display: table;
   background-color: transparent;
   margin-left: 10px;
 }
-
 
 ion-checkbox {
   --checkmark-color: #fafafa !important;
@@ -1030,8 +1028,12 @@ ion-button {
   --ion-text-color: #ffffff !important;
 }
 
-.customClass .mat-mdc-input-element {
+.custom-class .mat-mdc-input-element {
   border-width: 0px !important;
+}
+
+.mdc-notched-outline__notch {
+  border-right: none !important; // Or adjust as needed
 }
 
 .border-primary,
@@ -1041,9 +1043,9 @@ ion-button {
 }
 
 .scheduled-report-button {
-  --background-hover: transparent; 
-  --background-hover-opacity: 0; 
-  --padding-top : 0px; 
-  --padding-bottom : 0px;
+  --background-hover: transparent;
+  --background-hover-opacity: 0;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
   min-height: 40px;
 }
