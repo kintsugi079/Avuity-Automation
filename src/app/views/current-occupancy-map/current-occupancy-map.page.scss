@@ -101,12 +101,8 @@
     color: var(--button-color);
   }
 
-  .mat-mdc-form-field.mat-focused.mat-primary .mat-mdc-select-arrow {
-    color: var(--button-color);
-  }
-
-  .mat-mdc-select-arrow {
-    color: var(--button-color);
+  .mat-mdc-select-arrow svg {
+    fill: var(--button-color) !important;
   }
 
   .mat-mdc-floating-label,
