@@ -9,7 +9,6 @@ import * as XLSX from 'xlsx';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { BaseReport } from '../base.report';
 import { BookingAnalysisBll } from './booking-analysis.bll';
 
@@ -106,8 +105,7 @@ export class BookingAnalysisPage extends BaseReport implements OnInit {
   constructor(
     private device: DeviceService,
     protected chart: ChartService,
-    public bll: BookingAnalysisBll,
-    private storage: StorageService
+    public bll: BookingAnalysisBll
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
@@ -119,13 +117,13 @@ export class BookingAnalysisPage extends BaseReport implements OnInit {
     this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
     this.isLoading$ = this.bll.isLoading$;
     this.isResponseLoading$ = this.bll.isResponseLoading$;
-    this.storage.getReportsWeekdays().then((weekdays => {
+    this.bll.storage.getReportsWeekdays().then((weekdays => {
       if (weekdays) {
         this.bll.weekdays = weekdays
       }
     }))
     this.bll.getAssets().then(() => {
-      this.storage.getReportsData().then(async (data) => {
+      this.bll.storage.getReportsData().then(async (data) => {
         if (data) {
           if (data.location && data.building) {
             let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
@@ -419,7 +417,7 @@ export class BookingAnalysisPage extends BaseReport implements OnInit {
         'Floor': obj.floor,
         'Hrs Booked': obj.hrsBooked,
         'Hrs Used': obj.hrsUsed,
-        
+
         'Total Bookable Hrs': obj.totalBookableHrs,
         'Wkstn Booked': obj.wkstnBooked,
         'Total Wkstn': obj.totalWkstn,
@@ -472,7 +470,7 @@ export class BookingAnalysisPage extends BaseReport implements OnInit {
         'Area': obj.areaName,
         'Hrs Booked': obj.hrsBooked,
         'Hrs Used': obj.hrsUsed,
-        
+
         'Amenities': obj.amenities,
 
       }));

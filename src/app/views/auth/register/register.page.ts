@@ -5,7 +5,6 @@ import { IonicModule, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { mailto } from '../../../utils/utils';
 import { RegisterBll } from './register.bll';
 
@@ -31,7 +30,6 @@ export class RegisterPage extends BasePage {
   isLoading: boolean;
 
   constructor(
-    private storage: StorageService,
     private nav: NavController,
     private device: DeviceService,
     private formBuilder: FormBuilder,
@@ -67,9 +65,9 @@ export class RegisterPage extends BasePage {
   }
 
   async openContactSupport(): Promise<void> {
-    const url = await this.storage.getSupportLink();
+    const url = await this.bll.storage.getSupportLink();
     if (!url) {
-      const email = await this.storage.getSupportEmail();
+      const email = await this.bll.storage.getSupportEmail();
       mailto(email);
       return;
     }

@@ -1,5 +1,4 @@
 import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { AlertController, ModalController, NavController } from '@ionic/angular';
 import { CountdownComponent } from 'ngx-countdown';
 import { take } from 'rxjs';
@@ -125,7 +124,6 @@ export class MapPage extends BasePage {
     public dmts: DayMonthTranslateService,
     private alertCtl: AlertController,
     private cdr: ChangeDetectorRef,
-    private route: ActivatedRoute,
     private system: SystemService,
     private device: DeviceService,
     private alert: AlertService,
@@ -302,7 +300,7 @@ export class MapPage extends BasePage {
         this.bll.getMapData(this.floorId, this.date, null, null, 'map-container');
       });
     } else {
-      this.floorId = this.route.snapshot.paramMap.get('floorId');
+      this.floorId = this.bll.route.snapshot.paramMap.get('floorId');
       if (!this.floorId || this.floorId == '-1') {
         this.bll.storage.getBuildingFloor().then(async (res: any) => {
           if (!res?.location) {

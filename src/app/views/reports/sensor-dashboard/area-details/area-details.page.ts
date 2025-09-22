@@ -50,10 +50,10 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
   tempInF: boolean = true;
 
   constructor(
-    private device: DeviceService,
-    private route: ActivatedRoute,
     private api: ApiService,
     private toast: ToastService,
+    private route: ActivatedRoute,
+    private device: DeviceService,
     private storage: StorageService
   ) {
     super();

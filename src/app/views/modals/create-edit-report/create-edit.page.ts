@@ -3,11 +3,10 @@ import { FormControl, FormGroupDirective, NgForm, Validators } from '@angular/fo
 import { ErrorStateMatcher } from '@angular/material/core';
 import { ModalController } from '@ionic/angular';
 import moment from 'moment-timezone';
-import { Observable, take } from 'rxjs';
+import { take } from 'rxjs';
 import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
-import { CreateEditBll } from './create-edit.bll';
 
 /** Error when invalid control is dirty, touched, or submitted. */
 export class MyErrorStateMatcher implements ErrorStateMatcher {
@@ -21,11 +20,10 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
   standalone: false,
   selector: 'app-create-edit',
   templateUrl: './create-edit.page.html',
-  styleUrls: ['./create-edit.page.scss'],
-  providers: [CreateEditBll]
+  styleUrls: ['./create-edit.page.scss']
 })
 export class CreateEditPage implements OnInit {
-  
+
   emailFormControl = new FormControl('', [Validators.required]);
   matcher = new MyErrorStateMatcher();
 
@@ -41,7 +39,6 @@ export class CreateEditPage implements OnInit {
   locationList: any;
   selectedLocation;
   locId;
-  isLoading$: Observable<boolean>;
   toggle: boolean = false;
   booking: number = 0;
   reportTime: string;
@@ -49,7 +46,6 @@ export class CreateEditPage implements OnInit {
 
   constructor(
     private modalController: ModalController,
-    public bll: CreateEditBll,
     private api: ApiService,
     private usageBooking: UsageBookingService,
     private toast: ToastService
@@ -68,11 +64,10 @@ export class CreateEditPage implements OnInit {
       this.toggle = this.reportData[0].booking == 1 ? true : false;
       this.emails = this.reportData[0].emails;
     }
-    if(this.reportType=="booking"){
+    if (this.reportType == "booking") {
       this.toggle = true;
       this.booking = 1;
     }
-    this.isLoading$ = this.bll.isLoading$;
   }
 
   // public async onLocationChange(locationId) {

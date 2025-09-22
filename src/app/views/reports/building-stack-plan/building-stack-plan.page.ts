@@ -5,7 +5,6 @@ import { jsPDF } from 'jspdf';
 import { Observable } from 'rxjs';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { baseUrl } from '../../../utils/utils';
 import { BaseReport } from '../base.report';
 import { BuildingStackPlanBll } from './building-stack-plan.bll';
@@ -48,8 +47,7 @@ export class BuildingStackPlanPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: BuildingStackPlanBll,
-    private router: Router,
-    private storage: StorageService
+    private router: Router
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
@@ -61,13 +59,13 @@ export class BuildingStackPlanPage extends BaseReport implements OnInit {
     this.end = this.moment(new Date()).add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
     this.isLoading$ = this.bll.isLoading$;
     this.isResponseLoading$ = this.bll.isResponseLoading$;
-    this.storage.getReportsWeekdays().then((weekdays => {
+    this.bll.storage.getReportsWeekdays().then((weekdays => {
       if (weekdays) {
         this.bll.weekdays = weekdays
       }
     }));
     this.bll.getSensorAssets().then(() => {
-      this.storage.getReportsData().then((data) => {
+      this.bll.storage.getReportsData().then((data) => {
         if (data) {
           let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
           if (storage_location) {

@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
-import { ActivatedRoute } from '@angular/router';
 import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
 import { IonicModule, ModalController, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
@@ -91,7 +90,6 @@ export class HomePage extends BasePage implements OnInit {
     public dmts: DayMonthTranslateService,
     private modalController: ModalController,
     private device: DeviceService,
-    private route: ActivatedRoute,
     private alert: AlertService,
     private toast: ToastService,
     private qr: BarcodeScanner,
@@ -120,7 +118,7 @@ export class HomePage extends BasePage implements OnInit {
 
   async ionViewWillEnter(): Promise<void> {
     if (this.isMobileDevice) {
-      this.locationId = +this.route.snapshot.paramMap.get('location');
+      this.locationId = +this.bll.route.snapshot.paramMap.get('location');
       if (this.locationId && this.locationId !== -1) {
         this.openMasterCheckIn(this.locationId);
       }

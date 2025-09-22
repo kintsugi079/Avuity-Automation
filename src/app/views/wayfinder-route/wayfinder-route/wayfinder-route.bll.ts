@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ModalController } from '@ionic/angular';
 import Feature from 'ol/Feature';
@@ -10,8 +10,8 @@ import { fromLonLat } from 'ol/proj';
 import VectorSource from 'ol/source/Vector';
 import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style';
 import { BehaviorSubject, Observable, take } from 'rxjs';
+import { BaseBll } from '../../../commons/base.bll';
 import { AlertService } from '../../../services/alerts/alerts.service';
-import { ApiService } from '../../../services/api/api.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { MapService } from '../../../services/map/map.service';
 import { celsiusToFahrenheit } from '../../../utils/utils';
@@ -27,19 +27,9 @@ const MARKER_FEATURE = new Style({
 });
 
 @Injectable()
-export class WayFinderRouteBll {
+export class WayFinderRouteBll extends BaseBll {
 
-  isMobileDevice: boolean
-
-  constructor(
-    private api: ApiService,
-    private mapService: MapService,
-    private alert: AlertService,
-    private device: DeviceService,
-    private modalController: ModalController
-  ) {
-    this.isMobileDevice = this.device.isMobile()
-  }
+  isMobileDevice: boolean;
 
   //#region Behavior Subjects 
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
@@ -82,7 +72,6 @@ export class WayFinderRouteBll {
 
   config: any = {};
 
-
   showLegend: boolean = false;
 
   private colors: [];
@@ -100,9 +89,16 @@ export class WayFinderRouteBll {
 
   tempUnit = new FormControl('1');
 
-  //#endregion Behavior Subjects
-
-  //#region Actions/Mutations
+  constructor(
+    injector: Injector,
+    private alert: AlertService,
+    private device: DeviceService,
+    private mapService: MapService,
+    private modalController: ModalController
+  ) {
+    super(injector);
+    this.isMobileDevice = this.device.isMobile();
+  }
 
   async getfloorDetail(floorId) {
     this.isLoading.next(true);
@@ -169,6 +165,7 @@ export class WayFinderRouteBll {
       }
     })
   }
+
   public getRoutes(entry, destination) {
     this.isLoading.next(true);
     const formData = new FormData();
@@ -1079,34 +1076,32 @@ export class WayFinderRouteBll {
   }
 
 
-  //#endregion Actions/Mutations
-
-  //#region Observable Getters
-
   public get allAreas$(): Observable<[]> {
     return this.floorAreas.asObservable();
   }
+
   public get areas$(): Observable<area[]> {
     return this.areas.asObservable();
   }
+
   public get isLoading$(): Observable<boolean> {
     return this.isLoading.asObservable();
   }
+
   public get isAreaLoading$(): Observable<boolean> {
     return this.isAreaLoading.asObservable();
   }
+
   public get location$(): Observable<location> {
     return this.location.asObservable();
   }
+
   public get building$(): Observable<building> {
     return this.building.asObservable();
   }
+
   public get floor$(): Observable<floor> {
     return this.floor.asObservable();
   }
-  //#endregion Observable Getters
-
 
 }
-
-

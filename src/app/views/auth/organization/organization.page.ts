@@ -4,7 +4,6 @@ import { AbstractControl, FormBuilder, FormGroup, FormsModule, ReactiveFormsModu
 import { IonicModule, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
-import { StorageService } from '../../../services/storage/storage.service';
 import { ThemeService } from '../../../services/theme/theme.service';
 import { getOrganization, mailto } from '../../../utils/utils';
 import { OrganizationBll } from './organization.bll';
@@ -46,7 +45,6 @@ export class OrganizationPage extends BasePage implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private storage: StorageService,
     private theme: ThemeService,
     private nav: NavController,
     public bll: OrganizationBll
@@ -64,13 +62,13 @@ export class OrganizationPage extends BasePage implements OnInit {
       this.isLoading = x;
     }));
     if (this.isMobileDevice) {
-      this.storage.getLogo().then((x: string) => {
+      this.bll.storage.getLogo().then((x: string) => {
         this.logo = x;
       });
     } else {
       const orgz: string = getOrganization();
       await this.setValues(orgz);
-      const user = await this.storage.getUser();
+      const user = await this.bll.storage.getUser();
       if (user) {
         const url = this.bll.redirectUrl || 'home';
         this.nav.navigateRoot(url, { replaceUrl: true });
@@ -96,7 +94,7 @@ export class OrganizationPage extends BasePage implements OnInit {
     this.form.reset();
     this.logo = '/assets/logos/avuity-logo2.png';
     this.theme.setTheme('#FF9A00');
-    this.storage.setTheme('#FF9A00');
+    this.bll.storage.setTheme('#FF9A00');
   }
 
   async onSubmit(): Promise<void> {
@@ -106,7 +104,7 @@ export class OrganizationPage extends BasePage implements OnInit {
 
   private async setValues(org: string): Promise<void> {
     org = org.toLowerCase();
-    await this.storage.setOrganization(org);
+    await this.bll.storage.setOrganization(org);
     await this.bll.loadBrandInfo(org).then(() => {
       this.addSubscription(
         this.bll.logo$.subscribe((res: any) => {
@@ -119,9 +117,9 @@ export class OrganizationPage extends BasePage implements OnInit {
   }
 
   async openContactSupport(): Promise<void> {
-    const url = await this.storage.getSupportLink();
+    const url = await this.bll.storage.getSupportLink();
     if (!url) {
-      const email = await this.storage.getSupportEmail();
+      const email = await this.bll.storage.getSupportEmail();
       mailto(email);
       return;
     }

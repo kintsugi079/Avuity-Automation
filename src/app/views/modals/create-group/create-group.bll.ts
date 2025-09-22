@@ -1,10 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable, take } from 'rxjs';
-import { ApiService } from '../../../services/api/api.service';
-import { ToastService } from '../../../services/toast/toast.service';
+import { BaseBll } from '../../../commons/base.bll';
 
 @Injectable()
-export class CreateGroupBll {
+export class CreateGroupBll extends BaseBll {
 
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private isCreated: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
@@ -16,12 +15,9 @@ export class CreateGroupBll {
   list;
   groupId;
 
-
-
-  constructor(
-    private api: ApiService,
-    private toast: ToastService
-  ) { }
+  constructor(injector: Injector) {
+    super(injector)
+  }
 
   public async createGroup(gName: string) {
     this.isLoading.next(true)
@@ -232,4 +228,5 @@ export class CreateGroupBll {
   public get peopleList$(): Observable<boolean> {
     return this.people_List.asObservable();
   }
+
 }

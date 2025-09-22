@@ -9,11 +9,8 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import * as XLSX from 'xlsx';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
-import { ToastService } from '../../../services/toast/toast.service';
 import { BaseReport } from '../base.report';
 import { AreaPerformanceBll } from './area-performance.bll';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,
@@ -64,9 +61,7 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: AreaPerformanceBll,
-    private toast: ToastService,
-    private formBuilder: FormBuilder,
-    private storage: StorageService
+    private formBuilder: FormBuilder
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
@@ -85,13 +80,13 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
     this.isChartsLoading$ = this.bll.isChartsLoading$;
 
     //await this.bll.getStorageData();
-    this.storage.getReportsWeekdays().then((weekdays => {
+    this.bll.storage.getReportsWeekdays().then((weekdays => {
       if (weekdays) {
         this.bll.weekdays = weekdays
       }
     }))
     this.bll.getSensorAssets(this.areaPerformanceForm).then(() => {
-      this.storage.getReportsData().then((data) => {
+      this.bll.storage.getReportsData().then((data) => {
         if (data) {
           if (data.location) {
             let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
@@ -288,7 +283,7 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
 
   onSearch(): void {
     if (this.interval == 'hour' && (this.bll.dateRange.from != this.bll.dateRange.to)) {
-      this.toast.presentToast('You are allowed to select only one day for interval: Hour', 2000, 'warn');
+      this.bll.toast.presentToast('You are allowed to select only one day for interval: Hour', 2000, 'warn');
     } else {
       this.bll.onSearchButtonClick(this.interval);
     }

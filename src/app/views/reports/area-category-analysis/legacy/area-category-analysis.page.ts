@@ -11,11 +11,9 @@ import * as XLSX from 'xlsx';
 import { ChartEvent } from '../../../../commons/events/chart.event';
 import { ChartService } from '../../../../services/chart/chart.service';
 import { DeviceService } from '../../../../services/device/device.service';
-import { StorageService } from '../../../../services/storage/storage.service';
 import { baseUrl } from '../../../../utils/utils';
 import { BaseReport } from '../../base.report';
 import { AreaCategoryAnalysisBll } from './area-category-analysis.bll';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,
@@ -62,7 +60,6 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: AreaCategoryAnalysisBll,
-    private storage: StorageService,
     private nav: NavController
   ) {
     super(bll, chart);
@@ -76,14 +73,14 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
     this.end = this.moment(new Date()).add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
     this.isLoading$ = this.bll.isLoading$;
     this.isResponseLoading$ = this.bll.isResponseLoading$;
-    this.storage.getReportsWeekdays().then((weekdays => {
+    this.bll.storage.getReportsWeekdays().then((weekdays => {
       if (weekdays) {
-        this.bll.weekdays = weekdays
+        this.bll.weekdays = weekdays;
       }
     }))
     this.bll.resetFields();
     this.bll.getSensorAssets().then(() => {
-      this.storage.getReportsData().then((data) => {
+      this.bll.storage.getReportsData().then((data) => {
         if (data) {
           if (data.location && data.building && this.bll.assets.locations.length > 0 && this.bll.assets.buildings.length > 0) {
             let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)

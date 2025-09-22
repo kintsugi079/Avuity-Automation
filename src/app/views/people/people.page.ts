@@ -1,16 +1,15 @@
 import { AfterViewInit, Component, DoCheck, ElementRef, ViewChild } from '@angular/core';
+import { MatCalendar } from '@angular/material/datepicker';
 import { MatTabGroup } from '@angular/material/tabs';
 import { ModalController, NavController } from '@ionic/angular';
 import moment from 'moment-timezone';
 import { DeviceService } from '../../services/device/device.service';
-import { StorageService } from '../../services/storage/storage.service';
 import { GroupsPage } from '../groups/groups.page';
 import { CreateGroupPage } from '../modals/create-group/create-group.page';
 import { DetailChangeService } from './people-details/detail-change.service';
 import { DetailBll } from './people-details/detail.bll';
 import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
-import { MatCalendar } from '@angular/material/datepicker';
 
 @Component({
   standalone: false,
@@ -43,13 +42,12 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   selectedDate: Date = new Date();
 
   get baseUrl(): string {
-    return this.storage.baseUrl;
+    return this.bll.storage.baseUrl;
   }
 
   constructor(
     private device: DeviceService,
     private modalController: ModalController,
-    private storage: StorageService,
     private nav: NavController,
     private detailChangeService: DetailChangeService,
     public bll: PeopleBll,
@@ -124,7 +122,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   onChange() {
     const to = setTimeout(() => {
       this.bll.getSearchBar(this.searchBar, this.searchBarMobile);
-      this.selectedIndex = this.storage.selectedTabIndex;
+      this.selectedIndex = this.bll.storage.selectedTabIndex;
       clearTimeout(to);
     }, 300);
   }

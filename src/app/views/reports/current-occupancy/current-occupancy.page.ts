@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
 import { BaseReport } from '../base.report';
 import { CurrentOccupancyBll } from './current-occupancy.bll';
-import { StorageService } from '../../../services/storage/storage.service';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,
@@ -39,9 +36,7 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
 
   constructor(
     public bll: CurrentOccupancyBll,
-    private route: ActivatedRoute,
-    private formBuilder: FormBuilder,
-    private storage: StorageService
+    private formBuilder: FormBuilder
   ) {
     super(bll);
     this.createForm();
@@ -49,7 +44,7 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
 
   ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
-    this.addSubscription(this.route.queryParams.subscribe(params => {
+    this.addSubscription(this.bll.route.queryParams.subscribe(params => {
       this.floorId = params.floorId;
       this.autoSearch();
     }));
@@ -61,12 +56,12 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
     this.setupForAutoRefresh();
 
     // Check admin access
-    this.storage.getUser().then(user => {
+    this.bll.storage.getUser().then(user => {
       if (user && user.adminAccess) {
         this.adminAccess = true;
       }
     });
-    
+
   }
 
   protected onDestroy(): void {
@@ -84,7 +79,7 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
       uatMode: [false]
     });
     this.form = form;
-    this.bll.setForm( this.form);
+    this.bll.setForm(this.form);
   }
 
   private autoSearch(): void {

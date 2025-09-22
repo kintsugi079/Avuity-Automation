@@ -1,10 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable, take } from 'rxjs';
-import { ApiService } from '../../../services/api/api.service';
-import { ToastService } from '../../../services/toast/toast.service';
+import { BaseBll } from '../../../commons/base.bll';
 
 @Injectable()
-export class EditGroupBll {
+export class EditGroupBll extends BaseBll {
 
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private isSearching: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
@@ -14,11 +13,9 @@ export class EditGroupBll {
   followerList = [];
   membersList;
 
-
-  constructor(
-    private api: ApiService,
-    private toast: ToastService
-  ) { }
+  constructor(injector: Injector) {
+    super(injector);
+  }
 
   public async updateGroup(gName, gId) {
     this.isLoading.next(true);
@@ -47,7 +44,7 @@ export class EditGroupBll {
     });
   }
 
-  public async deleteGroup(gId,modal) {
+  public async deleteGroup(gId, modal) {
     this.isLoading.next(true);
     const formData = new FormData();
     let url: string = `group/delete-group`;

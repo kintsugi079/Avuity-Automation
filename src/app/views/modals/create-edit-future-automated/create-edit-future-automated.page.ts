@@ -3,12 +3,11 @@ import { FormControl, FormGroupDirective, NgForm, Validators } from '@angular/fo
 import { ErrorStateMatcher } from '@angular/material/core';
 import { ModalController } from '@ionic/angular';
 import moment from 'moment-timezone';
-import { Observable, take } from 'rxjs';
+import { take } from 'rxjs';
 import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
 import { frequencyData } from '../../reports/future-booking/futurebooking.model';
-import { CreateEditFABll } from './create-edit-future-automated.bll';
 
 /** Error when invalid control is dirty, touched, or submitted. */
 export class MyErrorStateMatcher implements ErrorStateMatcher {
@@ -50,19 +49,19 @@ export class CreateEditFAPage implements OnInit {
   locId;
   frequencyValue;
   dayValue;
-  isLoading$: Observable<boolean>;
   toggle: boolean = false;
   booking: number = 0;
   reportTime: string;
   emails;
 
   constructor(
-    private modalController: ModalController,
-    public bll: CreateEditFABll,
     private api: ApiService,
-    private usageBooking: UsageBookingService,
-    private toast: ToastService
-  ) { }
+    private toast: ToastService,
+    private modalController: ModalController,
+    private usageBooking: UsageBookingService
+  ) {
+    // noop
+  }
 
   async ngOnInit(): Promise<void> {
     this.locationList = this.usageBooking.locationList;
@@ -84,7 +83,6 @@ export class CreateEditFAPage implements OnInit {
       }
       this.emails = this.reportData[0].emails;
     }
-    this.isLoading$ = this.bll.isLoading$;
   }
 
   // public async onLocationChange(locationId) {
@@ -186,4 +184,5 @@ export class CreateEditFAPage implements OnInit {
     }
 
   }
+
 }
