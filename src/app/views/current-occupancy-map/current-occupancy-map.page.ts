@@ -49,6 +49,8 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
 
   private refreshMap: any;
 
+  private popoverOpening: boolean;
+
   get map(): MapConfig {
     return this.bll.mapConfig;
   }
@@ -165,27 +167,35 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
     if (!this.bll.areas?.length) {
       return;
     }
-    const popover = await this.popoverController.create({
-      component: SearchSelectComponent,
-      event: event,
-      cssClass: 'select-search-popover',
-      componentProps: {
-        items: this.bll.areas.map(room => ({
-          id: room.AreaId,
-          name: room.areaName
-        })),
-        hasGroup: false
-      }
-    });
-
-    await popover.present();
-
-    const { data } = await popover.onDidDismiss();
-    if (!data) {
+    if (this.popoverOpening) {
       return;
     }
-    this.bll.filter.area = data.name;
-    this.bll.applyFilters();
+    this.popoverOpening = true;
+    try {
+      this.stopEvent(event);
+      this.looseFocus();
+      const popover = await this.popoverController.create({
+        component: SearchSelectComponent,
+        event,
+        cssClass: 'select-search-popover',
+        componentProps: {
+          items: this.bll.areas.map(room => ({
+            id: room.AreaId,
+            name: room.areaName
+          })),
+          hasGroup: false
+        }
+      });
+      await popover.present();
+      const { data } = await popover.onDidDismiss();
+      if (!data) {
+        return;
+      }
+      this.bll.filter.area = data.name;
+      this.bll.applyFilters();
+    } finally {
+      this.popoverOpening = false;
+    }
   }
 
   private setupAutoRefresh(): void {

@@ -20,7 +20,7 @@ export class CurrentOccupancyMapBll extends BaseBll {
 
   mapConfig: MapConfig;
 
-  areas: Area[] = [];
+  areas: Area[];
 
   filter: any = {
     area: '',
