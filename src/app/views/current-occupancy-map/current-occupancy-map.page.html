@@ -19,16 +19,24 @@
         </div>
 
         <ng-container *ngIf="config?.showResRooms == '1'">
-          <mat-form-field appearance="outline" class="w-full mb-2">
+          <mat-form-field appearance="outline">
             <mat-label>Reservable Rooms</mat-label>
             <input matInput (focus)="openSearchSelect($event)" [(ngModel)]="bll.filter.area">
-            <mat-icon matSuffix *ngIf="!bll.filter.area">search</mat-icon>
-            <mat-icon matSuffix *ngIf="bll.filter.area" (click)="bll.clearInput($event, 'area')">clear</mat-icon>
+
+            <button *ngIf="!bll.filter.area" matSuffix matIconButton class="small-icon-button"
+              (click)="stopEvent($event)">
+              <mat-icon>search</mat-icon>
+            </button>
+
+            <button *ngIf="bll.filter.area" matSuffix matIconButton class="small-icon-button"
+              (click)="bll.clearInput($event, 'area')">
+              <mat-icon>clear</mat-icon>
+            </button>
           </mat-form-field>
         </ng-container>
 
         <ng-container *ngIf="config?.showCapacity == '1'">
-          <mat-form-field appearance="outline" class="w-full mb-2">
+          <mat-form-field appearance="outline">
             <mat-label>Capacity</mat-label>
             <mat-select [(ngModel)]="bll.filter.capacity" (selectionChange)="bll.applyFilters()">
               <!-- <mat-option value="">None</mat-option> -->
@@ -48,7 +56,7 @@
         </ng-container>
 
         <ng-container *ngIf="config?.showAmenities == '1'">
-          <mat-form-field appearance="outline" class="w-full mb-3">
+          <mat-form-field appearance="outline">
             <mat-label>Amenities</mat-label>
             <mat-select class="select-multiple" (selectionChange)="bll.applyFilters()" placeholder="Select Amenities"
               [(ngModel)]="bll.filter.amenities" multiple>
@@ -66,7 +74,7 @@
         </ng-container>
 
         <ng-container *ngIf="config?.showAreaTypes == '1'">
-          <mat-form-field appearance="outline" class="w-full mb-2">
+          <mat-form-field appearance="outline">
             <mat-label>Area Type</mat-label>
             <mat-select [(ngModel)]="bll.filter.areaType" (selectionChange)="bll.applyFilters()"
               placeholder="Select Area Type">

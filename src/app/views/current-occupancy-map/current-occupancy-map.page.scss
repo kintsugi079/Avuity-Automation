@@ -62,70 +62,36 @@
     width: 100%;
     background-color: transparent;
     border-radius: 4px;
-    padding: 5px;
-    height: 50px;
   }
 
   .mat-mdc-select-multiple {
     border: none !important;
     background: transparent;
-    padding: 0px;
+    padding: 0;
   }
 
   [multiple]:focus {
     --tw-ring-shadow: unset;
   }
 
-  // .mat-form-field-appearance-outline {
-  //   .mat-mdc-form-field-outline {
-  //     color: #e0e0e0;
-  //   }
-
-  //   .mat-mdc-form-field-outline-thick {
-  //     color: #e0e0e0;
-  //   }
-  // }
-
   .mat-mdc-select-value,
   mat-label {
     color: var(--font-color) !important;
-  }
-
-  // .mat-mdc-option {
-  //   color: var(--font-color) !important;
-  // }
-
-  .mat-mdc-text-field-wrapper {
-    padding-bottom: 0px;
   }
 
   .mat-icon {
     color: var(--button-color);
   }
 
-  img-file {
-    display: inline-grid;
-    .image > :first-child {
-      bottom: 0px;
-      position: absolute;
-    }
-
-    .image-preview {
-      background-color: transparent !important;
-      auth-img {
-        bottom: 0px;
-        position: absolute;
-      }
-    }
-  }
-
   .mat-form-field-appearance-outline .mat-mdc-form-field-infix {
     padding: 0.5em 0 !important;
   }
 
-  // .mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-  //   margin: 0;
-  // }
+  .mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+    margin: 0;
+    padding-bottom: 0;
+    height: 40px;
+  }
 
   .mat-form-field-appearance-outline .mat-mdc-form-field-outline {
     color: var(--button-color);
@@ -143,17 +109,26 @@
     color: var(--button-color);
   }
 
-  // .mat-form-field-appearance-outline .mat-mdc-form-field-label {
-  //   top: 1em;
-  //   margin-top: 0.25em;
-  // }
+  .mat-mdc-floating-label,
+  .mat-mdc-input-element,
+  .mat-mdc-select-value {
+    top: 1em;
+    margin-top: 0.25em;
+  }
+}
 
-  // .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-mdc-form-field-label,
-  // .mat-form-field-appearance-outline.mat-form-field-can-float
-  //   .mat-input-server:focus
-  //   + .mat-mdc-form-field-label-wrapper
-  //   .mat-mdc-form-field-label {
-  //   transform: translateY(-1.35em) scale(0.75);
-  //   width: 133.3333333333%;
-  // }
+img-file {
+  display: inline-grid;
+  .image > :first-child {
+    bottom: 0;
+    position: absolute;
+  }
+
+  .image-preview {
+    background-color: transparent !important;
+    auth-img {
+      bottom: 0;
+      position: absolute;
+    }
+  }
 }
