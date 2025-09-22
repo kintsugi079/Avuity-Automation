@@ -110,13 +110,13 @@ export class CurrentOccupancyMapBll extends BaseBll {
 
             this.mapConfig = map;
 
-            let layers = (res?.areaLayers || []);
+            let layers = res?.areaLayers || [];
             layers.forEach((layer: any) => {
               layer.AreaTypeId = layer.areaTypeName;
             });
-            layers = layers.filter((layer: any) => layer.isTrafficArea === '0');
+            layers = layers.filter((layer: any) => layer.isTrafficArea == '0');
             layers = layers.filter((layer: any, index: number, self: any) =>
-              index === self.findIndex((t: any) => t.AreaId === layer.AreaId)
+              index === self.findIndex((t: any) => t.AreaId == layer.AreaId)
             );
 
             this.layers = layers.map((raw: any) => {
@@ -185,12 +185,12 @@ export class CurrentOccupancyMapBll extends BaseBll {
   }
 
   private drawAreasOnMap(): void {
-    if (this.colors) {
+    if (this.colors && this.layers) {
       const areaIds = Object.keys(this.colors);
       const layers = this.layers.entries();
       for (let [_i, l] of layers) {
         areaIds.forEach((x: string) => {
-          if (l.data.areaName === x) {
+          if (l.data.areaName == x) {
             const c = this.colors[x];
             l.waiting = c.waiting;
             l.occupancy = c.occupancy;
@@ -260,6 +260,9 @@ export class CurrentOccupancyMapBll extends BaseBll {
   }
 
   applyFilters(): void {
+    if (!this.layers) {
+      return;
+    }
     this.redrawOriginalLayers();
     const area = this.filter.area;
     const capacity = this.filter.capacity;
@@ -302,8 +305,8 @@ export class CurrentOccupancyMapBll extends BaseBll {
     this.removeLayers(layersToRemove);
   }
 
-  private removeLayers(layersToRemove) {
-    if (layersToRemove.length > 0) {
+  private removeLayers(layersToRemove: any[]): void {
+    if (layersToRemove?.length > 0) {
       layersToRemove = layersToRemove.filter((elem, index, self) => {
         return index === self.indexOf(elem);
       });
