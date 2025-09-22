@@ -62,12 +62,11 @@ export class CurrentOccupancyMapBll extends BaseBll {
   }
 
   loadConfig(mapId: string): void {
-
     this.loadingSubject.next(true);
     const url: string = `way-finder/way-finders-without-auth?MapId=${mapId}`;
     this.addSubscription(
       this.api.get(url)
-        .pipe(take(1), finalize(() => { }))
+        .pipe(take(1))
         .subscribe({
           next: (res: any) => {
             if (this.isDestroyed) {
