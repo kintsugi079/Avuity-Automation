@@ -5,7 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { IonicModule } from '@ionic/angular';
 import { ColorComponent } from '../../../../views/shared/fields/color/color.component';
-import { ImgFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
+import { ImageFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
 import { BrandInfoPageRoutingModule } from './brand-info-routing.module';
 import { BrandInfoPage } from './brand-info.page';
 
@@ -18,7 +18,7 @@ import { BrandInfoPage } from './brand-info.page';
     MatButtonModule,
     MatFormFieldModule,
     ColorComponent,
-    ImgFileComponent,
+    ImageFileComponent,
     BrandInfoPageRoutingModule
   ],
   declarations: [BrandInfoPage]

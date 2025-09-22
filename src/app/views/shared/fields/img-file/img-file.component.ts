@@ -36,7 +36,7 @@ import { AuthImageComponent } from '../../auth-image/auth-image.component';
     '[style.--box-height]': 'box.height'
   }
 })
-export class ImgFileComponent extends Base {
+export class ImageFileComponent extends Base {
 
   @ViewChild('fileInput') fileInput!: ElementRef;
 

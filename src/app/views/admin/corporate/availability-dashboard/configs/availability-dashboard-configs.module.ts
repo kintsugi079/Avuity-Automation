@@ -5,7 +5,7 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../../directives/directives.module';
 import { NoDataFoundComponent } from '../../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { ColorComponent } from '../../../../../views/shared/fields/color/color.component';
-import { ImgFileComponent } from '../../../../../views/shared/fields/img-file/img-file.component';
+import { ImageFileComponent } from '../../../../../views/shared/fields/img-file/img-file.component';
 import { MultiSelectComponent } from '../../../../../views/shared/fields/multi-select/multi-select.component';
 import { ModalPanelModule } from '../../../../modals/modal-panel/modal-panel.module';
 import { RoutingModule } from './availability-dashboard-configs-routing.module';
@@ -24,7 +24,7 @@ import { MaterialModule } from './material.module';
     IonicModule,
     MaterialModule,
     ColorComponent,
-    ImgFileComponent,
+    ImageFileComponent,
     NoDataFoundComponent,
     ModalPanelModule,
     MultiSelectComponent,

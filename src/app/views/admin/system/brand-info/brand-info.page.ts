@@ -2,7 +2,7 @@ import { Component, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { BasePage } from '../../../../commons/base.page';
 import { IFile, ImageFileValidation } from '../../../../commons/file-wrap';
-import { ImgFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
+import { ImageFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
 import { BrandInfoBll } from './brand-info.bll';
 
 @Component({
@@ -14,7 +14,7 @@ import { BrandInfoBll } from './brand-info.bll';
 })
 export class BrandInfoPage extends BasePage implements OnInit {
 
-  @ViewChildren(ImgFileComponent) imgFiles!: QueryList<ImgFileComponent>;
+  @ViewChildren(ImageFileComponent) imgFiles!: QueryList<ImageFileComponent>;
 
   isLoading: boolean;
 

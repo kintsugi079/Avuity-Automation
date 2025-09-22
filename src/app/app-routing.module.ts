@@ -552,7 +552,7 @@ const routes: Routes = [
   {
     path: 'current-occupancy-map',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/current-occupancy-map/current-occupancy-map.module').then(m => m.CurrentOccupancyMapPageModule)
+    loadComponent: () => import('./views/current-occupancy-map/current-occupancy-map.page').then(m => m.CurrentOccupancyMapPage)
   }
   //#endregion
 ];
