@@ -537,7 +537,7 @@ const routes: Routes = [
   {
     path: 'api-docs',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/api-docs/api-docs.module').then(m => m.ApiDocsPageModule)
+    loadComponent: () => import('./views/api-docs/api-docs.page').then(m => m.ApiDocsPage)
   },
   {
     path: 'motion-zone-analyzer',

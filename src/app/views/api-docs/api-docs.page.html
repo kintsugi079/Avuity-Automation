@@ -1,99 +1,98 @@
 <ion-header>
-  <div class="header flex items-center justify-between w-full">
-   
-    <div class="h-2/3 w-full flex items-center" style="border-bottom: 1px solid #eeeeee;">
-      <img src='/assets/logos/avuity-logo2.png' alt="Avuity" style="height: 50px; margin: 10px 20px;"/>
+    <div class="header flex items-center justify-between w-full">
+        <div class="h-2/3 w-full flex items-center">
+            <img src='/assets/logos/avuity-logo2.png' alt="Avuity" class="h-[50px] my-2.5 mx-5" />
+        </div>
     </div>
-  
-  </div> 
 </ion-header>
 
 <ion-content>
 
-  <div class="page-container row-fluid">    
-  <div class="w-3/4">
-    <h2>VuSpace REST API</h2>
-    <mat-card>
-      <mat-card-header>
-        <mat-card-title>Reports</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <div style="text-align:right">Get API Access Token in your profile page.</div>
-        <mat-accordion>
-          <!-- Example API Card -->
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                Occupancy By Area
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/report-occupancy-by-area/v2</p>
-            <p><b>Description:</b> This method provides calculated area occupancy, or in and out
-              counts, calculated on a 15 minutes interval over a defined time frame.</p>
-            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
-            <p><b>Pagination:</b> In case of pagination, use the link under “next” of “_links” section of the current API result.</p>
-            <p><b>Input Parameters:</b></p>
-            <table class="table table-hover">
-              <tbody>
-                  <tr>
-                      <td>access-token<span style="color: red">*</span>
-                      </td>
-                      <td>string</td>
-                      <td>Pass into the request as HTTP Bearer Authentication security token to
-                          authenticate the access; can be set on the user profile in VuSpace by an
-                          administrator level user</td>
-                  </tr>
-                  <tr>
-                      <td >startTs<span style="color: red">*</span></td>
-                      <td>string</td>
-                      <td>Local start date timestamp for search period; format "2017-08-16
-                          11:00:00"</td>
-                  </tr>
-                  <tr>
-                      <td >endTs<span style="color: red">*</span></td>
-                      <td>string</td>
-                      <td>Local end date timestamp for search period; format "2017-08-16 11:00:00"
-                      </td>
-                  </tr>
-                  <tr>
-                      <td >locationName</td>
-                      <td>string</td>
-                      <td>Location/campus name to filter data</td>
-                  </tr>
-                  <tr>
-                      <td>buildingName</td>
-                      <td>string</td>
-                      <td>Building name to filter data</td>
-                  </tr>
-                  <tr>
-                      <td>floorName</td>
-                      <td>string</td>
-                      <td>Floor name to filter data</td>
-                  </tr>
-                  <tr>
-                      <td>areaName</td>
-                      <td>string</td>
-                      <td>Area name to filter data</td>
-                  </tr>
-                  <tr>
-                      <td>areaCategory</td>
-                      <td>string</td>
-                      <td>Area category name to filter data</td>
-                  </tr>
-                  <tr>
-                      <td>areaTypeName</td>
-                      <td>string</td>
-                      <td>Area type name to filter data</td>
-                  </tr>
-              </tbody>
-            </table>
-            <p><span style="color: red">* required fields</span></p>
-            <p><b>Example Call:</b><br>
-                <i>Using Bearer Authentication Token</i>
-            </p>
-            <pre>https://{{org}}.avuity.com/VuSpace/api/report-occupancy-by-area/v2?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]</pre>
-            <p><b>Example Output</b></p>
-            <pre>{{'
+    <div class="page-container row-fluid">
+        <div class="w-3/4">
+            <h2 class="text-2xl text-gray-800 py-4">VuSpace REST API</h2>
+            <mat-card>
+                <mat-card-header>
+                    <mat-card-title>Reports</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="text-right">Get API Access Token in your profile page.</div>
+                    <mat-accordion>
+                        <!-- Example API Card -->
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    Occupancy By Area
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/report-occupancy-by-area/v2</p>
+                            <p><b>Description:</b> This method provides calculated area occupancy, or in and out
+                                counts, calculated on a 15 minutes interval over a defined time frame.</p>
+                            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
+                            <p><b>Pagination:</b> In case of pagination, use the link under “next” of “_links” section
+                                of the current API result.</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>startTs<span style="color: red">*</span></td>
+                                        <td>string</td>
+                                        <td>Local start date timestamp for search period; format "2017-08-16
+                                            11:00:00"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>endTs<span style="color: red">*</span></td>
+                                        <td>string</td>
+                                        <td>Local end date timestamp for search period; format "2017-08-16 11:00:00"
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>locationName</td>
+                                        <td>string</td>
+                                        <td>Location/campus name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>buildingName</td>
+                                        <td>string</td>
+                                        <td>Building name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>floorName</td>
+                                        <td>string</td>
+                                        <td>Floor name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>areaName</td>
+                                        <td>string</td>
+                                        <td>Area name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>areaCategory</td>
+                                        <td>string</td>
+                                        <td>Area category name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>areaTypeName</td>
+                                        <td>string</td>
+                                        <td>Area type name to filter data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}.avuity.com/VuSpace/api/report-occupancy-by-area/v2?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
     "items": [
         {
@@ -182,57 +181,57 @@
 '
               }}
               </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
-         
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                Raw Message Log
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/occupancy-sensor-log/index</p>
-            <p><b>Description:</b> This method provides access to the raw sensor messages sent by
-              the sensor.</p>
-            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
-            <p><b>Input Parameters:</b></p>
-            <table class="table table-hover">
-              <tbody>
-                  <tr>
-                      <td>access-token<span style="color: red">*</span>
-                      </td>
-                      <td>string</td>
-                      <td>Pass into the request as HTTP Bearer Authentication security token to
-                          authenticate the access; can be set on the user profile in VuSpace by an
-                          administrator level user</td>
-                  </tr>
-                  <tr>
-                      <td>startTs<span style="color: red">*</span></td>
-                      <td>string</td>
-                      <td>Local start date timestamp for search period; format "2017-08-16
-                          11:00:00"</td>
-                  </tr>
-                  <tr>
-                      <td>endTs<span style="color: red">*</span></td>
-                      <td>string</td>
-                      <td>Local end date timestamp for search period; format "2017-08-16 11:00:00"
-                      </td>
-                  </tr>
-                  <tr>
-                      <td>SensorId</td>
-                      <td>string</td>
-                      <td>Sensor ID to filter data</td>
-                  </tr>
 
-              </tbody>
-            </table>
-            <p><span style="color: red">* required fields</span></p>
-            <p><b>Example Call:</b><br>
-                <i>Using Bearer Authentication Token</i>
-            </p>
-            <pre>https://{{org}}{{'.avuity.com/VuSpace/api/occupancy-sensor-log/index?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]&amp;SensorId=\<sensorid\>'}}</pre>
-            <p><b>Example Output</b></p>
-            <pre>{{'
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    Raw Message Log
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/occupancy-sensor-log/index</p>
+                            <p><b>Description:</b> This method provides access to the raw sensor messages sent by
+                                the sensor.</p>
+                            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>startTs<span style="color: red">*</span></td>
+                                        <td>string</td>
+                                        <td>Local start date timestamp for search period; format "2017-08-16
+                                            11:00:00"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>endTs<span style="color: red">*</span></td>
+                                        <td>string</td>
+                                        <td>Local end date timestamp for search period; format "2017-08-16 11:00:00"
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SensorId</td>
+                                        <td>string</td>
+                                        <td>Sensor ID to filter data</td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}{{'.avuity.com/VuSpace/api/occupancy-sensor-log/index?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]&amp;SensorId=\<sensorid\>'}}</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
     "items": [
         {
@@ -335,51 +334,51 @@
 }'
               }}
               </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
 
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                Real Time Occupancy By Area
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET
-              https://{{org}}.avuity.com/VuSpace/api/real-time-occupancy/get-by-floor</p>
-          <p><b>Description:</b> This method provides real time occupancy for an area.</p>
-          <p><b>Rate Limit:</b> This API call can be called 6x / min. (1x every 10 secs.)</p>
-          <p><b>Input Parameters:</b></p>
-          <table class="table table-hover">
-              <tbody>
-                  <tr>
-                      <td>access-token<span style="color: red">*</span>
-                      </td>
-                      <td>string</td>
-                      <td>Pass into the request as HTTP Bearer Authentication security token to
-                          authenticate the access; can be set on the user profile in VuSpace by an
-                          administrator level user</td>
-                  </tr>
-                  <tr>
-                      <td>floorName<span style="color: red">*</span>
-                      </td>
-                      <td>string</td>
-                      <td>Floor name to filter data</td>
-                  </tr>
-                  <tr>
-                      <td>buildingName<span style="color: red">*</span>
-                      </td>
-                      <td>string</td>
-                      <td>Building name to filter data</td>
-                  </tr>
-              </tbody>
-          </table>
-          <p><span style="color: red">* required fields</span></p>
-          <p><b>Example Call:</b><br>
-              <i>Using Bearer Authentication Token</i>
-          </p>
-          <pre>https://{{org}}.avuity.com/VuSpace/api/real-time-occupancy/get-by-floor</pre>
-          <p><b>Example Output</b></p>
-          <pre>{{'
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    Real Time Occupancy By Area
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET
+                                https://{{org}}.avuity.com/VuSpace/api/real-time-occupancy/get-by-floor</p>
+                            <p><b>Description:</b> This method provides real time occupancy for an area.</p>
+                            <p><b>Rate Limit:</b> This API call can be called 6x / min. (1x every 10 secs.)</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>floorName<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Floor name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>buildingName<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Building name to filter data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}.avuity.com/VuSpace/api/real-time-occupancy/get-by-floor</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
   "statusCode": 200,
   "message": "Success",
@@ -417,47 +416,47 @@
 }'
               }}
             </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                Get All Floors
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/get-floors</p>
-            <p><b>Description:</b> This method provides list of floor data.</p>
-            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
-            <p><b>Input Parameters:</b></p>
-            <table class="table table-hover">
-                <tbody>
-                    <tr>
-                        <td>access-token<span style="color: red">*</span>
-                        </td>
-                        <td>string</td>
-                        <td>Pass into the request as HTTP Bearer Authentication security token to
-                            authenticate the access; can be set on the user profile in VuSpace by an
-                            administrator level user</td>
-                    </tr>
-                    <tr>
-                        <td>locationName</td>
-                        <td>string</td>
-                        <td>Location/campus name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>buildingName</td>
-                        <td>string</td>
-                        <td>Building name to filter data</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p><span style="color: red">* required fields</span></p>
-            <p><b>Example Call:</b><br>
-                <i>Using Bearer Authentication Token</i>
-            </p>
-            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/get-floors</pre>
-            <p><b>Example Output</b></p>
-            <pre>{{'
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    Get All Floors
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/get-floors</p>
+                            <p><b>Description:</b> This method provides list of floor data.</p>
+                            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>locationName</td>
+                                        <td>string</td>
+                                        <td>Location/campus name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>buildingName</td>
+                                        <td>string</td>
+                                        <td>Building name to filter data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/get-floors</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
   "items": [
                 {
@@ -488,58 +487,58 @@
 }'
               }}
             </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                Get All Sensors
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/sensors</p>
-            <p><b>Description:</b> This method provides list of sensor data.</p>
-            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
-            <p><b>Input Parameters:</b></p>
-            <table class="table table-hover">
-                <tbody>
-                    <tr>
-                        <td>access-token<span style="color: red">*</span>
-                        </td>
-                        <td>string</td>
-                        <td>Pass into the request as HTTP Bearer Authentication security token to
-                            authenticate the access; can be set on the user profile in VuSpace by an
-                            administrator level user</td>
-                    </tr>
-                    <tr>
-                        <td>sensorType</td>
-                        <td>string</td>
-                        <td>Sensor type name to filter data [ MONNIT_PIR, OCCUPANCY_SENSOR,
-                            VUAI_SENSOR ]</td>
-                    </tr>
-                    <tr>
-                        <td>locationName</td>
-                        <td>string</td>
-                        <td>Location name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>buildingName</td>
-                        <td>string</td>
-                        <td>Building name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>floorName</td>
-                        <td>string</td>
-                        <td>Floor name to filter data</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p><span style="color: red">* required fields</span></p>
-            <p><b>Example Call:</b><br>
-                <i>Using Bearer Authentication Token</i>
-            </p>
-            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/sensors</pre>
-            <p><b>Example Output</b></p>
-          <pre>{{'
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    Get All Sensors
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/sensors</p>
+                            <p><b>Description:</b> This method provides list of sensor data.</p>
+                            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>sensorType</td>
+                                        <td>string</td>
+                                        <td>Sensor type name to filter data [ MONNIT_PIR, OCCUPANCY_SENSOR,
+                                            VUAI_SENSOR ]</td>
+                                    </tr>
+                                    <tr>
+                                        <td>locationName</td>
+                                        <td>string</td>
+                                        <td>Location name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>buildingName</td>
+                                        <td>string</td>
+                                        <td>Building name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>floorName</td>
+                                        <td>string</td>
+                                        <td>Floor name to filter data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/sensors</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
   "items": [
                 {
@@ -556,7 +555,9 @@
                     "floorSpaceId": null,
                     "areaName": "L1B3 Phone Booth 2",
                     "areaSpaceId": null,
-                    "lastLogTs": "2019-09-19 16:53:27"
+                    "lastLogTs": "2019-09-19 16:53:27",
+                    "is_down": "0",
+                    "firmware": 200929
                 },
                 {
                     "SensorId": "BA:BA:BA:00:10:83",
@@ -572,7 +573,9 @@
                     "floorSpaceId": null,
                     "areaName": "L1B3 Phone Booth 2",
                     "areaSpaceId": null,
-                    "lastLogTs": "2019-09-19 20:07:14"
+                    "lastLogTs": "2019-09-19 20:07:14",
+                    "is_down": "0",
+                    "firmware": 200930
                 },
                 {
                     "SensorId": "ba:02:00:00:00:11",
@@ -588,7 +591,9 @@
                     "floorSpaceId": null,
                     "areaName": "areaZone 01, areaZone 02, areaZone 03, areaZone 04",
                     "areaSpaceId": "areaZone 01, areaZone 02, areaZone 03, areaZone 04",
-                    "lastLogTs": "2019-09-19 23:49:09"
+                    "lastLogTs": "2019-09-19 23:49:09",
+                    "is_down": "1",
+                    "firmware": 200931
                 }
             ]
 }
@@ -602,57 +607,57 @@ Sensor with multiple areas will have comma separated value for "areaName"
 '
               }}
             </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                Get All Gateways
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/gateways</p>
-            <p><b>Description:</b> This method provides list of gateway data.</p>
-            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
-            <p><b>Input Parameters:</b></p>
-            <table class="table table-hover">
-                <tbody>
-                    <tr>
-                        <td>access-token<span style="color: red">*</span>
-                        </td>
-                        <td>string</td>
-                        <td>Pass into the request as HTTP Bearer Authentication security token to
-                            authenticate the access; can be set on the user profile in VuSpace by an
-                            administrator level user</td>
-                    </tr>
-                    <tr>
-                        <td>gatewayType</td>
-                        <td>string</td>
-                        <td>Gateway type name to filter data [ pir, vuai ]</td>
-                    </tr>
-                    <tr>
-                        <td>locationName</td>
-                        <td>string</td>
-                        <td>Location name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>buildingName</td>
-                        <td>string</td>
-                        <td>Building name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>floorName</td>
-                        <td>string</td>
-                        <td>Floor name to filter data</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p><span style="color: red">* required fields</span></p>
-            <p><b>Example Call:</b><br>
-                <i>Using Bearer Authentication Token</i>
-            </p>
-            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/gateways</pre>
-            <p><b>Example Output</b></p>
-          <pre>{{'
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    Get All Gateways
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/assets/gateways</p>
+                            <p><b>Description:</b> This method provides list of gateway data.</p>
+                            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>gatewayType</td>
+                                        <td>string</td>
+                                        <td>Gateway type name to filter data [ pir, vuai ]</td>
+                                    </tr>
+                                    <tr>
+                                        <td>locationName</td>
+                                        <td>string</td>
+                                        <td>Location name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>buildingName</td>
+                                        <td>string</td>
+                                        <td>Building name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>floorName</td>
+                                        <td>string</td>
+                                        <td>Floor name to filter data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}.avuity.com/VuSpace/api/assets/gateways</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
   "items": [
                 {
@@ -666,7 +671,9 @@ Sensor with multiple areas will have comma separated value for "areaName"
                     "buildingSpaceId": null,
                     "floorName": "L1B3",
                     "floorSpaceId": null,
-                    "lastLogTs": "2024-01-19 17:00:18"
+                    "lastLogTs": "2024-01-19 17:00:18",
+                    "is_down": "0",
+                    "firmware": 220322
                 },
                 {
                     "GatewayId": 992760,
@@ -679,7 +686,9 @@ Sensor with multiple areas will have comma separated value for "areaName"
                     "buildingSpaceId": null,
                     "floorName": "L1B3",
                     "floorSpaceId": null,
-                    "lastLogTs": "2024-01-19 17:00:03"
+                    "lastLogTs": "2024-01-19 17:00:03",
+                    "is_down": "0",
+                    "firmware": 230907
                 },
                 {
                     "GatewayId": 920566,
@@ -692,7 +701,9 @@ Sensor with multiple areas will have comma separated value for "areaName"
                     "buildingSpaceId": null,
                     "floorName": "L1B5",
                     "floorSpaceId": null,
-                    "lastLogTs": "2024-01-19 16:59:21"
+                    "lastLogTs": "2024-01-19 16:59:21",
+                    "is_down": "1",
+                    "firmware": 230509
                 }
             ]
 }
@@ -701,64 +712,64 @@ Sensor with multiple areas will have comma separated value for "areaName"
 '
               }}
             </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
 
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                Get Area booking utilization data
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/report-area-utilization/get
-            </p>
-            <p><b>Description:</b> This method provides area booking utilization data.</p>
-            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
-            <p><b>Input Parameters:</b></p>
-            <table class="table table-hover">
-                <tbody>
-                    <tr>
-                        <td>access-token<span style="color: red">*</span>
-                        </td>
-                        <td>string</td>
-                        <td>Pass into the request as HTTP Bearer Authentication security token to
-                            authenticate the access; can be set on the user profile in VuSpace by an
-                            administrator level user</td>
-                    </tr>
-                    <tr>
-                        <td>startTs<span style="color: red">*</span></td>
-                        <td>string</td>
-                        <td>Format: eg. 2021-01-01 08:00:00</td>
-                    </tr>
-                    <tr>
-                        <td>endTs<span style="color: red">*</span></td>
-                        <td>string</td>
-                        <td>Format: eg. 2021-01-01 17:59:59</td>
-                    </tr>
-                    <tr>
-                        <td>floorName</td>
-                        <td>string</td>
-                        <td>Floor name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>buildingName</td>
-                        <td>string</td>
-                        <td>Building name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>locationName</td>
-                        <td>string</td>
-                        <td>Location/campus name to filter data</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p><span style="color: red">* required fields</span></p>
-            <p><b>Example Call:</b><br>
-                <i>Using Bearer Authentication Token</i>
-            </p>
-            <pre>https://{{org}}.avuity.com/VuSpace/api/report-area-utilization/get?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]</pre>
-            <p><b>Example Output</b></p>
-          <pre>{{'
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    Get Area booking utilization data
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api/report-area-utilization/get
+                            </p>
+                            <p><b>Description:</b> This method provides area booking utilization data.</p>
+                            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>startTs<span style="color: red">*</span></td>
+                                        <td>string</td>
+                                        <td>Format: eg. 2021-01-01 08:00:00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>endTs<span style="color: red">*</span></td>
+                                        <td>string</td>
+                                        <td>Format: eg. 2021-01-01 17:59:59</td>
+                                    </tr>
+                                    <tr>
+                                        <td>floorName</td>
+                                        <td>string</td>
+                                        <td>Floor name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>buildingName</td>
+                                        <td>string</td>
+                                        <td>Building name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>locationName</td>
+                                        <td>string</td>
+                                        <td>Location/campus name to filter data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}.avuity.com/VuSpace/api/report-area-utilization/get?startTs=[yyyy-mm-dd hh:mm:ss]&amp;endTs=[yyyy-mm-dd hh:mm:ss]</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
   "items": [
               {
@@ -808,80 +819,80 @@ Sensor with multiple areas will have comma separated value for "areaName"
 '
               }}
             </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                Occupancy By Area (HOURLY)
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET
-              https://{{org}}.avuity.com/VuSpace/api2/report-hourly-occupancy-by-area/data</p>
-            <p><b>Description:</b> This method provides calculated hourly data over a defined time
-                frame.</p>
-            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
-            <p><b>Input Parameters:</b></p>
-            <table class="table table-hover">
-                <tbody>
-                    <tr>
-                        <td>access-token<span style="color: red">*</span>
-                        </td>
-                        <td>string</td>
-                        <td>Pass into the request as HTTP Bearer Authentication security token to
-                            authenticate the access; can be set on the user profile in VuSpace by an
-                            administrator level user</td>
-                    </tr>
-                    <tr>
-                        <td>startDate<span style="color: red">*</span>
-                        </td>
-                        <td>string</td>
-                        <td>Local start date for search period; format "2024-02-01"</td>
-                    </tr>
-                    <tr>
-                        <td>endDate<span style="color: red">*</span></td>
-                        <td>string</td>
-                        <td>Local end date for search period; format "2024-02-01"</td>
-                    </tr>
-                    <tr>
-                        <td>locationName</td>
-                        <td>string</td>
-                        <td>Location/campus name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>buildingName</td>
-                        <td>string</td>
-                        <td>Building name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>floorName</td>
-                        <td>string</td>
-                        <td>Floor name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>areaName</td>
-                        <td>string</td>
-                        <td>Area name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>areaCategory</td>
-                        <td>string</td>
-                        <td>Area category name to filter data</td>
-                    </tr>
-                    <tr>
-                        <td>areaTypeName</td>
-                        <td>string</td>
-                        <td>Area type name to filter data</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p><span style="color: red">* required fields</span></p>
-            <p><b>Example Call:</b><br>
-                <i>Using Bearer Authentication Token</i>
-            </p>
-            <pre>https://{{org}}.avuity.com/VuSpace/api2/report-hourly-occupancy-by-area/data?startDate=[yyyy-mm-dd]&amp;endDate=[yyyy-mm-dd]</pre>
-            <p><b>Example Output</b></p>
-            <pre>{{'
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    Occupancy By Area (HOURLY)
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET
+                                https://{{org}}.avuity.com/VuSpace/api2/report-hourly-occupancy-by-area/data</p>
+                            <p><b>Description:</b> This method provides calculated hourly data over a defined time
+                                frame.</p>
+                            <p><b>Rate Limit:</b> This API call can be called 4x / min. (1x every 15 secs.)</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>startDate<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Local start date for search period; format "2024-02-01"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>endDate<span style="color: red">*</span></td>
+                                        <td>string</td>
+                                        <td>Local end date for search period; format "2024-02-01"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>locationName</td>
+                                        <td>string</td>
+                                        <td>Location/campus name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>buildingName</td>
+                                        <td>string</td>
+                                        <td>Building name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>floorName</td>
+                                        <td>string</td>
+                                        <td>Floor name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>areaName</td>
+                                        <td>string</td>
+                                        <td>Area name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>areaCategory</td>
+                                        <td>string</td>
+                                        <td>Area category name to filter data</td>
+                                    </tr>
+                                    <tr>
+                                        <td>areaTypeName</td>
+                                        <td>string</td>
+                                        <td>Area type name to filter data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}.avuity.com/VuSpace/api2/report-hourly-occupancy-by-area/data?startDate=[yyyy-mm-dd]&amp;endDate=[yyyy-mm-dd]</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
   "items": [
                 {
@@ -934,49 +945,50 @@ Sensor with multiple areas will have comma separated value for "areaName"
 }'
               }}
             </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
-          <mat-expansion-panel>
-            <mat-expansion-panel-header>
-              <mat-panel-title>
-                User Activity Log
-              </mat-panel-title>
-            </mat-expansion-panel-header>
-            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api2/user-logs/data</p>
-            <p><b>Description:</b> This API provides user's activity log over a defined time frame.
-            </p>
-            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
-            <p><b>Pagination:</b> In case of pagination, use the link under “next” of “_links” section of the current API result.</p>
-            <p><b>Input Parameters:</b></p>
-            <table class="table table-hover">
-                <tbody>
-                    <tr>
-                        <td>access-token<span style="color: red">*</span>
-                        </td>
-                        <td>string</td>
-                        <td>Pass into the request as HTTP Bearer Authentication security token to
-                            authenticate the access; can be set on the user profile in VuSpace by an
-                            administrator level user</td>
-                    </tr>
-                    <tr>
-                        <td>startTime</td>
-                        <td>string</td>
-                        <td>Local start date for search period; format "2024-05-14 21:01:00"</td>
-                    </tr>
-                    <tr>
-                        <td>endTime</td>
-                        <td>string</td>
-                        <td>Local end date for search period; format "2024-05-15 21:01:00"</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p><span style="color: red">* required fields</span></p>
-            <p><b>Example Call:</b><br>
-                <i>Using Bearer Authentication Token</i>
-            </p>
-            <pre>https://{{org}}.avuity.com/api2/user-logs/data</pre>
-            <p><b>Example Output</b></p>
-          <pre>{{'
+                        <mat-expansion-panel>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    User Activity Log
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <p><b>Call:</b> GET https://{{org}}.avuity.com/VuSpace/api2/user-logs/data</p>
+                            <p><b>Description:</b> This API provides user's activity log over a defined time frame.
+                            </p>
+                            <p><b>Rate Limit:</b> This API call can be called 2x / min. (1x every 30 secs.)</p>
+                            <p><b>Pagination:</b> In case of pagination, use the link under “next” of “_links” section
+                                of the current API result.</p>
+                            <p><b>Input Parameters:</b></p>
+                            <table class="table table-hover">
+                                <tbody>
+                                    <tr>
+                                        <td>access-token<span style="color: red">*</span>
+                                        </td>
+                                        <td>string</td>
+                                        <td>Pass into the request as HTTP Bearer Authentication security token to
+                                            authenticate the access; can be set on the user profile in VuSpace by an
+                                            administrator level user</td>
+                                    </tr>
+                                    <tr>
+                                        <td>startTime</td>
+                                        <td>string</td>
+                                        <td>Local start date for search period; format "2024-05-14 21:01:00"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>endTime</td>
+                                        <td>string</td>
+                                        <td>Local end date for search period; format "2024-05-15 21:01:00"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p><span style="color: red">* required fields</span></p>
+                            <p><b>Example Call:</b><br>
+                                <i>Using Bearer Authentication Token</i>
+                            </p>
+                            <pre>https://{{org}}.avuity.com/api2/user-logs/data</pre>
+                            <p><b>Example Output</b></p>
+                            <pre>{{'
 {
 
   "items": [
@@ -1035,12 +1047,12 @@ Sensor with multiple areas will have comma separated value for "areaName"
 }'
               }}
             </pre>
-          </mat-expansion-panel>
+                        </mat-expansion-panel>
 
-        </mat-accordion>
-      </mat-card-content>
-    </mat-card>
-  </div>
-  </div>
+                    </mat-accordion>
+                </mat-card-content>
+            </mat-card>
+        </div>
+    </div>
 
 </ion-content>
