@@ -72,13 +72,21 @@ export class MenuService extends Base {
 
   changePage(url: string): void {
     if (url.startsWith('http')) {
+      // Legacy support
       window.open(url, '_self');
-    } else {
-      this.nav.navigateRoot(url);
+      return;
     }
+    const state = this.router.url;
+    if (url == state) {
+      return;
+    }
+    if (state == '/home' && url != '/home') {
+      window.history.pushState({}, 'Home', '/home');
+    }
+    this.router.navigate([url], { replaceUrl: true });
   }
 
-  updateMenu(force?: boolean, loadCommadCenter?: boolean): void {
+  updateMenu(force?: boolean, loadCommandCenter?: boolean): void {
 
     if (this.initializing && !force) {
       return;
@@ -88,7 +96,7 @@ export class MenuService extends Base {
     delete this.selection;
 
     // Check command center pages   
-    if (loadCommadCenter) {
+    if (loadCommandCenter) {
       const p: PageView[] = copy(commandCenterPages);
       const org = this.storage.organization;
       if (org) {

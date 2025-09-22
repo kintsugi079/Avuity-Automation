@@ -124,7 +124,7 @@ export class SessionService extends Destroyer {
       this.storage.clearUser();
       this.storage.setLanguage(null);
       if (!redirectUrl) {
-        this.nav.navigateRoot('organization', { replaceUrl: true });
+        this.navigateToOrganization();
         return;
       }
       if (redirectUrl.includes('@redirectUrl')) {
@@ -157,12 +157,16 @@ export class SessionService extends Destroyer {
           const to = setTimeout(() => {
             clearTimeout(to);
             browser.close();
-            this.nav.navigateRoot('organization', { replaceUrl: true });
+            this.navigateToOrganization();
           }, 2000);
         }
       });
     });
     this.storage.Url = null;
+  }
+
+  private navigateToOrganization(): void {
+    this.nav.navigateRoot('organization', { replaceUrl: true });
   }
 
   // Returns time in second
