@@ -1,3 +1,4 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, catchError, finalize, Observable, take, throwError } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
@@ -38,7 +39,7 @@ export class HomeBll extends BaseBll {
     this.isMobileDevice = this.device.isMobile();
   }
 
-  async getHomeData(start: string, end: string, timezone: string) {
+  async getHomeData(start: string, end: string): Promise<void> {
     this.homeSubject.next(null);
     this.favorites.next([]);
     this.recentBookings.next([]);
@@ -53,7 +54,8 @@ export class HomeBll extends BaseBll {
     this.datesList = [];
     this.uniqueData = new Map();
     this.isLoading.next(true);
-    const url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}`;
+    const tz: string = this.zoneName;
+    const url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${tz}`;
     this.addSubscription(
       this.api.get(url)
         .pipe(
@@ -69,8 +71,8 @@ export class HomeBll extends BaseBll {
           }
           //convert utc timezone to local timezone
           res.data.forEach((booking: any) => {
-            booking.startDateTime = this._moment.utc(booking.startDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
-            booking.endDateTime = this._moment.utc(booking.endDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
+            booking.startDateTime = this._moment.utc(booking.startDateTime).tz(tz).format('YYYY-MM-DDTHH:mm:ss');
+            booking.endDateTime = this._moment.utc(booking.endDateTime).tz(tz).format('YYYY-MM-DDTHH:mm:ss');
           });
           //convert utc timezone to local timezone
           this.homeSubject.next(res);
@@ -91,7 +93,7 @@ export class HomeBll extends BaseBll {
           this.generalAdmissions.next(res.generalAdmissions);
 
           // Community feed
-          const feed_url: string = `community/feed?start=${start}&end=${end}&timeZone=${timezone}`;
+          const feed_url: string = `community/feed?start=${start}&end=${end}&timeZone=${tz}`;
           this.addSubscription(
             this.api.get(feed_url)
               .pipe(take(1), finalize(() => this.isLoading.next(false)))
@@ -120,8 +122,8 @@ export class HomeBll extends BaseBll {
                     }
                     //convert utc timezone to local timezone
                     j.forEach((booking: any) => {
-                      booking.StartTs = this._moment.utc(booking.StartTs).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
-                      booking.EndTs = this._moment.utc(booking.EndTs).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
+                      booking.StartTs = this._moment.utc(booking.StartTs).tz(tz).format('YYYY-MM-DDTHH:mm:ss');
+                      booking.EndTs = this._moment.utc(booking.EndTs).tz(tz).format('YYYY-MM-DDTHH:mm:ss');
                     })
                     //convert utc timezone to local timezone
                   }
@@ -147,9 +149,10 @@ export class HomeBll extends BaseBll {
           //Community feed
         }, (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               break;
+
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
@@ -174,10 +177,11 @@ export class HomeBll extends BaseBll {
           this.areaDetails.next(res);
         }, (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               this.isLoading.next(false);
               break;
+
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading.next(false);

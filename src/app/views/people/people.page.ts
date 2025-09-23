@@ -33,7 +33,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   isLoading: boolean = false;
   isLoadingDetail: boolean = false;
   private _isLoadingDetail: boolean = false;
-  timezone: string;
+  private timeZone: string;
   start: string;
   end: string;
   showGroups = true;
@@ -60,16 +60,16 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.bll.getSearchBar(this.searchBar, this.searchBarMobile);
   }
 
+  ngDoCheck(): void {
+    this.isLoadingDetail = this._isLoadingDetail;
+  }
+
   onDateClick(date: Date) {
     this.selectedDate = date;
     this.calendar?.updateTodaysDate();
     if (this.dbll && this.dbll.onDateChange) {
       this.dbll.onDateChange(moment(date).format('YYYY-MM-DD'));
     }
-  }
-
-  ngDoCheck(): void {
-    this.isLoadingDetail = this._isLoadingDetail;
   }
 
   watchDetailChange() {
@@ -86,7 +86,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     // this.bll.selectedPeopleFilter = 'All';
     this.start = moment().format('YYYY-MM-DDTHH:mm:ss');
     this.end = moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.timezone = moment.tz.guess();
+    this.timeZone = moment.tz.guess();
     this.bll.isLoading$.subscribe(x => this.isLoading = x);
     this.dbll.isLoading$.subscribe(x => this._isLoadingDetail = x);
     this.bll.getPeopleList();
@@ -97,11 +97,11 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.watchDetailChange();
   }
 
-  segmentChanged(event) {
-    if (event.detail.value === 'calendar') {
+  segmentChanged(event: any): void {
+    if (event.detail.value == 'calendar') {
       if (!this.segmentIterate) {
         this.segmentIterate = true;
-        this.dbll.getBookings(this.timezone, this.start, this.end);
+        this.dbll.getBookings(this.timeZone, this.start, this.end);
       }
     }
   }
@@ -121,6 +121,9 @@ export class PeoplePage implements AfterViewInit, DoCheck {
 
   onChange() {
     const to = setTimeout(() => {
+      if (!this.bll) {
+        return;
+      }
       this.bll.getSearchBar(this.searchBar, this.searchBarMobile);
       this.selectedIndex = this.bll.storage.selectedTabIndex;
       clearTimeout(to);
@@ -194,7 +197,5 @@ export class PeoplePage implements AfterViewInit, DoCheck {
           }
         });
   }
-
-
 
 }

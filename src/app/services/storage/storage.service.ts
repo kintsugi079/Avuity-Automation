@@ -234,7 +234,7 @@ export class StorageService {
     });
   }
 
-  async saveBuildingFloor(buildingFloor: any) {
+  async saveBuildingFloor(buildingFloor: any): Promise<any> {
     const stringify = JSON.stringify(buildingFloor);
     return await this.storage.set('buildingFloor', stringify).then(_res => {
       return true;

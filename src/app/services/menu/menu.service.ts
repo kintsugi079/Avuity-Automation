@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, ActivationEnd, NavigationEnd, Router } from '@angular/router';
-import { MenuController, NavController } from '@ionic/angular';
+import { MenuController } from '@ionic/angular';
 import { take } from 'rxjs';
 import { Base } from '../../commons/base';
 import { copy } from '../../utils/copy';
@@ -28,7 +28,6 @@ export class MenuService extends Base {
   constructor(
     private router: Router,
     private api: ApiService,
-    private nav: NavController,
     private menu: MenuController,
     private route: ActivatedRoute,
     private storage: StorageService

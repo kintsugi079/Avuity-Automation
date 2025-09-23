@@ -156,6 +156,9 @@ export class SessionService extends Destroyer {
         if (event?.url?.includes('logoutsession')) {
           const to = setTimeout(() => {
             clearTimeout(to);
+            if (this.isDestroyed) {
+              return;
+            }
             browser.close();
             this.navigateToOrganization();
           }, 2000);

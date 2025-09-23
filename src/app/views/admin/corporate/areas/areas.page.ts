@@ -618,8 +618,8 @@ export class AreasPage extends BasePage implements OnInit {
     if (!selection) {
       return;
     }
-    const url = `tablet-settings?areas=${this.selectedAreas}`;
-    this.nav.navigateRoot(url);
+    const url: string = `tablet-settings?areas=${this.selectedAreas}`;
+    this.nav.navigateForward(url);
   }
 
 }
