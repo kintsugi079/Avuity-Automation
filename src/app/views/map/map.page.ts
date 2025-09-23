@@ -301,6 +301,9 @@ export class MapPage extends BasePage {
       });
     } else {
       this.floorId = this.bll.route.snapshot.paramMap.get('floorId');
+      if (history.state.date) {
+        this.date = history.state.date;
+      }
       if (!this.floorId || this.floorId == '-1') {
         this.bll.storage.getBuildingFloor().then(async (res: any) => {
           if (!res?.location) {
@@ -328,7 +331,10 @@ export class MapPage extends BasePage {
   }
 
   private createMap(timeZone?: string): void {
-    if (timeZone) {
+    if (!timeZone) {
+      console.warn('No timezone found');
+      // TODO: show floor selection popup for missing timeZone
+    } else {
       this.bll.timeZone = timeZone;
       this.date = this.moment(this.moment(this.date).tz(timeZone).format('YYYY-MM-DD')).toDate();
     }
