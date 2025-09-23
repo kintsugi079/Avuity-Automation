@@ -162,10 +162,10 @@ export class OrganizationBll extends BaseBll {
       // Proceed with user authentication
       await this.presentLoading();
       const enrolled = await IntuneMAM.enrolledAccount(); // Check if already enrolled
-      if (!enrolled.upn) {
+      if (!enrolled?.upn) {
         await IntuneMAM.loginAndEnrollAccount();
-        await this.generateAccessToken(IntuneMAM);
       }
+      await this.generateAccessToken(IntuneMAM);
     } catch (_) {
       this.toast.presentToast('Login failed. Try again.');
       await this.dismissLoading();
