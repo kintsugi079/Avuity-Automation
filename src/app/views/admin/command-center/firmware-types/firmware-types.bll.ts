@@ -94,7 +94,7 @@ export class FirmwareTypesBll extends BaseBll {
           if (res?.statusCode == 200) {
             if (res?.message && res.message != 'Success') {
               this.loadingSubject.next(false);
-              this.toast.presentToast(res.message, 2000);
+              this.toast.presentToast(res.message);
               return;
             }
           }

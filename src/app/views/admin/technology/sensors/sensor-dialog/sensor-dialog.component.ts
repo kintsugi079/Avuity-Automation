@@ -337,10 +337,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -364,10 +364,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -392,10 +392,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -424,10 +424,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }

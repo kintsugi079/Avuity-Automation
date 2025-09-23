@@ -272,7 +272,7 @@ export class ScheduleCustomReportsBll extends BaseBll {
               this.errorMessage = error.error.message;
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -305,7 +305,7 @@ export class ScheduleCustomReportsBll extends BaseBll {
               this.errorMessage = error.error.message;
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -397,11 +397,11 @@ export class ScheduleCustomReportsBll extends BaseBll {
         error: (error) => {
           switch (error.error.statusCode) {
             case 400:
-              this.toast.presentToast(error.error.message, 2000);
+              this.toast.presentToast(error.error.message);
               this.loadingSubject.next(false);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               this.loadingSubject.next(false);
               break;
           }

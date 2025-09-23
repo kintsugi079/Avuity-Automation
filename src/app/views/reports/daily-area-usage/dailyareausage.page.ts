@@ -73,11 +73,11 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               this.isLoading = false;
               break;
             default:
-              this.bll.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.bll.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading = false;
               break;
           }
@@ -135,11 +135,11 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               this.isLoading = false;
               break;
             default:
-              this.bll.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.bll.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading = false;
               break;
           }
@@ -219,11 +219,11 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
             error: (error) => {
               switch (error.error?.statusCode) {
                 case 400:
-                  this.bll.toast.presentToast(error.error?.message, 2000);
+                  this.bll.toast.presentToast(error.error?.message);
                   this.isLoading = false;
                   break;
                 default:
-                  this.bll.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                  this.bll.toast.presentToast('Errors.issue-connecting-to-server');
                   this.isLoading = false;
                   break;
               }
@@ -253,11 +253,11 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               this.isLoading = false;
               break;
             default:
-              this.bll.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.bll.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading = false;
               break;
           }

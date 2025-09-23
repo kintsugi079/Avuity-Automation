@@ -155,7 +155,7 @@ export class HomePage extends BasePage implements OnInit {
         this.UID = data.data.UID;
         if (!data.data.o365_name) {
           this.areaId = null;
-          this.toast.presentToast('Errors.area-not-allowed', 4000);
+          this.toast.presentToast('Errors.area-not-allowed');
         }
         else {
           this.bll.storage.getUser().then((user: any) => {
@@ -164,17 +164,17 @@ export class HomePage extends BasePage implements OnInit {
               case 'internal':
                 if (!a.o365_name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable', 4000);
+                  this.toast.presentToast('Errors.area-not-bookable');
                 } else if (isNaN(a.o365_name)) {
                   if (a.o365_name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-google', 4000);
+                    this.toast.presentToast('Errors.login-via-google');
                   } else if (!a.o365_name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-office365', 4000);
+                    this.toast.presentToast('Errors.login-via-office365');
                   } else {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.area-not-bookable', 4000);
+                    this.toast.presentToast('Errors.area-not-bookable');
                   }
                 } else {
                   this.bookingInfoScanSpace(this.areaId);
@@ -183,11 +183,11 @@ export class HomePage extends BasePage implements OnInit {
               case 'office365':
                 if (!a.o365_name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable', 4000);
+                  this.toast.presentToast('Errors.area-not-bookable');
                 } else if (isNaN(a.o365_name)) {
                   if (a.o365_name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-google', 4000);
+                    this.toast.presentToast('Errors.login-via-google');
                   } else if (!a.o365_name.includes('google.com')) {
                     this.bookingInfoScanSpace(this.areaId);
                   }
@@ -198,13 +198,13 @@ export class HomePage extends BasePage implements OnInit {
               case 'google':
                 if (!a.o365_name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable', 4000);
+                  this.toast.presentToast('Errors.area-not-bookable');
                 } else if (isNaN(a.o365_name)) {
                   if (a.o365_name.includes('google.com')) {
                     this.bookingInfoScanSpace(this.areaId);
                   } else if (!a.o365_name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-office365', 4000);
+                    this.toast.presentToast('Errors.login-via-office365');
                   }
                 } else {
                   this.bookingInfoScanSpace(this.areaId);
@@ -242,17 +242,17 @@ export class HomePage extends BasePage implements OnInit {
             this.checkIfValidAreaID();
           } else {
             this.areaId = null;
-            this.toast.presentToast('Scan-QR.messages.QR-validation-check', 2000);
+            this.toast.presentToast('Scan-QR.messages.QR-validation-check');
             // this.scan();
           }
         else {
           this.areaId = null;
-          this.toast.presentToast('Scan-QR.messages.QR-code-check', 2000);
+          this.toast.presentToast('Scan-QR.messages.QR-code-check');
           // this.scan();
         }
     }).catch(() => {
       this.areaId = null;
-      this.toast.presentToast('Scan-QR.messages.initiating-QR-error', 2000);
+      this.toast.presentToast('Scan-QR.messages.initiating-QR-error');
     });
   }
 

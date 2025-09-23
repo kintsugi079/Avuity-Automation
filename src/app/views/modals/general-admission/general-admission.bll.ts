@@ -34,10 +34,10 @@ export class GeneralAdmissionBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'floorCheckInSub');
@@ -61,10 +61,10 @@ export class GeneralAdmissionBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'deleteBookignSub');
@@ -90,10 +90,10 @@ export class GeneralAdmissionBll extends BaseBll {
             reject();
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 break;
             }
           }), 'deleteGASub');

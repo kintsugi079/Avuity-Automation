@@ -74,7 +74,7 @@ export class GroupsPage implements OnInit {
         }
       })
     } else {
-      this.bll.toast.presentToast('Community.groups.messages.group-not-exist', 2000);
+      this.bll.toast.presentToast('Community.groups.messages.group-not-exist');
     }
   }
 

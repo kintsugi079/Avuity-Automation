@@ -93,7 +93,7 @@ export class LoginBll extends BaseBll {
                 this.errorSubject.next(true);
                 if (error.error?.message.includes('reset')) {
                   this.nav.navigateRoot('password-reset');
-                  this.toast.presentToast(error.error?.message, 5000);
+                  this.toast.presentToast(error.error?.message);
                 } else {
                   this.toast.presentToast(error.error?.message);
                 }
@@ -104,7 +104,7 @@ export class LoginBll extends BaseBll {
                 break;
               default:
                 this.errorSubject.next(true);
-                this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+                this.toast.presentToast('There was an issue connecting to server. Please try again.');
                 break;
             }
           }

@@ -38,10 +38,10 @@ export class BookingInfoBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'getAreaSub');
@@ -61,10 +61,10 @@ export class BookingInfoBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'floorDetailSub');
@@ -91,10 +91,10 @@ export class BookingInfoBll extends BaseBll {
           }, (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 break;
             }
             reject(false);
@@ -121,10 +121,10 @@ export class BookingInfoBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'gaCheckInSub');
@@ -154,10 +154,10 @@ export class BookingInfoBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'cancelGASub');
@@ -188,10 +188,10 @@ export class BookingInfoBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'cancelBookingSub');
@@ -217,10 +217,10 @@ export class BookingInfoBll extends BaseBll {
           this.isFav = false;
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'addFavoriteSub');
@@ -246,10 +246,10 @@ export class BookingInfoBll extends BaseBll {
           this.remFav = false;
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'removeFavorite');

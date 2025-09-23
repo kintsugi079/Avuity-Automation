@@ -119,11 +119,11 @@ export class ReserveBookingBll extends BaseBll {
         error: (err) => {
           switch (err.error?.statusCode) {
             case 400:
-              this.toast.presentToast(err.error?.message, 5000);
+              this.toast.presentToast(err.error?.message);
               this.isLoading.next(false);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading.next(false);
               break;
           }
@@ -208,11 +208,11 @@ export class ReserveBookingBll extends BaseBll {
         reject()
         switch (error.error?.statusCode) {
           case 400:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             this.isLoading.next(false);
             break;
           default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+            this.toast.presentToast('Errors.issue-connecting-to-server');
             this.isLoading.next(false);
             break;
         }
@@ -574,7 +574,7 @@ export class ReserveBookingBll extends BaseBll {
       this.api.get(url).pipe(take(1)).subscribe((res) => {
         if (!res.data.o365_name) {
           this.isLoading.next(false);
-          this.toast.presentToast(res.message, 2000);
+          this.toast.presentToast(res.message);
         }
         if (!editArea) {
           this.areaDetails.next(res.data);
@@ -586,11 +586,11 @@ export class ReserveBookingBll extends BaseBll {
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             this.isLoading.next(false);
             break;
           default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+            this.toast.presentToast('Errors.issue-connecting-to-server');
             this.isLoading.next(false);
             break;
         }
@@ -632,13 +632,13 @@ export class ReserveBookingBll extends BaseBll {
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             break;
           case 404:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             break;
           default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+            this.toast.presentToast('Errors.issue-connecting-to-server');
             break;
         }
       });
@@ -657,11 +657,11 @@ export class ReserveBookingBll extends BaseBll {
     }, (error) => {
       switch (error.error?.statusCode) {
         case 400:
-          this.toast.presentToast(error.error?.message, 2000);
+          this.toast.presentToast(error.error?.message);
           this.isLoading.next(false);
           break;
         default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+          this.toast.presentToast('Errors.issue-connecting-to-server');
           this.isLoading.next(false);
           break;
       }
@@ -680,11 +680,11 @@ export class ReserveBookingBll extends BaseBll {
     }, (error) => {
       switch (error.error?.statusCode) {
         case 400:
-          this.toast.presentToast(error.error?.message, 2000);
+          this.toast.presentToast(error.error?.message);
           this.isLoading.next(false);
           break;
         default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+          this.toast.presentToast('Errors.issue-connecting-to-server');
           this.isLoading.next(false);
           break;
       }

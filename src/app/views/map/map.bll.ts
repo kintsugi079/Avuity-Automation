@@ -204,10 +204,10 @@ export class MapBll extends BaseBll {
               reject();
               switch (err.error.statusCode) {
                 case 404:
-                  this.toast.presentToast(err.error.message, 2000);
+                  this.toast.presentToast(err.error.message);
                   break;
                 default:
-                  this.toast.presentToast('Errors.Issue-connecting-to-server', 4000);
+                  this.toast.presentToast('Errors.Issue-connecting-to-server');
                   break;
               }
             }), 'bookingRestrictionsSub');
@@ -434,14 +434,14 @@ export class MapBll extends BaseBll {
           (err) => {
             switch (err.error.statusCode) {
               case 404:
-                this.toast.presentToast(err.error.message, 2000);
+                this.toast.presentToast(err.error.message);
                 if (err.error.message == 'Map not found') {
                   this.noMapFound = true;
                 }
                 this.storage.setMapFound(false);
                 break;
               default:
-                this.toast.presentToast('Errors.Issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.Issue-connecting-to-server');
                 break;
             }
           }), 'mapDataSub');

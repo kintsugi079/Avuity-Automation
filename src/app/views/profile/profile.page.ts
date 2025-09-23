@@ -402,7 +402,7 @@ export class ProfilePage extends BasePage implements OnInit {
               try {
                 await IntuneMAM.deRegisterAndUnenrollAccount(enrolled);
               } catch (error: any) {
-                this.bll.toast.presentToast('Something went worng.', 4000);
+                this.bll.toast.presentToast('Something went worng.');
               }
             }
           }
