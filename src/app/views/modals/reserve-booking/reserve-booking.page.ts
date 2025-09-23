@@ -166,24 +166,22 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
   isResLoading: boolean = false;
   selectedMonth;
   areaTypeId;
-  areaTypeName;
+  areaTypeName: string;
   sDates;
-  areaTimezone;
+  areaTimezone: string;
   myBookings;
   areaSlots;
 
   //For mybookings data
   start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
   end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
-  timezone;
+  timezone: string;
   tooltip_Time = 0;
   tooltip_Date = 0;
-  wkstnTypes = [];
 
   private previousMonth = 0;
   private bookingStartTime = '08:00 AM';
   private bookingEndTime = '05:00 PM';
-
 
   constructor(
     private modalController: ModalController,
@@ -193,6 +191,10 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
+  }
+
+  ngOnInit(): void {
+
     this.addSubscription(this.eventSubject.pipe().subscribe((date) => {
       let start: string[] = [];
       let end: string[] = [];
@@ -202,9 +204,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
       })
       date.forEach((d) => { this.getTimeRestrictions(d, start, end); });
     }), 'eventSub');
-  }
-
-  ngOnInit(): void {
 
     if (!this.organizer) {
       this.bll.storage.getUser().then((user) => {
@@ -245,13 +244,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.selectedMonth = month;
     this.bll.calDates = [];
 
-    //this.resetTimeSlots();
-
-    this.bll.getWkstnTypes().then((data: any) => {
-      this.wkstnTypes = data;
-      this.bll.wkstnTypes = this.wkstnTypes;
-    });
-
     this.bll.getAreaDetails(this.areaId, false, this.organizer, this.source).then((areaDetail: any) => {
       this.floorId = areaDetail.FloorId;
       this.areaTypeId = areaDetail.areaTypeId;
@@ -260,10 +252,10 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
       this.areaTimezone = areaDetail.timezone;
 
       if (!areaDetail.o365_name) {
-        this.disableBooking = true
-        this.sDates = []
-        this.startTime = null
-        this.endTime = null
+        this.disableBooking = true;
+        this.sDates = [];
+        this.startTime = null;
+        this.endTime = null;
       } else {
         this.bookingsSubscription = this.bookings$.pipe(skipWhile(value => value === null)).subscribe((bookings: any) => {
           this.myBookings = bookings;
@@ -272,7 +264,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
           });*/
         })
         this.areaBookedSlots$.pipe(skipWhile(value => !value)).subscribe((slots) => {
-          this.areaSlots = slots
+          this.areaSlots = slots;
         })
 
         this.bll.getMyBookings(this.start, this.end, this.timezone, this.organizer).then(() => {
@@ -289,7 +281,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
                     this.resetTimeSlots();
                     this.resetStartEndTime();
                     this.sDates.forEach((d) => { this.getTimeRestrictions(d, start, end); });
-                  }).catch((error) => {
+                  }).catch((_) => {
                     this.sDates.shift(); // Remove the first element from sDates
                     this.sDates = [...this.sDates];
                     this.bll.calendarError = false;
@@ -324,17 +316,13 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
                   this.sDates = [...this.sDates];
                   this.bll.calendarError = false;
                 });
-
               } else {
                 this.sDates = [];
               }
-
             });
           }
-
         });
       }
-
     });
 
     if (this.source != 'map') {
@@ -343,7 +331,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
       });
     }
 
-    this.addSubscription(this.bll.daysConfig$.subscribe((date: any) => {
+    this.addSubscription(this.bll.daysConfig$.subscribe((_date: any) => {
       this.calendar?.updateTodaysDate();
     }));
 
@@ -423,30 +411,23 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
       let endTime = this._moment.utc(booking.endDateTime).tz(this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss');
 
       if (!booking.UID || this.bookingUID !== booking.UID) {
-        //if(!booking.areaTypeId || +booking.areaTypeId === this.areaTypeId ){
-        //disable time
 
+        const check0: boolean = !booking.organizer || (booking.organizer == this.organizer?.email);
+        const check1: boolean = this.bll.wkstnTypes.includes((this.areaTypeName || '').toLowerCase());
+        const check2: boolean = this.bll.wkstnTypes.includes((booking.areaTypeName || '').toLowerCase());
 
-        //If selected area type is wotkstation and  booked area type is not work station
-        if ((!booking.organizer || booking.organizer == this.organizer) && this.wkstnTypes.includes(this.areaTypeName) && !this.wkstnTypes.includes(booking.areaTypeName)) {
+        // If selected area type is wotkstation and  booked area type is not workstation 
+        // or if selected area type is not wotkstation and  booked area type is workstation
+        if (check0 && ((check1 && !check2) || (!check1 && check2))) {
           return;
         }
 
-        //If selected area type is not wotk station and  booked area type is work station
-        if ((!booking.organizer || booking.organizer == this.organizer) && !this.wkstnTypes.includes(this.areaTypeName) && this.wkstnTypes.includes(booking.areaTypeName)) {
-          return;
-        }
-
-        //We do not need to disable start and end time of already booked timeslots in case of edit flow
+        // We do not need to disable start and end time of already booked timeslots in case of edit flow
         if (booking.areaId == this.editAreaId) {
           return;
         }
 
-
         let startDate = this.moment(startTime).format('YYYY-MM-DD'), endDate = this.moment(endTime).format('YYYY-MM-DD');
-
-        //if(+booking.areaTypeId === this.areaTypeId ){
-        //disable time
 
         //if start time and end time is on same date
         if (startDate === date && endDate === date) {

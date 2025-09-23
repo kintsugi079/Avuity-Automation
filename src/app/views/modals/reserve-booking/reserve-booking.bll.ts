@@ -5,6 +5,7 @@ import { extendMoment } from 'moment-range';
 import moment from 'moment-timezone';
 import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
+import { SystemService } from '../../../services/system/system.service';
 import { AreaDetails } from './reserve-booking.model';
 import { RecentBooking, recentBookings$ } from './reserve-booking.shared';
 
@@ -52,35 +53,41 @@ export class ReserveBookingBll extends BaseBll {
   floorId: number;
   calDates: string[] = [];
   calendarError: boolean = false;
-  areaTypeName;
-  wkstnTypes = [];
-  editAreaId: string = '';
 
+  areaTypeName: string;
+
+  readonly wkstnTypes: string[];
+
+  editAreaId: string = '';
 
   constructor(
     injector: Injector,
+    system: SystemService,
     private translate: TranslateService
   ) {
     super(injector);
+    this.wkstnTypes = system.workstations;
     this.storage.getLanguage().then((lang) => {
       if (lang) {
-        this._moment.locale(lang.TranslationFile)
+        this._moment.locale(lang.TranslationFile);
       }
-    })
+    });
   }
 
   async getMyBookings(start, end, timezone, organizer) {
-    return new Promise(async (resolve, reject) => {
-
+    return new Promise(async (resolve, _reject) => {
       let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}`;
-      if (organizer)
-        url += `&organizer=${organizer.UserId}`
-      this.api.get(url).pipe(take(1)).subscribe((res: any) => {
-        //this.bookings.next(res.data);
-        this.allBookings = res.data;
-        resolve(true)
-      })
-    })
+      if (organizer) {
+        url += `&organizer=${organizer.UserId}`;
+      }
+      this.api
+        .get(url)
+        .pipe(take(1))
+        .subscribe((res: any) => {
+          this.allBookings = res.data;
+          resolve(true);
+        });
+    });
   }
 
   async getCalendar(date, areaId, areaTypeId, organizer: any) {
@@ -125,22 +132,6 @@ export class ReserveBookingBll extends BaseBll {
       });
     });
   }
-
-  async getWkstnTypes() {
-    return new Promise(async (resolve, reject) => {
-      let wkstNames = await this.storage.getWkstnNames();
-      if (wkstNames) {
-        resolve(wkstNames);
-      } else {
-        let url: string = 'assets/get-workstation-types';
-        this.api.get(url).pipe(take(1)).subscribe((res: any) => {
-          this.storage.saveWkstnNames(res);
-          resolve(res)
-        });
-      }
-    });
-  }
-
 
   public async getDatesAvailability(month: number, floorID, dates: string[], areaId, organizer, isPreSelected?, areaTimeZone?) {
 
@@ -283,7 +274,6 @@ export class ReserveBookingBll extends BaseBll {
     if (resolve) {
       return selectedDate;
     }
-
   }
 
   generateAndManageDatesConfig(restrictions, month, selectedDates, organizer, isPreSelected?, areaTimeZone?) {
@@ -346,8 +336,6 @@ export class ReserveBookingBll extends BaseBll {
     }
     //#endregion Booked Dates
 
-
-
     //#region Disable Dates based on Weekly Limit Check
     if (restrictions.userWeeklyLimit && restrictions.userWeeklyLimit < 7) {
 
@@ -402,18 +390,24 @@ export class ReserveBookingBll extends BaseBll {
 
     //APD-3803
     if (!this.editAreaId) { //APD-3855
-      this.allBookings.forEach(item => {
-        if (!item.organizer || item.organizer == organizer.email) {
-          let startMoment = this._moment.utc(item.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
-          let endMoment = this._moment.utc(item.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
-          let d = startMoment.format('YYYY-MM-DD'), startTime = startMoment.format('HH:mm'), endTime = endMoment.format('HH:mm');
-          if ((this.wkstnTypes.includes(this.areaTypeName) && this.wkstnTypes.includes(item.areaTypeName)) || this.areaTypeName == item.areaTypeName) {
-            const startComparison = this.moment(startTime, 'HH:mm').isSameOrAfter(this.moment(this.startTime, 'HH:mm')) && this.moment(startTime, 'HH:mm').isBefore(this.moment(this.endTime, 'HH:mm'))
-              || this.moment(this.startTime, 'HH:mm').isSameOrAfter(this.moment(startTime, 'HH:mm')) && this.moment(this.startTime, 'HH:mm').isBefore(this.moment(endTime, 'HH:mm'));
-            const endComparison = this.moment(endTime, 'HH:mm').isAfter(this.moment(this.startTime, 'HH:mm')) && this.moment(endTime, 'HH:mm').isBefore(this.moment(this.endTime, 'HH:mm'))
-              || this.moment(this.endTime, 'HH:mm').isAfter(this.moment(startTime, 'HH:mm')) && this.moment(this.endTime, 'HH:mm').isBefore(this.moment(endTime, 'HH:mm'));
+      this.allBookings.forEach(booking => {
+        if (!booking.organizer || booking.organizer == organizer.email) {
+          const startMoment = this._moment.utc(booking.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
+          const endMoment = this._moment.utc(booking.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
+          const d = startMoment.format('YYYY-MM-DD'), startTime = startMoment.format('HH:mm'), endTime = endMoment.format('HH:mm');
+
+          const areaTypeName = (this.areaTypeName || '').toLowerCase();
+          const bookingAreaTypeName = (booking.areaTypeName || '').toLowerCase();
+          const check1: boolean = this.wkstnTypes.includes(areaTypeName);
+          const check2: boolean = this.wkstnTypes.includes(bookingAreaTypeName);
+
+          if ((check1 && check2) || areaTypeName == bookingAreaTypeName) {
+            const startComparison = this._moment(startTime, 'HH:mm').isSameOrAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(startTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
+              || this._moment(this.startTime, 'HH:mm').isSameOrAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.startTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
+            const endComparison = this._moment(endTime, 'HH:mm').isAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(endTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
+              || this._moment(this.endTime, 'HH:mm').isAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.endTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
             if (startComparison || endComparison) {
-              this.addToDaysConfig(_daysConfig, [this.moment(d)], true, 'cal-full-highlight');
+              this.addToDaysConfig(_daysConfig, [this._moment(d)], true, 'cal-full-highlight');
             }
           }
         }
@@ -444,7 +438,6 @@ export class ReserveBookingBll extends BaseBll {
         _daysConfig[i].disable = true;
       }
     });
-
 
     //#endregion Disable Dates based on Booking Limit and Advance Booking Days
 
@@ -498,9 +491,7 @@ export class ReserveBookingBll extends BaseBll {
         });
       }
     });
-
   }
-
 
   // Add configured dates to days config
   disableBookedDates(daysConfig, bookedDates, weekRange, selectedDates) {
@@ -675,6 +666,7 @@ export class ReserveBookingBll extends BaseBll {
       }
     });
   }
+
   async deleteGeneralAdmission(Id, area_Id, selectedDates, startTime, endTime, modal, organizer) {
     const formData = new FormData;
     formData.append('Id', Id);
@@ -717,7 +709,7 @@ export class ReserveBookingBll extends BaseBll {
 
 
     return '';
-  };
+  }
 
   filterDates = (date: Date | null): boolean => {
     if (!date) return false;
@@ -744,24 +736,31 @@ export class ReserveBookingBll extends BaseBll {
   public get dates$(): Observable<[]> {
     return this.dates.asObservable();
   }
+
   public get selectedDates$(): Observable<any> {
     return this.selectedDates.asObservable();
   }
+
   public get isLoading$(): Observable<boolean> {
     return this.isLoading.asObservable();
   }
+
   public get isCalendarLoading$(): Observable<boolean> {
     return this.isCalendarLoading.asObservable();
   }
+
   public get areaDetails$(): Observable<AreaDetails> {
     return this.areaDetails.asObservable();
   }
+
   public get editAreaDetails$(): Observable<AreaDetails> {
     return this.editAreaDetails.asObservable();
   }
+
   public get bookings$(): Observable<any> {
     return this.bookings.asObservable();
   }
+
   public get areaBookedSlots$(): Observable<{}> {
     return this.areaBookedSlots.asObservable();
   }

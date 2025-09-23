@@ -1,21 +1,36 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { baseUrl } from '../../../utils/utils';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { BaseReport } from '../base.report';
 import { RealTimeDashboardV2Bll } from './real-time-dashboard-v2.bll';
-import { CommonModule } from '@angular/common';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-real-time-dashboard-v2',
   templateUrl: './real-time-dashboard-v2.page.html',
   styleUrls: ['./real-time-dashboard-v2.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatDividerModule,
+    MatIconModule,
+    MatTableModule,
+    MultiSelectComponent
+  ],
   providers: [RealTimeDashboardV2Bll]
 })
 export class RealTimeDashboardV2Page extends BaseReport implements OnInit {
 
-  tooltip: number = 0
+  tooltip: number = 0;
 
-  dataLoaded = false;
+  dataLoaded: boolean = false;
 
   private refreshData: any;
 
@@ -27,30 +42,19 @@ export class RealTimeDashboardV2Page extends BaseReport implements OnInit {
     super(bll);
   }
 
-  async ngOnInit(): Promise<void> {
-    this.bll.getWorkstationTypes().then((wkstnNames: any) => {
-
-      this.bll.wkstnNames = wkstnNames;
-
-      this.bll.getAreaTypes().then(async (res: any) => {
-        this.bll.wkstnAreaTypeIds = [];
-        res.data.forEach(item => {
-          if (this.bll.wkstnNames.includes(item.AreaTypeName)) {
-            this.bll.wkstnAreaTypeIds.push(item.AreaTypeId);
-          }
-        });
-        await this.bll.getRealTimeData();
-        this.bll.getAreaCategories();
-      });
-
-    });
-
+  ngOnInit(): void {
+    this.addSubscription(this.bll.system.params$.subscribe((loaded: boolean) => {
+      if (loaded) {
+        this.bll.loadAreaTypes();
+      }
+    }), 'paramsSub');
     this.setupForAutoRefresh();
-
   }
 
   loadTableData(node: any): void {
-    if (node.level == 3) { return; }
+    if (node.level == 3) {
+      return;
+    }
     this.bll.tableData = [...this.bll.loadTableData(this.bll.tableData, node)];
   }
 
@@ -59,7 +63,6 @@ export class RealTimeDashboardV2Page extends BaseReport implements OnInit {
       this.bll.getRealTimeData();
     }
     this.dataLoaded = true;
-
   }
 
   private setupForAutoRefresh(): void {
@@ -75,11 +78,11 @@ export class RealTimeDashboardV2Page extends BaseReport implements OnInit {
   }
 
   mouseleave(): void {
-    this.tooltip = 0
+    this.tooltip = 0;
   }
 
   mouseover(): void {
-    this.tooltip = 1
+    this.tooltip = 1;
   }
 
   protected onDestroy(): void {

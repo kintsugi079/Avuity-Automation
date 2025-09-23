@@ -482,7 +482,7 @@ const routes: Routes = [
   },
   {
     path: 'real-time-dashboard-v2',
-    loadChildren: () => import('./views/reports/real-time-dashboard-v2/real-time-dashboard-v2.module').then(m => m.RealTimeDashboardV2PageModule),
+    loadComponent: () => import('./views/reports/real-time-dashboard-v2/real-time-dashboard-v2.page').then(m => m.RealTimeDashboardV2Page),
     canActivate: [AuthGuard]
   },
   {

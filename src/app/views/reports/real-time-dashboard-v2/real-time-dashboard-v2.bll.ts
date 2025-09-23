@@ -1,6 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import * as XLSX from 'xlsx';
+import { SystemService } from '../../../services/system/system.service';
 import { guid } from '../../../utils/utils';
 import { BaseReportBll } from '../base.report.bll';
 
@@ -8,6 +9,7 @@ import { BaseReportBll } from '../base.report.bll';
 export class RealTimeDashboardV2Bll extends BaseReportBll {
 
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+
   private isNotesLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   readonly displayedColumns: string[] = ['name', 'noOfPeople', 'capacity', 'trend', 'lastFullHour', 'map'];
@@ -16,7 +18,7 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
 
   readonly dataColumns: string[] = ['name', 'noOfPeople', 'capacity', 'trend', 'wkstnBooked', 'wkstnUsed', 'nonWkstnUsed', 'map'];
 
-  lastUpdateTime: string = "";
+  lastUpdateTime: string = '';
 
   assetData: any[] = [];
 
@@ -30,17 +32,15 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
 
   selectedAreaCategories = [];
 
-  wkstnAreaTypeIds = [];
+  wkstnAreaTypeIds: string[] = [];
 
-  wkstnNames = [];
+  wkstnAreaCatIds: string[] = [];
 
-  wkstnAreaCatIds = [];
-
-  constructor(injector: Injector) {
+  constructor(injector: Injector, public system: SystemService) {
     super(injector);
   }
 
-  public async getRealTimeData() {
+  async getRealTimeData() {
 
     this.lastUpdateTime = this.moment().format('MM/DD/YY') + ' @ ' + this.getLastHalfHourTimeString();
 
@@ -72,26 +72,24 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 this.isLoading.next(false);
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 this.isLoading.next(false);
                 reject(error)
                 break;
             }
           }
         }));
-      //this.isLoading.next(false);
     })
   }
 
   countDataByType(rowData, currentField = '', filterField = '', filterValue = '', level = 1) {
 
-
-    var tableData = [], currentFieldId = currentField + 'Id', currentFieldValue = currentField.toLowerCase() + 'Name';
+    let currentFieldId = currentField + 'Id', currentFieldValue = currentField.toLowerCase() + 'Name';
 
     if (currentField) {
       this.assetData.forEach((item) => {
@@ -184,103 +182,61 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
       } else if (!item.totalCapacity) {
         item.class = 'grey';
       }
-
     });
 
     result.sort(function (a, b) { return a.name > b.name ? 1 : -1; });
     return result
   }
 
-  public async getAreaTypes(): Promise<any[]> {
-
-    let url = `assets/get-areatypes`;
-    return new Promise((resolve, reject) => {
-      this.addSubscription(this.api.get(url)
-        .pipe(take(1))
-        .subscribe({
-          next: (res) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            resolve(res);
-          },
-          error: (error) => {
-            switch (error.error?.statusCode) {
-              case 400:
-                reject(error);
-                break;
-              default:
-                reject(error);
-                break;
-            }
+  loadAreaTypes(): void {
+    const url: string = 'assets/get-areatypes';
+    this.addSubscription(this.api.get(url)
+      .pipe(take(1))
+      .subscribe({
+        next: async (res) => {
+          if (this.isDestroyed) {
+            return;
           }
-        }));
-    });
+          const wkstnTypes = this.system.workstations;
+          this.wkstnAreaTypeIds = [];
+          res.data.forEach((x: any) => {
+            const areaType = (x.AreaTypeName || '').toLowerCase();
+            if (wkstnTypes.includes(areaType)) {
+              this.wkstnAreaTypeIds.push(x.AreaTypeId);
+            }
+          });
+          await this.getRealTimeData();
+          this.loadAreaCategories(wkstnTypes);
+        },
+        error: this.errorFn
+      }));
   }
 
-  public async getWorkstationTypes(): Promise<any[]> {
-
-    let url = `assets/get-workstation-types`;
-    return new Promise((resolve, reject) => {
-      this.addSubscription(this.api.get(url)
-        .pipe(take(1))
-        .subscribe({
-          next: (res) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            resolve(res);
-          },
-          error: (error) => {
-            switch (error.error?.statusCode) {
-              case 400:
-                reject(error);
-                break;
-              default:
-                reject(error);
-                break;
-            }
-          }
-        }));
-    });
-  }
-
-  public async getAreaCategories(): Promise<any[]> {
+  private loadAreaCategories(wkstnTypes: string[]): void {
     const floorIds = Array.from(new Set(this.assetData.map(x => x.FloorId)));
     const url = `assets/area-categories-v2?floorIds[]=${floorIds.join('&floorIds[]=')}`;
-    return new Promise((resolve, reject) => {
-      this.addSubscription(this.api.get(url)
-        .pipe(take(1))
-        .subscribe({
-          next: (res) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            this.areaCategories = [];
-            this.selectedAreaCategories = [];
-            res.items.forEach(item => {
-              if (this.wkstnNames.includes(item.categoryName)) {
-                this.wkstnAreaCatIds.push(item.AreaCategoryId);
-              } else {
-                this.areaCategories.push(item);
-                this.selectedAreaCategories.push(item.AreaCategoryId);
-              }
-            });
-
-            resolve(res);
-          },
-          error: (error) => {
-            switch (error.error?.statusCode) {
-              case 400:
-                reject(error);
-                break;
-              default:
-                reject(error);
-                break;
-            }
+    this.addSubscription(this.api.get(url)
+      .pipe(take(1))
+      .subscribe({
+        next: (res: any) => {
+          if (this.isDestroyed) {
+            return;
           }
-        }));
-    });
+          this.areaCategories = [];
+          this.selectedAreaCategories = [];
+          const items = res?.items || [];
+          items.forEach((x: any) => {
+            const areaType = (x.categoryName || '').toLowerCase();
+            if (wkstnTypes.includes(areaType)) {
+              this.wkstnAreaCatIds.push(x.AreaCategoryId);
+            } else {
+              this.areaCategories.push(x);
+              this.selectedAreaCategories.push(x.AreaCategoryId);
+            }
+          });
+        },
+        error: this.errorFn
+      }));
   }
 
   loadTableData(tableData: any[], node): any[] {
@@ -361,7 +317,7 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
       .map(obj => ({
         'Name': this.fillArray('  ', obj.level - 1).join('') + obj.name,
         ['Current # of People \nas of ' + this.lastUpdateTime.split('@')[1]]: obj.totalPeople,
-        'Capacity': !obj.totalCapacity&&obj.totalCapacity!=0 ? 'Not set' : obj.totalCapacity,
+        'Capacity': !obj.totalCapacity && obj.totalCapacity != 0 ? 'Not set' : obj.totalCapacity,
         'Trend': obj.percentChange + ' ' + obj.trend.split('_')[1],
         '# WKSTN Booked / Free': obj.bookedWkstn + '/' + (obj.bookableWkstn - obj.bookedWkstn),
         '# WKSTN Used / Free': obj.wkstnUsed + '/' + (obj.wkstnCount - obj.wkstnUsed),
@@ -373,7 +329,7 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
     XLSX.writeFile(workBook, 'real-time-dashboard.xlsx');
   }
 
-  fillArray(value, len) {
+  private fillArray(value, len): any[] {
     if (len == 0) return [];
     var a = [value];
     while (a.length * 2 <= len) a = a.concat(a);
@@ -384,8 +340,6 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
   //#endregion Actions/Mutations
 
   //#region Observable Getters
-
-
   public get isLoading$(): Observable<boolean> {
     return this.isLoading.asObservable();
   }
@@ -394,5 +348,5 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
     return this.isNotesLoading.asObservable();
   }
   //#endregion Observable Getters
-}
 
+}

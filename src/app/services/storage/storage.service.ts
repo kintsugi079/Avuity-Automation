@@ -33,7 +33,6 @@ export class StorageService {
     await this.storage.remove('LocationBuilding');
     await this.storage.remove('CalendarbuildingFloor');
     await this.storage.remove('user');
-    await this.storage.remove('wkstnNames');
     await this.storage.remove('supportLink');
     await this.storage.remove('supportEmail');
   }
@@ -288,23 +287,6 @@ export class StorageService {
     }).catch((_) => {
       return false;
     })
-  }
-
-  async saveWkstnNames(weekdays) {
-    const stringify = JSON.stringify(weekdays);
-    return await this.storage.set('wkstnNames', stringify).then(_res => {
-      return true;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async getWkstnNames() {
-    return await this.storage.get('wkstnNames').then(res => {
-      return JSON.parse(res);
-    }).catch((_) => {
-      return false;
-    });
   }
 
   setTabCount(tabCount) {
