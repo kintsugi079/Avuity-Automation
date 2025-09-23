@@ -748,6 +748,7 @@ export class MapBll extends BaseBll {
     if (!data) {
       return true;
     }
+    this.timeZone = data.timezone || this.timeZone;
     const location = {
       locationId: data.LocationId,
       locationName: data.locationName,

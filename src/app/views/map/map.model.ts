@@ -38,6 +38,7 @@ export interface Floor {
   bookingEndTime: string;
   FloorId: string;
   floorName: string;
+  timezone: string;
   isAllowed: boolean;
 }
 

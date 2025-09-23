@@ -2,7 +2,6 @@ import { Injectable, Injector } from '@angular/core';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
-import moment from 'moment-timezone';
 import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
 import { SystemService } from '../../../services/system/system.service';
@@ -29,7 +28,9 @@ export class ReserveBookingBll extends BaseBll {
   startTime = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format('HH:mm');
   endTime = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('HH:mm');
   disableWeeks = [0, 1, 2, 3, 4, 5, 6];
-  Moment = extendMoment((moment as any).default || moment);
+
+  private Moment = extendMoment(this._moment as any);
+
   weeklyLimit: number = null;
   preSelectedDate: any;
   monthPickerFormat = [
