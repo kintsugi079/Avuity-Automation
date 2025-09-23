@@ -19,6 +19,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { Base } from '../../../../../commons/base';
 import { DomSanitizerPipeModule } from '../../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pipe.module';
+import { DeviceService } from '../../../../../services/device/device.service';
 import { SelectOption } from '../../../models/options';
 
 @Component({
@@ -109,6 +110,8 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
 
   filteredOptions: SelectOption[];
 
+  isMobileDevice: boolean;
+
   get value(): any {
     return this.model?.value;
   }
@@ -121,8 +124,9 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
     return !this.disabled && !this.hasSelection && !!this.value;
   }
 
-  constructor() {
+  constructor(private device: DeviceService) {
     super();
+    this.isMobileDevice = this.device.isMobile();
   }
 
   ngAfterViewInit(): void {
