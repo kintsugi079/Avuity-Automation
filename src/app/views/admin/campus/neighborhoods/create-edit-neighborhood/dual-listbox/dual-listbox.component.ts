@@ -66,7 +66,6 @@ export class DualListboxComponent implements OnInit {
 
   // Available areas methods
   onAvailableSearchChange() {
-    console.log('onAvailableSearchChange', this.availableSearchText);
     this.availableDataSource.data = this.availableAreas.filter(area =>
       area.AreaName.toLowerCase().includes(this.availableSearchText.toLowerCase()) ||
       area.floorName.toLowerCase().includes(this.availableSearchText.toLowerCase())

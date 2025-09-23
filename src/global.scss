@@ -106,7 +106,7 @@ button {
 }
 
 .map-details-web {
-  --height: 75.5%;
+  --height: 84%;
   --max-width: 60%;
 }
 
@@ -182,7 +182,7 @@ button {
   --offset-x: -10%;
 
   --height: auto;
-  --max-height: 45%;
+  --max-height: 50%;
 
   @supports (--max-height: -webkit-fill-available) {
     --max-height: -webkit-fill-available;
@@ -716,6 +716,11 @@ mat-error {
 
 mat-error {
   color: var(--error);
+}
+
+.field-ok {
+  color: var(--ion-color-success);
+  font-weight: 600;
 }
 
 .field-hint {
