@@ -490,7 +490,7 @@ export class MapService extends Base {
         map.getView().setZoom(1.2);
       }
       clearTimeout(to);
-    }, 0);
+    });
 
     this.addSubscription(fromEvent(window, 'mapResize')
       .subscribe((_event: any) => {

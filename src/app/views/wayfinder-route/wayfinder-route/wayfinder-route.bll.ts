@@ -913,28 +913,28 @@ export class WayFinderRouteBll extends BaseBll {
           this.drawRoute(this.routes[0])
         }
       } else {
-        this.floorList.push(this.floorId)
-        this.floorList.push(res.nextFloor)
-        this.currentIndex = 0
-        this.nextFloor = res.nextFloor
-        let allExitDistanceArr = []
+        this.floorList.push(this.floorId);
+        this.floorList.push(res.nextFloor);
+        this.currentIndex = 0;
+        this.nextFloor = res.nextFloor;
+        let allExitDistanceArr = [];
         let preference = data.data.preference === 'elevator' ? 'exitElevator' : 'exitStairs';
         if (res.routes[preference]) {
           Object.values(res.routes[preference]).forEach((routes: any, index) => {
-            this.routes = routes
-            let totalDistanceArr = []
+            this.routes = routes;
+            let totalDistanceArr = [];
             this.routes.forEach((route) => {
-              let totalDistance = 0
+              let totalDistance = 0;
               route.forEach((node, index) => {
                 if (index != route.length - 1) {
-                  let lat1 = +node.latLng.split(',')[0]
-                  let lon1 = +node.latLng.split(',')[1]
-                  let lat2 = +route[index + 1].latLng.split(',')[0]
-                  let lon2 = +route[index + 1].latLng.split(',')[1]
-                  totalDistance += this.distance(lat1, lon1, lat2, lon2)
+                  let lat1 = +node.latLng.split(',')[0];
+                  let lon1 = +node.latLng.split(',')[1];
+                  let lat2 = +route[index + 1].latLng.split(',')[0];
+                  let lon2 = +route[index + 1].latLng.split(',')[1];
+                  totalDistance += this.distance(lat1, lon1, lat2, lon2);
                 }
               })
-              totalDistanceArr.push(totalDistance)
+              totalDistanceArr.push(totalDistance);
 
             })
             let minIndex = totalDistanceArr.reduce((iMin, x, i, arr) => x < arr[iMin] ? i : iMin, 0);
@@ -945,17 +945,17 @@ export class WayFinderRouteBll extends BaseBll {
             let minIndex = allExitDistanceArr.reduce((minIndex, currentValue, currentIndex, array) => {
               return array[minIndex].minDistance < currentValue.minDistance ? minIndex : currentIndex;
             }, 0);
-            let route = allExitDistanceArr[minIndex].route
-            let exit = res.exits.find((e) => { return e.id === route[0].id })
-            this.nextEntryId = exit.floorAccess[res.nextFloor]
-            this.currentFloorRoute = route
-            this.drawRoute(route)
+            let route = allExitDistanceArr[minIndex].route;
+            let exit = res.exits.find((e) => { return e.id === route[0].id });
+            this.nextEntryId = exit.floorAccess[res.nextFloor];
+            this.currentFloorRoute = route;
+            this.drawRoute(route);
           } else {
-            let exit = res.exits.find((e) => { return e.id === route[0].id })
-            this.nextEntryId = exit.floorAccess[res.nextFloor]
-            let route = allExitDistanceArr[0].route
-            this.currentFloorRoute = route
-            this.drawRoute(route)
+            let exit = res.exits.find((e) => { return e.id === route[0].id });
+            this.nextEntryId = exit.floorAccess[res.nextFloor];
+            let route = allExitDistanceArr[0].route;
+            this.currentFloorRoute = route;
+            this.drawRoute(route);
           }
 
         }
@@ -965,10 +965,10 @@ export class WayFinderRouteBll extends BaseBll {
             this.getPath(this.mapData.getValue().MapId, 'entry').then((paths: any) => {
               paths.forEach((path) => {
                 if (+path.id === +this.entryId) {
-                  this.drawEntryPoint(path)
+                  this.drawEntryPoint(path);
                 }
-              })
-            })
+              });
+            });
           }
         }
       }
