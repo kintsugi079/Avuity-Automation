@@ -220,6 +220,9 @@ export class SensorDialogComponent extends Base implements OnInit {
   private setDefaultSensorSelection(): void {
     const to = setTimeout(() => {
       clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
       const sensor = this.sensorTypes.find(x => x.sensorTypeName == 'VUAI_SENSOR');
       if (sensor) {
         this.SensorTypeId = sensor.SensorTypeId;

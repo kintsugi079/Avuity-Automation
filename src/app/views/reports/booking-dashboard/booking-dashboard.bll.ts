@@ -1084,6 +1084,9 @@ export class BookingDashboardBll extends BaseReportBll {
       await this.getChartsData(start, end)
       await this.getAdvanceBookingData(start, end)
       const to = setTimeout(() => {
+        if (this.isDestroyed) {
+          return;
+        }
         this.centerLat = 40.710610
         this.centerLong = -73.975242
         this.zoom = 2;

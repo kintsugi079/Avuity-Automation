@@ -447,10 +447,10 @@ export class ViewSensorPage extends BasePage implements OnInit {
     const anchor: string = this.bll.route.snapshot.queryParamMap.get('anchor');
     if (anchor) {
       const to = setTimeout(() => {
+        clearTimeout(to);
         if (this.isDestroyed) {
           return;
         }
-        clearTimeout(to);
         const el = document.getElementById(anchor);
         el && el.scrollIntoView({ behavior: 'smooth' });
       }, 100);

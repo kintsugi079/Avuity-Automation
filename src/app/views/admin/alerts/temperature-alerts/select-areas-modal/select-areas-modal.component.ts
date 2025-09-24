@@ -155,6 +155,9 @@ export class SelectAreasModalComponent extends Base implements OnInit {
       return;
     }
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       const component = document.getElementsByTagName('mat-tooltip-component')[0];
       const child = component?.children[0];
       if (child) {

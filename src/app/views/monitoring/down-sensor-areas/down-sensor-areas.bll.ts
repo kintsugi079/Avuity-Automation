@@ -126,6 +126,9 @@ export class DownSensorAreasBll extends BaseReportBll {
         }
       }
       const to = setTimeout(() => {
+        if (this.isDestroyed) {
+          return;
+        }
         this.loadDownSensorAreas();
         this.loadingSubject.next(false);
         clearTimeout(to);

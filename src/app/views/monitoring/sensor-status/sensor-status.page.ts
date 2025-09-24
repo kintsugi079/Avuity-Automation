@@ -35,7 +35,7 @@ export class SensorStatusPage extends BaseReport implements OnInit {
     return a.slice(0, i).concat(b, a.slice(i));
   }
 
-  adjustDatePickerPosition($event) {
+  adjustDatePickerPosition(_event: any) {
     setTimeout(() => {
       $('.md-drppicker').css({ "top": ($('#date-picker').offset().top + 30) + "px" });
     }, 100);

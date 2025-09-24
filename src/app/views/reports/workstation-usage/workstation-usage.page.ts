@@ -171,6 +171,9 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const plan = this.getPlanName(i);
         const id = this.containerId(i);
@@ -234,6 +237,9 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const tableName = `${table}Table`;
         const fileName = `Workstation-Usage-by-${table.titlecase()}`;

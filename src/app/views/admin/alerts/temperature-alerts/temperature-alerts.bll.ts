@@ -325,13 +325,19 @@ export class TemperatureAlertsBll extends BaseAlertBll {
                     this.emails = alert.emails;
                     this.selectedAreas = alert.areas;
                     const to = setTimeout(() => {
+                        if (this.isDestroyed) {
+                            return;
+                        }
                         this.building = `${alert.buildingId}`;
                         const ti = setTimeout(() => {
+                            if (this.isDestroyed) {
+                                return;
+                            }
                             this.floor = alert.floors.split(',')[0];
                             clearTimeout(ti);
-                        }, 0);
+                        });
                         clearTimeout(to);
-                    }, 0);
+                    });
                 },
                 error: this.errorFn
             }), 'getAlertSub');

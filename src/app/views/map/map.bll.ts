@@ -674,6 +674,9 @@ export class MapBll extends BaseBll {
   private startCount(): void {
     if (this.countdown) {
       const to = setTimeout(() => {
+        if (this.isDestroyed) {
+          return;
+        }
         clearTimeout(to);
         this.countdown.restart();
         this.countdown.begin();

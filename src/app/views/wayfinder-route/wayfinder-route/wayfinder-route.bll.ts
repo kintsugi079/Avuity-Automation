@@ -529,29 +529,27 @@ export class WayFinderRouteBll extends BaseBll {
         const options = { padding: [20, 20, 20, 20] };
 
         const to = setTimeout(() => {
+          if (this.isDestroyed || !this.map) {
+            return;
+          }
           this.map.getValue().getView().fit(extent, options);
           clearTimeout(to);
         }, 800);
-
 
         this.getOccupancyLayers(floorId).then(() => {
           this.isLoading.next(false)
           resolve(true)
         });
-
-
-      })
-
-
+      });
     });
   }
 
   async getOccupancyLayers(floorId?: string) {
-    let url;
+    let url: string;
     if (floorId) {
-      url = 'way-finder/get-area-colors?floorId=' + floorId + '&include_booking_data=1'
+      url = 'way-finder/get-area-colors?floorId=' + floorId + '&include_booking_data=1';
     } else {
-      url = 'way-finder/get-area-colors?floorId=' + this.floorId + '&include_booking_data=1'
+      url = 'way-finder/get-area-colors?floorId=' + this.floorId + '&include_booking_data=1';
     }
     return new Promise(async (resolve, _reject) => {
       this.isLoading.next(true);

@@ -400,6 +400,9 @@ export class HeatMapPage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const filters = document.getElementById('filters');
         const mapHeader = document.getElementById('mapHeader');

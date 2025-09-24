@@ -73,7 +73,13 @@ export class FloorMapComponent implements AfterViewInit, OnDestroy {
       }
 
       this.onInitMap.emit({ map: this.map });
-      setTimeout((function () { this.map.resizeMap() }).bind(this), 1000);
+      const to = setTimeout(() => {
+        clearTimeout(to);
+        if (!this.map) {
+          return;
+        }
+        this.map.resizeMap();
+      }, 1000);
 
     }
   }

@@ -134,6 +134,9 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
       const val = this.value;
       if (!this.skipEmitInitial && val) {
         const to = setTimeout(() => {
+          if (this.isDestroyed) {
+            return;
+          }
           clearTimeout(to);
           this.change$.emit(val);
         });

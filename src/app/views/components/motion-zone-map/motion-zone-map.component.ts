@@ -154,7 +154,13 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
 
       this.addMarkerClickListener();
 
-      setTimeout((function () { this.map.resizeMap() }).bind(this), 1000);
+      const to = setTimeout(() => {
+        clearTimeout(to);
+        if (!this.map) {
+          return;
+        }
+        this.map.resizeMap();
+      }, 1000);
     }
   }
 
@@ -673,11 +679,10 @@ function MotionZoneMap({ el,
     map.resizeMap = function () {
       map.getView().fit(extent, { constrainResolution: false, padding: [10, 10, 10, 10] });
     }
+
     if (resized) {
       setTimeout(map.resizeMap, 100);
-      //$(window).resize(map.resizeMap);
     }
-
 
     enableEditMode(map, editOptions, sensorId, areaId);
 

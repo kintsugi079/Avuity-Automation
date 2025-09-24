@@ -89,6 +89,9 @@ export class UploadSensorsPage extends BasePage implements OnInit {
   private setDefaultSensorSelection(): void {
     const to = setTimeout(() => {
       clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
       const sensor = this.sensorTypes.find(x => x.sensorTypeName == 'VUAI_SENSOR');
       if (sensor) {
         this.sensorTypeId = sensor.SensorTypeId;

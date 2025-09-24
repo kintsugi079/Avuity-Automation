@@ -1,5 +1,4 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
 import { MatSort, Sort } from '@angular/material/sort';
@@ -14,7 +13,6 @@ import {
 import { ExportColumn, download, exportAs } from '../../../utils/export';
 import { baseUrl } from '../../../utils/utils';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
-import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 import { BaseReport } from '../base.report';
 import { AreaCategoryAnalysisBll } from './area-category-analysis.bll';
 import {
@@ -286,6 +284,9 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
     }
     const to = setTimeout(() => {
       clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
       const chart = document.getElementById('areaSection');
       chart && chart.scrollIntoView({ behavior: 'smooth' });
     });
@@ -299,6 +300,9 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const title = 'Area Category Utilization.png';
         const el = document.getElementById('utilization');
@@ -326,6 +330,9 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const title = `Area Type by Category (${row.categoryName}).png`;
         const el = document.getElementById(this.getRowId(row));
@@ -353,6 +360,9 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const el = document.getElementById('popularTimesChart');
         const title = `${this.areaTypeName} (${this.periodOfAreaType}).png`;

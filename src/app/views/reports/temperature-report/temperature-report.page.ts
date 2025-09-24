@@ -392,8 +392,12 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     }
   }
 
-  adjustDatePickerPosition($event) {
-    setTimeout(() => {
+  adjustDatePickerPosition(event: any): void {
+    const to = setTimeout(() => {
+      clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
       $('.md-drppicker').css({ "top": ($('#date-picker').offset().top - 20) + "px" });
     }, 100);
   }
