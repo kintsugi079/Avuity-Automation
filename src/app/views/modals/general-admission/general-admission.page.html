@@ -1,7 +1,7 @@
 <ion-header>
   <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
     <label class="text-gray-700 font-semibold pt-1">
-      {{ 'General.general-admission' | translate}}
+      {{'General.general-admission' | translate}}
     </label>
     <button (click)="closeModal()">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
@@ -13,63 +13,74 @@
 </ion-header>
 
 <ion-content>
-  <div>
-    <form [formGroup]="form">
-      <div class="flex px-4 py-2">
-        <p class="text-gray-500 font-normal text-sm text-justify">
-          {{ 'General-admission.header.message' | translate }}
-        </p>
+  <form [formGroup]="form">
+
+    <div class="flex px-4 py-2">
+      <p class="text-gray-500 font-normal text-sm text-justify">
+        {{'General-admission.header.message' | translate}}
+      </p>
+    </div>
+
+    <div *ngIf="org" class="px-4 py-1">
+      <label class="block text-sm font-normal text-black pt-2">
+        {{'General.organizer' | translate}}
+      </label>
+      <div class="mt-1 focus-within:border-gray-700">
+        <input type="text" formControlName="organizer"
+          class="py-1 px-3 block w-full border-2 border-gray-200 rounded-md  bg-white focus:border-primary focus:ring-0 text-sm  text-gray-400">
       </div>
-      <div *ngIf="organizer" class="px-4 py-1">
-        <label class="block text-sm font-normal text-black pt-2">{{ 'General.organizer' | translate}}</label>
-        <div class="mt-1 focus-within:border-gray-700">
-          <input type="text" formControlName="organizer"
-            class=" py-1 px-3 block w-full border-2 border-gray-200 rounded-md  bg-white focus:border-primary focus:ring-0 text-sm  text-gray-400">
-        </div>
+    </div>
+
+    <div class="px-4 py-1">
+      <label class="block text-sm font-normal text-black pt-2">
+        {{'General.location' | translate}}
+      </label>
+      <div class="mt-1 focus-within:border-gray-700">
+        <input type="text" formControlName="location"
+          class="py-1 px-3 block w-full border-2 border-gray-200 rounded-md  bg-white focus:border-primary focus:ring-0 text-sm  text-gray-400">
       </div>
-      <div class="px-4 py-1">
-        <label class="block text-sm font-normal text-black pt-2">{{ 'General.location' | translate}}</label>
-        <div class="mt-1 focus-within:border-gray-700">
-          <input type="text" formControlName="location"
-            class=" py-1 px-3 block w-full border-2 border-gray-200 rounded-md  bg-white focus:border-primary focus:ring-0 text-sm  text-gray-400">
-        </div>
+    </div>
+
+    <div class="px-4 py-1">
+      <label class="block text-sm font-normal text-black pt-2">
+        {{'General.building' | translate}}
+      </label>
+      <div class="mt-1 focus-within:border-gray-700">
+        <input type="text" formControlName="building"
+          class="py-1 px-3 block w-full border-2 border-gray-200 rounded-md  bg-white focus:border-primary focus:ring-0 text-sm  text-gray-400">
       </div>
-      <div class="px-4 py-1">
-        <label class="block text-sm font-normal text-black pt-2">{{ 'General.building' | translate}}</label>
-        <div class="mt-1 focus-within:border-gray-700">
-          <input type="text" formControlName="building"
-            class="py-1 px-3 block w-full border-2 border-gray-200 rounded-md  bg-white focus:border-primary focus:ring-0 text-sm  text-gray-400">
-        </div>
+    </div>
+
+    <div class="px-4 py-1">
+      <label class="block text-sm font-normal text-black pt-2">
+        {{'General.floor' | translate}}
+      </label>
+      <div class="mt-1 focus-within:border-gray-700">
+        <input placeholder="3rd floor" type="text" formControlName="floor"
+          class="py-1 px-3 block w-full border-2 border-gray-200 rounded-md  bg-white focus:border-primary focus:ring-0 text-sm  text-gray-400">
       </div>
-      <div class="px-4 py-1">
-        <label class="block text-sm font-normal text-black pt-2">{{ 'General.floor' | translate}}</label>
-        <div class="mt-1 focus-within:border-gray-700">
-          <input placeholder="3rd floor" type="text" formControlName="floor"
-            class="py-1 px-3 block w-full border-2 border-gray-200 rounded-md  bg-white focus:border-primary focus:ring-0 text-sm  text-gray-400">
-        </div>
-      </div>
-      <div class="py-1">
-        <ion-item class="w-full pt-2" lines="none">
-          <ion-label>
-            {{'General.dates-to-reserve' | translate}}<ion-text color="danger">*</ion-text>
-          </ion-label>
-          <ion-button [disabled]="(bll.isLoading$ | async)" slot="end" fill="outline" (click)="popUpDatePicker($event)"
-            size="small">
-            {{'General.choose-dates'| translate}}
-          </ion-button>
-        </ion-item>
-        <ion-item *ngFor="let date of selectedDates" class="mr-4">
-          <ion-note slot="end">{{date | date: 'MM/dd/yyyy (EEE)'}}</ion-note>
-        </ion-item>
-      </div>
-    </form>
-  </div>
+    </div>
+
+    <div class="w-full py-1">
+      <ion-item class="w-full pt-2" lines="none">
+        <ion-label>
+          {{'General.dates-to-reserve' | translate}}<ion-text color="danger">*</ion-text>
+        </ion-label>
+        <ion-button [disabled]="isLoading" slot="end" fill="outline" (click)="popupDatePicker($event)" size="small">
+          {{'General.choose-dates' | translate}}
+        </ion-button>
+      </ion-item>
+      <ion-item *ngFor="let date of selectedDates" class="mr-4" lines="none">
+        <ion-note slot="end">{{date | date: 'MM/dd/yyyy (EEE)'}}</ion-note>
+      </ion-item>
+    </div>
+
+  </form>
 </ion-content>
 
 <ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
-  <button [disabled]="(bll.isLoading$ | async) || selectedDates?.length < 1"
-    class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50" (click)="onBookGeneralAdmission()"
-    expand='block'>
-    {{ 'General-admission.buttons.book-now'| translate}}
+  <button [disabled]="isLoading || (selectedDates?.length < 1)" expand='block'
+    class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50" (click)="onBookGeneralAdmission()">
+    {{'General-admission.buttons.book-now' | translate}}
   </button>
 </ion-footer>

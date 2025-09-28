@@ -3,9 +3,14 @@ import { Injectable, Injector } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { finalize, Subject, take } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
+import { Organizer } from '../../../commons/organizer';
 
 @Injectable()
 export class GeneralAdmissionBll extends BaseBll {
+
+  organizer: Organizer;
+
+  bookingRestrictions: any; // For logged in user
 
   private loadingSubject = new Subject<boolean>();
   isLoading$ = this.loadingSubject.asObservable();
@@ -14,22 +19,25 @@ export class GeneralAdmissionBll extends BaseBll {
     super(injector)
   }
 
-  checkInGeneralAdmission(floorId: string, dates: any, modalController: ModalController, organizer: any): void {
+  checkInGeneralAdmission(floorId: string, dates: any, modal: ModalController): void {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('FloorId', floorId);
     formData.append('dates', dates);
-    if (organizer) {
-      formData.append('organizer', organizer.UserId);
+    if (this.organizer) {
+      formData.append('organizer', this.organizer.UserId);
     }
     const url: string = 'booking/floor-check-in';
     this.addSubscription(
       this.api.post(url, formData)
         .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe((res: any) => {
-          if (res.statusCode == 200) {
+          if (this.isDestroyed) {
+            return;
+          }
+          if (res.statusCode == HttpStatusCode.Ok) {
             this.toast.presentToast('Booking Successfull!', 2000, 'success');
-            modalController.dismiss();
+            modal.dismiss();
           }
         }, (error) => {
           switch (error.error?.statusCode) {
@@ -43,7 +51,7 @@ export class GeneralAdmissionBll extends BaseBll {
         }), 'floorCheckInSub');
   }
 
-  deleteBooking(areaId: string, UID: string, modalController: ModalController): void {
+  deleteBooking(areaId: string, UID: string, modal: ModalController): void {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('areaId', areaId);
@@ -53,8 +61,11 @@ export class GeneralAdmissionBll extends BaseBll {
       this.api.post(url, formData)
         .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe((res) => {
+          if (this.isDestroyed) {
+            return;
+          }
           if (res.statusCode == 200) {
-            modalController.dismiss(true);
+            modal.dismiss(true);
           } else {
             this.toast.presentToast('Please try again.', 4000, 'info');
           }
@@ -70,7 +81,7 @@ export class GeneralAdmissionBll extends BaseBll {
         }), 'deleteBookignSub');
   }
 
-  async deleteGeneralAdmission(Id: string, modalController: ModalController): Promise<boolean> {
+  async deleteGeneralAdmission(Id: string, modal: ModalController): Promise<boolean> {
     return new Promise(async (resolve, reject) => {
       const formData = new FormData();
       formData.append('Id', Id);
@@ -79,9 +90,12 @@ export class GeneralAdmissionBll extends BaseBll {
         this.api.post(url, formData)
           .pipe(take(1))
           .subscribe((res) => {
+            if (this.isDestroyed) {
+              return;
+            }
             if (res.statusCode == 200) {
               resolve(true);
-              modalController.dismiss(true);
+              modal.dismiss(true);
             } else {
               reject();
               this.toast.presentToast('Please try again.', 4000, 'info');
@@ -100,70 +114,89 @@ export class GeneralAdmissionBll extends BaseBll {
     })
   }
 
-  getBookingRestrictions(floorId, month, organizer, date) {
+  getBookingRestrictions(floorId: string, month: number, date: any): Promise<any> {
     return new Promise(async (resolve, _reject) => {
+
+      const user: any = await this.storage.getUser();
+      const bres = this.bookingRestrictions;
+      if (bres && (!this.organizer || (user.UserId == this.organizer.UserId))) {
+        date = this.applyBookingRestrictions(bres, date);
+        resolve({ response: bres, date });
+        return;
+      }
+
+      this.loadingSubject.next(true);
       const formData = new FormData();
       formData.append('FloorId', floorId);
       formData.append('month', month.toString());
-      if (organizer) {
-        formData.append('organizer', organizer.UserId);
+      if (this.organizer) {
+        formData.append('organizer', this.organizer.UserId);
       }
-      this.loadingSubject.next(true);
       const url: string = 'user/booking-restriction';
       this.addSubscription(
-        this.api.post(url, formData)
+        this.api
+          .post(url, formData)
           .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
-          .subscribe((res: any) => {
-            if (res.building.advanceBookingDays && res.building.advanceBookingDays > 0) {
-              const advanceBookingDate = this.moment().add(res.building.advanceBookingDays - 1, 'days').toDate();
-              if (this.moment(date).isBefore(advanceBookingDate)) {
-                date = null;
-              }
+          .subscribe((response: any) => {
+            if (this.isDestroyed) {
+              return;
             }
-            if (res.building.bookingDays && res.building.bookingDays > 0) {
-              const bookingLimitDate = this.moment().add(res.building.bookingDays - 1, 'days').toDate();
-              if (this.moment(date).isAfter(bookingLimitDate)) {
-                date = null;
-              }
-            }
-            if (res.weekdaysAllowed) {
-              if (!res.weekdaysAllowed.includes(this.moment(date).format('ddd'))) {
-                date = null;
-              }
-            }
-            if (res.areaBookedDates && res.areaBookedDates.length > 0) {
-              if (res.areaBookedDates.includes(this.moment(date).format('YYYY-MM-DD'))) {
-                date = null;
-              }
-            }
-            if (res.floorCapacity && res.floorDates && res.floorDates.length > 0) {
-              if (res.floorDates.includes(this.moment(date).format('YYYY-MM-DD'))) {
-                date = null;
-              }
-            }
-            if (res.datesBlocked) {
-              if (res.datesBlocked.includes(this.moment(date).format('YYYY-MM-DD'))) {
-                date = null;
-              }
-            }
-            if (res.userWeeklyLimit) {
-              const startWeek = this.moment(date).startOf('isoWeek');
-              const endWeek = this.moment(date).endOf('isoWeek');
-              let count = 0;
-              if (res.userBookedDates) {
-                res.userBookedDates.forEach((bookedDate) => {
-                  if (this.moment(bookedDate).isSameOrAfter(startWeek) && this.moment(bookedDate).isSameOrBefore(endWeek)) {
-                    count++;
-                  }
-                })
-              }
-              if (count >= res.userWeeklyLimit) {
-                date = null;
-              }
-            }
-            resolve({ date: date, response: res });
+            date = this.applyBookingRestrictions(response, date);
+            resolve({ response, date });
           }), 'bookingRestrictionsSub');
     });
+  }
+
+  private applyBookingRestrictions(res: any, date: any): any {
+    const building = res.building;
+    if (building.advanceBookingDays > 0) {
+      const advanceBookingDate = this.moment().add(building.advanceBookingDays - 1, 'days').toDate();
+      if (this.moment(date).isBefore(advanceBookingDate)) {
+        return null;
+      }
+    }
+    if (building.bookingDays > 0) {
+      const bookingLimitDate = this.moment().add(building.bookingDays - 1, 'days').toDate();
+      if (this.moment(date).isAfter(bookingLimitDate)) {
+        return null;
+      }
+    }
+    if (res.weekdaysAllowed) {
+      if (!res.weekdaysAllowed.includes(this.moment(date).format('ddd'))) {
+        return null;
+      }
+    }
+    if (res.areaBookedDates?.length > 0) {
+      if (res.areaBookedDates.includes(this.moment(date).format('YYYY-MM-DD'))) {
+        return null;
+      }
+    }
+    if (res.floorCapacity && res.floorDates?.length > 0) {
+      if (res.floorDates.includes(this.moment(date).format('YYYY-MM-DD'))) {
+        return null;
+      }
+    }
+    if (res.datesBlocked) {
+      if (res.datesBlocked.includes(this.moment(date).format('YYYY-MM-DD'))) {
+        return null;
+      }
+    }
+    if (res.userWeeklyLimit) {
+      const startWeek = this.moment(date).startOf('isoWeek');
+      const endWeek = this.moment(date).endOf('isoWeek');
+      let count = 0;
+      if (res.userBookedDates) {
+        res.userBookedDates.forEach((bookedDate: any) => {
+          if (this.moment(bookedDate).isSameOrAfter(startWeek) && this.moment(bookedDate).isSameOrBefore(endWeek)) {
+            count++;
+          }
+        })
+      }
+      if (count >= res.userWeeklyLimit) {
+        return null;
+      }
+    }
+    return date;
   }
 
 }
