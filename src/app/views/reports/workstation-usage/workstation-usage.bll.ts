@@ -929,7 +929,7 @@ export class WorkstationUsageBll extends BaseReportBll {
             }
             this.wksByFloors = (res.items.floors || []).map((x: any) => {
               const avgWrkstnsUsedPerDay = parseInt(x.avgWrkstnsUsedPerDay);
-              const usage = (x.avgWrkstnsUsedPerDay / x.ttlWrkstns) * 100;
+              const usage = x.ttlWrkstns > 0 ? (x.avgWrkstnsUsedPerDay / x.ttlWrkstns) * 100 : 0;
               return {
                 floorId: x.FloorId,
                 floor: x.floorName,
@@ -938,13 +938,14 @@ export class WorkstationUsageBll extends BaseReportBll {
                 usage: Math.round(usage) + '%',
                 notUsed: x.ttlWrkstns - avgWrkstnsUsedPerDay,
                 singleDayPeak: x.singleDayPeak,
-                singleDayPeakInPercent: Math.round((x.singleDayPeak / x.ttlWrkstns) * 100) + '%',
-                peakDate: x.peakDate
+                singleDayPeakInPercent: x.ttlWrkstns > 0 ? Math.round((x.singleDayPeak / x.ttlWrkstns) * 100) + '%' : '0%',
+                peakDate: x.peakDate,
+                headCount: x.headCount
               }
             });
             this.wksByNeighborhoods = (res.items.neighborhoods || []).map((x: any) => {
               const avgWrkstnsUsedPerDay = parseInt(x.avgWrkstnsUsedPerDay);
-              const usage = (x.avgWrkstnsUsedPerDay / x.ttlWrkstns) * 100;
+              const usage = x.ttlWrkstns > 0 ? (x.avgWrkstnsUsedPerDay / x.ttlWrkstns) * 100 : 0;
               return {
                 neighborhoodId: x.NeighborhoodId,
                 neighborhood: x.neighborhoodName,
@@ -953,8 +954,9 @@ export class WorkstationUsageBll extends BaseReportBll {
                 usage: Math.round(usage) + '%',
                 notUsed: x.ttlWrkstns - avgWrkstnsUsedPerDay,
                 singleDayPeak: x.singleDayPeak,
-                singleDayPeakInPercent: Math.round((x.singleDayPeak / x.ttlWrkstns) * 100) + '%',
-                peakDate: x.peakDate
+                singleDayPeakInPercent: x.ttlWrkstns > 0 ? Math.round((x.singleDayPeak / x.ttlWrkstns) * 100) + '%' : '0%',
+                peakDate: x.peakDate,
+                headCount: x.headCount
               }
             });
           },

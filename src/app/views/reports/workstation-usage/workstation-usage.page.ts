@@ -41,7 +41,8 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     'avgPerDay',
     'usage',
     'notUsed',
-    'peak'
+    'peak',
+    'headcount'
   ];
 
   tooltipSection1: number = 0; // 0/1
@@ -267,7 +268,8 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         dpType == 'percent' ?
           { name: 'Single Day Peak (%)', key: 'singleDayPeakInPercent' } :
           { name: 'Single Day Peak', key: 'singleDayPeak' },
-        { name: 'Peak Date', key: 'peakDate' }
+        { name: 'Peak Date', key: 'peakDate' },
+        ...(floorsTable ? [] : [{ name: 'Headcount', key: 'headCount' }])
       ];
       
       const fileName = `Workstation-Usage-by-${table.titlecase()}`;
