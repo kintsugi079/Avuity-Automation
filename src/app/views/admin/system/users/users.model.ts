@@ -11,6 +11,7 @@ export interface UserVM {
   groupName: string;
   lastLogin: string;
   emergencyPersonnel?: string;
+  utype?: string;
 }
 
 export interface User {
@@ -36,6 +37,7 @@ export interface UserDetail extends User {
   favorites: string;
   access_token: string;
   unitOfTempInF: string;
+  utype?: string;
 }
 
 export interface UserDetailVM extends UserVM {
@@ -46,6 +48,7 @@ export interface UserDetailVM extends UserVM {
   favorites: string;
   accessToken: string;
   unitOfTempInF: string;
+  utype?: string;
 }
 
 export interface FilterParams {

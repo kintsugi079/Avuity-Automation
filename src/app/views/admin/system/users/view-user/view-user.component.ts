@@ -80,6 +80,10 @@ export class ViewUserComponent extends BaseMoment implements OnInit {
     return this.hasImageType ? this.picture : this.imageUrl;
   }
 
+  get isInternal(): boolean {
+    return (this.user as any)?.utype === 'internal';
+  }
+
   constructor(
     private dialogRef: MatDialogRef<ViewUserComponent>,
     @Inject(MAT_DIALOG_DATA) public data: DialogData,
