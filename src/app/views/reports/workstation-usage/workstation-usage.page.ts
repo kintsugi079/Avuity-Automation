@@ -96,6 +96,9 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     this.bll.selectedIndex = index;
   }
 
+  // Excel sheet names have a 31 character limit
+  private readonly MAX_SHEET_NAME_LENGTH = 31;
+
   constructor(public bll: WorkstationUsageBll, private router: Router) {
     super(bll);
   }
@@ -376,6 +379,28 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     return dailyData;
   }
 
+  private truncateSheetName(name: string): string {
+    if (name.length <= this.MAX_SHEET_NAME_LENGTH) {
+      return name;
+    }
+    
+    // Truncate to 28 characters and add "..." to indicate truncation
+    return name.substring(0, 28) + '...';
+  }
+
+  private sanitizeSheetName(name: string): string {
+    // Remove invalid characters for Excel sheet names: : \ / ? * [ ]
+    let sanitized = name.replace(/[:\\\/\?\*\[\]]/g, '-');
+    // Trim whitespace
+    sanitized = sanitized.trim();
+    // Excel does not allow sheet names to start or end with '
+    if (sanitized.startsWith("'")) sanitized = sanitized.substring(1);
+    if (sanitized.endsWith("'")) sanitized = sanitized.substring(0, sanitized.length - 1);
+    // Fallback if empty after sanitization
+    if (!sanitized) sanitized = 'Sheet';
+    return sanitized;
+  }
+
   private createWorkbookWithMultipleSheets(sheets: Array<{name: string, data: any[], columns: ExportColumn[]}>): any {
     const workbook = XLSX.utils.book_new();
     
@@ -398,7 +423,10 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         const wscols = sheet.columns.map(() => ({ wch: 20 }));
         worksheet['!cols'] = wscols;
         
-        XLSX.utils.book_append_sheet(workbook, worksheet, sheet.name);
+        // Sanitize and truncate sheet name to Excel's rules
+        const safeName = this.sanitizeSheetName(sheet.name);
+        const truncatedSheetName = this.truncateSheetName(safeName);
+        XLSX.utils.book_append_sheet(workbook, worksheet, truncatedSheetName);
       }
     });
     
