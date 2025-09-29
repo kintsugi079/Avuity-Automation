@@ -48,6 +48,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     'header-amenities',
     'header-checkin',
     'header-cancelled',
+    'header-isGuest',
     'header-actions'
   ];
 
@@ -62,6 +63,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     'Amenities',
     'CheckIn',
     'Cancelled',
+    'IsGuest',
     'Actions'
   ];
 
@@ -75,7 +77,8 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     { name: 'Area Type', key: 'AreaType' },
     { name: 'Amenities', key: 'Amenities' },
     { name: 'Check-In', key: 'checkin' },
-    { name: 'Cancelled', key: 'cancelled' }
+    { name: 'Cancelled', key: 'cancelled' },
+    { name: 'Is Guest', key: 'isGuest' }
   ];
 
   dataSource: MatTableDataSource<Booking>;
@@ -97,6 +100,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
   busy: boolean;
 
   private exportFormat: string;
+  showGuestBookingsOnly: boolean = false;
 
   get isOperationRunning(): boolean {
     return this.isLoading || this.busy;
@@ -201,14 +205,15 @@ export class UserBookingsPage extends BaseReport implements OnInit {
             return {
               StartDateTime: item.StartTs,
               EndDateTime: item.EndTs,
-              User: item.username,
+              User: item.isGuest==1 ? item.organizer : item.username,
               Building: item.buildingName,
               Floor: item.floorName,
               Area: item.areaName,
               AreaType: item.areaTypeName,
               Amenities: item.amenities,
               checkin: item.checkin,
-              cancelled: item.cancelled
+              cancelled: item.cancelled,
+              isGuest: item.isGuest === 1 || item.isGuest === true
             };
           });
           this.doExport(data);
@@ -217,7 +222,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
             return {
               StartDateTime: item.StartTs,
               EndDateTime: item.EndTs,
-              User: item.username,
+              User: item.isGuest==1 ? item.organizer : item.username,
               Building: item.buildingName,
               Floor: item.floorName,
               Area: item.areaName,
@@ -233,7 +238,8 @@ export class UserBookingsPage extends BaseReport implements OnInit {
               checkInStatus: this.checkInStatus(item),
               isCheckedIn: item.status == 0 ? false : true,
               checkin: item.checkin,
-              cancelled: item.cancelled
+              cancelled: item.cancelled,
+              isGuest: item.isGuest === 1 || item.isGuest === true
             };
           });
           this.totalCount = response?.totalCount;
@@ -259,6 +265,16 @@ export class UserBookingsPage extends BaseReport implements OnInit {
       this.bll.timeError = false;
       this.loadUserBookings(true);
     }
+  }
+
+  toggleGuestBookings(): void {
+    this.showGuestBookingsOnly = !this.showGuestBookingsOnly;
+    if (this.showGuestBookingsOnly) {
+      (this.filters as any).isGuest = 1;
+    } else {
+      delete (this.filters as any).isGuest;
+    }
+    this.loadUserBookings(true);
   }
 
   onExport(val: string): void {
