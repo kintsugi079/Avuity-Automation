@@ -491,7 +491,7 @@ export class MenuService extends Base {
             }
 
             if (res.access_roles.MONITORING.findIndex(c => c === 'occupancyStatus') == -1) {
-              let index = p[i].pages.findIndex(sub => sub.id === 'occupancy-status');
+              let index = p[i].pages.findIndex(sub => sub.id === 'sensor-performance');
               p[i].pages.splice(index, 1);
             }
 

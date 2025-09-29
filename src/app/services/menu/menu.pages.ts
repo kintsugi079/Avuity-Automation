@@ -555,9 +555,9 @@ export const appPages: PageView[] = [
         selected: false
       },
       {
-        id: 'occupancy-status',
-        title: 'Occupancy Status',
-        url: '/occupancy-status',
+        id: 'sensor-performance',
+        title: 'Sensor Performance',
+        url: '/sensor-performance',
         selected: false
       },
       {
