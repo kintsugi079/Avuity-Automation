@@ -393,6 +393,7 @@ export class MapBll extends BaseBll {
                         break;
 
                       case 'office365':
+                      case 'okta':
                         if (!o365Name) {
                           this.alert.simpleAlert('', '', 'This area is not bookable', 'ok');
                         } else if (isNaN(o365Name)) {
@@ -526,6 +527,7 @@ export class MapBll extends BaseBll {
                       break;
 
                     case 'office365':
+                    case 'okta':
                       if (!o365Name) {
                         li.color = -1;
                       } else if (isNaN(Number(o365Name))) {
@@ -626,6 +628,7 @@ export class MapBll extends BaseBll {
                       break;
 
                     case 'office365':
+                    case 'okta':
                       if (!o365Name) {
                         li.color = -1;
                       } else if (isNaN(Number(o365Name))) {

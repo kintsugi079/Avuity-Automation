@@ -163,7 +163,8 @@ export class BuildingsPage extends BasePage implements OnInit {
     const data = { building: building };
     const dialogRef = this.dialog.open(ViewBuildingComponent, {
       data,
-      width: '60rem'
+      width: '60rem',
+      maxHeight: '100vh'
     });
     dialogRef.afterClosed().subscribe((confirmed: boolean) => {
       if (confirmed) {
@@ -177,7 +178,8 @@ export class BuildingsPage extends BasePage implements OnInit {
     const data = { type: type, building: building, locationId: locationId };
     const dialogRef = this.dialog.open(CreateEditBuildingComponent, {
       data,
-      width: '60rem'
+      width: '60rem',
+      maxHeight: '100vh'
     });
     dialogRef.afterClosed().subscribe((confirmed: boolean) => {
       if (confirmed) {

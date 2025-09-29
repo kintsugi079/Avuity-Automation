@@ -362,9 +362,14 @@
           class="disabled:contrast-50 icon-button">
           <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
         </button>
-        <button matButton [disabled]="isOperationRunning" (click)="exportXlsx('floors')"
+        <button matButton [disabled]="isOperationRunning || isExportingXlsx" (click)="exportXlsx('floors')"
           class="disabled:contrast-50 icon-button">
-          <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+          <ng-container *ngIf="!isExportingXlsx; else exportLoading">
+            <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+          </ng-container>
+          <ng-template #exportLoading>
+            <ion-spinner name="crescent" type="indeterminate" class="w-5 h-5" size="small"></ion-spinner>
+          </ng-template>
         </button>
       </div>
 
@@ -437,9 +442,14 @@
           class="disabled:contrast-50 icon-button">
           <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
         </button>
-        <button matButton [disabled]="isOperationRunning" (click)="exportXlsx('neighborhoods')"
+        <button matButton [disabled]="isOperationRunning || isExportingXlsx" (click)="exportXlsx('neighborhoods')"
           class="disabled:contrast-50 icon-button">
-          <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+          <ng-container *ngIf="!isExportingXlsx; else exportLoading">
+            <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+          </ng-container>
+          <ng-template #exportLoading>
+            <ion-spinner name="crescent" type="indeterminate" class="w-5 h-5" size="small"></ion-spinner>
+          </ng-template>
         </button>
       </div>
 

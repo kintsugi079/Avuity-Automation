@@ -156,7 +156,9 @@ export class CreateEditNeighborhoodBll extends BaseBll {
     formData.append('BuildingId', data.BuildingId);
     formData.append('neighborhoodName', data.neighborhoodName);
     formData.append('maxAllowableOccupancy', data.maxAllowableOccupancy);
+    formData.append('headcount', data.headcount || 0);
     formData.append('directoryListing', data.directoryListing ? data.directoryListing : '');
+    formData.append('headcount', data.headcount || 0);
     let url: string;
     if (data.NeighborhoodId == '') {
       url = 'neighborhood/create';
