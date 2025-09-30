@@ -18,6 +18,7 @@ import {
 } from './sensor-performance.model';
 
 @Component({
+  standalone: false,
   selector: 'app-sensor-performance',
   templateUrl: './sensor-performance.page.html',
   styleUrls: ['./sensor-performance.page.scss'],
