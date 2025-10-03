@@ -227,7 +227,7 @@
         (click)="refreshProfile()">
         {{'General.refresh'|translate}}
       </button>
-      <button type="button" [disabled]="!isInternal"
+      <button *ngIf="isInternal" type="button"
         class="inline-flex items-center justify-center  border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary"
         (click)="resetPassword()">
         {{'Profile.buttons.reset-password'|translate}}
@@ -449,7 +449,7 @@
                   </div>
                 </div>
                 <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
-                  <button type="button"
+                  <button *ngIf="isInternal" type="button"
                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none"
                     (click)="resetPassword()">Reset Password</button>
                   <button type="submit" [disabled]="accountForm.pristine || accountForm.invalid"

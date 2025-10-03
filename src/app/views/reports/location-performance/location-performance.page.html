@@ -287,11 +287,13 @@
               <th>Building</th>
               <th>Avg. Areas Used</th>
               <th>Total Areas</th>
+              <th>Headcount</th>
             </tr>
             <tr *ngFor="let building of bll.buildingTableData">
               <td>{{building.buildingName}}</td>
               <td>{{building.avgAreaUsed}}</td>
               <td>{{building.totalAreaCount}}</td>
+              <td>{{building.headcount}}</td>
             </tr>
           </table>
         </div>

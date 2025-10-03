@@ -48,56 +48,62 @@
   height: 0px !important;
 }
 
-.summary-table .mat-mdc-row,
-.summary-table .mat-mdc-header-row {
-  min-height: unset;
-  padding: 0px;
-}
+.summary-table {
+  .mat-mdc-row,
+  .mat-mdc-header-row {
+    min-height: unset;
+    padding: 0px;
+  }
 
-.summary-table .mat-mdc-table-cell {
-  min-height: unset;
-  padding: 0px 10px;
-}
+  .mat-mdc-table-cell {
+    min-height: unset;
+    padding: 0px 10px;
+  }
 
-.summary-table .mat-mdc-cell {
-  font-size: 12px;
-  padding: 5px 1px;
-  width: 40px;
-  text-align: center;
-  display: inline-block;
-}
+  .mat-mdc-cell {
+    font-size: 12px;
+    padding: 5px 1px;
+    width: 40px;
+    text-align: center;
+    display: inline-block;
+  }
 
-.summary-table .mat-mdc-header-cell {
-  display: inline-block;
-  font-weight: 700;
-}
+  .mat-mdc-header-cell {
+    display: inline-block;
+    font-weight: 700;
+  }
 
-.summary-table .mat-mdc-cell:first-of-type,
-.summary-table .mat-mdc-header-cell:first-of-type {
-  padding: 5px 10px;
-  text-align: left;
-}
+  // Styles for the first cell in both data and header rows
+  .mat-mdc-cell:first-of-type,
+  .mat-mdc-header-cell:first-of-type {
+    padding: 5px 10px;
+    text-align: left;
+  }
 
-.summary-table .mat-mdc-cell:last-of-type,
-.summary-table .mat-mdc-header-cell:last-of-type {
-  padding-right: 5px;
-}
+  // Styles for the last cell in both data and header rows
+  .mat-mdc-cell:last-of-type,
+  .mat-mdc-header-cell:last-of-type {
+    padding-right: 5px;
+  }
 
-.summary-table .text-gray-800 {
-  color: #909399;
-  width: 100%;
-}
+  // Specific styles for the 'AreaCategory' column
+  .mat-column-AreaCategory {
+    word-wrap: break-word !important;
+    white-space: unset !important;
+    flex: 0 0 140px !important;
+    width: 140px !important;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+    -ms-hyphens: auto;
+    -moz-hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
 
-.summary-table .mat-column-AreaCategory {
-  word-wrap: break-word !important;
-  white-space: unset !important;
-  flex: 0 0 120px !important;
-  width: 180px !important;
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-  word-break: break-word;
-  -ms-hyphens: auto;
-  -moz-hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphens: auto;
+  // General text color utility within the table context
+  .text-gray-800 {
+    color: #909399;
+    width: 100%;
+  }
 }

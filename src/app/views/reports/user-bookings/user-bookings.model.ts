@@ -9,6 +9,7 @@ export interface BookingVM {
   Amenities: string;
   cancelled: string;
   checkin: string;
+  isGuest: boolean;
 }
 
 export interface Booking {
@@ -31,6 +32,7 @@ export interface Booking {
   isCheckedIn: boolean;
   cancelled: string;
   checkin: string;
+  isGuest: boolean;
 }
 
 export interface FilterParams {
@@ -38,6 +40,7 @@ export interface FilterParams {
   floor?: string;
   area?: string;
   user?: string;
+  isGuest?: number;
 }
 
 export class QueryParams {
