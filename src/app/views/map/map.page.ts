@@ -10,7 +10,7 @@ import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
 import { SystemService } from '../../services/system/system.service';
 import { EmergencyPersonnel, emergencyPersonnels } from '../admin/system/users/users.model';
-import { GeneralAdmissionPage } from '../modals/general-admission/general-admission.page';
+import { GeneralAdmissionPage } from './general-admission/general-admission.page';
 import { MapDetailsComponent } from './map-details/map-details.component';
 import { MapFiltersPage } from './map-filters/map-filters.page';
 import { MapBll } from './map.bll';

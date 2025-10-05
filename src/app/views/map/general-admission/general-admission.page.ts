@@ -4,7 +4,7 @@ import { ModalController, PopoverController } from '@ionic/angular';
 import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
-import { DatePickerPage } from '../date-picker/date-picker.page';
+import { DatePickerPage } from '../../modals/date-picker/date-picker.page';
 import { GeneralAdmissionBll } from './general-admission.bll';
 
 @Component({
