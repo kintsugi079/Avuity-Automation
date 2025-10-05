@@ -30,15 +30,14 @@ ion-icon {
   right: 16px;
 }
 
+.mat-mdc-menu-item:not(:last-child) {
+  border-bottom: 1px solid #e0e0e0 !important;
+}
+
 .mat-mdc-menu-item {
   padding-right: 0;
 }
 
 .small-icon {
   color: var(--primary);
-}
-
-::ng-deep div.ol-zoom {
-  margin-left: 10px;
-  display: table;
 }

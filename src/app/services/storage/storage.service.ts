@@ -90,7 +90,7 @@ export class StorageService {
     return this.storage.get('user');
   }
 
-  async setAccessRole(accessRoles) {
+  async setAccessRole(accessRoles: any) {
     return await this.storage.set('accessRole', accessRoles).then(_res => {
       return true;
     }).catch((_) => {

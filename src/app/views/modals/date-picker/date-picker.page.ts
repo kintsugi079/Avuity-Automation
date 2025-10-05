@@ -2,8 +2,8 @@ import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
 import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { PopoverController } from '@ionic/angular';
 import { first } from 'rxjs';
-import { Organizer } from 'src/app/commons/organizer';
 import { BasePage } from '../../../commons/base.page';
+import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
 import { DatePickerBll } from './date-picker.bll';
 

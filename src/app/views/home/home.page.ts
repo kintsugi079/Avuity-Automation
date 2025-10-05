@@ -10,7 +10,6 @@ import { BasePage } from '../../commons/base.page';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
-import { ToastService } from '../../services/toast/toast.service';
 import { MapBll } from '../map/map.bll';
 import { AlertPage } from '../modals/alert/alert.page';
 import { BookingInfoPageModule } from '../modals/booking-info/booking-info.module';
@@ -91,7 +90,6 @@ export class HomePage extends BasePage implements OnInit {
     private modalController: ModalController,
     private device: DeviceService,
     private alert: AlertService,
-    private toast: ToastService,
     private qr: BarcodeScanner,
     private nav: NavController,
     private mapBll: MapBll,
@@ -156,24 +154,24 @@ export class HomePage extends BasePage implements OnInit {
         const o365Name = a.o365_name;
         if (!o365Name) {
           this.areaId = null;
-          this.toast.presentToast('Errors.area-not-allowed');
+          this.bll.toast.presentToast('Errors.area-not-allowed');
         } else {
           this.bll.storage.getUser().then((user: any) => {
             switch (user.utype) {
               case 'internal':
                 if (!o365Name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable');
+                  this.bll.toast.presentToast('Errors.area-not-bookable');
                 } else if (isNaN(o365Name)) {
                   if (o365Name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-google');
+                    this.bll.toast.presentToast('Errors.login-via-google');
                   } else if (!o365Name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-office365');
+                    this.bll.toast.presentToast('Errors.login-via-office365');
                   } else {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.area-not-bookable');
+                    this.bll.toast.presentToast('Errors.area-not-bookable');
                   }
                 } else {
                   this.bookingInfoScanSpace(this.areaId);
@@ -183,11 +181,11 @@ export class HomePage extends BasePage implements OnInit {
               case 'office365':
                 if (!o365Name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable');
+                  this.bll.toast.presentToast('Errors.area-not-bookable');
                 } else if (isNaN(o365Name)) {
                   if (o365Name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-google');
+                    this.bll.toast.presentToast('Errors.login-via-google');
                   } else if (!o365Name.includes('google.com')) {
                     this.bookingInfoScanSpace(this.areaId);
                   }
@@ -199,13 +197,13 @@ export class HomePage extends BasePage implements OnInit {
               case 'google':
                 if (!o365Name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable');
+                  this.bll.toast.presentToast('Errors.area-not-bookable');
                 } else if (isNaN(o365Name)) {
                   if (o365Name.includes('google.com')) {
                     this.bookingInfoScanSpace(this.areaId);
                   } else if (!o365Name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-office365');
+                    this.bll.toast.presentToast('Errors.login-via-office365');
                   }
                 } else {
                   this.bookingInfoScanSpace(this.areaId);
@@ -246,17 +244,17 @@ export class HomePage extends BasePage implements OnInit {
             this.checkIfValidAreaID();
           } else {
             this.areaId = null;
-            this.toast.presentToast('Scan-QR.messages.QR-validation-check');
+            this.bll.toast.presentToast('Scan-QR.messages.QR-validation-check');
             // this.scan();
           }
         else {
           this.areaId = null;
-          this.toast.presentToast('Scan-QR.messages.QR-code-check');
+          this.bll.toast.presentToast('Scan-QR.messages.QR-code-check');
           // this.scan();
         }
     }).catch(() => {
       this.areaId = null;
-      this.toast.presentToast('Scan-QR.messages.initiating-QR-error');
+      this.bll.toast.presentToast('Scan-QR.messages.initiating-QR-error');
     });
   }
 
@@ -359,7 +357,7 @@ export class HomePage extends BasePage implements OnInit {
             this.floor = res.floor;
             const floorId = this.floor.floorId;
             const month = this.moment(this.start).month() + 1;
-            this.mapBll.getBookingRestrictions(floorId, null, month, this.start).then((date: any) => {
+            this.mapBll.getBookingRestrictions(floorId, month, this.start).then((date: any) => {
               if (this.isDestroyed) {
                 return;
               }
