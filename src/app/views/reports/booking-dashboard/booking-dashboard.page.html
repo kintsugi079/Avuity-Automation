@@ -100,17 +100,17 @@
             class="flex w-full h-96"
             [center]="{lat: bll.centerLat, lng: bll.centerLong}"
             [zoom]="bll.zoom"
-            [options]="mapOptions">
-            <map-marker-clusterer
+            [options]="mapOptions"
+            [mapId]="googleMapId || null">
+              <map-marker-clusterer
               imagePath="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m"
               imageExtension="png">
-              <map-marker
+              <map-advanced-marker
                 *ngFor="let building of bll.mapBuildings"
                 [position]="{lat: +building.latlng.split(',')[0], lng: +building.latlng.split(',')[1]}"
-                [icon]="building.icon"
-                (mapClick)="bll.clickBuilding($event)"
-                [label]="building.label">
-              </map-marker>
+                [content]="building.content"
+                (mapClick)="bll.clickBuilding(building)">
+              </map-advanced-marker>
             </map-marker-clusterer>
           </google-map>
         </div>

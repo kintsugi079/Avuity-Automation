@@ -95,6 +95,7 @@ body {
 	--placeholder-opacity: 1;
 
 	--mat-sys-surface: #ffffff;
+	--mat-sidenav-container-background-color: #ffffff;
 	--mat-sys-primary: var(--primary);
 
 	--mat-dialog-container-shape: 5px;
@@ -125,6 +126,7 @@ body {
 	--mat-chip-label-text-weight: 500;
 	--mat-chip-label-text-color: #ffffff;
 	--mat-chip-with-trailing-icon-trailing-icon-color: #ffffff;
+	--mat-chip-focus-state-layer-color: var(--primary);
 
 	--mat-icon-button-touch-target-display: none;
 	--mat-button-outlined-container-shape: 5px;

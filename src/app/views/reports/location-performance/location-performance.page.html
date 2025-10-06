@@ -61,14 +61,14 @@
             [center]="{lat: bll.centerLat, lng: bll.centerLong}"
             [zoom]="bll.zoom"
             [options]="{styles: styles}"
+            [mapId]="googleMapId || null"
             (mapReady)="mapReady($event)"
             (idle)="showVisibleMarkers()">
-            <map-marker *ngFor="let location of bll.mapLocations"
+            <map-advanced-marker *ngFor="let location of bll.mapLocations"
               [position]="{lat: +location.buildingLatLng.split(',')[0], lng: +location.buildingLatLng.split(',')[1]}"
-              [icon]="location.icon"
-              (mapClick)="clickLocation(location.locationId)"
-              [label]="location.label">
-            </map-marker>
+              [content]="location.content"
+              (mapClick)="clickLocation(location.locationId)">
+            </map-advanced-marker>
           </google-map>
 
           <ion-text>Peak People / Capacity</ion-text>

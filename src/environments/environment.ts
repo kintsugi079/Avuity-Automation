@@ -7,6 +7,8 @@ export const environment = {
   baseURL: 'https://organization.avuity.com',
   apiURL: 'https://organization.avuity.com/VuSpace/api2/',
   adminApiURL: 'https://organization.avuity.com/VuSpace/admin/api/',
+  // Google Maps Vector Map ID to enable Advanced Markers
+  googleMapsMapId: 'googleMapId',
   ios_redirect : 'msauth.com.avuity.vuo365://auth',
   android_redirect : "msauth://com.avuity.vuo365mobile/%2Bp5zXldURvNepdthQPAov5tohL0%3D",
   remoteConfigKey: 'AvuityVersion',

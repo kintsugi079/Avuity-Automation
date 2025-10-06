@@ -6,6 +6,7 @@ import { RangeParamValue, SystemService } from '../../../services/system/system.
 import { copy } from '../../../utils/copy';
 import { BaseReportBll } from '../base.report.bll';
 import { AreaCount, BuildingTableRow, LocationDetail, Neighborhood, SensorAssets } from './location-performance.model';
+import { MapService } from '../../../services/map/map.service';
 
 @Injectable()
 export class LocationPerformanceBll extends BaseReportBll {
@@ -229,7 +230,8 @@ export class LocationPerformanceBll extends BaseReportBll {
   constructor(
     injector: Injector,
     private system: SystemService,
-    private assetsService: AssetsService
+    private assetsService: AssetsService,
+    private mapService: MapService
   ) {
     super(injector);
   }
@@ -282,6 +284,12 @@ export class LocationPerformanceBll extends BaseReportBll {
 
       }
       location.label = label;
+      // Advanced marker content for MapAdvancedMarker
+      location.content = this.mapService.createAdvancedContent(
+        location.locationName,
+        location.icon.url,
+        { color: 'white', fontWeight: '400', fontFamily: 'sans-serif', fontSize: '11px' }
+      );
 
       this.allFloorIds.push(location.floorId)
 
@@ -913,5 +921,7 @@ export class LocationPerformanceBll extends BaseReportBll {
   getColor(value: any): string | undefined {
     return this.system.getPerformanceColor(value);
   }
+
+  
 
 }

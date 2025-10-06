@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { ChartService } from '../../../services/chart/chart.service';
@@ -51,6 +52,7 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
   areaCategorySelected = '0'
   areaTypesSelected = '0'
   mapOptions: google.maps.MapOptions;
+  googleMapId: string = environment.googleMapsMapId;
 
   constructor(
     private device: DeviceService,
@@ -68,25 +70,25 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    this.mapOptions = {
-      styles: [
-        {
-          featureType: "poi",
-          elementType: "labels",
-          stylers: [{ visibility: "off" }]
-        },
-        {
-          featureType: "transit",
-          elementType: "labels.icon",
-          stylers: [{ visibility: "off" }],
-        },
-        {
-          featureType: "landscape",
-          elementType: "labels",
-          stylers: [{ visibility: "off" }]
-        }
-      ]
-    };
+    const hasMapId = !!this.googleMapId;
+    const styles: google.maps.MapTypeStyle[] = [
+      {
+        featureType: "poi",
+        elementType: "labels",
+        stylers: [{ visibility: "off" }]
+      },
+      {
+        featureType: "transit",
+        elementType: "labels.icon",
+        stylers: [{ visibility: "off" }],
+      },
+      {
+        featureType: "landscape",
+        elementType: "labels",
+        stylers: [{ visibility: "off" }]
+      }
+    ];
+    this.mapOptions = hasMapId ? {} : { styles };
     if (new Date().getDate() < 8) {
       this.filter = 'last-7-days'
       this.start = this.moment().subtract(7, 'days').toDate();

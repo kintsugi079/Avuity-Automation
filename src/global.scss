@@ -521,7 +521,17 @@ mat-icon.mat-warn {
   --mat-button-filled-container-color: var(--error);
 }
 
-.mat-mdc-chip.mat-standard-chip.mat-mdc-chip-selected.mat-primary {
+.mat-mdc-chip.mat-mdc-standard-chip{
+ border-radius: 15px;
+ border-color: var(--primary);
+ border: 1px solid var(--primary);
+}
+
+.mat-mdc-chip.mat-mdc-chip-focus-overlay{
+ background-color: var(--primary) !important;
+}
+
+.mat-mdc-chip.mat-mdc-standard-chip.mat-mdc-chip-selected.mat-primary {
   background-color: var(--primary) !important;
   color: white !important;
 }

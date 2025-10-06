@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import $ from 'jquery';
@@ -38,6 +39,7 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
   styles: any[];
   locationForm: FormGroup;
   visibleLocations: any = [];
+  googleMapId: string = environment.googleMapsMapId;
 
   get legends(): RangeParamValue[] {
     return this.bll.colorLegends;
