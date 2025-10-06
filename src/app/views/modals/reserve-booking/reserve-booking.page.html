@@ -1,9 +1,11 @@
 <ion-header>
   <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
-    <label *ngIf="!editAreaId" class="text-gray-700 font-semibold pt-1">{{ 'Reserve-popup.header.new-booking' |
-      translate}}</label>
-    <label *ngIf="editAreaId" class="text-gray-700 font-semibold pt-1">{{ 'Reserve-popup.header.edit-booking' |
-      translate}}</label>
+    <label *ngIf="!editAreaId" class="text-gray-700 font-semibold pt-1">
+      {{'Reserve-popup.header.new-booking' | translate}}
+    </label>
+    <label *ngIf="editAreaId" class="text-gray-700 font-semibold pt-1">
+      {{'Reserve-popup.header.edit-booking' | translate}}
+    </label>
     <button (click)="closeModal()">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
         stroke="currentColor" stroke-width="2">
@@ -15,23 +17,24 @@
 
 <ion-content>
 
-  <ion-progress-bar *ngIf="(isLoading$ | async)" type="indeterminate"></ion-progress-bar>
-  <div *ngIf="!(isLoading$ | async)" class="mt-1">
+  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+  <div *ngIf="!isLoading" class="mt-1">
     <div class="grid grid-cols-4 justify-items-start bg-primary-background-light px-4 py-1">
       <div class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/location-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-all">{{ 'General.location' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-all">{{'General.location' | translate}}</ion-label>
       </div>
       <div class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/business-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-all">{{ 'General.building' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-all">{{'General.building' | translate}}</ion-label>
       </div>
       <div class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/layers-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-all">{{ 'General.floor' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-all">{{'General.floor' | translate}}</ion-label>
       </div>
       <div class="flex items-center gap-1">
         <div class="bg-primary rounded-full p-2">
@@ -41,68 +44,71 @@
               fill="white" />
           </svg>
         </div>
-
-        <!-- <ion-icon name="desktop-outline" class="text-white bg-primary rounded-full border-primary border-2 p-1"
-          size="small"></ion-icon> -->
-        <ion-label class="text-black text-xs break-all">{{ 'General.area' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-all">{{'General.area' | translate}}</ion-label>
       </div>
     </div>
-    <div class="grid grid-cols-4 justify-items-start bg-white px-5 py-2 mt-1 gap-1">
-      <ion-label class="text-black text-xs">{{(areaDetails$ | async).locationName}}</ion-label>
-      <ion-label class="text-black text-xs">{{(areaDetails$ | async).buildingName}}</ion-label>
-      <ion-label class="text-black text-xs">{{(areaDetails$ | async).floorName}}</ion-label>
-      <ion-label class="text-black text-xs">{{(areaDetails$ | async).areaName}}</ion-label>
+    <div *ngIf="areaDetails" class="grid grid-cols-4 justify-items-start bg-white px-5 py-2 mt-1 gap-1">
+      <ion-label class="text-black text-xs">{{areaDetails.locationName}}</ion-label>
+      <ion-label class="text-black text-xs">{{areaDetails.buildingName}}</ion-label>
+      <ion-label class="text-black text-xs">{{areaDetails.floorName}}</ion-label>
+      <ion-label class="text-black text-xs">{{areaDetails.areaName}}</ion-label>
     </div>
     <div class="grid grid-cols-4 justify-items-start bg-primary-background-light px-4 py-1">
       <div class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/cube-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-keep">{{ 'General.areatype' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-keep">{{'General.areatype' | translate}}</ion-label>
       </div>
       <div class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/people-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-keep">{{ 'General.capacity' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-keep">{{'General.capacity' | translate}}</ion-label>
       </div>
-      <div *ngIf="(areaDetails$ | async).amenities?.length>0" class="flex items-center gap-1">
+      <div *ngIf="areaDetails?.amenities?.length > 0" class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/desktop-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-keep">{{ 'General.amenities' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-keep">{{'General.amenities' | translate}}</ion-label>
       </div>
     </div>
-    <div class="grid grid-cols-4 justify-items-start bg-white px-5 py-2 mt-1 gap-1">
-      <ion-label class="text-black text-xs">{{(areaDetails$ | async).areaTypeName}}</ion-label>
-      <ion-label class="text-black text-xs">{{(areaDetails$ | async).capacity}}</ion-label>
-      <ng-container *ngIf="(areaDetails$ | async).amenities?.length>0">
+    <div *ngIf="areaDetails" class="grid grid-cols-4 justify-items-start bg-white px-5 py-2 mt-1 gap-1">
+      <ion-label class="text-black text-xs">{{areaDetails.areaTypeName}}</ion-label>
+      <ion-label class="text-black text-xs">{{areaDetails.capacity}}</ion-label>
+      <ng-container *ngIf="areaDetails.amenities?.length > 0">
         <ion-label class=" {{isMobileDevice ? 'w-48' : 'w-64'}} text-black text-xs ">
-          <span *ngFor="let amenity of (areaDetails$ | async).amenities; let i = index">
-            {{amenity.Name}}<span *ngIf="i !== (areaDetails$ | async).amenities?.length-1">, </span>
+          <span *ngFor="let amenity of areaDetails.amenities; let i = index">
+            {{amenity.Name}}<span *ngIf="i !== areaDetails.amenities?.length-1">, </span>
           </span>
         </ion-label>
       </ng-container>
     </div>
-    <div *ngIf="organizer" class="p-2">
-      <span class="pl-2 text-gray-700 text-sm font-semibold"> {{ 'General.organizer' | translate}}: </span>
-      <ion-label class="pl-1 text-primary text-sm">{{organizer.username}}</ion-label>
+
+    <div *ngIf="organizer || guest" class="p-2">
+      <span class="pl-2 text-gray-700 text-sm font-semibold">
+        {{(guest ? 'General.organizer-guest' : 'General.organizer') | translate}}:
+      </span>
+      <ion-label class="pl-1 text-primary text-sm">
+        {{guest ? guest.email : organizer.username}}
+      </ion-label>
     </div>
 
-    <ion-label *ngIf="editAreaId" class="text-black text-sm font-semibold ml-4 pb-2">{{
-      'Reserve-popup.header.previous-booking' | translate}}</ion-label>
+    <ion-label *ngIf="editAreaId" class="text-black text-sm font-semibold ml-4 pb-2">
+      {{'Reserve-popup.header.previous-booking' | translate}}
+    </ion-label>
     <div *ngIf="editAreaId" class="grid grid-cols-4 justify-items-start bg-primary-background-light px-4 py-1">
       <div class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/location-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-all">{{ 'General.location' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-all">{{'General.location' | translate}}</ion-label>
       </div>
       <div class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/business-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-all">{{ 'General.building' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-all">{{'General.building' | translate}}</ion-label>
       </div>
       <div class="flex items-center gap-1">
         <ion-icon src="./../../../../assets/icon/svg/layers-outline.svg"
           class="text-white bg-primary rounded-full border-primary border-2 p-1" size="small"></ion-icon>
-        <ion-label class="text-black text-xs break-all">{{ 'General.floor' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-all">{{'General.floor' | translate}}</ion-label>
       </div>
       <div class="flex items-center gap-1">
         <div class="bg-primary rounded-full p-2">
@@ -115,19 +121,20 @@
 
         <!-- <ion-icon name="desktop-outline" class="text-white bg-primary rounded-full border-primary border-2 p-1"
           size="small"></ion-icon> -->
-        <ion-label class="text-black text-xs break-all">{{ 'General.area' | translate}}</ion-label>
+        <ion-label class="text-black text-xs break-all">{{'General.area' | translate}}</ion-label>
       </div>
     </div>
-    <div *ngIf="(editAreaDetails$ | async) && editAreaId"
+    <div *ngIf="editAreaDetails && editAreaId"
       class="grid grid-cols-4 justify-items-start bg-white px-5 py-2 mt-1 gap-1">
-      <ion-label class="text-black text-xs  py-2 w-full">{{(editAreaDetails$ | async).locationName}}</ion-label>
-      <ion-label class="text-black text-xs  py-2 w-full">{{(editAreaDetails$ | async).buildingName}}</ion-label>
-      <ion-label class="text-black text-xs  py-2 w-full">{{(editAreaDetails$ | async).floorName}}</ion-label>
-      <ion-label class="text-black text-xs  py-2 w-full">{{(editAreaDetails$ | async).areaName}}</ion-label>
+      <ion-label class="text-black text-xs  py-2 w-full">{{editAreaDetails.locationName}}</ion-label>
+      <ion-label class="text-black text-xs  py-2 w-full">{{editAreaDetails.buildingName}}</ion-label>
+      <ion-label class="text-black text-xs  py-2 w-full">{{editAreaDetails.floorName}}</ion-label>
+      <ion-label class="text-black text-xs  py-2 w-full">{{editAreaDetails.areaName}}</ion-label>
     </div>
     <div class=" flex flex-row items-center mt-4 px-4 space-x-2">
-      <ion-label class="text-black text-sm font-semibold">{{ 'Reserve-popup.calendar.booking-dates' |
-        translate}}</ion-label>
+      <ion-label class="text-black text-sm font-semibold">
+        {{'Reserve-popup.calendar.booking-dates' | translate}}
+      </ion-label>
 
       <!--Code Block for white tooltip starts-->
       <div class="relative md:mt-0" (mouseover)="tooltip_Date = 1" (mouseout)="tooltip_Date = 0">
@@ -140,14 +147,14 @@
         </div>
         <div *ngIf="tooltip_Date == 1" role="tooltip"
           class="z-10 -mt-8 w-36 absolute transition duration-150 ease-in-out left-0 ml-8 shadow-lg bg-white p-2 rounded">
-          <p class="text-sm font-bold text-gray-800 pb-1">{{ 'Reserve-popup.calendar.info' | translate}}</p>
+          <p class="text-sm font-bold text-gray-800 pb-1">{{'Reserve-popup.calendar.info' | translate}}</p>
         </div>
       </div>
       <!--Code Block for white tooltip ends-->
     </div>
     <div>
-      <ion-progress-bar *ngIf="(isCalendarLoading$ | async)" type="indeterminate"></ion-progress-bar>
-      <div [hidden]="isCalendarLoading$ | async" class="border-2 rounded-sm border-gray-50">
+      <ion-progress-bar *ngIf="isCalendarLoading" type="indeterminate"></ion-progress-bar>
+      <div [hidden]="isCalendarLoading" class="border-2 rounded-sm border-gray-50">
         <mat-calendar [style.height.px]="300" class="custom-calendar" [dateClass]="dateClass"
           [dateFilter]="bll.filterDates" (selectedChange)="onDateSelected($event)">
         </mat-calendar>
@@ -155,8 +162,9 @@
     </div>
     <div class="mt-2">
       <div class=" flex flex-row items-center mt-4 px-4 space-x-2">
-        <ion-label class="text-black text-sm font-semibold">{{ 'Reserve-popup.time.booking-time' |
-          translate}}</ion-label>
+        <ion-label class="text-black text-sm font-semibold">
+          {{'Reserve-popup.time.booking-time' | translate}}
+        </ion-label>
         <!--Code Block for white tooltip starts-->
         <div class="relative md:mt-0" (mouseover)="tooltip_Time = 1" (mouseout)="tooltip_Time = 0">
           <div class="mr-2 cursor-pointer">
@@ -168,7 +176,7 @@
           </div>
           <div *ngIf="tooltip_Time == 1" role="tooltip"
             class="z-10 -mt-8 w-64 absolute transition duration-150 ease-in-out left-0 ml-8 shadow-lg bg-white p-2 rounded">
-            <p class="text-sm font-bold text-gray-800 pb-1">{{ 'Reserve-popup.time.info' | translate}}</p>
+            <p class="text-sm font-bold text-gray-800 pb-1">{{'Reserve-popup.time.info' | translate}}</p>
           </div>
         </div>
         <!--Code Block for white tooltip ends-->
@@ -176,14 +184,13 @@
       <div class="flex flex-col">
         <div class="grid grid-cols-2  justify-items-center">
           <ion-item id="click-trigger-start" lines="none">
-            <mat-spinner color="primary" class="custom-spinner" *ngIf="(isResLoading == true)" diameter="20">
+            <mat-spinner color="primary" class="custom-spinner" *ngIf="isRestrictionsLoading" diameter="20">
             </mat-spinner>
             <div class="custom-form-field-reserve items-center">
-
-              <mat-label>{{ 'General.start-time' | translate}}</mat-label>
+              <mat-label>{{'General.start-time' | translate}}</mat-label>
               <div class="flex justify-between items-center w-full h-full">
                 <mat-select class="mat-selects" [(ngModel)]="startTime" (selectionChange)="timeChange()"
-                  [disabled]="isResLoading || sDates?.length < 1 || disableBooking">
+                  [disabled]="isRestrictionsLoading || sDates?.length < 1 || disableBooking">
                   <ng-container *ngFor="let time of timeValuesStart">
                     <mat-option [value]="time.timeValue" [disabled]="time.disabled">
                       {{time.timeValue}}
@@ -201,13 +208,13 @@
             </div>
           </ion-item>
           <ion-item id="click-trigger-end" lines="none">
-            <mat-spinner color="primary" class="custom-spinner" *ngIf="(isResLoading == true)" diameter="20">
+            <mat-spinner color="primary" class="custom-spinner" *ngIf="isRestrictionsLoading" diameter="20">
             </mat-spinner>
             <div class="custom-form-field-reserve items-center">
-              <mat-label>{{ 'General.end-time' | translate}}</mat-label>
+              <mat-label>{{'General.end-time' | translate}}</mat-label>
               <div class="flex justify-between items-center w-full h-full">
                 <mat-select class="mat-selects" [(ngModel)]="endTime" (selectionChange)="timeChange()"
-                  [disabled]="isResLoading == true || sDates?.length < 1 || disableBooking">
+                  [disabled]="isRestrictionsLoading || sDates?.length < 1 || disableBooking">
                   <ng-container *ngFor="let time of timeValuesEnd">
                     <mat-option [value]="time.timeValue" [disabled]="time.disabled || time.timeValue==startTime">
                       {{time.timeValue}}
@@ -228,65 +235,65 @@
           <div class="text-xs flex items-center align-center gap-x-2 pt-2">
             <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg" color="danger"
               size="small"></ion-icon>
-            <span>{{ 'Reserve-popup.time.errors.time-error' | translate}}</span>
+            <span>{{'Reserve-popup.time.errors.time-error' | translate}}</span>
           </div>
         </ion-text>
         <ion-text color="danger" *ngIf="timeSlotError">
           <div class="text-xs flex items-center align-center gap-x-2 pt-2">
             <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg" color="danger"
               size="small"></ion-icon>
-            <span>{{ 'Reserve-popup.time.errors.timeslot-error' | translate}}</span>
+            <span>{{'Reserve-popup.time.errors.timeslot-error' | translate}}</span>
           </div>
         </ion-text>
       </div>
-      <div *ngIf="!(isLoading$ | async)" class="flex justify-around items-center px-2 py-2 mt-1">
+      <div *ngIf="!isLoading" class="flex justify-around items-center px-2 py-2 mt-1">
         <div class="{{isMobileDevice ? 'bg-green-500 h-3 w-6 rounded-md' : 'bg-green-500 h-3 w-14 rounded-md'}}">
         </div>
         <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-sm text-gray-400'}}">
-          {{ 'Date-picker.user-booked' | translate}}
+          {{'Date-picker.user-booked' | translate}}
         </span>
         <div class="{{isMobileDevice ? 'ml-1 bg-red-500 h-3 w-6 rounded-md' : 'ml-1 bg-red-500 h-3 w-14 rounded-md'}}">
         </div>
         <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-sm text-gray-400'}}">
-          {{ 'Date-picker.no-availability' | translate}}
+          {{'Date-picker.no-availability' | translate}}
         </span>
         <div
           class="{{isMobileDevice ? 'ml-1 bg-gray-500 h-3 w-6 rounded-md' : 'ml-1 bg-gray-500 h-3 w-14 rounded-md'}}">
         </div>
         <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-sm text-gray-400'}}">
-          {{ 'Date-picker.blocked-by-admin' | translate}}
+          {{'Date-picker.blocked-by-admin' | translate}}
         </span>
       </div>
       <div class="flex">
         <div *ngIf="bll.bookingLimitDateCount">
-          <ion-chip class="bg-primary-background-light">{{ 'Date-picker.floor-bookable-days' | translate}}:
-            {{bll.bookingLimitDateCount}}</ion-chip>
+          <ion-chip class="bg-primary-background-light">
+            {{'Date-picker.floor-bookable-days' | translate}}:{{bll.bookingLimitDateCount}}
+          </ion-chip>
         </div>
         <div *ngIf="bll.advanceBookingDateCount">
-          <ion-chip class="bg-primary-background-light">{{ 'Date-picker.min-advance-days' | translate}}:
-            {{bll.advanceBookingDateCount}}</ion-chip>
+          <ion-chip class="bg-primary-background-light">
+            {{'Date-picker.min-advance-days' | translate}}:{{bll.advanceBookingDateCount}}
+          </ion-chip>
         </div>
         <div *ngIf="bll.weeklyLimit">
-          <ion-chip class="bg-primary-background-light">{{ 'Date-picker.weekly-limit' | translate}}:
-            {{bll.weeklyLimit}}</ion-chip>
+          <ion-chip class="bg-primary-background-light">
+            {{'Date-picker.weekly-limit' | translate}}:{{bll.weeklyLimit}}
+          </ion-chip>
         </div>
       </div>
-
-
-
     </div>
   </div>
 </ion-content>
 
 <ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
   <button *ngIf="!editAreaId" class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50"
-    [disabled]="(isLoading$ | async) || timeError || timeSlotError || sDates?.length < 1 || !startTime || !endTime || isResLoading || disableBooking || bll.calendarError"
+    [disabled]="isLoading || timeError || timeSlotError || sDates?.length < 1 || !startTime || !endTime || isRestrictionsLoading || disableBooking || bll.calendarError"
     (click)="reserveSlot()" expand='block'>
-    {{ 'Reserve-popup.button.confirm-booking'| translate}}
+    {{'Reserve-popup.button.confirm-booking' | translate}}
   </button>
   <button *ngIf="editAreaId" class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50"
-    [disabled]="(isLoading$ | async) || timeError || timeSlotError || sDates?.length < 1 || !startTime || !endTime || isResLoading || disableBooking || bll.calendarError"
+    [disabled]="isLoading || timeError || timeSlotError || sDates?.length < 1 || !startTime || !endTime || isRestrictionsLoading || disableBooking || bll.calendarError"
     (click)="reserveSlot()" expand='block'>
-    {{ 'Reserve-popup.button.update-booking'| translate}}
+    {{'Reserve-popup.button.update-booking' | translate}}
   </button>
 </ion-footer>

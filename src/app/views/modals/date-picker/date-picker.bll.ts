@@ -79,7 +79,7 @@ export class DatePickerBll extends BaseBll {
     const user: any = await this.storage.getUser();
     const bres = this.bookingRestrictions;
 
-    if (bres && (!this.organizer || (user.UserId == this.organizer?.UserId))) {
+    if (bres && (!this.organizer || (user.UserId == this.organizer.UserId))) {
       this.applyBookingRestrictions(bres, date, type);
       this.generateAndManageDatesConfig(bres, month, date, type, isPreSelected);
       this.datesSubject.next(bres);

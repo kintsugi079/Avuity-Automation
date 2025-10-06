@@ -29,7 +29,7 @@
             {{'General.guest-email' | translate}}<ion-text color="danger"> *</ion-text>
           </ion-label>
           <input type="text" id="focusField" formControlName="guestEmail" autocomplete="off"
-            class="block w-full !p-0 !border-0" (blur)="onFocusOutEmail()">
+            class="block w-full !p-0 !border-0 !h-7" (blur)="onFocusOutEmail()">
           <ng-container *ngVar="form.controls.guestEmail as c">
             <mat-hint class="py-1" *ngIf="c.pristine && c.errors?.required">
               <span class="field-hint">
