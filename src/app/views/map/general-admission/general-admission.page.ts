@@ -36,7 +36,7 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
     this.bll.organizer = value;
   }
 
-  get org(): Organizer {
+  get organizer(): Organizer {
     return this.bll.organizer;
   }
 
@@ -63,8 +63,8 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
   ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.selectedDate = this.moment(this.selectedDate).format('YYYY-MM-DD');
-    if (this.org) {
-      this.form.get('organizer').setValue(this.org.username);
+    if (this.organizer) {
+      this.form.get('organizer').setValue(this.organizer.username);
     }
     this.bll.storage.getBuildingFloor().then((res: any) => {
       this.form.get('location').setValue(res.location.locationName);
@@ -119,7 +119,7 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
         bookingRestrictions: this.bll.bookingRestrictions,
         selectedType: 'multi',
         timeZone: this.timeZone,
-        organizer: this.org
+        organizer: this.organizer
       }
     });
 

@@ -95,7 +95,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
 
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
-    this.onMonthChanged(this.month);
+    // this.onMonthChanged(this.month);
 
     this.addSubscription(this.bll.selectedDate$.subscribe((date: any) => {
       if (this.isMultiSelect && !this.initialValue && this.selectedDates && this.selectedDates.length != date.length) {
@@ -106,7 +106,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
       }
     }));
 
-    this.addSubscription(this.bll.daysConfig$.subscribe((date: any) => {
+    this.addSubscription(this.bll.daysConfig$.subscribe((_date: any) => {
       if (this.calendar) {
         this.calendar.updateTodaysDate();
       }
@@ -150,18 +150,19 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-  async onMonthChanged(event: any): Promise<void> {
-    if (event?.newMonth?.months && this.floorId) {
-      this.selectedMonth = event.newMonth.months;
+  private onMonthChanged(event: any): void {
+    const month = event?.newMonth?.months;
+    if (month) {
+      this.selectedMonth = month;
       this.bll.getDatesAvailability(this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
     }
   }
 
-  async onChange(event: any): Promise<void> {
+  onChange(event: any): void {
     this.addSubscription(this.bll.dates$.pipe(first()).subscribe((dates: any) => {
       this.dateSelection = event;
       this.bll.generateAndManageDatesConfig(dates, this.selectedMonth, event, this.selectedType);
-    }));
+    }), 'datesSub');
   }
 
   closePopover(isClose?: boolean): void {
