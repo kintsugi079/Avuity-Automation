@@ -190,11 +190,10 @@ export class HomeBll extends BaseBll {
         }), 'areaDetailsSub');
   }
 
-  async getUserName() {
-    await this.storage.getUser().then(async (res) => {
+  async getUserName(): Promise<void> {
+    await this.storage.getUser().then((res: any) => {
       if (res) {
-        const name = res.firstName;
-        this.userName.next(name);
+        this.userName.next(res.firstName);
       }
     })
   }

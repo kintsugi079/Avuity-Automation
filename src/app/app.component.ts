@@ -92,6 +92,14 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
   async ngOnInit(): Promise<void> {
 
+    // Need this subscription as soon as app initialized
+    this.addSubscription(this.storage.user$.subscribe((user: any) => {
+      this.firstName = user?.firstName;
+      this.lastName = user?.lastName;
+      this.email = user?.email;
+      this.picture = user?.picture;
+    }));
+
     this.i18n.setDefaultLang('en-US');
 
     const theme = await this.storage.getTheme();
@@ -157,13 +165,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
     this.addSubscription(this.storage.logo$.subscribe((res: string) => {
       this.logo = res;
-    }));
-
-    this.addSubscription(this.storage.user$.subscribe((user: any) => {
-      this.firstName = user?.firstName;
-      this.lastName = user?.lastName;
-      this.email = user?.email;
-      this.picture = user?.picture;
     }));
 
     if (this.isRealMobile) {
