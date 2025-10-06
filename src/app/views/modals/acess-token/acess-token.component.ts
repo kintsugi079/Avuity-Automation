@@ -1,28 +1,44 @@
+import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { take } from 'rxjs';
+import { Base } from '../../../commons/base';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { AccessTokenBll, Token } from './access-token.component.bll';
 import { CreateTokenComponent } from './create-token/create-token.component';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 
 interface DialogData {
   UserId: string;
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-acess-token',
   templateUrl: './acess-token.component.html',
   styleUrls: ['./acess-token.component.scss'],
+  imports: [
+    CommonModule,
+    DragDropModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatIconModule,
+    MatProgressBarModule,
+    MatTooltipModule
+  ],
   providers: [AccessTokenBll]
 })
-export class AcessTokenComponent implements OnInit {
+export class AcessTokenComponent extends Base implements OnInit {
 
   isMobileDevice: boolean;
 
-  isLoading: boolean = false;
+  isLoading: boolean = true;
 
-  tokenList: Token[] = [];
+  tokens: Token[] = [];
 
   get userId(): string {
     return this.data.UserId;
@@ -33,17 +49,17 @@ export class AcessTokenComponent implements OnInit {
     private dialog: MatDialog,
     private bll: AccessTokenBll
   ) {
-    // noop
+    super();
   }
 
   ngOnInit(): void {
-    this.bll.isLoading$.subscribe((res: boolean) => {
-      this.isLoading = res;
-    });
-    this.bll.tokens$.subscribe((res: Token[]) => {
-      this.tokenList = res;
-    });
-    this.bll.getTokens(this.userId);
+    this.addSubscription(this.bll.isLoading$.subscribe((x: boolean) => {
+      this.isLoading = x;
+    }));
+    this.addSubscription(this.bll.tokens$.subscribe((res: Token[]) => {
+      this.tokens = res;
+    }));
+    this.bll.loadTokens(this.userId);
   }
 
   copyToClipboard(token: string): void {
@@ -81,7 +97,7 @@ export class AcessTokenComponent implements OnInit {
 
   openCreateTokenModal(): void {
     const dialogRef = this.dialog.open(CreateTokenComponent, {
-      data: { UserId: this.userId },
+      data: { UserId: this.userId, bll: this.bll },
       width: '50%',
       maxWidth: '450px',
       height: '230px',
@@ -92,7 +108,7 @@ export class AcessTokenComponent implements OnInit {
       .pipe(take(1))
       .subscribe((data: any) => {
         if (data?.reload) {
-          this.bll.getTokens(this.userId);
+          this.bll.loadTokens(this.userId);
         }
       });
   }
