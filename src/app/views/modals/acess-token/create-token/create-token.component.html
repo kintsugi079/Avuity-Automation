@@ -6,25 +6,17 @@
   Generate Access Token
 </h1>
 
-<mat-progress-bar *ngIf="bll.isCreateTokenLoading$ | async" type="indeterminate"></mat-progress-bar>
+<mat-progress-bar *ngIf="isLoading" class="fixed" mode="indeterminate"></mat-progress-bar>
 
 <div class="content">
-  <div>
-    <div class="field">
-      <p class="text-gray-800 font-medium text-sm py-1">Expire Access Token After</p>
-      <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
-        <div class="custom-infix-form-field flex w-full rounded-md items-center h-8 border-2 border-gray-300">
-          <mat-form-field class="custom-form-field flex-auto" appearance="fill">
-            <mat-select placeholder="Select Month" [(ngModel)]="month" disableRipple class="custom-mat-select">
-              <mat-option *ngFor="let month of [1, 6, 9, 12]" value="{{month}}">
-                {{month}} {{month > 1 ? 'Months' : 'Month'}}
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-        </div>
-      </div>
-    </div>
-
+  <div class="field">
+    <p class="text-gray-800 font-medium text-sm py-1">Expire Access Token After</p>
+    <mat-select placeholder="Select Month" [(ngModel)]="month" disableRipple
+      class="w-full h-8 px-2 pt-0.5 rounded-md shadow-sm border border-gray-300 border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
+      <mat-option *ngFor="let month of [1, 6, 9, 12]" value="{{month}}">
+        {{month}} {{month > 1 ? 'Months' : 'Month'}}
+      </mat-option>
+    </mat-select>
   </div>
 </div>
 
@@ -32,8 +24,7 @@
   <button matButton="outlined" mat-dialog-close cdkFocusInitial>
     Cancel
   </button>
-  <button [disabled]="(bll.isCreateTokenLoading$ | async) || !month" matButton="filled" color="primary"
-    (click)="generateToken()">
+  <button [disabled]="isLoading || !month" matButton="filled" color="primary" (click)="generateToken()">
     Generate Token
   </button>
 </mat-dialog-actions>

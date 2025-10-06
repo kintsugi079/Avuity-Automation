@@ -56,7 +56,7 @@ export class UserDialogComponent extends Base implements OnInit {
 
   private sensor: ResizeSensor;
 
-  canCreateAccessToken: boolean = false;
+  canCreateAccessToken: boolean;
 
   get maxSize(): number {
     return this.imageFileValidation.size?.max;

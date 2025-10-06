@@ -2,7 +2,7 @@
   {{label}} {{required ? '*' : ''}}
 </p>
 <div [id]="triggerId" (click)="presentPopover()" [class.default]="disabled" [class.border-primary]="isOpen"
-  [class.ring-primary]="isOpen" class="form-field flex w-full rounded-md items-center h-8 border-2 border-gray-300">
+  [class.ring-primary]="isOpen" class="form-field flex items-center w-full h-8 rounded-md border-2 border-gray-300">
   <div class="trigger flex flex-row w-full items-center" [class.trigger-disabled]="disabled">
     <span *ngIf="!selection" class="trigger-text placeholder">
       {{placeholder || label}}

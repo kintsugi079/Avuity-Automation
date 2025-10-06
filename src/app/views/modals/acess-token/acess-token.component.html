@@ -6,7 +6,7 @@
   Access Tokens
 </h1>
 
-<mat-progress-bar *ngIf="isLoading" type="indeterminate"></mat-progress-bar>
+<mat-progress-bar *ngIf="isLoading" class="fixed" mode="indeterminate"></mat-progress-bar>
 
 <div class="content">
 
@@ -15,13 +15,13 @@
     <div class="h-full min-w-0 flex-auto overflow-y-auto">
 
       <h2 class="mt-2 mb-4 text-xl font-semibold text-gray-500">Tokens</h2>
-      <h2 *ngIf="tokenList.length == 0 && !isLoading" class="mt-2 mb-4 text-xl font-semibold text-gray-300 text-center">
+      <h2 *ngIf="tokens.length == 0 && !isLoading" class="mt-2 mb-4 text-xl font-semibold text-gray-300 text-center">
         No Access Tokens Available
       </h2>
 
       <table class="w-full">
         <tbody>
-          <tr *ngFor="let token of tokenList; let i = index"
+          <tr *ngFor="let token of tokens; let i = index"
             [class]="{'bg-gray-100': i % 2 === 0, 'bg-gray-200': i % 2 !== 0}">
             <td class="p-2">
               <span class="text-sm text-gray-700">
@@ -47,11 +47,7 @@
     </div>
 
     <div class="w-2/3 flex-none flex-col overflow-y-auto sm:flex">
-
-      <div id="entry-map-container" class="w-full h-[90%]">
-
-      </div>
-
+      <div id="entry-map-container" class="w-full h-[90%]"></div>
     </div>
 
   </div>
