@@ -7,7 +7,7 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
-import { Base } from 'src/app/commons/base';
+import { Base } from '../../../../commons/base';
 import { AccessTokenBll } from '../access-token.component.bll';
 
 interface DialogData {

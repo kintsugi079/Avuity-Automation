@@ -30,7 +30,7 @@ export class AccessTokenBll extends BaseBll {
 
   loadTokens(userId: string): void {
     this.loadingSubject.next(true);
-    const url = `access-token?UserId=${userId}`;
+    const url: string = `access-token?UserId=${userId}`;
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => this.loadingSubject.next(false)))

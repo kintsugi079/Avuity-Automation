@@ -34,8 +34,6 @@ interface DialogData {
 })
 export class AcessTokenComponent extends Base implements OnInit {
 
-  isMobileDevice: boolean;
-
   isLoading: boolean = true;
 
   tokens: Token[] = [];
