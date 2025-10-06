@@ -297,10 +297,10 @@ export class TemperatureReportBll extends BaseReportBll {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }
@@ -345,10 +345,10 @@ export class TemperatureReportBll extends BaseReportBll {
           this.isResponseLoading.next(false);
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }
@@ -605,10 +605,10 @@ export class TemperatureReportBll extends BaseReportBll {
           this.noDataDaytimeTemperature = true;
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }
@@ -984,10 +984,10 @@ export class TemperatureReportBll extends BaseReportBll {
           this.noDataNighttimeTemperature = true;
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }
@@ -1308,10 +1308,10 @@ export class TemperatureReportBll extends BaseReportBll {
             this.isLoading.next(false);
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 break;
             }
             reject(error)
@@ -1410,10 +1410,10 @@ export class TemperatureReportBll extends BaseReportBll {
           this.isLoading.next(false);
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }

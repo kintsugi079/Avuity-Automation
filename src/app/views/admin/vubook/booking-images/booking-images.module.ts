@@ -7,7 +7,7 @@ import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sani
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { AuthImageComponent } from '../../../../views/shared/auth-image/auth-image.component';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { ImgFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
+import { ImageFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
 import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { BookingImageDialogComponent } from './booking-image-dialog/booking-image-dialog.component';
@@ -30,7 +30,7 @@ import { ViewBookingImageComponent } from './view-booking-image/view-booking-ima
     PagerComponent,
     MaterialModule,
     MatSearchSelectComponent,
-    ImgFileComponent,
+    ImageFileComponent,
     AuthImageComponent,
     NoDataFoundComponent,
     DomSanitizerPipeModule,

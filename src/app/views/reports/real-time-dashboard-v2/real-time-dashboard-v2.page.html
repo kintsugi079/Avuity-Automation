@@ -1,6 +1,5 @@
 <ion-progress-bar *ngIf="(bll.isLoading$|async)" type="indeterminate"></ion-progress-bar>
 
-
 <ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
 
@@ -140,7 +139,7 @@
             <td mat-cell *matCellDef="let node">
               <a href="{{baseUrl}}/current-occupancy?floorId={{node.FloorId}}" *ngIf="node.level==3" target="_blank"
                 title="{{'Load '+node.buildingName+' | '+node.floorName+' in Current Occupancy Report'}}">
-                <mat-icon style="font-size: 30px;width: 100%;height: 100%;padding: 10px;">location_on</mat-icon>
+                <mat-icon color="primary" class="location-icon">location_on</mat-icon>
               </a>
             </td>
           </ng-container>

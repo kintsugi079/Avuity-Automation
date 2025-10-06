@@ -179,6 +179,9 @@ export class KeyHandler extends BaseKeyHandler {
 
     private clearKeyEvents(): void {
         this.eventHandler = setTimeout(() => {
+            if (this.isDestroyed) {
+                return;
+            }
             this.keyEvents.clear();
         }, EVENT_CAPTURE_ELAPSED_TIME);
     }

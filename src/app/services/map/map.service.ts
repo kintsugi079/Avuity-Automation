@@ -7,16 +7,18 @@ import { getCenter } from 'ol/extent';
 import { Circle as CircleObj, Point, Polygon } from 'ol/geom';
 import Draw from 'ol/interaction/Draw';
 import ImageLayer from 'ol/layer/Image';
-import Vector from 'ol/layer/Vector';
-import 'ol/ol.css';
+import { default as Vector } from 'ol/layer/Vector';
 import Projection from 'ol/proj/Projection';
 import { Vector as VectorSource } from 'ol/source';
 import Static from 'ol/source/ImageStatic';
-import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style';
+import { Fill, Icon, Stroke, Style, Text } from 'ol/style';
 import { fromEvent } from 'rxjs';
 import { Base } from '../../commons/base';
+import { isUndefined } from '../../utils/utils';
 import { DeviceService } from '../device/device.service';
 import { StorageService } from '../storage/storage.service';
+
+import 'ol/ol.css';
 
 @Injectable({
   providedIn: 'root'
@@ -36,23 +38,22 @@ export class MapService extends Base {
     super();
   }
 
-  private isDisposed(map: any): boolean {
-    return map?.disposed;
-  }
-
   createFeatures(layers: any[], labelFn?: (l: any) => string, textStyle?: boolean): any {
     const features = [];
     const length = layers.length;
     for (let i = 0; i < length; i++) {
-      const layer = layers[i];
-      const layerType = layer.data.layerType;
+      const x = layers[i];
+      const layer = x.data;
+      const layerType = layer.layerType;
 
-      if (layerType === 'rectangle') {
+      if (layerType == 'rectangle') {
 
-        const x1 = +layer.data.layerBounds.split('(')[1].split(',')[0];
-        const y1 = +layer.data.layerBounds.split('(')[1].split(',')[1].split(')')[0].trim();
-        const x2 = +layer.data.layerLatLng.split('(')[1].split(',')[0];
-        const y2 = +layer.data.layerLatLng.split('(')[1].split(',')[1].split(')')[0].trim();
+        const lbn = layer.layerBounds.split('(')[1].split(',');
+        const lll = layer.layerLatLng.split('(')[1].split(',');
+        const x1 = +lbn[0];
+        const y1 = +lbn[1].split(')')[0].trim();
+        const x2 = +lll[0];
+        const y2 = +lll[1].split(')')[0].trim();
 
         const w = x2 - x1;
         const h = y2 - y1;
@@ -61,75 +62,84 @@ export class MapService extends Base {
         const y3 = y2 - h;
         const x4 = x2 - w;
         const y4 = y1 + h;
-        features.push(this.createPolygonFeatures([[[y4, x4], [y1, x1], [y3, x3], [y2, x2]]], layer, labelFn));
-      } else if (layerType === 'polygon') {
+        features.push(this.createPolygonFeatures([[[y4, x4], [y1, x1], [y3, x3], [y2, x2]]], x, labelFn));
+
+      } else if (layerType == 'polygon') {
         const coorArr = [];
-        const arr = layer.data.layerLatLng.split('LatLng(');
+        const arr = layer.layerLatLng.split('LatLng(');
         const len = arr.length;
         for (let k = 0; k < len; k++) {
           const coords = arr[k];
           if (coords) {
-            const lat = +coords.split(')')[0].split(',')[0];
-            const long = +coords.split(')')[0].split(',')[1].trim();
+            const c = coords.split(')')[0].split(',');
+            const lat = +c[0];
+            const long = +c[1].trim();
             coorArr.push([long, lat]);
           }
         }
-        features.push(this.createPolygonFeatures([coorArr], layer, labelFn));
+        features.push(this.createPolygonFeatures([coorArr], x, labelFn));
 
-      } else if (layerType === 'circle') {
-        const lat = +layer.data.layerLatLng.split('(')[1].split(',')[0];
-        const long = +layer.data.layerLatLng.split('(')[1].split(',')[1].split(')')[0].trim();
-        let radius: number;
-        if (layer.data.layerBounds) {
-          radius = +layer.data.layerBounds;
-        } else {
-          radius = 70;
-        }
-        features.push(this.createCircleFeatures([long, lat], radius, layer, labelFn));
-      } else if (layerType === 'Image') {
-        if (layer.data.previousLayerType == 'polygon') {
+      } else if (layerType == 'circle') {
+        const lll = layer.layerLatLng.split('(')[1].split(',');
+        const lat = +lll[0];
+        const long = +lll[1].split(')')[0].trim();
+        const radius: number = layer.layerBounds ? +layer.layerBounds : 70;
+        features.push(this.createCircleFeatures([long, lat], radius, x, labelFn));
+
+      } else if (layerType == 'Image') {
+        if (layer.previousLayerType == 'polygon') {
           const coorArr = [];
-          const arr = layer.data.layerLatLng.split('LatLng(');
+          const arr = layer.layerLatLng.split('LatLng(');
           const len = arr.length;
           for (let j = 0; j < len; j++) {
             const coords = arr[j];
             if (coords) {
-              const lat = +coords.split(')')[0].split(',')[0];
-              const long = +coords.split(')')[0].split(',')[1].trim();
+              const c = coords.split(')')[0].split(',');
+              const lat = +c[0];
+              const long = +c[1].trim();
               coorArr.push([long, lat]);
             }
           }
           const midLong = (coorArr[0][0] + coorArr[2][0]) / 2;
           const midLat = (coorArr[0][1] + coorArr[2][1]) / 2;
-          features.push(this.createImageFeatures([midLong, midLat], layer));
+          features.push(this.createImageFeatures([midLong, midLat], x));
 
-        } else if (layer.data.previousLayerType == 'rectangle') {
-          const x1 = +layer.data.layerBounds.split('(')[1].split(',')[0];
-          const y1 = +layer.data.layerBounds.split('(')[1].split(',')[1].split(')')[0].trim();
-          const x2 = +layer.data.layerLatLng.split('(')[1].split(',')[0];
-          const y2 = +layer.data.layerLatLng.split('(')[1].split(',')[1].split(')')[0].trim();
+        } else if (layer.previousLayerType == 'rectangle') {
+
+          const lbn = layer.layerBounds.split('(')[1].split(',');
+          const lll = layer.layerLatLng.split('(')[1].split(',');
+
+          const x1 = +lbn[0];
+          const y1 = +lbn[1].split(')')[0].trim();
+          const x2 = +lll[0];
+          const y2 = +lll[1].split(')')[0].trim();
 
           const midLat = (x1 + x2) / 2;
           const midLong = (y2 + y1) / 2;
 
-          features.push(this.createImageFeatures([midLong, midLat], layer));
+          features.push(this.createImageFeatures([midLong, midLat], x));
 
-        } else if (layer.data.previousLayerType == 'circle') {
-          const lat = +layer.data.layerLatLng.split('(')[1].split(',')[0];
-          const long = +layer.data.layerLatLng.split('(')[1].split(',')[1].split(')')[0].trim();
-          features.push(this.createImageFeatures([long, lat], layer));
+        } else if (layer.previousLayerType == 'circle') {
+          const lll = layer.layerLatLng.split('(')[1].split(',');
+          const lat = +lll[0];
+          const long = +lll[1].split(')')[0].trim();
+          features.push(this.createImageFeatures([long, lat], x));
+
         }
       }
-      else if (layerType === 'marker') {
+      else if (layerType == 'marker') {
         // Adding marker handling
-        const lat = +layer.data.layerLatLng.split('(')[1].split(',')[0];
-        const long = +layer.data.layerLatLng.split('(')[1].split(',')[1].split(')')[0].trim();
+        const lll = layer.layerLatLng.split('(')[1].split(',');
+        const lat = +lll[0];
+        const long = +lll[1].split(')')[0].trim();
 
         const marker = this.createMarkerFeature([long, lat]);
         features.push(marker);
+
       }
     }
-    return features.length > 0 ? this.generateVectorLayer(features, textStyle) : new Vector();
+
+    return features.length > 0 ? this.createVectorLayer(features, textStyle) : new Vector();
   }
 
   private createPolygonFeatures(coordinates: any[], l: any, labelFn?: (l: any) => string): Feature {
@@ -162,19 +172,20 @@ export class MapService extends Base {
     return circleFeature;
   }
 
-  private createImageFeatures(coordinates: number[], layer): Feature {
+  private createImageFeatures(coordinates: number[], l: any): Feature {
+    const layer = l.data;
     const imageFeature = new Feature({
       type: 'icon',
       geometry: new Point(coordinates),
-      id: layer.data.LayerId,
-      name: layer.data.userName,
-      image: layer.data.userPicture
+      id: layer.LayerId,
+      name: layer.userName,
+      image: layer.userPicture
     });
-    imageFeature.setId(layer.data.LayerId);
+    imageFeature.setId(layer.LayerId);
     return imageFeature;
   }
 
-  createMarkerFeature(coordinates: [number, number]): Feature {
+  private createMarkerFeature(coordinates: [number, number]): Feature {
     const marker = new Feature({
       geometry: new Point(coordinates),
     });
@@ -190,15 +201,12 @@ export class MapService extends Base {
     return marker;
   }
 
-  private generateVectorLayer(features: any[], textStyle?: boolean): any {
-    const source = new VectorSource({
-      features: features,
-      useSpatialIndex: false
-    });
+  private createVectorLayer(features: any[], textStyle?: boolean): any {
+    const source = new VectorSource({ features, useSpatialIndex: false });
     this.source = source;
 
     const layer = new Vector({
-      source: source,
+      source,
       style: (feature) => {
         const style = new Style({
           text: textStyle ? new Text({
@@ -226,7 +234,6 @@ export class MapService extends Base {
           }));
           const textStyle = style.getText();
           textStyle.setOffsetY(15);
-
         } else if (image) {
           style.setImage(new Icon({
             scale: 0.5,
@@ -249,196 +256,100 @@ export class MapService extends Base {
 
         const color = feature.get('color');
 
-        //Paint Yellow
-        if (color == 1) {
-          style.setFill(new Fill({
-            color: 'rgba(244, 208, 36, 0.8)'
-          }));
-          style.setStroke(new Stroke({
-            color: '#f2b50b',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgba(244, 208, 63, 0.8)'
-            })
-          }));
+        if (isUndefined(color)) {
+          return style;
         }
-        //Paint Red
-        else if (color == 2) {
-          style.setFill(new Fill({
-            color: 'rgba(224, 74, 74, 0.5)'
-          }));
-          style.setStroke(new Stroke({
-            color: '#d90404',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgba(224, 74, 74, 0.5)'
-            })
-          }));
+
+        let fillColor: string;
+        let strokeColor: string;
+        let strokeWidth: number = 2;
+
+        switch (color) {
+          case -1:
+            // Paint Light Green
+            fillColor = 'rgba(92, 174, 114, 0.3)';
+            strokeColor = 'rgba(92, 174, 114, 0.3)';
+            strokeWidth = 1;
+            break;
+
+          case -2:
+            // Paint Grey
+            fillColor = '#c0c0c0';
+            strokeColor = '#aaaaaa';
+            strokeWidth = 1;
+            break;
+
+          case 0:
+            // Paint Green
+            fillColor = 'rgba(92, 174, 114, 0.8)';
+            strokeColor = '#498057';
+            break;
+
+          case 1:
+            // Paint Yellow
+            fillColor = 'rgba(244, 208, 36, 0.8)';
+            strokeColor = '#f2b50b';
+            break;
+
+          case 2:
+            // Paint Red
+            fillColor = 'rgba(224, 74, 74, 0.5)';
+            strokeColor = '#d90404';
+            break;
+
+          case 3:
+            // Paint Orange
+            fillColor = 'rgba(255, 127, 80, 0.8)';
+            strokeColor = '#FF7F50';
+            break;
+
+          case 4:
+            // Paint Violet
+            fillColor = 'rgba(221, 160, 221, 0.8)';
+            strokeColor = '#DDA0DD';
+            break;
+
+          case 5:
+            // Paint Blue
+            fillColor = 'rgba(114, 188, 212, 0.7)';
+            strokeColor = '#72bcd4';
+            break;
+
+          case 6:
+            // Paint Vanilla
+            fillColor = '#FEE7A1';
+            strokeColor = '#FFD75D';
+            break;
+
+          case 7:
+            // Paint Light Blue
+            fillColor = '#3388ffa3';
+            strokeColor = '#3388ff';
+            break;
+
+          case 8:
+            // Paint Light Orange
+            fillColor = 'rgba(255, 154, 0, 0.5)';
+            strokeColor = 'rgba(255, 154, 0, 1)';
+            break;
+
+          case 9:
+            // Paint Blue with opacity
+            fillColor = 'rgba(24,144,255, 0.7)';
+            strokeColor = '#bfe0ff';
+            break;
+
+          default:
+            console.warn(`Unhandled color ${color}`);
+            break;
         }
-        //Paint Light Green
-        else if (color == -1) {
-          style.setFill(new Fill({
-            color: 'rgba(92, 174, 114, 0.3)'
-          }));
-          style.setStroke(new Stroke({
-            color: 'rgba(92, 174, 114, 0.3)',
-            width: 1
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgba(92, 174, 114, 0.3)'
-            })
-          }));
+
+        if (fillColor) {
+          style.setFill(new Fill({ color: fillColor }));
+          style.setStroke(new Stroke({ color: strokeColor, width: strokeWidth }));
+          // style.setImage(new Circle({ radius: 7, fill: new Fill({ color: fillColor }) }));
         }
-        //Paint Grey
-        else if (color == -2) {
-          style.setFill(new Fill({
-            color: '#c0c0c0'
-          }));
-          style.setStroke(new Stroke({
-            color: '#aaaaaa',
-            width: 1
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: '#c0c0c0'
-            })
-          }));
-        }
-        //Paint Orange
-        else if (color == 3) {
-          style.setFill(new Fill({
-            color: 'rgba(255, 127, 80, 0.8)'
-          }));
-          style.setStroke(new Stroke({
-            color: '#FF7F50',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgba(255, 127, 80, 0.8)'
-            })
-          }));
-        }
-        // Paint Violet
-        else if (color == 4) {
-          style.setFill(new Fill({
-            color: 'rgba(221,160,221, 0.8 )'
-          }));
-          style.setStroke(new Stroke({
-            color: '#DDA0DD',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgba(221,160,221, 0.8 )'
-            })
-          }));
-        }
-        //Paint Blue
-        if (color == 5) {
-          style.setFill(new Fill({
-            color: 'rgb(114, 188, 212, 0.7)'
-          }));
-          style.setStroke(new Stroke({
-            color: '#72bcd4',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgb(114, 188, 212, 0.7)'
-            })
-          }));
-        }
-        //Paint Vanilla
-        else if (color == 6) {
-          style.setFill(new Fill({
-            color: '#FEE7A1'
-          }));
-          style.setStroke(new Stroke({
-            color: '#FFD75D',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: '#FEE7A1'
-            })
-          }));
-        }
-        //Paint Light Blue
-        else if (color == 7) {
-          style.setFill(new Fill({
-            color: '#3388ffa3'
-          }));
-          style.setStroke(new Stroke({
-            color: '#3388ff',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: '#3388ffa3'
-            })
-          }));
-        }
-        //Paint Light Orange
-        else if (color == 8) {
-          style.setFill(new Fill({
-            color: 'rgba(255, 154, 0, 0.5)'
-          }));
-          style.setStroke(new Stroke({
-            color: 'rgba(255, 154, 0, 1)',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgba(255, 154, 0, 0.5)'
-            })
-          }));
-        }
-        //Paint Green
-        else if (color == 0) {
-          style.setFill(new Fill({
-            color: 'rgba(92, 174, 114, 0.8)'
-          }));
-          style.setStroke(new Stroke({
-            color: '#498057',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgba(92, 174, 114, 0.8)'
-            })
-          }));
-        } else if (color == 9) {//Blue with opacity
-          style.setFill(new Fill({
-            color: 'rgb(24,144,255, 0.7)'
-          }));
-          style.setStroke(new Stroke({
-            color: '#bfe0ff',
-            width: 2
-          }));
-          style.setImage(new Circle({
-            radius: 7,
-            fill: new Fill({
-              color: 'rgb(24,144,255, 0.7)'
-            })
-          }));
-        }
+
         return style;
       }
     });
@@ -448,17 +359,29 @@ export class MapService extends Base {
   drawFeature(map: Map, type: any): any {
     const draw = new Draw({
       source: this.source,
-      type: type,
+      type,
     });
     map.addInteraction(draw);
-    return { source: this.source, draw: draw, map: map };
+    return { source: this.source, draw, map };
   }
 
   generateMap(mapData: any, mapTarget: string, gap: number = 20): Map {
     const isMobile = this.device.isMobile();
-    const width = mapData.mapWidth;
-    const height = mapData.mapHeight;
-    const scale = mapData.mapScale;
+    // Coerce values and provide safe fallbacks to avoid undefined mapWidth/mapHeight/scale
+    let width = Number(mapData?.mapWidth);
+    let height = Number(mapData?.mapHeight);
+    let scale = Number(mapData?.mapScale);
+
+    if (!isFinite(width) || width <= 0) {
+      width = 1000; // fallback width
+    }
+    if (!isFinite(height) || height <= 0) {
+      height = 1000; // fallback height
+    }
+    if (!isFinite(scale)) {
+      scale = 1; // fallback scale
+    }
+
     const showZoomCntrl = mapData.hasOwnProperty('showZoomCntrl') ? mapData.showZoomCntrl : !isMobile;
     const crs = 'EPSG:4326';
 
@@ -509,7 +432,7 @@ export class MapService extends Base {
         map.getView().setZoom(1.2);
       }
       clearTimeout(to);
-    }, 0);
+    });
 
     this.addSubscription(fromEvent(window, 'mapResize')
       .subscribe((_event: any) => {
@@ -523,6 +446,10 @@ export class MapService extends Base {
         map.getView().fit(extent, options);
       }), mapTarget);
     return map;
+  }
+
+  private isDisposed(map: any): boolean {
+    return map?.disposed;
   }
 
 }

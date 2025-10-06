@@ -99,7 +99,7 @@
     </ion-content>
 
     <ion-footer>
-      <div class="px-2 pt-2 pb-safe-bottom flex justify-end items-center bg-white">
+      <div class="px-2 pt-2 flex justify-end items-center bg-white" [class.pb-safe-bottom]="isMobileDevice">
         <button (click)="bll.applyFilter(drawerLeft)" size="default"
           class="text-white bg-primary w-full py-2 rounded-md disabled:contrast-50 w-[25%]">Ok</button>
       </div>

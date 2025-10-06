@@ -220,6 +220,9 @@ export class MatMixMultiSelectComponent extends Base implements AfterViewInit, O
     }
     if (this.inputField == null) {
       const to = setTimeout(() => {
+        if (this.isDestroyed) {
+          return;
+        }
         clearTimeout(to);
         this.retainFocus();
       }, 100);

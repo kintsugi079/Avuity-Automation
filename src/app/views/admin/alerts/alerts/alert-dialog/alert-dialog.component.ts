@@ -5,7 +5,6 @@ import { ResizeSensor } from 'css-element-queries';
 import { finalize, take } from 'rxjs';
 import { BaseMoment } from '../../../../../commons/base.moment';
 import { DatesSelection } from '../../../../../commons/dates';
-import { ApiService } from '../../../../../services/api/api.service';
 import { validateEmail } from '../../../../../utils/forms';
 import { focusElement } from '../../../../../utils/utils';
 import { AlertDetailBll } from '../alert-detail.bll';
@@ -144,8 +143,7 @@ export class AlertDialogComponent extends BaseMoment implements OnInit {
     private dialogRef: MatDialogRef<AlertDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: DialogData,
     private formBuilder: FormBuilder,
-    public bll: AlertDetailBll,
-    private api: ApiService
+    public bll: AlertDetailBll
   ) {
     super();
   }
@@ -336,7 +334,7 @@ export class AlertDialogComponent extends BaseMoment implements OnInit {
     formData.append('alertSpecifier', this.get('alertSpecifier') || '');
     formData.append('emails', this.get('emails') || '');
 
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: () => {

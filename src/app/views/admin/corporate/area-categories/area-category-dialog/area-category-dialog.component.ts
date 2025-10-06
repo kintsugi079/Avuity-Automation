@@ -105,6 +105,9 @@ export class AreaCategoryDialogComponent extends Base implements OnInit {
   onEdit(): void {
     this.data.flow = 'edit';
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       clearTimeout(to);
       const field = document.getElementById('nameField');
       if (field) {
@@ -134,10 +137,10 @@ export class AreaCategoryDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.status) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }

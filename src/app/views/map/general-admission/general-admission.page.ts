@@ -2,8 +2,9 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ModalController, PopoverController } from '@ionic/angular';
 import { BasePage } from '../../../commons/base.page';
+import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
-import { DatePickerPage } from '../date-picker/date-picker.page';
+import { DatePickerPage } from '../../modals/date-picker/date-picker.page';
 import { GeneralAdmissionBll } from './general-admission.bll';
 
 @Component({
@@ -21,21 +22,31 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
 
   @Input() bookingUID: string;
 
-  @Input() generalAdmissionId: string;
+  @Input() gaId: string;
 
   @Input() areaId: string;
 
   @Input() timeZone: string;
 
-  @Input() organizer: any;
+  @Input() set bookingRestrictions(value: any) {
+    this.bll.bookingRestrictions = value; // For logged in user
+  }
+
+  @Input() set organizer(value: Organizer) {
+    this.bll.organizer = value;
+  }
+
+  get organizer(): Organizer {
+    return this.bll.organizer;
+  }
 
   form!: FormGroup;
 
   selectedDates: any[];
 
-  isMobileDevice: boolean;
+  isLoading: boolean;
 
-  private restrictionResponse: any;
+  isMobileDevice: boolean;
 
   constructor(
     private popoverController: PopoverController,
@@ -50,6 +61,7 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
   }
 
   ngOnInit(): void {
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.selectedDate = this.moment(this.selectedDate).format('YYYY-MM-DD');
     if (this.organizer) {
       this.form.get('organizer').setValue(this.organizer.username);
@@ -65,8 +77,8 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
 
   private getBookingRestrictions(): void {
     const month = this.moment(this.selectedDate).month() + 1;
-    this.bll.getBookingRestrictions(this.floorId, month, this.organizer, this.selectedDate).then((res: any) => {
-      this.restrictionResponse = res.response;
+    this.bll.getBookingRestrictions(this.floorId, month, this.selectedDate).then((res: any) => {
+      this.bookingRestrictions = res.response;
       this.selectedDate = res.date;
       this.selectedDates = res.date ? [this.selectedDate] : [];
     });
@@ -81,33 +93,33 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
     });
   }
 
-  onBookGeneralAdmission() {
+  onBookGeneralAdmission(): void {
     if (this.bookingUID && this.areaId) {
       this.bll.deleteBooking(this.areaId, this.bookingUID, this.modalController);
     }
-    if (this.generalAdmissionId) {
-      this.bll.deleteGeneralAdmission(this.generalAdmissionId, this.modalController).then(() => {
-        this.bll.checkInGeneralAdmission(this.floorId, this.selectedDates, this.modalController, this.organizer);
+    if (this.gaId) {
+      this.bll.deleteGeneralAdmission(this.gaId, this.modalController).then(() => {
+        this.bll.checkInGeneralAdmission(this.floorId, this.selectedDates, this.modalController);
       })
     } else {
-      this.bll.checkInGeneralAdmission(this.floorId, this.selectedDates, this.modalController, this.organizer);
+      this.bll.checkInGeneralAdmission(this.floorId, this.selectedDates, this.modalController);
     }
   }
 
-  async popUpDatePicker(e: Event) {
-    let opts = this.isMobileDevice ? {} : { event: e }
+  async popupDatePicker(event: Event): Promise<void> {
+    const opts = this.isMobileDevice ? {} : { event };
     const popover = await this.popoverController.create({
       component: DatePickerPage,
-      cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-ga-web',
+      cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-web',
       ...opts,
       side: 'right',
       componentProps: {
         floorId: this.floorId,
         selectedDates: this.selectedDates,
+        bookingRestrictions: this.bll.bookingRestrictions,
         selectedType: 'multi',
         timeZone: this.timeZone,
-        organizer: this.organizer,
-        restrictionRes: this.restrictionResponse
+        organizer: this.organizer
       }
     });
 

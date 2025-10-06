@@ -155,7 +155,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
   editBooking(myBooking) {
     let date = myBooking.areaId ? this.moment(myBooking.startDateTime).utc().tz(myBooking.timeZone).format('YYYY-MM-DD') : myBooking.date
     this.modalController.dismiss({ isEditBooking: true });
-    if (this.device.isMobile())
+    if (this.isMobileDevice)
       this.nav.navigateForward('tabs/map',
         {
           state: {
@@ -197,7 +197,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
   }
 
   navigateToMap(booking, groupId?) {
-    if (this.device.isMobile())
+    if (this.isMobileDevice)
       this.nav.navigateForward('tabs/map',
         {
           state: {

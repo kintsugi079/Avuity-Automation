@@ -3,6 +3,7 @@ import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/dat
 import { PopoverController } from '@ionic/angular';
 import { first } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
+import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
 import { DatePickerBll } from './date-picker.bll';
 
@@ -17,19 +18,31 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 
   @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
 
-  @Input() floorId: number;
+  @Input() set floorId(value: string) {
+    this.bll.floorId = value;
+  }
+
+  @Input() set timeZone(value: string) {
+    this.bll.timeZone = value;
+  }
 
   @Input() selectedDate: any;
 
   @Input() selectedDates: any[];
 
-  @Input() timeZone: string;
-
   @Input() selectedType: 'multi' | 'single';
 
-  @Input() organizer: any;
+  @Input() set bookingRestrictions(value: any) {
+    this.bll.bookingRestrictions = value; // For logged in user
+  }
 
-  @Input() restrictionRes: string;
+  @Input() set organizer(value: Organizer) {
+    this.bll.organizer = value;
+  }
+
+  @Input() set guest(value: Organizer) {
+    this.bll.guest = value;
+  }
 
   isLoading: boolean;
 
@@ -37,7 +50,40 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 
   private selectedMonth: number = new Date().getMonth() + 1;
 
+  private previousMonth: number = 0;
+
   private initialValue: boolean;
+
+  get isMultiSelect(): boolean {
+    return this.selectedType == 'multi';
+  }
+
+  get dateSelection(): any {
+    return this.isMultiSelect ? this.selectedDates : this.selectedDate;
+  }
+
+  set dateSelection(dates: any) {
+    this.isMultiSelect ? (this.selectedDates = dates) : (this.selectedDate = dates);
+  }
+
+  private get month(): any {
+    const event: any = {};
+    const multi = this.isMultiSelect;
+    event.preselected = !multi;
+    const date = multi ? (this.selectedDates?.length ? this.selectedDates[0] : undefined) : this.selectedDate;
+    const month = this.moment(date).month() + 1;
+    event.newMonth = { months: month };
+    return event;
+  }
+
+  constructor(
+    private popoverController: PopoverController,
+    private device: DeviceService,
+    public bll: DatePickerBll
+  ) {
+    super();
+    this.isMobileDevice = this.device.isMobile();
+  }
 
   ngOnInit(): void {
     this.initialValue = true;
@@ -49,7 +95,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
 
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
-    this.onMonthChanged(this.month);
+    // this.onMonthChanged(this.month);
 
     this.addSubscription(this.bll.selectedDate$.subscribe((date: any) => {
       if (this.isMultiSelect && !this.initialValue && this.selectedDates && this.selectedDates.length != date.length) {
@@ -60,19 +106,19 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
       }
     }));
 
-    this.addSubscription(this.bll.daysConfig$.subscribe((date: any) => {
-      this.calendar?.updateTodaysDate();
+    this.addSubscription(this.bll.daysConfig$.subscribe((_date: any) => {
+      if (this.calendar) {
+        this.calendar.updateTodaysDate();
+      }
     }));
   }
 
-  private previousMonth = 0;
   ngDoCheck(): void {
     if (this.calendar) {
       const currentDate = this.calendar.activeDate;
       const currentMonth = this.moment(currentDate).month() + 1;
       if (!this.previousMonth || currentMonth !== this.previousMonth) {
         this.previousMonth = currentMonth;
-
         const event: any = {};
         event.preselected = !this.isMultiSelect;
         event.newMonth = { months: currentMonth };
@@ -99,52 +145,24 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
       this.selectedDate = this.moment(date).format('YYYY-MM-DD');
       this.onChange(this.selectedDate);
     }
-    this.calendar?.updateTodaysDate();
-  }
-
-  get isMultiSelect(): boolean {
-    return this.selectedType == 'multi';
-  }
-
-  get dateSelection(): any {
-    return this.isMultiSelect ? (this.selectedDates || []) : this.selectedDate;
-  }
-
-  set dateSelection(dates: any) {
-    this.isMultiSelect ? (this.selectedDates = dates) : (this.selectedDate = dates);
-  }
-
-  private get month(): any {
-    const event: any = {};
-    const multi = this.isMultiSelect;
-    event.preselected = !multi;
-    const date = multi ? (this.selectedDates?.length ? this.selectedDates[0] : undefined) : this.selectedDate;
-    const month = this.moment(date).month() + 1;
-    event.newMonth = { months: month };
-    return event;
-  }
-
-  constructor(
-    private popoverController: PopoverController,
-    private device: DeviceService,
-    public bll: DatePickerBll
-  ) {
-    super();
-    this.isMobileDevice = this.device.isMobile();
-  }
-
-  async onMonthChanged(event: any): Promise<void> {
-    if (event?.newMonth?.months && this.floorId) {
-      this.selectedMonth = event.newMonth.months;
-      this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.dateSelection, this.timeZone, this.selectedType, this.organizer, event.preselected);
+    if (this.calendar) {
+      this.calendar.updateTodaysDate();
     }
   }
 
-  async onChange(event: any): Promise<void> {
+  private onMonthChanged(event: any): void {
+    const month = event?.newMonth?.months;
+    if (month) {
+      this.selectedMonth = month;
+      this.bll.getDatesAvailability(this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
+    }
+  }
+
+  onChange(event: any): void {
     this.addSubscription(this.bll.dates$.pipe(first()).subscribe((dates: any) => {
       this.dateSelection = event;
-      this.bll.generateAndManageDatesConfig(dates, this.selectedMonth, event, this.organizer, this.selectedType);
-    }));
+      this.bll.generateAndManageDatesConfig(dates, this.selectedMonth, event, this.selectedType);
+    }), 'datesSub');
   }
 
   closePopover(isClose?: boolean): void {
@@ -165,4 +183,5 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
     return this.bll.dateClass(cellDate, view);
   };
+
 }

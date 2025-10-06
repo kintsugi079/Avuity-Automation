@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ModalController } from '@ionic/angular';
 import { Observable } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { CreateGroupBll } from './create-group.bll';
 
 @Component({
@@ -25,15 +24,14 @@ export class CreateGroupPage implements OnInit {
   members = [];
 
   get baseUrl(): string {
-    return this.storage.baseUrl;
+    return this.bll.storage.baseUrl;
   }
 
   constructor(
     private modalController: ModalController,
-    public bll: CreateGroupBll,
     private formBuilder: FormBuilder,
-    private storage: StorageService,
-    private device: DeviceService
+    private device: DeviceService,
+    public bll: CreateGroupBll
   ) {
     this.isMobileDevice = this.device.isMobile();
     this.createForm()

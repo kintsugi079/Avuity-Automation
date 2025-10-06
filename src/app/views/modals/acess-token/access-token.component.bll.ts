@@ -41,10 +41,10 @@ export class AccessTokenBll {
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             break;
           default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+            this.toast.presentToast('Errors.issue-connecting-to-server');
             break;
         }
       });
@@ -65,10 +65,10 @@ export class AccessTokenBll {
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             break;
           default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+            this.toast.presentToast('Errors.issue-connecting-to-server');
             break;
         }
       });
@@ -86,10 +86,10 @@ export class AccessTokenBll {
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             break;
           default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+            this.toast.presentToast('Errors.issue-connecting-to-server');
             break;
         }
       });

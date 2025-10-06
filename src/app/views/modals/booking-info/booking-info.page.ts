@@ -163,7 +163,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
     this.addSubscription(this.bll.floorDetails$.subscribe((f: any) => {
       if (f?.message == 'You are not allowed to book in this floor') {
         this.allowedBooking = false;
-        this.toast.presentToast(f.message, 2000);
+        this.toast.presentToast(f.message);
       }
       const d = f?.data;
       if (d) {

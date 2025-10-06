@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { RealTimeDashboardV2Page } from './real-time-dashboard-v2.page';
 
 describe('RealTimeDashboardV2Page', () => {
@@ -9,7 +8,7 @@ describe('RealTimeDashboardV2Page', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ RealTimeDashboardV2Page ],
+      declarations: [RealTimeDashboardV2Page],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

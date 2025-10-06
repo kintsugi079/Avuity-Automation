@@ -100,6 +100,9 @@ export class SingleSelectComponent extends Base implements OnChanges {
       return;
     }
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const count = this.count;
         if (count) {
@@ -164,6 +167,9 @@ export class SingleSelectComponent extends Base implements OnChanges {
     }
     const delay = this.isOpened ? 200 : 300;
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         if (this.isOpen && this.listItems.length) {
           const i = this.options.findIndex(x => x.selected);

@@ -1,10 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { Observable, take } from 'rxjs';
-import { ApiService } from '../../services/api/api.service';
 import { DeviceService } from '../../services/device/device.service';
-import { StorageService } from '../../services/storage/storage.service';
-import { ToastService } from '../../services/toast/toast.service';
 import { CreateGroupPage } from '../modals/create-group/create-group.page';
 import { EditGroupPage } from '../modals/edit-group/edit-group.page';
 import { ViewGroupMembersPage } from '../modals/view-group-members/view-group-members.page';
@@ -30,15 +27,12 @@ export class GroupsPage implements OnInit {
   groups$: Observable<group[]>;
 
   get baseUrl(): string {
-    return this.storage.baseUrl;
+    return this.bll.storage.baseUrl;
   }
 
   constructor(
     private device: DeviceService,
-    private storage: StorageService,
     private modalController: ModalController,
-    private api: ApiService,
-    private toast: ToastService,
     public bll: GroupsBll
   ) {
     this.isMobileDevice = this.device.isMobile();
@@ -72,15 +66,15 @@ export class GroupsPage implements OnInit {
     let url: string = `group/remove-member`;
     if (this.groupId) {
       url += `?GroupId=${this.groupId}`;
-      this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
+      this.bll.api.post(url, formData).pipe(take(1)).subscribe((res) => {
         if (res.statusCode == 200) {
           this.members = this.members.filter(m => m.UserId !== member.UserId);
-          this.toast.presentToast('Community.groups.popup.messages.user-removed', 2000, 'success');
+          this.bll.toast.presentToast('Community.groups.popup.messages.user-removed', 2000, 'success');
           this.initGroups();
         }
       })
     } else {
-      this.toast.presentToast('Community.groups.messages.group-not-exist', 2000);
+      this.bll.toast.presentToast('Community.groups.messages.group-not-exist');
     }
   }
 

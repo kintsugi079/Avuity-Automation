@@ -98,16 +98,15 @@ button {
   --height: auto;
   --min-height: auto;
   --max-height: 90%; /* safety cap */
-  
+
   .modal-wrapper {
     height: auto;
     display: inline-block;
   }
-  
 }
 
 .map-details-web {
-  --height: 75.5%;
+  --height: 86%;
   --max-width: 60%;
 }
 
@@ -183,7 +182,7 @@ button {
   --offset-x: -10%;
 
   --height: auto;
-  --max-height: 45%;
+  --max-height: 50%;
 
   @supports (--max-height: -webkit-fill-available) {
     --max-height: -webkit-fill-available;
@@ -577,12 +576,11 @@ div.ol-zoom {
   margin-left: 10px;
 }
 
-div.ol-full-screen  {
+div.ol-full-screen {
   display: table;
   background-color: transparent;
   margin-left: 10px;
 }
-
 
 ion-checkbox {
   --checkmark-color: #fafafa !important;
@@ -718,6 +716,11 @@ mat-error {
 
 mat-error {
   color: var(--error);
+}
+
+.field-ok {
+  color: var(--ion-color-success);
+  font-weight: 600;
 }
 
 .field-hint {
@@ -963,10 +966,6 @@ ion-popover {
   }
 }
 
-.mat-mdc-select-arrow-wrapper svg {
-  fill: #0000008a !important;
-}
-
 .mat-mdc-select-arrow svg {
   fill: #0000008a !important;
 }
@@ -1030,8 +1029,12 @@ ion-button {
   --ion-text-color: #ffffff !important;
 }
 
-.customClass .mat-mdc-input-element {
+.custom-class .mat-mdc-input-element {
   border-width: 0px !important;
+}
+
+.mdc-notched-outline__notch {
+  border-right: none !important; // Or adjust as needed
 }
 
 .border-primary,
@@ -1041,9 +1044,9 @@ ion-button {
 }
 
 .scheduled-report-button {
-  --background-hover: transparent; 
-  --background-hover-opacity: 0; 
-  --padding-top : 0px; 
-  --padding-bottom : 0px;
+  --background-hover: transparent;
+  --background-hover-opacity: 0;
+  --padding-top: 0px;
+  --padding-bottom: 0px;
   min-height: 40px;
 }

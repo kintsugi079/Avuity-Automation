@@ -1,13 +1,11 @@
-import { AfterViewInit, Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { PopoverController } from '@ionic/angular';
 import { BehaviorSubject, Observable, take } from 'rxjs';
-import { ApiService } from '../../../services/api/api.service';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { toBoolean } from '../../../utils/utils';
-import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
 import { BaseReport } from '../../reports/base.report';
+import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
 import { MotionZoneAnalyzerBll } from './motion-zone-analyzer.bll';
 import { SensorMessageComponent } from './sensor-message/sensor-message.component';
 
@@ -18,7 +16,7 @@ import { SensorMessageComponent } from './sensor-message/sensor-message.componen
   styleUrls: ['./motion-zone-analyzer.page.scss'],
   providers: [ChartService, MotionZoneAnalyzerBll]
 })
-export class MotionZoneAnalyzerPage extends BaseReport implements OnInit, AfterViewInit {
+export class MotionZoneAnalyzerPage extends BaseReport implements OnInit {
 
   @ViewChild('searchSensor') searchSensor: any;
 
@@ -48,9 +46,7 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit, AfterV
     private device: DeviceService,
     protected chart: ChartService,
     public bll: MotionZoneAnalyzerBll,
-    public api: ApiService,
-    public popoverController: PopoverController,
-    private storage: StorageService
+    public popoverController: PopoverController
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -61,13 +57,13 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit, AfterV
     this.isLoading$ = this.bll.isLoading$;
     this.isResponseLoading$ = this.bll.isResponseLoading$;
 
-    this.storage.getAccessRole().then((access: any) => {
+    this.bll.storage.getAccessRole().then((access: any) => {
       const technology = access.TECHNOLOGY as string[];
       this.canManageSensor = technology?.includes('sensorManage');
     });
 
     this.bll.getSensorAssets().then(() => {
-      this.storage.getReportsData().then((data) => {
+      this.bll.storage.getReportsData().then((data) => {
         if (data) {
           let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
           if (storage_location) {
@@ -93,14 +89,14 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit, AfterV
       })
     });
 
-    this.storage.getUser().then((res: any) => {
+    this.bll.storage.getUser().then((res: any) => {
       this.imageUploadAllowed = toBoolean(res?.imageUpload);
     });
 
   }
 
-  ngAfterViewInit(): void {
-  }
+  // ngAfterViewInit(): void {
+  // }
 
   onLoadSensorConfig($params) {
     this.bll.onLoadSensorConfig($params.areaId, $params.sensorId, $params.config)
@@ -291,7 +287,7 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit, AfterV
       if (areaId) {
         formData.append('AreaId', areaId);
       }
-      const response = await this.api.post('vu-ai-sensor/capture-areas', formData).pipe(take(1)).toPromise();
+      await this.bll.api.post('vu-ai-sensor/capture-areas', formData).pipe(take(1)).toPromise();
       // Handle the response as needed
     } catch (error) {
       console.error('Error capturing areas:', error);

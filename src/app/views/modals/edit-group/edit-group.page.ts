@@ -4,7 +4,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { ModalController } from '@ionic/angular';
 import { Observable, take } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { EditGroupBll } from './edit-group.bll';
 
@@ -26,14 +25,13 @@ export class EditGroupPage implements OnInit {
   name: string
 
   get baseUrl(): string {
-    return this.storage.baseUrl;
+    return this.bll.storage.baseUrl;
   }
 
   constructor(
     private modalController: ModalController,
     public bll: EditGroupBll,
     private formBuilder: FormBuilder,
-    private storage: StorageService,
     private device: DeviceService,
     private dialog: MatDialog
   ) {

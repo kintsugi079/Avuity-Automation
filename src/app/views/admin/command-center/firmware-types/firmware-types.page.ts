@@ -146,6 +146,9 @@ export class FirmwareTypesPage extends BasePage implements OnInit {
 
   private showFirmwares(): void {
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const el = document.getElementById('firmwares');
         if (el) {

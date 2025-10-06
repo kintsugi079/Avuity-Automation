@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
-import { ActivatedRoute } from '@angular/router';
 import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
 import { IonicModule, ModalController, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
@@ -11,7 +10,6 @@ import { BasePage } from '../../commons/base.page';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
-import { ToastService } from '../../services/toast/toast.service';
 import { MapBll } from '../map/map.bll';
 import { AlertPage } from '../modals/alert/alert.page';
 import { BookingInfoPageModule } from '../modals/booking-info/booking-info.module';
@@ -47,7 +45,6 @@ export class HomePage extends BasePage implements OnInit {
   userName$: Observable<string>;
   start: string;
   end: string;
-  private timeZone: string;
   selectedSegmentWeb: string = 'all';
 
   isLoading$: Observable<boolean>;
@@ -68,6 +65,7 @@ export class HomePage extends BasePage implements OnInit {
   location: any;
   building: any;
   floor: any;
+
   areaId: number = null;
   locationId: number;
   UID: any;
@@ -91,9 +89,7 @@ export class HomePage extends BasePage implements OnInit {
     public dmts: DayMonthTranslateService,
     private modalController: ModalController,
     private device: DeviceService,
-    private route: ActivatedRoute,
     private alert: AlertService,
-    private toast: ToastService,
     private qr: BarcodeScanner,
     private nav: NavController,
     private mapBll: MapBll,
@@ -107,7 +103,7 @@ export class HomePage extends BasePage implements OnInit {
     this.initHome();
     if (this.isMobileDevice) {
       this.areaDetails$ = this.bll.areaDetails$;
-      this.getAreaDetailsSubscription();
+      this.subscribeAreaDetails();
     }
     this.addSubscription(this.mapBll.pageRefresh$.subscribe(() => {
       if (this.isDestroyed) {
@@ -120,7 +116,7 @@ export class HomePage extends BasePage implements OnInit {
 
   async ionViewWillEnter(): Promise<void> {
     if (this.isMobileDevice) {
-      this.locationId = +this.route.snapshot.paramMap.get('location');
+      this.locationId = +this.bll.route.snapshot.paramMap.get('location');
       if (this.locationId && this.locationId !== -1) {
         this.openMasterCheckIn(this.locationId);
       }
@@ -140,84 +136,88 @@ export class HomePage extends BasePage implements OnInit {
       this.userName$ = this.bll.userName$;
       this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
       this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-      this.timeZone = this.zoneName;
-      this.bll.getHomeData(this.start, this.end, this.timeZone);
+      this.bll.getHomeData(this.start, this.end);
     }
     const user = await this.bll.storage.getUser();
     user && this.alert.getAlertCount();
   }
 
-  getAreaDetailsSubscription() {
-    this.addSubscription(this.areaDetails$.subscribe((data) => {
+  private subscribeAreaDetails(): void {
+    this.addSubscription(this.areaDetails$.subscribe((data: any) => {
       if (this.isDestroyed) {
         return;
       }
-      if (data?.data) {
-        //check if valid area id
-        this.UID = data.data.UID;
-        if (!data.data.o365_name) {
+      const a = data?.data;
+      if (a) {
+        // check if valid area id
+        this.UID = a.UID;
+        const o365Name = a.o365_name;
+        if (!o365Name) {
           this.areaId = null;
-          this.toast.presentToast('Errors.area-not-allowed', 4000);
-        }
-        else {
+          this.bll.toast.presentToast('Errors.area-not-allowed');
+        } else {
           this.bll.storage.getUser().then((user: any) => {
-            let a = data.data;
             switch (user.utype) {
               case 'internal':
-                if (!a.o365_name) {
+                if (!o365Name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable', 4000);
-                } else if (isNaN(a.o365_name)) {
-                  if (a.o365_name.includes('google.com')) {
+                  this.bll.toast.presentToast('Errors.area-not-bookable');
+                } else if (isNaN(o365Name)) {
+                  if (o365Name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-google', 4000);
-                  } else if (!a.o365_name.includes('google.com')) {
+                    this.bll.toast.presentToast('Errors.login-via-google');
+                  } else if (!o365Name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-office365', 4000);
+                    this.bll.toast.presentToast('Errors.login-via-office365');
                   } else {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.area-not-bookable', 4000);
+                    this.bll.toast.presentToast('Errors.area-not-bookable');
                   }
                 } else {
                   this.bookingInfoScanSpace(this.areaId);
                 }
                 break;
-              case 'office365':
+
               case 'okta':
-                if (!a.o365_name) {
+              case 'office365':
+                if (!o365Name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable', 4000);
-                } else if (isNaN(a.o365_name)) {
-                  if (a.o365_name.includes('google.com')) {
+                  this.bll.toast.presentToast('Errors.area-not-bookable');
+                } else if (isNaN(o365Name)) {
+                  if (o365Name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-google', 4000);
-                  } else if (!a.o365_name.includes('google.com')) {
+                    this.bll.toast.presentToast('Errors.login-via-google');
+                  } else if (!o365Name.includes('google.com')) {
                     this.bookingInfoScanSpace(this.areaId);
                   }
                 } else {
                   this.bookingInfoScanSpace(this.areaId);
                 }
                 break;
+
               case 'google':
-                if (!a.o365_name) {
+                if (!o365Name) {
                   this.areaId = null;
-                  this.toast.presentToast('Errors.area-not-bookable', 4000);
-                } else if (isNaN(a.o365_name)) {
-                  if (a.o365_name.includes('google.com')) {
+                  this.bll.toast.presentToast('Errors.area-not-bookable');
+                } else if (isNaN(o365Name)) {
+                  if (o365Name.includes('google.com')) {
                     this.bookingInfoScanSpace(this.areaId);
-                  } else if (!a.o365_name.includes('google.com')) {
+                  } else if (!o365Name.includes('google.com')) {
                     this.areaId = null;
-                    this.toast.presentToast('Errors.login-via-office365', 4000);
+                    this.bll.toast.presentToast('Errors.login-via-office365');
                   }
                 } else {
                   this.bookingInfoScanSpace(this.areaId);
                 }
+                break;
+
+              default:
                 break;
             }
           });
         }
       }
-    }), 'areaDetailSub');
+    }), 'areaDetailsSub');
   }
 
   scan() {
@@ -245,17 +245,17 @@ export class HomePage extends BasePage implements OnInit {
             this.checkIfValidAreaID();
           } else {
             this.areaId = null;
-            this.toast.presentToast('Scan-QR.messages.QR-validation-check', 2000);
+            this.bll.toast.presentToast('Scan-QR.messages.QR-validation-check');
             // this.scan();
           }
         else {
           this.areaId = null;
-          this.toast.presentToast('Scan-QR.messages.QR-code-check', 2000);
+          this.bll.toast.presentToast('Scan-QR.messages.QR-code-check');
           // this.scan();
         }
     }).catch(() => {
       this.areaId = null;
-      this.toast.presentToast('Scan-QR.messages.initiating-QR-error', 2000);
+      this.bll.toast.presentToast('Scan-QR.messages.initiating-QR-error');
     });
   }
 
@@ -268,7 +268,7 @@ export class HomePage extends BasePage implements OnInit {
     })
   }
 
-  async bookingInfoScanSpace(areaId: any): Promise<any> {
+  private async bookingInfoScanSpace(areaId: any): Promise<any> {
     const modal = await this.modalController.create({
       component: BookingInfoPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-web',
@@ -342,8 +342,7 @@ export class HomePage extends BasePage implements OnInit {
 
       this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
       this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-      this.timeZone = this.zoneName;
-      this.bll.getHomeData(this.start, this.end, this.timeZone).then(() => {
+      this.bll.getHomeData(this.start, this.end).then(() => {
         this.getMap();
       });
     }
@@ -357,8 +356,9 @@ export class HomePage extends BasePage implements OnInit {
             this.location = res.location;
             this.building = res.building;
             this.floor = res.floor;
+            const floorId = this.floor.floorId;
             const month = this.moment(this.start).month() + 1;
-            this.mapBll.getBookingRestrictions(this.floor.floorId, null, month, this.start).then((date: any) => {
+            this.mapBll.getBookingRestrictions(floorId, month, this.start).then((date: any) => {
               if (this.isDestroyed) {
                 return;
               }
@@ -367,7 +367,7 @@ export class HomePage extends BasePage implements OnInit {
               }
               if (this.mapBll) {
                 const date = this.moment(this.start).format('YYYY-MM-DD');
-                this.mapBll.getMapData(this.floor.floorId, date, null, null, 'home-map-container');
+                this.mapBll.getMapData(floorId, date, null, null, 'home-map-container');
               }
             });
           }

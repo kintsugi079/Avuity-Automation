@@ -61,10 +61,10 @@ export class ErrorInterceptor implements HttpInterceptor {
                 const message: string = 'You are not allowed to perform this operation';
                 this.toast.showSnackbar(message);
               } else if (status == HttpStatusCode.MethodNotAllowed) {
-                this.toast.presentToast(error.error?.message, 4000);
+                this.toast.presentToast(error.error?.message);
               }
             } else if (status >= 500 && status < 600) {
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
             }
           }
           return throwError(() => error);

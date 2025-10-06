@@ -1,47 +1,50 @@
-.fab-button{
-    --background-activated: transparent !important;
-    --background-activated-opacity : 1 !important;
-    --background-hover: transparent;
-    --background-hover-opacity: 0;
+.fab-button {
+  --background-activated: transparent !important;
+  --background-activated-opacity: 1 !important;
+  --background-hover: transparent;
+  --background-hover-opacity: 0;
 }
+
 .safe--area {
-    padding-top: constant(safe-area-inset-top);
-    padding-top: env(safe-area-inset-top);
-    --ion-safe-area-top: 20px;
-    --ion-safe-area-bottom: 20px; 
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top);
+  --ion-safe-area-top: 20px;
+  --ion-safe-area-bottom: 20px;
 }
-.mat-drawer-container{
-    position:absolute !important;
-    background-color: transparent  !important;
-    top: 0;
-    right: 0;
 
+.mat-drawer-container {
+  position: absolute !important;
+  background-color: transparent !important;
+  top: 0;
+  right: 0;
 }
+
 .mat-drawer-container .mat-drawer-content {
-   background-color: transparent !important;
+  background-color: transparent !important;
 }
 
-.drawer-left{
+.drawer-left {
   width: 90%;
   max-width: 400px;
   height: 200px;
   border-bottom: 1px solid lightgray;
 }
 
-.qr-code{
-    position: fixed !important;
-    bottom: 15px !important;
-    right: 15px !important;
-    min-width: 131px;
-    max-width: 300px;
-    width: 10%;
-    text-align: center;
+.qr-code {
+  position: fixed !important;
+  bottom: 15px !important;
+  right: 15px !important;
+  min-width: 131px;
+  max-width: 300px;
+  width: 10%;
+  text-align: center;
 }
 
-.qr-code>div{
+.qr-code > div {
   font-size: max(0.7vw, 12px);
 }
-.qr-code>img{
+
+.qr-code > img {
   width: 70%;
   min-width: 100px;
   max-width: 200px;
@@ -50,7 +53,7 @@
   margin-right: auto;
 }
 
-.legend-container{
+.legend-container {
   position: fixed !important;
   top: 0px !important;
   left: 0px !important;
@@ -59,10 +62,11 @@
 .legends {
   margin-left: 45px;
   margin-top: 10px;
+
   ion-label {
-      padding: 2px 6px;
-      text-align: center !important;
-      font-size: 12px !important;
-      white-space: nowrap !important;
+    padding: 2px 6px;
+    text-align: center !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
   }
 }

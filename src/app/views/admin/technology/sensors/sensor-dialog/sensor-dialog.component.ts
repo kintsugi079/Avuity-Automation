@@ -220,6 +220,9 @@ export class SensorDialogComponent extends Base implements OnInit {
   private setDefaultSensorSelection(): void {
     const to = setTimeout(() => {
       clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
       const sensor = this.sensorTypes.find(x => x.sensorTypeName == 'VUAI_SENSOR');
       if (sensor) {
         this.SensorTypeId = sensor.SensorTypeId;
@@ -337,10 +340,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -364,10 +367,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -392,10 +395,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -424,10 +427,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.bll.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.bll.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }

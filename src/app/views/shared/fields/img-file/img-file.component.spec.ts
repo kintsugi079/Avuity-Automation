@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { ImgFileComponent } from './img-file.component';
+import { ImageFileComponent } from './img-file.component';
 
-describe('ImgFileComponent', () => {
-  let component: ImgFileComponent;
-  let fixture: ComponentFixture<ImgFileComponent>;
+describe('ImageFileComponent', () => {
+  let component: ImageFileComponent;
+  let fixture: ComponentFixture<ImageFileComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ImgFileComponent],
+      declarations: [ImageFileComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ImgFileComponent);
+    fixture = TestBed.createComponent(ImageFileComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

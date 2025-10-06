@@ -144,7 +144,7 @@ export class EditorService extends BaseService {
           }
           clearTimeout(this.scrollTimeout);
           scroll();
-        }, 0);
+        });
       }
     }));
 

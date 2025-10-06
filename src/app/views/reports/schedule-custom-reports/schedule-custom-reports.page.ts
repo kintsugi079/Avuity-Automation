@@ -5,8 +5,6 @@ import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
-import { ApiService } from '../../../services/api/api.service';
-import { ToastService } from '../../../services/toast/toast.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
 import { CustomReport, ScheduleCustomReportsBll } from './schedule-custom-reports.bll';
@@ -35,9 +33,7 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
 
   constructor(
     public bll: ScheduleCustomReportsBll,
-    private dialog: MatDialog,
-    private api: ApiService,
-    private toast: ToastService,
+    private dialog: MatDialog
   ) {
     super(bll)
   }
@@ -111,24 +107,24 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
     const formData = new FormData();
     formData.append('ReportId', item.ReportId);
     let url: string = `scheduled-report/run-scheduled-report-now?ReportId=${item.ReportId}`;
-    this.addSubscription(this.api.get(url)
+    this.addSubscription(this.bll.api.get(url)
       .pipe(take(1))
       .subscribe({
         next: (res: any) => {
           if (this.isDestroyed) {
             return;
           }
-          this.toast.presentToast('Sent successfully', 1000, 'success')
+          this.bll.toast.presentToast('Sent successfully', 1000, 'success')
           this.isLoading = false;
         },
         error: (error) => {
           switch (error.error.statusCode) {
             case 400:
-              this.toast.presentToast(error.error.message, 2000);
+              this.bll.toast.presentToast(error.error.message);
               this.isLoading = false;
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.bll.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading = false;
               break;
           }

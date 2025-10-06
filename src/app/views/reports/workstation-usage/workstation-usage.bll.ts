@@ -143,8 +143,8 @@ export class WorkstationUsageBll extends BaseReportBll {
 
   constructor(injector: Injector,
     private system: SystemService,
-    private popoverController: PopoverController,
-    private mapService: HeatMapService
+    private mapService: HeatMapService,
+    private popoverController: PopoverController
   ) {
     super(injector);
   }

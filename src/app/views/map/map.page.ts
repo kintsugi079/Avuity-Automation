@@ -1,16 +1,16 @@
 import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { AlertController, ModalController, NavController } from '@ionic/angular';
+import { AlertController, NavController } from '@ionic/angular';
 import { CountdownComponent } from 'ngx-countdown';
 import { take } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { TimeRange } from '../../commons/dates';
+import { Organizer } from '../../commons/organizer';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
 import { SystemService } from '../../services/system/system.service';
 import { EmergencyPersonnel, emergencyPersonnels } from '../admin/system/users/users.model';
-import { GeneralAdmissionPage } from '../modals/general-admission/general-admission.page';
+import { GeneralAdmissionPage } from './general-admission/general-admission.page';
 import { MapDetailsComponent } from './map-details/map-details.component';
 import { MapFiltersPage } from './map-filters/map-filters.page';
 import { MapBll } from './map.bll';
@@ -27,6 +27,10 @@ export class MapPage extends BasePage {
 
   @ViewChild('cd', { static: false }) private countdown: CountdownComponent;
 
+  isMobileDevice: boolean;
+
+  isRealMobile: boolean;
+
   isLoading: boolean = true;
 
   isFiltersLoading: boolean;
@@ -34,8 +38,6 @@ export class MapPage extends BasePage {
   private selectedFilter: string;
 
   private editAreaId: any;
-
-  isGeneralAdmission: boolean = true;
 
   private floorId: string;
 
@@ -45,9 +47,13 @@ export class MapPage extends BasePage {
 
   endTime: string;
 
+  isGeneralAdmission: boolean = true;
+
   private fromFavorites: boolean;
 
   private fromBookings: boolean;
+
+  private fromCalendar: boolean;
 
   private isFromCommunity: boolean;
 
@@ -75,15 +81,11 @@ export class MapPage extends BasePage {
 
   private UID: any;
 
-  private generalAdmissionId: any;
+  private gaId: any;
 
   private groupId: number;
 
   private userId: number;
-
-  isMobileDevice: boolean;
-
-  isRealMobile: boolean;
 
   // Filters
   private capacityFilter: string;
@@ -93,8 +95,6 @@ export class MapPage extends BasePage {
   private areaTypeFilter: AreaType[];
 
   private amenityFilter: Amenity[];
-
-  private selectedOrganizer: any;
 
   get emergencyPersonnel(): EmergencyPersonnel {
     return this.bll.emergencyPersonnel;
@@ -120,12 +120,14 @@ export class MapPage extends BasePage {
     return this.isLoading || this.bll.isEPBookingsLoading;
   }
 
+  get isGuestMode(): boolean {
+    return !!this.bll.guest;
+  }
+
   constructor(
-    private modalController: ModalController,
     public dmts: DayMonthTranslateService,
     private alertCtl: AlertController,
     private cdr: ChangeDetectorRef,
-    private route: ActivatedRoute,
     private system: SystemService,
     private device: DeviceService,
     private alert: AlertService,
@@ -138,13 +140,7 @@ export class MapPage extends BasePage {
   }
 
   ngAfterViewInit(): void {
-    const to = setTimeout(() => {
-      clearTimeout(to);
-      if (this.isDestroyed) {
-        return;
-      }
-      this.bll.setCountdownComponent(this.countdown);
-    }, 300);
+    this.bll.setCountdownComponent(this.countdown);
   }
 
   ionViewDidEnter(): void {
@@ -173,8 +169,11 @@ export class MapPage extends BasePage {
       if (this.isDestroyed) {
         return;
       }
+      if (this.isLoading == loading) {
+        return;
+      }
       this.isLoading = loading;
-      if (!loading && this.isRealMobile) {
+      if (!loading && this.isMobileDevice) {
         this.cdr.detectChanges(); // Trigger change detection
       }
     }), 'loadingSub');
@@ -202,9 +201,10 @@ export class MapPage extends BasePage {
     this.fromViewMap = history.state.fromViewMap;
     this.UID = history.state.UID;
     this.editAreaId = history.state.areaId;
-    this.generalAdmissionId = history.state.generalAdmissionId;
-    this.fromBookings = history.state.fromBookings
-    this.fromFavorites = history.state.fromFavorites
+    this.gaId = history.state.generalAdmissionId;
+    this.fromBookings = history.state.fromBookings;
+    this.fromFavorites = history.state.fromFavorites;
+    this.fromCalendar = history.state.fromCalendar;
     this.startTime = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
     this.endTime = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
     this.bll.timeZone = history.state.timeZone;
@@ -217,10 +217,10 @@ export class MapPage extends BasePage {
         this.endTime = history.state.endTime;
       }
       this.userId = history.state.userId;
-      this.groupId = history.state.groupId
+      this.groupId = history.state.groupId;
 
       const month = this.moment(this.date).month() + 1;
-      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+      this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
         if (this.isDestroyed) {
           return;
         }
@@ -240,7 +240,7 @@ export class MapPage extends BasePage {
         this.endTime = history.state.endTime;
       }
       const month = this.moment(this.date).month() + 1;
-      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+      this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
         if (this.isDestroyed) {
           return;
         }
@@ -248,7 +248,7 @@ export class MapPage extends BasePage {
           this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
           this.date = date;
         }
-        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, null, this.UID, this.editAreaId, this.generalAdmissionId);
+        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, null, this.UID, this.editAreaId, this.gaId);
       });
     } else if (this.fromBookings) {
       this.floorId = history.state.floorId;
@@ -259,7 +259,7 @@ export class MapPage extends BasePage {
       }
       const bookings = history.state.bookings;
       const month = this.moment(this.date).month() + 1;
-      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+      this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
         if (this.isDestroyed) {
           return;
         }
@@ -267,7 +267,7 @@ export class MapPage extends BasePage {
           this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
           this.date = date;
         }
-        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, null, this.generalAdmissionId, null, bookings);
+        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, null, this.gaId, null, bookings);
       });
     } else if (this.fromFavorites) {
       const user = await this.bll.storage.getUser();
@@ -277,7 +277,7 @@ export class MapPage extends BasePage {
       this.editAreaId = history.state.areaId;
 
       const month = this.moment(this.date).month() + 1;
-      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+      this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
         if (this.isDestroyed) {
           return;
         }
@@ -292,7 +292,7 @@ export class MapPage extends BasePage {
         this.date = history.state.date;
       }
       const month = this.moment(this.date).month() + 1;
-      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
+      this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
         if (this.isDestroyed) {
           return;
         }
@@ -302,8 +302,14 @@ export class MapPage extends BasePage {
         this.bll.getMapData(this.floorId, this.date, null, null, 'map-container');
       });
     } else {
-      this.floorId = this.route.snapshot.paramMap.get('floorId');
+      this.floorId = this.bll.route.snapshot.paramMap.get('floorId');
+
       if (!this.floorId || this.floorId == '-1') {
+
+        if (history.state.date) {
+          this.date = history.state.date;
+        }
+
         this.bll.storage.getBuildingFloor().then(async (res: any) => {
           if (!res?.location) {
             const booking = await this.bll.getLastBooking();
@@ -319,9 +325,7 @@ export class MapPage extends BasePage {
             this.floorId = res.floor.floorId;
             this.createMap(timeZone);
           }
-        }).catch((e) => {
-          console.error(e);
-        })
+        });
       } else {
         this.createMap();
       }
@@ -329,34 +333,46 @@ export class MapPage extends BasePage {
     this.bll.clearAllFilters();
   }
 
-  private createMap(timeZone?: string): void {
-    if (timeZone) {
+  private async createMap(timeZone?: string): Promise<void> {
+    if (!timeZone) {
+      console.warn('No timezone found');
+      // TODO: show floor selection popup for missing timeZone
+    } else {
       this.bll.timeZone = timeZone;
-      this.date = this.moment(this.moment(this.date).tz(timeZone).format('YYYY-MM-DD')).toDate();
-    }
-    this.bll.storage.getAccessRole().then((access: any) => {
-      if (access.BOOKING?.includes('manageUserBooking')) {
-        this.bll.storage.getUser().then((user: any) => {
-          this.selectedOrganizer = {
-            username: user.username,
-            UserId: user.UserId,
-            email: user.email
-          };
-          this.bll.setOrganizer(this.selectedOrganizer);
-        });
-      } else {
-        this.selectedOrganizer = null;
+      if (!this.fromCalendar) {
+        this.date = this.moment(this.moment(this.date).tz(timeZone).format('YYYY-MM-DD')).toDate();
       }
-      const month = this.moment(this.date).month() + 1;
-      this.bll.getBookingRestrictions(this.floorId, this.selectedOrganizer, month, this.date).then((date: any) => {
-        if (this.isDestroyed) {
-          return;
-        }
-        if (date) {
-          this.date = date;
-        }
-        this.bll.getMapData(this.floorId, this.date, null, null, 'map-container');
-      });
+    }
+    let organizer: Organizer;
+    const access: any = await this.bll.storage.getAccessRole();
+    if (access.BOOKING?.includes('manageUserBooking')) {
+      const user: any = await this.bll.storage.getUser();
+      if (user) {
+        organizer = {
+          username: user.username,
+          UserId: user.UserId,
+          email: user.email
+        };
+      }
+    }
+    this.bll.organizer = organizer;
+    const month = this.moment(this.date).month() + 1;
+    this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
+      if (this.isDestroyed) {
+        return;
+      }
+
+      if (this.fromCalendar && date && date != this.date) {
+        this.bll.loadingSubject.next(false);
+        this.popupMapDetails(true, true);
+        return;
+      }
+
+      if (!this.fromCalendar && date) {
+        this.date = date;
+      }
+
+      this.bll.getMapData(this.floorId, this.date, null, null, 'map-container');
     });
   }
 
@@ -371,13 +387,12 @@ export class MapPage extends BasePage {
       }
     ];
     if (!this.fromEditBooking && !this.fromFavorites && !this.fromBookings) {
-      buttons.push(
-        {
-          text: 'Change Floor',
-          handler: () => {
-            this.popupMapDetails(true);
-          }
-        })
+      buttons.push({
+        text: 'Change Floor',
+        handler: () => {
+          this.popupMapDetails(true);
+        }
+      });
     }
     const alert = await this.alertCtl.create({
       message: 'You are not allowed to book on this floor',
@@ -393,9 +408,9 @@ export class MapPage extends BasePage {
   }
 
   async openMapFilters(opts = {}) {
-    const modal = await this.modalController.create({
+    const modal = await this.bll.modalController.create({
       component: MapFiltersPage,
-      ...opts,
+      ...opts
     });
     modal.onDidDismiss().then((data: any) => {
       if (data.data === undefined) {
@@ -460,7 +475,7 @@ export class MapPage extends BasePage {
     await modal.present();
   }
 
-  async openMapFilterModal(filter: string) {
+  async openMapFilterModal(filter: string): Promise<void> {
     this.selectedFilter = filter;
     await this.openMapFilters({
       breakpoints: [0, 0.2, 0.5, 1],
@@ -478,18 +493,19 @@ export class MapPage extends BasePage {
     });
   }
 
-  async popupMapDetails(firstEntry?: boolean): Promise<any> {
+  async popupMapDetails(firstEntry?: boolean, fromRestrictions?: boolean): Promise<any> {
     this.noFloorSelected = false;
     const opts = this.isMobileDevice ? {
       breakpoints: [0, 0.5, 0.8, 1.0],
       initialBreakpoint: 1.0,
     } : {};
-    const modal = await this.modalController.create({
+    const modal = await this.bll.modalController.create({
       ...opts,
       component: MapDetailsComponent,
       backdropDismiss: true,
       cssClass: this.isMobileDevice ? '' : 'map-details-web',
       componentProps: {
+        fromRestrictions,
         fromNavigation: (!this.fromBookings && !this.fromFavorites && !this.fromEditBooking && !this.isFromCommunity && !this.isFromCommunityGA && !this.fromViewMap) ? true : false,
         date: this.date,
         startTime: this.startTime,
@@ -497,26 +513,32 @@ export class MapPage extends BasePage {
         mapBll: this.bll
       }
     });
-    modal.onDidDismiss().then((data: any) => {
-      if (data.data) {
+    modal.onDidDismiss().then((res: any) => {
+      const data = res.data;
+      if (data) {
         this.noFloorSelected = false;
         this.clearNeighborhoodFilter();
-        this.date = data.data.date
-        this.floorId = data.data.floorId;
-        this.bll.timeZone = data.data.timeZone;
-        this.startTime = data.data.startTime;
-        this.endTime = data.data.endTime;
-        this.selectedOrganizer = data.data.organizer;
-        this.bll.setOrganizer(this.selectedOrganizer);
+        this.date = data.date
+        this.floorId = data.floorId;
+        this.bll.timeZone = data.timeZone;
+        this.startTime = data.startTime;
+        this.endTime = data.endTime;
+        this.bll.organizer = data.organizer;
+        this.bll.guest = data.guest;
         this.isFromCommunity = false;
         if (!firstEntry) {
           this.bll.updateMap(this.floorId, this.date, this.startTime, this.endTime, 'map-container');
         } else {
           this.bll.clearMap();
-          this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, this.editAreaId, this.generalAdmissionId);
+          this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, this.editAreaId, this.gaId);
         }
-      } else if (!this.floorId) {
-        this.noFloorSelected = true;
+      } else {
+        if (this.fromCalendar && fromRestrictions) {
+          this.nav.back();
+        }
+        if (!this.floorId) {
+          this.noFloorSelected = true;
+        }
       }
     });
     return await modal.present();
@@ -632,32 +654,30 @@ export class MapPage extends BasePage {
   }
 
   async openGeneralAdmissionModal(): Promise<any> {
-    let opts = {};
-    if (this.isMobileDevice) {
-      opts = {
-        breakpoints: [0, 0.5, 0.8, 1.0],
-        initialBreakpoint: 1.0,
-      };
-    }
-    const modal = await this.modalController.create({
+    const opts = this.isMobileDevice ? {
+      breakpoints: [0, 0.5, 0.8, 1.0],
+      initialBreakpoint: 1.0
+    } : {};
+    const modal = await this.bll.modalController.create({
       ...opts,
       component: GeneralAdmissionPage,
       backdropDismiss: false,
-      cssClass: this.isMobileDevice ? 'map-ga-mobile' : 'map-ga-web',
+      cssClass: this.isMobileDevice ? '' : 'map-ga-web',
       componentProps: {
         floorId: this.floorId,
         selectedDate: this.date,
         bookingUID: this.UID,
-        generalAdmissionId: this.generalAdmissionId,
+        gaId: this.gaId,
         areaId: this.editAreaId,
         timeZone: this.bll.timeZone,
-        organizer: this.selectedOrganizer
+        organizer: this.bll.organizer,
+        bookingRestrictions: this.bll.bookingRestrictions
       }
     });
     modal.onDidDismiss().then((data: any) => {
       if (data.data) {
         this.bll.clearMap();
-        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, this.editAreaId, this.generalAdmissionId);
+        this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, this.editAreaId, this.gaId);
       }
     });
     return await modal.present();

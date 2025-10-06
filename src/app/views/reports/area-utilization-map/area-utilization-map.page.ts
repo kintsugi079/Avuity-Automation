@@ -43,7 +43,7 @@ export class AreaUtilizationMapPage extends BaseReport implements OnInit {
       }).catch(error => {
         console.error('Error fetching map data:', error);
         this.isLoading = false;
-        this.toast.presentToast(error, 4000);
+        this.toast.presentToast(error);
       });
 
     }));

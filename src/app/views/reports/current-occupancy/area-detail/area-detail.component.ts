@@ -1,9 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { PopoverController } from '@ionic/angular';
-import { StorageService } from '../../../../services/storage/storage.service';
 import { celsiusToFahrenheit, isNumeric } from '../../../../utils/utils';
 import { layer } from '../current-occupancy.model';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,
@@ -60,7 +58,7 @@ export class AreaDetailComponent {
     return this.layer.sensorStatusMessage;
   }
 
-  constructor(private popoverController: PopoverController, private storage: StorageService) {
+  constructor(private popoverController: PopoverController) {
     // Do nothing
   }
 

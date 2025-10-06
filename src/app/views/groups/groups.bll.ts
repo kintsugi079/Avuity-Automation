@@ -1,22 +1,24 @@
 
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
-import { ApiService } from '../../services/api/api.service';
+import { BaseBll } from '../../commons/base.bll';
 import { group } from './groups.model';
 
 @Injectable()
-export class GroupsBll {
+export class GroupsBll extends BaseBll {
 
-    private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+    private loadingSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
     private groups: BehaviorSubject<group[]> = new BehaviorSubject<group[]>(null);
 
-    constructor(private api: ApiService) { }
+    constructor(injector: Injector) {
+        super(injector);
+    }
 
     getGroupsData(): void {
-        this.isLoading.next(true);
+        this.loadingSubject.next(true);
         const url: string = 'group/get-groups';
         this.api.get(url)
-            .pipe(take(1), finalize(() => this.isLoading.next(false)))
+            .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
             .subscribe((res) => {
                 if (res.statusCode == 200) {
                     const groupsData = res.data;
@@ -30,7 +32,7 @@ export class GroupsBll {
     }
 
     get isLoading$(): Observable<boolean> {
-        return this.isLoading.asObservable();
+        return this.loadingSubject.asObservable();
     }
 
     get groups$(): Observable<group[]> {

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
 import { getCenter } from 'ol/extent';
 import { defaults, DragRotateAndZoom as RotateAndZoom } from 'ol/interaction';
 import ImageLayer from 'ol/layer/Image';
@@ -16,7 +16,7 @@ import { addSensorMarkers, createFeatureLabelStyle, DEFAULT_COLOR_FEATURE, drawA
   templateUrl: './floor-map.component.html',
   styleUrls: ['./floor-map.component.scss'],
 })
-export class FloorMapComponent implements OnInit, AfterViewInit, OnDestroy {
+export class FloorMapComponent implements AfterViewInit, OnDestroy {
 
   @Input() title: string;
   @Input() mapId: string;
@@ -29,16 +29,7 @@ export class FloorMapComponent implements OnInit, AfterViewInit, OnDestroy {
   @Output() onInitMap: EventEmitter<any> = new EventEmitter();
 
   constructor(private api: ApiService) {
-
-  }
-
-  ngOnDestroy(): void {
-    this.map?.destroy();
-  }
-
-
-  ngOnInit(): void {
-
+    // noop
   }
 
   async ngAfterViewInit() {
@@ -82,8 +73,20 @@ export class FloorMapComponent implements OnInit, AfterViewInit, OnDestroy {
       }
 
       this.onInitMap.emit({ map: this.map });
-      setTimeout((function () { this.map.resizeMap() }).bind(this), 1000);
+      const to = setTimeout(() => {
+        clearTimeout(to);
+        if (!this.map) {
+          return;
+        }
+        this.map.resizeMap();
+      }, 1000);
 
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.map) {
+      this.map.destroy();
     }
   }
 

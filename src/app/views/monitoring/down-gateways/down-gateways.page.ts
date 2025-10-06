@@ -5,11 +5,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { ActivatedRoute, Params } from '@angular/router';
+import { Params } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
-import { ApiService } from '../../../services/api/api.service';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
@@ -160,9 +159,7 @@ export class DownGatewaysPage extends BasePage implements OnInit {
   constructor(
     public bll: DownGatewaysBll,
     private nav: NavController,
-    private route: ActivatedRoute,
-    private dialog: MatDialog,
-    private api: ApiService
+    private dialog: MatDialog
   ) {
     super(bll);
   }
@@ -175,7 +172,7 @@ export class DownGatewaysPage extends BasePage implements OnInit {
     this.displayedColumns.splice(0, 0, 'select'); // use unshift
     this.viewTabletSettings = true;
     this.setSelectionModel();
-    this.addSubscription(this.route.queryParams.subscribe(params => {
+    this.addSubscription(this.bll.route.queryParams.subscribe(params => {
       this.params = params;
       this.setSelections();
       this.handleQueryParams();
@@ -460,7 +457,7 @@ export class DownGatewaysPage extends BasePage implements OnInit {
         const gateways = this.selection.hasValue() ? this.selection.selected.join() : '';
         formData.append('gateways', gateways);
 
-        this.addSubscription(this.api.post(url, formData)
+        this.addSubscription(this.bll.api.post(url, formData)
           .pipe(
             take(1),
             finalize(() => this.busy = false)

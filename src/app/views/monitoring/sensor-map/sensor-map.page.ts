@@ -1,7 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { MapBrowserEvent } from 'ol';
@@ -18,8 +17,8 @@ import { MapBll } from '../../admin/campus/maps/view-map/map.bll';
 import { OverlayService } from '../../admin/campus/maps/view-map/popup/overlay.service';
 import { PopupComponent } from '../../admin/campus/maps/view-map/popup/popup.component';
 import { SensorMap } from '../sensor-map/sensor-map.model';
-import { SensorMapBll } from './sensor-map.bll';
 import { MapService } from './map.service';
+import { SensorMapBll } from './sensor-map.bll';
 
 @Component({
   standalone: false,
@@ -87,14 +86,13 @@ export class SensorMapPage extends BasePage implements OnInit {
   }
 
   constructor(
-    public bll: SensorMapBll,
-    private mapService: MapService,
-    private formBuilder: FormBuilder,
-    private changeDetectorRef: ChangeDetectorRef,
-    private route: ActivatedRoute,
     private datePipe: DatePipe,
+    private mapService: MapService,
+    private cdr: ChangeDetectorRef,
     private overlay: OverlayService,
-    private mapBll: MapBll
+    private formBuilder: FormBuilder,
+    private mapBll: MapBll,
+    public bll: SensorMapBll
   ) {
     super(bll);
   }
@@ -109,7 +107,7 @@ export class SensorMapPage extends BasePage implements OnInit {
 
     this.addSubscription(this.bll.isLoadingAssets$.subscribe(loading => {
       if (loading) return;
-      this.addSubscription(this.route.queryParams.subscribe(params => {
+      this.addSubscription(this.bll.route.queryParams.subscribe(params => {
         if (params.buildingId) {
           this.getControl('BuildingId').setValue(params.buildingId);
           this.onBuildingChanged(params.buildingId);
@@ -221,7 +219,7 @@ export class SensorMapPage extends BasePage implements OnInit {
     // Clear layerGroups array and reset control value
     this.layerGroups = [];
     this.resetControl('layerGroups');
-    this.changeDetectorRef.detectChanges(); // Trigger change detection
+    this.cdr.detectChanges(); // Trigger change detection
 
     this.bll.layers$.subscribe(res => {
 
@@ -256,7 +254,7 @@ export class SensorMapPage extends BasePage implements OnInit {
 
       // Update the form control explicitly with the new layerGroups data
       this.resetControl('layerGroups');
-      this.changeDetectorRef.detectChanges(); // Trigger another change detection to reflect the new data
+      this.cdr.detectChanges(); // Trigger another change detection to reflect the new data
     });
 
     this.showFloorMap = true;

@@ -36,11 +36,11 @@ export class TabletSettingsBll extends BaseBll {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 reject(error)
                 break;
             }
@@ -66,11 +66,11 @@ export class TabletSettingsBll extends BaseBll {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 reject(error)
                 break;
             }
@@ -106,10 +106,10 @@ export class TabletSettingsBll extends BaseBll {
             reject();
             switch (err.error.statusCode) {
               case 404:
-                this.toast.presentToast(err.error.message, 2000);
+                this.toast.presentToast(err.error.message);
                 break;
               default:
-                this.toast.presentToast('Errors.Issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.Issue-connecting-to-server');
                 break;
             }
           }
@@ -134,11 +134,11 @@ export class TabletSettingsBll extends BaseBll {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 reject(error)
                 break;
             }
@@ -168,11 +168,11 @@ export class TabletSettingsBll extends BaseBll {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 reject(error)
                 break;
             }

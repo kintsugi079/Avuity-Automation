@@ -1,9 +1,9 @@
 <ion-header>
   <div class="bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
     <label class="text-gray-700 font-semibold text-lg">
-      {{'General.select-floor'| translate}}
+      {{'General.select-floor' | translate}}
     </label>
-    <button matIconbutton aria-label="close dialog" (click)="closeModal(false)">
+    <button matIconButton aria-label="close dialog" (click)="closeModal(false)">
       <mat-icon style="opacity: 0.70;">close</mat-icon>
     </button>
   </div>
@@ -14,7 +14,45 @@
 
   <form [formGroup]="form">
 
-    <ng-container *ngIf="getControl('organizer')">
+    <div *ngIf="getControl('isGuestBooking')" class="w-full pl-[2px]">
+      <div class="w-full checkbox">
+        <mat-checkbox class="w-full my-6" color="primary" formControlName="isGuestBooking">
+          {{'General.guest-booking' | translate}}
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <ng-container *ngIf="enabledGuestBooking && getControl('guestEmail')">
+      <ion-item class="w-full pt-2">
+        <div class="w-full h-[80px]">
+          <ion-label>
+            {{'General.guest-email' | translate}}<ion-text color="danger"> *</ion-text>
+          </ion-label>
+          <input type="text" id="focusField" formControlName="guestEmail" autocomplete="off"
+            class="block w-full !p-0 !border-0 !h-7" (blur)="onFocusOutEmail()">
+          <ng-container *ngVar="form.controls.guestEmail as c">
+            <mat-hint class="py-1" *ngIf="c.pristine && c.errors?.required">
+              <span class="field-hint">
+                * {{'Hints.required' | translate}}
+              </span>
+            </mat-hint>
+            <mat-hint class="py-1" *ngIf="c.valid">
+              <span class="field-ok">
+                {{'Hints.valid-email' | translate}}
+              </span>
+            </mat-hint>
+            <mat-error class="py-1" *ngIf="c.dirty && c.errors?.required">
+              {{'Errors.required-email' | translate}}
+            </mat-error>
+            <mat-error class="py-1" *ngIf="c.errors?.email">
+              {{'Errors.invalid-email' | translate}}
+            </mat-error>
+          </ng-container>
+        </div>
+      </ion-item>
+    </ng-container>
+
+    <ng-container *ngIf="!enabledGuestBooking && getControl('organizer')">
       <ion-item class="w-full pt-2">
         <div class="w-full">
           <ion-label>
@@ -54,7 +92,8 @@
 
     <ion-item class="w-full pt-2">
       <div class="w-full">
-        <ion-label>{{'General.floor' | translate}}<ion-text color="danger"> *</ion-text>
+        <ion-label>
+          {{'General.floor' | translate}}<ion-text color="danger"> *</ion-text>
         </ion-label>
         <mat-search-select [disabled]="!building" [options]="assets?.floors" [model]="getControl('floor')"
           placeholder="{{'General.select-floor' | translate}}" labelKey="floorName" valueKey="floorId"
@@ -64,6 +103,11 @@
     </ion-item>
   </form>
 
+  <ion-text *ngIf="fromRestrictions" color="danger" class="ml-4 mb-3 block">
+    Booking is restricted for {{stateDate | date:'MM/dd/yyyy'}} ({{ dmts.translateDay(stateDate | date:'EEE')}})
+    <!-- {{'Map.warning-for-booking-restrictions' | translate}} -->
+  </ion-text>
+
   <ion-item class="w-full pt-2" lines="none">
     <ion-label>
       {{'General.dates-to-reserve' | translate}}<ion-text color="danger"> *</ion-text>
@@ -71,12 +115,13 @@
     <button
       class="text-primary inline-flex items-center rounded border border-primary ring-1 ring-primary mr-0.5 bg-white px-2 py-1 text-xs font-medium shadow-sm disabled:ring-gray-300 disabled:text-gray-300"
       [disabled]="!floor" (click)="popupDatePicker($event)">
-      {{'General.choose-dates' | translate}}</button>
+      {{'General.choose-dates' | translate}}
+    </button>
     <ion-spinner *ngIf="isDatesLoading" style="margin-left: 12px;" name="crescent" color="primary"></ion-spinner>
   </ion-item>
 
   <ion-item>
-    <ion-note *ngIf="(date && location && building && floor) else showSelect" slot="end">
+    <ion-note *ngIf="(date && location && building && floor); else showSelect" slot="end">
       {{date | date:'MM/dd/yyyy'}} ({{ dmts.translateDay(date | date:'EEE')}})
     </ion-note>
     <ng-template #showSelect>
@@ -90,7 +135,7 @@
 
   <ion-item id="click-trigger-start">
     <ion-label>
-      {{'General.start-time'| translate}}<ion-text color="danger"> *</ion-text>
+      {{'General.start-time' | translate}}<ion-text color="danger"> *</ion-text>
     </ion-label>
     <div class="flex items-center h-8 px-1">
       <div class="px-1">
@@ -142,16 +187,17 @@
 
   <ion-text *ngIf="timeError" color="danger">
     <div class="text-xs flex items-center align-center">
-      <ion-icon class="text-xs ml-3" src="./../../../../../assets/icon/svg/alert-circle-outline.svg" color="danger"
-        size="small"></ion-icon>
-      <span>{{'Reserve-popup.time.errors.time-error' | translate}}</span>
+      <ion-icon class="text-xs ml-3 mr-3" src="./../../../../../assets/icon/svg/alert-circle-outline.svg" color="danger"
+        size="small">
+      </ion-icon>
+      <span>{{'Map.select-floor.time-error' | translate}}</span>
     </div>
   </ion-text>
   <div *ngIf="!timeError" class="min-h-[18px]"></div>
 </ion-list>
 
 <ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
-  <button [disabled]="!floor || timeError || !date" (click)="closeModal(true)" size="default" expand="block"
+  <button [disabled]="!canSave" (click)="closeModal(true)" size="default" expand="block"
     class="text-white bg-primary w-full py-4 rounded-md disabled:contrast-50">
     {{'Map.select-floor.save-changes' | translate}}
   </button>

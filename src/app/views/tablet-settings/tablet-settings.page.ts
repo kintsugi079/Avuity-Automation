@@ -1,11 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { AlertController, IonicModule, NavController } from '@ionic/angular';
 import * as XLSX from 'xlsx';
 import { BasePage } from '../../commons/base.page';
 import { TabletSettingsBll } from './tablet-settings.bll';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   standalone: true,
@@ -43,7 +42,6 @@ export class TabletSettingsPage extends BasePage implements OnInit {
 
   constructor(
     public bll: TabletSettingsBll,
-    private route: ActivatedRoute,
     private nav: NavController,
     private alert: AlertController
   ) {
@@ -52,7 +50,7 @@ export class TabletSettingsPage extends BasePage implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
-    this.addSubscription(this.route.queryParams.subscribe(async params => {
+    this.addSubscription(this.bll.route.queryParams.subscribe(async params => {
       const areaIds = params.areas;
       if (!areaIds?.length) {
         return;
@@ -99,7 +97,7 @@ export class TabletSettingsPage extends BasePage implements OnInit {
   addAreas(): void {
     const ids = this.areaList.map(x => x.AreaId).sort((a: any, b: any) => a - b);
     const url = `areas?selectedAreas=${ids}`;
-    this.nav.navigateRoot(url);
+    this.nav.navigateForward(url);
   }
 
   async exportToExcel() {

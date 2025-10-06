@@ -3,11 +3,8 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { BaseReport } from '../base.report';
 import { SensorDashboardBll } from './sensor-dashboard.bll';
-import { CommonModule } from '@angular/common';
-import { MarkerClusterer } from '@googlemaps/markerclusterer';
 
 @Component({
   selector: 'app-sensor-dashboard',
@@ -56,8 +53,7 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: SensorDashboardBll,
-    private formBuilder: FormBuilder,
-    private storage: StorageService
+    private formBuilder: FormBuilder
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
@@ -105,7 +101,7 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
     this.bll.setForm(this.sensorForm);
     await this.bll.getLocations(this.start, this.end);
     this.bll.areaCategory = 0;
-    await this.storage.getUser().then((res: any) => {
+    await this.bll.storage.getUser().then((res: any) => {
       if (res) {
         this.tempInF = res.unitOfTempInF == 1;
         this.bll.setUnitOfTemp(this.tempInF);

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ModalController } from '@ionic/angular';
 import Feature from 'ol/Feature';
@@ -10,8 +10,8 @@ import { fromLonLat } from 'ol/proj';
 import VectorSource from 'ol/source/Vector';
 import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style';
 import { BehaviorSubject, Observable, take } from 'rxjs';
+import { BaseBll } from '../../../commons/base.bll';
 import { AlertService } from '../../../services/alerts/alerts.service';
-import { ApiService } from '../../../services/api/api.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { MapService } from '../../../services/map/map.service';
 import { celsiusToFahrenheit } from '../../../utils/utils';
@@ -27,19 +27,9 @@ const MARKER_FEATURE = new Style({
 });
 
 @Injectable()
-export class WayFinderRouteBll {
+export class WayFinderRouteBll extends BaseBll {
 
-  isMobileDevice: boolean
-
-  constructor(
-    private api: ApiService,
-    private mapService: MapService,
-    private alert: AlertService,
-    private device: DeviceService,
-    private modalController: ModalController
-  ) {
-    this.isMobileDevice = this.device.isMobile()
-  }
+  isMobileDevice: boolean;
 
   //#region Behavior Subjects 
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
@@ -82,7 +72,6 @@ export class WayFinderRouteBll {
 
   config: any = {};
 
-
   showLegend: boolean = false;
 
   private colors: [];
@@ -100,9 +89,16 @@ export class WayFinderRouteBll {
 
   tempUnit = new FormControl('1');
 
-  //#endregion Behavior Subjects
-
-  //#region Actions/Mutations
+  constructor(
+    injector: Injector,
+    private alert: AlertService,
+    private device: DeviceService,
+    private mapService: MapService,
+    private modalController: ModalController
+  ) {
+    super(injector);
+    this.isMobileDevice = this.device.isMobile();
+  }
 
   async getfloorDetail(floorId) {
     this.isLoading.next(true);
@@ -169,6 +165,7 @@ export class WayFinderRouteBll {
       }
     })
   }
+
   public getRoutes(entry, destination) {
     this.isLoading.next(true);
     const formData = new FormData();
@@ -532,29 +529,27 @@ export class WayFinderRouteBll {
         const options = { padding: [20, 20, 20, 20] };
 
         const to = setTimeout(() => {
+          if (this.isDestroyed || !this.map) {
+            return;
+          }
           this.map.getValue().getView().fit(extent, options);
           clearTimeout(to);
         }, 800);
-
 
         this.getOccupancyLayers(floorId).then(() => {
           this.isLoading.next(false)
           resolve(true)
         });
-
-
-      })
-
-
+      });
     });
   }
 
   async getOccupancyLayers(floorId?: string) {
-    let url;
+    let url: string;
     if (floorId) {
-      url = 'way-finder/get-area-colors?floorId=' + floorId + '&include_booking_data=1'
+      url = 'way-finder/get-area-colors?floorId=' + floorId + '&include_booking_data=1';
     } else {
-      url = 'way-finder/get-area-colors?floorId=' + this.floorId + '&include_booking_data=1'
+      url = 'way-finder/get-area-colors?floorId=' + this.floorId + '&include_booking_data=1';
     }
     return new Promise(async (resolve, _reject) => {
       this.isLoading.next(true);
@@ -918,28 +913,28 @@ export class WayFinderRouteBll {
           this.drawRoute(this.routes[0])
         }
       } else {
-        this.floorList.push(this.floorId)
-        this.floorList.push(res.nextFloor)
-        this.currentIndex = 0
-        this.nextFloor = res.nextFloor
-        let allExitDistanceArr = []
+        this.floorList.push(this.floorId);
+        this.floorList.push(res.nextFloor);
+        this.currentIndex = 0;
+        this.nextFloor = res.nextFloor;
+        let allExitDistanceArr = [];
         let preference = data.data.preference === 'elevator' ? 'exitElevator' : 'exitStairs';
         if (res.routes[preference]) {
           Object.values(res.routes[preference]).forEach((routes: any, index) => {
-            this.routes = routes
-            let totalDistanceArr = []
+            this.routes = routes;
+            let totalDistanceArr = [];
             this.routes.forEach((route) => {
-              let totalDistance = 0
+              let totalDistance = 0;
               route.forEach((node, index) => {
                 if (index != route.length - 1) {
-                  let lat1 = +node.latLng.split(',')[0]
-                  let lon1 = +node.latLng.split(',')[1]
-                  let lat2 = +route[index + 1].latLng.split(',')[0]
-                  let lon2 = +route[index + 1].latLng.split(',')[1]
-                  totalDistance += this.distance(lat1, lon1, lat2, lon2)
+                  let lat1 = +node.latLng.split(',')[0];
+                  let lon1 = +node.latLng.split(',')[1];
+                  let lat2 = +route[index + 1].latLng.split(',')[0];
+                  let lon2 = +route[index + 1].latLng.split(',')[1];
+                  totalDistance += this.distance(lat1, lon1, lat2, lon2);
                 }
               })
-              totalDistanceArr.push(totalDistance)
+              totalDistanceArr.push(totalDistance);
 
             })
             let minIndex = totalDistanceArr.reduce((iMin, x, i, arr) => x < arr[iMin] ? i : iMin, 0);
@@ -950,17 +945,17 @@ export class WayFinderRouteBll {
             let minIndex = allExitDistanceArr.reduce((minIndex, currentValue, currentIndex, array) => {
               return array[minIndex].minDistance < currentValue.minDistance ? minIndex : currentIndex;
             }, 0);
-            let route = allExitDistanceArr[minIndex].route
-            let exit = res.exits.find((e) => { return e.id === route[0].id })
-            this.nextEntryId = exit.floorAccess[res.nextFloor]
-            this.currentFloorRoute = route
-            this.drawRoute(route)
+            let route = allExitDistanceArr[minIndex].route;
+            let exit = res.exits.find((e) => { return e.id === route[0].id });
+            this.nextEntryId = exit.floorAccess[res.nextFloor];
+            this.currentFloorRoute = route;
+            this.drawRoute(route);
           } else {
-            let exit = res.exits.find((e) => { return e.id === route[0].id })
-            this.nextEntryId = exit.floorAccess[res.nextFloor]
-            let route = allExitDistanceArr[0].route
-            this.currentFloorRoute = route
-            this.drawRoute(route)
+            let exit = res.exits.find((e) => { return e.id === route[0].id });
+            this.nextEntryId = exit.floorAccess[res.nextFloor];
+            let route = allExitDistanceArr[0].route;
+            this.currentFloorRoute = route;
+            this.drawRoute(route);
           }
 
         }
@@ -970,10 +965,10 @@ export class WayFinderRouteBll {
             this.getPath(this.mapData.getValue().MapId, 'entry').then((paths: any) => {
               paths.forEach((path) => {
                 if (+path.id === +this.entryId) {
-                  this.drawEntryPoint(path)
+                  this.drawEntryPoint(path);
                 }
-              })
-            })
+              });
+            });
           }
         }
       }
@@ -1079,34 +1074,32 @@ export class WayFinderRouteBll {
   }
 
 
-  //#endregion Actions/Mutations
-
-  //#region Observable Getters
-
   public get allAreas$(): Observable<[]> {
     return this.floorAreas.asObservable();
   }
+
   public get areas$(): Observable<area[]> {
     return this.areas.asObservable();
   }
+
   public get isLoading$(): Observable<boolean> {
     return this.isLoading.asObservable();
   }
+
   public get isAreaLoading$(): Observable<boolean> {
     return this.isAreaLoading.asObservable();
   }
+
   public get location$(): Observable<location> {
     return this.location.asObservable();
   }
+
   public get building$(): Observable<building> {
     return this.building.asObservable();
   }
+
   public get floor$(): Observable<floor> {
     return this.floor.asObservable();
   }
-  //#endregion Observable Getters
-
 
 }
-
-

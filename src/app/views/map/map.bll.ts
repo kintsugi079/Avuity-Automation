@@ -1,3 +1,4 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { extendMoment } from 'moment-range';
@@ -7,21 +8,22 @@ import Vector from 'ol/layer/Vector';
 import { BehaviorSubject, catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
 import { TimeRange } from '../../commons/dates';
+import { Organizer } from '../../commons/organizer';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { MapService } from '../../services/map/map.service';
 import { copy } from '../../utils/copy';
 import { EmergencyPersonnel } from '../admin/system/users/users.model';
 import { ReserveBookingPage } from '../modals/reserve-booking/reserve-booking.page';
-import { recentBookings$ } from './../modals/reserve-booking/reserve-booking.shared';
+import { RecentBooking, recentBookings$ } from './../modals/reserve-booking/reserve-booking.shared';
 import {
-  Amenity, Area, AreaType, EmergencyPersonnelBooking,
-  Floor, Layer, LayerData, MapData, Neighborhood
+  Amenity, Area, AreaType, EmergencyPersonnelBooking, Floor,
+  Layer, LayerData, MapData, Neighborhood
 } from './map.model';
 
 @Injectable()
 export class MapBll extends BaseBll {
 
-  private loadingSubject = new Subject<boolean>();
+  loadingSubject = new Subject<boolean>();
   isLoading$ = this.loadingSubject.asObservable();
 
   private filtersLoadingSubject = new Subject<boolean>();
@@ -72,7 +74,7 @@ export class MapBll extends BaseBll {
 
   private generalAdmissionId: any;
 
-  // private fromPopupScheduleInfo: boolean;
+  private fromPopupScheduleInfo: boolean;
 
   private floorId: any;
 
@@ -84,13 +86,15 @@ export class MapBll extends BaseBll {
 
   private userId: any;
 
-  private organizer: any;
-
   private groupId: any;
 
   private Moment = extendMoment(this._moment as any);
 
-  private filterList: any[]; // filter list either recent bookings or favorites
+  private filterList: any[]; // Filter list either recent bookings or favorites
+
+  organizer: Organizer;
+
+  guest?: Organizer;
 
   capacityFilter: string;
 
@@ -108,11 +112,13 @@ export class MapBll extends BaseBll {
 
   isCountdownRunning: boolean;
 
-  assets: any; // Storing for MapDetailsComponent
+  assets: { [key: string]: any } = {}; // Storing for MapDetailsComponent
+
+  bookingRestrictions: any; // Storing for MapDetailsComponent (for logged in user)
 
   isEPBookingsLoading: boolean;
 
-  emergencyPersonnel: EmergencyPersonnel; // selection
+  emergencyPersonnel: EmergencyPersonnel; // Selection
 
   get locationName(): string {
     return this.location?.locationName;
@@ -130,11 +136,15 @@ export class MapBll extends BaseBll {
     return this.container == 'home-map-container';
   }
 
+  private get organizerId(): string | null {
+    return this.guest?.email || this.organizer?.UserId;
+  }
+
   constructor(
     injector: Injector,
     private alert: AlertService,
-    private modalController: ModalController,
-    private mapService: MapService
+    private mapService: MapService,
+    public modalController: ModalController
   ) {
     super(injector);
     recentBookings$.next([]);
@@ -157,10 +167,6 @@ export class MapBll extends BaseBll {
     this.map = null;
   }
 
-  setOrganizer(organizer: any): void {
-    this.organizer = organizer;
-  }
-
   setCountdownComponent(countdown: CountdownComponent): void {
     this.countdown = countdown;
   }
@@ -171,16 +177,16 @@ export class MapBll extends BaseBll {
     }
   }
 
-  getBookingRestrictions(floorId: string, organizer: any, month: any, selectedDate: any): Promise<any> {
+  getBookingRestrictions(floorId: string, month: any, selectedDate: any): Promise<any> {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('FloorId', floorId);
     formData.append('month', month.toString());
-    if (organizer) {
-      formData.append('organizer', organizer.UserId);
+    if (this.organizerId) {
+      formData.append('organizer', this.organizerId);
     }
     const url: string = 'user/booking-restriction';
-    return new Promise(async (resolve, reject) => {
+    return new Promise((resolve, reject) => {
       this.addSubscription(
         this.api.post(url, formData)
           .pipe(
@@ -194,20 +200,22 @@ export class MapBll extends BaseBll {
             if (this.isDestroyed) {
               return;
             }
-            if (+res.building.advanceBookingdays && +res.building.advanceBookingdays > 0) {
-              selectedDate = this.moment().add(+res.building.advanceBookingdays - 1, 'days').format('YYYY-MM-DD');
+            this.bookingRestrictions = res;
+            const advanceBookingDays = +res.building.advanceBookingdays;
+            if (advanceBookingDays > 0) {
+              selectedDate = this.moment().add(advanceBookingDays - 1, 'days').format('YYYY-MM-DD');
             }
             selectedDate = this.checkIfValidDate(selectedDate, res);
             resolve(selectedDate);
           },
-            (err) => {
+            (error: any) => {
               reject();
-              switch (err.error.statusCode) {
-                case 404:
-                  this.toast.presentToast(err.error.message, 2000);
+              switch (error.error?.statusCode) {
+                case HttpStatusCode.NotFound:
+                  this.toast.presentToast(error.error?.message);
                   break;
                 default:
-                  this.toast.presentToast('Errors.Issue-connecting-to-server', 4000);
+                  this.toast.presentToast('Errors.Issue-connecting-to-server');
                   break;
               }
             }), 'bookingRestrictionsSub');
@@ -219,19 +227,19 @@ export class MapBll extends BaseBll {
     if (!restrictions.weekdaysAllowed.includes(this.moment(selectedDate).locale('en').format('ddd'))) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-      return this.checkIfValidDate(newDate, restrictions)
+      return this.checkIfValidDate(newDate, restrictions);
     }
-    if (restrictions.datesBlocked && restrictions.datesBlocked.length > 0
+    if (restrictions.datesBlocked?.length > 0
       && restrictions.datesBlocked.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-      return this.checkIfValidDate(newDate, restrictions)
+      return this.checkIfValidDate(newDate, restrictions);
     }
-    if (restrictions.floorCapacity && restrictions.floorDates && restrictions.floorDates.length > 0
+    if (restrictions.floorCapacity && restrictions.floorDates?.length > 0
       && restrictions.floorDates.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
-      let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-      return this.checkIfValidDate(newDate, restrictions)
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      return this.checkIfValidDate(newDate, restrictions);
     }
     if (restrictions.userWeeklyLimit) {
       const startWeek = this.moment(selectedDate).startOf('week');
@@ -258,13 +266,8 @@ export class MapBll extends BaseBll {
     }
   }
 
-  private addRecentColor(l: Layer, date: string): void {
-    const bookings = recentBookings$.getValue();
-    const length = bookings?.length;
-    if (!length) {
-      return;
-    }
-    for (let i = 0; i < length; i++) {
+  private addRecentColor(l: Layer, date: string, bookings: RecentBooking[]): void {
+    for (let i = 0; i < bookings.length; i++) {
       const booking = bookings[i];
       if (booking.areaId == l.data.AreaId && booking.date == date) {
         l.color = 5;
@@ -300,9 +303,9 @@ export class MapBll extends BaseBll {
     this.editAreaId = editAreaId;
 
     const dt = this.moment(date).format('YYYY-MM-DD');
-    let url = `map/map-data?floorId=${floorId}&date=${dt}`;
-    if (this.organizer) {
-      url += `&organizer=${this.organizer.UserId}`;
+    let url: string = `map/map-data?floorId=${floorId}&date=${dt}`;
+    if (this.organizerId) {
+      url += `&organizer=${this.organizerId}`;
     }
 
     this.addSubscription(
@@ -360,12 +363,19 @@ export class MapBll extends BaseBll {
                 this.alert.simpleAlert('', '', 'Refresh the map to confirm booking', 'OK');
                 return;
               }
+
               const areaId = feature.getProperties().id;
 
-              this.areas.forEach((a: Area) => {
+              const length = this.areas.length;
+              const size = this.layers.length;
+
+              for (let i = 0; i < length; i++) {
+                const a = this.areas[i];
                 if (a.AreaId == areaId) {
-                  let showAlert = false;
-                  this.layers.forEach((l: any) => {
+                  let showAlert: boolean = false;
+
+                  for (let j = 0; j < size; j++) {
+                    const l = this.layers[j];
                     if (a.AreaId == l.data.AreaId) {
                       if (l.color == 2) {
                         showAlert = true;
@@ -373,8 +383,10 @@ export class MapBll extends BaseBll {
                       } else if (l.color == 4) {
                         showAlert = true;
                       }
+                      break;
                     }
-                  })
+                  }
+
                   if (!showAlert) {
                     const o365Name = a.o365_name;
                     switch (user.utype) {
@@ -392,8 +404,8 @@ export class MapBll extends BaseBll {
                         }
                         break;
 
-                      case 'office365':
                       case 'okta':
+                      case 'office365':
                         if (!o365Name) {
                           this.alert.simpleAlert('', '', 'This area is not bookable', 'ok');
                         } else if (isNaN(o365Name)) {
@@ -425,24 +437,31 @@ export class MapBll extends BaseBll {
                         break;
                     }
                   }
+
+                  break;
                 }
-              });
+              }
             });
           });
 
           this.storage.setMapFound(true);
+
+          if (this.fromPopupScheduleInfo) {
+            delete this.guest;
+            delete this.fromPopupScheduleInfo;
+          }
         },
           (err) => {
             switch (err.error.statusCode) {
-              case 404:
-                this.toast.presentToast(err.error.message, 2000);
+              case HttpStatusCode.NotFound:
+                this.toast.presentToast(err.error.message);
                 if (err.error.message == 'Map not found') {
                   this.noMapFound = true;
                 }
                 this.storage.setMapFound(false);
                 break;
               default:
-                this.toast.presentToast('Errors.Issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.Issue-connecting-to-server');
                 break;
             }
           }), 'mapDataSub');
@@ -461,8 +480,8 @@ export class MapBll extends BaseBll {
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => {
-          this.updateFilters();
           this.loadingSubject.next(false);
+          this.updateFilters();
         }))
         .subscribe((res: any) => {
           if (this.isDestroyed) {
@@ -480,13 +499,17 @@ export class MapBll extends BaseBll {
           const areas = this.areas;
           const layers = this.layers;
           const length = layers.length;
+          const utype = user.utype;
+
+          const bookings: RecentBooking[] = recentBookings$.getValue();
+          const bookingsLength = bookings?.length;
 
           for (let i = 0; i < length; i++) {
 
             const li = layers[i];
-            li.color = null;
-            li.waiting = null;
-            li.occupancy = null;
+            li.color = undefined;
+            li.waiting = undefined;
+            li.occupancy = undefined;
 
             for (let j = 0; j < size; j++) {
 
@@ -494,56 +517,56 @@ export class MapBll extends BaseBll {
               const c = colors[a];
 
               if (li.data.areaName == a) {
-                const k = areas.findIndex(x => x.areaName == a);
+
                 li.waiting = c.waiting;
                 li.occupancy = c.occupancy;
+
+                const k = areas.findIndex(x => x.areaName == a);
+                const areaFound: boolean = k > -1;
 
                 if (li.waiting) {
                   li.color = 1;
                 } else if (li.occupancy > 0) {
                   li.color = 2;
+                } else if (areaFound) {
+                  li.color = 0;
+                } else {
+                  li.color = -1;
                 }
 
-                if (!li.color) {
-                  li.color = k > -1 ? 0 : -1;
+                if (this.editAreaId && li.data.AreaId == this.editAreaId) {
+                  li.color = 3;
                 }
 
-                if (this.editAreaId) {
-                  if (li.data.AreaId == this.editAreaId) {
-                    li.color = 3;
-                  }
-                }
-
-                if (k > -1) {
+                if (areaFound) {
                   const o365Name = areas[k].o365_name;
-
-                  switch (user.utype) {
+                  switch (utype) {
                     case 'internal':
-                      if (!o365Name || isNaN(Number(o365Name))) {
+                      if (!o365Name || isNaN(o365Name)) {
                         li.color = -1;
-                      } else {
-                        this.addRecentColor(li, dateStr);
+                      } else if (bookingsLength) {
+                        this.addRecentColor(li, dateStr, bookings);
                       }
                       break;
 
-                    case 'office365':
                     case 'okta':
+                    case 'office365':
                       if (!o365Name) {
                         li.color = -1;
-                      } else if (isNaN(Number(o365Name))) {
+                      } else if (isNaN(o365Name)) {
                         li.color = o365Name.includes('google.com') ? -1 : 0;
-                      } else {
-                        this.addRecentColor(li, dateStr);
+                      } else if (bookingsLength) {
+                        this.addRecentColor(li, dateStr, bookings);
                       }
                       break;
 
                     case 'google':
                       if (!o365Name) {
                         li.color = -1;
-                      } else if (isNaN(Number(o365Name))) {
+                      } else if (isNaN(o365Name)) {
                         li.color = o365Name.includes('google.com') ? 0 : -1;
-                      } else {
-                        this.addRecentColor(li, dateStr);
+                      } else if (bookingsLength) {
+                        this.addRecentColor(li, dateStr, bookings);
                       }
                       break;
 
@@ -556,7 +579,6 @@ export class MapBll extends BaseBll {
               }
             }
           }
-
           this.redrawLayers();
           this.startCount();
 
@@ -567,7 +589,7 @@ export class MapBll extends BaseBll {
     if (this.isDestroyed || !this.loadingSubject) {
       return;
     }
-    let url = `community/highlight-map?floorId=${this.floorId}&date=${date}`;
+    let url: string = `community/highlight-map?floorId=${this.floorId}&date=${date}`;
     if (userId) {
       url += `&UserId=${userId}`;
     } else if (groupId) {
@@ -576,8 +598,8 @@ export class MapBll extends BaseBll {
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => {
-          this.updateFilters();
           this.loadingSubject.next(false);
+          this.updateFilters();
         }))
         .subscribe((res: any) => {
           if (this.isDestroyed) {
@@ -590,13 +612,14 @@ export class MapBll extends BaseBll {
           const areas = this.areas;
           const layers = this.layers;
           const length = layers.length;
+          const utype = user.utype;
 
           for (let i = 0; i < length; i++) {
 
             const li = layers[i];
-            li.color = null;
-            li.waiting = null;
-            li.occupancy = null;
+            li.color = undefined;
+            li.waiting = undefined;
+            li.occupancy = undefined;
 
             for (let j = 0; j < size; j++) {
 
@@ -604,34 +627,36 @@ export class MapBll extends BaseBll {
               const c = colors[a];
 
               if (li.data.areaName == a) {
-                const k = areas.findIndex(x => x.areaName == a);
 
                 li.waiting = c.waiting;
                 li.occupancy = c.occupancy;
+
+                const k = areas.findIndex(x => x.areaName == a);
+                const areaFound: boolean = k > -1;
 
                 if (li.waiting) {
                   li.color = 1;
                 } else if (li.occupancy > 0) {
                   li.color = 2;
+                } else if (areaFound) {
+                  li.color = 0;
+                } else {
+                  li.color = -1;
                 }
 
-                if (!li.color) {
-                  li.color = k > -1 ? 0 : -1;
-                }
-
-                if (k > -1) {
+                if (areaFound) {
                   const o365Name = areas[k].o365_name;
 
-                  switch (user.utype) {
+                  switch (utype) {
                     case 'internal':
-                      li.color = (!o365Name || isNaN(Number(o365Name))) ? -1 : 0;
+                      li.color = (!o365Name || isNaN(o365Name)) ? -1 : 0;
                       break;
 
-                    case 'office365':
                     case 'okta':
+                    case 'office365':
                       if (!o365Name) {
                         li.color = -1;
-                      } else if (isNaN(Number(o365Name))) {
+                      } else if (isNaN(o365Name)) {
                         li.color = o365Name.includes('google.com') ? -1 : 0;
                       }
                       break;
@@ -639,7 +664,7 @@ export class MapBll extends BaseBll {
                     case 'google':
                       if (!o365Name) {
                         li.color = -1;
-                      } else if (isNaN(Number(o365Name))) {
+                      } else if (isNaN(o365Name)) {
                         li.color = o365Name.includes('google.com') ? 0 : -1;
                       }
                       break;
@@ -659,7 +684,7 @@ export class MapBll extends BaseBll {
                   layers.push(ll);
                   ll.data.previousLayerType = ll.data.layerType;
                   ll.data.layerType = 'Image';
-                  ll.data.userName = u.firstName + ' ' + u.lastName
+                  ll.data.userName = u.firstName + ' ' + u.lastName;
                   ll.data.userPicture = u.picture;
                 }
 
@@ -678,6 +703,9 @@ export class MapBll extends BaseBll {
     if (this.countdown) {
       const to = setTimeout(() => {
         clearTimeout(to);
+        if (this.isDestroyed) {
+          return;
+        }
         this.countdown.restart();
         this.countdown.begin();
         this.isCountdownRunning = true;
@@ -744,13 +772,23 @@ export class MapBll extends BaseBll {
     if (this.amenityFilter?.length > 0) {
       this.applyAmenitiesFilters(this.amenityFilter);
     }
-    this.getAmenitiesAreatypes();
+    const to = setTimeout(() => {
+      clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
+      this.getAmenitiesAreatypes();
+    }, 3000);
   }
 
   private saveFloorDetails(data: Floor): boolean {
     if (!data) {
       return true;
     }
+    if (!this.timeZone) {
+      console.warn('No timezone found');
+    }
+    this.timeZone = data.timezone || this.timeZone;
     const location = {
       locationId: data.LocationId,
       locationName: data.locationName,
@@ -865,7 +903,7 @@ export class MapBll extends BaseBll {
     let layersToRemove = [];
     this.layers.forEach(l => {
       // ===== Check for Capacity ====== //
-      if (areaTypes && areaTypes.length > 0) {
+      if (areaTypes?.length > 0) {
         let foundARCounter = 0;
         areaTypes.forEach((ar: any) => {
           if (l.data.AreaTypeId == ar.AreaTypeId) {
@@ -985,7 +1023,7 @@ export class MapBll extends BaseBll {
   }
 
   private getAmenitiesAreatypes(): void {
-    if (this.amenitiesSubject?.getValue()?.length) {
+    if (this.amenitiesSubject?.getValue()?.length || !this.filtersLoadingSubject) {
       return;
     }
     this.filtersLoadingSubject.next(true);
@@ -1021,6 +1059,7 @@ export class MapBll extends BaseBll {
         generalAdmissionId: this.generalAdmissionId,
         editAreaId: this.editAreaId,
         organizer: this.organizer,
+        guest: this.guest,
         source: 'map'
       }
     });
@@ -1031,7 +1070,7 @@ export class MapBll extends BaseBll {
         } else if (this.editAreaId || this.generalAdmissionId) {
           this.updateMap(this.floorId, this.date, this._startTime, this._endTime, this.container);
         } else {
-          // this.fromPopupScheduleInfo = true;
+          this.fromPopupScheduleInfo = true;
           this.updateMap(this.floorId, this.date, this._startTime, this._endTime, this.container, this.fromCommunity);
         }
       }
