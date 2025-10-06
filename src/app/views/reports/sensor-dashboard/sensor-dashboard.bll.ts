@@ -134,7 +134,8 @@ export class SensorDashboardBll extends BaseReportBll {
       padding: [5, 10]
     },
     legend: {
-      data: []
+      data: [],
+      top: 0
     },
     series: [{
       name: '',
@@ -937,6 +938,7 @@ export class SensorDashboardBll extends BaseReportBll {
       legend: {
         orient: 'horizontal',
         show: true,
+        top: 0,
         data: chart_data.legendData,
       },
       xAxis: {
@@ -1046,6 +1048,7 @@ export class SensorDashboardBll extends BaseReportBll {
       legend: {
         orient: 'horizontal',
         show: true,
+        top: 0,
         data: chart_data.legendData,
       },
       xAxis: {
@@ -1146,6 +1149,7 @@ export class SensorDashboardBll extends BaseReportBll {
       legend: {
         orient: 'horizontal',
         show: true,
+        top: 0,
         data: chart_data.legendData,
       },
       xAxis: {

@@ -16,7 +16,7 @@
   }
 }
 
-mat-grid-tile {
+mat-mdc-grid-tile {
   border: 10px solid white;
 }
 
@@ -49,4 +49,18 @@ mat-grid-tile {
 ::ng-deep .map-container {
   width: 100% !important;
   height: 380px !important;
+}
+
+.mat-mdc-chip.mat-mdc-standard-chip {
+  border-radius: 30px;
+}
+
+mat-chip.mat-primary mat-icon{
+    --mat-icon-color: #fff;
+}
+
+mat-chip mat-label{
+  display: block;
+  float: right;
+  line-height: 26px;
 }

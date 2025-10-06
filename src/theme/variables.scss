@@ -87,7 +87,7 @@ body {
 	--ion-color-light-contrast-rgb: 0, 0, 0;
 	--ion-color-light-shade: #d7d8da;
 	--ion-color-light-tint: #f5f6f9;
-	--ion-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
+	--ion-font-family: Times, Bangla867, sans-serif;
 
 	--border-radius: 50%;
 
@@ -97,6 +97,7 @@ body {
 	--mat-sys-surface: #ffffff;
 	--mat-sidenav-container-background-color: #ffffff;
 	--mat-sys-primary: var(--primary);
+	--mat-button-toggle-selected-state-background-color: var(--primary);
 
 	--mat-dialog-container-shape: 5px;
 	--mat-dialog-container-max-width: 98%;

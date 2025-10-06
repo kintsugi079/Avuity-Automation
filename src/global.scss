@@ -544,6 +544,9 @@ mat-icon.mat-warn {
 .mat-mdc-chip-remove {
   border-width: 0px !important;
 }
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before{
+  border-color: transparent !important;
+}
 
 .mat-mdc-row:last-child {
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
