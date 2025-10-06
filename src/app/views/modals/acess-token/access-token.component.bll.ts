@@ -18,8 +18,8 @@ export class AccessTokenBll extends BaseBll {
   private loadingSubject = new Subject<boolean>();
   isLoading$ = this.loadingSubject.asObservable();
 
-  private tokenCreateSubject = new Subject<boolean>();
-  isTokenCreating$ = this.tokenCreateSubject.asObservable();
+  private tokenCreationSubject = new Subject<boolean>();
+  isTokenCreating$ = this.tokenCreationSubject.asObservable();
 
   private tokensSubject = new Subject<Token[]>();
   tokens$ = this.tokensSubject.asObservable();
@@ -52,18 +52,19 @@ export class AccessTokenBll extends BaseBll {
   }
 
   createToken(month: string, userId: string, onComplete?: () => void) {
-    this.tokenCreateSubject.next(true);
+    this.tokenCreationSubject.next(true);
     const formData = new FormData();
     formData.append('UserId', userId);
     formData.append('expiration', month);
     const url: string = 'access-token/create';
     this.addSubscription(
       this.api.post(url, formData)
-        .pipe(take(1), finalize(() => this.tokenCreateSubject.next(false)))
+        .pipe(take(1), finalize(() => this.tokenCreationSubject.next(false)))
         .subscribe(() => {
           if (this.isDestroyed) {
             return;
           }
+          this.toast.presentToast('Token created successfully', 2000, 'success');
           if (onComplete) {
             onComplete();
           }
@@ -90,7 +91,7 @@ export class AccessTokenBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.toast.presentToast('Token successfully deleted', 2000, 'success');
+          this.toast.presentToast('Token deleted successfully', 2000, 'success');
           this.loadTokens(userId);
         }, (error) => {
           switch (error.error?.statusCode) {
