@@ -355,8 +355,8 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'occupancy-status',
-    loadChildren: () => import('./views/monitoring/occupancy-sensor-status/occupancy-sensor-status.module').then(m => m.OccupancySensorStatusModule),
+    path: 'sensor-performance',
+    loadChildren: () => import('./views/reports/sensor-performance/sensor-performance.module').then(m => m.SensorPerformanceModule),
     canActivate: [AuthGuard]
   },
   {

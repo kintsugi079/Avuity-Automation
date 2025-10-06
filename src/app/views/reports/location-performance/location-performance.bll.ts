@@ -672,7 +672,8 @@ export class LocationPerformanceBll extends BaseReportBll {
         BuildingId: b.buildingId,
         buildingName: b.buildingName,
         avgAreaUsed: item?.usedAreaCount || 0,
-        totalAreaCount: item?.areaCount || 0
+        totalAreaCount: item?.areaCount || 0,
+        headcount: item?.headcount || 0
       });
     });
   }

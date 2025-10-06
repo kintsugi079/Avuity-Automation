@@ -5,6 +5,7 @@ import { BasePage } from '../../../../../commons/base.page';
 import { toBoolean } from '../../../../../utils/utils';
 import { Building } from '../../model';
 import { CreateEditBuildingBll } from './create-edit-building.bll';
+import { integerValidator, timeRangeValidator } from '../../../../../commons/validators';
 
 interface DialogData {
   type: string;
@@ -12,21 +13,7 @@ interface DialogData {
   locationId: string;
 }
 
-// Custom validator function
-function timeValidator(group: AbstractControl): ValidationErrors | null {
-  const startTime = group.get('bookingStartTime')?.value;
-  const endTime = group.get('bookingEndTime')?.value;
-
-  if (startTime && endTime) {
-    const start = new Date(`2000-01-01 ${startTime}`);
-    const end = new Date(`2000-01-01 ${endTime}`);
-
-    if (end <= start) {
-      return { invalidTimeRange: true };
-    }
-  }
-  return null;
-}
+// removed inline timeValidator in favor of shared validator
 
 
 @Component({
@@ -120,8 +107,9 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
       bookingStartTime: ['08:00 AM'],
       bookingEndTime: ['05:00 PM'],
       checkInTimeLimit: [''],
-      mapHighlighting: [0]
-    }, { validators: timeValidator });
+      mapHighlighting: [0],
+      headcount: ['', integerValidator]
+    }, { validators: timeRangeValidator('bookingStartTime', 'bookingEndTime') });
   }
 
   populateLocations() {

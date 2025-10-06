@@ -53,7 +53,8 @@ export class UserDetailBll extends BaseBll {
                 company: x.company,
                 accessToken: x.access_token,
                 unitOfTempInF: x.unitOfTempInF,
-                emergencyPersonnel: x.emergencyPersonnel
+                emergencyPersonnel: x.emergencyPersonnel,
+                utype: (x as any).utype
               };
             });
             this.user = items[0];

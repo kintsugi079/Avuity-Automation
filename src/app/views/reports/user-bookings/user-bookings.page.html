@@ -12,9 +12,9 @@
     <!--Content-->
     <div class="flex w-full rounded-t-sm p-4 bg-white">
       <div class="w-2/3 flex items-center space-x-2">
-        <div id="accordion" class="w-full h-auto flex items-center">
+        <div id="accordion" class="h-auto flex items-center">
           <div class="mat-selects w-full flex flex-wrap items-center justify-start gap-x-2">
-            <div class="w-[18.6rem]">
+            <div>
               <p class="text-gray-800 font-medium text-sm py-1">Start Date</p>
               <div
                 class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
@@ -30,7 +30,7 @@
                 <span>MM/DD/YYYY</span>
               </mat-hint>
             </div>
-            <div class="w-[18.6rem]">
+            <div>
               <p class="text-gray-800 font-medium text-sm py-1">End Date</p>
               <div
                 class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
@@ -54,6 +54,16 @@
               </ion-text>
             </div>
           </div>
+        </div>
+        <div class="guest-bookings-switch flex items-center">
+          <span class="mr-2 text-sm text-gray-700">Only Guest Bookings</span>
+          <ion-toggle 
+            ion-toggle-text="yes;no" 
+            [disabled]="isOperationRunning" 
+            [checked]="showGuestBookingsOnly" 
+            (ionChange)="toggleGuestBookings()"
+            color="primary">
+          </ion-toggle>
         </div>
       </div>
       <div class="w-1/3 flex items-center justify-end space-x-2">
@@ -144,6 +154,12 @@
             <td mat-cell *matCellDef="let row">{{row.cancelled}}</td>
           </ng-container>
 
+          <!-- IsGuest Column -->
+          <ng-container matColumnDef="IsGuest">
+            <th mat-header-cell *matHeaderCellDef> Guest </th>
+            <td mat-cell *matCellDef="let row">{{row.isGuest ? 'Yes' : 'No'}}</td>
+          </ng-container>
+
           <!-- CheckIn Column -->
           <ng-container matColumnDef="Amenities">
             <th mat-header-cell *matHeaderCellDef> Amenities </th>
@@ -230,6 +246,11 @@
           </ng-container>
 
           <ng-container matColumnDef="header-cancelled">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+            </th>
+          </ng-container>
+
+          <ng-container matColumnDef="header-isGuest">
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
             </th>
           </ng-container>

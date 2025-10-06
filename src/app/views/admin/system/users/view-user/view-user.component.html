@@ -42,7 +42,7 @@
 </div>
 
 <mat-dialog-actions align="end">
-  <button [disabled]="!canUpdate" matButton="outlined" (click)="resetPassword()">
+  <button *ngIf="isInternal && canUpdate" matButton="outlined" (click)="resetPassword()">
     Reset Password
   </button>
   <span class="flex-grow"></span>

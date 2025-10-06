@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import * as htmlToImage from 'html-to-image';
 import jsPDF from 'jspdf';
 import { fromEvent } from 'rxjs';
+import * as XLSX from 'xlsx';
 import { Position } from '../../../commons/position';
 import { HeatMapService } from '../../../services/heat-map/heatmap.service';
 import { NumberParamValue } from '../../../services/system/system.service';
@@ -40,7 +41,8 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     'avgPerDay',
     'usage',
     'notUsed',
-    'peak'
+    'peak',
+    'headcount'
   ];
 
   tooltipSection1: number = 0; // 0/1
@@ -48,6 +50,8 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
   isDownloadingPdf: boolean;
 
   isResponseLoading: boolean;
+
+  isExportingXlsx: boolean = false; // Add export loading state
 
   private isLoading: boolean;
 
@@ -61,7 +65,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
 
   get isOperationRunning(): boolean {
     return this.isLoading || this.isResponseLoading || this.isWksuLoading
-      || this.isDownloadingAny || this.isDownloadingPdf;
+      || this.isDownloadingAny || this.isDownloadingPdf || this.isExportingXlsx;
   }
 
   get canSearch(): boolean {
@@ -91,6 +95,9 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
   set selectedIndex(index: number) {
     this.bll.selectedIndex = index;
   }
+
+  // Excel sheet names have a 31 character limit
+  private readonly MAX_SHEET_NAME_LENGTH = 31;
 
   constructor(public bll: WorkstationUsageBll, private router: Router) {
     super(bll);
@@ -205,10 +212,57 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     }
   }
 
-  exportXlsx(table: string): void {
+  async exportXlsx(table: string): Promise<void> {
+    if (this.isExportingXlsx) {
+      return;
+    }
+    this.isExportingXlsx = true;
+    
     try {
       const floorsTable: boolean = table == 'floors';
       const dpType = floorsTable ? this.bll.dpType1 : this.bll.dpType2;
+      
+      // Get the current building from params
+      const building = this.bll.params?.building;
+      if (!building) {
+        this.bll.toast.showSnackbar({ message: 'No building selected', panelClass: 'error' });
+        this.isExportingXlsx = false;
+        return;
+      }
+
+      
+      // Wait for the data to be loaded and then export
+      const subscription = this.bll.isExporting$.subscribe({
+        next: (isExporting: boolean) => {
+          if (!isExporting) {
+            // Data has been loaded, now export
+            subscription.unsubscribe();
+            this.performExport(table, floorsTable, dpType);
+            this.isExportingXlsx = false;
+          }
+        },
+        error: (error: any) => {
+          console.error('Error loading data for export:', error);
+          this.bll.toast.showSnackbar({ message: 'Error loading data for export', panelClass: 'error' });
+          subscription.unsubscribe();
+          this.isExportingXlsx = false;
+        }
+      });
+
+
+      // Reuse the existing loadWorkStationUsage method to get fresh data
+      this.bll.loadWorkStationUsage(building, true);
+      
+    } catch (err: any) {
+      console.error(err.message);
+      this.bll.toast.showSnackbar({ message: 'Error starting export', panelClass: 'error' });
+      this.isExportingXlsx = false;
+    }
+  }
+
+  private performExport(table: string, floorsTable: boolean, dpType: string): void {
+    try {
+      // Create the main data sheet
       const columns: ExportColumn[] = [
         floorsTable ?
           { name: 'Floor', key: 'floor' } :
@@ -219,14 +273,167 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         { name: 'Not Used', key: 'notUsed' },
         dpType == 'percent' ?
           { name: 'Single Day Peak (%)', key: 'singleDayPeakInPercent' } :
-          { name: 'Single Day Peak', key: 'singleDayPeak' }
+          { name: 'Single Day Peak', key: 'singleDayPeak' },
+        { name: 'Peak Date', key: 'peakDate' },
+        ...(floorsTable ? [] : [{ name: 'Headcount', key: 'headCount' }])
       ];
+      
       const fileName = `Workstation-Usage-by-${table.titlecase()}`;
-      const data = this.bll[`wksBy${table.titlecase()}`];
-      exportAs('xlsx', data, columns, fileName);
+      
+      // Use the data that was just loaded by loadWorkStationUsage
+      let data: any[] = [];
+      let dailyData: any[] = [];
+      
+      if (floorsTable) {
+        data = this.bll.wksByFloors || [];
+        dailyData = this.bll.dailyUsageByFloors || [];
+      } else {
+        data = this.bll.wksByNeighborhoods || [];
+        dailyData = this.bll.dailyUsageByNeighborhoods || [];
+      }
+      
+      const tabs = [{ name: 'Summary', data, columns }];
+      
+      // Add daily usage sheets
+      if (floorsTable) {
+        this.bll.floorOptions.forEach(floor => {
+          const floorDailyData = this.createDailyWorkstationData(
+            dailyData.filter((i: any) => i.FloorId == floor.value)
+          );
+          tabs.push({
+            name: `${floor.name}`,
+            data: floorDailyData,
+            columns: [
+              { name: 'Date', key: 'date' },
+              { name: '# of Workstations Used', key: 'workstationsUsed' }
+            ]
+          });
+        });
+      } else {
+        this.bll.allNeighborhoods.forEach(neighborhood => {
+          const neighborhoodDailyData = this.createDailyWorkstationData(
+            dailyData.filter((i: any) => i.NeighborhoodId == neighborhood.NeighborhoodId)
+          );
+          tabs.push({
+            name: `${neighborhood.name}`,
+            data: neighborhoodDailyData,
+            columns: [
+              { name: 'Date', key: 'date' },
+              { name: '# of Workstations Used', key: 'workstationsUsed' }
+            ]
+          });
+        });
+      }
+      
+      // Create workbook with multiple sheets
+      const workbook = this.createWorkbookWithMultipleSheets(tabs);
+      
+      XLSX.writeFile(workbook, `${fileName}.xlsx`);
+      
+      this.isExportingXlsx = false;
+      
     } catch (err: any) {
-      console.error(err.message);
+      console.error('Error processing export data:', err.message);
+      this.bll.toast.showSnackbar({ message: 'Error processing export data', panelClass: 'error' });
+      this.isExportingXlsx = false;
     }
+  }
+
+  private createDailyWorkstationData(data: any[]): any[] {
+    const dailyData: any[] = [];
+    
+    if (!data || !data.length) {
+      return dailyData;
+    }
+
+    // Get date range from the BLL
+    const startDate = this.bll.dateRange?.from;
+    const endDate = this.bll.dateRange?.to;
+    
+    if (!startDate || !endDate) {
+      return dailyData;
+    }
+
+    // Create date range
+    const start = this.moment(startDate);
+    const end = this.moment(endDate);
+    const current = start.clone();
+    
+    // Generate daily data (only selected weekdays)
+    while (current.isSameOrBefore(end)) {
+      // Check if current day is in the selected weekdays
+      // Map Monday=0, Tuesday=1, Wednesday=2, Thursday=3, Friday=4, Saturday=5, Sunday=6
+      const momentDay = current.day();
+      const currentDay = momentDay === 0 ? '6' : (momentDay - 1).toString();
+      if (this.bll.weekdays.includes(currentDay)) {
+        const dateStr = current.format('YYYY-MM-DD');
+
+        const currData = data.find((item: any) => item.date === dateStr);
+        
+        dailyData.push({
+          date: dateStr,
+          workstationsUsed: currData ? currData.wkstnUsed : 0
+        });
+      }
+      
+      current.add(1, 'day');
+    }
+    
+    return dailyData;
+  }
+
+  private truncateSheetName(name: string): string {
+    if (name.length <= this.MAX_SHEET_NAME_LENGTH) {
+      return name;
+    }
+    
+    // Truncate to 28 characters and add "..." to indicate truncation
+    return name.substring(0, 28) + '...';
+  }
+
+  private sanitizeSheetName(name: string): string {
+    // Remove invalid characters for Excel sheet names: : \ / ? * [ ]
+    let sanitized = name.replace(/[:\\\/\?\*\[\]]/g, '-');
+    // Trim whitespace
+    sanitized = sanitized.trim();
+    // Excel does not allow sheet names to start or end with '
+    if (sanitized.startsWith("'")) sanitized = sanitized.substring(1);
+    if (sanitized.endsWith("'")) sanitized = sanitized.substring(0, sanitized.length - 1);
+    // Fallback if empty after sanitization
+    if (!sanitized) sanitized = 'Sheet';
+    return sanitized;
+  }
+
+  private createWorkbookWithMultipleSheets(sheets: Array<{name: string, data: any[], columns: ExportColumn[]}>): any {
+    const workbook = XLSX.utils.book_new();
+    
+    sheets.forEach(sheet => {
+      if (sheet.data && sheet.data.length) {
+        const keys = sheet.columns.map((col: any) => col.key);
+        const selectiveData = sheet.data.map((obj: any) => {
+          const result: any = {};
+          keys.forEach(key => {
+            result[key] = obj[key];
+          });
+          return result;
+        });
+        
+        const worksheet = XLSX.utils.json_to_sheet(selectiveData);
+        const names = sheet.columns.map((col: any) => col.name);
+        XLSX.utils.sheet_add_aoa(worksheet, [names]);
+        
+        // Set column widths
+        const wscols = sheet.columns.map(() => ({ wch: 20 }));
+        worksheet['!cols'] = wscols;
+        
+        // Sanitize and truncate sheet name to Excel's rules
+        const safeName = this.sanitizeSheetName(sheet.name);
+        const truncatedSheetName = this.truncateSheetName(safeName);
+        XLSX.utils.book_append_sheet(workbook, worksheet, truncatedSheetName);
+      }
+    });
+    
+    return workbook;
   }
 
   exportToPdf(table: string): void {

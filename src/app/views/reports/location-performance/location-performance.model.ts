@@ -51,6 +51,7 @@ export interface BuildingTableRow {
   buildingName: string;
   avgAreaUsed: string;
   totalAreaCount: number;
+  headcount?: number;
 }
 
 export interface SystemValue {

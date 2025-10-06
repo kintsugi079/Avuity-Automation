@@ -143,7 +143,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   private subscribeAreaDetails(): void {
-    this.addSubscription(this.areaDetails$.subscribe((data) => {
+    this.addSubscription(this.areaDetails$.subscribe((data: any) => {
       if (this.isDestroyed) {
         return;
       }
@@ -178,6 +178,7 @@ export class HomePage extends BasePage implements OnInit {
                 }
                 break;
 
+              case 'okta':
               case 'office365':
                 if (!o365Name) {
                   this.areaId = null;

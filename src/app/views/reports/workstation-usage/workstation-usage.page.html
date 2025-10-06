@@ -354,17 +354,22 @@
 
 <ng-template #wksTables>
 
-  <div class="flex flex-row justify-center gap-x-4 mt-6" [class.flex-wrap]="isDownloadingPdf">
+  <div class="flex flex-row justify-center gap-x-4 mt-6 flex-wrap">
 
-    <div class="flex flex-col gap-y-2">
+    <div class="flex flex-col gap-y-2 flex-1 basis-1/2" style="max-width: calc(40% - 10px);min-width: 500px;">
       <div class="flex flex-row justify-end">
         <button matButton [disabled]="isOperationRunning" (click)="exportToPdf('floors')" aria-label="export"
           class="disabled:contrast-50 icon-button">
           <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
         </button>
-        <button matButton [disabled]="isOperationRunning" (click)="exportXlsx('floors')"
+        <button matButton [disabled]="isOperationRunning || isExportingXlsx" (click)="exportXlsx('floors')"
           class="disabled:contrast-50 icon-button">
-          <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+          <ng-container *ngIf="!isExportingXlsx; else exportLoading">
+            <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+          </ng-container>
+          <ng-template #exportLoading>
+            <ion-spinner name="crescent" type="indeterminate" class="w-5 h-5" size="small"></ion-spinner>
+          </ng-template>
         </button>
       </div>
 
@@ -431,15 +436,20 @@
       </section>
     </div>
 
-    <div class="flex flex-col gap-y-2">
+    <div class="flex flex-col gap-y-2 flex-1 basis-1/2" style="max-width: calc(60% - 10px);min-width: 620px;">
       <div class="flex flex-row justify-end">
         <button matButton [disabled]="isOperationRunning" (click)="exportToPdf('neighborhoods')" aria-label="export"
           class="disabled:contrast-50 icon-button">
           <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
         </button>
-        <button matButton [disabled]="isOperationRunning" (click)="exportXlsx('neighborhoods')"
+        <button matButton [disabled]="isOperationRunning || isExportingXlsx" (click)="exportXlsx('neighborhoods')"
           class="disabled:contrast-50 icon-button">
-          <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+          <ng-container *ngIf="!isExportingXlsx; else exportLoading">
+            <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+          </ng-container>
+          <ng-template #exportLoading>
+            <ion-spinner name="crescent" type="indeterminate" class="w-5 h-5" size="small"></ion-spinner>
+          </ng-template>
         </button>
       </div>
 
@@ -485,8 +495,13 @@
             </td>
           </ng-container>
 
+          <ng-container matColumnDef="headcount">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text">Head Count</th>
+            <td mat-cell *matCellDef="let row" class="center-text"> {{row.headCount}} </td>
+          </ng-container>
+
           <ng-container matColumnDef="table-header">
-            <th mat-header-cell *matHeaderCellDef colSpan="7" class="th-1 center-text">
+            <th mat-header-cell *matHeaderCellDef colSpan="8" class="th-1 center-text">
               Workstation Usage by Neighborhood
             </th>
           </ng-container>
