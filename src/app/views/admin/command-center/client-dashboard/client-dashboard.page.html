@@ -46,7 +46,8 @@
             </th>
 
             <td mat-cell *matCellDef="let cell">
-              <button [style.marginLeft.px]="cell.level * 10" (click)="loadSensorTableData(cell);" class="flex items-center justify-start">
+              <button [style.marginLeft.px]="cell.level * 10" (click)="loadSensorTableData(cell);"
+                class="flex items-center justify-start">
                 <mat-icon class="mat-icon-rtl-mirror" [style.visibility]="!cell.hasChildren ? 'hidden' : ''">
                   {{cell.expanded ? 'expand_more' : 'chevron_right'}}
                 </mat-icon>
@@ -186,20 +187,22 @@
             <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
             <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
               <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" disableOptionCentering hideSingleSelectionIndicator panelClass="time-select-panel"
-                    placeholder="Select Location" [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()" label-placement="floating">
-                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
+                <mat-select class="custom-mat-select" disableOptionCentering hideSingleSelectionIndicator
+                  panelClass="time-select-panel" placeholder="Select Location" [(ngModel)]="bll.startTime"
+                  (selectionChange)="changeTimeValues()" label-placement="floating">
+                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
               </div>
               <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" disableOptionCentering hideSingleSelectionIndicator panelClass="time-select-panel"
-                    [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()" label-placement="floating">
-                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
+                <mat-select class="custom-mat-select" disableOptionCentering hideSingleSelectionIndicator
+                  panelClass="time-select-panel" [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()"
+                  label-placement="floating">
+                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
               </div>
             </div>
             <ion-text color="danger" *ngIf="bll.timeError">

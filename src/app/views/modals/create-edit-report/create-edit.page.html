@@ -18,10 +18,11 @@
       <p class="text-gray-800 font-medium text-sm py-1">Location</p>
       <ion-select [selectedText]="selectedLocation" [(ngModel)]="selectedLocation" [value]="selectedLocation"
         [interfaceOptions]="{size: 'cover'}" color="primary"
-        class="border-2 rounded-md w-full h-8 shadow-sm border-gray-400 bg-white" interface="popover" label-placement="floating"
-        placeholder='Select Location'>
-        <ion-select-option *ngFor="let location of locationList" value="{{location.locationName }}">
-          {{location.locationName}}</ion-select-option>
+        class="border-2 rounded-md w-full h-8 shadow-sm border-gray-400 bg-white" interface="popover"
+        label-placement="floating" placeholder='Select Location'>
+        <ion-select-option *ngFor="let location of locationList" value="{{location.locationName}}">
+          {{location.locationName}}
+        </ion-select-option>
       </ion-select>
     </div>
     <div class="w-1/2">
@@ -62,16 +63,14 @@
       </mat-form-field>
     </form>
   </div>
-  <ion-button 
-    *ngIf="actionType === 'Create' else updateReportButton"
+  <ion-button *ngIf="actionType === 'Create' else updateReportButton"
     [disabled]="(selectedLocation == null || emails == undefined)" (click)="CreateReport()" class="h-8 w-28 m-6"
     size="regular">
     <span class="text-white text-center font-medium text-lg">{{actionType}}</span>
   </ion-button>
   <ng-template #updateReportButton>
-    <ion-button
-      [disabled]="(selectedLocation == null || emails == undefined)" (click)="UpdateReport()" class="h-8 w-28 m-6"
-      size="regular">
+    <ion-button [disabled]="(selectedLocation == null || emails == undefined)" (click)="UpdateReport()"
+      class="h-8 w-28 m-6" size="regular">
       <span class="text-white text-center font-medium text-lg">{{actionType}}</span>
     </ion-button>
   </ng-template>
