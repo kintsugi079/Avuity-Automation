@@ -178,12 +178,10 @@ export class FloorsPage extends BasePage implements OnInit {
     const modal = await this.modalController.create({
       component: ViewFloorComponent,
       cssClass: 'sc-ion-modal-ga-web',
-      componentProps: {
-        floor: floor
-      }
+      componentProps: { floor }
     });
     modal.onDidDismiss().then((result: any) => {
-      if (result && result.data) {
+      if (result?.data) {
         this.loadFloors();
       }
     });
