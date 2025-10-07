@@ -1,3 +1,9 @@
+.mat-dialog-content {
+  display: flex !important;
+  overflow-x: hidden;
+  min-height: 300px;
+}
+
 .mat-mdc-table {
   width: 100%;
   border-top: 1px solid #e0e0e0;
@@ -29,29 +35,42 @@
   width: 100%;
 }
 
-// Material Calendar selected date styling
-::ng-deep .selected-date {
-  background-color: #3f51b5 !important;
+// Material Calendar Styles
+::ng-deep .mat-calendar {
+  width: 100%;
+  min-width: 280px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+::ng-deep .mat-calendar-body-cell.selected-date {
+  background-color: var(--primary) !important;
   color: white !important;
+  border-radius: 50% !important;
+
+  .mat-calendar-body-cell-content {
+    color: white !important;
+  }
+
+  &:hover {
+    background-color: var(--primary) !important;
+    color: white !important;
+  }
+}
+
+::ng-deep .mat-calendar-body-cell.mat-calendar-body-disabled {
+  background-color: #f3f4f6 !important;
+  color: #9ca3af !important;
+  cursor: not-allowed !important;
+}
+
+::ng-deep .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover {
+  background-color: #dbeafe !important;
   border-radius: 50% !important;
 }
 
 ::ng-deep .mat-calendar-body-cell-content.selected-date {
   background-color: #3f51b5 !important;
   color: white !important;
-}
-
-// Multi-date-picker popover styling
-.multi-date-picker-popover {
-  --width: 350px;
-  --height: 500px;
-  --border-radius: 12px;
-
-  .calendar-container {
-    ::ng-deep .mat-calendar {
-      width: 100%;
-      max-width: 320px;
-      margin: 0 auto;
-    }
-  }
+  border-radius: 50% !important;
 }
