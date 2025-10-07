@@ -33,6 +33,10 @@
     background-color: #dbeafe !important;
     border-radius: 50% !important;
   }
+
+  ::ng-deep .mat-calendar-body-label{
+    visibility: hidden;
+  }
 }
 
 button {

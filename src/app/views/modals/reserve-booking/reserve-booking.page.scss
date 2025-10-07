@@ -73,3 +73,7 @@ ion-content {
     white-space: nowrap !important;
   } 
 }
+
+::ng-deep .mat-calendar-body-label{
+  visibility: hidden;
+}

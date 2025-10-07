@@ -603,6 +603,11 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
       }
       this.getTimeRestrictions(d, start, end);
     });
+
+    // Force MatCalendar to re-render so that dateClass is re-evaluated
+    if (this.calendar) {
+      this.calendar.updateTodaysDate();
+    }
   }
 
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
