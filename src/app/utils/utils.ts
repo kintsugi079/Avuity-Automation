@@ -44,7 +44,7 @@ export function guid(): string {
  * @param val The value need to be checked.
  */
 export function isUndefined(val: any): boolean {
-    return typeof val == 'undefined' || val === null;
+    return typeof val == 'undefined' || val == null;
 }
 
 /**
