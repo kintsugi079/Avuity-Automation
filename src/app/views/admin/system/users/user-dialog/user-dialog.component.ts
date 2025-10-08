@@ -11,7 +11,7 @@ import {
   getFileExtension,
   getFileNameWithoutExtension
 } from '../../../../../utils/utils';
-import { AccessTokenComponent } from '../../../../../views/modals/acess-token/acess-token.component';
+import { AccessTokenComponent } from '../../../../../views/modals/access-token/access-token.component';
 import { UserDetailBll } from '../user-detail.bll';
 import { UsersBll } from '../users.bll';
 import { UserDetailVM, UserVM } from '../users.model';
