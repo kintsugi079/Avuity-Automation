@@ -11,7 +11,7 @@ import {
   getFileExtension,
   getFileNameWithoutExtension
 } from '../../../../../utils/utils';
-import { AcessTokenComponent } from '../../../../../views/modals/acess-token/acess-token.component';
+import { AccessTokenComponent } from '../../../../../views/modals/acess-token/acess-token.component';
 import { UserDetailBll } from '../user-detail.bll';
 import { UsersBll } from '../users.bll';
 import { UserDetailVM, UserVM } from '../users.model';
@@ -436,7 +436,7 @@ export class UserDialogComponent extends Base implements OnInit {
   }
 
   viewAccessTokens(): void {
-    this.dialog.open(AcessTokenComponent, {
+    this.dialog.open(AccessTokenComponent, {
       data: { UserId: this.user.id },
       width: '50%',
       maxWidth: '500px',
