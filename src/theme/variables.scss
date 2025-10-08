@@ -97,10 +97,17 @@ body {
 	--mat-sys-surface: #ffffff;
 	--mat-sys-primary: var(--primary);
 
+	--mat-dialog-subhead-size: 20px;
+	--mat-dialog-subhead-weight: 500;
+	--mat-dialog-subhead-line-height: 20px;
+	--mat-dialog-subhead-tracking: normal;
+	--mat-dialog-subhead-font: Roboto, Helvetica Neue, sans-serif;
+
 	--mat-dialog-container-shape: 5px;
 	--mat-dialog-container-max-width: 98%;
 	--mat-dialog-container-max-height: 98%;
 	--mat-dialog-container-color: #ffffff;
+
 	--mat-stepper-container-color: #ffffff;
 
 	--mat-divider-color: rgba(0, 0, 0, 0.12);
