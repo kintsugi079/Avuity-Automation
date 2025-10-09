@@ -73,8 +73,8 @@
               ]
             },
             "styles": [
-              "src/global.scss",
-              "src/theme/variables.scss"
+               "src/theme/variables.scss",
+               "src/global.scss"
             ],
             "scripts": [
               "node_modules/@googlemaps/markerclusterer/dist/index.min.js"

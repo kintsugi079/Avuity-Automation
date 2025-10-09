@@ -7,7 +7,6 @@
 body {
 	margin: 0;
 	height: 100%;
-	font-family: Roboto, "Helvetica Neue", sans-serif;
 	color-scheme: light;
 
 	@include mat.theme(
@@ -18,7 +17,7 @@ body {
 				accent: mat.$violet-palette,
 				warn: mat.$red-palette
 			),
-			// typography: Roboto,
+			typography: "Roboto, Helvetica Neue, sans-serif",
 			density: 0
 		)
 	);
@@ -87,7 +86,6 @@ body {
 	--ion-color-light-contrast-rgb: 0, 0, 0;
 	--ion-color-light-shade: #d7d8da;
 	--ion-color-light-tint: #f5f6f9;
-	--ion-font-family: Times, Bangla455, sans-serif;
 
 	--border-radius: 50%;
 
@@ -159,4 +157,14 @@ body {
 	--mat-tooltip-supporting-text-font: Roboto, "Helvetica Neue", sans-serif;
 	--mat-tooltip-supporting-text-size: 13px;
 	--mat-tooltip-supporting-text-weight: 500;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: Roboto, "Helvetica Neue", sans-serif;
 }

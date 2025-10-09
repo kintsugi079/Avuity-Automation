@@ -30,17 +30,8 @@
 @use "./assets/flag-icons/css/flag-icons.css";
 @use "./assets/editor/css/editor.scss";
 
-html,
-body {
-  height: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-}
-
 :root {
+  --ion-font-family: Times, Bangla919, sans-serif;
   .popover-content {
     width: 75%;
   }
@@ -807,6 +798,10 @@ div.color-picker.open {
     font-weight: 500;
   }
 }
+
+ .mdc-button__label {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+ }
 
 .mat-mdc-card-subtitle {
   display: flex;
