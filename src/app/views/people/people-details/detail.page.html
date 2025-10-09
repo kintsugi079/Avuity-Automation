@@ -161,6 +161,7 @@
         (selectedChange)="bll.onDateClick($event)"
         [dateClass]="bll.dateClass"
         [dateFilter]="bll.filterDates"
+        (viewChanged)="onViewChanged($event)"
         class="w-full">
       </mat-calendar>
       <div *ngIf="!(bll.bookingsNotFound)">

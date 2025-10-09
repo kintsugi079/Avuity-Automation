@@ -16,6 +16,7 @@
     <mat-calendar
       [dateClass]="dateClass"
       [dateFilter]="filterDates"
+      (viewChanged)="onViewChanged($event)"
       (selectedChange)="onDateClick($event)">
     </mat-calendar>
   </div>

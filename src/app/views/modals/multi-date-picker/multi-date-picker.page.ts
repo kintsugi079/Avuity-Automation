@@ -58,6 +58,13 @@ export class MultiDatePickerPage extends BasePage implements OnInit {
     this.calendar?.updateTodaysDate()
   }
 
+  onViewChanged(view: 'month' | 'year' | 'multi-year') {
+    if (view !== 'month') {
+      // force it back to year view
+      this.calendar.currentView = 'year';
+    }
+  }
+  
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     if (view === 'month') {
       const dateStr = this.moment(cellDate).format('YYYY-MM-DD');

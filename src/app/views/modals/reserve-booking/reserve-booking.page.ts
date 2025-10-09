@@ -610,6 +610,13 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
+   onViewChanged(view: 'month' | 'year' | 'multi-year') {
+    if (view !== 'month') {
+      // force it back to year view
+      this.calendar.currentView = 'year';
+    }
+  }
+  
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     if (view === 'month') {
       const dateString = this.moment(cellDate).format('YYYY-MM-DD');

@@ -72,6 +72,13 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     }
   }
 
+   onViewChanged(view: 'month' | 'year' | 'multi-year') {
+    if (view !== 'month') {
+      // force it back to year view
+      this.calendar.currentView = 'year';
+    }
+  }
+  
   watchDetailChange() {
     this.bll.isDrawerOpen = false;
     this.detailChangeService.followStatusChangedSubject.subscribe((change) => {

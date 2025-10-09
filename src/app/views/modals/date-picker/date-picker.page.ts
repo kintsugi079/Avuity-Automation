@@ -66,16 +66,6 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     this.isMultiSelect ? (this.selectedDates = dates) : (this.selectedDate = dates);
   }
 
-  private get month(): any {
-    const event: any = {};
-    const multi = this.isMultiSelect;
-    event.preselected = !multi;
-    const date = multi ? (this.selectedDates?.length ? this.selectedDates[0] : undefined) : this.selectedDate;
-    const month = this.moment(date).month() + 1;
-    event.newMonth = { months: month };
-    return event;
-  }
-
   constructor(
     private popoverController: PopoverController,
     private device: DeviceService,
@@ -87,11 +77,18 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 
   ngOnInit(): void {
     this.initialValue = true;
-    this.selectedDate = this.selectedDate ? this.moment(this.selectedDate).format('YYYY-MM-DD') : this.moment();
+    //console.log('selectedDate', this.selectedDate);
+ 
 
     // Initialize selectedDates array for multi-select
-    if (this.isMultiSelect && !this.selectedDates) {
-      this.selectedDates = [];
+    if (this.isMultiSelect) {
+      if(this.selectedDates){
+
+      }else{
+        this.selectedDates = [];
+      }
+    }else{
+      this.selectedDate = this.selectedDate ? this.moment(this.selectedDate) : this.moment();
     }
 
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
@@ -104,6 +101,9 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
       if (this.initialValue) {
         this.initialValue = false;
       }
+      if (this.calendar) {
+        this.calendar.updateTodaysDate();
+      }
     }));
 
     this.addSubscription(this.bll.daysConfig$.subscribe((_date: any) => {
@@ -111,6 +111,10 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
         this.calendar.updateTodaysDate();
       }
     }));
+
+    if (this.calendar) {
+        this.calendar.updateTodaysDate();
+    }
   }
 
   ngDoCheck(): void {
@@ -128,6 +132,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
   }
 
   onDateClick(date: any) {
+    //console.log('onDateClick', date, this.bll.timeZone);
     if (this.isMultiSelect) {
       // Toggle date in selectedDates
       const dateStr = this.moment(date).format('YYYY-MM-DD');
@@ -140,10 +145,9 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
       } else {
         this.selectedDates.push(dateStr);
       }
-      this.onChange(this.selectedDates);
     } else {
-      this.selectedDate = this.moment(date).format('YYYY-MM-DD');
-      this.onChange(this.selectedDate);
+        this.selectedDate = date;
+        console.log('onDateClick', this.selectedDate);
     }
     if (this.calendar) {
       this.calendar.updateTodaysDate();
@@ -158,11 +162,12 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-  onChange(event: any): void {
-    this.addSubscription(this.bll.dates$.pipe(first()).subscribe((dates: any) => {
-      this.dateSelection = event;
-      this.bll.generateAndManageDatesConfig(dates, this.selectedMonth, event, this.selectedType);
-    }), 'datesSub');
+
+  onViewChanged(view: 'month' | 'year' | 'multi-year') {
+    if (view !== 'month') {
+      // force it back to year view
+      this.calendar.currentView = 'year';
+    }
   }
 
   closePopover(isClose?: boolean): void {
@@ -176,9 +181,12 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     if (view !== 'month') {
       return '';
     }
-    const dateString = this.moment(cellDate).format('YYYY-MM-DD');
+    //console.log('dateClass', cellDate, this.bll.timeZone);
+    const dateString = this.moment(cellDate).tz(this.bll.timeZone).format('YYYY-MM-DD');
 
-    if (this.isMultiSelect && this.selectedDates.some(selected => selected === dateString)) {
+    if (this.isMultiSelect && this.selectedDates.some(selected => this.moment(selected).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString)) {
+      return 'cal-selected';
+    }else if(this.selectedDate && this.moment(this.selectedDate).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString){
       return 'cal-selected';
     }
     return this.bll.dateClass(cellDate, view);

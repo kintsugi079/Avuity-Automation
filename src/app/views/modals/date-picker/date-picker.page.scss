@@ -13,11 +13,6 @@
   padding-bottom: 0px !important;
 }
 
-::ng-deep .mat-calendar-body-cell {
-  height: 30px !important;
-  width: 30px !important;
-}
-
-::ng-deep.mat-calendar-body-label{
+::ng-deep .mat-calendar-body-label{
   visibility: hidden;
 }
