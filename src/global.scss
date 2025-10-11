@@ -621,7 +621,7 @@ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
   border-color: var(--primary) !important;
   border-radius: 4px !important;
   padding: 4px;
-  overflow-y: auto !important;
+  // overflow-y: auto !important;
 }
 
 .mat-mdc-tooltip {
