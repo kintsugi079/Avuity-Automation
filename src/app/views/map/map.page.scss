@@ -38,3 +38,7 @@ ion-icon {
 .small-icon {
   color: var(--primary);
 }
+
+::ng-deep div.ol-zoom {
+  margin-left: 12px;
+}
