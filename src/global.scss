@@ -571,15 +571,8 @@ ion-toggle {
 }
 
 div.ol-zoom {
-  display: table;
-  background-color: transparent;
-  margin-left: 10px;
-}
-
-div.ol-full-screen {
-  display: table;
-  background-color: transparent;
-  margin-left: 10px;
+  display: inline-block;
+  background: transparent;
 }
 
 ion-checkbox {

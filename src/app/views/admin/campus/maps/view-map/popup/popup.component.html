@@ -88,49 +88,39 @@
 
 <mat-menu #sensorMenu="matMenu">
 
-  <mat-divider></mat-divider>
   <button mat-menu-item (click)="viewSensor()">
     <mat-icon color="primary">visibility</mat-icon>
     <span>View Sensor</span>
   </button>
-  <mat-divider></mat-divider>
 
-  <mat-divider></mat-divider>
   <button mat-menu-item (click)="editSensor()">
     <mat-icon color="primary">edit</mat-icon>
     <span>Edit Sensor</span>
   </button>
-  <mat-divider></mat-divider>
 
   <button mat-menu-item (click)="showSensorLogs()">
     <mat-icon color="primary">open_in_new</mat-icon>
     <span>Sensor Logs</span>
   </button>
-  <mat-divider></mat-divider>
 
   <!-- <button [disabled]="!canManageImage" mat-menu-item (click)="showSensorImage()" 
     matTooltip="{{canManageImage ? '' : 'View Sensor Image not allowed'}}" matTooltipPosition="left">
     <mat-icon [class.disabled]="!canManageImage" color="primary">image</mat-icon>
     <span>Sensor Image</span>
-  </button>
-  <mat-divider></mat-divider> -->
+  </button> -->
 
 </mat-menu>
 
 <mat-menu #gatewayMenu="matMenu">
 
-  <mat-divider></mat-divider>
   <button mat-menu-item (click)="viewGateway()">
     <mat-icon color="primary">visibility</mat-icon>
     <span>View Gateway</span>
   </button>
-  <mat-divider></mat-divider>
 
-  <mat-divider></mat-divider>
   <button mat-menu-item (click)="editGateway()">
     <mat-icon color="primary">edit</mat-icon>
     <span>Edit Gateway</span>
   </button>
-  <mat-divider></mat-divider>
 
 </mat-menu>
