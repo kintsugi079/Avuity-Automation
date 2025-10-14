@@ -73,6 +73,8 @@
               ]
             },
             "styles": [
+              "node_modules/ol/ol.css",
+              "node_modules/ol-ext/dist/ol-ext.css",
               "src/global.scss",
               "src/theme/variables.scss"
             ],

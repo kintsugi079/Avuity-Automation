@@ -18,8 +18,6 @@ import { isUndefined } from '../../utils/utils';
 import { DeviceService } from '../device/device.service';
 import { StorageService } from '../storage/storage.service';
 
-import 'ol/ol.css';
-
 @Injectable({
   providedIn: 'root'
 })
