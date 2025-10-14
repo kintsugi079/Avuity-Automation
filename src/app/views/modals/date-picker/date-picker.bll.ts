@@ -76,17 +76,16 @@ export class DatePickerBll extends BaseBll {
     const end = this.moment().set('month', month - 1).endOf('month').format('YYYY-MM-DD');
     await this.getMyBookings(start, end);
 
-    const user: any = await this.storage.getUser();
-    const bres = this.bookingRestrictions;
-
-    if (bres && (!this.organizer || (user.UserId == this.organizer.UserId))) {
-      this.applyBookingRestrictions(bres, date, type);
-      this.generateAndManageDatesConfig(bres, month, date, type, isPreSelected);
-      this.datesSubject.next(bres);
-      delete this.bookingRestrictions; // remove after first time use
-      this.loadingSubject.next(false);
-      return;
-    }
+    // const user: any = await this.storage.getUser();
+    // const bres = this.bookingRestrictions;
+    // if (bres && (!this.organizer || (user.UserId == this.organizer.UserId))) {
+    //   this.applyBookingRestrictions(bres, date, type);
+    //   this.generateAndManageDatesConfig(bres, month, date, type, isPreSelected);
+    //   this.datesSubject.next(bres);
+    //   delete this.bookingRestrictions; // remove after first time use
+    //   this.loadingSubject.next(false);
+    //   return;
+    // }
 
     const formData = new FormData();
     formData.append('FloorId', this.floorId);

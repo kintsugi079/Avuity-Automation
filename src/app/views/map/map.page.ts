@@ -671,7 +671,7 @@ export class MapPage extends BasePage {
         areaId: this.editAreaId,
         timeZone: this.bll.timeZone,
         organizer: this.bll.organizer,
-        bookingRestrictions: this.bll.bookingRestrictions
+        // bookingRestrictions: this.bll.bookingRestrictions
       }
     });
     modal.onDidDismiss().then((data: any) => {

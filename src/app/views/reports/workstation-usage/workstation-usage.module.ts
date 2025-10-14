@@ -15,8 +15,6 @@ import { MaterialModule } from './material.module';
 import { RoutingModule } from './workstation-usage-routing.module';
 import { WorkstationUsagePage } from './workstation-usage.page';
 
-import 'ol/ol.css';
-
 @NgModule({
   declarations: [
     AreaDetailsComponent,

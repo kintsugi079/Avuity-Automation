@@ -55,10 +55,10 @@ export class CreateEditFloorBll extends BaseBll {
           switch (error.error?.statusCode) {
             case 400:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
 
               break;
           }
@@ -110,10 +110,10 @@ export class CreateEditFloorBll extends BaseBll {
           switch (error.error?.statusCode) {
             case 400:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }

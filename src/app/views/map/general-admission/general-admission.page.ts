@@ -116,7 +116,7 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
       componentProps: {
         floorId: this.floorId,
         selectedDates: this.selectedDates,
-        bookingRestrictions: this.bll.bookingRestrictions,
+        // bookingRestrictions: this.bll.bookingRestrictions,
         selectedType: 'multi',
         timeZone: this.timeZone,
         organizer: this.organizer

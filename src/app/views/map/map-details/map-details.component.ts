@@ -635,7 +635,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
       componentProps: {
         floorId: this.floor,
         selectedDate: this.date,
-        bookingRestrictions: this.date ? this.bookingRestrictions : null,
+        // bookingRestrictions: this.form.pristine ? this.bookingRestrictions : null,
         selectedType: 'single',
         timeZone: this.timeZone,
         organizer: this.organizer,

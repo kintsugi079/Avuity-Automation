@@ -1,3 +1,4 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../../commons/base.bll';
@@ -11,7 +12,7 @@ export class ViewFloorBll extends BaseBll {
 
   floorData: any = {};
 
-  dateList: any = [];
+  dates: any = [];
 
   get hasError(): boolean {
     return !!this.errorMessage;
@@ -20,11 +21,11 @@ export class ViewFloorBll extends BaseBll {
   private loadingSubject = new Subject<boolean>();
   public isLoading$ = this.loadingSubject.asObservable();
 
-  private floor = new Subject<any>();
-  public floor$ = this.floor.asObservable();
+  private floorSubject = new Subject<any>();
+  public floor$ = this.floorSubject.asObservable();
 
-  private dates = new Subject<any[]>();
-  public dates$ = this.dates.asObservable();
+  private datesSubject = new Subject<any[]>();
+  public dates$ = this.datesSubject.asObservable();
 
   constructor(injector: Injector) {
     super(injector);
@@ -42,17 +43,17 @@ export class ViewFloorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.floorData = res.items
-          this.floor.next(this.floorData);
+          this.floorData = res?.items || [];
+          this.floorSubject.next(this.floorData);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -65,25 +66,26 @@ export class ViewFloorBll extends BaseBll {
     const url: string = `floor/block-booking-dates?FloorId=${id}`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => {
-        this.loadFloor(id)
+        this.loadFloor(id);
       }))
       .subscribe({
         next: (res: any) => {
           if (this.isDestroyed) {
             return;
           }
-          this.dateList = res.items
-          this.dateList.sort((a, b) => { return this.moment(a.date, 'YYYY-MM-DD').diff(this.moment(b.date, 'YYYY-MM-DD')); });
-          this.dates.next(this.dateList);
+          const dates = res?.items || [];
+          dates.sort((a: any, b: any) => this.moment(a.date, 'YYYY-MM-DD').diff(this.moment(b.date, 'YYYY-MM-DD')));
+          this.dates = dates;
+          this.datesSubject.next(dates);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -99,25 +101,25 @@ export class ViewFloorBll extends BaseBll {
     const url: string = 'floor/add-block-booking-dates';
     this.addSubscription(this.api.post(url, formData)
       .pipe(take(1), finalize(() => {
-        this.loadDates(floorId)
+        this.loadDates(floorId);
       }))
       .subscribe({
         next: (res: any) => {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
-            this.toast.showSnackbar({ message: 'Date Added Successfully.', panelClass: 'success' });
+          if (res.statusCode == HttpStatusCode.Ok) {
+            this.toast.showSnackbar({ message: 'Date added successfully.', panelClass: 'success' });
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -132,25 +134,25 @@ export class ViewFloorBll extends BaseBll {
     const url: string = 'floor/delete-block-booking-dates';
     this.addSubscription(this.api.post(url, formData)
       .pipe(take(1), finalize(() => {
-        this.loadDates(floorId)
+        this.loadDates(floorId);
       }))
       .subscribe({
         next: (res: any) => {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
-            this.toast.showSnackbar({ message: 'Date Deleted Successfully.', panelClass: 'success' });
+          if (res.statusCode == HttpStatusCode.Ok) {
+            this.toast.showSnackbar({ message: 'Date deleted successfully.', panelClass: 'success' });
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -168,18 +170,18 @@ export class ViewFloorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
+          if (res.statusCode == HttpStatusCode.Ok) {
             this.toast.showSnackbar({ message: 'VuAi Sensors autoscan & interference values updated for this floor.', panelClass: 'success' });
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -197,18 +199,18 @@ export class ViewFloorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
-            this.toast.showSnackbar({ message: 'Rebattery Floor Successfull.', panelClass: 'success' });
+          if (res.statusCode == HttpStatusCode.Ok) {
+            this.toast.showSnackbar({ message: 'Rebattery floor successfull.', panelClass: 'success' });
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }

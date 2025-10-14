@@ -22,16 +22,19 @@
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
                 <ion-select [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
                   [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
-                    {{location.locationName}}</ion-select-option>
+                    {{location.locationName}}
+                  </ion-select-option>
                 </ion-select>
               </div>
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
                 <ion-select (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
                   [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.location" placeholder="Select Building"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
                     {{building.buildingName}}
                   </ion-select-option>
@@ -51,7 +54,8 @@
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
                 <ion-select [(ngModel)]="bll.interval" [interfaceOptions]="{size: 'cover'}"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let i of intervals" value="{{i.id}}">{{i.name}}</ion-select-option>
                   <!-- <ion-select-option value="week">Week</ion-select-option>
                   <ion-select-option value="month">Month</ion-select-option> -->
@@ -85,20 +89,20 @@
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
               <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                      [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                      <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
+                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                    [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
                 </div>
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                      [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                      <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
+                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                    [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
                 </div>
               </div>
               <ion-text color="danger" *ngIf="bll.timeError">
@@ -202,7 +206,8 @@
         <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED]  pr-2 pl-8 py-3">
           <ion-label class=" text-md text-black">Bookings by Workstation</ion-label>
           <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0 tooltip-container" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_workstation_chart')"
+          <div class="relative md:mt-0 tooltip-container"
+            (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_workstation_chart')"
             (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_workstation_chart')">
             <div class="mr-2 cursor-pointer">
               <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -255,7 +260,8 @@
         <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED]  pr-2 pl-8 py-3">
           <ion-label class="text-md text-black">Bookings by Hours</ion-label>
           <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0 tooltip-container" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_hours_chart')"
+          <div class="relative md:mt-0 tooltip-container"
+            (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_hours_chart')"
             (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_hours_chart')">
             <div class="mr-2 cursor-pointer">
               <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -304,7 +310,8 @@
         <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED]  pr-2 pl-8 py-3">
           <ion-label class="text-md text-black">Days Booked in Advance</ion-label>
           <!-- Code Block for white tooltip starts -->
-          <div class="relative md:mt-0 tooltip-container" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_in_advance_chart')"
+          <div class="relative md:mt-0 tooltip-container"
+            (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_in_advance_chart')"
             (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_in_advance_chart')">
             <div class="mr-2 cursor-pointer">
               <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -365,7 +372,8 @@
               <ion-label class="text-md text-black">Show By Floor</ion-label>
 
               <!--Code Block for white tooltip starts-->
-              <div class="relative md:mt-0 tooltip-container" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_floor')"
+              <div class="relative md:mt-0 tooltip-container"
+                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_floor')"
                 (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_floor')">
                 <div class="mr-2 cursor-pointer">
                   <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -515,7 +523,8 @@
               <!-- <div class="flex items-center"> -->
               <ion-label class="text-md text-black">Show By Area</ion-label>
               <!--Code Block for white tooltip starts-->
-              <div class="relative md:mt-0 tooltip-container" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_area')"
+              <div class="relative md:mt-0 tooltip-container"
+                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_area')"
                 (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_area')">
                 <div class="mr-2 cursor-pointer">
                   <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -658,7 +667,8 @@
             <div class="flex flex-row items-center w-full space-x-1">
               <ion-label class="text-md text-black">Show By Floor</ion-label>
               <!--Code Block for white tooltip starts-->
-              <div class="relative md:mt-0 tooltip-container" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_floor')"
+              <div class="relative md:mt-0 tooltip-container"
+                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_floor')"
                 (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_floor')">
                 <div class="mr-2 cursor-pointer">
                   <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -749,7 +759,7 @@
                 </ng-container>
 
                 <!-- Progress Column -->
-                
+
 
                 <mat-header-row class="bg-gray-100 border-t-2"
                   *matHeaderRowDef="displayedwithoutBookingByFloorColumns"></mat-header-row>
@@ -768,7 +778,8 @@
             <div class="flex flex-row items-center w-full space-x-1">
               <ion-label class="text-md text-black">Show By Area</ion-label>
               <!--Code Block for white tooltip starts-->
-              <div class="relative md:mt-0 tooltip-container" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_area')"
+              <div class="relative md:mt-0 tooltip-container"
+                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_area')"
                 (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_area')">
                 <div class="mr-2 cursor-pointer">
                   <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"

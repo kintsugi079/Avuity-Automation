@@ -467,7 +467,7 @@
       <div *ngIf="!floor" class="mt-4 flex h-80 w-full items-center justify-center bg-gray-400">
         NO RECENTLY VISITED FLOOR
       </div>
-      <div id="home-map-container" class="{{floor ? 'mt-4 flex h-80 w-full' : 'h-0 w-0'}}">
+      <div id="home-map-container" class="{{floor ? 'mt-4 flex h-80 w-full' : 'w-0 h-0'}}">
       </div>
       <button matTooltip="Refresh Map" *ngIf="floor" (click)="refreshMap()"
         class="float-right w-8 h-8 mb-3 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl bg-primary">

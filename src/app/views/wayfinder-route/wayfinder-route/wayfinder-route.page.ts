@@ -8,8 +8,6 @@ import { getOrganization } from '../../../utils/utils';
 import { WayFinderRouteBll } from './wayfinder-route.bll';
 import { area, building, floor, location } from './wayfinder-route.model';
 
-import 'ol/ol.css';
-
 @Component({
   standalone: false,
   selector: 'app-wayfinder-route',

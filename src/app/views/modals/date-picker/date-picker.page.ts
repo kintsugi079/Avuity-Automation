@@ -66,15 +66,15 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     this.isMultiSelect ? (this.selectedDates = dates) : (this.selectedDate = dates);
   }
 
-  private get month(): any {
-    const event: any = {};
-    const multi = this.isMultiSelect;
-    event.preselected = !multi;
-    const date = multi ? (this.selectedDates?.length ? this.selectedDates[0] : undefined) : this.selectedDate;
-    const month = this.moment(date).month() + 1;
-    event.newMonth = { months: month };
-    return event;
-  }
+  // private get month(): any {
+  //   const event: any = {};
+  //   const multi = this.isMultiSelect;
+  //   event.preselected = !multi;
+  //   const date = multi ? (this.selectedDates?.length ? this.selectedDates[0] : undefined) : this.selectedDate;
+  //   const month = this.moment(date).month() + 1;
+  //   event.newMonth = { months: month };
+  //   return event;
+  // }
 
   constructor(
     private popoverController: PopoverController,
@@ -127,7 +127,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-  onDateClick(date: any) {
+  onDateClick(date: any): void {
     if (this.isMultiSelect) {
       // Toggle date in selectedDates
       const dateStr = this.moment(date).format('YYYY-MM-DD');

@@ -64,10 +64,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     return this.storage.baseUrl;
   }
 
-  get isRealMobile(): boolean {
-    return this.device.isRealMobile;
-  }
-
   get alertCount(): string {
     return this.alert.alertCount;
   }
@@ -100,23 +96,36 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
       this.picture = user?.picture;
     }));
 
-    this.i18n.setDefaultLang('en-US');
+    this.i18n.setFallbackLang('en-US');
 
     const theme = await this.storage.getTheme();
     this.theme.setTheme(theme);
 
-    await this.initialize();
+    this.icon.addIcons();
 
-    const isRealMobile = this.isRealMobile;
-    if (isRealMobile) {
-      this.checkForSelectedLanguage();
-    }
+    const orgz = (await this.storage.getOrganization()) || getOrganization();
+    this.updateOrganization(orgz);
+
+    this.addSubscription(this.storage.org$.subscribe((orgz: string) => {
+      this.updateOrganization(orgz);
+    }));
 
     this.storage.getLogo().then((x: string) => {
       this.logo = x;
     });
 
-    if (isRealMobile) {
+    this.addSubscription(this.storage.logo$.subscribe((res: string) => {
+      this.logo = res;
+    }));
+
+    if (this.device.isRealMobile) {
+      this.addCapacitorListener();
+
+      this.storage.getLanguage().then((lang: Language) => {
+        if (lang) {
+          this.i18n.setFallbackLang(lang.TranslationFile);
+        }
+      });
 
       document.documentElement.style.setProperty('--ion-safe-area-top', '40px');
       document.documentElement.style.setProperty('--ion-safe-area-bottom', '40px');
@@ -139,10 +148,40 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     }
   }
 
-  private checkForSelectedLanguage(): void {
-    this.storage.getLanguage().then((lang: Language) => {
-      if (lang) {
-        this.i18n.setDefaultLang(lang.TranslationFile);
+  private addCapacitorListener(): void {
+    Capacitor.addListener('App', 'appUrlOpen', (data: any) => {
+      console.log('App URL Opened:', data);
+      if (data) {
+        if (data.url) {
+          if (data.url.includes('map/')) {
+            let floorId: string = data.url.split('map/')[1];
+            this.zone.run(() => {
+              const url = 'tabs/map/' + floorId;
+              this.storage.Url = url;
+              this.nav.navigateRoot(url);
+            });
+          }
+          else if (data.url.includes('MQR-')) {
+            let locationId: string = data.url.split('MQR-')[1];
+            this.zone.run(() => {
+              this.nav.navigateRoot('tabs/home/' + locationId);
+            });
+          }
+          else if (data.url.includes('wayfinder-route')) {
+            let entryId: string;
+            let url: string = data.url.split('wayfinder-route/')[1];
+            if (url.includes('/')) {
+              entryId = url.split('/')[0]
+            } else {
+              entryId = url
+            }
+            this.storage.Url = 'tabs/wayfinder-route/' + entryId;
+            this.zone.run(() => {
+              this.router.navigateByUrl('/refresh', { skipLocationChange: true, replaceUrl: true }).then(() =>
+                this.nav.navigateRoot('tabs/wayfinder-route/' + entryId));
+            });
+          }
+        }
       }
     });
   }
@@ -150,60 +189,6 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
   private updateOrganization(orgz: string): void {
     this.storage.organization = orgz;
     this.storage.baseUrl = env.baseURL.replace('organization', orgz);
-  }
-
-  private async initialize(): Promise<void> {
-
-    this.icon.addIcons();
-
-    const orgz = (await this.storage.getOrganization()) || getOrganization();
-    this.updateOrganization(orgz);
-
-    this.addSubscription(this.storage.org$.subscribe((orgz: string) => {
-      this.updateOrganization(orgz);
-    }));
-
-    this.addSubscription(this.storage.logo$.subscribe((res: string) => {
-      this.logo = res;
-    }));
-
-    if (this.isRealMobile) {
-      Capacitor.addListener('App', 'appUrlOpen', (data: any) => {
-        console.log('App URL Opened:', data);
-        if (data) {
-          if (data.url) {
-            if (data.url.includes('map/')) {
-              let floorId: string = data.url.split('map/')[1];
-              this.zone.run(() => {
-                const url = 'tabs/map/' + floorId;
-                this.storage.Url = url;
-                this.nav.navigateRoot(url);
-              });
-            }
-            else if (data.url.includes('MQR-')) {
-              let locationId: string = data.url.split('MQR-')[1];
-              this.zone.run(() => {
-                this.nav.navigateRoot('tabs/home/' + locationId);
-              });
-            }
-            else if (data.url.includes('wayfinder-route')) {
-              let entryId: string;
-              let url: string = data.url.split('wayfinder-route/')[1];
-              if (url.includes('/')) {
-                entryId = url.split('/')[0]
-              } else {
-                entryId = url
-              }
-              this.storage.Url = 'tabs/wayfinder-route/' + entryId;
-              this.zone.run(() => {
-                this.router.navigateByUrl('/refresh', { skipLocationChange: true, replaceUrl: true }).then(() =>
-                  this.nav.navigateRoot('tabs/wayfinder-route/' + entryId));
-              });
-            }
-          }
-        }
-      });
-    }
   }
 
   logout(): void {

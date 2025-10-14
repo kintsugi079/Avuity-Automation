@@ -83,20 +83,20 @@
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
               <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                    <mat-select class="custom-mat-select"  panelClass="time-select-panel"
-                      [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()" label-placement="floating">
-                      <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
+                  <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.startTime"
+                    (selectionChange)="changeTimeValues()" label-placement="floating">
+                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
                 </div>
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                    <mat-select class="custom-mat-select"  panelClass="time-select-panel"
-                      [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()" label-placement="floating">
-                      <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
+                  <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.endTime"
+                    (selectionChange)="changeTimeValues()" label-placement="floating">
+                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
                 </div>
               </div>
               <ion-text color="danger" *ngIf="bll.timeError">

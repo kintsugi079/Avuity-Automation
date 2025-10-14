@@ -18,9 +18,9 @@ interface DialogData {
 
 @Component({
   standalone: true,
-  selector: 'app-acess-token',
-  templateUrl: './acess-token.component.html',
-  styleUrls: ['./acess-token.component.scss'],
+  selector: 'app-access-token',
+  templateUrl: './access-token.component.html',
+  styleUrls: ['./access-token.component.scss'],
   imports: [
     CommonModule,
     DragDropModule,
@@ -32,7 +32,7 @@ interface DialogData {
   ],
   providers: [AccessTokenBll]
 })
-export class AcessTokenComponent extends Base implements OnInit {
+export class AccessTokenComponent extends Base implements OnInit {
 
   isLoading: boolean = true;
 

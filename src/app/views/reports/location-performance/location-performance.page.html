@@ -57,17 +57,11 @@
         <div
           class="{{bll.showLocationInfo ? 'flex flex-col w-full col-span-2' : 'flex flex-col w-full col-span-full'}}">
 
-          <google-map class="flex w-full h-96"
-            [center]="{lat: bll.centerLat, lng: bll.centerLong}"
-            [zoom]="bll.zoom"
-            [options]="{styles: styles}"
-            (mapReady)="mapReady($event)"
-            (idle)="showVisibleMarkers()">
+          <google-map class="flex w-full h-96" [center]="{lat: bll.centerLat, lng: bll.centerLong}" [zoom]="bll.zoom"
+            [options]="{styles: styles}" (mapReady)="mapReady($event)" (idle)="showVisibleMarkers()">
             <map-marker *ngFor="let location of bll.mapLocations"
               [position]="{lat: +location.buildingLatLng.split(',')[0], lng: +location.buildingLatLng.split(',')[1]}"
-              [icon]="location.icon"
-              (mapClick)="clickLocation(location.locationId)"
-              [label]="location.label">
+              [icon]="location.icon" (mapClick)="clickLocation(location.locationId)" [label]="location.label">
             </map-marker>
           </google-map>
 

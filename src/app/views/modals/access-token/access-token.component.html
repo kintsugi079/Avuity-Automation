@@ -14,12 +14,12 @@
 
     <div class="h-full min-w-0 flex-auto overflow-y-auto">
 
-      <h2 class="mt-2 mb-4 text-xl font-semibold text-gray-500">Tokens</h2>
+      <!-- <h2 class="mt-2 mb-4 text-xl font-semibold text-gray-500">Tokens</h2> -->
       <h2 *ngIf="tokens.length == 0 && !isLoading" class="mt-2 mb-4 text-xl font-semibold text-gray-300 text-center">
         No Access Tokens Available
       </h2>
 
-      <table class="w-full">
+      <table class="w-full mt-6 mb-4">
         <tbody>
           <tr *ngFor="let token of tokens; let i = index"
             [class]="{'bg-gray-100': i % 2 === 0, 'bg-gray-200': i % 2 !== 0}">

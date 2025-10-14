@@ -11,7 +11,6 @@ import { DragRotateAndZoom as RotateAndZoom, Snap, defaults } from 'ol/interacti
 import ImageLayer from 'ol/layer/Image';
 import Vector from 'ol/layer/Vector';
 import Map from 'ol/Map';
-import 'ol/ol.css';
 import Projection from 'ol/proj/Projection';
 import { Vector as VectorSource } from 'ol/source';
 import Static from 'ol/source/ImageStatic';

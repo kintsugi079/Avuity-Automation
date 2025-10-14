@@ -14,7 +14,7 @@ import { addSensorMarkers, createFeatureLabelStyle, DEFAULT_COLOR_FEATURE, drawA
   standalone: false,
   selector: 'floor-map',
   templateUrl: './floor-map.component.html',
-  styleUrls: ['./floor-map.component.scss'],
+  styleUrls: ['./floor-map.component.scss']
 })
 export class FloorMapComponent implements AfterViewInit, OnDestroy {
 
@@ -32,7 +32,7 @@ export class FloorMapComponent implements AfterViewInit, OnDestroy {
     // noop
   }
 
-  async ngAfterViewInit() {
+  async ngAfterViewInit(): Promise<void> {
     if (!this.mapData) {
       this.mapData = await this.getMapData(this.floorId);
     }
@@ -90,10 +90,10 @@ export class FloorMapComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  getMapData(floorId) {
+  getMapData(floorId: number): Promise<void> {
     return new Promise((resolve, reject) => {
       this.api
-        .get('map/get-all-map-data?floorId=' + floorId)
+        .get(`map/get-all-map-data?floorId=${floorId}`)
         .subscribe({
           next: (response: any) => {
             resolve(response);
@@ -108,9 +108,7 @@ export class FloorMapComponent implements AfterViewInit, OnDestroy {
           }
         });
     });
-  };
-
-
+  }
 
 }
 
@@ -175,7 +173,6 @@ function FloorMap({ el,
   }); //end map
 
   map.addOverlay(LABEL_OVERLAY);
-
 
   // const snap = new ol.interaction.Snap({
   //     source: vectorSource

@@ -19,8 +19,9 @@
           "options": {
             "outputPath": "www",
             "index": "src/index.html",
+            "browser": "src/main.ts",
             "polyfills": [
-              "src/polyfills.ts"
+              "zone.js"
             ],
             "tsConfig": "tsconfig.app.json",
             "allowedCommonJsDependencies": [
@@ -73,6 +74,8 @@
               ]
             },
             "styles": [
+              "node_modules/ol/ol.css",
+              "node_modules/ol-ext/dist/ol-ext.css",
               "src/global.scss",
               "src/theme/variables.scss"
             ],
@@ -82,8 +85,7 @@
             "extractLicenses": false,
             "sourceMap": true,
             "optimization": false,
-            "namedChunks": true,
-            "browser": "src/main.ts"
+            "namedChunks": true
           },
           "configurations": {
             "development": {
@@ -166,16 +168,18 @@
           "defaultConfiguration": "development"
         },
         "extract-i18n": {
-          "executor": "@angular-devkit/build-angular:extract-i18n",
+          "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "app:build"
+            "buildTarget": "app:build"
           }
         },
         "test": {
-          "executor": "@angular-devkit/build-angular:karma",
+          "builder": "@angular-devkit/build-angular:karma",
           "options": {
             "main": "src/test.ts",
-            "polyfills": "src/polyfills.ts",
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.spec.json",
             "karmaConfig": "karma.conf.js",
             "styles": [],
@@ -197,7 +201,7 @@
           }
         },
         "lint": {
-          "executor": "@angular-eslint/builder:lint",
+          "builder": "@angular-eslint/builder:lint",
           "options": {
             "lintFilePatterns": [
               "src/**/*.ts",
@@ -206,7 +210,7 @@
           }
         },
         "e2e": {
-          "executor": "@angular-devkit/build-angular:protractor",
+          "builder": "@angular-devkit/build-angular:protractor",
           "options": {
             "protractorConfig": "e2e/protractor.conf.js",
             "devServerTarget": "app:serve"
@@ -224,7 +228,6 @@
     }
   },
   "cli": {
-    "defaultCollection": "@ionic/angular-toolkit",
     "analytics": "a596c91a-ce2a-4674-928c-d1822386b1b8"
   },
   "schematics": {

@@ -117,13 +117,13 @@ export class GeneralAdmissionBll extends BaseBll {
   getBookingRestrictions(floorId: string, month: number, date: any): Promise<any> {
     return new Promise(async (resolve, _reject) => {
 
-      const user: any = await this.storage.getUser();
-      const bres = this.bookingRestrictions;
-      if (bres && (!this.organizer || (user.UserId == this.organizer.UserId))) {
-        date = this.applyBookingRestrictions(bres, date);
-        resolve({ response: bres, date });
-        return;
-      }
+      // const user: any = await this.storage.getUser();
+      // const bres = this.bookingRestrictions;
+      // if (bres && (!this.organizer || (user.UserId == this.organizer.UserId))) {
+      //   date = this.applyBookingRestrictions(bres, date);
+      //   resolve({ response: bres, date });
+      //   return;
+      // }
 
       this.loadingSubject.next(true);
       const formData = new FormData();

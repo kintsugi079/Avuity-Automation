@@ -116,19 +116,20 @@ export class BuildingsPage extends BasePage implements OnInit {
 
     this.loadLocations();
 
-    if (history.state.building) {
+    const building = history.state.building;
+    if (building) {
       switch (history.state.modal) {
         case 'view':
-          this.viewBuilding(history.state.building);
+          this.viewBuilding(building);
           break;
         case 'create':
           this.createEditBuilding('create');
           break;
         case 'edit':
-          this.createEditBuilding('edit', history.state.building);
+          this.createEditBuilding('edit', building);
           break;
         default:
-          this.viewBuilding(history.state.building);
+          this.viewBuilding(building);
           break;
       }
     }
@@ -159,11 +160,11 @@ export class BuildingsPage extends BasePage implements OnInit {
     return locations.length ? locations.includes(building.LocationId) : true;
   }
 
-  viewBuilding(building: Building) {
-    const data = { building: building };
+  viewBuilding(building: Building): void {
+    const data: any = { building };
     const dialogRef = this.dialog.open(ViewBuildingComponent, {
       data,
-      width: '60rem',
+      minWidth: '65rem',
       maxHeight: '100vh'
     });
     dialogRef.afterClosed().subscribe((confirmed: boolean) => {
@@ -173,9 +174,8 @@ export class BuildingsPage extends BasePage implements OnInit {
     });
   }
 
-
-  createEditBuilding(type: string, building?: Building, locationId?: string) {
-    const data = { type: type, building: building, locationId: locationId };
+  createEditBuilding(type: string, building?: Building, locationId?: string): void {
+    const data: any = { type, building, locationId };
     const dialogRef = this.dialog.open(CreateEditBuildingComponent, {
       data,
       width: '60rem',

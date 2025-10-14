@@ -65,10 +65,10 @@ export class EditGatewayBll extends BaseBll {
         error: (error: any) => {
           switch (error.error.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.showSnackbar({ message: error.error.message, panelClass: 'error' });
+              this.toast.showSnackbar({ message: error.error.message });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -92,10 +92,10 @@ export class EditGatewayBll extends BaseBll {
         error: (error: any) => {
           switch (error.error.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.showSnackbar({ message: error.error.message, panelClass: 'error' });
+              this.toast.showSnackbar({ message: error.error.message });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -119,10 +119,10 @@ export class EditGatewayBll extends BaseBll {
         error: (error: any) => {
           switch (error.error.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.showSnackbar({ message: error.error.message, panelClass: 'error' });
+              this.toast.showSnackbar({ message: error.error.message });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }

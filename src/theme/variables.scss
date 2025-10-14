@@ -97,10 +97,17 @@ body {
 	--mat-sys-surface: #ffffff;
 	--mat-sys-primary: var(--primary);
 
+	--mat-dialog-subhead-size: 20px;
+	--mat-dialog-subhead-weight: 500;
+	--mat-dialog-subhead-line-height: 20px;
+	--mat-dialog-subhead-tracking: normal;
+	--mat-dialog-subhead-font: Roboto, Helvetica Neue, sans-serif;
+
 	--mat-dialog-container-shape: 5px;
 	--mat-dialog-container-max-width: 98%;
 	--mat-dialog-container-max-height: 98%;
 	--mat-dialog-container-color: #ffffff;
+
 	--mat-stepper-container-color: #ffffff;
 
 	--mat-divider-color: rgba(0, 0, 0, 0.12);
@@ -135,8 +142,9 @@ body {
 	--mat-button-outlined-container-shape: 5px;
 	--mat-button-filled-container-shape: 5px;
 	--mat-button-outlined-outline-color: rgba(0, 0, 0, 0.12);
-	// --mat-button-filled-container-color: var(--primary);
 	--mat-button-outlined-label-text-color: #333;
+	--mat-button-filled-label-text-size: 14px;
+	--mat-button-outlined-label-text-size: 14px;
 
 	--mat-select-enabled-arrow-color: #0000008a;
 	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", sans-serif;

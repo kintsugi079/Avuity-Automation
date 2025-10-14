@@ -7,7 +7,6 @@ import { getCenter } from 'ol/extent';
 import { Circle as geomCircle, Point, Polygon } from 'ol/geom';
 import ImageLayer from 'ol/layer/Image';
 import Vector from 'ol/layer/Vector';
-import 'ol/ol.css';
 import Projection from 'ol/proj/Projection';
 import { Vector as VectorSource } from 'ol/source';
 import Static from 'ol/source/ImageStatic';

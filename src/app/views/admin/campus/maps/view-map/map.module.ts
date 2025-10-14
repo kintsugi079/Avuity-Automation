@@ -19,9 +19,6 @@ import { PopupComponent } from './popup/popup.component';
 import { SensorImageComponent } from './sensor-image/sensor-image.component';
 import { SensorMapComponent } from './sensor-map/sensor-map.component';
 
-import 'ol-ext/dist/ol-ext.css';
-import 'ol/ol.css';
-
 @NgModule({
   declarations: [
     FloorConfigComponent,

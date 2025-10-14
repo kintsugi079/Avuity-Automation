@@ -1,8 +1,8 @@
 <h1 mat-dialog-title>{{building.BuildingId}} - {{building.buildingName}}</h1>
+
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
 <mat-dialog-content>
-  <!-- <mat-spinner *ngIf="isLoading" diameter="50" style="margin: auto;"></mat-spinner> -->
   <div [hidden]="isLoading" class="flex flex-col w-full space-y-2">
     <section>
       <table class="text-sm text-left rtl:text-right text-gray-500 w-full">
@@ -129,6 +129,7 @@
         </tr>
       </table>
     </section>
+
     <div class="flex justify-between items-center pt-4">
       <h4>Floors</h4>
       <div>
@@ -138,6 +139,7 @@
         </button>
       </div>
     </div>
+
     <section>
       <table mat-table [dataSource]="dataSourceFloors" matSort (matSortChange)="onSortChange($event)">
         <!-- Floor id Column -->
@@ -195,14 +197,9 @@
     </section>
   </div>
 </mat-dialog-content>
+
 <mat-dialog-actions align="end">
   <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
-  <!-- <button matButton="filled" color="primary" cdkFocusInitial (click)="openEditModal()">
-    Save
-  </button>
-  <button matButton="filled" color="warn" cdkFocusInitial (click)="openDeleteDialog(building.BuildingId)">
-    Delete
-  </button> -->
 </mat-dialog-actions>

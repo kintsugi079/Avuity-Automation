@@ -122,14 +122,11 @@
 
 <mat-menu #contextMenu="matMenu">
 
-  <mat-divider></mat-divider>
-
   <ng-container *ngIf="isVisible('edit')">
     <button mat-menu-item (click)="edit()">
       <mat-icon color="primary">edit</mat-icon>
       <span>Edit</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
   <ng-container *ngIf="isVisible('clone')">
@@ -137,7 +134,6 @@
       <mat-icon color="primary">content_copy</mat-icon>
       <span>Clone</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
   <ng-container *ngIf="isVisible('drag')">
@@ -145,7 +141,6 @@
       <mat-icon color="primary">drag_indicator</mat-icon>
       <span>Drag</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
   <ng-container *ngIf="isVisible('resize')">
@@ -153,7 +148,6 @@
       <mat-icon color="primary">open_in_full</mat-icon>
       <span>Resize & Drag</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
   <ng-container *ngIf="isVisible('rotate')">
@@ -161,7 +155,6 @@
       <mat-icon color="primary">rotate_left</mat-icon>
       <span>Rotate</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
   <ng-container *ngIf="isVisible('save')">
@@ -169,7 +162,6 @@
       <mat-icon [class.disabled]="!canSaveLayer" color="primary">save</mat-icon>
       <span>Save</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
   <ng-container *ngIf="isVisible('discard')">
@@ -177,7 +169,6 @@
       <mat-icon [class.disabled]="!canDiscardLayer" color="warn">undo</mat-icon>
       <span>Discard</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
   <ng-container *ngIf="isVisible('delete')">
@@ -186,7 +177,6 @@
       <mat-icon [class.disabled]="!canDeleteLayer" color="warn">delete</mat-icon>
       <span>Delete</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
   <ng-container *ngIf="isVisible('deleteAll')">
@@ -195,7 +185,6 @@
       <mat-icon [class.disabled]="!canDeleteLayers" color="warn">clear_all</mat-icon>
       <span>Delete All</span>
     </button>
-    <mat-divider></mat-divider>
   </ng-container>
 
 </mat-menu>
@@ -203,12 +192,10 @@
 <mat-menu #actionMenu="matMenu">
 
   <ng-container *ngIf="isSmallScreen">
-    <mat-divider></mat-divider>
     <button [disabled]="!canUpdate" mat-menu-item (click)="editMap()">
       <mat-icon [class.disabled]="!canUpdate" color="primary">edit</mat-icon>
       <span>Edit Map</span>
     </button>
-    <mat-divider></mat-divider>
 
     <button [disabled]="!canDelete" mat-menu-item (click)="deleteMap()">
       <mat-icon [class.disabled]="!canDelete" color="warn">delete</mat-icon>
@@ -216,29 +203,24 @@
     </button>
   </ng-container>
 
-  <mat-divider></mat-divider>
   <button [disabled]="isLoading" mat-menu-item (click)="updateConfig()">
     <mat-icon [class.disabled]="isLoading" color="primary">room_preferences</mat-icon>
     <span>{{canUpdate ? 'Update Configuration' : 'View Configuration'}}</span>
   </button>
-  <mat-divider></mat-divider>
 
   <button [disabled]="!canUpdate" mat-menu-item (click)="assignChannel()">
     <mat-icon [class.disabled]="!canUpdate" color="primary">assignment_add</mat-icon>
     <span>Assign Channel</span>
   </button>
-  <mat-divider></mat-divider>
 
   <button [disabled]="!canRequestImage" mat-menu-item (click)="requestImages()">
     <mat-icon [class.disabled]="!canRequestImage" color="primary">image</mat-icon>
     <span>Request Images</span>
   </button>
-  <mat-divider></mat-divider>
 
   <button [disabled]="!canUpdate" mat-menu-item (click)="dropPower()">
     <mat-icon [class.disabled]="!canUpdate" color="warn">power_off</mat-icon>
     <span>Drop Power</span>
   </button>
-  <mat-divider></mat-divider>
 
 </mat-menu>

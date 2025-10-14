@@ -571,15 +571,8 @@ ion-toggle {
 }
 
 div.ol-zoom {
-  display: table;
-  background-color: transparent;
-  margin-left: 10px;
-}
-
-div.ol-full-screen {
-  display: table;
-  background-color: transparent;
-  margin-left: 10px;
+  display: inline-block;
+  background: transparent;
 }
 
 ion-checkbox {
@@ -621,7 +614,7 @@ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
   border-color: var(--primary) !important;
   border-radius: 4px !important;
   padding: 4px;
-  overflow-y: auto !important;
+  // overflow-y: auto !important;
 }
 
 .mat-mdc-tooltip {
@@ -1049,4 +1042,8 @@ ion-button {
   --padding-top: 0px;
   --padding-bottom: 0px;
   min-height: 40px;
+}
+
+.mat-calendar-body-label {
+  visibility: hidden;
 }
