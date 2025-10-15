@@ -764,14 +764,14 @@ export class ReserveBookingBll extends BaseBll {
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     // Only apply classes in month view
-    if (view !== 'month') {
+    if (view != 'month') {
       return '';
     }
     const dateString = this.moment(cellDate).format('YYYY-MM-DD');
 
     // Find the day configuration for this date
-    const dayConfig = this.calOptions.daysConfig?.find(config =>
-      this.moment(config.date).format('YYYY-MM-DD') === dateString
+    const dayConfig = this.calOptions.daysConfig?.find((config: any) =>
+      this.moment(config.date).format('YYYY-MM-DD') == dateString
     );
 
     if (dayConfig) {
@@ -787,13 +787,17 @@ export class ReserveBookingBll extends BaseBll {
     // Check if date is today or later (basic filter)
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    if (date < today) { return false; }
-    if (date > this.bookingLimitDate) { return false; }
+    if (date < today) {
+      return false;
+    }
+    if (date > this.bookingLimitDate) {
+      return false;
+    }
 
     // Check daysConfig for specific date restrictions
     const dateString = this.moment(date).format('YYYY-MM-DD');
-    const dayConfig = this.calOptions.daysConfig?.find(config =>
-      this.moment(config.date).format('YYYY-MM-DD') === dateString
+    const dayConfig = this.calOptions.daysConfig?.find((config: any) =>
+      this.moment(config.date).format('YYYY-MM-DD') == dateString
     );
     // If date has a configuration and is marked as disabled, filter it out
     if (dayConfig) {

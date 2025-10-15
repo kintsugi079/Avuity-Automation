@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatNativeDateModule } from '@angular/material/core';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
 import { IonicModule, PopoverController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
@@ -21,10 +21,9 @@ import { DatePickerBll } from './date-picker.bll';
     FormsModule,
     IonicModule,
     TranslateModule,
-    MatDatepickerModule,
-    MatNativeDateModule
+    MatDatepickerModule
   ],
-  providers: [DatePickerBll]
+  providers: [provideNativeDateAdapter(), DatePickerBll]
 })
 export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 

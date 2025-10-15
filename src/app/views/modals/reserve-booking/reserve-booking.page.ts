@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatNativeDateModule } from '@angular/material/core';
+import { FormsModule } from '@angular/forms';
+import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
@@ -28,15 +28,13 @@ interface Times {
   imports: [
     CommonModule,
     FormsModule,
-    ReactiveFormsModule,
     IonicModule,
+    MatDatepickerModule,
     MatProgressSpinnerModule,
     MatSelectModule,
-    MatDatepickerModule,
-    MatNativeDateModule,
     TranslateModule
   ],
-  providers: [ReserveBookingBll]
+  providers: [provideNativeDateAdapter(), ReserveBookingBll]
 })
 export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
@@ -516,16 +514,18 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.setTimeSlotError();
   }
 
-
-  timeChange() {
+  timeChange(): void {
     this.timeError = false;
     const st = this.startTime ? this.moment(this.startTime, 'hh:mm A').format('YYYY-MM-DDTHH:mm:ss') : null;
     const et = this.endTime ? this.moment(this.endTime, 'hh:mm A').format('YYYY-MM-DDTHH:mm:ss') : null;
     if (this.moment(st).isAfter(et) || this.moment(st).isSame(et)) {
       this.timeError = true;
-    } else this.timeError = false;
-    if (this.restrictedStart.length > 1)
+    } else {
+      this.timeError = false;
+    }
+    if (this.restrictedStart.length > 1) {
       this.restrictedStart = this.sortContainer();
+    }
 
     this.setTimeSlotError();
     // this.setTimeSlots(st, et, this.restrictedStart, this.restrictedEnd);
@@ -580,9 +580,10 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
   }
 
   private unselectDisabledDates(): void {
-    if (this.bll.calOptions?.daysConfig) {
+    const opt = this.bll.calOptions?.daysConfig;
+    if (opt) {
       this.sDates = this.sDates.filter(date => {
-        const dateConfig = this.bll.calOptions.daysConfig.find(config =>
+        const dateConfig = opt.find((config: any) =>
           this.moment(config.date).format('YYYY-MM-DD') === this.moment(date).format('YYYY-MM-DD')
         );
         return !dateConfig?.disable;
@@ -590,16 +591,16 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-  onDateSelected(sdate: Date): void {
-    const dateString = this.moment(sdate).format('YYYY-MM-DD')
-    const index = this.sDates.findIndex((d: any) => d === dateString);
+  onDateSelected(date: Date): void {
+    const dateString = this.moment(date).format('YYYY-MM-DD')
+    const index = this.sDates.findIndex((d: any) => d == dateString);
     if (index > -1) {
       this.sDates.splice(index, 1);
     } else {
       this.sDates.push(dateString);
     }
 
-    this.sDates = this.sDates.sort((a, b) => {
+    this.sDates = this.sDates.sort((a: any, b: any) => {
       return this.moment(a).diff(this.moment(b));
     });
 
@@ -614,8 +615,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
           this.resetStartEndTime();
           this.getTimeRestrictions(d, start, end);
         }).catch((_) => {
-          this.sDates = this.sDates.filter(date => date !== d);
-          this.sDates = [...this.sDates];
+          const dates = this.sDates.filter(date => date !== d);
+          this.sDates = [...dates];
           this.bll.calendarError = false;
         });
       }
