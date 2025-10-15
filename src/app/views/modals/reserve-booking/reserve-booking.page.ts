@@ -1,6 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
-import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
-import { ModalController } from '@ionic/angular';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { IonicModule, ModalController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { first, skipWhile, Subject } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
@@ -15,10 +21,21 @@ interface Times {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-reserve-booking',
   templateUrl: './reserve-booking.page.html',
   styleUrls: ['./reserve-booking.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatProgressSpinnerModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    TranslateModule
+  ],
   providers: [ReserveBookingBll]
 })
 export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
@@ -33,15 +50,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   @Input() areaId: string;
 
-  @Input() areaName: string;
-
   @Input() floorId: string;
-
-  @Input() floorName: string;
-
-  @Input() buildingName: string;
-
-  @Input() locationName: string;
 
   @Input() bookingUID: string;
 
@@ -49,11 +58,11 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   @Input() editAreaId: string;
 
-  @Input() source: string;
-
   @Input() organizer: Organizer;
 
   @Input() guest?: Organizer;
+
+  @Input() source: string;
 
   private eventSubject = new Subject<any>();
 
@@ -166,29 +175,36 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   isRestrictionsLoading: boolean;
 
-  disableBooking: boolean = false;
+  disableBooking: boolean;
 
   isMobileDevice: boolean;
 
-  timeError: boolean = false;
-  timeSlotError: boolean = false;
-  timeSlotUnavailable: boolean = false;
-  restrictedStart: string[] = [];
-  restrictedEnd: string[] = [];
+  timeError: boolean;
 
-  selectedMonth;
-  areaTypeId;
-  areaTypeName;
-  sDates;
-  areaTimezone: string;
-  myBookings: any[];
-  areaSlots: any;
+  timeSlotError: boolean;
+
+  private restrictedStart: string[] = [];
+
+  private restrictedEnd: string[] = [];
+
+  private selectedMonth: number;
+
+  private areaTypeId: string;
+
+  private areaTypeName: string;
+
+  sDates: any[];
+
+  private areaTimezone: string;
+
+  private myBookings: any[];
+
+  private areaSlots: any;
 
   // For mybookings data
   start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
+
   end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
-  tooltip_Time = 0;
-  tooltip_Date = 0;
 
   areaDetails: any;
 
@@ -200,11 +216,15 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   private bookingEndTime: string = '05:00 PM';
 
+  tooltip_Time: number = 0; // unused
+
+  tooltip_Date: number = 0; // unused
+
   constructor(
-    private modalController: ModalController,
+    private alert: AlertService,
     private device: DeviceService,
     public bll: ReserveBookingBll,
-    private alert: AlertService
+    private modalController: ModalController
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -212,20 +232,20 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   async ngOnInit(): Promise<void> {
 
-    this.addSubscription(this.bll.isLoading$.subscribe(loading => {
-      this.isLoading = loading;
+    this.addSubscription(this.bll.isLoading$.subscribe(x => {
+      this.isLoading = x;
     }), 'loadingSub');
 
-    this.addSubscription(this.bll.isCalendarLoading$.subscribe(loading => {
-      this.isCalendarLoading = loading;
+    this.addSubscription(this.bll.isCalendarLoading$.subscribe(x => {
+      this.isCalendarLoading = x;
     }), 'calendarLoadingSub');
 
-    this.addSubscription(this.eventSubject.pipe().subscribe((date) => {
+    this.addSubscription(this.eventSubject.pipe().subscribe((date: any) => {
       const start: string[] = [];
       const end: string[] = [];
       this.resetTimeSlots();
-      this.addSubscription(this.bll.dates$.pipe(first()).subscribe((restrictions) => {
-        this.bll.generateAndManageDatesConfig(restrictions, this.selectedMonth, date);
+      this.addSubscription(this.bll.dates$.pipe(first()).subscribe(() => {
+        this.bll.generateAndManageDatesConfig(this.selectedMonth, date);
       }), 'datesSub');
       date.forEach((d: any) => { this.getTimeRestrictions(d, start, end); });
     }), 'eventSub');
@@ -335,10 +355,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
       }
     });
 
-    if (this.source != 'map') {
-      this.addSubscription(this.bll.selectedDates$.pipe().subscribe((dates) => {
-        this.sDates = dates;
-      }), 'selectedDatesSub');
+    if (this.source != 'map' && !this.sDates) {
+      this.sDates = [];
     }
   }
 

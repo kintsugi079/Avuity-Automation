@@ -8,7 +8,6 @@ import { BookingInfoPageModule } from '../modals/booking-info/booking-info.modul
 import { BookingPopupPageModule } from '../modals/booking-popup/bookingpopup.module';
 import { CalendarPageRoutingModule } from './calendar-routing.module';
 import { CalendarPage } from './calendar.page';
-import { DatePickerPageModule } from '../modals/date-picker/date-picker.module';
 
 @NgModule({
   imports: [
@@ -20,7 +19,6 @@ import { DatePickerPageModule } from '../modals/date-picker/date-picker.module';
     TranslateModule,
     BookingInfoPageModule,
     BookingPopupPageModule,
-    DatePickerPageModule,
     CalendarPageRoutingModule
   ],
   declarations: [CalendarPage]

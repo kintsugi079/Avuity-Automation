@@ -1,6 +1,11 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
-import { AlertController, NavController } from '@ionic/angular';
-import { CountdownComponent } from 'ngx-countdown';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { AlertController, IonicModule, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
+import { CountdownComponent, CountdownModule } from 'ngx-countdown';
 import { take } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { TimeRange } from '../../commons/dates';
@@ -13,14 +18,29 @@ import { EmergencyPersonnel, emergencyPersonnels } from '../admin/system/users/u
 import { GeneralAdmissionPage } from './general-admission/general-admission.page';
 import { MapDetailsComponent } from './map-details/map-details.component';
 import { MapFiltersPage } from './map-filters/map-filters.page';
+import { MapPageRoutingModule } from './map-routing.module';
 import { MapBll } from './map.bll';
 import { Amenity, AreaType, Neighborhood } from './map.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-map',
   templateUrl: './map.page.html',
   styleUrls: ['./map.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+
+    // Material
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    // Material
+
+    CountdownModule,
+    TranslateModule,
+    MapPageRoutingModule
+  ],
   providers: [MapBll]
 })
 export class MapPage extends BasePage {
@@ -670,8 +690,7 @@ export class MapPage extends BasePage {
         gaId: this.gaId,
         areaId: this.editAreaId,
         timeZone: this.bll.timeZone,
-        organizer: this.bll.organizer,
-        // bookingRestrictions: this.bll.bookingRestrictions
+        organizer: this.bll.organizer
       }
     });
     modal.onDidDismiss().then((data: any) => {

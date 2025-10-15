@@ -14,7 +14,6 @@ import { MapBll } from '../map/map.bll';
 import { AlertPage } from '../modals/alert/alert.page';
 import { BookingInfoPageModule } from '../modals/booking-info/booking-info.module';
 import { BookingInfoPage } from '../modals/booking-info/booking-info.page';
-import { ReserveBookingPageModule } from '../modals/reserve-booking/reserve-booking.module';
 import { ReserveBookingPage } from '../modals/reserve-booking/reserve-booking.page';
 import { ViewMembersPageModule } from '../modals/view-members/view-members.module';
 import { ViewMembersPage } from '../modals/view-members/view-members.page';
@@ -33,8 +32,7 @@ import { Booking, CommunityFeed, Favorite, Feed, GeneralAdmission, Group, Home }
     MatIconModule,
     TranslateModule,
     BookingInfoPageModule,
-    ViewMembersPageModule,
-    ReserveBookingPageModule
+    ViewMembersPageModule
   ],
   providers: [BarcodeScanner, MapBll, HomeBll]
 })

@@ -10,8 +10,6 @@ export class GeneralAdmissionBll extends BaseBll {
 
   organizer: Organizer;
 
-  bookingRestrictions: any; // For logged in user
-
   private loadingSubject = new Subject<boolean>();
   isLoading$ = this.loadingSubject.asObservable();
 
@@ -64,14 +62,14 @@ export class GeneralAdmissionBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
+          if (res.statusCode == HttpStatusCode.Ok) {
             modal.dismiss(true);
           } else {
             this.toast.presentToast('Please try again.', 4000, 'info');
           }
         }, (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               break;
             default:
@@ -82,7 +80,7 @@ export class GeneralAdmissionBll extends BaseBll {
   }
 
   async deleteGeneralAdmission(Id: string, modal: ModalController): Promise<boolean> {
-    return new Promise(async (resolve, reject) => {
+    return new Promise((resolve, reject) => {
       const formData = new FormData();
       formData.append('Id', Id);
       const url = 'booking/delete-general-admission';
@@ -93,7 +91,7 @@ export class GeneralAdmissionBll extends BaseBll {
             if (this.isDestroyed) {
               return;
             }
-            if (res.statusCode == 200) {
+            if (res.statusCode == HttpStatusCode.Ok) {
               resolve(true);
               modal.dismiss(true);
             } else {
@@ -103,7 +101,7 @@ export class GeneralAdmissionBll extends BaseBll {
           }, (error) => {
             reject();
             switch (error.error?.statusCode) {
-              case 400:
+              case HttpStatusCode.BadRequest:
                 this.toast.presentToast(error.error?.message);
                 break;
               default:
@@ -115,16 +113,7 @@ export class GeneralAdmissionBll extends BaseBll {
   }
 
   getBookingRestrictions(floorId: string, month: number, date: any): Promise<any> {
-    return new Promise(async (resolve, _reject) => {
-
-      // const user: any = await this.storage.getUser();
-      // const bres = this.bookingRestrictions;
-      // if (bres && (!this.organizer || (user.UserId == this.organizer.UserId))) {
-      //   date = this.applyBookingRestrictions(bres, date);
-      //   resolve({ response: bres, date });
-      //   return;
-      // }
-
+    return new Promise((resolve, _reject) => {
       this.loadingSubject.next(true);
       const formData = new FormData();
       formData.append('FloorId', floorId);
@@ -149,39 +138,47 @@ export class GeneralAdmissionBll extends BaseBll {
 
   private applyBookingRestrictions(res: any, date: any): any {
     const building = res.building;
+
     if (building.advanceBookingDays > 0) {
       const advanceBookingDate = this.moment().add(building.advanceBookingDays - 1, 'days').toDate();
       if (this.moment(date).isBefore(advanceBookingDate)) {
         return null;
       }
     }
+
     if (building.bookingDays > 0) {
       const bookingLimitDate = this.moment().add(building.bookingDays - 1, 'days').toDate();
       if (this.moment(date).isAfter(bookingLimitDate)) {
         return null;
       }
     }
+
     if (res.weekdaysAllowed) {
       if (!res.weekdaysAllowed.includes(this.moment(date).format('ddd'))) {
         return null;
       }
     }
+
     if (res.areaBookedDates?.length > 0) {
       if (res.areaBookedDates.includes(this.moment(date).format('YYYY-MM-DD'))) {
         return null;
       }
     }
+
     if (res.floorCapacity && res.floorDates?.length > 0) {
       if (res.floorDates.includes(this.moment(date).format('YYYY-MM-DD'))) {
         return null;
       }
     }
+
     if (res.datesBlocked) {
       if (res.datesBlocked.includes(this.moment(date).format('YYYY-MM-DD'))) {
         return null;
       }
     }
-    if (res.userWeeklyLimit) {
+
+    const weeklyLimit: number = res.userWeeklyLimit;
+    if (weeklyLimit) {
       const startWeek = this.moment(date).startOf('isoWeek');
       const endWeek = this.moment(date).endOf('isoWeek');
       let count = 0;
@@ -192,7 +189,7 @@ export class GeneralAdmissionBll extends BaseBll {
           }
         })
       }
-      if (count >= res.userWeeklyLimit) {
+      if (count >= weeklyLimit) {
         return null;
       }
     }

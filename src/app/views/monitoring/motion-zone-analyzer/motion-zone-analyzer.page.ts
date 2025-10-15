@@ -1,6 +1,6 @@
 import { Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { PopoverController } from '@ionic/angular';
-import { BehaviorSubject, Observable, take } from 'rxjs';
+import { BehaviorSubject, lastValueFrom, Observable, take } from 'rxjs';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { toBoolean } from '../../../utils/utils';
@@ -287,7 +287,7 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit {
       if (areaId) {
         formData.append('AreaId', areaId);
       }
-      await this.bll.api.post('vu-ai-sensor/capture-areas', formData).pipe(take(1)).toPromise();
+      await lastValueFrom(this.bll.api.post('vu-ai-sensor/capture-areas', formData).pipe(take(1)));
       // Handle the response as needed
     } catch (error) {
       console.error('Error capturing areas:', error);
