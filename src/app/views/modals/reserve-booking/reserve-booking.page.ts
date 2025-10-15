@@ -370,9 +370,11 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-  onMonthChanged(event: any): void {
+ async onMonthChanged(event: any): Promise<void> {
     this.selectedMonth = event.newMonth.months;
-    this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, undefined, this.areaTimezone);
+    await this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, undefined, this.areaTimezone);
+    this.calendar.currentView = 'month';
+    this.calendar.updateTodaysDate();
   }
 
   private async getTimeRestrictions(date: string, startRT, endRT) {

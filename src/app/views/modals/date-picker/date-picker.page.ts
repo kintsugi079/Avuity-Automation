@@ -154,11 +154,13 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-  private onMonthChanged(event: any): void {
+  private async onMonthChanged(event: any): Promise<void> {
     const month = event?.newMonth?.months;
     if (month) {
       this.selectedMonth = month;
-      this.bll.getDatesAvailability(this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
+      await this.bll.getDatesAvailability(this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
+      this.calendar.currentView = 'month';
+      this.calendar.updateTodaysDate();
     }
   }
 
