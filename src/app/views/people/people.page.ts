@@ -70,6 +70,9 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     if (this.dbll && this.dbll.onDateChange) {
       this.dbll.onDateChange(moment(date).format('YYYY-MM-DD'));
     }
+    if (this.calendar) {
+      this.calendar.updateTodaysDate();
+    }
   }
 
    onViewChanged(view: 'month' | 'year' | 'multi-year') {

@@ -12,12 +12,3 @@
 .primary-svg path {
   fill: var(--primary);
 }
-
-::ng-deep button.mat-calendar-body-cell {
-  width: 70%;
-  height: 70%;
-}
-
-::ng-deep .mat-calendar-body-label {
-  visibility: hidden;
-}

@@ -67,8 +67,12 @@ export class DetailPage implements OnInit {
   }
 
   onDateClick(date: Date) {
+    console.log(date);
     const clickedDate = moment(date).format('YYYY-MM-DD');
     this.bll.onDateChange(clickedDate);
+     if (this.calendar) {
+      this.calendar.updateTodaysDate();
+    }
   }
 
   onViewChanged(view: 'month' | 'year' | 'multi-year') {

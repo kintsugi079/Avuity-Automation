@@ -157,8 +157,7 @@
     </div>
     <div *ngIf="selectedVal === 'calendar'">
       <mat-calendar
-        [selected]="bll.selectedDate"
-        (selectedChange)="bll.onDateClick($event)"
+        (selectedChange)="onDateClick($event)"
         [dateClass]="bll.dateClass"
         [dateFilter]="bll.filterDates"
         (viewChanged)="onViewChanged($event)"

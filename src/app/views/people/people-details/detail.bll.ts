@@ -16,7 +16,6 @@ export class DetailBll {
   bookings = [];
   bookingsList = [];
   bookingsNotFound = false;
-  selectedDate: Date;
   _daysConfig = [];
   dayName: string[] = [];
   monthName: string[] = [];
@@ -57,7 +56,6 @@ export class DetailBll {
   ) {
     this.date = moment().format("YYYY-MM-DD");
     this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
-    this.selectedDate = new Date();
   }
 
   public async getPeopleDetail(userId) {
@@ -179,7 +177,6 @@ export class DetailBll {
 
   // Mat-calendar event handlers
   onDateClick(date: Date) {
-    this.selectedDate = date;
     this.date = moment(date).format("YYYY-MM-DD");
     this.bookingsNotFound = false;
     if (this.bookingsList.length > 0) {
@@ -198,6 +195,9 @@ export class DetailBll {
     }
     const dateString = moment(cellDate).format('YYYY-MM-DD');
 
+     if(this.date === dateString){
+      return 'cal-selected';
+    }
     // Find the day configuration for this date
     const dayConfig = this._daysConfig?.find(config =>
       moment(config.date).format('YYYY-MM-DD') === dateString
