@@ -30,14 +30,14 @@ ion-content {
   opacity: 0;
 }
 
-::ng-deep .custom-form-field-reserve  mat-label {
+::ng-deep .custom-form-field-reserve mat-label {
   display: block;
   color: #0009;
   font-family: Roboto, "Helvetica Neue", sans-serif;
   font-size: 14px;
 }
 
-::ng-deep .custom-form-field-reserve  .mat-mdc-form-field-infix {
+::ng-deep .custom-form-field-reserve .mat-mdc-form-field-infix {
   padding: 0% !important;
 }
 
@@ -46,20 +46,19 @@ ion-content {
   opacity: 0.5;
 }
 
-
-::ng-deep  .mat-calendar-controls{
+::ng-deep .mat-calendar-controls {
   margin: 5px !important;
 }
 
-::ng-deep .mat-calendar-body{
+::ng-deep .mat-calendar-body {
   padding-top: 0px !important;
   padding-bottom: 0px !important;
 }
 
 ::ng-deep .mat-calendar-body td {
- height: 35px !important;
- padding-top: 0px !important;
- padding-bottom: 0px !important;
+  height: 35px !important;
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
 }
 
 ::ng-deep .mat-calendar-body-cell {
@@ -67,9 +66,9 @@ ion-content {
   width: 30px !important;
 }
 
-::ng-deep .mat-mdc-select-panel-above{
+::ng-deep .mat-mdc-select-panel-above {
   width: 100px !important;
-  .mdc-list-item__primary-text{
+  .mdc-list-item__primary-text {
     white-space: nowrap !important;
-  } 
+  }
 }

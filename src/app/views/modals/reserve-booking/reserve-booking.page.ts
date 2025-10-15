@@ -3,7 +3,6 @@ import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
@@ -30,7 +29,6 @@ interface Times {
     FormsModule,
     IonicModule,
     MatDatepickerModule,
-    MatProgressSpinnerModule,
     MatSelectModule,
     TranslateModule
   ],
@@ -245,7 +243,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
       this.addSubscription(this.bll.dates$.pipe(first()).subscribe(() => {
         this.bll.generateAndManageDatesConfig(this.selectedMonth, date);
       }), 'datesSub');
-      date.forEach((d: any) => { this.getTimeRestrictions(d, start, end); });
+      date.forEach((d: any) => this.getTimeRestrictions(d, start, end));
     }), 'eventSub');
 
     if (!this.organizer) {
@@ -310,7 +308,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
                   this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
                     this.resetTimeSlots();
                     this.resetStartEndTime();
-                    this.sDates.forEach((d: any) => { this.getTimeRestrictions(d, start, end); });
+                    this.sDates.forEach((d: any) => this.getTimeRestrictions(d, start, end));
                   }).catch((_) => {
                     this.sDates.shift(); // Remove the first element from sDates
                     this.sDates = [...this.sDates];
@@ -338,7 +336,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
                 this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
                   this.resetTimeSlots();
                   this.resetStartEndTime();
-                  this.sDates.forEach((d) => { this.getTimeRestrictions(d, start, end); });
+                  this.sDates.forEach((d) => this.getTimeRestrictions(d, start, end));
                 }).catch((_) => {
                   this.sDates.shift(); // Remove the first element from sDates
                   this.sDates = [...this.sDates];
@@ -391,7 +389,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, undefined, this.areaTimezone);
   }
 
-  private async getTimeRestrictions(date: string, startRT, endRT) {
+  private async getTimeRestrictions(date: string, startRT: any[], endRT: any[]) {
     if (date) {
       this.isRestrictionsLoading = true;
     }
@@ -484,12 +482,12 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.isRestrictionsLoading = false;
   }
 
-  resetTimeSlots() {
+  private resetTimeSlots(): void {
     this.timeValuesStart.forEach((timeSlot) => { timeSlot.disabled = !this.canBookInTime(timeSlot); });
     this.timeValuesEnd.forEach((timeSlot) => { timeSlot.disabled = !this.canBookInTime(timeSlot); });
   }
 
-  resetStartEndTime() {
+  private resetStartEndTime(): void {
     if (!this.startTime || !this.endTime) {
       // Do nothing
     } else if (
