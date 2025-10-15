@@ -31,7 +31,6 @@
 @use "./assets/editor/css/editor.scss";
 
 :root {
-  --ion-font-family: -apple-system, "system-ui", "Helvetica Neue", "Roboto", sans-serif;
   .popover-content {
     width: 75%;
   }
@@ -77,17 +76,12 @@
 
 button {
   --border-radius: 8px !important;
-  //font-family: var(--ion-font-family);
 }
 
 .custom-segment {
   ion-segment-button {
     --color-checked: var(--primary);
   }
-}
-
-.mat-typography {
-  //font-family: var(--ion-font-family) !important;
 }
 
 .create-edit-popup {
@@ -798,14 +792,13 @@ div.color-picker.open {
     display: flex;
     align-items: center;
     padding-left: 16px;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
     font-size: 14px;
     font-weight: 500;
   }
 }
 
  .mdc-button__label {
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+
  }
 
 .mat-mdc-card-subtitle {
@@ -1059,12 +1052,4 @@ ion-button {
   --padding-top : 0px; 
   --padding-bottom : 0px;
   min-height: 40px;
-}
-
-ion-content>div:first-child, ion-item>div:first-child,ion-label {
-  font-family: Times, Bangla959, sans-serif;
-}
-
-ion-modal ion-content>div:first-child{
- font-family: -apple-system, "system-ui", "Helvetica Neue", Roboto, sans-serif; 
 }
