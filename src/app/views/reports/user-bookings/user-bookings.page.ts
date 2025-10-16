@@ -233,6 +233,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
               pastBooking: this.isPastBooking(item),
               checkInStatus: this.checkInStatus(item),
               isCheckedIn: item.status == 0 ? false : true,
+              isCancelled: item.status == 2 ? true : false,
               checkin: item.checkin,
               cancelled: item.cancelled,
               isGuest: item.isGuest === 1 || item.isGuest === true

@@ -41,6 +41,8 @@ body {
 }
 
 :root {
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
   .popover-content {
     width: 75%;
   }
@@ -50,38 +52,57 @@ body {
   display: none !important;
 }
 
-/* width */
-::-webkit-scrollbar {
-  width: 3px;
+/* ion-content specific scrollbar styling */
+ion-popover::part(content),
+ion-content::part(scroll) {
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
 }
 
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: rgb(166, 166, 166);
+::-webkit-scrollbar,
+ion-popover::part(content)::-webkit-scrollbar,
+ion-content::part(scroll)::-webkit-scrollbar {
+  width: var(--scrollbar-width);
 }
 
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: lightgrey;
+::-webkit-scrollbar-track,
+ion-popover::part(content)::-webkit-scrollbar-track,
+ion-content::part(scroll)::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-color);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb,
+ion-popover::part(content)::-webkit-scrollbar-thumb,
+ion-content::part(scroll)::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-color);
+  border-radius: 6px;
+  border: 1px solid var(--scrollbar-track-color);
+}
+
+::-webkit-scrollbar-thumb:hover,
+ion-popover::part(content)::-webkit-scrollbar-thumb:hover,
+ion-content::part(scroll)::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover-color);
 }
 
 .scrollbar::-webkit-scrollbar {
-  width: 16px;
+  width: var(--scrollbar-width);
 }
 
 .scrollbar::-webkit-scrollbar-track {
-  border-radius: 100vh;
-  background: #f7f4ed;
+  background: var(--scrollbar-track-color);
+  border-radius: 6px;
 }
 
 .scrollbar::-webkit-scrollbar-thumb {
-  background: #e0cbcb;
-  border-radius: 100vh;
-  border: 3px solid #f6f7ed;
+  background: var(--scrollbar-thumb-color);
+  border-radius: 6px;
+  border: 1px solid var(--scrollbar-track-color);
 }
 
 .scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #c0a0b9;
+  background: var(--scrollbar-thumb-hover-color);
 }
 
 button {
