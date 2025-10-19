@@ -123,12 +123,12 @@
 
     <div class="py-4 ">
       <div>
-        <p class="text-gray-800 font-medium text-base py-1">Select Date(s) to disable booking on this floor</p>
+        <p class="text-gray-800 font-medium text-base py-1">Select dates to disable booking on this floor</p>
       </div>
       <div class="flex items-center space-x-2">
         <input [disabled]="!allowed" matInput
           class="flex w-1/2 text-gray-800 h-9 text-sm items-center justify-center border border-gray-300 outline-primary rounded-md gap-x-4 px-2"
-          [matMenuTriggerFor]="menu" placeholder="Select Date(s)..." value="{{dateList}}" readonly />
+          [matMenuTriggerFor]="menu" placeholder="Select Dates..." value="{{dateList}}" readonly />
 
         <button [disabled]="selectedDates?.length < 1 || !allowed" mat-stroked-button color="basic"
           (click)="clearDateList()">

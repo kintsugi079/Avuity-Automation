@@ -1,7 +1,6 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { ChangeDetectorRef, Component, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { MatTable, MatTableDataSource } from '@angular/material/table';
-import { Router } from '@angular/router';
 import $ from 'jquery';
 import { Observable } from 'rxjs';
 import { ChartEvent } from '../../../commons/events/chart.event';
@@ -89,8 +88,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: TemperatureReportBll,
-    private cd: ChangeDetectorRef,
-    private router: Router
+    private cd: ChangeDetectorRef
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
@@ -276,13 +274,13 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
   }
 
   //navigate to heat Map
-  navigateToHeatMap(floor) {
-    let url = this.router.serializeUrl(this.router.createUrlTree(['/heat-map'], {
+  navigateToHeatMap(floor: any): void {
+    let url = this.bll.router.serializeUrl(this.bll.router.createUrlTree(['/heat-map'], {
       queryParams: {
         floorId: floor.id,
         startDate: this.moment(this.bll.calendarChartData.selectedDate).format('YYYY-MM-DD'),
       }
-    }))
+    }));
     url = `${baseUrl}${url}`;
     const newTab = window.open(url, '_blank');
 

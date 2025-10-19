@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { Observable } from 'rxjs';
@@ -46,8 +45,7 @@ export class BuildingStackPlanPage extends BaseReport implements OnInit {
   constructor(
     private device: DeviceService,
     protected chart: ChartService,
-    public bll: BuildingStackPlanBll,
-    private router: Router
+    public bll: BuildingStackPlanBll
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
@@ -173,8 +171,8 @@ export class BuildingStackPlanPage extends BaseReport implements OnInit {
   }
 
   //navigate to heat Map
-  navigateToHeatMap(floor) {
-    let url = this.router.serializeUrl(this.router.createUrlTree(['/heat-map'], {
+  navigateToHeatMap(floor: any): void {
+    let url = this.bll.router.serializeUrl(this.bll.router.createUrlTree(['/heat-map'], {
       queryParams: {
         floorId: floor[6],
         locationId: this.bll.location,
@@ -184,7 +182,7 @@ export class BuildingStackPlanPage extends BaseReport implements OnInit {
         startDate: this.moment(this.bll.dateRange.from).format('YYYY-MM-DD'),
         endDate: this.moment(this.bll.dateRange.to).format('YYYY-MM-DD'),
       }
-    }))
+    }));
     url = `${baseUrl}${url}`;
     const newTab = window.open(url, '_blank');
 

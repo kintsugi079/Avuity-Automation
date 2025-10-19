@@ -388,7 +388,7 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
   }
 
   openNewVersion(): void {
-    this.nav.navigateRoot('area-category-analysis');
+    this.nav.navigateForward('area-category-analysis');
   }
 
 }

@@ -1,5 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, Observable, take } from 'rxjs';
+import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
 import { BaseBll } from '../../../../commons/base.bll';
 import { guid } from '../../../../utils/utils';
 
@@ -36,66 +36,55 @@ export class ClientDashboardBll extends BaseBll {
     super(injector);
   }
 
-  public async getSensorStatus() {
+  getSensorStatus(): void {
     this.isLoading.next(true);
-    return new Promise(async (resolve, reject) => {
-      let url = `client-dashboard/get-sensor-data`;
-      this.addSubscription(this.api.get(url)
-        .pipe(take(1))
-        .subscribe({
-          next: async (res) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            let data = res.items;
-            data.sensor.forEach(item => {
-              if (item.sensorType == 'XOVIS_SENSOR') {
-                item.sensorType = 'OCCUPANCY_SENSOR'
-              }
-            });
-            this.rawData = data;
-            this.sensorTable.sensorData = [...data.sensor];
-            let groupBySensorType = data.sensor.reduce((acc, d) => {
-              if (Object.keys(acc).includes(d.sensorType)) return acc;
-              acc[d.sensorType] = data.sensor.filter(g => g.sensorType === d.sensorType);
-              return acc;
-            }, {});
-
-            this.sensorTable.gatewayData = [...data.gateway];
-            let groupByGatewayType = data.gateway.reduce((acc, d) => {
-              if (Object.keys(acc).includes(d.gatewayType)) return acc;
-              acc[d.gatewayType] = data.sensor.filter(g => g.gatewayType === d.gatewayType);
-              return acc;
-            }, {});
-
-            this.sensorTable.sensors = [...Object.keys(groupBySensorType)];
-            this.sensorTable.gateways = [...Object.keys(groupByGatewayType)];
-
-            this.sensorTable.sensorTotalData = this.countDataByType([{ uid: guid(), id: 'client', name: 'All Locations', level: 0, hasChildren: true }]);
-
-
-            this.sensorTable = { ...this.sensorTable };
-
-            this.isLoading.next(false);
-            resolve(true);
-          },
-          error: (error) => {
-            switch (error.error?.statusCode) {
-              case 400:
-                this.toast.presentToast(error.error?.message);
-                this.isLoading.next(false);
-                reject(error)
-                break;
-              default:
-                this.toast.presentToast('Errors.issue-connecting-to-server');
-                this.isLoading.next(false);
-                reject(error)
-                break;
-            }
+    let url = `client-dashboard/get-sensor-data`;
+    this.addSubscription(this.api.get(url)
+      .pipe(take(1), finalize(() => this.isLoading.next(false)))
+      .subscribe({
+        next: (res: any) => {
+          if (this.isDestroyed) {
+            return;
           }
-        }));
-      //this.isLoading.next(false);
-    })
+          let data = res.items;
+          data.sensor.forEach(item => {
+            if (item.sensorType == 'XOVIS_SENSOR') {
+              item.sensorType = 'OCCUPANCY_SENSOR'
+            }
+          });
+          this.rawData = data;
+          this.sensorTable.sensorData = [...data.sensor];
+          let groupBySensorType = data.sensor.reduce((acc, d) => {
+            if (Object.keys(acc).includes(d.sensorType)) return acc;
+            acc[d.sensorType] = data.sensor.filter(g => g.sensorType === d.sensorType);
+            return acc;
+          }, {});
+
+          this.sensorTable.gatewayData = [...data.gateway];
+          let groupByGatewayType = data.gateway.reduce((acc, d) => {
+            if (Object.keys(acc).includes(d.gatewayType)) return acc;
+            acc[d.gatewayType] = data.sensor.filter(g => g.gatewayType === d.gatewayType);
+            return acc;
+          }, {});
+
+          this.sensorTable.sensors = [...Object.keys(groupBySensorType)];
+          this.sensorTable.gateways = [...Object.keys(groupByGatewayType)];
+
+          this.sensorTable.sensorTotalData = this.countDataByType([{ uid: guid(), id: 'client', name: 'All Locations', level: 0, hasChildren: true }]);
+
+          this.sensorTable = { ...this.sensorTable };
+        },
+        error: (error) => {
+          switch (error.error?.statusCode) {
+            case 400:
+              this.toast.presentToast(error.error?.message);
+              break;
+            default:
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              break;
+          }
+        }
+      }));
   }
 
   countDataByType(rowData, currentField = '', filterField = '', filterValue = '', level = 1, client = '') {

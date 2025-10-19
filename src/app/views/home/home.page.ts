@@ -115,6 +115,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   async ionViewWillEnter(): Promise<void> {
+    super.ionViewWillEnter();
     if (this.isMobileDevice) {
       this.locationId = +this.bll.route.snapshot.paramMap.get('location');
       if (this.locationId && this.locationId !== -1) {

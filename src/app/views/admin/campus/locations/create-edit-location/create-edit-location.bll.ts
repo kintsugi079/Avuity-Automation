@@ -30,7 +30,6 @@ export class CreateEditLocationBll extends BaseBll {
     private dialogRef: MatDialogRef<CreateEditLocationComponent>
   ) {
     super(injector);
-    this.dialogRef.disableClose = true;
   }
 
   loadTimezones(): void {

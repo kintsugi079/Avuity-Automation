@@ -306,7 +306,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
   editBooking(areaId: string, UID: string, Id: string, floorId: string, gaDate: string, startTs: string, endTs: string): void {
     const format: string = 'MM/DD/YY hh:mm A';
     const date: any = areaId ? startTs : gaDate;
-    this.nav.navigateRoot('map',
+    this.nav.navigateForward('map',
       {
         state: {
           floorId: floorId,

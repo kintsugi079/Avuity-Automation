@@ -5,7 +5,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import Map from 'ol/Map';
 import { take } from 'rxjs';
@@ -67,7 +66,6 @@ export class ViewGatewayPage extends BasePage implements OnInit {
   ];
 
   constructor(
-    private router: Router,
     private dialog: MatDialog,
     private datePipe: DatePipe,
     public bll: ViewGatewayBll,
@@ -234,7 +232,7 @@ export class ViewGatewayPage extends BasePage implements OnInit {
         }
         this.gatewaysBll.deleteGateway(gateway, () => {
           this.bll.toast.showSnackbar({ message: 'Deleted successfully', panelClass: 'success' });
-          this.router.navigate(['/gateways']);
+          this.bll.router.navigate(['/gateways']);
         });
       });
 
@@ -272,11 +270,11 @@ export class ViewGatewayPage extends BasePage implements OnInit {
   }
 
   onCancel(): void {
-    this.router.navigate(['/gateways']);
+    this.bll.router.navigate(['/gateways']);
   }
 
   onUpdate(gatewayId: string) {
-    this.router.navigate(['/gateways/edit-gateway', gatewayId]);
+    this.bll.router.navigate(['/gateways/edit-gateway', gatewayId]);
   }
 
   signalLevelImage(signalVal: string): string | undefined {

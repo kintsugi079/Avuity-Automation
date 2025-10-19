@@ -455,7 +455,7 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
   }
 
   openLegacyVersion(): void {
-    this.nav.navigateRoot('area-category-analysis-legacy');
+    this.nav.navigateForward('area-category-analysis-legacy');
   }
 
 }

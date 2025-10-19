@@ -5,7 +5,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { Params, Router } from '@angular/router';
+import { Params } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { debounceTime, take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
@@ -207,8 +207,7 @@ export class AreasPage extends BasePage implements OnInit {
     public bll: AreasBll,
     private areaBll: AreaBll,
     private dialog: MatDialog,
-    private nav: NavController,
-    private router: Router
+    private nav: NavController
   ) {
     super(bll);
   }
@@ -607,7 +606,7 @@ export class AreasPage extends BasePage implements OnInit {
       ids = Array.from(new Set(ids.concat(others)));
     }
     const queryParams: any = ids.length ? { selectedAreas: ids.join() } : undefined;
-    this.router.navigate([], {
+    this.bll.router.navigate([], {
       relativeTo: this.bll.route, // stay on same route
       queryParams: queryParams
     }).then(() => this.preventSelection = false);

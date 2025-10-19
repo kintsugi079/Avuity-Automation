@@ -249,7 +249,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: this.myBooking.FloorId,
@@ -282,7 +282,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,

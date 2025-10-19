@@ -69,7 +69,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
         });
     }
     else {
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,
@@ -212,7 +212,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,
