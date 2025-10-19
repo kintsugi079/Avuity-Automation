@@ -1,19 +1,38 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
+import { finalize, Subject, take } from 'rxjs';
 import { BaseBll } from '../../../../commons/base.bll';
 import { guid } from '../../../../utils/utils';
 
 @Injectable()
 export class ClientDashboardBll extends BaseBll {
 
-  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  private isNotesLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private loadingSubject = new Subject<boolean>();
+  isLoading$ = this.loadingSubject.asObservable();
 
-  readonly displayedColumns: string[] = ['name', 'vuai', 'VUAI_SENSOR', 'OCCUPANCY_SENSOR', 'pir', 'MONNIT_PIR'];
+  private notesLoadingSubject = new Subject<boolean>();
+  isNotesLoading$ = this.notesLoadingSubject.asObservable();
 
-  readonly notesColumns: string[] = ['name', 'sensorId', 'location', 'sensorNoteTs', 'note', 'lastLogTs'];
+  readonly displayedColumns: string[] = [
+    'name',
+    'vuai',
+    'VUAI_SENSOR',
+    'OCCUPANCY_SENSOR',
+    'pir',
+    'MONNIT_PIR'
+  ];
+
+  readonly notesColumns: string[] = [
+    'name',
+    'sensorId',
+    'location',
+    'sensorNoteTs',
+    'note',
+    'lastLogTs'
+  ];
 
   rawData: any = {};
+
   sensorTable: any = {
     sensorData: [],
     sensors: [],
@@ -21,15 +40,17 @@ export class ClientDashboardBll extends BaseBll {
     gateways: [],
     sensorTotalData: []
   };
+
   downSensorTableData: [];
+
   downGatewayTableData: [];
 
   sensorNotes: any = {};
+
   sensorNotesTableData: any[] = [];
 
-
-
   start: string;
+
   end: string;
 
   constructor(injector: Injector) {
@@ -37,54 +58,53 @@ export class ClientDashboardBll extends BaseBll {
   }
 
   getSensorStatus(): void {
-    this.isLoading.next(true);
-    let url = `client-dashboard/get-sensor-data`;
-    this.addSubscription(this.api.get(url)
-      .pipe(take(1), finalize(() => this.isLoading.next(false)))
-      .subscribe({
-        next: (res: any) => {
-          if (this.isDestroyed) {
-            return;
-          }
-          let data = res.items;
-          data.sensor.forEach(item => {
-            if (item.sensorType == 'XOVIS_SENSOR') {
-              item.sensorType = 'OCCUPANCY_SENSOR'
+    this.loadingSubject.next(true);
+    const url = 'client-dashboard/get-sensor-data';
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
+        .subscribe({
+          next: (res: any) => {
+            if (this.isDestroyed) {
+              return;
             }
-          });
-          this.rawData = data;
-          this.sensorTable.sensorData = [...data.sensor];
-          let groupBySensorType = data.sensor.reduce((acc, d) => {
-            if (Object.keys(acc).includes(d.sensorType)) return acc;
-            acc[d.sensorType] = data.sensor.filter(g => g.sensorType === d.sensorType);
-            return acc;
-          }, {});
+            const data = res.items;
+            data.sensor.forEach((x: any) => {
+              if (x.sensorType == 'XOVIS_SENSOR') {
+                x.sensorType = 'OCCUPANCY_SENSOR';
+              }
+            });
+            this.rawData = data;
+            this.sensorTable.sensorData = [...data.sensor];
+            let groupBySensorType = data.sensor.reduce((acc, d) => {
+              if (Object.keys(acc).includes(d.sensorType)) return acc;
+              acc[d.sensorType] = data.sensor.filter(g => g.sensorType === d.sensorType);
+              return acc;
+            }, {});
 
-          this.sensorTable.gatewayData = [...data.gateway];
-          let groupByGatewayType = data.gateway.reduce((acc, d) => {
-            if (Object.keys(acc).includes(d.gatewayType)) return acc;
-            acc[d.gatewayType] = data.sensor.filter(g => g.gatewayType === d.gatewayType);
-            return acc;
-          }, {});
+            this.sensorTable.gatewayData = [...data.gateway];
+            let groupByGatewayType = data.gateway.reduce((acc, d) => {
+              if (Object.keys(acc).includes(d.gatewayType)) return acc;
+              acc[d.gatewayType] = data.sensor.filter(g => g.gatewayType === d.gatewayType);
+              return acc;
+            }, {});
 
-          this.sensorTable.sensors = [...Object.keys(groupBySensorType)];
-          this.sensorTable.gateways = [...Object.keys(groupByGatewayType)];
-
-          this.sensorTable.sensorTotalData = this.countDataByType([{ uid: guid(), id: 'client', name: 'All Locations', level: 0, hasChildren: true }]);
-
-          this.sensorTable = { ...this.sensorTable };
-        },
-        error: (error) => {
-          switch (error.error?.statusCode) {
-            case 400:
-              this.toast.presentToast(error.error?.message);
-              break;
-            default:
-              this.toast.presentToast('Errors.issue-connecting-to-server');
-              break;
+            this.sensorTable.sensors = [...Object.keys(groupBySensorType)];
+            this.sensorTable.gateways = [...Object.keys(groupByGatewayType)];
+            this.sensorTable.sensorTotalData = this.countDataByType([{ uid: guid(), id: 'client', name: 'All Locations', level: 0, hasChildren: true }]);
+            this.sensorTable = { ...this.sensorTable };
+          },
+          error: (error) => {
+            switch (error.error?.statusCode) {
+              case HttpStatusCode.BadRequest:
+                this.toast.presentToast(error.error?.message);
+                break;
+              default:
+                this.toast.presentToast('Errors.issue-connecting-to-server');
+                break;
+            }
           }
-        }
-      }));
+        }));
   }
 
   countDataByType(rowData, currentField = '', filterField = '', filterValue = '', level = 1, client = '') {
@@ -193,31 +213,30 @@ export class ClientDashboardBll extends BaseBll {
     return result
   }
 
-  public async getSensorNotes() {
-    let sTime = this.moment(this.startTime, 'hh:mm a');
-    let eTime = this.moment(this.endTime, 'hh:mm a');
-    this.isNotesLoading.next(true);
-    return new Promise(async (resolve, reject) => {
-      let url: string = `client-dashboard/sensor-notes?startDate=${this.moment(
-        this.dateRange.from
-      ).format('YYYY-MM-DD')}&endDate=${this.moment(this.dateRange.to).format(
-        'YYYY-MM-DD'
-      )}&startTime=00:00 AM&endTime=11:59 PM`;
+  private getSensorNotes(): void {
+    const sTime = this.moment(this.startTime, 'hh:mm a');
+    const eTime = this.moment(this.endTime, 'hh:mm a');
+    this.notesLoadingSubject.next(true);
+    const url: string = `client-dashboard/sensor-notes?startDate=${this.moment(
+      this.dateRange.from
+    ).format('YYYY-MM-DD')}&endDate=${this.moment(this.dateRange.to).format(
+      'YYYY-MM-DD'
+    )}&startTime=00:00 AM&endTime=11:59 PM`;
 
-      this.addSubscription(this.api.get(url)
-        .pipe(take(1))
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(take(1), finalize(() => this.notesLoadingSubject.next(false)))
         .subscribe({
-          next: async (res) => {
+          next: (res: any) => {
             if (this.isDestroyed) {
               return;
             }
-
             this.sensorNotesTableData = [];
-            let data = res.items;
+            const data = res.items;
             Object.keys(data).forEach((client: string) => {
-              let items: any[] = [];
+              const items: any[] = [];
               data[client].forEach((item: any) => {
-                let localTime = this._moment.utc(item.sensorNoteTs).local().format('HH:mm:ss');
+                const localTime = this._moment.utc(item.sensorNoteTs).local().format('HH:mm:ss');
                 if (this.moment(localTime, 'HH:mm:ss').isBetween(sTime, eTime)) {
                   items.push(item);
                 }
@@ -227,43 +246,22 @@ export class ClientDashboardBll extends BaseBll {
               }
             });
             this.sensorNotes = data;
-
-            this.isNotesLoading.next(false);
-            resolve(true);
           },
           error: (error) => {
             switch (error.error?.statusCode) {
-              case 400:
+              case HttpStatusCode.BadRequest:
                 this.toast.presentToast(error.error?.message);
-                this.isNotesLoading.next(false);
-                reject(error)
                 break;
               default:
                 this.toast.presentToast('Errors.issue-connecting-to-server');
-                this.isNotesLoading.next(false);
-                reject(error)
                 break;
             }
           }
         }));
-    })
   }
 
-  public async onSearch() {
+  onSearch(): void {
     this.getSensorNotes();
   }
-  //#endregion Actions/Mutations
 
-  //#region Observable Getters
-
-
-  public get isLoading$(): Observable<boolean> {
-    return this.isLoading.asObservable();
-  }
-
-  public get isNotesLoading$(): Observable<boolean> {
-    return this.isNotesLoading.asObservable();
-  }
-  //#endregion Observable Getters
 }
-

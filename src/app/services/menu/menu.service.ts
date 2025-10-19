@@ -80,11 +80,10 @@ export class MenuService extends Base {
       return;
     }
     if (url.startsWith('/admin/') && url != '/admin/client-dashboard') {
-      window.history.pushState({}, 'Client Dashboard', '/admin/client-dashboard');
+      window.history.pushState({}, 'Client Dashboard', '#/admin/client-dashboard');
     } else if (state == '/home' && url != '/home') {
-      window.history.pushState({}, 'Home', '/home');
+      window.history.pushState({}, 'Home', '#/home');
     }
-    console.log('changePage', url);
     this.router.navigate([url], { replaceUrl: true });
   }
 

@@ -205,7 +205,8 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     window.open(url, '_blank');
   }
 
-  navigateToPage(url: string): void {
+  navigateToPage(event: Event, url: string): void {
+    event.preventDefault();
     this.menu.changePage(url);
   }
 

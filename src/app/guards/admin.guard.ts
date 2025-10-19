@@ -23,8 +23,7 @@ export const AdminGuard: CanActivateFn = (
             }
             resolve(false);
         } else {
-            console.log('AdminGuard');
-            const user = await storage.getUser();
+            const user: any = await storage.getUser();
             storage.emitUser(user);
             if (!user) {
                 router.navigate(['']);

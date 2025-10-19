@@ -16,6 +16,10 @@ export class ClientDashboardPage extends BaseReport implements OnInit {
 
   @ViewChild(DownGatewaysModalPage) private downGateways!: DownGatewaysModalPage;
 
+  isLoading: boolean;
+
+  isNotesLoading: boolean;
+
   showToolTip: boolean = false;
 
   openModal: boolean = false;
@@ -25,6 +29,8 @@ export class ClientDashboardPage extends BaseReport implements OnInit {
   }
 
   ngOnInit(): void {
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.isNotesLoading$.subscribe(x => this.isNotesLoading = x));
     this.bll.getSensorStatus();
   }
 
@@ -41,7 +47,9 @@ export class ClientDashboardPage extends BaseReport implements OnInit {
   }
 
   loadSensorTableData(node: any): void {
-    if (node.level == 4) { return }
+    if (node.level == 4) {
+      return;
+    }
     let nodeIndex = this.bll.sensorTable.sensorTotalData.findIndex(i => i.uid == node.uid) + 1;
     node.expanded = !node.expanded;
     let data = null;
@@ -69,7 +77,7 @@ export class ClientDashboardPage extends BaseReport implements OnInit {
     }
   }
 
-  loadSensorNotesTableData(node): void {
+  loadSensorNotesTableData(node: any): void {
     let nodeIndex = this.bll.sensorNotesTableData.findIndex(i => i.uid == node.uid) + 1;
     node.expanded = !node.expanded;
 
