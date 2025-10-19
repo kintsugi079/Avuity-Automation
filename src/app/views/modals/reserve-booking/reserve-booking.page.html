@@ -155,7 +155,7 @@
     <div>
       <ion-progress-bar *ngIf="isCalendarLoading" type="indeterminate"></ion-progress-bar>
       <div [hidden]="isCalendarLoading" class="border-2 rounded-sm border-gray-50">
-        <mat-calendar [style.height.px]="300" class="custom-calendar" [dateClass]="dateClass"
+        <mat-calendar class="custom-calendar" [dateClass]="dateClass"
           [dateFilter]="bll.filterDates" (selectedChange)="onDateSelected($event)" (viewChanged)="onViewChanged($event)">
         </mat-calendar>
       </div>
