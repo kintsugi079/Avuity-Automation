@@ -134,10 +134,10 @@ export class FloorsPage extends BasePage implements OnInit, AfterViewInit {
       const modal = state.modal;
       switch (modal) {
         case 'create':
-          this.createEditFloor('create', null, buildingId);
+          this.createEditFloor(modal, undefined, buildingId);
           break;
         case 'edit':
-          this.createEditFloor('edit', floor);
+          this.createEditFloor(modal, floor);
           break;
         default:
           this.viewFloor(floor);
