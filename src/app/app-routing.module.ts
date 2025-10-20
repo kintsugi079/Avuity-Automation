@@ -313,7 +313,7 @@ const routes: Routes = [
   },
   {
     path: 'building-stack-plan',
-    loadChildren: () => import('./views/reports/building-stack-plan/building-stack-plan.module').then(m => m.BuildingStackPlanPageModule),
+    loadComponent: () => import('./views/reports/building-stack-plan/building-stack-plan.page').then(m => m.BuildingStackPlanPage),
     canActivate: [AuthGuard]
   },
   {

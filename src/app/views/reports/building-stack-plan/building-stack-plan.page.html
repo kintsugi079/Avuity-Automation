@@ -1,12 +1,12 @@
-<ion-progress-bar *ngIf="(isLoading$|async) || (isResponseLoading$|async)" type="indeterminate"></ion-progress-bar>
 <ion-header>
-
-  <!--Header-->
   <div class="flex items-center justify-start bg-white h-12 w-full">
-    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Building Stack Plan</ion-label>
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Building Stack Plan
+    </ion-label>
   </div>
-  <!--Header-->
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
+
 <ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
 
@@ -14,7 +14,9 @@
       <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
         <div class="w-full flex flex-col">
           <div class="w-full flex flex-col gap-x-1 gap-y-2">
+
             <div class="flex flex-row space-x-2">
+
               <div style="width: 19rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
                 <ion-select [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
@@ -26,11 +28,11 @@
                   </ion-select-option>
                 </ion-select>
               </div>
+
               <div style="width: 19rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
                 <ion-select (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
-                  [attr.disabled]="(!bll.location || bll.location === '' || bll.location === undefined)"
-                  [interfaceOptions]="{size: 'cover'}" placeholder="Select Building"
+                  [attr.disabled]="!bll.location" [interfaceOptions]="{size: 'cover'}" placeholder="Select Building"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
                   <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
@@ -38,6 +40,7 @@
                   </ion-select-option>
                 </ion-select>
               </div>
+
               <div style="width: 19rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
                 <ion-select [multiple]="true" (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloors"
@@ -49,15 +52,9 @@
                   </ion-select-option>
                 </ion-select>
               </div>
-              <!-- <div class="w-1/4">
-                <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
-                <ion-select [(ngModel)]="bll.interval" [interfaceOptions]="{size: 'cover'}"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
-                  <ion-select-option value="day">Day</ion-select-option>
-                  <ion-select-option value="week">Week</ion-select-option>
-                </ion-select>
-              </div> -->
+
             </div>
+
             <div class="flex flex-row space-x-2" *ngIf="bll.allCategories?.length>1 && bll.allAreaTypes?.length>0">
               <div style="width: 19rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
@@ -82,26 +79,16 @@
 
           </div>
         </div>
+
         <div class="w-full h-full flex flex-col mt-1">
           <div class="w-full flex items-center space-x-2">
-            <div style="width: 19rem;">
-              <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
 
-              <input type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)"
-                [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false" [(ngModel)]="bll.dateSelection"
-                [alwaysShowCalendars]="true" [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges"
-                [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom Range' }"
-                [linkedCalendars]="true" (blur)="afterBlurDatePicker($event)"
-                class=" w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4"
-                placeholder="Select date..." />
-              <ion-text color="danger" *ngIf="datePickerError">
-                <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                    color="danger" size="small"></ion-icon>
-                  <span>Invalid date range</span>
-                </div>
-              </ion-text>
+            <div style="width: 19rem;">
+              <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+              </mat-date-range>
             </div>
+
             <div style="width: 19rem;">
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
               <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
@@ -145,30 +132,28 @@
 
           <div class="mt-6">
 
-            <button (click)="onSearch()"
-              class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
-              size="large"
-              [disabled]="(isResponseLoading$|async) || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors?.length == 0 || !bll.selectedBuilding || bll.selectedAreaTypes?.length == 0 || datePickerError">
+            <button (click)="onSearch()" size="large"
+              class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+              [disabled]="isResponseLoading || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors?.length == 0 || !bll.selectedBuilding || bll.selectedAreaTypes?.length == 0 || bll.dateError">
               <span class="text-white text-xl font-medium">Search</span>
-              <ion-spinner *ngIf="(isResponseLoading$|async)" name="crescent" type="indeterminate"
+              <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate"
                 class="text-white ml-2 flex justify-center" size="small"> </ion-spinner>
-              <ion-icon *ngIf="!(isResponseLoading$|async)" class="text-white ml-2" size="small"
+              <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
                 src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
             </button>
           </div>
         </div>
       </div>
 
-
       <!-- Region: Building Stack Plan -->
 
       <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_avg_occupancy_chart">
         <div class="flex flex-row items-center justify-between border-b-2 border-[#EDEDED]  pr-2 pl-8 py-3">
-          <div class="flex flex-row items-center  space-x-1">
-            <ion-label class=" text-md text-black">Building Stack Plan</ion-label>
+          <div class="flex flex-row items-center space-x-1">
+            <ion-label class="text-md text-black">Building Stack Plan</ion-label>
             <!--Code Block for white tooltip starts-->
-            <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bldng_stack_plan')"
-              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bldng_stack_plan')">
+            <div class="relative md:mt-0" (mouseenter)="manageTooltip('hoverOn', 'tooltip_bldng_stack_plan')"
+              (mouseleave)="manageTooltip('hoverOut', 'tooltip_bldng_stack_plan')">
               <div class="mr-2 cursor-pointer">
                 <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                   stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
@@ -179,8 +164,8 @@
 
 
               <div *ngIf="tooltip_bldng_stack_plan == 1"
-                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bldng_stack_plan')"
-                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bldng_stack_plan')" role="tooltip"
+                (mouseenter)="manageTooltip('hoverOn', 'tooltip_bldng_stack_plan')"
+                (mouseleave)="manageTooltip('hoverOut', 'tooltip_bldng_stack_plan')" role="tooltip"
                 class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
                 <p class="text-base font-bold text-gray-800 pb-1"> Building Stack Plan<br></p>
                 <p class="text-sm font-normal text-gray-800 pb-1">
@@ -331,8 +316,8 @@
         <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED]  pr-2 pl-8 py-3">
           <ion-label class="text-md text-black">Avg. Occupancy(%) Box Plots</ion-label>
           <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_avg_occupancy')"
-            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_avg_occupancy')">
+          <div class="relative md:mt-0" (mouseenter)="manageTooltip('hoverOn', 'tooltip_avg_occupancy')"
+            (mouseleave)="manageTooltip('hoverOut', 'tooltip_avg_occupancy')">
             <div class="mr-2 cursor-pointer">
               <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                 stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
@@ -341,8 +326,8 @@
               </svg>
             </div>
             <div *ngIf="tooltip_avg_occupancy == 1" role="tooltip"
-              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_avg_occupancy')"
-              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_avg_occupancy')"
+              (mouseenter)="manageTooltip('hoverOn', 'tooltip_avg_occupancy')"
+              (mouseleave)="manageTooltip('hoverOut', 'tooltip_avg_occupancy')"
               class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
               <p class="text-base font-bold text-gray-800 pb-1">Avg. Occupancy (%) Box Plots<br></p>
               <p class="text-sm font-normal text-gray-800 pb-1">
@@ -383,8 +368,8 @@
         <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED]  pr-2 pl-8 py-3">
           <ion-label class="text-md text-black">Avg. People Box Plots</ion-label>
           <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_avg_people')"
-            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_avg_people')">
+          <div class="relative md:mt-0" (mouseenter)="manageTooltip('hoverOn', 'tooltip_avg_people')"
+            (mouseleave)="manageTooltip('hoverOut', 'tooltip_avg_people')">
             <div class="mr-2 cursor-pointer">
               <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                 stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
@@ -393,8 +378,8 @@
               </svg>
             </div>
             <div *ngIf="tooltip_avg_people == 1" role="tooltip"
-              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_avg_people')"
-              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_avg_people')"
+              (mouseenter)="manageTooltip('hoverOn', 'tooltip_avg_people')"
+              (mouseleave)="manageTooltip('hoverOut', 'tooltip_avg_people')"
               class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
               <p class="text-base font-bold text-gray-800 pb-1">Avg. People (%) Box Plots<br></p>
               <p class="text-sm font-normal text-gray-800 pb-1">
