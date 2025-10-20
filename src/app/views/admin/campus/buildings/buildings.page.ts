@@ -126,11 +126,11 @@ export class BuildingsPage extends BasePage implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    const state = this.bll.router.currentNavigation()?.extras?.state as any;
-    const locationId = state?.locationId;
-    const building = state?.building;
+    const state: any = this.bll.state;
+    const locationId = state.locationId;
+    const building = state.building;
     if (locationId || building) {
-      const modal = state?.modal;
+      const modal = state.modal;
       switch (modal) {
         case 'create':
           this.createEditBuilding(modal, undefined, locationId);

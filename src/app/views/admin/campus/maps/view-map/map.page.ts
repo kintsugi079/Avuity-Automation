@@ -198,7 +198,7 @@ export class MapPage extends RoutePage implements OnInit, IPage {
     this.tooltip.tooltipClass = 'map-tooltip';
     this.bll.setTooltip(this.tooltip);
     this.addResizeListener();
-    const state = this.bll.router.currentNavigation()?.extras?.state as any;
+    const state: any = this.bll.state;
     if (state?.id) {
       this.map = state;
       this.updateTitle();

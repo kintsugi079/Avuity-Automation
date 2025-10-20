@@ -26,7 +26,6 @@ export class LoginBll extends BaseBll {
   }
 
   userLogin(formData: FormData): void {
-
     this.errorSubject.next(false)
     this.loadingSubject.next(true);
     const url: string = 'user/login';
@@ -36,7 +35,7 @@ export class LoginBll extends BaseBll {
         .subscribe({
           next: (res: any) => {
             if (res.statusCode == 200) {
-              const redirectUrl = history.state.redirectUrl;
+              const redirectUrl = this.state.redirectUrl;
               this.toast.presentToast('Auth.messages.login-success', 2000, 'success');
               res.user.role = res.roleName;
               res.user.bookingRestrictionName = res.bookingRestrictionName;

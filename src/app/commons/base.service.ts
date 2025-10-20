@@ -80,6 +80,14 @@ export abstract class BaseService extends BaseMoment {
         return this.storage.organization;
     }
 
+    /**
+     * Signal of the current Navigation object when the router is navigating, and null when idle.
+     * Note: The current navigation becomes to null after the NavigationEnd event is emitted.
+     */
+    get state(): any {
+        return this.router.currentNavigation()?.extras?.state || history.state;
+    }
+
     constructor(protected injector: Injector) {
         super();
     }
