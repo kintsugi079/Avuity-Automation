@@ -85,7 +85,6 @@ export class BuildingStackPlanBll extends BaseReportBll {
   }
 
   onLocationChanged(): void {
-    console.log('onLocationChanged');
     if (this.allBuildings) {
       this.assets.buildings = this.allBuildings.filter((x: any) => x.locationId == this.location);
     }
@@ -99,7 +98,6 @@ export class BuildingStackPlanBll extends BaseReportBll {
   }
 
   onBuildingChanged(): void {
-    console.log('onBuildingChanged');
     if (this.assets.buildings?.length) {
       this.assets.buildings.forEach((x: any) => {
         if (x.buildingId == this.selectedBuilding) {
@@ -118,7 +116,6 @@ export class BuildingStackPlanBll extends BaseReportBll {
   }
 
   onFloorsSelected(): void {
-    console.log('onFloorsSelected');
     this.loadAreaCategories();
   }
 
