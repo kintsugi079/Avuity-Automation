@@ -81,13 +81,13 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'map/:floorId',
-    loadChildren: () => import('./views/map/map.module').then(m => m.MapPageModule),
+    path: 'map',
+    loadComponent: () => import('./views/map/map.page').then(m => m.MapPage),
     canActivate: [AuthGuard]
   },
   {
-    path: 'map',
-    loadChildren: () => import('./views/map/map.module').then(m => m.MapPageModule),
+    path: 'map/:floorId',
+    loadComponent: () => import('./views/map/map.page').then(m => m.MapPage),
     canActivate: [AuthGuard]
   },
   {
