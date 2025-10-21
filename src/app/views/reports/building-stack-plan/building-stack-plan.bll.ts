@@ -113,6 +113,7 @@ export class BuildingStackPlanBll extends BaseReportBll {
         this.selectedFloors.push(x.floorId);
       });
     }
+    this.onFloorsSelected();
   }
 
   onFloorsSelected(): void {
@@ -126,10 +127,7 @@ export class BuildingStackPlanBll extends BaseReportBll {
       .get(url)
       .pipe(
         take(1),
-        catchError((error: any) => {
-          this.loadingSubject.next(false);
-          return throwError(() => error);
-        })
+        finalize(() => this.loadingSubject.next(false))
       )
       .subscribe({
         next: (res: any) => {
@@ -230,7 +228,6 @@ export class BuildingStackPlanBll extends BaseReportBll {
               this.selectedBuildingObj = building;
               this.selectedBuilding = building.buildingId;
               this.onBuildingChanged();
-              this.onFloorsSelected();
             }
           }
         }
