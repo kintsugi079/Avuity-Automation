@@ -1,3 +1,4 @@
+import { animate, state, style, transition, trigger } from '@angular/animations';
 import { SelectionModel } from '@angular/cdk/collections';
 import { Component, Input, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
@@ -12,7 +13,14 @@ import { User } from '../booking-restrictions.model';
   standalone: false,
   selector: 'search-users',
   templateUrl: './search-users.component.html',
-  styleUrls: ['./search-users.component.scss']
+  styleUrls: ['./search-users.component.scss'],
+  animations: [
+    trigger('detailExpand', [
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
+      transition('expanded <=> collapsed', animate('300ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+    ])
+  ]
 })
 export class SearchUsersComponent extends Base implements OnInit {
 

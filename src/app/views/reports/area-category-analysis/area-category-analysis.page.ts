@@ -1,3 +1,4 @@
+import { animate, state, style, transition, trigger } from '@angular/animations';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -51,7 +52,14 @@ import { MaterialModule } from './material.module';
     BarChartComponent,
     PagerComponent
   ],
-  providers: [ChartService, AreaCategoryAnalysisBll]
+  providers: [ChartService, AreaCategoryAnalysisBll],
+  animations: [
+    trigger('detailExpand', [
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
+      transition('expanded <=> collapsed', animate('300ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+    ])
+  ]
 })
 export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
 

@@ -2,6 +2,7 @@ import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromD
 import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouteReuseStrategy } from '@angular/router';
 import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
@@ -23,6 +24,7 @@ import { TranslateHttpLoader } from './services/i18n/http.loader';
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     MatExpansionModule,
     IonicModule.forRoot({ mode: 'ios' }),
     TranslateModule.forRoot({
