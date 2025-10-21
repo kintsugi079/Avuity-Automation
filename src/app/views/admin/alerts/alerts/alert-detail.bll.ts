@@ -260,10 +260,6 @@ export class AlertDetailBll extends BaseAlertBll {
     this.timeError = event.error;
   }
 
-  onWeekdaySelectionError(error: boolean): void {
-    this.dateError = error;
-  }
-
   setAlert(alert: AlertDetail): void {
     this.alert = alert;
   }
