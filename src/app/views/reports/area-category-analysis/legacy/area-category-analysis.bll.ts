@@ -425,15 +425,15 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
 
           for (let i = 0; i < data.length; i++) {
             let areaTypeObj = this.allAreaTypes.find((a) => {
-              return a.AreaTypeId === data[i].AreaTypeId;
+              return a.AreaTypeId == data[i].AreaTypeId;
             });
 
             let buildingObj = this.allBuildings.find((building) => {
-              return building.buildingId === data[i].BuildingId;
+              return building.buildingId == data[i].BuildingId;
             });
 
             let floorObj = this.allFloors.find((floor) => {
-              return floor.floorId === data[i].FloorId;
+              return floor.floorId == data[i].FloorId;
             });
             let avgPeople = data[i].avgPeople ? parseFloat((data[i].avgPeople || 0).toFixed(2)) : 0;
             let capacity = data[i].capacity ? Math.round(parseInt(data[i].capacity)) : 0;
@@ -509,7 +509,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
 
           for (let i = 0; i < data.length; i++) {
             let areaTypeObj = this.allAreaTypes.find(
-              (a) => a.AreaTypeId === data[i].AreaTypeId
+              (a) => a.AreaTypeId == data[i].AreaTypeId
             );
             let avgPeople = data[i].avgPeople ? parseFloat((data[i].avgPeople || 0).toFixed(2)) : 0;
             let avgOccupancy = data[i].avgOccupancy ? parseFloat(((data[i].avgOccupancy || 0) * 100).toString()).toFixed(2) : 0;
@@ -566,10 +566,10 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     this.getAreaTypeTableData(sTime, eTime, selectedCategoryIds);
 
     this.selectedLocationObj = this.assets.locations.find(
-      (val) => val.locationId === this.location
+      (val) => val.locationId == this.location
     );
     this.selectedBuildingObj = this.assets.buildings.find(
-      (val) => val.buildingId === this.selectedBuildings[0]
+      (val) => val.buildingId == this.selectedBuildings[0]
     );
 
     this.storage.saveReportsWeekdays(this.weekdays)
@@ -651,8 +651,8 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
             this.allLocations = assets.locations;
             this.showArea = false;
             if (this.location) {
-              assets.buildings = assets.buildings.filter((building) => {
-                return building.locationId === this.location;
+              assets.buildings = assets.buildings.filter((x) => {
+                return x.locationId == this.location;
               });
             }
 
@@ -683,15 +683,15 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     if (this.allBuildings) {
       this.showArea = false;
       this.assets.buildings = this.allBuildings.filter(
-        (val) => val.locationId === this.location
+        (x: any) => x.locationId == this.location
       );
       this.selectedLocationObj = this.assets.locations.find(
-        (val) => val.locationId === this.location
+        (x: any) => x.locationId == this.location
       );
       this.selectedBuildings = [];
-      this.assets.buildings.forEach(building => {
-        this.selectedBuildings.push(building.buildingId)
-      })
+      this.assets.buildings.forEach((x: any) => {
+        this.selectedBuildings.push(x.buildingId);
+      });
     }
   }
 
@@ -700,14 +700,14 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
       this.showArea = false;
       this.selectedFloors = [];
 
-      this.selectedBuildingObj = this.assets.buildings.find((val) => { return val.buildingId === this.selectedBuildings[0] })
+      this.selectedBuildingObj = this.assets.buildings.find((x: any) => x.buildingId == this.selectedBuildings[0]);
 
       let floors = [];
       this.selectedBuildings.forEach((id) => {
-        this.allFloors.map((floor) => {
-          if (floor.buildingId === id) {
-            this.selectedFloors.push(floor.floorId)
-            return floors.push(floor);
+        this.allFloors.map((x: any) => {
+          if (x.buildingId == id) {
+            this.selectedFloors.push(x.floorId)
+            return floors.push(x);
           }
         });
       });
@@ -831,7 +831,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     if (this.selectedCategories?.length > 0) {
       this.selectedCategories.map((categoryId) => {
         let categoryObj = this.allCategories.find(
-          (c) => c.AreaCategoryId === categoryId
+          (c) => c.AreaCategoryId == categoryId
         );
         categoryObj?.capacity?.forEach((value) =>
           this.totalCapacity?.includes(value)
@@ -856,7 +856,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
   }
 
   onCapacitySelected() {
-    if (this.selectedCapacity === 'All') {
+    if (this.selectedCapacity == 'All') {
       this.allowedCategories = this.allCategories;
     } else if (this.selectedCapacity) {
       //capacity selected then, refresh allowed categories
@@ -869,7 +869,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
       this.selectedCategories.map((selectedCategory) => {
         this.allCategories.forEach((category) => {
           if (
-            selectedCategory === category.AreaCategoryId &&
+            selectedCategory == category.AreaCategoryId &&
             category.capacity.includes(this.selectedCapacity)
           ) {
             filteredCategories.push(category.AreaCategoryId);

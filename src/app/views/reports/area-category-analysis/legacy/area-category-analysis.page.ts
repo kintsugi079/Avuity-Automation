@@ -134,16 +134,16 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
     this.bll.loadSensorAssets().then(() => {
       this.bll.storage.getReportsData().then((data: any) => {
         if (data?.location && data?.building && this.bll.assets.locations.length > 0 && this.bll.assets.buildings.length > 0) {
-          let location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
+          const location = this.bll.assets.locations.find((x: any) => x.locationId === data.location?.locationId)
           if (location) {
             this.bll.location = location.locationId
             this.bll.selectedLocationObj = location
             this.bll.onLocationChanged();
             if (this.bll.location && data.building) {
-              let storage_building = this.bll.assets.buildings.find(building => building.buildingId === data.building?.buildingId)
-              if (storage_building) {
-                this.bll.selectedBuildingObj = storage_building;
-                this.bll.selectedBuildings = [storage_building.buildingId];
+              const building = this.bll.assets.buildings.find((x: any) => x.buildingId == data.building?.buildingId)
+              if (building) {
+                this.bll.selectedBuildingObj = building;
+                this.bll.selectedBuildings = [building.buildingId];
                 this.bll.onBuildingsChanged();
                 this.bll.onFloorsSelected();
               }
