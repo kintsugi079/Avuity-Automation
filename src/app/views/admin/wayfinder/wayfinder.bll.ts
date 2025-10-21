@@ -160,6 +160,9 @@ export class WayFinderBll extends BaseBll {
     this.isLoading.next(true);
     let url: string = `way-finder/create-path`;
     this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
+      if (this.isDestroyed) {
+        return;
+      }
       this.accessFloors = [];
       this.selectedAreas = [];
       this.getPath(mapId).then((pathPoints) => {
@@ -193,6 +196,9 @@ export class WayFinderBll extends BaseBll {
     this.isLoading.next(true);
     let url: string = `way-finder/update-path`;
     this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
+      if (this.isDestroyed) {
+        return;
+      }
       this.isLoading.next(false);
       this.accessFloors = [];
       this.selectedAreas = [];
@@ -226,6 +232,9 @@ export class WayFinderBll extends BaseBll {
     this.isLoading.next(true);
     let url: string = `way-finder/update-floor-access`;
     this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
+      if (this.isDestroyed) {
+        return;
+      }
       this.isLoading.next(false);
       this.accessFloors = [];
       this.selectedPoint = null
@@ -251,6 +260,9 @@ export class WayFinderBll extends BaseBll {
     this.isLoading.next(true);
     let url: string = `way-finder/update-area-access`;
     this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
+      if (this.isDestroyed) {
+        return;
+      }
       this.isLoading.next(false);
       this.selectedAreas = [];
       this.assignedAreas = [];
@@ -276,6 +288,9 @@ export class WayFinderBll extends BaseBll {
     return new Promise(async (resolve, reject) => {
 
       this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
+        if (this.isDestroyed) {
+          return;
+        }
         this.isLoading.next(false);
         this.selectedPoint = null
         this.selectedAttachNodeFeature = null;
@@ -326,6 +341,9 @@ export class WayFinderBll extends BaseBll {
     let url: string = `way-finder/delete-path`;
     return new Promise(async (resolve, reject) => {
       this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
+        if (this.isDestroyed) {
+          return;
+        }
         this.isLoading.next(false);
         if (res.statusCode == 200) {
           this.refreshRoute();
@@ -352,6 +370,9 @@ export class WayFinderBll extends BaseBll {
     let url: string = `way-finder/update-position`;
     return new Promise(async (resolve, reject) => {
       this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
+        if (this.isDestroyed) {
+          return;
+        }
         this.isLoading.next(false);
         if (res.statusCode == 200) {
           resolve(res)
@@ -377,6 +398,9 @@ export class WayFinderBll extends BaseBll {
     let url: string = `way-finder/get-path?MapId=` + mapId;
     return new Promise(async (resolve, reject) => {
       this.api.get(url).pipe(take(1)).subscribe((res) => {
+        if (this.isDestroyed) {
+          return;
+        }
         this.isLoading.next(false);
         resolve(res.paths)
       }, (err) => {
@@ -942,6 +966,9 @@ export class WayFinderBll extends BaseBll {
     this.isLoading.next(true);
     const url = `map/map-data?floorId=${floorId}`;
     this.api.get(url).pipe(take(1)).subscribe((data) => {
+      if (this.isDestroyed) {
+        return;
+      }
       this.getPath(data.map.MapId).then((pathPoints) => {
         this.drawPath(pathPoints);
       })
@@ -1509,6 +1536,9 @@ export class WayFinderBll extends BaseBll {
     this.isLoading.next(true);
     let url = `way-finder/way-finders`
     this.api.get(url).pipe(take(1)).subscribe((res) => {
+      if (this.isDestroyed) {
+        return;
+      }
       let wayFinders: UserData[] = []
       res.items.forEach((item, index) => {
         let wayFinder: UserData = {
@@ -1543,6 +1573,9 @@ export class WayFinderBll extends BaseBll {
     this.isLoading.next(true);
     let url = `way-finder/map-lists`
     this.api.get(url).pipe(take(1)).subscribe((res) => {
+      if (this.isDestroyed) {
+        return;
+      }
       this.mapList.next(res.items)
       this.isLoading.next(false);
     }), (err) => {
@@ -1553,8 +1586,11 @@ export class WayFinderBll extends BaseBll {
 
   getAssets() {
     this.isLoading.next(true);
-    let url = `assets/get-assets?include_all_locations=1`;
+    const url: string = 'assets/get-assets?include_all_locations=1';
     this.api.get(url).pipe(take(1)).subscribe((res) => {
+      if (this.isDestroyed) {
+        return;
+      }
       if (this.buildingFloor) {
         this.location = this.buildingFloor.location.locationId;
         this.building = this.buildingFloor.building.buildingId;
@@ -1618,6 +1654,7 @@ export class WayFinderBll extends BaseBll {
         this.disableButtons = false
       }
   }
+
   onLocationChanged() {
     this.assets.buildings = this.allBuildings.filter((val) => val.locationId === this.location);
     this.building = null;

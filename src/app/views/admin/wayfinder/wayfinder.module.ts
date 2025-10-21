@@ -12,6 +12,11 @@ import { WayfinderPageRoutingModule } from './wayfinder-routing.module';
 import { WayfinderPage } from './wayfinder.page';
 
 @NgModule({
+  declarations: [
+    WayfinderPage,
+    NodeInfoComponent,
+    AttachEntryElevatorComponent
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -21,11 +26,6 @@ import { WayfinderPage } from './wayfinder.page';
     MatSortModule,
     MatTableModule,
     WayfinderPageRoutingModule
-  ],
-  declarations: [
-    WayfinderPage,
-    AttachEntryElevatorComponent,
-    NodeInfoComponent
   ]
 })
 export class WayfinderPageModule { }

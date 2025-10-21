@@ -21,7 +21,7 @@
 
               <div style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
+                <ion-select mode="md" (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
                   [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -35,7 +35,7 @@
 
               <div style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select (ionChange)="bll.onBuildingsChanged($event)" formControlName="buildingId"
+                <ion-select mode="md" (ionChange)="bll.onBuildingsChanged($event)" formControlName="buildingId"
                   [attr.disabled]="!bll.location" [interfaceOptions]="{size: 'cover'}" placeholder="Select Building"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -51,7 +51,7 @@
 
             <div style="width: 20rem;">
               <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-              <ion-select (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloor"
+              <ion-select mode="md" (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloor"
                 [disabled]="!bll.building" placeholder="Select Floors"
                 class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                 [interfaceOptions]="{size: 'cover'}" label-placement="floating">
@@ -131,7 +131,7 @@
             <div class="flex flex-row gap-x-2 mt-4 pb-3">
               <div [hidden]="!(bll.showArea)" style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
-                <ion-select (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"
+                <ion-select mode="md" (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"
                   [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.selectedFloor"
                   placeholder="Select Area Category"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
@@ -147,7 +147,7 @@
 
               <div *ngIf="(bll.showArea)" style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Areas</p>
-                <ion-select [disabled]="bll.selectedAreas.length >= 10" (ionChange)="bll.onAreaSelected()"
+                <ion-select mode="md" [disabled]="bll.selectedAreas.length >= 10" (ionChange)="bll.onAreaSelected()"
                   [(ngModel)]="bll.selectedArea" [interfaceOptions]="{size: 'cover'}" [multiple]="true"
                   placeholder="Select Areas" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
                   interface="popover" label-placement="floating">
@@ -162,8 +162,8 @@
 
               <div *ngIf="(bll.showArea)" style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
-                <ion-select (ionChange)="setTableData()" [(ngModel)]="interval" [interfaceOptions]="{size: 'cover'}"
-                  placeholder="Select Interval"
+                <ion-select mode="md" (ionChange)="setTableData()" [(ngModel)]="interval"
+                  [interfaceOptions]="{size: 'cover'}" placeholder="Select Interval"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
                   <ion-select-option value="hour">Hour</ion-select-option>
