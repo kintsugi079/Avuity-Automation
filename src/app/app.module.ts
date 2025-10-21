@@ -1,12 +1,8 @@
-import { CommonModule } from '@angular/common';
 import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouteReuseStrategy } from '@angular/router';
-import { Camera } from '@awesome-cordova-plugins/camera/ngx';
-import { File } from '@awesome-cordova-plugins/file/ngx';
 import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 import { IonicStorageModule } from '@ionic/storage-angular';
@@ -26,13 +22,9 @@ import { TranslateHttpLoader } from './services/i18n/http.loader';
     AppComponent
   ],
   imports: [
-    CommonModule,
     BrowserModule,
-    BrowserAnimationsModule,
     MatExpansionModule,
-    IonicModule.forRoot({
-      mode: 'ios'
-    }),
+    IonicModule.forRoot({ mode: 'ios' }),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
@@ -64,8 +56,6 @@ import { TranslateHttpLoader } from './services/i18n/http.loader';
       provide: RouteReuseStrategy,
       useClass: IonicRouteStrategy
     },
-    File,
-    Camera,
     InAppBrowser,
     DomSanitizerPipe
   ],

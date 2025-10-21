@@ -59,11 +59,6 @@ export class ProfilePage extends BasePage implements OnInit {
 
   private autoAcceptSelected: boolean; // 0/1 number
 
-  imagePickerOptions = {
-    maximumImagesCount: 1,
-    quality: 50
-  };
-
   picture: string; // selected image as Base64Image
 
   file: File; // selected image file

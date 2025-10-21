@@ -112,7 +112,7 @@ const routes: Routes = [
   },
   {
     path: 'area-performance',
-    loadChildren: () => import('./views/reports/area-performance/area-performance.module').then(m => m.AreaPerformancePageModule),
+    loadComponent: () => import('./views/reports/area-performance/area-performance.page').then(m => m.AreaPerformancePage),
     canActivate: [AuthGuard]
   },
   {

@@ -1,37 +1,62 @@
 import { Injectable, Injector } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { PopoverController } from '@ionic/angular';
-import { BehaviorSubject, Observable, Subject, take } from 'rxjs';
+import { finalize, Observable, Subject, take } from 'rxjs';
 import { BaseReportBll } from '../base.report.bll';
 import { sensorAssets } from './area-performance.model';
 
 @Injectable()
 export class AreaPerformanceBll extends BaseReportBll {
 
-  form;
-  areaFound: boolean = true
-  areaCategoryName
-  selectedLocation;
-  selectedBuilding;
-  locationName
-  buildingName
-  floorName
-  areaName
-  areaTypeName
-  areaList = []
-  allAreas
-  selectedArea = []
-  showArea: boolean = false
+  form: FormGroup;
+
+  areaFound: boolean = true;
+
+  areaCategoryName: any;
+
+  selectedLocation: any;
+
+  selectedBuilding: any;
+
+  locationName: string;
+
+  buildingName: string;
+
+  floorName: string;
+
+  areaName: any;
+
+  areaTypeName: any;
+
+  areaList: any[] = [];
+
+  allAreas: any;
+
+  selectedArea: any[] = [];
+
+  showArea: boolean = false;
+
   location: number;
+
   building: number;
+
   floor: number;
-  allBuildings;
-  allFloors;
-  allLocations;
-  allCategories = [];
-  allAreaTypes = [];
-  amenities;
+
+  allBuildings: any;
+
+  allFloors: any;
+
+  allLocations: any;
+
+  allCategories: any[] = [];
+
+  allAreaTypes: any[] = [];
+
+  amenities: any[];
+
   allAssets: any;
-  assets = {
+
+  assets: any = {
     locations: [],
     buildings: [],
     floors: [],
@@ -41,115 +66,134 @@ export class AreaPerformanceBll extends BaseReportBll {
     amenities: [],
     areas: []
   };
-  mapFound: boolean;
-  selectedFloor;
-  selectedAreaTypes = [];
-  selectedAmenities = [];
-  selectedCategory = "0";
-  heatMapdata: any[];
-  loadmap: boolean = false;
-  isLimitReached: boolean = false;
-  interval
-  labels: any = [];
 
-  params = {
-    location: "", building: "", floor: "", areaCategory: "0", floors: [], neighborhoods: [], amenities: [], areas: [],
+  mapFound: boolean;
+
+  selectedFloor: any;
+
+  selectedAreaTypes: any[] = [];
+
+  selectedAmenities: any[] = [];
+
+  selectedCategory: string = '0';
+
+  heatMapdata: any[];
+
+  loadmap: boolean = false;
+
+  isLimitReached: boolean = false;
+
+  interval: string;
+
+  labels: any[] = [];
+
+  params: any = {
+    location: '', building: '', floor: '', areaCategory: '0', floors: [], neighborhoods: [], amenities: [], areas: [],
     startTime: '08:00 AM', endTime: '05:00 PM', valRange: ''
-  }
-  dataSeries = 'Avg. Occupancy'
-  areaData = []
-  areaTableData = []
-  selectedAreas = []
+  };
+
+  dataSeries: any = 'Avg. Occupancy';
+
+  areaData: any[] = [];
+
+  areaTableData: any[] = [];
+
+  selectedAreas: any[] = [];
+
   preventAreaChange: boolean = false;
 
-  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  private isChartsLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private loadingSubject = new Subject<boolean>();
+  isLoading$ = this.loadingSubject.asObservable();
+
+  private chartsLoadingSubject = new Subject<boolean>();
+  isChartsLoading$ = this.chartsLoadingSubject.asObservable();
+
   private timeUsed = new Subject<any>();
+
   private avgOccupancy = new Subject<any>();
+
   private avgPeople = new Subject<any>();
+
   private areaPerformanceData = new Subject<any>();
 
-  lineData = {
+  lineData: any = {
     type: 'line',
     label: '',
     data: null,
     fill: false,
     borderColor: 'rgba(1, 101, 195, 1)',
     backgroundColor: 'rgba(1, 101, 195, 1)'
-  }
+  };
 
-  constructor(injector: Injector, private popoverController: PopoverController) {
+  constructor(
+    injector: Injector,
+    private popoverController: PopoverController
+  ) {
     super(injector);
   }
 
-  onSearchButtonClick(interval): void {
-
-    this.interval = interval
-    this.isChartsLoading.next(true)
+  onSearchButtonClick(interval: string): void {
+    this.interval = interval;
+    this.chartsLoadingSubject.next(true)
     let sTime = this.moment(this.startTime, 'hh:mm A').format('hh:mm A');
     let eTime = this.moment(this.endTime, 'hh:mm A').format('hh:mm A');
 
     let url: string = `report-area-performance?startDate=${this.moment(this.dateRange.from).format('YYYY-MM-DD')}&endDate=${this.moment(this.dateRange.to).format('YYYY-MM-DD')}&startTime=${sTime}&endTime=${eTime}&weekdays[]=${this.weekdays.join('&weekdays[]=')}`;
     if (this.selectedAreas) {
-      url += '&ars='
+      url += '&ars=';
       for (let index = 0; index < this.selectedAreas.length; index++) {
         if (index == this.selectedAreas.length - 1) {
-          url += this.selectedAreas[index].areaId
-        }
-        else {
-          url += this.selectedAreas[index].areaId + ','
+          url += this.selectedAreas[index].areaId;
+        } else {
+          url += this.selectedAreas[index].areaId + ',';
         }
       }
     }
-    url += '&interval=' + this.interval
+    url += '&interval=' + this.interval;
     this.addSubscription(this.api.get(url)
-      .pipe(take(1))
+      .pipe(take(1), finalize(() => this.chartsLoadingSubject.next(false)))
       .subscribe((res: any) => {
         if (this.isDestroyed) {
           return;
         }
-        let data = res.data;
+        const data = res.data;
         this.initializeCharts(data);
-        this.storage.saveReportsWeekdays(this.weekdays)
+        this.storage.saveReportsWeekdays(this.weekdays);
         this.storage.saveReportsData({ location: this.selectedLocation, building: this.selectedBuilding });
-        this.isChartsLoading.next(false)
-
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
             this.toast.presentToast(error.error?.message);
-            this.isChartsLoading.next(false)
             break;
           default:
             this.toast.presentToast('Errors.issue-connecting-to-server');
-            this.isChartsLoading.next(false)
             break;
         }
       }));
   }
 
   private initializeCharts(data: any): void {
-    let tableData = []
+    let tableData = [];
     let timeUsedData = {
       series: [],
       legend: [],
       colors: []
-    }
+    };
     let avgOccupancyData = {
       series: [],
       legend: [],
       colors: []
-    }
+    };
     let avgPeopleData = {
       series: [],
       legend: [],
       colors: []
-    }
+    };
     let maxPeopleData = {
       series: [],
       legend: [],
       colors: []
-    }
+    };
     let colors = ['#00C0C1', '#B098D6', '#43A8E8', '#FFB07A', '#ae1029', '#0065c2', '#26c238', '#9876aa', '#fb8649', '#57904b', '#d35b5c'];
 
     this.selectedAreas.forEach((areaDetail, i) => {
@@ -206,7 +250,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     this.areaPerformanceData.next(tableData);
   }
 
-  createTimeChart(timeUsedData) {
+  private createTimeChart(timeUsedData: any): void {
     let xAxisName = this.interval == 'week' ? 'Week of' : '';
     if (this.interval == 'hour' && timeUsedData.series.length > 0 && timeUsedData.series[0].data.length > 0) {
       xAxisName = 'Hour of ' + this.moment(timeUsedData.series[0].data[0][0]).format('MM-DD-YYYY');
@@ -216,22 +260,22 @@ export class AreaPerformanceBll extends BaseReportBll {
         name: xAxisName,
         type: 'category',
         axisTick: { show: false },
-        nameLocation: "middle",
+        nameLocation: 'middle',
         boundaryGap: false,
         nameGap: 93,
         nameTextStyle: {
           lineHeight: 56,
           verticalAlign: 'bottom',
-          color: "#0e86c2",
-          fontFamily: "Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif",
+          color: '#0e86c2',
+          fontFamily: 'Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif',
           fontWeight: 'bold',
           fontSize: 12,
           padding: [20, 0, 0, 0]
         },
         axisLabel: {
-          color: "#0e86c2",
+          color: '#0e86c2',
           fontSize: 12,
-          fontFamily: "Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif",
+          fontFamily: 'Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif',
           interval: 0,
           rotate: 60,
           showMinLabel: true,
@@ -253,7 +297,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         axisLine: {
           show: true,
           lineStyle: {
-            color: "#0e86c2"
+            color: '#0e86c2'
           }
         }
       },
@@ -270,7 +314,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         axisLine: {
           show: true,
           lineStyle: {
-            color: "#0e86c2"
+            color: '#0e86c2'
           }
         }
       },
@@ -283,9 +327,9 @@ export class AreaPerformanceBll extends BaseReportBll {
       },
       tooltip: {
         trigger: 'axis',
-        backgroundColor: "rgb(0 0 0 / 57%)",
+        backgroundColor: 'rgb(0 0 0 / 57%)',
         textStyle: {
-          color: "#fff"
+          color: '#fff'
         },
         formatter: (params) => {
           let tooltip = 'Date: ' + this.getTooltipFromInterval(params[0].value[0]) + '<br/>';
@@ -304,7 +348,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     this.timeUsed.next(timeChart);
   }
 
-  createOccupancyChart(avgOccupancyData) {
+  private createOccupancyChart(avgOccupancyData: any): void {
     let xAxisName = this.interval == 'week' ? 'Week of' : '';
     if (this.interval == 'hour' && avgOccupancyData.series.length > 0 && avgOccupancyData.series[0].data.length > 0) {
       xAxisName = 'Hour of ' + this.moment(avgOccupancyData.series[0].data[0][0]).format('MM-DD-YYYY');
@@ -314,22 +358,22 @@ export class AreaPerformanceBll extends BaseReportBll {
         name: xAxisName,
         type: 'category',
         axisTick: { show: false },
-        nameLocation: "middle",
+        nameLocation: 'middle',
         boundaryGap: false,
         nameGap: 93,
         nameTextStyle: {
           lineHeight: 56,
-          color: "#0e86c2",
+          color: '#0e86c2',
           verticalAlign: 'bottom',
-          fontFamily: "Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif",
+          fontFamily: 'Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif',
           fontWeight: 'bold',
           fontSize: 12,
           padding: [20, 0, 0, 0]
         },
         axisLabel: {
-          color: "#0e86c2",
+          color: '#0e86c2',
           fontSize: 12,
-          fontFamily: "Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif",
+          fontFamily: 'Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif',
           interval: 0,
           rotate: 60,
           showMinLabel: true,
@@ -351,7 +395,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         axisLine: {
           show: true,
           lineStyle: {
-            color: "#0e86c2"
+            color: '#0e86c2'
           }
         }
       },
@@ -368,7 +412,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         axisLine: {
           show: true,
           lineStyle: {
-            color: "#0e86c2"
+            color: '#0e86c2'
           }
         }
       },
@@ -381,9 +425,9 @@ export class AreaPerformanceBll extends BaseReportBll {
       },
       tooltip: {
         trigger: 'axis',
-        backgroundColor: "rgb(0 0 0 / 57%)",
+        backgroundColor: 'rgb(0 0 0 / 57%)',
         textStyle: {
-          color: "#fff"
+          color: '#fff'
         },
         formatter: (params) => {
           let tooltip = 'Date: ' + this.getTooltipFromInterval(params[0].value[0]) + '<br/>';
@@ -402,7 +446,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     this.avgOccupancy.next(occupancyChart);
   }
 
-  createPeopleChart(avgPeopleData) {
+  private createPeopleChart(avgPeopleData: any): void {
     let xAxisName = this.interval == 'week' ? 'Week of' : '';
     if (this.interval == 'hour' && avgPeopleData.series.length > 0 && avgPeopleData.series[0].data.length > 0) {
       xAxisName = 'Hour of ' + this.moment(avgPeopleData.series[0].data[0][0]).format('MM-DD-YYYY');
@@ -412,22 +456,22 @@ export class AreaPerformanceBll extends BaseReportBll {
         name: xAxisName,
         type: 'category',
         axisTick: { show: false },
-        nameLocation: "middle",
+        nameLocation: 'middle',
         boundaryGap: false,
         nameGap: 93,
         nameTextStyle: {
-          color: "#0e86c2",
+          color: '#0e86c2',
           lineHeight: 56,
           verticalAlign: 'bottom',
-          fontFamily: "Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif",
+          fontFamily: 'Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif',
           fontWeight: 'bold',
           fontSize: 12,
           padding: [20, 0, 0, 0]
         },
         axisLabel: {
           fontSize: 12,
-          color: "#0e86c2",
-          fontFamily: "Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif",
+          color: '#0e86c2',
+          fontFamily: 'Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif',
           interval: 0,
           rotate: 60,
           showMinLabel: true,
@@ -449,7 +493,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         axisLine: {
           show: true,
           lineStyle: {
-            color: "#0e86c2"
+            color: '#0e86c2'
           }
         }
       },
@@ -466,7 +510,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         axisLine: {
           show: true,
           lineStyle: {
-            color: "#0e86c2"
+            color: '#0e86c2'
           }
         }
       },
@@ -479,9 +523,9 @@ export class AreaPerformanceBll extends BaseReportBll {
       },
       tooltip: {
         trigger: 'axis',
-        backgroundColor: "rgb(0 0 0 / 57%)",
+        backgroundColor: 'rgb(0 0 0 / 57%)',
         textStyle: {
-          color: "#fff"
+          color: '#fff'
         },
         formatter: (params) => {
           let tooltip = 'Date: ' + this.getTooltipFromInterval(params[0].value[0]) + '<br/>';
@@ -510,7 +554,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     this.avgPeople.next(peopleChart);
   }
 
-  getTooltipFromInterval(value) {
+  getTooltipFromInterval(value: any): any {
     if (this.interval == 'hour') {
       var m = this.moment(value);
       return m.format('MM-DD-YYYY hh:mma') + ' - ' + m.add(1, 'hours').format('hh:mma');
@@ -524,7 +568,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     }
   }
 
-  getAxisCategory(value) {
+  getAxisCategory(value: any): any {
     if (this.interval == 'week') {
       var m = this.moment(value);
       return m.startOf('week').format('MM-DD-YY');
@@ -535,100 +579,97 @@ export class AreaPerformanceBll extends BaseReportBll {
     }
   }
 
-  public async getSensorAssets(apForm) {
-
-    this.isLoading.next(true)
-    this.form = apForm
+  async loadSensorAssets(form: FormGroup) {
+    this.loadingSubject.next(true);
+    this.form = form;
     return new Promise(async (resolve, reject) => {
-      let url: string = `assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0&only_xovis_sensor=0`;
-      this.addSubscription(this.api.get(url)
-        .pipe(take(1))
-        .subscribe((res: sensorAssets) => {
-          if (this.isDestroyed) {
-            return;
-          }
-          let assets = { locations: [], buildings: [], floors: [] };
-          this.allAssets = res;
-          assets.locations = res.data.map((obj) => { return { locationId: obj.locationId, locationName: obj.locationName } });
-          assets.buildings = res.data.map((obj) => { return { locationId: obj.locationId, buildingId: obj.buildingId, buildingName: obj.buildingName } });
-          assets.floors = res.data.map((obj) => { return { buildingId: obj.buildingId, floorId: obj.floorId, floorName: obj.floorName } });
+      const url: string = 'assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0&only_xovis_sensor=0';
+      this.addSubscription(
+        this.api.get(url)
+          .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
+          .subscribe((res: sensorAssets) => {
+            if (this.isDestroyed) {
+              return;
+            }
+            let assets = { locations: [], buildings: [], floors: [] };
+            this.allAssets = res;
+            assets.locations = res.data.map((obj) => { return { locationId: obj.locationId, locationName: obj.locationName } });
+            assets.buildings = res.data.map((obj) => { return { locationId: obj.locationId, buildingId: obj.buildingId, buildingName: obj.buildingName } });
+            assets.floors = res.data.map((obj) => { return { buildingId: obj.buildingId, floorId: obj.floorId, floorName: obj.floorName } });
 
-          assets.locations = assets.locations.filter((thing, index) => {
-            const _thing = JSON.stringify(thing);
-            return index === assets.locations.findIndex(obj => {
-              return JSON.stringify(obj) === _thing;
+            assets.locations = assets.locations.filter((thing, index) => {
+              const _thing = JSON.stringify(thing);
+              return index === assets.locations.findIndex(obj => {
+                return JSON.stringify(obj) === _thing;
+              });
             });
-          });
 
-          assets.buildings = assets.buildings.filter((thing, index) => {
-            const _thing = JSON.stringify(thing);
-            return index === assets.buildings.findIndex(obj => {
-              return JSON.stringify(obj) === _thing;
+            assets.buildings = assets.buildings.filter((thing, index) => {
+              const _thing = JSON.stringify(thing);
+              return index === assets.buildings.findIndex(obj => {
+                return JSON.stringify(obj) === _thing;
+              });
             });
-          });
 
-          assets.floors = assets.floors.filter((thing, index) => {
-            const _thing = JSON.stringify(thing);
-            return index === assets.floors.findIndex(obj => {
-              return JSON.stringify(obj) === _thing;
+            assets.floors = assets.floors.filter((thing, index) => {
+              const _thing = JSON.stringify(thing);
+              return index === assets.floors.findIndex(obj => {
+                return JSON.stringify(obj) === _thing;
+              });
             });
-          });
 
-          this.allBuildings = assets.buildings;
-          this.allFloors = assets.floors;
-          this.allLocations = assets.locations;
-          //this.assets = this.filterByAllowedFloors(assets);
-          this.showArea = false
+            this.allBuildings = assets.buildings;
+            this.allFloors = assets.floors;
+            this.allLocations = assets.locations;
+            //this.assets = this.filterByAllowedFloors(assets);
+            this.showArea = false
 
-          if (this.location) {
-            assets.buildings = assets.buildings.filter((building) => { return (building.locationId === this.location) });
-          }
-          if (this.building) {
-            assets.floors = assets.floors.filter((floor) => { return (floor.buildingId === this.building) });
-          }
-          this.assets.locations = assets.locations
-          this.assets.buildings = assets.buildings;
-          this.assets.floors = assets.floors;
+            if (this.location) {
+              assets.buildings = assets.buildings.filter((building) => (building.locationId == this.location));
+            }
+            if (this.building) {
+              assets.floors = assets.floors.filter((floor) => (floor.buildingId == this.building));
+            }
+            this.assets.locations = assets.locations
+            this.assets.buildings = assets.buildings;
+            this.assets.floors = assets.floors;
 
-          if (this.assets.floors)
-            resolve(true)
-
-        }, (error) => {
-          switch (error.error?.statusCode) {
-            case 400:
-              this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              reject(error)
-              break;
-            default:
-              this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              reject(error)
-              break;
-          }
-        }));
-      this.isLoading.next(false)
+            if (this.assets.floors) {
+              resolve(true);
+            }
+          }, (error) => {
+            switch (error.error?.statusCode) {
+              case 400:
+                this.toast.presentToast(error.error?.message);
+                reject(error);
+                break;
+              default:
+                this.toast.presentToast('Errors.issue-connecting-to-server');
+                reject(error);
+                break;
+            }
+          }));
     })
   }
 
-  onLocationChanged(event) {
-    //this.isLoading.next(true)
+  onLocationChanged(event: any): void {
+    console.log('onLocationChanged', event.detail.value);
     this.assets.floors = [];
     this.assets.areaCategories = [];
     this.assets.areas = [];
 
     this.location = event.detail.value;
     this.selectedLocation = this.location;
-    this.assets.locations?.forEach(loc => {
-      if (loc.locationId === this.location) {
-        this.selectedLocation = loc;
+    this.assets.locations?.forEach((x: any) => {
+      if (x.locationId == this.location) {
+        this.selectedLocation = x;
       }
     });
     this.building = null;
     this.selectedBuilding = null;
     this.form.controls['buildingId'].setValue(this.building);
     if (this.location) {
-      this.params.location = ''
+      this.params.location = '';
       for (let i = 0; i < this.assets.locations.length; i++) {
         if (this.location == this.assets.locations[i].locationId) {
           this.params.location = this.assets.locations[i].locationId
@@ -639,68 +680,66 @@ export class AreaPerformanceBll extends BaseReportBll {
 
     if (this.allBuildings) {
       this.showArea = false
-      this.assets.buildings = this.allBuildings.filter((val) => val.locationId === this.location);
+      this.assets.buildings = this.allBuildings.filter((val) => val.locationId == this.location);
       this.building = null;
       this.floor = null;
     }
-    //this.isLoading.next(false)
 
-    if (!this.selectedLocation) this.selectedLocation = null;
+    if (!this.selectedLocation) {
+      this.selectedLocation = null;
+    }
 
-    this.selectedArea = []
-
+    this.selectedArea = [];
   }
 
-  onBuildingsChanged(event) {
+  onBuildingsChanged(event: any): void {
+    console.log('onBuildingsChanged', event.detail.value);
     this.assets.areaTypes = [];
     this.assets.areas = [];
-    //this.isLoading.next(true)
     this.building = event.detail.value;
     this.selectedBuilding = this.building;
-    this.assets.buildings?.forEach((building) => {
-      if (building.buildingId === this.building) {
-        this.selectedBuilding = building;
+    this.assets.buildings?.forEach((x: any) => {
+      if (x.buildingId == this.building) {
+        this.selectedBuilding = x;
       }
     });
     if (this.allFloors) {
-      this.showArea = false
-      this.selectedFloor = null
-      this.assets.floors = this.allFloors.filter((floor) => { return (floor.buildingId === this.building) });
+      this.showArea = false;
+      this.selectedFloor = null;
+      this.assets.floors = this.allFloors.filter((x: any) => x.buildingId == this.building);
       this.floor = null;
       if (this.building) {
-        this.params.building = ''
-        this.assets.buildings.forEach(building => {
-          if (this.building == building.buildingId) {
-            this.params.building = building.buildingId
-            this.buildingName = building.buildingName
+        this.params.building = '';
+        this.assets.buildings.forEach((x: any) => {
+          if (this.building == x.buildingId) {
+            this.params.building = x.buildingId;
+            this.buildingName = x.buildingName;
           }
         });
       }
     }
-    //this.isLoading.next(false)
-    this.selectedArea = []
-
+    this.selectedArea = [];
   }
 
-  async onFloorsSelected() {
+  onFloorsSelected(): void {
+    console.log('onFloorsSelected');
     this.preventAreaChange = false;
     this.assets.areaTypes = [];
     this.assets.areaCategories = [];
     this.assets.areas = [];
 
     if (this.selectedFloor) {
-      this.params.floor = ''
-      this.assets.floors.forEach(floor => {
-        if (this.selectedFloor == floor.floorId) {
-          this.params.floor = floor.floorId
-          this.floorName = floor.floorName
+      this.params.floor = '';
+      this.assets.floors.forEach((x: any) => {
+        if (this.selectedFloor == x.floorId) {
+          this.params.floor = x.floorId;
+          this.floorName = x.floorName;
         }
       });
     }
     this.showArea = false
-    this.params.floor = this.selectedFloor
-    this.isLoading.next(true)
-
+    this.params.floor = this.selectedFloor;
+    this.loadingSubject.next(true);
     let url_areaTypes = `assets/area-types-v2?floorIds[]=${this.selectedFloor}&with_line_counter_sensor=0`;
     this.addSubscription(this.api.get(url_areaTypes)
       .pipe(take(1))
@@ -716,11 +755,9 @@ export class AreaPerformanceBll extends BaseReportBll {
         switch (error.error?.statusCode) {
           case 400:
             this.toast.presentToast(error.error?.message);
-            //this.isLoading.next(false);
             break;
           default:
             this.toast.presentToast('Errors.issue-connecting-to-server');
-            //this.isLoading.next(false);
             break;
         }
       }));
@@ -733,77 +770,72 @@ export class AreaPerformanceBll extends BaseReportBll {
           return;
         }
         this.assets.areaCategories = res.items;
-        this.assets.areaCategories.unshift({ AreaCategoryId: "0", categoryName: "All Area Categories" });
+        this.assets.areaCategories.unshift({ AreaCategoryId: '0', categoryName: 'All Area Categories' });
         this.allCategories = this.assets.areaCategories;
         this.preventAreaChange = false;
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
             this.toast.presentToast(error.error?.message);
-            //this.isLoading.next(false);
             break;
           default:
             this.toast.presentToast('Errors.issue-connecting-to-server');
-            //this.isLoading.next(false);
             break;
         }
       }));
 
     this.params.areas = [];
-    this.selectedCategory = '0'
-    this.params.areaCategory = "0";
-    this.selectedArea = []
-    let url_area = `assets/get-areas?floorId=${this.selectedFloor}&with_sensor=1&with_line_counter_sensor=0&with_amenities=1&with_sensor_list=0`;
-    this.addSubscription(this.api.get(url_area)
-      .pipe(take(1))
-      .subscribe((res: any) => {
-        if (this.isDestroyed) {
-          return;
-        }
-        this.assets.areas = res.items;
-        this.assets.areas.sort((a, b) => { return a.name > b.name ? 1 : -1; });
-        this.assets = { ...this.assets };
-        this.allAreas = this.assets.areas;
-        this.areaList = this.assets.areas
-        if (this.selectedAreas) {
-          this.selectedAreas.forEach((area) => {
-            let preselect = this.areaList.find(a => a.id == area.areaId)
-            if (preselect) {
-              this.selectedArea.push(area.areaId)
-            }
-          })
-        }
-        this.isLoading.next(false)
-        if (res.items.length > 0) {
-          this.showArea = true
-        }
-      }, (error) => {
-        switch (error.error?.statusCode) {
-          case 400:
-            this.toast.presentToast(error.error?.message);
-            //this.isLoading.next(false);
-            break;
-          default:
-            this.toast.presentToast('Errors.issue-connecting-to-server');
-            break;
-        }
-        this.isLoading.next(false)
-      }));
-    this.selectedCategory = "0"
+    this.selectedCategory = '0';
+    this.params.areaCategory = '0';
+    this.selectedArea = [];
+    const url_area = `assets/get-areas?floorId=${this.selectedFloor}&with_sensor=1&with_line_counter_sensor=0&with_amenities=1&with_sensor_list=0`;
+    this.addSubscription(
+      this.api.get(url_area)
+        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
+        .subscribe((res: any) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          this.assets.areas = res.items;
+          this.assets.areas.sort((a: any, b: any) => a.name > b.name ? 1 : -1);
+          this.assets = { ...this.assets };
+          this.allAreas = this.assets.areas;
+          this.areaList = this.assets.areas
+          if (this.selectedAreas) {
+            this.selectedAreas.forEach((area) => {
+              let preselect = this.areaList.find(a => a.id == area.areaId)
+              if (preselect) {
+                this.selectedArea.push(area.areaId)
+              }
+            })
+          }
+          if (res.items.length > 0) {
+            this.showArea = true
+          }
+        }, (error) => {
+          switch (error.error?.statusCode) {
+            case 400:
+              this.toast.presentToast(error.error?.message);
+              break;
+            default:
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              break;
+          }
+        }));
+    this.selectedCategory = '0';
   }
 
   async onAreaCategorySelected() {
-    //this.isLoading.next(true)
-    this.preventAreaChange = true
-    this.selectedArea = []
-    this.areaList = []
+    this.preventAreaChange = true;
+    this.selectedArea = [];
+    this.areaList = [];
     if (this.selectedCategory == '0') {
       this.areaList = [...this.assets.areas];
       if (this.selectedAreas) {
         this.selectedAreas.forEach((area) => {
-          let preselect = this.areaList.find(a => a.id == area.areaId)
+          let preselect = this.areaList.find(a => a.id == area.areaId);
           if (preselect) {
-            this.selectedArea.push(area.areaId)
+            this.selectedArea.push(area.areaId);
           }
         })
       }
@@ -811,7 +843,7 @@ export class AreaPerformanceBll extends BaseReportBll {
       let areas = [];
       this.assets.areaCategories.forEach((category) => {
         if (category.AreaCategoryId == this.selectedCategory) {
-          this.params.areaCategory = category
+          this.params.areaCategory = category;
         }
       })
       this.assets.areas.forEach((item) => {
@@ -824,7 +856,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         this.selectedAreas.forEach((area) => {
           let preselect = this.areaList.find(a => a.id == area.areaId)
           if (preselect) {
-            this.selectedArea.push(area.areaId)
+            this.selectedArea.push(area.areaId);
           }
         })
       }
@@ -835,16 +867,16 @@ export class AreaPerformanceBll extends BaseReportBll {
     if (!this.preventAreaChange) {
       if (this.selectedAreas.length < 10) {
         if (this.selectedCategory !== '0') {
-          this.selectedAreas = this.selectedAreas.filter(el => !this.areaList.includes((ar) => { ar.id === el.areaId }));
+          this.selectedAreas = this.selectedAreas.filter(el => !this.areaList.includes((ar) => ar.id == el.areaId));
         } else {
           this.selectedAreas = this.selectedAreas.filter(el => el.floorId != this.params.floor);
         }
-        let selectedAreas = []
+        let selectedAreas = [];
         this.selectedArea.forEach((areaId) => {
-          let buildingName = this.assets?.buildings.find(element => element.buildingId == this.params.building)?.buildingName;
-          let floorName = this.assets?.floors.find(element => element.floorId == this.params.floor)?.floorName;
-          let area = (this.areaList || this.assets?.areas).find(element => element.id == areaId);
-          let areaTypeName = (this.assets?.areaTypes.find(element => element.AreaTypeId == area.areaTypeId) || {}).AreaTypeName;
+          let buildingName = this.assets?.buildings.find((x: any) => x.buildingId == this.params.building)?.buildingName;
+          let floorName = this.assets?.floors.find((x: any) => x.floorId == this.params.floor)?.floorName;
+          let area = (this.areaList || this.assets?.areas).find((x: any) => x.id == areaId);
+          let areaTypeName = (this.assets?.areaTypes.find((x: any) => x.AreaTypeId == area.areaTypeId) || {}).AreaTypeName;
           selectedAreas.push({
             areaId: areaId,
             areaName: area.name,
@@ -852,7 +884,7 @@ export class AreaPerformanceBll extends BaseReportBll {
             floorId: this.params.floor,
             floorName: floorName,
             buildingName: buildingName,
-            amenities: area.amenities.map(am => { return am.Name }).join(',')
+            amenities: area.amenities.map((x: any) => x.Name).join(',')
           });
         })
         this.selectedAreas = this.selectedAreas.concat(selectedAreas);
@@ -869,30 +901,25 @@ export class AreaPerformanceBll extends BaseReportBll {
       else {
         let a = this.selectedArea.filter(el => this.selectedAreas.find((a) => a.areaId == el));
         this.preventAreaChange = true;
-        this.selectedArea = a
+        this.selectedArea = a;
         this.toast.presentToast('You can select maximum 10 Areas', 2000, 'warn');
         const popover = this.popoverController.getTop();
         if (popover) (await popover).dismiss();
         return;
       }
     } else {
-      this.preventAreaChange = false
+      this.preventAreaChange = false;
     }
   }
 
-  removeSelectedArea(area) {
+  removeSelectedArea(area: any): void {
     this.selectedArea = this.selectedArea.filter(el => el != area.areaId);
     this.selectedAreas = this.selectedAreas.filter(el => el.areaId != area.areaId);
     this.params.areas = this.params.areas.filter(el => el != area.areaId);
   }
 
-  //#region Observable Getters
-  public get isLoading$(): Observable<boolean> {
-    return this.isLoading.asObservable();
-  }
-
-  public get isChartsLoading$(): Observable<boolean> {
-    return this.isChartsLoading.asObservable();
+  onDatesSelectionError(error: boolean): void {
+    this.dateError = error;
   }
 
   public get timeUsed$(): Observable<any> {
@@ -910,5 +937,5 @@ export class AreaPerformanceBll extends BaseReportBll {
   public get areaPerformanceData$(): Observable<any> {
     return this.areaPerformanceData.asObservable();
   }
-  //#endregion Observable Getters
+
 }
