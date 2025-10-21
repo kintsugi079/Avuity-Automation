@@ -653,7 +653,6 @@ export class AreaPerformanceBll extends BaseReportBll {
   }
 
   onLocationChanged(event: any): void {
-    console.log('onLocationChanged', event.detail.value);
     this.assets.floors = [];
     this.assets.areaCategories = [];
     this.assets.areas = [];
@@ -693,7 +692,6 @@ export class AreaPerformanceBll extends BaseReportBll {
   }
 
   onBuildingsChanged(event: any): void {
-    console.log('onBuildingsChanged', event.detail.value);
     this.assets.areaTypes = [];
     this.assets.areas = [];
     this.building = event.detail.value;
@@ -722,7 +720,6 @@ export class AreaPerformanceBll extends BaseReportBll {
   }
 
   onFloorsSelected(): void {
-    console.log('onFloorsSelected');
     this.preventAreaChange = false;
     this.assets.areaTypes = [];
     this.assets.areaCategories = [];
@@ -916,10 +913,6 @@ export class AreaPerformanceBll extends BaseReportBll {
     this.selectedArea = this.selectedArea.filter(el => el != area.areaId);
     this.selectedAreas = this.selectedAreas.filter(el => el.areaId != area.areaId);
     this.params.areas = this.params.areas.filter(el => el != area.areaId);
-  }
-
-  onDatesSelectionError(error: boolean): void {
-    this.dateError = error;
   }
 
   public get timeUsed$(): Observable<any> {

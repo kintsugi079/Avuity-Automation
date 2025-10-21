@@ -1,60 +1,113 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { NavController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule, NavController } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import { Observable } from 'rxjs';
 import * as XLSX from 'xlsx';
 import { ChartEvent } from '../../../../commons/events/chart.event';
 import { ChartService } from '../../../../services/chart/chart.service';
 import { DeviceService } from '../../../../services/device/device.service';
 import { baseUrl } from '../../../../utils/utils';
+import { MatDateRangeModule } from '../../../shared/fields/material/date-range/date-range.module';
 import { BaseReport } from '../../base.report';
 import { AreaCategoryAnalysisBll } from './area-category-analysis.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-area-category-analysis-legacy',
   templateUrl: './area-category-analysis.page.html',
   styleUrls: ['./area-category-analysis.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatPaginatorModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    MatDateRangeModule
+  ],
   providers: [ChartService, AreaCategoryAnalysisBll]
 })
 export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
 
-  //#region Data Variables And Declarations
   @ViewChild('paginatorAreaType') paginatorAreaType: MatPaginator;
+
   @ViewChild('paginatorArea') paginatorArea: MatPaginator;
+
   @ViewChild('matSortArea') sortArea: MatSort;
+
   @ViewChild('matSortAreaType') sortAreaType: MatSort;
+
   isMobileDevice: boolean;
-  isLoading$: Observable<boolean>;
-  isResponseLoading$: Observable<boolean>;
+
+  isLoading: boolean;
+
+  isResponseLoading: boolean;
+
   panelOpenState = false;
+
   start: string;
+
   end: string;
+
   selectOptions: any;
+
   selectLabelOptions: any;
-  tooltip_Chart = 0
-  tooltip_Area = 0
-  tooltip_Area_Type = 0
+
+  tooltip_Chart = 0;
+
+  tooltip_Area = 0;
+
+  tooltip_Area_Type = 0;
+
   showAreaCategoryAnalysisChart: boolean;
-  showAreaTypeTable: boolean = false
-  showAreaTable: boolean = false
+
+  showAreaTypeTable: boolean = false;
+
+  showAreaTable: boolean = false;
+
   bool1: boolean = false;
+
   bool2: boolean = false;
-  AreaTableColumns = ['BuildingName', 'Floor', 'AreaName', 'AreaType', 'TimeUsed', 'AvgOccupancy', 'AvgPeople', 'Capacity', 'Amenities'];
-  AreaTypeTableColumns = ['Date', 'AreaType', 'TimeUsed', 'AvgOccupancy', 'AvgPeople', 'TotalCapacity', 'AvgCapacity'];
+
+  areaTableColumns: string[] = [
+    'BuildingName',
+    'Floor',
+    'AreaName',
+    'AreaType',
+    'TimeUsed',
+    'AvgOccupancy',
+    'AvgPeople',
+    'Capacity',
+    'Amenities'
+  ];
+
+  areaTypeTableColumns: string[] = [
+    'Date',
+    'AreaType',
+    'TimeUsed',
+    'AvgOccupancy',
+    'AvgPeople',
+    'TotalCapacity',
+    'AvgCapacity'
+  ];
 
   areaTableData: any;
+
   areaTypeTableData: any;
 
   areaDataSource: MatTableDataSource<any>;
-  areaTypeDataSource: MatTableDataSource<any>;
 
-  //#endregion Data Variables And Declarations
+  areaTypeDataSource: MatTableDataSource<any>;
 
   constructor(
     private device: DeviceService,
@@ -68,32 +121,31 @@ export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
 
   ngOnInit(): void {
     this.subscribeData();
-
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.isResponseLoading$.subscribe(x => this.isResponseLoading = x));
     this.start = this.moment(new Date()).format('YYYY-MM-DDTHH:mm:ss');
     this.end = this.moment(new Date()).add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.isLoading$ = this.bll.isLoading$;
-    this.isResponseLoading$ = this.bll.isResponseLoading$;
     this.bll.storage.getReportsWeekdays().then((weekdays => {
       if (weekdays) {
         this.bll.weekdays = weekdays;
       }
     }))
     this.bll.resetFields();
-    this.bll.getSensorAssets().then(() => {
-      this.bll.storage.getReportsData().then((data) => {
-        if (data) {
-          if (data.location && data.building && this.bll.assets.locations.length > 0 && this.bll.assets.buildings.length > 0) {
-            let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
-            if (storage_location) {
-              this.bll.location = storage_location.locationId
-              this.bll.selectedLocationObj = storage_location
-
-              if (this.bll.location && this.bll.location != 0 && data.building) {
-                let storage_building = this.bll.assets.buildings.find(building => building.buildingId === data.building?.buildingId)
-                if (storage_building) {
-                  this.bll.selectedBuildingObj = storage_building
-                  this.bll.selectedBuildings = [storage_building.buildingId]
-                }
+    this.bll.loadSensorAssets().then(() => {
+      this.bll.storage.getReportsData().then((data: any) => {
+        if (data?.location && data?.building && this.bll.assets.locations.length > 0 && this.bll.assets.buildings.length > 0) {
+          let location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
+          if (location) {
+            this.bll.location = location.locationId
+            this.bll.selectedLocationObj = location
+            this.bll.onLocationChanged();
+            if (this.bll.location && data.building) {
+              let storage_building = this.bll.assets.buildings.find(building => building.buildingId === data.building?.buildingId)
+              if (storage_building) {
+                this.bll.selectedBuildingObj = storage_building;
+                this.bll.selectedBuildings = [storage_building.buildingId];
+                this.bll.onBuildingsChanged();
+                this.bll.onFloorsSelected();
               }
             }
           }

@@ -1,23 +1,23 @@
-<ion-progress-bar *ngIf="(isLoading$ | async) || (isChartsLoading$ | async)" type="indeterminate"></ion-progress-bar>
-<ion-header [hidden]="(isLoading$|async)">
-
-  <!--Header-->
+<ion-header>
   <div class="flex items-center justify-start bg-white h-12 w-full">
-    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Area Occupancy In Counts</ion-label>
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Area Occupancy In Counts
+    </ion-label>
   </div>
-  <!--Header-->
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
-<ion-content [hidden]="(isLoading$|async)">
+
+<ion-content [hidden]="isLoading">
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
     <!--Content-->
     <div id="dataToExport">
       <div data-html2canvas-ignore="true" class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]"
-        *ngIf="!(isLoading$ | async)">
+        *ngIf="!isLoading">
 
         <div class="w-full h-full flex flex-col px-2 mt-2">
           <div class="flex flex-row gap-x-2 w-full">
-            <form style="width: 40.5rem;" class="flex items-center justify-evenly gap-x-2"
-              [formGroup]="areaOccupancyForm" novalidate>
+            <form style="width: 40.5rem;" class="flex items-center justify-evenly gap-x-2" [formGroup]="form"
+              novalidate>
               <div style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
                 <ion-select mode="md" (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
@@ -120,7 +120,6 @@
             </div>
           </div>
 
-
         </div>
 
         <div class="w-full h-full flex px-2 pb-3 mt-2">
@@ -160,21 +159,9 @@
             <div class="w-full flex items-center gap-x-2">
 
               <div style="width: 20rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
-
-                <input type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)"
-                  [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false" [(ngModel)]="bll.dateSelection"
-                  [alwaysShowCalendars]="true" [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges"
-                  [locale]="{ format: 'MM-DD-YYYY', separator: ' to ' }" [linkedCalendars]="true"
-                  (blur)="afterBlurDatePicker($event)" placeholder="Select date..."
-                  class="w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4" />
-                <ion-text color="danger" *ngIf="datePickerError">
-                  <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                    <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                      color="danger" size="small"></ion-icon>
-                    <span>Invalid date range</span>
-                  </div>
-                </ion-text>
+                <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+                  [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+                </mat-date-range>
               </div>
               <div style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
@@ -217,15 +204,14 @@
               </div>
             </div>
             <div class="mt-6">
-              <button (click)="onSearch()"
+              <button (click)="bll.onSearch()" size="large"
                 class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
-                size="large"
-                [disabled]="(isChartsLoading$|async) || bll.timeError || !bll.selectedFloor || bll.weekdays?.length == 0 || bll.allAreaTypes.length<1 || datePickerError">
+                [disabled]="isChartsLoading || bll.dateError || bll.timeError || !bll.selectedFloor || bll.weekdays?.length == 0 || bll.allAreaTypes.length < 1">
                 <span class="text-white text-xl font-medium">Search</span>
-                <ion-spinner *ngIf="(isChartsLoading$|async)" name="crescent" type="indeterminate"
+                <ion-spinner *ngIf="isChartsLoading" name="crescent" type="indeterminate"
                   class="text-white w-5 h-5 ml-2" size="small">
                 </ion-spinner>
-                <ion-icon *ngIf="!(isChartsLoading$|async)" class="text-white ml-2" size="small"
+                <ion-icon *ngIf="!isChartsLoading" class="text-white ml-2" size="small"
                   src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
               </button>
             </div>
@@ -294,7 +280,7 @@
           </button>
         </div>
       </div>
-      <ion-progress-bar *ngIf="(isLoading$|async)" type="indeterminate"></ion-progress-bar>
+      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
       <mat-table id="AreaOccupancyTable" [dataSource]="dataSource" matSort>
 

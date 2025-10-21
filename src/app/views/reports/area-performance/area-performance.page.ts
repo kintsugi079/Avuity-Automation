@@ -144,17 +144,13 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
         if (data?.location) {
           const location = this.bll.assets.locations.find((x: any) => x.locationId === data.location.locationId);
           if (location) {
-            this.form.controls['locationId'].setValue(location.locationId, { emitEvent: false });
-            this.bll.location = location.locationId;
-            if (this.bll.location) {
-              this.bll.onLocationChanged({ detail: { value: this.bll.location } });
-              if (data.building) {
-                const building = this.bll.assets.buildings.find((x: any) => x.buildingId == data.building.buildingId);
-                if (building) {
-                  this.form.controls['buildingId'].setValue(building.buildingId, { emitEvent: false });
-                  this.bll.building = building.buildingId;
-                  this.bll.onBuildingsChanged({ detail: { value: this.bll.building } });
-                }
+            this.form.controls['locationId'].setValue(location.locationId);
+            this.bll.onLocationChanged({ detail: { value: location.locationId } });
+            if (data.building) {
+              const building = this.bll.assets.buildings.find((x: any) => x.buildingId == data.building.buildingId);
+              if (building) {
+                this.form.controls['buildingId'].setValue(building.buildingId);
+                this.bll.onBuildingsChanged({ detail: { value: building.buildingId } });
               }
             }
           }

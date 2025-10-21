@@ -1,17 +1,24 @@
-import { animate, state, style, transition, trigger } from '@angular/animations';
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { PageEvent } from '@angular/material/paginator';
 import { MatSort, Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { NavController } from '@ionic/angular';
+import { IonicModule, NavController } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { Weekday } from '../../../commons/days';
+import { DirectivesModule } from '../../../directives/directives.module';
 import { ChartService } from '../../../services/chart/chart.service';
-import {
-  RangeParamValue
-} from '../../../services/system/system.service';
+import { RangeParamValue } from '../../../services/system/system.service';
 import { ExportColumn, download, exportAs } from '../../../utils/export';
 import { baseUrl } from '../../../utils/utils';
+import { BarChartComponent } from '../../../views/shared/charts/bar-chart/bar-chart.component';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
+import { MatTimeRangeComponent } from '../../../views/shared/fields/material/time-range/time-range.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
+import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { BaseReport } from '../base.report';
 import { AreaCategoryAnalysisBll } from './area-category-analysis.bll';
@@ -22,20 +29,29 @@ import {
   AreaTypeUtilizationVM,
   AreaUtilizationVM
 } from './area-category-analysis.model';
+import { MaterialModule } from './material.module';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-area-category-analysis',
   templateUrl: './area-category-analysis.page.html',
   styleUrls: ['./area-category-analysis.page.scss'],
-  providers: [ChartService, AreaCategoryAnalysisBll],
-  animations: [
-    trigger('detailExpand', [
-      state('collapsed', style({ height: '0px', minHeight: '0' })),
-      state('expanded', style({ height: '*' })),
-      transition('expanded <=> collapsed', animate('300ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
-    ])
-  ]
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MaterialModule,
+    MatTimeRangeComponent,
+    MatDateRangeModule,
+    WeekdaysComponent,
+    SingleSelectComponent,
+    MultiSelectComponent,
+    NoDataFoundComponent,
+    DirectivesModule,
+    BarChartComponent,
+    PagerComponent
+  ],
+  providers: [ChartService, AreaCategoryAnalysisBll]
 })
 export class AreaCategoryAnalysisPage extends BaseReport implements OnInit {
 

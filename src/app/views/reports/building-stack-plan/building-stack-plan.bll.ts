@@ -119,10 +119,6 @@ export class BuildingStackPlanBll extends BaseReportBll {
     this.loadAreaCategories();
   }
 
-  onDatesSelectionError(error: boolean): void {
-    this.dateError = error;
-  }
-
   loadSensorAssets(): void {
     this.loadingSubject.next(true);
     const url: string = 'assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0';
@@ -229,19 +225,13 @@ export class BuildingStackPlanBll extends BaseReportBll {
           this.location = location.locationId;
           if (this.location) {
             this.onLocationChanged();
-            const t1 = setTimeout(() => {
-              clearTimeout(t1);
-              if (this.isDestroyed) {
-                return;
-              }
-              const building = this.assets.buildings.find((x: any) => x.buildingId == data.building?.buildingId)
-              if (building) {
-                this.selectedBuildingObj = building;
-                this.selectedBuilding = building.buildingId;
-                this.onBuildingChanged();
-                this.onFloorsSelected();
-              }
-            }, 100);
+            const building = this.assets.buildings.find((x: any) => x.buildingId == data.building?.buildingId)
+            if (building) {
+              this.selectedBuildingObj = building;
+              this.selectedBuilding = building.buildingId;
+              this.onBuildingChanged();
+              this.onFloorsSelected();
+            }
           }
         }
       }

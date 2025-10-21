@@ -1,13 +1,31 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatSelectModule } from '@angular/material/select';
+import { IonicModule } from '@ionic/angular';
 import { fullTimeValues } from '../../../commons/time-picker';
+import { BarChartComponent } from '../../../views/shared/charts/bar-chart/bar-chart.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { BaseReport } from '../base.report';
 import { ExecutiveDashboardBll } from './executive-dashboard.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-executive-dashboard',
   templateUrl: './executive-dashboard.page.html',
   styleUrls: ['./executive-dashboard.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatSelectModule,
+    BarChartComponent,
+    SingleSelectComponent,
+    MultiSelectComponent,
+    MatDateRangeModule
+  ],
   providers: [ExecutiveDashboardBll]
 })
 export class ExecutiveDashboardPage extends BaseReport implements OnInit {
