@@ -39,7 +39,6 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   showGroups = true;
   selectedIndex;
   segmentIterate = false;
-  selectedDate: Date = new Date();
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
@@ -64,11 +63,10 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.isLoadingDetail = this._isLoadingDetail;
   }
 
-  onDateClick(date: Date) {
-    this.selectedDate = date;
-    this.calendar?.updateTodaysDate();
-    if (this.dbll && this.dbll.onDateChange) {
-      this.dbll.onDateChange(moment(date).format('YYYY-MM-DD'));
+  onDateClick(date: Date): void {
+    this.dbll.onDateChange(date);
+    if(this.calendar) {
+      this.calendar.updateTodaysDate();
     }
   }
 

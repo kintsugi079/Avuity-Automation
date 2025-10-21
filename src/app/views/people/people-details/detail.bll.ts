@@ -176,20 +176,7 @@ export class DetailBll {
       }
     } else this.bookingsNotFound = true;
   }
-
-  // Mat-calendar event handlers
-  onDateClick(date: Date) {
-    this.selectedDate = date;
-    this.date = moment(date).format("YYYY-MM-DD");
-    this.bookingsNotFound = false;
-    if (this.bookingsList.length > 0) {
-      this.bookings = this.bookingsList.filter((b) => { return b.date === this.date });
-      if (this.bookings.length < 1) {
-        this.bookingsNotFound = true;
-      }
-    } else this.bookingsNotFound = true;
-  }
-
+  
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     // Only apply classes in month view
