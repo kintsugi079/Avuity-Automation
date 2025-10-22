@@ -7,6 +7,7 @@ import { AssetsService } from '../../../services/assets/assets.service';
 import { copy } from '../../../utils/copy';
 import { baseUrl, fahrenheitToCelsius } from '../../../utils/utils';
 import { BaseReportBll } from '../base.report.bll';
+import { MapService } from '../../../services/map/map.service';
 
 @Injectable()
 export class SensorDashboardBll extends BaseReportBll {
@@ -133,7 +134,8 @@ export class SensorDashboardBll extends BaseReportBll {
       padding: [5, 10]
     },
     legend: {
-      data: []
+      data: [],
+      top: 0
     },
     series: [{
       name: '',
@@ -206,7 +208,8 @@ export class SensorDashboardBll extends BaseReportBll {
 
   constructor(
     injector: Injector,
-    private assetsService: AssetsService
+    private assetsService: AssetsService,
+    private mapService: MapService
   ) {
     super(injector);
   }
@@ -219,21 +222,19 @@ export class SensorDashboardBll extends BaseReportBll {
     this.tempInF = tempInF;
   }
 
-  clickBuilding(e) {
+  clickBuilding(building) {
+    console.dir(building)
     this.showBuildingInfo = true
     this.reportTotalAreaCount = 0
-    this.mapBuildings.forEach((building: any) => {
-      if ((+building.latlng.split(',')[0] == e.latitude) && (+building.latlng.split(',')[1] == e.longitude)) {
-        this.building = building.BuildingId
-        this.sensorForm.controls['buildingId'].setValue(this.building.toString());
-        this.mapBuilding = building;
-        this.zoom = 20;
-        this.centerLat = +this.mapBuilding.latlng.split(',')[0];
-        this.centerLong = +this.mapBuilding.latlng.split(',')[1]
-        this.reportTotalAreaCount = parseInt(building.sensor_area_count)
-        return;
-      }
-    })
+
+    this.building = building.BuildingId
+    this.sensorForm.controls['buildingId'].setValue(this.building.toString());
+    this.mapBuilding = building;
+    this.zoom = 20;
+    this.centerLat = +this.mapBuilding.latlng.split(',')[0];
+    this.centerLong = +this.mapBuilding.latlng.split(',')[1]
+    this.reportTotalAreaCount = parseInt(building.sensor_area_count)
+     
     let url = `/reports/building-details?buildingId=${this.building}`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1))
@@ -373,6 +374,8 @@ export class SensorDashboardBll extends BaseReportBll {
         text: building.buildingName
       }
       building.label = label
+      // Advanced marker content for MapAdvancedMarker
+      building.content = this.mapService.createAdvancedContent(building.buildingName, icon.url);
 
     })
     this.mapBuildings = this.allMapBuildings
@@ -935,6 +938,7 @@ export class SensorDashboardBll extends BaseReportBll {
       legend: {
         orient: 'horizontal',
         show: true,
+        top: 0,
         data: chart_data.legendData,
       },
       xAxis: {
@@ -1044,6 +1048,7 @@ export class SensorDashboardBll extends BaseReportBll {
       legend: {
         orient: 'horizontal',
         show: true,
+        top: 0,
         data: chart_data.legendData,
       },
       xAxis: {
@@ -1144,6 +1149,7 @@ export class SensorDashboardBll extends BaseReportBll {
       legend: {
         orient: 'horizontal',
         show: true,
+        top: 0,
         data: chart_data.legendData,
       },
       xAxis: {
@@ -1670,5 +1676,8 @@ export class SensorDashboardBll extends BaseReportBll {
   public get util$(): Observable<any> {
     return this.util.asObservable();
   }
+  //#endregion Observable Getters
+
+  
   //#endregion Observable Getters
 }

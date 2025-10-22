@@ -18,7 +18,7 @@
       </mat-single-select>
     </div>
 
-    <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+    <div class="flex flex-row" [class.space-x-4]="!singleColumn" [class.column]="singleColumn">
       <div class="field" [class.field-full]="singleColumn">
         <mat-single-select required [model]="getControl('locationId')" [options]="bll.locations" label="Location"
           placeholder="Select Location" valueKey="LocationId" labelKey="locationName"
@@ -34,7 +34,7 @@
       </div>
     </div>
 
-    <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+    <div class="flex flex-row" [class.space-x-4]="!singleColumn" [class.column]="singleColumn">
       <div class="field" [class.field-full]="singleColumn">
         <mat-multi-select required [disabled]="!bll.building" [model]="getControl('floors')" [options]="bll.floors"
           label="Floors" placeholder="Select Floors" valueKey="FloorId" labelKey="floorName">
@@ -53,7 +53,7 @@
       </div>
     </div>
 
-    <div class="flex flex-row space-x-4" [class.column]="singleColumn" *ngIf="!historical">
+    <div class="flex flex-row" [class.space-x-4]="!singleColumn" [class.column]="singleColumn" *ngIf="!historical">
       <div class="field" [class.field-full]="singleColumn">
         <mat-single-select required [model]="getControl('groupBy')" [options]="bll.groups"
           label="Group By" placeholder="Select Group By" valueKey="value" labelKey="label" optionLabel hideVoidOption>
@@ -62,7 +62,7 @@
     </div>
 
     <ng-container *ngIf="historical">
-      <div class="flex flex-row space-x-4" [class.column]="singleColumn">
+      <div class="flex flex-row" [class.space-x-4]="!singleColumn" [class.column]="singleColumn">
         <div class="field" [class.field-full]="singleColumn">
           <mat-single-select [model]="getControl('reportTime')" [options]="timeValues" label="Report Time"
             placeholder="Select Time" valueKey="timeValue" labelKey="timeValue" optionLabel hideVoidOption>

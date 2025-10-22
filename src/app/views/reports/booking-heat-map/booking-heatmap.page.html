@@ -313,7 +313,7 @@
               <p class="text-gray-800 font-medium text-sm py-1">Filter By Amenities</p>
               <ion-select mode="md" [(ngModel)]="bll.selectedAmenities" (ionChange)="bll.applyAmenitiesFilters()"
                 class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
-                placeholder="Select Amenities" [multiple]="true" interface="popover"
+                placeholder="Select Amenities" [multiple]="true" interface="popover" label-placement="floating"
                 [interfaceOptions]="{size: 'cover'}">
                 <ion-select-option *ngFor="let amenity of bll.amenities" value="{{amenity.AmenityId}}" class="text-xs">
                   {{amenity.Name}}

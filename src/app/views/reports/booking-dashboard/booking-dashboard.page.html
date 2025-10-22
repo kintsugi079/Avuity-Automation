@@ -97,15 +97,21 @@
                 class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">76-100%</ion-label>
             </div>
           </div>
-          <google-map class="flex w-full h-96" [center]="{lat: bll.centerLat, lng: bll.centerLong}" [zoom]="bll.zoom"
-            [options]="mapOptions">
-            <map-marker-clusterer
+          <google-map
+            class="flex w-full h-96"
+            [center]="{lat: bll.centerLat, lng: bll.centerLong}"
+            [zoom]="bll.zoom"
+            [options]="mapOptions"
+            [mapId]="googleMapId || null">
+              <map-marker-clusterer
               imagePath="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m"
               imageExtension="png">
-              <map-marker *ngFor="let building of bll.mapBuildings"
+              <map-advanced-marker
+                *ngFor="let building of bll.mapBuildings"
                 [position]="{lat: +building.latlng.split(',')[0], lng: +building.latlng.split(',')[1]}"
-                [icon]="building.icon" (mapClick)="bll.clickBuilding($event)" [label]="building.label">
-              </map-marker>
+                [content]="building.content"
+                (mapClick)="bll.clickBuilding(building)">
+              </map-advanced-marker>
             </map-marker-clusterer>
           </google-map>
         </div>
