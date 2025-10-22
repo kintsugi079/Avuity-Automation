@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
-import { Observable, take } from 'rxjs';
+import { take } from 'rxjs';
+import { BasePage } from 'src/app/commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
 import { CreateGroupPage } from '../modals/create-group/create-group.page';
 import { EditGroupPage } from '../modals/edit-group/edit-group.page';
@@ -15,37 +16,45 @@ import { group } from './groups.model';
   styleUrls: ['./groups.page.scss'],
   providers: [GroupsBll]
 })
-export class GroupsPage implements OnInit {
+export class GroupsPage extends BasePage implements OnInit {
 
-  @Input() group;
+  @Input() group: any;
+
   isMobileDevice: boolean;
-  isLoading$: Observable<boolean>;
-  groupId
+
+  isLoading: boolean;
+
+  groupId;
+
   members;
+
   groupName;
+
   showMembersView: boolean = false;
-  groups$: Observable<group[]>;
+
+  groups: group[] = [];
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
   }
 
   constructor(
+    public bll: GroupsBll,
     private device: DeviceService,
-    private modalController: ModalController,
-    public bll: GroupsBll
+    private modalController: ModalController
   ) {
+    super(bll);
     this.isMobileDevice = this.device.isMobile();
   }
 
   ngOnInit(): void {
-    this.isLoading$ = this.bll.isLoading$;
-    this.groups$ = this.bll.groups$;
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.groups$.subscribe(x => this.groups = x));
     this.initGroups();
   }
 
   private initGroups(): void {
-    this.bll.getGroupsData();
+    this.bll.loadGroupsData();
   }
 
   showMembers(group) {

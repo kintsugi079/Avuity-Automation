@@ -216,29 +216,30 @@ export class MapPage extends BasePage {
       this.showMessageAndGoToHome();
     }), 'notAllowedSub');
 
-    this.isFromCommunity = history.state.fromCommunity;
-    this.isFromCommunityGA = history.state.isFromCommunityGA;
-    this.fromEditBooking = history.state.fromEditBooking;
-    this.fromViewMap = history.state.fromViewMap;
-    this.UID = history.state.UID;
-    this.editAreaId = history.state.areaId;
-    this.gaId = history.state.generalAdmissionId;
-    this.fromBookings = history.state.fromBookings;
-    this.fromFavorites = history.state.fromFavorites;
-    this.fromCalendar = history.state.fromCalendar;
+    const state: any = history.state;
+    this.isFromCommunity = state.fromCommunity;
+    this.isFromCommunityGA = state.isFromCommunityGA;
+    this.fromEditBooking = state.fromEditBooking;
+    this.fromViewMap = state.fromViewMap;
+    this.UID = state.UID;
+    this.editAreaId = state.areaId;
+    this.gaId = state.generalAdmissionId;
+    this.fromBookings = state.fromBookings;
+    this.fromFavorites = state.fromFavorites;
+    this.fromCalendar = state.fromCalendar;
     this.startTime = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
     this.endTime = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
-    this.bll.timeZone = history.state.timeZone;
+    this.bll.timeZone = state.timeZone;
 
     if (this.isFromCommunity || this.isFromCommunityGA) {
-      this.floorId = history.state.floorId;
-      this.date = history.state.date;
+      this.floorId = state.floorId;
+      this.date = state.date;
       if (this.isFromCommunity) {
-        this.startTime = history.state.startTime;
-        this.endTime = history.state.endTime;
+        this.startTime = state.startTime;
+        this.endTime = state.endTime;
       }
-      this.userId = history.state.userId;
-      this.groupId = history.state.groupId;
+      this.userId = state.userId;
+      this.groupId = state.groupId;
 
       const month = this.moment(this.date).month() + 1;
       this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
@@ -254,11 +255,11 @@ export class MapPage extends BasePage {
         }
       });
     } else if (this.fromEditBooking) {
-      this.floorId = history.state.floorId;
-      this.date = history.state.date;
-      if (history.state.startTime) {
-        this.startTime = history.state.startTime;
-        this.endTime = history.state.endTime;
+      this.floorId = state.floorId;
+      this.date = state.date;
+      if (state.startTime) {
+        this.startTime = state.startTime;
+        this.endTime = state.endTime;
       }
       const month = this.moment(this.date).month() + 1;
       this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
@@ -272,13 +273,13 @@ export class MapPage extends BasePage {
         this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, null, this.UID, this.editAreaId, this.gaId);
       });
     } else if (this.fromBookings) {
-      this.floorId = history.state.floorId;
-      this.date = history.state.date;
-      if (history.state.startTime) {
-        this.startTime = history.state.startTime;
-        this.endTime = history.state.endTime;
+      this.floorId = state.floorId;
+      this.date = state.date;
+      if (state.startTime) {
+        this.startTime = state.startTime;
+        this.endTime = state.endTime;
       }
-      const bookings = history.state.bookings;
+      const bookings = state.bookings;
       const month = this.moment(this.date).month() + 1;
       this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
         if (this.isDestroyed) {
@@ -292,10 +293,10 @@ export class MapPage extends BasePage {
       });
     } else if (this.fromFavorites) {
       const user = await this.bll.storage.getUser();
-      this.floorId = history.state.floorId;
-      this.date = history.state.date;
-      const favorites = history.state.favorites;
-      this.editAreaId = history.state.areaId;
+      this.floorId = state.floorId;
+      this.date = state.date;
+      const favorites = state.favorites;
+      this.editAreaId = state.areaId;
 
       const month = this.moment(this.date).month() + 1;
       this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
@@ -308,9 +309,9 @@ export class MapPage extends BasePage {
         this.bll.getMapData(this.floorId, this.date, null, null, 'map-container', false, user, null, null, null, null, favorites);
       });
     } else if (this.fromViewMap) {
-      this.floorId = history.state.floorId;
-      if (history.state.date) {
-        this.date = history.state.date;
+      this.floorId = state.floorId;
+      if (state.date) {
+        this.date = state.date;
       }
       const month = this.moment(this.date).month() + 1;
       this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
@@ -327,8 +328,8 @@ export class MapPage extends BasePage {
 
       if (!this.floorId || this.floorId == '-1') {
 
-        if (history.state.date) {
-          this.date = history.state.date;
+        if (state.date) {
+          this.date = state.date;
         }
 
         this.bll.storage.getBuildingFloor().then(async (res: any) => {

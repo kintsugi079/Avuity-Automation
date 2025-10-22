@@ -119,8 +119,7 @@ export class LocationsPage extends BasePage implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    const state = this.bll.router.currentNavigation()?.extras?.state as any;
-    const LocationId = state?.locationId;
+    const LocationId = this.bll.state.locationId;
     if (LocationId) {
       this.viewLocation({ LocationId } as any);
       this.clearHistory();

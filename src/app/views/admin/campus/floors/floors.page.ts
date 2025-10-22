@@ -127,17 +127,17 @@ export class FloorsPage extends BasePage implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    const state = this.bll.router.currentNavigation()?.extras?.state as any;
-    const buildingId = state?.buildingId;
-    const floor = state?.floor;
+    const state: any = this.bll.state;
+    const buildingId = state.buildingId;
+    const floor = state.floor;
     if (buildingId || floor) {
-      const modal = state?.modal;
+      const modal = state.modal;
       switch (modal) {
         case 'create':
-          this.createEditFloor('create', null, buildingId);
+          this.createEditFloor(modal, undefined, buildingId);
           break;
         case 'edit':
-          this.createEditFloor('edit', floor);
+          this.createEditFloor(modal, floor);
           break;
         default:
           this.viewFloor(floor);
