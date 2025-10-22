@@ -30,6 +30,7 @@
 @use "./assets/flag-icons/css/flag-icons.css";
 @use "./assets/editor/css/editor.scss";
 
+
 html,
 body {
   height: 100%;
@@ -543,7 +544,17 @@ mat-icon.mat-warn {
   --mat-button-filled-container-color: var(--error);
 }
 
-.mat-mdc-chip.mat-standard-chip.mat-mdc-chip-selected.mat-primary {
+.mat-mdc-chip.mat-mdc-standard-chip{
+ border-radius: 15px;
+ border-color: var(--primary);
+ border: 1px solid var(--primary);
+}
+
+.mat-mdc-chip.mat-mdc-chip-focus-overlay{
+ background-color: var(--primary) !important;
+}
+
+.mat-mdc-chip.mat-mdc-standard-chip.mat-mdc-chip-selected.mat-primary {
   background-color: var(--primary) !important;
   color: white !important;
 }
@@ -555,6 +566,9 @@ mat-icon.mat-warn {
 
 .mat-mdc-chip-remove {
   border-width: 0px !important;
+}
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before{
+  border-color: transparent !important;
 }
 
 .mat-mdc-row:last-child {
@@ -815,11 +829,14 @@ div.color-picker.open {
     display: flex;
     align-items: center;
     padding-left: 16px;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
     font-size: 14px;
     font-weight: 500;
   }
 }
+
+ .mdc-button__label {
+
+ }
 
 .mat-mdc-card-subtitle {
   display: flex;
