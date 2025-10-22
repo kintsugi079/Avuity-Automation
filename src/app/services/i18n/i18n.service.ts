@@ -34,12 +34,12 @@ export class I18nService {
     this.storage.setAllLanguages(languages);
   }
 
-  setDefaultLang(lang: string): void {
-    this.translate.setDefaultLang(lang);
+  setFallbackLang(lang: string): void {
+    this.translate.setFallbackLang(lang);
   }
 
   changeLanguage(lang: Language): void {
-    this.setDefaultLang(lang.TranslationFile);
+    this.setFallbackLang(lang.TranslationFile);
     this.storage.setLanguage(lang);
   }
 

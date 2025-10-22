@@ -1,0 +1,13 @@
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+}
+
+.content {
+  width: 100%;
+  height: calc(100% - 100px) !important;
+  padding: 0 24px;
+  overflow: auto;
+}

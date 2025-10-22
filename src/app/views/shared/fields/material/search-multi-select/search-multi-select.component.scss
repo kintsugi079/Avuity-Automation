@@ -38,3 +38,12 @@ input {
 .mat-mdc-option {
     border-bottom: 1px solid #e0e0e0;
 }
+
+::ng-deep .mat-mdc-optgroup-label{
+  padding: 0px;
+}
+::ng-deep .mdc-label{
+    text-wrap-mode: nowrap;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.54);
+}

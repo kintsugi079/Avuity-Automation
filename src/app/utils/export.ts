@@ -68,7 +68,7 @@ export function exportCsv(data: any[], columns: ExportColumn[] | string[], fileN
 }
 
 function convertToCSV(array: any[], columns: string[]): string {
-    const replacer = (_key: string, value: any) => value || ''; // specify how you want to handle null values here
+    const replacer = (_key: string, value: any) => (value === null || value === undefined ? '' : value); // preserve boolean false and zero
     const keys: string[] = Object.keys(array[0]);
     const csv: string[] = array.map((row: any) =>
         keys.map((x) => JSON.stringify(row[x], replacer)).join(',')

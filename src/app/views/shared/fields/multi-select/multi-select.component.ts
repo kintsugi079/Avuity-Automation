@@ -158,6 +158,9 @@ export class MultiSelectComponent extends Base implements OnChanges {
       return;
     }
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       if (this.count && !!this.model) {
         this.options
           .filter(x => !this.isOptionDisabled(x))
@@ -235,6 +238,9 @@ export class MultiSelectComponent extends Base implements OnChanges {
       return;
     }
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         if (this.isOpen && this.listItems.length) {
           const i = this.options.findIndex(x => x.checked);

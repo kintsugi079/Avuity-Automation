@@ -1,16 +1,12 @@
 import { Component, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatTabGroup } from '@angular/material/tabs';
-import { ActivatedRoute } from '@angular/router';
 import { Platform } from '@ionic/angular';
-import moment from 'moment';
 import { Observable } from 'rxjs';
-import { StorageService } from '../../../services/storage/storage.service';
+import { BasePage } from '../../../commons/base.page';
 import { getOrganization } from '../../../utils/utils';
 import { WayFinderRouteBll } from './wayfinder-route.bll';
 import { area, building, floor, location } from './wayfinder-route.model';
-
-import 'ol/ol.css';
 
 @Component({
   standalone: false,
@@ -18,7 +14,7 @@ import 'ol/ol.css';
   templateUrl: './wayfinder-route.page.html',
   styleUrls: ['./wayfinder-route.page.scss']
 })
-export class WayfinderRoutePage {
+export class WayfinderRoutePage extends BasePage {
 
   @ViewChild(MatTabGroup) mtGroup: MatTabGroup;
   @ViewChild('search') search: any;
@@ -31,19 +27,18 @@ export class WayfinderRoutePage {
 
   isMobileDevice
   entryId
-  organization
+  private _organization: string;
   isDrawerOpen = false
   interval
   currentDateTime
   form!: FormGroup;
 
   constructor(
+    private platform: Platform,
     public bll: WayFinderRouteBll,
-    private route: ActivatedRoute,
-    private storage: StorageService,
-    private formBuilder: FormBuilder,
-    private platform: Platform
+    private formBuilder: FormBuilder
   ) {
+    super(bll);
     this.platform.ready().then(() => {
       if (platform.width() >= 600 && platform.height() >= 800) {
         this.isMobileDevice = false;
@@ -68,24 +63,24 @@ export class WayfinderRoutePage {
     this.building$ = this.bll.building$;
     this.floor$ = this.bll.floor$;
     this.bll.clearData();
-    this.entryId = +this.route.snapshot.paramMap.get("entry");
+    this.entryId = +this.bll.route.snapshot.paramMap.get('entry');
     if (!this.entryId) this.entryId = history.state.entryId;
-    this.organization = this.route.snapshot.paramMap.get("organization");
-    if (this.organization) {
-      this.storage.setOrganization(this.organization).then(() => {
+    this._organization = this.bll.route.snapshot.paramMap.get('organization');
+    if (this._organization) {
+      this.bll.storage.setOrganization(this._organization).then(() => {
         if (this.entryId && this.entryId !== -1) {
           this.bll.getBuildingFloor(this.entryId)
         }
       })
     } else {
-      this.storage.getOrganization().then((org) => {
+      this.bll.storage.getOrganization().then((org) => {
         if (org) {
           if (this.entryId && this.entryId !== -1) {
             this.bll.getBuildingFloor(this.entryId);
           }
         } else {
           const orgz = getOrganization();
-          this.storage.setOrganization(orgz).then(() => {
+          this.bll.storage.setOrganization(orgz).then(() => {
             if (this.entryId && this.entryId !== -1) {
               this.bll.getBuildingFloor(this.entryId);
             }
@@ -94,10 +89,10 @@ export class WayfinderRoutePage {
       })
     }
 
-    this.currentDateTime = moment().format('MMM DD, YYYY, h:mm A');
+    this.currentDateTime = this.moment().format('MMM DD, YYYY, h:mm A');
     if (!this.isMobileDevice) {
       this.interval = setInterval(() => {
-        this.currentDateTime = moment().format('MMM DD, YYYY, h:mm A');
+        this.currentDateTime = this.moment().format('MMM DD, YYYY, h:mm A');
         this.bll.getOccupancyLayers().then(() => {
           if (this.bll.destinationAreaId) {
             this.bll.drawShortestRoute({ data: { areaId: this.bll.destinationAreaId, areaName: this.bll.destinationAreaName, floorId: this.bll.floorId } })

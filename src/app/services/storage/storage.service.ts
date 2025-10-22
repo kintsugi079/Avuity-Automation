@@ -33,7 +33,6 @@ export class StorageService {
     await this.storage.remove('LocationBuilding');
     await this.storage.remove('CalendarbuildingFloor');
     await this.storage.remove('user');
-    await this.storage.remove('wkstnNames');
     await this.storage.remove('supportLink');
     await this.storage.remove('supportEmail');
   }
@@ -70,15 +69,6 @@ export class StorageService {
     });
   }
 
-  emitUser(user: any): void {
-    this.userSubject.next(user);
-  }
-
-  clearUser(): void {
-    this.setUser(null);
-    this.emitUser(null);
-  }
-
   async setUser(user: any): Promise<boolean> {
     return await this.storage.set('user', user).then(_res => {
       return true;
@@ -91,7 +81,16 @@ export class StorageService {
     return this.storage.get('user');
   }
 
-  async setAccessRole(accessRoles) {
+  emitUser(user: any): void {
+    this.userSubject.next(user);
+  }
+
+  clearUser(): void {
+    this.setUser(null);
+    this.emitUser(null);
+  }
+
+  async setAccessRole(accessRoles: any) {
     return await this.storage.set('accessRole', accessRoles).then(_res => {
       return true;
     }).catch((_) => {
@@ -118,7 +117,7 @@ export class StorageService {
     return this.storage.get('hierarchy');
   }
 
-  async setAllowedLocations(allowedLocations) {
+  async setAllowedLocations(allowedLocations: any) {
     return await this.storage.set('allowedLocations', allowedLocations).then(_res => {
       return true;
     }).catch((_) => {
@@ -201,6 +200,14 @@ export class StorageService {
     });
   }
 
+  async getCalendarBuildingFloor() {
+    return await this.storage.get('CalendarbuildingFloor').then(res => {
+      return JSON.parse(res);
+    }).catch((_) => {
+      return false;
+    });
+  }
+
   async saveReportsData(reportData) {
     const stringify = JSON.stringify(reportData);
     return await this.storage.set('LocationBuilding', stringify).then(_res => {
@@ -235,7 +242,7 @@ export class StorageService {
     });
   }
 
-  async saveBuildingFloor(buildingFloor: any) {
+  async saveBuildingFloor(buildingFloor: any): Promise<any> {
     const stringify = JSON.stringify(buildingFloor);
     return await this.storage.set('buildingFloor', stringify).then(_res => {
       return true;
@@ -246,14 +253,6 @@ export class StorageService {
 
   async getBuildingFloor() {
     return await this.storage.get('buildingFloor').then(res => {
-      return JSON.parse(res);
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async getCalendarBuildingFloor() {
-    return await this.storage.get('CalendarbuildingFloor').then(res => {
       return JSON.parse(res);
     }).catch((_) => {
       return false;
@@ -282,7 +281,7 @@ export class StorageService {
     });
   }
 
-  async setSelectedLanguage(lang) {
+  async setSelectedLanguage(lang: any) {
     return await this.storage.set('language', lang).then((_res) => {
       return true;
     }).catch((_) => {
@@ -290,24 +289,7 @@ export class StorageService {
     })
   }
 
-  async saveWkstnNames(weekdays) {
-    const stringify = JSON.stringify(weekdays);
-    return await this.storage.set('wkstnNames', stringify).then(_res => {
-      return true;
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  async getWkstnNames() {
-    return await this.storage.get('wkstnNames').then(res => {
-      return JSON.parse(res);
-    }).catch((_) => {
-      return false;
-    });
-  }
-
-  setTabCount(tabCount) {
+  setTabCount(tabCount: any) {
     localStorage.setItem('openedTabCount', tabCount.toString());
   }
 

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
 import { getCenter } from 'ol/extent';
 import { defaults, DragRotateAndZoom as RotateAndZoom } from 'ol/interaction';
 import ImageLayer from 'ol/layer/Image';
@@ -14,9 +14,9 @@ import { addSensorMarkers, createFeatureLabelStyle, DEFAULT_COLOR_FEATURE, drawA
   standalone: false,
   selector: 'floor-map',
   templateUrl: './floor-map.component.html',
-  styleUrls: ['./floor-map.component.scss'],
+  styleUrls: ['./floor-map.component.scss']
 })
-export class FloorMapComponent implements OnInit, AfterViewInit, OnDestroy {
+export class FloorMapComponent implements AfterViewInit, OnDestroy {
 
   @Input() title: string;
   @Input() mapId: string;
@@ -29,19 +29,10 @@ export class FloorMapComponent implements OnInit, AfterViewInit, OnDestroy {
   @Output() onInitMap: EventEmitter<any> = new EventEmitter();
 
   constructor(private api: ApiService) {
-
+    // noop
   }
 
-  ngOnDestroy(): void {
-    this.map?.destroy();
-  }
-
-
-  ngOnInit(): void {
-
-  }
-
-  async ngAfterViewInit() {
+  async ngAfterViewInit(): Promise<void> {
     if (!this.mapData) {
       this.mapData = await this.getMapData(this.floorId);
     }
@@ -82,15 +73,27 @@ export class FloorMapComponent implements OnInit, AfterViewInit, OnDestroy {
       }
 
       this.onInitMap.emit({ map: this.map });
-      setTimeout((function () { this.map.resizeMap() }).bind(this), 1000);
+      const to = setTimeout(() => {
+        clearTimeout(to);
+        if (!this.map) {
+          return;
+        }
+        this.map.resizeMap();
+      }, 1000);
 
     }
   }
 
-  getMapData(floorId) {
+  ngOnDestroy(): void {
+    if (this.map) {
+      this.map.destroy();
+    }
+  }
+
+  getMapData(floorId: number): Promise<void> {
     return new Promise((resolve, reject) => {
       this.api
-        .get('map/get-all-map-data?floorId=' + floorId)
+        .get(`map/get-all-map-data?floorId=${floorId}`)
         .subscribe({
           next: (response: any) => {
             resolve(response);
@@ -105,9 +108,7 @@ export class FloorMapComponent implements OnInit, AfterViewInit, OnDestroy {
           }
         });
     });
-  };
-
-
+  }
 
 }
 
@@ -172,7 +173,6 @@ function FloorMap({ el,
   }); //end map
 
   map.addOverlay(LABEL_OVERLAY);
-
 
   // const snap = new ol.interaction.Snap({
   //     source: vectorSource

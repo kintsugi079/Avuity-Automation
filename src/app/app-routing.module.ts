@@ -482,7 +482,7 @@ const routes: Routes = [
   },
   {
     path: 'real-time-dashboard-v2',
-    loadChildren: () => import('./views/reports/real-time-dashboard-v2/real-time-dashboard-v2.module').then(m => m.RealTimeDashboardV2PageModule),
+    loadComponent: () => import('./views/reports/real-time-dashboard-v2/real-time-dashboard-v2.page').then(m => m.RealTimeDashboardV2Page),
     canActivate: [AuthGuard]
   },
   {
@@ -537,7 +537,7 @@ const routes: Routes = [
   {
     path: 'api-docs',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/api-docs/api-docs.module').then(m => m.ApiDocsPageModule)
+    loadComponent: () => import('./views/api-docs/api-docs.page').then(m => m.ApiDocsPage)
   },
   {
     path: 'motion-zone-analyzer',
@@ -552,7 +552,7 @@ const routes: Routes = [
   {
     path: 'current-occupancy-map',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/current-occupancy-map/current-occupancy-map.module').then(m => m.CurrentOccupancyMapPageModule)
+    loadComponent: () => import('./views/current-occupancy-map/current-occupancy-map.page').then(m => m.CurrentOccupancyMapPage)
   }
   //#endregion
 ];

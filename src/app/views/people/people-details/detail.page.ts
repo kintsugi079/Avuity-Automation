@@ -20,7 +20,7 @@ export class DetailPage implements OnInit {
   isMobileDevice: boolean;
   selectedVal = 'profile';
   imageBaseURL: string;
-  timezone: string;
+  private timeZone: string;
   start: string;
   end: string;
   segmentIterate = false;
@@ -32,10 +32,10 @@ export class DetailPage implements OnInit {
   }
 
   constructor(
+    private nav: NavController,
     private device: DeviceService,
     private storage: StorageService,
-    private modalController: ModalController,
-    private nav: NavController
+    private modalController: ModalController
   ) {
     this.isMobileDevice = this.device.isMobile();
   }
@@ -45,7 +45,7 @@ export class DetailPage implements OnInit {
     this.bll.getPeopleDetail(this.UserId);
     this.start = moment().format('YYYY-MM-DDTHH:mm:ss');
     this.end = moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.timezone = moment.tz.guess();
+    this.timeZone = moment.tz.guess();
   }
 
   closeModal() {
@@ -58,7 +58,7 @@ export class DetailPage implements OnInit {
     if (event.detail.value === "calendar") {
       if (!this.segmentIterate) {
         this.segmentIterate = true;
-        this.bll.getBookings(this.timezone, this.start, this.end);
+        this.bll.getBookings(this.timeZone, this.start, this.end);
       }
     }
   }

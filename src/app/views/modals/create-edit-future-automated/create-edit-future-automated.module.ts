@@ -6,7 +6,6 @@ import { MatInputModule } from '@angular/material/input';
 import { IonicModule } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { CreateEditFAPage } from './create-edit-future-automated.page';
-import { CreateEditFABll } from './create-edit-future-automated.bll';
 
 @NgModule({
   imports: [
@@ -18,7 +17,6 @@ import { CreateEditFABll } from './create-edit-future-automated.bll';
     MatInputModule,
     TranslateModule
   ],
-  declarations: [CreateEditFAPage],
-  providers: [CreateEditFABll]
+  declarations: [CreateEditFAPage]
 })
 export class CreateEditFAPageModule { }

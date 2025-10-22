@@ -5,7 +5,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { Params, Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { debounceTime, take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
@@ -183,7 +183,6 @@ export class SensorsPage extends BasePage implements OnInit {
     public bll: SensorsBll,
     private router: Router,
     private dialog: MatDialog,
-    private route: ActivatedRoute,
     private nav: NavController,
     private datePipe: DatePipe
   ) {
@@ -196,7 +195,7 @@ export class SensorsPage extends BasePage implements OnInit {
 
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 
-    this.addSubscription(this.route.queryParams.subscribe(params => {
+    this.addSubscription(this.bll.route.queryParams.subscribe(params => {
       this.params = params;
     }));
 

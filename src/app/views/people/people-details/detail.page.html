@@ -30,14 +30,14 @@
       <div class="flex flex-row justify-center items-center gap-1">
         <ion-select (ionChange)="bll.followRequest('remove', UserId)"
           *ngIf="!bll.peopleDetail?.followStatus?.includes('request_received') && bll.peopleDetail?.followStatus?.includes('follower')"
-          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover" label-placement="floating"
-          placeholder='Follower'>
+          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover"
+          label-placement="floating" placeholder='Follower'>
           <ion-select-option>{{'Community.people.buttons.remove-follower'|translate}}</ion-select-option>
         </ion-select>
         <ion-select (ionChange)="bll.followRequest('stop', UserId)"
           *ngIf="bll.peopleDetail?.followStatus?.includes('following')"
-          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover" label-placement="floating"
-          placeholder='Following'>
+          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover"
+          label-placement="floating" placeholder='Following'>
           <ion-select-option>{{'Community.people.buttons.stop-following'|translate}}</ion-select-option>
         </ion-select>
       </div>
@@ -54,7 +54,8 @@
       <button class="w-32 h-7 flex justify-center items-center bg-primary text-white rounded-md"
         (click)="bll.followRequest('send', UserId)"
         *ngIf="bll.peopleDetail?.followStatus === null || bll.peopleDetail?.followStatus?.length === 0"
-        size="small"><span class="text-white text-base font-medium">{{'Community.people.buttons.follow'|translate}}</span>
+        size="small"><span
+          class="text-white text-base font-medium">{{'Community.people.buttons.follow'|translate}}</span>
       </button>
       <div *ngIf="bll.peopleDetail?.followStatus?.includes('request_received')"
         class="flex flex-row justify-start items-center mt-1">
@@ -110,7 +111,8 @@
   <div *ngIf="!(isLoading$ | async)" class="flex flex-col w-full h-full px-5 mt-4 border-t border-gray-200">
     <div *ngIf="selectedVal === 'profile'">
       <div>
-        <label for="Name" class="block text-sm font-medium text-gray-700 my-2">{{'General.first-name'|translate}}</label>
+        <label for="Name"
+          class="block text-sm font-medium text-gray-700 my-2">{{'General.first-name'|translate}}</label>
         <div class="mt-1">
           <ion-note type="text" name="fname" id="fname"
             class="block w-full h-9 rounded-md border-gray-300 shadow-sm  sm:text-sm text-xs">
@@ -137,7 +139,8 @@
         </div>
       </div>
       <div>
-        <label for="Name" class="block text-sm font-medium text-gray-700 my-2">{{'General.department'|translate}}</label>
+        <label for="Name"
+          class="block text-sm font-medium text-gray-700 my-2">{{'General.department'|translate}}</label>
         <div class="mt-1">
           <ion-note type="text" name="fname" id="fname"
             class="block w-full h-9 rounded-md border-gray-300 shadow-sm  sm:text-sm text-xs">
@@ -156,12 +159,8 @@
       </div>
     </div>
     <div *ngIf="selectedVal === 'calendar'">
-      <mat-calendar
-        [selected]="bll.selectedDate"
-        (selectedChange)="bll.onDateClick($event)"
-        [dateClass]="bll.dateClass"
-        [dateFilter]="bll.filterDates"
-        class="w-full">
+      <mat-calendar [selected]="bll.selectedDate" (selectedChange)="bll.onDateClick($event)" [dateClass]="bll.dateClass"
+        [dateFilter]="bll.filterDates" class="w-full">
       </mat-calendar>
       <div *ngIf="!(bll.bookingsNotFound)">
         <div *ngFor="let cb of bll.bookings">
@@ -233,7 +232,8 @@
     </div>
     <div class="flex items-center justify-center flex-row p-5"
       *ngIf="(bll.bookingsNotFound && selectedVal === 'calendar')">
-      <ion-icon class="text-gray-500 font-semibold" size="large" src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
+      <ion-icon class="text-gray-500 font-semibold" size="large"
+        src="./../../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
       <div class="ml-5">
         <ion-label class="text-gray-500 font-medium text-lg">
           {{'Community.people.detail-popup.messages.no-bookings-found'|translate}}

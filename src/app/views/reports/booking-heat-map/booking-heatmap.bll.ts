@@ -283,12 +283,18 @@ export class BookingHeatMapBll extends BaseReportBll {
           const delay = 100;
           const t1 = setTimeout(() => {
             clearTimeout(t1);
+            if (this.isDestroyed) {
+              return;
+            }
             this.building = buildingId;
             const floorId = params['floorId'];
             const floor = this.assets?.floors?.find((x: any) => x.floorId == floorId);
             if (floor) {
               const t2 = setTimeout(() => {
                 clearTimeout(t2);
+                if (this.isDestroyed) {
+                  return;
+                }
                 const floors = [floor.floorId];
                 this.updateSelectedFloors(floors);
                 const t3 = setTimeout(() => {

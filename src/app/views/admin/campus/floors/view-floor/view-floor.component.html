@@ -1,16 +1,8 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>{{floorData?.floorName}}</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="cancel()">
-        <ion-icon name="close"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
-</ion-header>
+<h1 mat-dialog-title>{{floorData?.floorName}}</h1>
 
-<ion-content>
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+<mat-dialog-content>
   <div *ngIf="!isLoading && floor" class="flex flex-col w-full space-y-2">
     <section>
       <table class="w-full text-sm text-left rtl:text-right text-gray-500">
@@ -68,7 +60,7 @@
             <span *ngIf="floor.MapId" class="cursor-pointer hover:text-primary" (click)="viewMap(floor)">
               {{floor.mapName}}
             </span>
-            <button *ngIf="!floor.MapId" [disabled]="!canViewMap || !canCreateMap || !allowed" matButton="filled"
+            <button *ngIf="!floor.MapId" [disabled]="!canViewMap || !canCreateMap || !allowed" mat-flat-button
               color="primary" cdkFocusInitial (click)="addMap()">
               Add Map
             </button>
@@ -128,27 +120,34 @@
 
       </table>
     </section>
+
     <div class="py-4 ">
       <div>
         <p class="text-gray-800 font-medium text-base py-1">Select Date(s) to disable booking on this floor</p>
       </div>
       <div class="flex items-center space-x-2">
-        <button [disabled]="!allowed" matButton="outlined" color="primary" (click)="openMultiDatePicker()"
-          class="flex items-center justify-center gap-x-2 px-4 py-2 min-w-[200px]">
-          <mat-icon>calendar_today</mat-icon>
-          <span>{{getSelectedDatesDisplay()}}</span>
-        </button>
-        <button [disabled]="selectedDate?.length<1 || !allowed" matButton="outlined" color="basic"
+        <input [disabled]="!allowed" matInput
+          class="flex w-1/2 text-gray-800 h-9 text-sm items-center justify-center border border-gray-300 outline-primary rounded-md gap-x-4 px-2"
+          [matMenuTriggerFor]="menu" placeholder="Select Date(s)..." value="{{dateList}}" readonly />
+
+        <button [disabled]="selectedDates?.length < 1 || !allowed" mat-stroked-button color="basic"
           (click)="clearDateList()">
           Clear
         </button>
-        <button [disabled]="selectedDate?.length<1 || !allowed" matButton="filled" color="primary"
+        <button [disabled]="selectedDates?.length < 1 || !allowed" mat-flat-button color="primary"
           (click)="addDate(floor.FloorId)">
           Add
         </button>
       </div>
-
+      <mat-menu #menu="matMenu">
+        <div (click)="$event.stopPropagation()">
+          <mat-calendar #calendar [dateClass]="dateClass" [dateFilter]="filterDates"
+            (selectedChange)="onDateClick($event, calendar)">
+          </mat-calendar>
+        </div>
+      </mat-menu>
     </div>
+
     <section>
       <table mat-table [dataSource]="dataSourceDates">
 
@@ -166,7 +165,7 @@
         <ng-container matColumnDef="star" stickyEnd>
           <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
           <td class="items-center justify-center" mat-cell *matCellDef="let row;">
-            <button [disabled]="!allowed" id="delete-{{row.FloorId}}" matIconButton color="warn"
+            <button [disabled]="!allowed" id="delete-{{row.FloorId}}" mat-icon-button color="warn"
               class="small-icon-button" (click)="deleteDate(row)">
               <mat-icon>delete</mat-icon>
             </button>
@@ -178,27 +177,25 @@
           *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
 
       </table>
-      <div *ngIf="isLoading && !bll.dateList?.length" class="w-full p-3">
+      <div *ngIf="isLoading && !bll.dates?.length" class="w-full p-3">
         <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
       </div>
 
-      <no-data-found *ngIf="!isLoading && bll.dateList?.length == 0"></no-data-found>
+      <no-data-found *ngIf="!isLoading && bll.dates?.length == 0"></no-data-found>
     </section>
   </div>
-</ion-content>
+</mat-dialog-content>
 
-<ion-footer>
-  <div class="flex justify-end p-2 gap-x-2">
-    <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
-      (click)="rebatteryFloor(floor.FloorId, floor.BuildingId)">
-      Rebattery Floor
-    </button>
-    <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
-      (click)="resetSensorStatusCount(floor.FloorId)">
-      Reset Sensor Status Counts
-    </button>
-    <button [disabled]="isLoading" matButton="outlined" color="basic" mat-dialog-close>
-      Cancel
-    </button>
-  </div>
-</ion-footer>
+<mat-dialog-actions align="end" *ngIf="!isLoading">
+  <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+    (click)="rebatteryFloor(floor.FloorId, floor.BuildingId)">
+    Rebattery Floor
+  </button>
+  <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+    (click)="resetSensorStatusCount(floor.FloorId)">
+    Reset Sensor Status Counts
+  </button>
+  <button [disabled]="isLoading" mat-stroked-button color="basic" mat-dialog-close>
+    Cancel
+  </button>
+</mat-dialog-actions>

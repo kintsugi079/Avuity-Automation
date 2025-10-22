@@ -106,10 +106,10 @@ export class SelectAreasModalComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }
@@ -155,6 +155,9 @@ export class SelectAreasModalComponent extends Base implements OnInit {
       return;
     }
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       const component = document.getElementsByTagName('mat-tooltip-component')[0];
       const child = component?.children[0];
       if (child) {

@@ -1,6 +1,7 @@
 <ion-header>
   <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
-    <label *ngIf="sensorId" class="text-gray-700 font-semibold pt-1">MotionZone  {{ (motionZoneId ? 'Update' : 'Save') }}</label>
+    <label *ngIf="sensorId" class="text-gray-700 font-semibold pt-1">MotionZone {{ (motionZoneId ? 'Update' : 'Save')
+      }}</label>
 
     <button (click)="closeModal()">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
@@ -17,9 +18,11 @@
     <tr>
       <td style="vertical-align: top;"><label>Motion Zone Name</label></td>
       <td>
-        <input type="text" [(ngModel)]="motionZoneName" class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm"/>
+        <input type="text" [(ngModel)]="motionZoneName"
+          class="block w-full rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm" />
         <span *ngIf="associatedAreas">
-          <em style="font-size: 12px;"><sup>*</sup>Motion Zone assignment not recommended because Sensor to Area assignment exists ({{associatedAreas}})</em>
+          <em style="font-size: 12px;"><sup>*</sup>Motion Zone assignment not recommended because Sensor to Area
+            assignment exists ({{associatedAreas}})</em>
         </span>
       </td>
     </tr>
@@ -27,36 +30,34 @@
     <tr>
       <td><label>Select Area</label></td>
       <td>
-        <ion-select [(ngModel)]="areaId"
-                  [interfaceOptions]="{size: 'cover'}" color="primary"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
-                  <ion-select-option value="">--None--</ion-select-option>
-                  <ion-select-option *ngFor="let area of areas"
-                    value="{{area.id}}">
-                    {{area.name}}</ion-select-option>
-                </ion-select>
+        <ion-select [(ngModel)]="areaId" [interfaceOptions]="{size: 'cover'}" color="primary"
+          class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+          label-placement="floating">
+          <ion-select-option value="">--None--</ion-select-option>
+          <ion-select-option *ngFor="let area of areas" value="{{area.id}}">
+            {{area.name}}
+          </ion-select-option>
+        </ion-select>
       </td>
     </tr>
 
   </table>
 
-</ion-content>  
+</ion-content>
 
 <ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
   <ion-row>
     <ion-col no-padding>
       <button ion-button *ngIf="motionZoneId" class="text-white bg-red-500 w-full py-3 rounded-md disabled:contrast-50"
-        [disabled]="(isLoading | async)"
-        (click)="removeMotionZone()">
+        [disabled]="(isLoading | async)" (click)="removeMotionZone()">
         Delete
       </button>
     </ion-col>
     <ion-col no-padding>
       <button ion-button *ngIf="sensorId" class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50"
-        [disabled]="(isLoading | async)"
-        (click)="saveMotionZone()">
+        [disabled]="(isLoading | async)" (click)="saveMotionZone()">
         {{ (motionZoneId ? 'Update' : 'Save') }}
       </button>
-    </ion-col>  
+    </ion-col>
   </ion-row>
 </ion-footer>

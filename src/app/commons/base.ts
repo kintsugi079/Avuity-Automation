@@ -15,7 +15,7 @@ export abstract class Base extends Destroyer {
 
     looseFocus(): void {
         const activeElement = document.activeElement as HTMLElement;
-        activeElement.blur(); // loose focus from button
+        activeElement.blur(); // loose focus from element
     }
 
 }

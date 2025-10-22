@@ -89,7 +89,8 @@ export class SystemService extends Destroyer {
   // Index sensitive
   private readonly otherKeys: string[] = [
     'LOGIN_SESSION_TIMEOUT',
-    'EMERGENCY_PERSONNEL'
+    'EMERGENCY_PERSONNEL',
+    'WORK_STATION_NAMES'
   ];
 
   private readonly performanceParams: PerformanceParams = {
@@ -127,6 +128,11 @@ export class SystemService extends Destroyer {
     return value == 1;
   }
 
+  get workstations(): string[] | null {
+    const names: string = this.findValue(this.otherKeys[2]);
+    return names ? names.split(',').map(x => x.trim().toLowerCase()) : null;
+  }
+
   private paramsSubject = new BehaviorSubject<boolean>(false);
   public params$ = this.paramsSubject.asObservable();
 
@@ -154,7 +160,7 @@ export class SystemService extends Destroyer {
     }));
   }
 
-  private findValue(key: string): any {
+  private findValue(key: string): any | undefined {
     return this.params && this.params.find(x => x.name == key)?.value;
   }
 

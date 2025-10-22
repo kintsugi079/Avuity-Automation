@@ -4,8 +4,6 @@ import { PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { AlertController, NavController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
-import { ApiService } from '../../../services/api/api.service';
-import { ToastService } from '../../../services/toast/toast.service';
 import { ExportColumn, exportAs } from '../../../utils/export';
 import { isNullOrEmpty } from '../../../utils/utils';
 import { BaseReport } from '../base.report';
@@ -13,9 +11,9 @@ import { UserBookingsBll } from './user-bookings.bll';
 import {
   Booking,
   BookingVM,
+  BookingsResponse,
   FilterParams,
-  QueryParams,
-  BookingsResponse
+  QueryParams
 } from './user-bookings.model';
 
 @Component({
@@ -115,9 +113,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
   }
 
   constructor(
-    private api: ApiService,
     public bll: UserBookingsBll,
-    private toast: ToastService,
     private nav: NavController,
     private alert: AlertController
   ) {
@@ -237,6 +233,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
               pastBooking: this.isPastBooking(item),
               checkInStatus: this.checkInStatus(item),
               isCheckedIn: item.status == 0 ? false : true,
+              isCancelled: item.status == 2 ? true : false,
               checkin: item.checkin,
               cancelled: item.cancelled,
               isGuest: item.isGuest === 1 || item.isGuest === true
@@ -255,13 +252,14 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     this.floorFilter.reset('', opts);
     this.areaFilter.reset('', opts);
     this.filters = {};
+    this.showGuestBookingsOnly = false;
     this.loadUserBookings(true);
   }
 
   onDateChange(): void {
-    if(this.moment(this.endDate).isBefore(this.moment(this.startDate))){
+    if (this.moment(this.endDate).isBefore(this.moment(this.startDate))) {
       this.bll.timeError = true;
-    }else{
+    } else {
       this.bll.timeError = false;
       this.loadUserBookings(true);
     }
@@ -357,7 +355,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     formData.append('UID', UID);
     const url: string = 'booking/check-in';
     this.busy = true;
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: (res: any) => {
@@ -365,17 +363,17 @@ export class UserBookingsPage extends BaseReport implements OnInit {
             return;
           }
           if (res.statusCode == 200) {
-            this.toast.presentToast('You have checked-in successfully', 1000, 'success');
+            this.bll.toast.presentToast('You have checked-in successfully', 1000, 'success');
             this.loadUserBookings();
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 1000);
+              this.bll.toast.presentToast('Errors.issue-connecting-to-server', 1000);
               break;
           }
         }
@@ -388,7 +386,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     formData.append('Id', generalAdmissionID);
     const url: string = 'booking/general-admission-check-in';
     this.busy = true;
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: (res: any) => {
@@ -396,17 +394,17 @@ export class UserBookingsPage extends BaseReport implements OnInit {
             return;
           }
           if (res.statusCode == 200) {
-            this.toast.presentToast('You have checked-in successfully', 1000, 'success');
+            this.bll.toast.presentToast('You have checked-in successfully', 1000, 'success');
             this.loadUserBookings();
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 1000);
+              this.bll.toast.presentToast('Errors.issue-connecting-to-server', 1000);
               break;
           }
         }
@@ -419,7 +417,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     formData.append('UID', UID);
     const url: string = 'booking/delete-event';
     this.busy = true;
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: (res: any) => {
@@ -427,17 +425,17 @@ export class UserBookingsPage extends BaseReport implements OnInit {
             return;
           }
           if (res.statusCode == 200) {
-            this.toast.presentToast('Booking has been deleted successfully', 1000, 'success');
+            this.bll.toast.presentToast('Booking has been deleted successfully', 1000, 'success');
             this.loadUserBookings();
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.bll.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }
@@ -449,7 +447,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     formData.append('Id', generalAdmissionID);
     const url: string = 'booking/delete-general-admission';
     this.busy = true;
-    this.addSubscription(this.api.post(url, formData)
+    this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1), finalize(() => this.busy = false))
       .subscribe({
         next: (res: any) => {
@@ -457,17 +455,17 @@ export class UserBookingsPage extends BaseReport implements OnInit {
             return;
           }
           if (res.statusCode == 200) {
-            this.toast.presentToast('Booking has been deleted successfully', 1000, 'success');
+            this.bll.toast.presentToast('Booking has been deleted successfully', 1000, 'success');
           }
           this.loadUserBookings();
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.bll.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.bll.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }

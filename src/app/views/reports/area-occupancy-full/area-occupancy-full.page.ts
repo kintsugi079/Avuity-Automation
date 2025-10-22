@@ -1,12 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import * as XLSX from 'xlsx';
 import { ChartService } from '../../../services/chart/chart.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { BaseReport } from '../base.report';
 import { AreaOccupancyFullBll } from './area-occupancy-full.bll';
@@ -28,7 +26,7 @@ export class AreaOccupancyFullPage extends BaseReport implements OnInit {
 
   showAreaOccupancyChart: boolean;
 
-  interval:string = '60m';
+  interval: string = '60m';
 
   readonly displayedColumns: string[] = [
     'StartTs',
@@ -65,8 +63,7 @@ export class AreaOccupancyFullPage extends BaseReport implements OnInit {
 
   constructor(
     protected chart: ChartService,
-    public bll: AreaOccupancyFullBll,
-    private storage: StorageService
+    public bll: AreaOccupancyFullBll
   ) {
     super(bll, chart);
   }
@@ -75,7 +72,7 @@ export class AreaOccupancyFullPage extends BaseReport implements OnInit {
     this.subscribeData();
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.addSubscription(this.bll.isResponseLoading$.subscribe(x => this.isResponseLoading = x));
-    this.storage.getReportsWeekdays().then(((weekdays: string[]) => {
+    this.bll.storage.getReportsWeekdays().then(((weekdays: string[]) => {
       if (weekdays) {
         this.bll.weekdays = weekdays;
       }
@@ -134,7 +131,7 @@ export class AreaOccupancyFullPage extends BaseReport implements OnInit {
       return;
     }
     this.downloading = true;
-    let occLabel = (this.interval=='1d'?'Peak Occupancy':'Occupancy');
+    let occLabel = (this.interval == '1d' ? 'Peak Occupancy' : 'Occupancy');
     const dataToExport = this.dataSource._orderData(this.dataSource.data)
       .map(obj => ({
         'Start Ts': obj.StartTs,
@@ -147,7 +144,7 @@ export class AreaOccupancyFullPage extends BaseReport implements OnInit {
         'Area Category': obj.AreaCategory,
         'In Count': obj.InCount,
         'Out Count': obj.OutCount,
-         [occLabel]: obj.Occupancy,
+        [occLabel]: obj.Occupancy,
         'Capacity': obj.Capacity,
       }));
     const workSheet = XLSX.utils.json_to_sheet(dataToExport, { header: [] });
@@ -168,9 +165,9 @@ export class AreaOccupancyFullPage extends BaseReport implements OnInit {
       }
       try {
         const pdf = new jsPDF('l', 'cm');
-        const pageWidth = pdf.internal.pageSize.width ;
+        const pageWidth = pdf.internal.pageSize.width;
         const el = document.getElementById('dataToExport');
-        const dataUrl1 = await htmlToImage.toPng(el, { quality: 1, height: el.offsetWidth  , width: el.offsetWidth});
+        const dataUrl1 = await htmlToImage.toPng(el, { quality: 1, height: el.offsetWidth, width: el.offsetWidth });
         pdf.text('Area Occupancy Full View', (pageWidth / 2) - 2.5, 1, null, { fontSize: 16, bold: true });
         pdf.addImage(dataUrl1, 'PNG', 0, 1, pageWidth, pageWidth - 2);
         pdf.save('AreaOccupancyFull.pdf');

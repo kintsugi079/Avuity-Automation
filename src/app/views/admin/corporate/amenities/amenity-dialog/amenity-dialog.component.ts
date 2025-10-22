@@ -159,10 +159,10 @@ export class AmenityDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.showSnackbar({ message: error.error?.message, panelClass: 'error' });
+              this.toast.showSnackbar({ message: error.error?.message });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -191,10 +191,10 @@ export class AmenityDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.status) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+              this.toast.presentToast('There was an issue connecting to server. Please try again.');
               break;
           }
         }

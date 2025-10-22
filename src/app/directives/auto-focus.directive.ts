@@ -23,7 +23,7 @@ export class AutoFocusDirective implements AfterContentInit {
         if (this.autoFocus && host && host !== document.activeElement) {
             const delay = this.delay || 0;
             const to = setTimeout(() => {
-                host.focus();
+                host && host.focus();
                 clearTimeout(to);
             }, delay);
         }

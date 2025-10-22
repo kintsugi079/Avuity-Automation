@@ -49,7 +49,8 @@
         class="border-2 rounded-md w-full h-8 shadow-sm border-gray-400 bg-white" interface="popover"
         placeholder='Select Frequency' label-placement="floating">
         <ion-select-option *ngFor="let frequency of frequency" value="{{frequency.name }}">
-          {{frequency.name}}</ion-select-option>
+          {{frequency.name}}
+        </ion-select-option>
       </ion-select>
     </div>
     <div *ngIf="selectedFrequency === 'Weekly'" class="w-1/2">
@@ -78,13 +79,14 @@
       </mat-form-field>
     </form>
   </div>
-  <ion-button
-    *ngIf="actionType === 'Create' else updateReportButton"
-    [disabled]="(selectedLocation == null || emails == undefined)" (click)="CreateReport()" class="h-8 w-28 m-6 scheduled-report-button">
+  <ion-button *ngIf="actionType === 'Create' else updateReportButton"
+    [disabled]="(selectedLocation == null || emails == undefined)" (click)="CreateReport()"
+    class="h-8 w-28 m-6 scheduled-report-button">
     <span class="text-white text-center font-medium text-lg">{{actionType}}</span>
   </ion-button>
   <ng-template #updateReportButton>
-    <ion-button [disabled]="(selectedLocation == null || emails == undefined)" (click)="UpdateReport()" class="h-8 w-28 m-6 scheduled-report-button">
+    <ion-button [disabled]="(selectedLocation == null || emails == undefined)" (click)="UpdateReport()"
+      class="h-8 w-28 m-6 scheduled-report-button">
       <span class="text-white text-center font-medium text-lg">{{actionType}}</span>
     </ion-button>
   </ng-template>

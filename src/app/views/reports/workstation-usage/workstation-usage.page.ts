@@ -178,6 +178,9 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const plan = this.getPlanName(i);
         const id = this.containerId(i);
@@ -191,7 +194,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         });
         download(url, title);
         const message = `Floor plan for ${plan} is downloaded succesfully`;
-        this.bll.toast.showSnackbar({ message, duration: 4000, panelClass: 'success' });
+        this.bll.toast.showSnackbar({ message, panelClass: 'success' });
       } catch (err: any) {
         console.error(err.message);
       } finally {
@@ -222,7 +225,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
       // Get the current building from params
       const building = this.bll.params?.building;
       if (!building) {
-        this.bll.toast.showSnackbar({ message: 'No building selected', panelClass: 'error' });
+        this.bll.toast.showSnackbar({ message: 'No building selected' });
         this.isExportingXlsx = false;
         return;
       }
@@ -240,7 +243,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         },
         error: (error: any) => {
           console.error('Error loading data for export:', error);
-          this.bll.toast.showSnackbar({ message: 'Error loading data for export', panelClass: 'error' });
+          this.bll.toast.showSnackbar({ message: 'Error loading data for export' });
           subscription.unsubscribe();
           this.isExportingXlsx = false;
         }
@@ -252,7 +255,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
       
     } catch (err: any) {
       console.error(err.message);
-      this.bll.toast.showSnackbar({ message: 'Error starting export', panelClass: 'error' });
+      this.bll.toast.showSnackbar({ message: 'Error starting export' });
       this.isExportingXlsx = false;
     }
   }
@@ -331,7 +334,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
       
     } catch (err: any) {
       console.error('Error processing export data:', err.message);
-      this.bll.toast.showSnackbar({ message: 'Error processing export data', panelClass: 'error' });
+      this.bll.toast.showSnackbar({ message: 'Error processing export data' });
       this.isExportingXlsx = false;
     }
   }
@@ -441,6 +444,9 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const tableName = `${table}Table`;
         const fileName = `Workstation-Usage-by-${table.titlecase()}`;

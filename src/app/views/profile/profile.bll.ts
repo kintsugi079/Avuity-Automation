@@ -49,10 +49,10 @@ export class ProfileBll extends BaseBll {
       }, (error) => {
         switch (error.error?.statusCode) {
           case HttpStatusCode.BadRequest:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             break;
           default:
-            this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+            this.toast.presentToast('There was an issue connecting to server. Please try again.');
             break;
         }
       }), 'loadProfileSub');
@@ -108,10 +108,10 @@ export class ProfileBll extends BaseBll {
       }, (error) => {
         switch (error.error?.statusCode) {
           case HttpStatusCode.BadRequest:
-            this.toast.presentToast(error.error?.message, 2000);
+            this.toast.presentToast(error.error?.message);
             break;
           default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+            this.toast.presentToast('Errors.issue-connecting-to-server');
             break;
         }
       }), 'userUpdateSub');
@@ -135,10 +135,10 @@ export class ProfileBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'resetPassSub');
@@ -163,10 +163,10 @@ export class ProfileBll extends BaseBll {
         }, (error) => {
           switch (error.error?.statusCode) {
             case HttpStatusCode.BadRequest:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               break;
           }
         }), 'resetAccessTokenSub');

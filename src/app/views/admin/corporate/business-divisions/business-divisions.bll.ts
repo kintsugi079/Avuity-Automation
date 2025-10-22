@@ -38,10 +38,10 @@ export class BusinessDivisionsBll extends BaseBll {
                 error: (error: any) => {
                     switch (error.error?.statusCode) {
                         case 400:
-                            this.toast.presentToast(error.error?.message, 2000);
+                            this.toast.presentToast(error.error?.message);
                             break;
                         default:
-                            this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+                            this.toast.presentToast('There was an issue connecting to server. Please try again.');
                             break;
                     }
                 }
@@ -68,7 +68,7 @@ export class BusinessDivisionsBll extends BaseBll {
                     this.loadBusinessDivisions();
                 },
                 error: (_error: any) => {
-                    this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+                    this.toast.presentToast('There was an issue connecting to server. Please try again.');
                 }
             }), 'updateDivisionSub');
     }
@@ -92,10 +92,10 @@ export class BusinessDivisionsBll extends BaseBll {
                         this.loadingSubject.next(false);
                         switch (error.error?.statusCode) {
                             case 400:
-                                this.toast.presentToast(error.error?.message, 2000);
+                                this.toast.presentToast(error.error?.message);
                                 break;
                             default:
-                                this.toast.presentToast('There was an issue connecting to server. Please try again.', 4000);
+                                this.toast.presentToast('There was an issue connecting to server. Please try again.');
                                 break;
                         }
                     }

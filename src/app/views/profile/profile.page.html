@@ -3,14 +3,14 @@
     <div *ngIf="isLoading" class="p-4">
       <div class="flex justify-start gap-x-2">
         <ion-spinner name="crescent" type="indeterminate" color="light"></ion-spinner>
-        <span class="text-sm text-white">{{'General.fetching-data'|translate}}</span>
+        <span class="text-sm text-white">{{'General.fetching-data' | translate}}</span>
       </div>
     </div>
     <div class="h-18 flex items-center p-4">
       <div class="flex items-center justify-between text-white">
         <div class="flex flex-col items-center">
           <span class="text-lg">
-            <strong>{{'General.profile'|translate}}</strong>
+            <strong>{{'General.profile' | translate}}</strong>
           </span>
         </div>
       </div>
@@ -24,11 +24,11 @@
         <div class="absolute top-4 right-4">
           <label *ngIf="userData"
             class="block text-sm font-medium text-primary bg-primary-background-light border rounded-lg p-1">
-            {{'Profile.form.user'|translate}}:{{userType}}
+            {{'Profile.form.user' | translate}}:{{userType}}
           </label>
         </div>
         <form [formGroup]="userForm">
-          <label class="block text-base font-normal text-gray-900">{{'Profile.form.photo'|translate}}</label>
+          <label class="block text-base font-normal text-gray-900">{{'Profile.form.photo' | translate}}</label>
           <div class="flex flex-row items-center gap-x-3 py-3">
 
             <ion-avatar *ngIf="!hasPicture" class="flex justify-center items-center text-white bg-gray-300 h-10 w-10"
@@ -46,17 +46,17 @@
             <ng-container *ngIf="isInternal">
               <button (click)="selectImage()"
                 class="border-gray-400 border text-gray-400 py-1 px-4 rounded-lg text-base">
-                {{'Profile.form.change'|translate}}
+                {{'Profile.form.change' | translate}}
               </button>
               <button (click)="deletePicture()"
                 class="border-gray-400 border text-gray-400 py-1 px-4 rounded-lg text-base">
-                {{'General.delete'|translate}}
+                {{'General.delete' | translate}}
               </button>
             </ng-container>
           </div>
 
           <div>
-            <label class="block text-base font-normal text-gray-900">{{'General.username'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900">{{'General.username' | translate}}</label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="text" formControlName="userName"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
@@ -64,7 +64,7 @@
           </div>
 
           <div>
-            <label class="block text-base font-normal text-gray-900 pt-3">{{'General.first-name'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">{{'General.first-name' | translate}}</label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="text" formControlName="firstName" autocomplete="off"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
@@ -79,7 +79,7 @@
 
           <div>
             <label class="block text-base font-normal text-gray-900 pt-3">
-              {{'General.last-name'|translate}}
+              {{'General.last-name' | translate}}
             </label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="text" formControlName="lastName" autocomplete="off"
@@ -94,7 +94,7 @@
           </div>
 
           <div>
-            <label class="block text-base font-normal text-gray-900 pt-3">{{'General.email'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">{{'General.email' | translate}}</label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="email" formControlName="email"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
@@ -102,20 +102,20 @@
           </div>
 
           <div>
-            <label class="block text-base font-normal text-gray-900 pt-3">{{'General.role'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">{{'General.role' | translate}}</label>
             <input type="text" formControlName="role"
               class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
           </div>
 
           <div>
-            <label class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.company'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.company' | translate}}</label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="text" formControlName="companyName"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
             </div>
           </div>
           <div>
-            <label class="block text-base font-normal text-gray-900 pt-3">{{'General.department'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">{{'General.department' | translate}}</label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="text" formControlName="department"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
@@ -123,24 +123,27 @@
           </div>
 
           <div>
-            <label
-              class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.default-location'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">
+              {{'Profile.form.default-location' | translate}}
+            </label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="text" formControlName="location"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
             </div>
           </div>
           <div>
-            <label
-              class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.default-building'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">
+              {{'Profile.form.default-building' | translate}}
+            </label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="text" formControlName="building"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
             </div>
           </div>
           <div>
-            <label
-              class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.default-floor'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">
+              {{'Profile.form.default-floor' | translate}}
+            </label>
             <div class="mt-1 focus-within:border-gray-700">
               <input type="text" formControlName="floor"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
@@ -150,8 +153,9 @@
           <form [formGroup]="accountForm">
 
             <div>
-              <label
-                class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.booking-restriction'|translate}}</label>
+              <label class="block text-base font-normal text-gray-900 pt-3">
+                {{'Profile.form.booking-restriction' | translate}}
+              </label>
               <div class="mt-1 focus-within:border-gray-700">
                 <input type="text" formControlName="bookingRestrictionName"
                   class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
@@ -159,8 +163,9 @@
             </div>
 
             <div>
-              <label
-                class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.api-access-token'|translate}}</label>
+              <label class="block text-base font-normal text-gray-900 pt-3">
+                {{'Profile.form.api-access-token' | translate}}
+              </label>
               <div class="mt-1 focus-within:border-gray-700">
                 <input type="text" formControlName="apiAccessToken"
                   class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
@@ -172,7 +177,9 @@
           </form>
 
           <div>
-            <label class="block text-base font-normal text-gray-900 pt-3">{{'Profile.form.language'|translate}}</label>
+            <label class="block text-base font-normal text-gray-900 pt-3">
+              {{'Profile.form.language' | translate}}
+            </label>
             <div class="mt-1 focus-within:border-gray-700">
               <input id="popover" type="text" formControlName="language"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
@@ -196,7 +203,7 @@
         <div class="mt-4 flex flex-row items-center gap-x-2">
           <ion-toggle [(ngModel)]="autoAccept"></ion-toggle>
           <label class="block text-sm font-semibold text-gray-700">
-            {{'Profile.form.auto-accept'|translate}}
+            {{'Profile.form.auto-accept' | translate}}
           </label>
         </div>
 
@@ -204,12 +211,12 @@
           <button class="text-primary bg-primary-background-light flex items-center text-sm px-2 py-1 font-medium"
             (click)="openContactSupport()">
             <ion-icon name="help-circle-outline" class="pr-1 text-lg"></ion-icon>
-            {{'General.contact-support'|translate}}
+            {{'General.contact-support' | translate}}
           </button>
           <button class="text-primary bg-primary-background-light flex items-center text-sm px-2 py-1 font-medium ml-2"
             (click)="logOut()">
             <ion-icon src="./../../../assets/icon/svg/log-out-outline.svg" class="pr-1 text-lg"></ion-icon>
-            {{'Profile.buttons.log-out'|translate}}
+            {{'Profile.buttons.log-out' | translate}}
           </button>
         </div>
       </div>
@@ -221,21 +228,21 @@
   </ion-content>
 
   <ion-footer class="p-3 bg-[#e7e7e7]">
-    <div class="grid grid-cols-3 gap-2">
+    <div *ngIf="!isLoading" class="grid grid-cols-3 gap-2" [class.grid-cols-2]="!isInternal">
       <button type="button"
         class="inline-flex items-center justify-center border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary"
         (click)="refreshProfile()">
-        {{'General.refresh'|translate}}
+        {{'General.refresh' | translate}}
       </button>
       <button *ngIf="isInternal" type="button"
         class="inline-flex items-center justify-center  border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary"
         (click)="resetPassword()">
-        {{'Profile.buttons.reset-password'|translate}}
+        {{'Profile.buttons.reset-password' | translate}}
       </button>
       <button type="button" [disabled]="userForm.pristine || userForm.invalid"
         class="inline-flex items-center justify-center border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary disabled:contrast-50 disabled:cursor-not-allowed"
         (click)="updateProfileDetails()">
-        {{'Profile.buttons.update-changes'|translate}}
+        {{'Profile.buttons.update-changes' | translate}}
       </button>
     </div>
   </ion-footer>
@@ -430,8 +437,8 @@
                     </div>
 
                     <div class="col-span-6 sm:col-span-3" *ngIf="canCreateAccessToken">
-                      <button type="button"
-                        class="mt-1 flex py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none"
+                      <button [disabled]="isLoading" type="button"
+                        class="mt-1 flex py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
                         (click)="viewAccessTokens()">Access Token</button>
                       <a [href]="apiDocUrl" target="_blank" class="text-sm font-medium"
                         style="text-decoration: underline;color: #134D97;">API Doc</a>
@@ -439,7 +446,7 @@
 
                     <div class="col-span-6 sm:col-span-3" *ngIf="autoAccept != null">
                       <label class="block text-sm font-medium text-gray-700">Auto Accept Follow Request</label>
-                      <ion-select (ionChange)="onAutoAcceptChange($event)" [value]="autoAccept" interface="popover"
+                      <ion-select mode="md" (ionChange)="onAutoAcceptChange($event)" [value]="autoAccept" interface="popover" label-placement="floating"
                         class="disabled:contrast-75 bg-primary-background text-gray-700">
                         <ion-select-option [value]="1">Yes</ion-select-option>
                         <ion-select-option [value]="0">No</ion-select-option>
@@ -449,8 +456,8 @@
                   </div>
                 </div>
                 <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
-                  <button *ngIf="isInternal" type="button"
-                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none"
+                  <button *ngIf="isInternal" type="button" [disabled]="isLoading"
+                    class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
                     (click)="resetPassword()">Reset Password</button>
                   <button type="submit" [disabled]="accountForm.pristine || accountForm.invalid"
                     class="inline-flex justify-center py-2 px-4 ml-3 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"

@@ -77,48 +77,8 @@ export interface Amenity {
   checked?: boolean;
 }
 
-export interface AreaType {
-  AreaTypeId: number;
-  AreaTypeName: string;
-  checked?: boolean;
-}
-
-export interface Floor {
-  buildingId: number,
-  floorId: number,
-  floorName: string
-}
-
-export interface Building {
-  buildingId: number,
-  buildingName: string
-  locationId: number
-}
-
-export interface location {
-  locationId: number,
-  locationName: string
-}
-export interface neighborhood {
-  Id: number,
-  neighborhoodName: string;
-  checked?: boolean;
-}
-
-export interface assets {
-  floors: Floor[],
-  buildings: Building[],
-  neighborhoods: neighborhood[],
-  locations: location[],
-  advanceBookingDays: number,
-  bookingLength: number;
-  capacity: number;
-}
-
-
 export interface WayfinderConfig {
   MapId: string;
-  floorId: string;
   logoImage: string;
   logoImageType: string;
   bgColor: string;

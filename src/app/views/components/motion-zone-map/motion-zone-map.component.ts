@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { ModalController } from '@ionic/angular';
+import { Overlay } from 'ol';
 import { FullScreen, defaults as controlDefaults } from 'ol/control';
 import { getCenter } from 'ol/extent';
 import Feature from 'ol/Feature';
@@ -10,7 +11,6 @@ import { DragRotateAndZoom as RotateAndZoom, Snap, defaults } from 'ol/interacti
 import ImageLayer from 'ol/layer/Image';
 import Vector from 'ol/layer/Vector';
 import Map from 'ol/Map';
-import 'ol/ol.css';
 import Projection from 'ol/proj/Projection';
 import { Vector as VectorSource } from 'ol/source';
 import Static from 'ol/source/ImageStatic';
@@ -18,8 +18,7 @@ import { Icon, Stroke, Style } from 'ol/style';
 import View from 'ol/View';
 import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
-import { Overlay } from 'ol';
-import { CustomControl, DEFAULT_COLOR_FEATURE, DRAW_CONTROL, OVERLAY, createFeatureLabelStyle, enableEditMode, makeVectorLayerSource, showOverlay } from '../../../utils/map';
+import { CustomControl, DEFAULT_COLOR_FEATURE, DRAW_CONTROL, OVERLAY, createFeatureLabelStyle, enableEditMode, makeVectorLayerSource } from '../../../utils/map';
 import { MotionZoneEditComponent } from '../../monitoring/motion-zone-report/motion-zone-edit/motion-zone-edit.component';
 
 @Component({
@@ -56,6 +55,7 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
   getMarkers(): Feature[] {
     return this.markers;
   }
+
   constructor(
     private api: ApiService,
     private toast: ToastService,
@@ -77,15 +77,15 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
 
   async ngAfterViewInit() {
     this.initMap();
-    
+
     // Register this component with the sensor object
     if (this.areas) {
       const area = this.areas.find(a => a.id === this.areaId);
       if (area) {
-          const sensor = area.sensors.find(s => s.SensorId === this.sensorId);
-          if(sensor){ 
-            sensor.motionZoneMapComponent = this;
-          }
+        const sensor = area.sensors.find(s => s.SensorId === this.sensorId);
+        if (sensor) {
+          sensor.motionZoneMapComponent = this;
+        }
       }
     }
   }
@@ -153,7 +153,13 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
 
       this.addMarkerClickListener();
 
-      setTimeout((function () { this.map.resizeMap() }).bind(this), 1000);
+      const to = setTimeout(() => {
+        clearTimeout(to);
+        if (!this.map) {
+          return;
+        }
+        this.map.resizeMap();
+      }, 1000);
     }
   }
 
@@ -176,7 +182,7 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
     let availableZones: any = {};
     availableZones = await getAvailableZones(this.api, this.sensorId, this.motionZone?.MotionZoneId);
     this.areas = availableZones.availableZones;
-    
+
     let motionZoneAreaId = '';
     if (this.areas) {
       this.areas.forEach(area => {
@@ -454,13 +460,13 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
     }
 
     const vectorSource = this.map.getLayers().item(1).getSource(); // Assumes the vector layer is the second layer
-    
-    if(!isVisible){
+
+    if (!isVisible) {
       let markerToRemove = [];
       // Remove  markers from the vector source
       this.markers.forEach(marker => {
         const markerData = marker.get('data');
-        if(ts && markerData.ts == ts){
+        if (ts && markerData.ts == ts) {
           markerToRemove.push(marker)
         }
       });
@@ -478,10 +484,10 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
     // Create and set marker
     const marker = new Feature({
       geometry: new Point(mapCoordinates),
-      data: { x: coordinate.x, y: coordinate.y, ts: ts}
+      data: { x: coordinate.x, y: coordinate.y, ts: ts }
     });
 
-  
+
     marker.setStyle(new Style({
       image: new Icon({
         src: '../assets/icons/png/star.svg',
@@ -672,11 +678,10 @@ function MotionZoneMap({ el,
     map.resizeMap = function () {
       map.getView().fit(extent, { constrainResolution: false, padding: [10, 10, 10, 10] });
     }
+
     if (resized) {
       setTimeout(map.resizeMap, 100);
-      //$(window).resize(map.resizeMap);
     }
-
 
     enableEditMode(map, editOptions, sensorId, areaId);
 
@@ -727,7 +732,7 @@ function getAvailableZones(service, sensorId, motionZoneId) {
             MotionZoneId: area.MotionZoneId
           }));
 
-          resolve({availableZones, associatedAreas: response?.associatedAreas});
+          resolve({ availableZones, associatedAreas: response?.associatedAreas });
         },
         error: (error) => {
           switch (error.error?.statusCode) {

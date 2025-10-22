@@ -1,37 +1,57 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
+import { ModalController } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
-import moment from 'moment-timezone';
-import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
+import { BehaviorSubject, catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
-import { AreaDetails } from './reserve-booking.model';
+import { Organizer } from '../../../commons/organizer';
+import { SystemService } from '../../../services/system/system.service';
 import { RecentBooking, recentBookings$ } from './reserve-booking.shared';
 
 @Injectable()
 export class ReserveBookingBll extends BaseBll {
 
-  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  private isCalendarLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  private areaDetails: BehaviorSubject<AreaDetails> = new BehaviorSubject<AreaDetails>(null);
-  private editAreaDetails: BehaviorSubject<AreaDetails> = new BehaviorSubject<AreaDetails>(null);
-  private bookings: BehaviorSubject<any> = new BehaviorSubject<any>(null);
-  private areaBookedSlots: BehaviorSubject<{}> = new BehaviorSubject<{}>(null);
+  private loadingSubject = new BehaviorSubject<boolean>(true);
+  isLoading$ = this.loadingSubject.asObservable();
+
+  private calendarLoadingSubject = new Subject<boolean>();
+  isCalendarLoading$ = this.calendarLoadingSubject.asObservable();
+
+  private bookingsSubject = new BehaviorSubject<any>(null);
+  bookings$ = this.bookingsSubject.asObservable();
+
+  private areaBookedSlotsSubject = new BehaviorSubject<{}>(null);
+  areaBookedSlots$ = this.areaBookedSlotsSubject.asObservable();
+
+  private datesSubject: BehaviorSubject<[]> = new BehaviorSubject<[]>([]);
+  dates$ = this.datesSubject.asObservable();
+
+  private selectedDatesSubject: BehaviorSubject<any> = new BehaviorSubject<any>([]);
+  selectedDates$ = this.selectedDatesSubject.asObservable();
+
   private daysConfigSubject: BehaviorSubject<any> = new BehaviorSubject<any>(null);
 
   bookingLimitDate = null;
+
   bookingLimitDateCount = null;
+
   advanceBookingDate = null;
+
   advanceBookingDateCount = null;
+
   calOptions: any = {};
+
   selectedMonth = new Date().getMonth() + 1;
   startTime = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format('HH:mm');
   endTime = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('HH:mm');
   disableWeeks = [0, 1, 2, 3, 4, 5, 6];
-  Moment = extendMoment((moment as any).default || moment);
+  Moment = extendMoment(this._moment as any);
   weeklyLimit: number = null;
   preSelectedDate: any;
-  monthPickerFormat = [
+
+  private monthPickerFormat = [
     'Date-picker.months.jan',
     'Date-picker.months.feb',
     'Date-picker.months.mar',
@@ -44,238 +64,265 @@ export class ReserveBookingBll extends BaseBll {
     'Date-picker.months.oct',
     'Date-picker.months.nov',
     'Date-picker.months.dec'
-  ]
-  private dates: BehaviorSubject<[]> = new BehaviorSubject<[]>([]);
-  public selectedDates: BehaviorSubject<any> = new BehaviorSubject<any>([]);
-  allBookings: any[];
-  bookingRestrictions: any;
+  ];
+
+  private allBookings: any[];
+  private bookingRestrictions: any;
   floorId: number;
   calDates: string[] = [];
   calendarError: boolean = false;
-  areaTypeName;
-  wkstnTypes = [];
-  editAreaId: string = '';
+  areaTypeName: string;
 
+  readonly wkstnTypes: string[];
+
+  private editArea: boolean;
+
+  organizer: Organizer;
+
+  guest?: Organizer;
+
+  private get organizerId(): string | null {
+    return this.guest?.email || this.organizer?.UserId;
+  }
 
   constructor(
     injector: Injector,
+    system: SystemService,
     private translate: TranslateService
   ) {
     super(injector);
+    this.wkstnTypes = system.workstations;
     this.storage.getLanguage().then((lang) => {
       if (lang) {
-        this._moment.locale(lang.TranslationFile)
+        this._moment.locale(lang.TranslationFile);
       }
-    })
+    });
   }
 
-  async getMyBookings(start, end, timezone, organizer) {
-    return new Promise(async (resolve, reject) => {
-
-      let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}`;
-      if (organizer)
-        url += `&organizer=${organizer.UserId}`
-      this.api.get(url).pipe(take(1)).subscribe((res: any) => {
-        //this.bookings.next(res.data);
-        this.allBookings = res.data;
-        resolve(true)
-      })
-    })
+  async getMyBookings(start, end): Promise<boolean> {
+    return new Promise((resolve, _reject) => {
+      let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
+      if (this.organizerId) {
+        url += `&organizer=${this.organizerId}`;
+      }
+      this.addSubscription(
+        this.api
+          .get(url)
+          .pipe(
+            take(1),
+            catchError((error: any) => {
+              this.loadingSubject.next(false);
+              return throwError(() => error);
+            })
+          )
+          .subscribe((res: any) => {
+            if (this.isDestroyed) {
+              return;
+            }
+            this.allBookings = res.data;
+            resolve(true);
+          }), 'myBookingsSub');
+    });
   }
 
-  async getCalendar(date, areaId, areaTypeId, organizer: any) {
+  async getCalendar(date, areaId, areaTypeId) {
     return new Promise(async (resolve, reject) => {
-      let start = date + ' T00:00:00';
-      let end = date + ' T23:59:59';
-      let timezone = this.zoneName;
+      const start = date + ' T00:00:00';
+      const end = date + ' T23:59:59';
+      const timezone = this.zoneName;
       let url: string = `booking/get-calendar?start=${start}&end=${end}&timeZone=${timezone}&areaId=${areaId}`;
-      if (organizer) {
-        url += `&organizer=${organizer.UserId}`;
+      if (this.organizerId) {
+        url += `&organizer=${this.organizerId}`;
       }
-      this.api.get(url).pipe(take(1)).subscribe({
-        next: (res: any) => {
-          res.calendar.forEach(cal => {
-            this.allBookings.push({
-              startDateTime: cal.start.dateTime.replace('T', ' '),
-              endDateTime: cal.end.dateTime.replace('T', ' '),
-              timeZone: cal.start.timezone,
-              UID: cal.id,
-              areId: areaId,
-              areaTypeId: areaTypeId
-            });
-          });
-          this.calDates.push(date);
-          this.bookings.next(this.allBookings);
-          resolve(true);
-        },
-        error: (err) => {
-          switch (err.error?.statusCode) {
-            case 400:
-              this.toast.presentToast(err.error?.message, 5000);
-              this.isLoading.next(false);
-              break;
-            default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
-              this.isLoading.next(false);
-              break;
-          }
-          this.calendarError = true;
-          reject(err);
-        }
-      });
+      this.addSubscription(
+        this.api
+          .get(url)
+          .pipe(
+            take(1),
+            catchError((error: any) => {
+              this.loadingSubject.next(false);
+              return throwError(() => error);
+            })
+          )
+          .subscribe({
+            next: (res: any) => {
+              if (this.isDestroyed) {
+                return;
+              }
+              if (!this.allBookings) {
+                return;
+              }
+              if (!this.calDates) {
+                return;
+              }
+              res.calendar.forEach(cal => {
+                this.allBookings.push({
+                  startDateTime: cal.start.dateTime.replace('T', ' '),
+                  endDateTime: cal.end.dateTime.replace('T', ' '),
+                  timeZone: cal.start.timezone,
+                  UID: cal.id,
+                  areId: areaId,
+                  areaTypeId: areaTypeId
+                });
+              });
+              this.calDates.push(date);
+              this.bookingsSubject.next(this.allBookings);
+              resolve(true);
+            },
+            error: (err) => {
+              switch (err.error?.statusCode) {
+                case HttpStatusCode.BadRequest:
+                  this.toast.presentToast(err.error?.message);
+                  break;
+                default:
+                  this.toast.presentToast('Errors.issue-connecting-to-server');
+                  break;
+              }
+              this.calendarError = true;
+              reject(err);
+            }
+          }), 'getCalendarSub');
     });
   }
 
-  async getWkstnTypes() {
-    return new Promise(async (resolve, reject) => {
-      let wkstNames = await this.storage.getWkstnNames();
-      if (wkstNames) {
-        resolve(wkstNames);
-      } else {
-        let url: string = 'assets/get-workstation-types';
-        this.api.get(url).pipe(take(1)).subscribe((res: any) => {
-          this.storage.saveWkstnNames(res);
-          resolve(res)
-        });
-      }
-    });
-  }
-
-
-  public async getDatesAvailability(month: number, floorID, dates: string[], areaId, organizer, isPreSelected?, areaTimeZone?) {
+  async getDatesAvailability(month: number, floorID, dates: string[], areaId, isPreSelected?, areaTimeZone?: string) {
 
     this.floorId = floorID;
 
     await this.translateMonths()
 
-    return new Promise(async (resolve, reject) => {
-      this.isCalendarLoading.next(true);
+    this.calendarLoadingSubject.next(true);
+
+    return new Promise((resolve, reject) => {
       const formData = new FormData();
       formData.append('FloorId', floorID);
       formData.append('month', month.toString());
       formData.append('AreaId', areaId);
-      if (organizer) {
-        formData.append('organizer', organizer.UserId);
+      if (this.organizerId) {
+        formData.append('organizer', this.organizerId);
       }
+
       const url: string = 'user/booking-restriction';
-      this.api.post(url, formData).pipe(take(1)).subscribe((res: any) => {
-        this.bookingRestrictions = { ...res };
-        let currentMoment = this.moment(this.moment().tz(areaTimeZone).format('YYYY-MM-DD'));
-        this.advanceBookingDate = currentMoment.toDate();
-        if (+res.building.advanceBookingdays && +res.building.advanceBookingdays > 0) {
-          this.advanceBookingDate = this.moment(currentMoment).add(+res.building.advanceBookingdays - 1, 'days').toDate();
-          this.advanceBookingDateCount = +res.building.advanceBookingdays;
-          dates = dates.filter((d) => { return this.moment(d).isAfter(this.moment(this.advanceBookingDate)) || d === this.moment(this.advanceBookingDate).format('YYYY-MM-DD') })
-          //this.selectedDates.next(dates)
-        }
-        if (+res.building.bookingDays && +res.building.bookingDays > 0) {
-          this.bookingLimitDate = this.moment().add(+res.building.bookingDays - 1, 'days').toDate();
-          this.bookingLimitDateCount = +res.building.bookingDays;
-        }
-        //res.areaBookedDates = ['2023-03-14']
-        if (res.userWeeklyLimit) {
-          this.weeklyLimit = res.userWeeklyLimit;
-          /*if(dates.length==0){
-            let nextValidDate = this.checkIfValidDate(dates[0], res);
-            if(nextValidDate){
-              
-            } 
-          }*/
-        }
+      this.addSubscription(
+        this.api
+          .post(url, formData)
+          .pipe(take(1), finalize(() => {
+            this.calendarLoadingSubject.next(false);
+            this.loadingSubject.next(false);
+          }))
+          .subscribe((res: any) => {
+            if (this.isDestroyed) {
+              return;
+            }
+            this.bookingRestrictions = { ...res };
+            const currentMoment = this.moment(this.moment().tz(areaTimeZone).format('YYYY-MM-DD'));
+            this.advanceBookingDate = currentMoment.toDate();
 
-        if (res.weekdaysAllowed) {
-          this.disableWeeks = [0, 1, 2, 3, 4, 5, 6];
-          res.weekdaysAllowed.forEach((weekday: string) => {
-            if (weekday == 'Sun')
-              this.disableWeeks = this.disableWeeks.filter((w) => { return w != 0 })
-            else if (weekday === 'Mon')
-              this.disableWeeks = this.disableWeeks.filter((w) => { return w != 1 })
-            else if (weekday === 'Tue')
-              this.disableWeeks = this.disableWeeks.filter((w) => { return w != 2 })
-            else if (weekday === 'Wed')
-              this.disableWeeks = this.disableWeeks.filter((w) => { return w != 3 })
-            else if (weekday === 'Thu')
-              this.disableWeeks = this.disableWeeks.filter((w) => { return w != 4 })
-            else if (weekday === 'Fri')
-              this.disableWeeks = this.disableWeeks.filter((w) => { return w != 5 })
-            else if (weekday === 'Sat')
-              this.disableWeeks = this.disableWeeks.filter((w) => { return w != 6 })
+            const advanceBookingDays: number = +res.building.advanceBookingdays;
+            const bookingDays: number = +res.building.bookingDays;
 
-          })
-          dates = dates.filter((d) => { return !this.disableWeeks.includes(this.moment(d).day()) })
-          //this.selectedDates.next(dates)
-        } else {
-          this.disableWeeks = [];
-        }
-        this.dates.next(res)
-        this.generateAndManageDatesConfig(res, month, dates, organizer, isPreSelected, areaTimeZone);
-        this.isLoading.next(false);
-        this.isCalendarLoading.next(false)
-        resolve(true)
-      }, (error) => {
-        reject()
-        switch (error.error?.statusCode) {
-          case 400:
-            this.toast.presentToast(error.error?.message, 2000);
-            this.isLoading.next(false);
-            break;
-          default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
-            this.isLoading.next(false);
-            break;
-        }
-      });
-    })
+            if (advanceBookingDays > 0) {
+              this.advanceBookingDate = this.moment(currentMoment).add(advanceBookingDays - 1, 'days').toDate();
+              this.advanceBookingDateCount = advanceBookingDays;
+              dates = dates.filter((d) => { return this.moment(d).isAfter(this.moment(this.advanceBookingDate)) || d === this.moment(this.advanceBookingDate).format('YYYY-MM-DD') })
+            }
+
+            if (bookingDays > 0) {
+              this.bookingLimitDate = this.moment().add(bookingDays - 1, 'days').toDate();
+              this.bookingLimitDateCount = bookingDays;
+            }
+
+            if (res.userWeeklyLimit) {
+              this.weeklyLimit = res.userWeeklyLimit;
+            }
+
+            if (res.weekdaysAllowed) {
+              this.disableWeeks = [0, 1, 2, 3, 4, 5, 6];
+              res.weekdaysAllowed.forEach((weekday: string) => {
+                if (weekday == 'Sun')
+                  this.disableWeeks = this.disableWeeks.filter(w => w != 0);
+                else if (weekday === 'Mon')
+                  this.disableWeeks = this.disableWeeks.filter(w => w != 1);
+                else if (weekday === 'Tue')
+                  this.disableWeeks = this.disableWeeks.filter(w => w != 2);
+                else if (weekday === 'Wed')
+                  this.disableWeeks = this.disableWeeks.filter(w => w != 3);
+                else if (weekday === 'Thu')
+                  this.disableWeeks = this.disableWeeks.filter(w => w != 4);
+                else if (weekday === 'Fri')
+                  this.disableWeeks = this.disableWeeks.filter(w => w != 5);
+                else if (weekday === 'Sat')
+                  this.disableWeeks = this.disableWeeks.filter(w => w != 6);
+
+              })
+              dates = dates.filter((d: any) => !this.disableWeeks.includes(this.moment(d).day()));
+            } else {
+              this.disableWeeks = [];
+            }
+            this.datesSubject.next(res);
+            this.generateAndManageDatesConfig(res, month, dates, isPreSelected, areaTimeZone);
+            resolve(true);
+          }, (error) => {
+            reject()
+            switch (error.error?.statusCode) {
+              case HttpStatusCode.BadRequest:
+                this.toast.presentToast(error.error?.message);
+                break;
+              default:
+                this.toast.presentToast('Errors.issue-connecting-to-server');
+                break;
+            }
+          }), 'bookingRestrictionsSub');
+    });
   }
 
-  checkIfValidDate(selectedDate, organizer) {
+  checkIfValidDate(selectedDate: any): any {
     let resolve = true;
     if (!this.bookingRestrictions.weekdaysAllowed.includes(this.moment(selectedDate).format('ddd'))) {
       resolve = false;
-      let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-      return this.checkIfValidDate(newDate, organizer)
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      return this.checkIfValidDate(newDate)
     }
     if (this.bookingRestrictions.datesBlocked && this.bookingRestrictions.datesBlocked.length > 0
       && this.bookingRestrictions.datesBlocked.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
-      let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-      return this.checkIfValidDate(newDate, organizer)
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      return this.checkIfValidDate(newDate);
     }
     if (this.bookingRestrictions.floorCapacity && this.bookingRestrictions.floorDates && this.bookingRestrictions.floorDates.length > 0
       && this.bookingRestrictions.floorDates.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
-      let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-      return this.checkIfValidDate(newDate, organizer)
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      return this.checkIfValidDate(newDate);
     }
     if (this.bookingRestrictions.userWeeklyLimit && this.bookingRestrictions.userWeeklyLimit < 7) {
-      let startWeek = this.moment(selectedDate).startOf('week');
-      let endWeek = this.moment(selectedDate).endOf('week');
-      let weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+      const startWeek = this.moment(selectedDate).startOf('week');
+      const endWeek = this.moment(selectedDate).endOf('week');
+      const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
 
-      let floorBookedDates = [];
-      this.bookingRestrictions.userBookedDates.forEach(date => {
-        if (this.allBookings.find(item => item.FloorId == this.floorId && (!item.organizer || item.organizer == organizer.email)
-          && this.moment(item.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone).format('YYYY-MM-DD') == date)) {
+      const floorBookedDates = [];
+      this.bookingRestrictions.userBookedDates.forEach((date: any) => {
+        if (this.allBookings.find(x => x.FloorId == this.floorId && (!x.organizer || x.organizer == this.organizer?.email)
+          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
           floorBookedDates.push(date);
         }
       });
 
-      let bookedCount = 0
+      let bookedCount = 0;
       weekRange.forEach((wr) => {
         if (this.bookingRestrictions.userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
-          bookedCount++
+          bookedCount++;
         }
       })
       if (bookedCount >= this.bookingRestrictions.userWeeklyLimit) {
         if (Object.keys(this.bookingRestrictions.areaBookedDates).includes(selectedDate)) {
           resolve = true;
-          let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-          return this.checkIfValidDate(newDate, organizer)
+          const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+          return this.checkIfValidDate(newDate)
         } else {
           resolve = false;
-          let newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-          //let newDate = this.moment(endWeek).add(1, 'days').format('YYYY-MM-DD');
-          return this.checkIfValidDate(newDate, organizer)
+          const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+          return this.checkIfValidDate(newDate);
         }
       }
     }
@@ -286,18 +333,18 @@ export class ReserveBookingBll extends BaseBll {
 
   }
 
-  generateAndManageDatesConfig(restrictions, month, selectedDates, organizer, isPreSelected?, areaTimeZone?) {
+  generateAndManageDatesConfig(restrictions, month, selectedDates, isPreSelected?, areaTimeZone?: string) {
 
     let _daysConfig: any[] = [];
-    let validRange = {
+    const validRange = {
       start: this.advanceBookingDate,
       end: this.bookingLimitDate
     };
 
     //#region Disable Dates
-    let prevMonth = this.generatePreviousMonthDates(month)
-    let nextMonth = this.generateNextMonthDates(month)
-    let disableDatesList = prevMonth.concat(nextMonth)
+    const prevMonth = this.generatePreviousMonthDates(month)
+    const nextMonth = this.generateNextMonthDates(month)
+    const disableDatesList = prevMonth.concat(nextMonth)
     _daysConfig = this.disableDates(_daysConfig, disableDatesList, restrictions.userBookedDates)
     //#endregion Disable Dates
 
@@ -310,11 +357,11 @@ export class ReserveBookingBll extends BaseBll {
 
     //#region Taken checks
     if (restrictions.areaBookedDates) {
-      this.areaBookedSlots.next(restrictions.areaBookedDates)
-      let areaBookedDates = Object.keys(restrictions.areaBookedDates)
-      areaBookedDates = areaBookedDates.filter((d) => { return !this.moment(d).startOf('day').isSame(this.moment(this.preSelectedDate).startOf('day')) })
-      let disable = areaBookedDates.filter((d) => { return this.disableWeeks.includes(this.moment(d).day()) })
-      let enable = areaBookedDates.filter((d) => { return !this.disableWeeks.includes(this.moment(d).day()) })
+      this.areaBookedSlotsSubject.next(restrictions.areaBookedDates);
+      let areaBookedDates = Object.keys(restrictions.areaBookedDates);
+      areaBookedDates = areaBookedDates.filter((d) => { return !this.moment(d).startOf('day').isSame(this.moment(this.preSelectedDate).startOf('day')) });
+      const disable = areaBookedDates.filter((d) => { return this.disableWeeks.includes(this.moment(d).day()) });
+      const enable = areaBookedDates.filter((d) => { return !this.disableWeeks.includes(this.moment(d).day()) });
       this.addToDaysConfig(_daysConfig, disable, true, 'cal-full-highlight');
       this.addToDaysConfig(_daysConfig, enable, true, 'cal-full-highlight');
     }
@@ -339,58 +386,46 @@ export class ReserveBookingBll extends BaseBll {
 
     //#region Booked Dates
     if (restrictions.userBookedDates) {
-      let disbaleBookedDates = restrictions.userBookedDates.filter((d) => { return this.disableWeeks.includes(this.moment(d).day()) })
-      let enableBookedDates = restrictions.userBookedDates.filter((d) => { return !this.disableWeeks.includes(this.moment(d).day()) })
+      const disbaleBookedDates = restrictions.userBookedDates.filter((d) => { return this.disableWeeks.includes(this.moment(d).day()) })
+      const enableBookedDates = restrictions.userBookedDates.filter((d) => { return !this.disableWeeks.includes(this.moment(d).day()) })
       this.addToDaysConfig(_daysConfig, disbaleBookedDates, true, 'cal-booked-highlight');
       this.addToDaysConfig(_daysConfig, enableBookedDates, false, 'cal-booked-highlight');
     }
     //#endregion Booked Dates
 
-
-
     //#region Disable Dates based on Weekly Limit Check
     if (restrictions.userWeeklyLimit && restrictions.userWeeklyLimit < 7) {
 
       //All weeks of month check
-      let start = this.moment().month(month - 1).startOf('month');
-      let end = this.moment().month(month - 1).endOf('month');
-      let _weeks = Array.from(this.Moment.range(start, end).by('week'));
+      const start = this.moment().month(month - 1).startOf('month');
+      const end = this.moment().month(month - 1).endOf('month');
+      const _weeks = Array.from(this.Moment.range(start, end).by('week'));
       if (_weeks.length < 5) {
         _weeks.push(_weeks[_weeks.length - 1].clone().add(7, 'days'));
       }
 
-      let floorBookedDates = [];
-      restrictions.userBookedDates.forEach(date => {
-        if (this.allBookings.find(item => item.FloorId == this.floorId && (!item.organizer || item.organizer == organizer.email)
-          && this.moment(item.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone).format('YYYY-MM-DD') == date)) {
+      const floorBookedDates: any[] = [];
+      restrictions.userBookedDates.forEach((date: any) => {
+        if (this.allBookings.find(x => x.FloorId == this.floorId && (!x.organizer || x.organizer == this.organizer?.email)
+          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
           floorBookedDates.push(date);
         }
       });
 
-      /*let otherBookedDates = [];
-      date.userBookedDates.forEach(date=>{
-      if(this.allBookings.find(item=>item.FloorId!=this.floorId&&this.moment(item.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone).format('YYYY-MM-DD')==date)){
-        otherBookedDates.push(date);
-      }  
-      });
-      if(otherBookedDates.find(i=>selectedDates.find(j=>i==j))){
-          this.selectedDates.next([]);
-      }*/
-
       _weeks.forEach(w => {
-        let startWeek = this.moment(w).startOf('week');
-        let endWeek = this.moment(w).endOf('week');
-        let weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+        const startWeek = this.moment(w).startOf('week');
+        const endWeek = this.moment(w).endOf('week');
+        const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
 
-        let totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, Object.keys(restrictions.areaBookedDates), selectedDates, restrictions.userWeeklyLimit, isPreSelected);
+        const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, Object.keys(restrictions.areaBookedDates), selectedDates, restrictions.userWeeklyLimit, isPreSelected);
         if (totalSumw >= restrictions.userWeeklyLimit) {
-          let range = []
+          const range = []
           weekRange.forEach((wr) => {
             if (!floorBookedDates.includes(wr.format('YYYY-MM-DD')) && !selectedDates.includes(wr.format('YYYY-MM-DD'))) {
-              range.push(wr)
+              range.push(wr);
             }
           })
-          _daysConfig.find
+          // _daysConfig.find
           this.addToDaysConfig(_daysConfig, range, true, 'cal-limit-highlight', 'Limit');
           //_daysConfig = this.disableBookedDates(_daysConfig, otherBookedDates, weekRange, selectedDates)
         }
@@ -401,19 +436,25 @@ export class ReserveBookingBll extends BaseBll {
     }
 
     //APD-3803
-    if (!this.editAreaId) { //APD-3855
-      this.allBookings.forEach(item => {
-        if (!item.organizer || item.organizer == organizer.email) {
-          let startMoment = this._moment.utc(item.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
-          let endMoment = this._moment.utc(item.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(item.timeZone);
-          let d = startMoment.format('YYYY-MM-DD'), startTime = startMoment.format('HH:mm'), endTime = endMoment.format('HH:mm');
-          if ((this.wkstnTypes.includes(this.areaTypeName) && this.wkstnTypes.includes(item.areaTypeName)) || this.areaTypeName == item.areaTypeName) {
-            const startComparison = this.moment(startTime, 'HH:mm').isSameOrAfter(this.moment(this.startTime, 'HH:mm')) && this.moment(startTime, 'HH:mm').isBefore(this.moment(this.endTime, 'HH:mm'))
-              || this.moment(this.startTime, 'HH:mm').isSameOrAfter(this.moment(startTime, 'HH:mm')) && this.moment(this.startTime, 'HH:mm').isBefore(this.moment(endTime, 'HH:mm'));
-            const endComparison = this.moment(endTime, 'HH:mm').isAfter(this.moment(this.startTime, 'HH:mm')) && this.moment(endTime, 'HH:mm').isBefore(this.moment(this.endTime, 'HH:mm'))
-              || this.moment(this.endTime, 'HH:mm').isAfter(this.moment(startTime, 'HH:mm')) && this.moment(this.endTime, 'HH:mm').isBefore(this.moment(endTime, 'HH:mm'));
+    if (!this.editArea) { //APD-3855
+      this.allBookings.forEach(booking => {
+        if (!booking.organizer || booking.organizer == this.organizer?.email) {
+          const startMoment = this._moment.utc(booking.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
+          const endMoment = this._moment.utc(booking.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
+          const d = startMoment.format('YYYY-MM-DD'), startTime = startMoment.format('HH:mm'), endTime = endMoment.format('HH:mm');
+
+          const areaTypeName = (this.areaTypeName || '').toLowerCase();
+          const bookingAreaTypeName = (booking.areaTypeName || '').toLowerCase();
+          const check1: boolean = this.wkstnTypes.includes(areaTypeName);
+          const check2: boolean = this.wkstnTypes.includes(bookingAreaTypeName);
+
+          if ((check1 && check2) || areaTypeName == bookingAreaTypeName) {
+            const startComparison = this._moment(startTime, 'HH:mm').isSameOrAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(startTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
+              || this._moment(this.startTime, 'HH:mm').isSameOrAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.startTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
+            const endComparison = this._moment(endTime, 'HH:mm').isAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(endTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
+              || this._moment(this.endTime, 'HH:mm').isAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.endTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
             if (startComparison || endComparison) {
-              this.addToDaysConfig(_daysConfig, [this.moment(d)], true, 'cal-full-highlight');
+              this.addToDaysConfig(_daysConfig, [this._moment(d)], true, 'cal-full-highlight');
             }
           }
         }
@@ -445,7 +486,6 @@ export class ReserveBookingBll extends BaseBll {
       }
     });
 
-
     //#endregion Disable Dates based on Booking Limit and Advance Booking Days
 
     //#endregion Disable Dates based on Weekly Limit Check
@@ -468,23 +508,23 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   generatePreviousMonthDates(month) {
-    let firstDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).startOf('week');
-    let lastDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).endOf('week');
-    let firstWeekRange = Array.from(this.Moment.range(firstDayofStartWeek, lastDayofStartWeek).by('day'));
+    const firstDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).startOf('week');
+    const lastDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).endOf('week');
+    const firstWeekRange = Array.from(this.Moment.range(firstDayofStartWeek, lastDayofStartWeek).by('day'));
     return firstWeekRange.filter((d) => { return this.moment(d, 'YYYY-MM-DD').get('month') === month - 2 })
   }
 
   generateNextMonthDates(month) {
-    let firstDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).startOf('week');
-    let lastDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).endOf('week');
-    let lastWeekRange = Array.from(this.Moment.range(firstDayofEndWeek, lastDayofEndWeek).by('day'));
+    const firstDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).startOf('week');
+    const lastDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).endOf('week');
+    const lastWeekRange = Array.from(this.Moment.range(firstDayofEndWeek, lastDayofEndWeek).by('day'));
     return lastWeekRange.filter((d) => { return this.moment(d, 'YYYY-MM-DD').get('month') === month })
   }
 
   // Add configured dates to days config
   addToDaysConfig(daysConfig, dates, disable: boolean, cssClass: string, subTitle?: string) {
     dates.forEach(d => {
-      let prevConfig = daysConfig.find(item => item.date.format('YYYY-MM-DD') == this.moment(d, 'YYYY-MM-DD').format('YYYY-MM-DD'));
+      const prevConfig = daysConfig.find(item => item.date.format('YYYY-MM-DD') == this.moment(d, 'YYYY-MM-DD').format('YYYY-MM-DD'));
       if (prevConfig) {
         prevConfig.subTitle = subTitle ? subTitle : '';
         prevConfig.disable = this.disableWeeks.includes(this.moment(d).day()) ? true : disable;
@@ -498,15 +538,13 @@ export class ReserveBookingBll extends BaseBll {
         });
       }
     });
-
   }
-
 
   // Add configured dates to days config
   disableBookedDates(daysConfig, bookedDates, weekRange, selectedDates) {
     weekRange.forEach(wr => {
       if (bookedDates && bookedDates.includes(this.moment(wr).format('YYYY-MM-DD')) && !selectedDates.includes(wr.format('YYYY-MM-DD'))) {
-        let index = daysConfig.findIndex((d) => {
+        const index = daysConfig.findIndex((d) => {
           return this.moment(wr, 'YYYY-MM-DD').isSame(d.date)
         })
         daysConfig.splice(index, 1)
@@ -559,7 +597,7 @@ export class ReserveBookingBll extends BaseBll {
 
     if (bookingCount >= weeklyLimit) {
       if (isPreSelected) {
-        let index = selectedDates.findIndex((sd) => { return weekRange.find((wr) => { return wr.format('YYYY-MM-DD') === sd && !userBookedDates.includes(sd) }) })
+        const index = selectedDates.findIndex((sd) => { return weekRange.find((wr) => { return wr.format('YYYY-MM-DD') === sd && !userBookedDates.includes(sd) }) })
         if (index !== -1) {
           selectedDates.splice(index, 1);
         }
@@ -568,48 +606,54 @@ export class ReserveBookingBll extends BaseBll {
     return bookingCount + selectedCount;
   }
 
-  public async getAreaDetails(areaId: string, editArea?, organizer?, source?) {
-    this.editAreaId = editArea;
-    this.isLoading.next(true);
+  async getAreaDetails(areaId: string, editArea?: boolean, source?: string): Promise<any> {
+    this.editArea = editArea;
+    // this.loadingSubject.next(true);
     return new Promise(async (resolve, _reject) => {
       let url: string = `assets/get-area?areaId=${areaId}`;
       if (source != 'favorite') {
         url += `&date=${this.moment(this.preSelectedDate).format('YYYY-MM-DD')}`;
       }
-      if (organizer) {
-        url += `&organizer=` + organizer.UserId;
+      if (this.organizerId && !editArea) {
+        url += `&organizer=${this.organizerId}`;
       }
-      this.api.get(url).pipe(take(1)).subscribe((res) => {
-        if (!res.data.o365_name) {
-          this.isLoading.next(false);
-          this.toast.presentToast(res.message, 2000);
-        }
-        if (!editArea) {
-          this.areaDetails.next(res.data);
-          resolve(res.data);
-        } else {
-          this.editAreaDetails.next(res.data);
-          resolve(res.data);
-        }
-      }, (error) => {
-        switch (error.error?.statusCode) {
-          case 400:
-            this.toast.presentToast(error.error?.message, 2000);
-            this.isLoading.next(false);
-            break;
-          default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
-            this.isLoading.next(false);
-            break;
-        }
-      });
-    })
+      this.addSubscription(
+        this.api
+          .get(url)
+          .pipe(
+            take(1),
+            catchError((error: any) => {
+              this.loadingSubject.next(false);
+              return throwError(() => error);
+            })
+          )
+          .subscribe((res: any) => {
+            if (this.isDestroyed) {
+              return;
+            }
+            const data = res.data;
+            if (!data.o365_name) {
+              this.loadingSubject.next(false);
+              this.toast.presentToast(res.message);
+            }
+            resolve(data);
+          }, (error) => {
+            switch (error.error?.statusCode) {
+              case HttpStatusCode.BadRequest:
+                this.toast.presentToast(error.error?.message);
+                break;
+              default:
+                this.toast.presentToast('Errors.issue-connecting-to-server');
+                break;
+            }
+          }));
+    });
   }
 
-  reserveSlot(areaId: any, dates: any[], startTime: string, endTime: string, modal, organizer) {
-    this.isLoading.next(true);
+  reserveSlot(areaId: any, dates: any[], startTime: string, endTime: string, modal: ModalController) {
+    this.loadingSubject.next(true);
     const recentBookings: RecentBooking[] = [];
-    const formData = new FormData;
+    const formData = new FormData();
     formData.append('areaId', areaId);
     dates.forEach((d: string, index) => {
       const date = this.moment(d).format('YYYY-MM-DD');
@@ -621,81 +665,109 @@ export class ReserveBookingBll extends BaseBll {
 
       const recentBooking: RecentBooking = { areaId, date };
       recentBookings.push(recentBooking);
-    })
-    if (organizer) {
-      formData.append('organizer', organizer.email);
+    });
+
+    if (this.guest) {
+      formData.append('isGuest', '1');
+      formData.append('organizer', this.guest.email);
+    } else if (this.organizer) {
+      formData.append('organizer', this.organizer.email);
     }
 
     const url: string = 'booking/create-event';
-    this.api.post(url, formData)
-      .pipe(take(1), finalize(() => this.isLoading.next(false)))
-      .subscribe((res) => {
-        if (res.statusCode == 200) {
-          recentBookings$.next(recentBookings);
-          this.toast.presentToast('Success.successfull-booking', 2000, 'success');
-          modal.dismiss();
-        } else {
-          this.toast.presentToast('Errors.try-again', 2000, 'info');
-        }
-      }, (error) => {
-        switch (error.error?.statusCode) {
-          case 400:
-            this.toast.presentToast(error.error?.message, 2000);
-            break;
-          case 404:
-            this.toast.presentToast(error.error?.message, 2000);
-            break;
-          default:
-            this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
-            break;
-        }
-      });
+    this.addSubscription(
+      this.api
+        .post(url, formData)
+        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
+        .subscribe((res: any) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          if (res.statusCode == HttpStatusCode.Ok) {
+            recentBookings$.next(recentBookings);
+            this.toast.presentToast('Success.successfull-booking', 2000, 'success');
+            modal.dismiss();
+          } else {
+            this.toast.presentToast('Errors.try-again', 2000, 'info');
+          }
+        }, (error) => {
+          switch (error.error?.statusCode) {
+            case HttpStatusCode.BadRequest:
+            case HttpStatusCode.NotFound:
+              this.toast.presentToast(error.error?.message);
+              break;
+            default:
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              break;
+          }
+        }), 'createBookingSub');
   }
 
-  async deleteBooking(areaId, UID, area_Id, selectedDates, startTime, endTime, modal, organizer) {
-    const formData = new FormData;
-    formData.append('areaId', areaId);
+  deleteBooking(editAreaId: string, UID: string, areaId: string, selectedDates, startTime, endTime, modal: ModalController): void {
+    const formData = new FormData();
+    formData.append('areaId', editAreaId);
     formData.append('UID', UID);
-    let url = `booking/delete-event`
-    this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
-      if (res.statusCode == 200) {
-        this.reserveSlot(area_Id, selectedDates, startTime, endTime, modal, organizer)
-      } else {
-      }
-    }, (error) => {
-      switch (error.error?.statusCode) {
-        case 400:
-          this.toast.presentToast(error.error?.message, 2000);
-          this.isLoading.next(false);
-          break;
-        default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
-          this.isLoading.next(false);
-          break;
-      }
-    });
+    const url: string = 'booking/delete-event';
+    this.addSubscription(
+      this.api
+        .post(url, formData)
+        .pipe(
+          take(1),
+          catchError((error: any) => {
+            this.loadingSubject.next(false);
+            return throwError(() => error);
+          })
+        )
+        .subscribe((res: any) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          if (res.statusCode == HttpStatusCode.Ok) {
+            this.reserveSlot(areaId, selectedDates, startTime, endTime, modal);
+          }
+        }, (error) => {
+          switch (error.error?.statusCode) {
+            case HttpStatusCode.BadRequest:
+              this.toast.presentToast(error.error?.message);
+              break;
+            default:
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              break;
+          }
+        }), 'deleteBookingSub');
   }
-  async deleteGeneralAdmission(Id, area_Id, selectedDates, startTime, endTime, modal, organizer) {
-    const formData = new FormData;
+
+  deleteGeneralAdmission(Id, area_Id, selectedDates, startTime, endTime, modal: ModalController): void {
+    const formData = new FormData();
     formData.append('Id', Id);
-    let url = `booking/delete-general-admission`
-    this.api.post(url, formData).pipe(take(1)).subscribe((res) => {
-      if (res.statusCode == 200) {
-        this.reserveSlot(area_Id, selectedDates, startTime, endTime, modal, organizer)
-      } else {
-      }
-    }, (error) => {
-      switch (error.error?.statusCode) {
-        case 400:
-          this.toast.presentToast(error.error?.message, 2000);
-          this.isLoading.next(false);
-          break;
-        default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
-          this.isLoading.next(false);
-          break;
-      }
-    });
+    const url: string = 'booking/delete-general-admission';
+    this.addSubscription(
+      this.api
+        .post(url, formData)
+        .pipe(
+          take(1),
+          catchError((error: any) => {
+            this.loadingSubject.next(false);
+            return throwError(() => error);
+          })
+        )
+        .subscribe((res: any) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          if (res.statusCode == HttpStatusCode.Ok) {
+            this.reserveSlot(area_Id, selectedDates, startTime, endTime, modal);
+          }
+        }, (error) => {
+          switch (error.error?.statusCode) {
+            case HttpStatusCode.BadRequest:
+              this.toast.presentToast(error.error?.message);
+              break;
+            default:
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              break;
+          }
+        }), 'deleteGASub');
   }
 
   // Date class function for mat-calendar
@@ -715,9 +787,8 @@ export class ReserveBookingBll extends BaseBll {
       return dayConfig.cssClass || '';
     }
 
-
     return '';
-  };
+  }
 
   filterDates = (date: Date | null): boolean => {
     if (!date) return false;
@@ -739,36 +810,5 @@ export class ReserveBookingBll extends BaseBll {
     }
     return true;
   };
-
-  //#region Observable Getters
-  public get dates$(): Observable<[]> {
-    return this.dates.asObservable();
-  }
-  public get selectedDates$(): Observable<any> {
-    return this.selectedDates.asObservable();
-  }
-  public get isLoading$(): Observable<boolean> {
-    return this.isLoading.asObservable();
-  }
-  public get isCalendarLoading$(): Observable<boolean> {
-    return this.isCalendarLoading.asObservable();
-  }
-  public get areaDetails$(): Observable<AreaDetails> {
-    return this.areaDetails.asObservable();
-  }
-  public get editAreaDetails$(): Observable<AreaDetails> {
-    return this.editAreaDetails.asObservable();
-  }
-  public get bookings$(): Observable<any> {
-    return this.bookings.asObservable();
-  }
-  public get areaBookedSlots$(): Observable<{}> {
-    return this.areaBookedSlots.asObservable();
-  }
-
-  public get daysConfig$(): Observable<{}> {
-    return this.daysConfigSubject.asObservable();
-  }
-  //#endregion Observable Getters
 
 }

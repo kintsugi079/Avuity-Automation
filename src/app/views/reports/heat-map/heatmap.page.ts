@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { LoadingController } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
-import 'ol/ol.css';
 import { fromEvent } from 'rxjs';
 import { HeatMapService } from '../../../services/heat-map/heatmap.service';
 import { BaseReport } from '../base.report';
@@ -400,6 +399,9 @@ export class HeatMapPage extends BaseReport implements OnInit {
 
     // Inside timeout to release the button click event
     const to = setTimeout(async () => {
+      if (this.isDestroyed) {
+        return;
+      }
       try {
         const filters = document.getElementById('filters');
         const mapHeader = document.getElementById('mapHeader');

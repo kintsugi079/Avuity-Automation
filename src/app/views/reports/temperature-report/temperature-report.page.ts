@@ -7,8 +7,6 @@ import { Observable } from 'rxjs';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
-import { ToastService } from '../../../services/toast/toast.service';
 import { baseUrl, celsiusToFahrenheit, fahrenheitToCelsius } from '../../../utils/utils';
 import { BaseReport } from '../base.report';
 import { TemperatureReportBll } from './temperature-report.bll';
@@ -91,8 +89,6 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: TemperatureReportBll,
-    private toast: ToastService,
-    private storage: StorageService,
     private cd: ChangeDetectorRef,
     private router: Router
   ) {
@@ -111,14 +107,14 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
 
     this.isResponseLoading$ = this.bll.isResponseLoading$;
     this.isScatterPlotChartsFetched$ = this.bll.isScatterPlotChartsFetched$;
-    this.storage.getReportsWeekdays().then((weekdays => {
+    this.bll.storage.getReportsWeekdays().then((weekdays => {
       if (weekdays) {
         this.bll.weekdays = weekdays
       }
     }))
 
     await this.bll.getSensorAssets().then(() => {
-      this.storage.getReportsData().then((data) => {
+      this.bll.storage.getReportsData().then((data) => {
         if (data) {
           let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
           if (storage_location) {
@@ -133,7 +129,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
 
     this.bll.getRecentAlerts();
 
-    await this.storage.getUser().then((res) => {
+    await this.bll.storage.getUser().then((res) => {
       if (res) {
         this.tempInF = res.unitOfTempInF == 1;
         this.bll.setUnitOfTemp(this.tempInF);
@@ -208,7 +204,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
       this.bll.dateRange.from = this.bll.dateSelection.startDate.format('YYYY-MM-DD')
       this.bll.dateRange.to = this.bll.dateSelection.endDate.format('YYYY-MM-DD')
 
-      this.toast.presentToast('You are not allowed to select more than one month.', 5000, 'warn');
+      this.bll.toast.presentToast('You are not allowed to select more than one month.', 5000, 'warn');
     }
   }
 
@@ -396,8 +392,12 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     }
   }
 
-  adjustDatePickerPosition($event) {
-    setTimeout(() => {
+  adjustDatePickerPosition(event: any): void {
+    const to = setTimeout(() => {
+      clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
       $('.md-drppicker').css({ "top": ($('#date-picker').offset().top - 20) + "px" });
     }, 100);
   }

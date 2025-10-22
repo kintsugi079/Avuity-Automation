@@ -90,11 +90,11 @@ export class BookingDashboardBll extends BaseReportBll {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               this.isLoading.next(false);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading.next(false);
               break;
           }
@@ -174,11 +174,11 @@ export class BookingDashboardBll extends BaseReportBll {
     }, (error) => {
       switch (error.error?.statusCode) {
         case 400:
-          this.toast.presentToast(error.error?.message, 2000);
+          this.toast.presentToast(error.error?.message);
           this.isLoading.next(false);
           break;
         default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+          this.toast.presentToast('Errors.issue-connecting-to-server');
           this.isLoading.next(false);
           break;
       }
@@ -369,11 +369,11 @@ export class BookingDashboardBll extends BaseReportBll {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               this.isLoading.next(false);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading.next(false);
               break;
           }
@@ -426,11 +426,11 @@ export class BookingDashboardBll extends BaseReportBll {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               this.isLoading.next(false);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading.next(false);
               break;
           }
@@ -1087,6 +1087,9 @@ export class BookingDashboardBll extends BaseReportBll {
       await this.getChartsData(start, end)
       await this.getAdvanceBookingData(start, end)
       const to = setTimeout(() => {
+        if (this.isDestroyed) {
+          return;
+        }
         this.centerLat = 40.710610
         this.centerLong = -73.975242
         this.zoom = 2;
@@ -1183,11 +1186,11 @@ export class BookingDashboardBll extends BaseReportBll {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               this.isLoading.next(false);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading.next(false);
               break;
           }
@@ -1215,11 +1218,11 @@ export class BookingDashboardBll extends BaseReportBll {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               this.isLoading.next(false);
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading.next(false);
               break;
           }

@@ -98,7 +98,7 @@ export class OrganizationBll extends BaseBll {
           take(1),
           finalize(() => this.loadingSubject.next(false)),
           catchError(err => {
-            this.toast.presentToast('Auth.messages.no-organization-found', 2000);
+            this.toast.presentToast('Auth.messages.no-organization-found');
             return throwError(() => err);
           })).subscribe((res: any) => {
             if (res.statusCode == 200) {
@@ -162,12 +162,12 @@ export class OrganizationBll extends BaseBll {
       // Proceed with user authentication
       await this.presentLoading();
       const enrolled = await IntuneMAM.enrolledAccount(); // Check if already enrolled
-      if (!enrolled.upn) {
+      if (!enrolled?.upn) {
         await IntuneMAM.loginAndEnrollAccount();
-        await this.generateAccessToken(IntuneMAM);
       }
+      await this.generateAccessToken(IntuneMAM);
     } catch (_) {
-      this.toast.presentToast('Login failed. Try again.', 4000);
+      this.toast.presentToast('Login failed. Try again.');
       await this.dismissLoading();
     }
   }
@@ -186,7 +186,7 @@ export class OrganizationBll extends BaseBll {
       authInfo = await IntuneMAM.acquireToken({
         scopes: ['https://graph.microsoft.com/.default']
       });
-      this.toast.presentToast('Login failed. Try again.', 4000);
+      this.toast.presentToast('Login failed. Try again.');
       await this.dismissLoading();
     }
 
@@ -303,13 +303,13 @@ export class OrganizationBll extends BaseBll {
 
   private checkForSelectedLanguage(): void {
     this.storage.getLanguage().then(async (lang: Language) => {
-      if (!lang) {
+      if (lang) {
+        this.i18n.setFallbackLang(lang.TranslationFile);
+      } else {
         const modal = await this.modalController.create({
           component: SelectLanguagePage
         });
         return await modal.present();
-      } else {
-        this.i18n.setDefaultLang(lang.TranslationFile);
       }
     });
   }
@@ -331,10 +331,10 @@ export class OrganizationBll extends BaseBll {
       this.loadingSubject.next(false);
       switch (err.status) {
         case 400:
-          this.toast.presentToast(err.error?.message || 'Bad request', 2000);
+          this.toast.presentToast(err.error?.message || 'Bad request');
           break;
         default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+          this.toast.presentToast('Errors.issue-connecting-to-server');
           break;
       }
       return null;

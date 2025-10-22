@@ -50,10 +50,10 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
   tempInF: boolean = true;
 
   constructor(
-    private device: DeviceService,
-    private route: ActivatedRoute,
     private api: ApiService,
     private toast: ToastService,
+    private route: ActivatedRoute,
+    private device: DeviceService,
     private storage: StorageService
   ) {
     super();
@@ -267,11 +267,11 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               this.isLoading = false
               break;
             default:
-              this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.issue-connecting-to-server');
               this.isLoading = false
               break;
           }
@@ -367,12 +367,12 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 this.isLoading = false
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 this.isLoading = false
                 reject(error)
                 break;
@@ -447,12 +447,12 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 this.isLoading = false
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 this.isLoading = false
                 reject(error)
                 break;
@@ -488,12 +488,12 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 this.isLoading = false
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 this.isLoading = false
                 reject(error)
                 break;
@@ -528,12 +528,12 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 this.isLoading = false
                 reject(true)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 this.isLoading = false
                 reject(true)
                 break;

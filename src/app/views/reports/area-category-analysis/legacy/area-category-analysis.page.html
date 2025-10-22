@@ -27,16 +27,19 @@
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
                 <ion-select (ionChange)="bll.onLocationChanged()" [(ngModel)]="bll.location"
                   [interfaceOptions]="{size: 'cover'}" color="primary"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
-                    {{location.locationName}}</ion-select-option>
+                    {{location.locationName}}
+                  </ion-select-option>
                 </ion-select>
               </div>
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
                 <ion-select (ionChange)="bll.onBuildingsChanged()" [multiple]="true" [disabled]="!bll.location"
                   [(ngModel)]="bll.selectedBuildings" [interfaceOptions]="{size: 'cover'}"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
                     {{building.buildingName}}
                   </ion-select-option>
@@ -57,7 +60,8 @@
                 <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
                 <ion-select (ionChange)="setAreaTypeTableData()" [(ngModel)]="bll.interval"
                   [interfaceOptions]="{size: 'cover'}"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option value="day">Day</ion-select-option>
                   <ion-select-option value="week">Week</ion-select-option>
                   <ion-select-option value="month">Month</ion-select-option>
@@ -81,7 +85,8 @@
                 <p class="text-gray-800 font-medium text-sm py-1">Capacity</p>
                 <ion-select (ionChange)="bll.onCapacitySelected()" placeholder="All" [(ngModel)]="bll.selectedCapacity"
                   [interfaceOptions]="{size: 'cover'}"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let capacity of bll.totalCapacity" value="{{ capacity }}">
                     {{ capacity }}
                   </ion-select-option>
@@ -114,24 +119,24 @@
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
               <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-              
-                    <mat-select class="custom-mat-select" disableOptionCentering  hideSingleSelectionIndicator panelClass="time-select-panel"
-                      [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                      <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
-                
+
+                  <mat-select class="custom-mat-select" disableOptionCentering hideSingleSelectionIndicator
+                    panelClass="time-select-panel" [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
+
                 </div>
                 <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                 
-                    <mat-select class="custom-mat-select" disableOptionCentering hideSingleSelectionIndicator panelClass="time-select-panel"
-                      [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                      <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
-                  
+
+                  <mat-select class="custom-mat-select" disableOptionCentering hideSingleSelectionIndicator
+                    panelClass="time-select-panel" [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
+
                 </div>
               </div>
               <ion-text color="danger" *ngIf="bll.timeError">

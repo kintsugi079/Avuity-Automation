@@ -9,10 +9,8 @@ import { Observable } from 'rxjs';
 import * as XLSX from 'xlsx';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
 import { BaseReport } from '../base.report';
 import { AreaOccupancyBll } from './area-occupancy.bll';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,
@@ -50,7 +48,6 @@ export class AreaOccupancyPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: AreaOccupancyBll,
-    private storage: StorageService,
     private formBuilder: FormBuilder
   ) {
     super(bll, chart);
@@ -67,13 +64,13 @@ export class AreaOccupancyPage extends BaseReport implements OnInit {
     this.end = this.moment(new Date()).add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
     this.isLoading$ = this.bll.isLoading$;
     this.isChartsLoading$ = this.bll.isChartsLoading$;
-    this.storage.getReportsWeekdays().then((weekdays => {
+    this.bll.storage.getReportsWeekdays().then((weekdays => {
       if (weekdays) {
         this.bll.weekdays = weekdays
       }
     }))
     this.bll.getSensorAssets(this.areaOccupancyForm).then(() => {
-      this.storage.getReportsData().then((data) => {
+      this.bll.storage.getReportsData().then((data) => {
         if (data) {
           let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
           if (storage_location) {

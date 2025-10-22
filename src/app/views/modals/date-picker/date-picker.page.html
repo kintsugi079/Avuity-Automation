@@ -13,6 +13,7 @@
 </ion-header>
 
 <ion-content>
+
   <div *ngIf="isLoading">
     <ion-progress-bar type="indeterminate" color="primary"></ion-progress-bar>
     <div class="text-center mt-1 py-6">
@@ -44,34 +45,37 @@
     <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-xs text-gray-400'}}">
       {{'Date-picker.blocked-by-admin' | translate}}
     </span>
+
   </div>
+
   <div class="flex">
     <div *ngIf="bll.bookingLimitDateCount && !isLoading">
-      <ion-chip class="bg-primary-background-light">{{'Date-picker.floor-bookable-days' | translate}}:
-        {{bll.bookingLimitDateCount}}
+      <ion-chip class="bg-primary-background-light">
+        {{'Date-picker.floor-bookable-days' | translate}}:{{bll.bookingLimitDateCount}}
       </ion-chip>
     </div>
     <div *ngIf="bll.advanceBookingDateCount && !isLoading">
-      <ion-chip class="bg-primary-background-light">{{'Date-picker.min-advance-days' | translate}}:
-        {{bll.advanceBookingDateCount}}
+      <ion-chip class="bg-primary-background-light">
+        {{'Date-picker.min-advance-days' | translate}}:{{bll.advanceBookingDateCount}}
       </ion-chip>
     </div>
     <div *ngIf="bll.weeklyLimit && !isLoading">
-      <ion-chip class="bg-primary-background-light">{{'Date-picker.weekly-limit' | translate}}:
-        {{bll.weeklyLimit}}
+      <ion-chip class="bg-primary-background-light">
+        {{'Date-picker.weekly-limit' | translate}}:{{bll.weeklyLimit}}
       </ion-chip>
     </div>
-
   </div>
+
 </ion-content>
 
 <ion-footer *ngIf="!isLoading" class="p-2" [class.pb-safe-bottom]="isMobileDevice">
-  <button *ngIf="isMultiSelect" [disabled]="!selectedDates || selectedDates.length<1" (click)="closePopover()"
+  <button *ngIf="isMultiSelect" [disabled]="isLoading || selectedDates?.length < 1" (click)="closePopover()"
     size="default" expand="block" class="text-white disabled:contrast-50 bg-primary w-full py-4 rounded-md">
     {{'General.done' | translate}}
   </button>
-  <button *ngIf="!isMultiSelect" [disabled]="!selectedDate" (click)="closePopover()" size="default" expand="block"
-    class="text-white disabled:contrast-50 bg-primary w-full py-4 rounded-md">
+
+  <button *ngIf="!isMultiSelect" [disabled]="isLoading || !selectedDate" (click)="closePopover()" size="default"
+    expand="block" class="text-white disabled:contrast-50 bg-primary w-full py-4 rounded-md">
     {{'General.done' | translate}}
   </button>
 </ion-footer>

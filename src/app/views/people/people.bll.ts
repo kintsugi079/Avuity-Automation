@@ -1,12 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable, take } from 'rxjs';
-import { ToastService } from '../..//services/toast/toast.service';
-import { ApiService } from '../../services/api/api.service';
-import { StorageService } from '../../services/storage/storage.service';
+import { BaseBll } from '../../commons/base.bll';
 import { PeopleList } from './people.model';
 
 @Injectable()
-export class PeopleBll {
+export class PeopleBll extends BaseBll {
 
   selectedGroup = 'people';
   peopleNotFound = false;
@@ -21,14 +19,12 @@ export class PeopleBll {
   private peopleList: BehaviorSubject<PeopleList[]> = new BehaviorSubject<PeopleList[]>(null);
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
-  constructor(
-    private api: ApiService,
-    private toast: ToastService,
-    private storage: StorageService,
-  ) { }
+  constructor(injector: Injector) {
+    super(injector);
+  }
 
   getSearchBar(_searchBr, _searchBarMobile) {
-    if (this.selectedGroup === 'people') {
+    if (this.selectedGroup == 'people') {
       this.searchBarMobile = _searchBarMobile;
     } else {
       this.searchBar = _searchBr;
@@ -99,11 +95,11 @@ export class PeopleBll {
     }, (error) => {
       switch (error.error?.statusCode) {
         case 400:
-          this.toast.presentToast(error.error?.message, 2000);
+          this.toast.presentToast(error.error?.message);
           this.isLoading.next(false);
           break;
         default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+          this.toast.presentToast('Errors.issue-connecting-to-server');
           this.isLoading.next(false);
           break;
       }
@@ -247,11 +243,11 @@ export class PeopleBll {
     }, (error) => {
       switch (error.error?.statusCode) {
         case 400:
-          this.toast.presentToast(error.error?.message, 2000);
+          this.toast.presentToast(error.error?.message);
           this.isLoading.next(false);
           break;
         default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+          this.toast.presentToast('Errors.issue-connecting-to-server');
           this.isLoading.next(false);
           break;
       }
@@ -317,11 +313,11 @@ export class PeopleBll {
     }, (error) => {
       switch (error.error?.statusCode) {
         case 400:
-          this.toast.presentToast(error.error?.message, 2000);
+          this.toast.presentToast(error.error?.message);
           this.isLoading.next(false);
           break;
         default:
-          this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+          this.toast.presentToast('Errors.issue-connecting-to-server');
           this.isLoading.next(false);
           break;
       }

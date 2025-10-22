@@ -81,12 +81,12 @@ export class SensorStatusdBll extends BaseReportBll {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 this.isLoading.next(false);
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 this.isLoading.next(false);
                 reject(error)
                 break;
@@ -217,12 +217,12 @@ export class SensorStatusdBll extends BaseReportBll {
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
-                this.toast.presentToast(error.error?.message, 2000);
+                this.toast.presentToast(error.error?.message);
                 this.isNotesLoading.next(false);
                 reject(error)
                 break;
               default:
-                this.toast.presentToast('Errors.issue-connecting-to-server', 4000);
+                this.toast.presentToast('Errors.issue-connecting-to-server');
                 this.isNotesLoading.next(false);
                 reject(error)
                 break;

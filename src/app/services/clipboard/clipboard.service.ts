@@ -52,7 +52,7 @@ export class ClipboardService implements OnDestroy {
     if (copied) {
       this.toast.showSnackbar({ message: 'Node copied to clipboard', panelClass: 'success' });
     } else {
-      this.toast.showSnackbar({ message: 'Failed to copy', panelClass: 'error' });
+      this.toast.showSnackbar({ message: 'Failed to copy' });
     }
   }
 

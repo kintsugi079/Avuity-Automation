@@ -16,8 +16,7 @@ import { AppSettings } from '../../services/app-settings/app-settings';
 import { DeviceService } from '../../services/device/device.service';
 import { SessionService } from '../../services/session/session.service';
 import { getAbsoluteUrl, isUndefined, mailto, toBoolean } from '../../utils/utils';
-import { AccessTokenComponentModule } from '../modals/acess-token/access-token.component.module';
-import { AcessTokenComponent } from '../modals/acess-token/acess-token.component';
+import { AccessTokenComponent } from '../modals/access-token/access-token.component';
 import { I18nService } from './../../services/i18n/i18n.service';
 import { ProfileBll } from './profile.bll';
 import { FloorDetails, User } from './profile.model';
@@ -34,8 +33,7 @@ import { FloorDetails, User } from './profile.model';
     IonicModule,
     MatFormFieldModule,
     MatCheckboxModule,
-    TranslateModule,
-    AccessTokenComponentModule
+    TranslateModule
   ],
   providers: [ProfileBll]
 })
@@ -70,7 +68,7 @@ export class ProfilePage extends BasePage implements OnInit {
 
   file: File; // selected image file
 
-  canCreateAccessToken: boolean = false;
+  canCreateAccessToken: boolean;
 
   readonly acceptTypes: string = AcceptType.Image;
 
@@ -393,18 +391,20 @@ export class ProfilePage extends BasePage implements OnInit {
           text: 'Yes',
           handler: async () => {
             sessionStorage.clear();
-            await this.session.close();
             const isIntune = localStorage.getItem('isIntune');
             if (this.userType == 'office365' && isIntune == 'true') {
               const { IntuneMAM } = await import('@ionic-enterprise/intune'); // To avoid import on web
               const enrolled = await IntuneMAM.enrolledAccount()
-              console.log('Enrolled Account   ', enrolled);
-              try {
-                await IntuneMAM.deRegisterAndUnenrollAccount(enrolled);
-              } catch (error: any) {
-                this.bll.toast.presentToast('Something went worng.', 4000);
+              console.log('Enrolled Account ', enrolled);
+              if (enrolled?.upn) {
+                try {
+                  await IntuneMAM.deRegisterAndUnenrollAccount(enrolled);
+                } catch (error: any) {
+                  this.bll.toast.presentToast('Something went worng.');
+                }
               }
             }
+            await this.session.close();
           }
         },
         {
@@ -471,7 +471,7 @@ export class ProfilePage extends BasePage implements OnInit {
   }
 
   viewAccessTokens(): void {
-    this.dialog.open(AcessTokenComponent, {
+    this.dialog.open(AccessTokenComponent, {
       data: { UserId: this.userData.UserId },
       width: '50%',
       maxWidth: '500px',

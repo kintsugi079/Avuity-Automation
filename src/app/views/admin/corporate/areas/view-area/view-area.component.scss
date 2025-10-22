@@ -6,7 +6,8 @@
 }
 
 .content {
-  width: 100%;
+  width: calc(100% - 50px);
+  margin-left: 25px;
   height: calc(100% - 98px) !important;
   overflow: auto;
 }

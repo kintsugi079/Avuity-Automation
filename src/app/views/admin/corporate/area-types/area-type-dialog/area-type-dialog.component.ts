@@ -222,7 +222,7 @@ export class AreaTypeDialogComponent extends Base implements OnInit {
               break;
             default:
               const message: string = 'There was an issue connecting to server. Please try again.';
-              this.toast.showSnackbar({ message, duration: 4000 });
+              this.toast.showSnackbar({ message });
               break;
           }
         }

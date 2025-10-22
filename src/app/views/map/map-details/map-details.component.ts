@@ -3,11 +3,13 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { ModalController, PopoverController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
+import { Organizer } from '../../../commons/organizer';
 import { Time, timeValues } from '../../../commons/time-picker';
 import { ApiService } from '../../../services/api/api.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { DayMonthTranslateService } from '../../../services/i18n/day-month-translate.service';
 import { StorageService } from '../../../services/storage/storage.service';
+import { equalsIgnoreCase, focusElement } from '../../../utils/utils';
 import { DatePickerPage } from '../../../views/modals/date-picker/date-picker.page';
 import { MapBll } from '../map.bll';
 
@@ -19,6 +21,8 @@ import { MapBll } from '../map.bll';
 })
 export class MapDetailsComponent extends BasePage implements OnInit {
 
+  @Input() fromRestrictions: boolean;
+
   @Input() fromNavigation: boolean;
 
   @Input() startTime: string;
@@ -27,7 +31,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   @Input() date: any;
 
-  @Input() mapBll?: MapBll;
+  @Input() mapBll: MapBll;
 
   isMobileDevice: boolean;
 
@@ -43,7 +47,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   timeError: boolean;
 
-  organizers: any[] = [];
+  organizers: Organizer[] = [];
 
   form: FormGroup;
 
@@ -54,17 +58,17 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     'font-size': '17px !important'
   };
 
-  private isOrganizer: boolean;
+  private allowOrganizer: boolean;
+
+  private allowGuestBooking: boolean;
+
+  private guestEmailInput: string;
 
   private sTime: any;
 
   private eTime: any;
 
   readonly timeValues: Time[] = timeValues;
-
-  private allowedFloors: any[];
-
-  private datePickerData: any;
 
   private timeZone: any;
 
@@ -74,15 +78,19 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   private allLocations: any[];
 
-  private allAssets: any;
-
   private buildingSelected: any;
 
   private bookingStartTime: string = '08:00 AM';
 
   private bookingEndTime: string = '05:00 PM';
 
-  private organizer: any;
+  private organizer: Organizer;
+
+  private guest?: Organizer;
+
+  get enabledGuestBooking(): boolean | undefined {
+    return this.getControl('isGuestBooking')?.value;
+  }
 
   get location(): string {
     return this.getControl('location').value;
@@ -100,14 +108,34 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     return this.isLoading || this.isOrgsLoading || this.isRestrictionsLoading;
   }
 
+  get canSave(): boolean {
+    return !this.isLoading && this.valid;
+  }
+
+  get valid(): boolean {
+    return this.form.valid && !this.timeError && !!this.date
+  }
+
+  private get organizerId(): string | null {
+    return this.guest?.email || this.organizer?.UserId;
+  }
+
+  private get bookingRestrictions(): any {
+    return this.mapBll.bookingRestrictions;
+  }
+
+  get stateDate(): any {
+    return history.state.date;
+  }
+
   constructor(
-    private popoverController: PopoverController,
-    private modalController: ModalController,
-    public dmts: DayMonthTranslateService,
-    private formBuilder: FormBuilder,
-    private storage: StorageService,
+    private api: ApiService,
     private device: DeviceService,
-    private api: ApiService
+    private storage: StorageService,
+    private formBuilder: FormBuilder,
+    public dmts: DayMonthTranslateService,
+    private modalController: ModalController,
+    private popoverController: PopoverController
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -115,31 +143,53 @@ export class MapDetailsComponent extends BasePage implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    await this.storage.getUser().then((user: any) => {
+    const user: any = await this.storage.getUser();
+    if (user) {
       this.organizer = {
         username: user.username,
         UserId: user.UserId,
         email: user.email
       };
       this.organizers.push(this.organizer);
-    });
+    }
 
     if (this.fromNavigation) {
       await this.storage.getAccessRole().then((accessRole: any) => {
         if (accessRole.BOOKING?.includes('manageUserBooking')) {
-          this.isOrganizer = true;
+          this.allowOrganizer = true;
+        }
+        if (accessRole.BOOKING?.includes('guestBooking')) {
+          this.allowGuestBooking = true;
         }
       });
-    }
 
-    if (this.isOrganizer) {
-      const control = new FormControl(this.organizer?.UserId, [Validators.required]);
-      this.form.addControl('organizer', control);
-      this.addSubscription(control.valueChanges
-        .pipe(debounceTime(200))
-        .subscribe((value: any) => {
-          this.onOrganizerSearch(value);
-        }));
+      if (this.allowOrganizer) {
+        this.addOrganizerControl();
+      }
+
+      if (this.allowGuestBooking) {
+        const control = new FormControl();
+        this.form.addControl('isGuestBooking', control, { emitEvent: false });
+        this.addSubscription(control.valueChanges
+          .subscribe((value: boolean) => {
+
+            this.date = null;
+            delete this.guest;
+
+            if (value) {
+              this.stopSubscription('organizerChangesSub');
+              this.form.removeControl('organizer', { emitEvent: false });
+              this.addGuestEmailControl();
+            } else {
+              this.stopSubscription('emailChangesSub');
+              this.form.removeControl('guestEmail', { emitEvent: false });
+              if (this.allowOrganizer) {
+                this.addOrganizerControl();
+              }
+              this.loadAssets();
+            }
+          }));
+      }
     }
 
     this.date = this.moment(this.date).format('YYYY-MM-DD');
@@ -153,6 +203,36 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     this.loadAssets();
   }
 
+  private addOrganizerControl(): void {
+    const control = new FormControl(this.organizer?.UserId, [Validators.required]);
+    this.form.addControl('organizer', control, { emitEvent: false });
+    this.addSubscription(control.valueChanges
+      .pipe(debounceTime(200))
+      .subscribe((value: any) => {
+        if (this.isDestroyed) {
+          return;
+        }
+        this.onOrganizerSearch(value);
+      }), 'organizerChangesSub');
+  }
+
+  private addGuestEmailControl(): void {
+    if (this.guestEmailInput) {
+      this.guest = { email: this.guestEmailInput };
+    }
+    const control = new FormControl(this.guestEmailInput || '', [Validators.required, Validators.email]);
+    this.form.addControl('guestEmail', control, { emitEvent: false });
+    this.addSubscription(control.valueChanges
+      .subscribe((email: any) => {
+        this.guestEmailInput = email;
+        this.guest = { email };
+      }), 'emailChangesSub');
+
+    if (!this.device.isRealMobile) {
+      focusElement('focusField');
+    }
+  }
+
   private createForm(): void {
     this.form = this.formBuilder.group({
       location: ['', Validators.required],
@@ -162,15 +242,19 @@ export class MapDetailsComponent extends BasePage implements OnInit {
   }
 
   private async setStorageData(): Promise<void> {
-    await this.storage.getBuildingFloor().then((data: any) => {
-      if (data?.location) {
+    await this.storage.getBuildingFloor().then(async (data: any) => {
+      const loc = data?.location;
+      if (loc) {
+        const locationId = loc.locationId;
+        const buildingId = data.building.buildingId;
+        const floorId = data.floor.floorId;
+        this.timeZone = loc.timeZone;
         const month = this.moment(this.date).month() + 1;
-        this.getBookingRestrictions(data.floor?.floorId, month, this.organizer);
-        this.getControl('location').setValue(data.location?.locationId, { emitEvent: false });
-        this.timeZone = data.location?.timeZone;
-        this.getControl('building').setValue(data.building?.buildingId, { emitEvent: false });
-        this.getControl('floor').setValue(data.floor?.floorId, { emitEvent: false });
+        this.getControl('location').setValue(locationId, { emitEvent: false });
+        this.getControl('building').setValue(buildingId, { emitEvent: false });
+        this.getControl('floor').setValue(floorId, { emitEvent: false });
         this.buildingSelected = data.building;
+        await this.getBookingRestrictions(floorId, month);
         this.resetDate();
         this.resetStartEndTime(
           this.buildingSelected?.bookingStartTime || '08:00 AM',
@@ -192,7 +276,28 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     if (!this.organizer) {
       return;
     }
-    this.loadAssets(true);
+    this.loadAssets();
+  }
+
+  onFocusOutEmail(): void {
+    const to = setTimeout(() => {
+      clearTimeout(to);
+      if (this.isDestroyed || this.isLoading) {
+        return;
+      }
+      const control = this.getControl('guestEmail');
+      if (!control?.valid) {
+        return;
+      }
+      const email = this.guest?.email;
+      if (!email) {
+        return;
+      }
+      if (equalsIgnoreCase(this.assets.guest, email)) {
+        return;
+      }
+      this.loadAssets();
+    }, 300);
   }
 
   onLocationChanged(): void {
@@ -248,41 +353,52 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => this.isOrgsLoading = false))
-        .subscribe((res: any[]) => {
+        .subscribe((res: Organizer[]) => {
+          if (this.isDestroyed) {
+            return;
+          }
           this.organizers = res;
         }), 'organizersSub');
   }
 
-  private loadAssets(force?: boolean): void {
-    this.isLoading = true;
+  private loadAssets(): void {
 
-    const mapBll = this.mapBll;
-    const res = mapBll?.assets;
-    if (!force && res) {
-      this.onAssets(res);
-      this.isLoading = false;
+    const org = this.organizerId;
+
+    if (!org) {
       return;
     }
 
-    let url = 'assets/get-assets';
-    if (this.organizer) {
-      url += `?organizer=${this.organizer.UserId}`;
+    const res = this.mapBll.assets[org];
+    if (res) {
+      this.onAssestsLoaded(res);
+      return;
     }
+
+    this.isLoading = true;
+
+    const url: string = `assets/get-assets?organizer=${org}`;
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => this.isLoading = false))
         .subscribe((res: any) => {
-          if (mapBll) {
-            mapBll.assets = res;
+          if (this.isDestroyed) {
+            return;
           }
-          this.onAssets(res);
+          this.mapBll.assets[org] = res;
+          this.onAssestsLoaded(res);
         }), 'assetsSub');
   }
 
-  private onAssets(res: any): void {
-    const assets = { locations: [], buildings: [], floors: [] };
-    this.allAssets = res;
-    this.allowedFloors = res.allowedFloors;
+  private onAssestsLoaded(res: any): void {
+    const assets = { locations: [], buildings: [], floors: [], guest: undefined };
+
+    const allowedFloors: string[] = res.allowedFloors;
+
+    if (this.guest) {
+      assets.guest = this.guest.email;
+    }
+
     assets.locations = res.data.map((x: any) => {
       return {
         locationId: x.locationId,
@@ -331,7 +447,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     this.allBuildings = assets.buildings;
     this.allFloors = assets.floors;
     this.allLocations = assets.locations;
-    this.assets = this.filterByAllowedFloors(assets);
+    this.filterByAllowedFloors(res, assets, allowedFloors);
 
     const loc = this.location;
     const building = this.building;
@@ -343,7 +459,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
       this.resetStartEndTime();
     }
 
-    if (!this.allowedFloors) {
+    if (!allowedFloors) {
       if (loc) {
         assets.buildings = assets.buildings.filter(x => x.locationId == loc);
       }
@@ -356,80 +472,94 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     this.assets = assets;
   }
 
-  private getBookingRestrictions(floorId, month, organizer) {
+  private async getBookingRestrictions(floorId: string, month: any): Promise<void> {
     return new Promise((resolve, _reject) => {
+
+      const res = this.bookingRestrictions;
+      if (res) {
+        this.applyBookingRestrictions(res);
+        resolve();
+        return;
+      }
+
+      this.isRestrictionsLoading = true;
       const formData = new FormData();
       formData.append('FloorId', floorId);
       formData.append('month', month.toString());
-      if (organizer) {
-        formData.append('organizer', organizer.UserId);
+      if (this.organizerId) {
+        formData.append('organizer', this.organizerId);
       }
-      this.isRestrictionsLoading = true;
       const url: string = 'user/booking-restriction';
       this.addSubscription(
         this.api.post(url, formData)
-          .pipe(take(1))
+          .pipe(take(1), finalize(() => this.isRestrictionsLoading = false))
           .subscribe((res: any) => {
-            if (res.building.advanceBookingDays && res.building.advanceBookingDays > 0) {
-              const advanceBookingDate = this.moment().add(res.building.advanceBookingDays - 1, 'days').toDate();
-              if (this.moment(this.date).isBefore(advanceBookingDate)) {
-                this.date = null;
-              }
+            if (this.isDestroyed) {
+              return;
             }
-            if (res.building.bookingDays && res.building.bookingDays > 0) {
-              const bookingLimitDate = this.moment().add(res.building.bookingDays - 1, 'days').toDate();
-              if (this.moment(this.date).isAfter(bookingLimitDate)) {
-                this.date = null;
-              }
-            }
-            if (res.weekdaysAllowed) {
-              if (!res.weekdaysAllowed.includes(this.moment(this.date).format('ddd'))) {
-                this.date = null;
-              }
-            }
-            if (res.areaBookedDates && res.areaBookedDates.length > 0) {
-              if (res.areaBookedDates.includes(this.moment(this.date).format('YYYY-MM-DD'))) {
-                this.date = null
-              }
-            }
-            if (res.floorCapacity && res.floorDates && res.floorDates.length > 0) {
-              if (res.floorDates.includes(this.moment(this.date).format('YYYY-MM-DD'))) {
-                this.date = null;
-              }
-            }
-            if (res.datesBlocked) {
-              if (res.datesBlocked.includes(this.moment(this.date).format('YYYY-MM-DD'))) {
-                this.date = null;
-              }
-            }
-
-            if (res.userWeeklyLimit) {
-              const startWeek = this.moment(this.date).startOf('isoWeek');
-              const endWeek = this.moment(this.date).endOf('isoWeek');
-              let count = 0;
-              if (res.userBookedDates) {
-                res.userBookedDates.forEach((bookedDate) => {
-                  if (this.moment(bookedDate).isSameOrAfter(startWeek) && this.moment(bookedDate).isSameOrBefore(endWeek)) {
-                    count++;
-                  }
-                })
-              }
-              if (count >= res.userWeeklyLimit) {
-                //this.date = null
-              }
-            }
-            this.isRestrictionsLoading = false;
-            resolve(true)
+            this.applyBookingRestrictions(res);
+            resolve();
           }), 'bookingRestrictionsSub');
     });
   }
 
-  private filterByAllowedFloors(assets: any): void {
+  private applyBookingRestrictions(res: any): void {
 
-    if (this.allowedFloors?.length > 0) {
+    if (res.building.advanceBookingDays > 0) {
+      const advanceBookingDate = this.moment().add(res.building.advanceBookingDays - 1, 'days').toDate();
+      if (this.moment(this.date).isBefore(advanceBookingDate)) {
+        this.date = null;
+        return;
+      }
+    }
 
-      assets.locations = this.allAssets.data.reduce((results, obj) => {
-        if (this.allowedFloors.includes(obj.floorId.toString())) results.push({ locationId: obj.locationId, locationName: obj.locationName, timeZone: obj.timeZone }) // modify is a fictitious function that would apply some change to the items in the array
+    if (res.building.bookingDays > 0) {
+      const bookingLimitDate = this.moment().add(res.building.bookingDays - 1, 'days').toDate();
+      if (this.moment(this.date).isAfter(bookingLimitDate)) {
+        this.date = null;
+        return;
+      }
+    }
+
+    if (res.weekdaysAllowed) {
+      if (!res.weekdaysAllowed.includes(this.moment(this.date).format('ddd'))) {
+        this.date = null;
+        return;
+      }
+    }
+
+    if (res.areaBookedDates?.length > 0) {
+      if (res.areaBookedDates.includes(this.moment(this.date).format('YYYY-MM-DD'))) {
+        this.date = null;
+        return;
+      }
+    }
+
+    if (res.floorCapacity && res.floorDates?.length > 0) {
+      if (res.floorDates.includes(this.moment(this.date).format('YYYY-MM-DD'))) {
+        this.date = null;
+        return;
+      }
+    }
+
+    if (res.datesBlocked) {
+      if (res.datesBlocked.includes(this.moment(this.date).format('YYYY-MM-DD'))) {
+        this.date = null;
+        return;
+      }
+    }
+  }
+
+  private filterByAllowedFloors(res: any, assets: any, allowedFloors?: string[]): void {
+    if (allowedFloors?.length > 0) {
+      assets.locations = res.data.reduce((results, obj) => {
+        if (allowedFloors.includes(obj.floorId.toString())) {
+          results.push({
+            locationId: obj.locationId,
+            locationName: obj.locationName,
+            timeZone: obj.timeZone
+          }); // modify is a fictitious function that would apply some change to the items in the array
+        }
         return results;
       }, []);
       assets.locations = assets.locations.filter((thing, index) => {
@@ -438,14 +568,14 @@ export class MapDetailsComponent extends BasePage implements OnInit {
           return JSON.stringify(obj) === _thing;
         });
       });
-      assets.buildings = this.allAssets.data.reduce((results, obj) => {
-        if (this.allowedFloors.includes(obj.floorId.toString())) results.push({
+      assets.buildings = res.data.reduce((results, obj) => {
+        if (allowedFloors.includes(obj.floorId.toString())) results.push({
           locationId: obj.locationId,
           buildingId: obj.buildingId,
           buildingName: obj.buildingName,
           bookingStartTime: obj.bookingStartTime,
           bookingEndTime: obj.bookingEndTime
-        }) // modify is a fictitious function that would apply some change to the items in the array
+        }); // modify is a fictitious function that would apply some change to the items in the array
         return results;
       }, []);
       assets.buildings = assets.buildings.filter((thing, index) => {
@@ -454,8 +584,14 @@ export class MapDetailsComponent extends BasePage implements OnInit {
           return JSON.stringify(obj) === _thing;
         });
       });
-      assets.floors = this.allAssets.data.reduce((results, obj) => {
-        if (this.allowedFloors.includes(obj.floorId.toString())) results.push({ buildingId: obj.buildingId, floorId: obj.floorId, floorName: obj.floorName }) // modify is a fictitious function that would apply some change to the items in the array
+      assets.floors = res.data.reduce((results, obj) => {
+        if (allowedFloors.includes(obj.floorId.toString())) {
+          results.push({
+            buildingId: obj.buildingId,
+            floorId: obj.floorId,
+            floorName: obj.floorName
+          }); // modify is a fictitious function that would apply some change to the items in the array
+        }
         return results;
       }, []);
       assets.floors = assets.floors.filter((thing, index) => {
@@ -487,7 +623,6 @@ export class MapDetailsComponent extends BasePage implements OnInit {
       assets.buildings = this.allBuildings;
       assets.floors = this.allFloors;
     }
-    return assets;
   }
 
   async popupDatePicker(e: Event): Promise<any> {
@@ -500,19 +635,22 @@ export class MapDetailsComponent extends BasePage implements OnInit {
       componentProps: {
         floorId: this.floor,
         selectedDate: this.date,
+        // bookingRestrictions: this.form.pristine ? this.bookingRestrictions : null,
         selectedType: 'single',
         timeZone: this.timeZone,
-        organizer: this.organizer
+        organizer: this.organizer,
+        guest: this.guest
       }
     });
 
     await popover.present();
 
-    this.datePickerData = await popover.onDidDismiss();
-    if (this.datePickerData.data) {
+    const datePickerData = await popover.onDidDismiss();
+    if (datePickerData.data) {
+      delete this.fromRestrictions;
       const loc = this.location;
       this.timeZone = this.allLocations.find(l => l.locationId == loc)?.timeZone;
-      this.date = this.moment(this.datePickerData.data).format('YYYY-MM-DD');
+      this.date = this.moment(datePickerData.data).format('YYYY-MM-DD');
       this.resetStartEndTime(
         this.buildingSelected?.bookingStartTime || '08:00 AM',
         this.buildingSelected?.bookingEndTime || '05:00 PM'
@@ -538,7 +676,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
   }
 
   canBookInTime(time: any, slot: string = ''): boolean {
-    //As per APD-3711
+    // As per APD-3711
     if (slot) {
       return true;
     }
@@ -576,7 +714,8 @@ export class MapDetailsComponent extends BasePage implements OnInit {
         timeZone: this.timeZone,
         startTime: this.sTime,
         endTime: this.eTime,
-        organizer: this.isOrganizer ? this.organizer : null
+        organizer: this.allowOrganizer ? this.organizer : null,
+        guest: this.allowGuestBooking ? this.guest : null
       });
     } else {
       this.modalController.dismiss();

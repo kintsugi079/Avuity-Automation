@@ -5,11 +5,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { Params, Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
-import { ApiService } from '../../../services/api/api.service';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
@@ -193,9 +192,7 @@ export class DownSensorPage extends BasePage implements OnInit {
     private downsensorBll: DownSensorBll,
     private nav: NavController,
     private dialog: MatDialog,
-    private route: ActivatedRoute,
-    private router: Router,
-    private api: ApiService
+    private router: Router
   ) {
     super(bll);
   }
@@ -208,7 +205,7 @@ export class DownSensorPage extends BasePage implements OnInit {
     this.displayedColumns.splice(0, 0, 'select'); // use unshift
     this.viewTabletSettings = true;
     this.setSelectionModel();
-    this.addSubscription(this.route.queryParams.subscribe(params => {
+    this.addSubscription(this.bll.route.queryParams.subscribe(params => {
       this.params = params;
       this.setSelections();
     }));
@@ -492,7 +489,7 @@ export class DownSensorPage extends BasePage implements OnInit {
     }
     const queryParams: any = ids.length ? { selectedDownSensors: ids.join() } : undefined;
     this.router.navigate([], {
-      relativeTo: this.route, // stay on same route
+      relativeTo: this.bll.route, // stay on same route
       queryParams: queryParams
     }).then(() => this.preventSelection = false);
   }
@@ -550,7 +547,7 @@ export class DownSensorPage extends BasePage implements OnInit {
         const sensors = this.selection.hasValue() ? this.selection.selected.join() : '';
         formData.append('sensors', sensors);
 
-        this.addSubscription(this.api.post(url, formData)
+        this.addSubscription(this.bll.api.post(url, formData)
           .pipe(
             take(1),
             finalize(() => this.busy = false)

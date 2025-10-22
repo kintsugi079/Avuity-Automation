@@ -155,11 +155,11 @@ export class CurrentOccupancyBll extends BaseReportBll {
           this.busySubject.next(false);
           switch (error.error?.statusCode) {
             case 404:
-              this.toast.presentToast(error.error?.message, 2000);
+              this.toast.presentToast(error.error?.message);
               this.storage.saveBuildingFloor(null);
               break;
             default:
-              this.toast.presentToast('Errors.Issue-connecting-to-server', 4000);
+              this.toast.presentToast('Errors.Issue-connecting-to-server');
               break;
           }
         }

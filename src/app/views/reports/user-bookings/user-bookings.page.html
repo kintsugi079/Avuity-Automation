@@ -176,7 +176,7 @@
                   <ion-icon class="text-[#0165C3] cursor-pointer"
                     src="./../../../../assets/icon/svg/checkmark-circle-outline.svg"></ion-icon>
                 </div>
-                <div *ngIf="!row.pastBooking" (click)="showConfirmDialog(row.areaId, row.UID, row.Id)"
+                <div *ngIf="!row.pastBooking && !row.isCancelled" (click)="showConfirmDialog(row.areaId, row.UID, row.Id)"
                   matTooltip="Delete Record" class="cursor-pointer">
                   <ion-icon class="text-[#0165C3] cursor-pointer" src="./../../../../assets/icon/svg/trash-outline.svg">
                   </ion-icon>

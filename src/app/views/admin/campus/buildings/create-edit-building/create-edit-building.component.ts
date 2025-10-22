@@ -29,7 +29,7 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
 
   locations: any;
 
-  buildingForm!: FormGroup;
+  form!: FormGroup;
 
   allowedBooking: any
 
@@ -59,37 +59,37 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
     this.addSubscription(this.bll.locations$.subscribe(res => {
       this.locations = res
       if (this.locations && this.locationId) {
-        this.buildingForm.controls['LocationId'].setValue(this.locationId)
+        this.form.controls['LocationId'].setValue(this.locationId)
       }
       this.bll.checkAllowedBookings()
     }));
     this.addSubscription(this.bll.isAllowedBooking$.subscribe(res => {
       if (res) {
         this.allowedBooking = res
-        this.buildingForm.controls['is_allowed_booking'].setValue(res)
+        this.form.controls['is_allowed_booking'].setValue(res)
         if (res == 1) {
-          this.buildingForm.get('bookingDays').setValidators(Validators.required);
-          this.buildingForm.get('bookingTime').setValidators(Validators.required);
-          this.buildingForm.get('checkInTimeLimit').setValidators(Validators.required);
+          this.form.get('bookingDays').setValidators(Validators.required);
+          this.form.get('bookingTime').setValidators(Validators.required);
+          this.form.get('checkInTimeLimit').setValidators(Validators.required);
         } else {
-          this.buildingForm.get('bookingDays').setValidators(Validators.nullValidator);
-          this.buildingForm.get('bookingTime').setValidators(Validators.nullValidator);
-          this.buildingForm.get('checkInTimeLimit').setValidators(Validators.nullValidator);
+          this.form.get('bookingDays').setValidators(Validators.nullValidator);
+          this.form.get('bookingTime').setValidators(Validators.nullValidator);
+          this.form.get('checkInTimeLimit').setValidators(Validators.nullValidator);
         }
       }
     }));
 
     this.populateLocations()
     if (this.type == 'edit') {
-      this.buildingForm.patchValue(this.buildingData);
-      this.buildingForm.controls['latlng'].disable();
+      this.form.patchValue(this.buildingData);
+      this.form.controls['latlng'].disable();
       const isActive = toBoolean(this.buildingData?.isActive);
-      this.buildingForm.controls['isActive'].setValue(isActive);
+      this.form.controls['isActive'].setValue(isActive);
     }
   }
 
   private createForm(): void {
-    this.buildingForm = this.formBuilder.group({
+    this.form = this.formBuilder.group({
       buildingSpaceId: [],
       BuildingId: [''],
       LocationId: ['', Validators.required],
@@ -117,7 +117,7 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
   }
 
   onCreateUpdateBuilding() {
-    this.bll.createUpdateBuilding(this.buildingForm.value)
+    this.bll.createUpdateBuilding(this.form.value)
   }
 
   onCancel(): void {

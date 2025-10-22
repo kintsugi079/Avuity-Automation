@@ -25,7 +25,7 @@ export class ModalPanelComponent extends Base implements AfterViewInit {
   @Output('close') close$ = new EventEmitter<Result>();
 
   @Input() backdropDismiss: boolean;
-  
+
   @Input() showBackdrop: boolean = true;
 
   private parentOverflow: string;
@@ -57,6 +57,9 @@ export class ModalPanelComponent extends Base implements AfterViewInit {
     // https://angular.io/errors/NG0100
     // One way to prevent this need to set UI component inside setTimeout callback method.
     const to = setTimeout(() => {
+      if (this.isDestroyed) {
+        return;
+      }
       clearTimeout(to);
       this.onInitializeComponent();
     });

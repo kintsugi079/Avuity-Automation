@@ -1,15 +1,13 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { PopoverController } from '@ionic/angular';
+import * as ExcelJS from 'exceljs';
+import { saveAs } from 'file-saver';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
-import { StorageService } from '../../../services/storage/storage.service';
-import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
 import { BaseReport } from '../../reports/base.report';
+import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
 import { MotionZoneReportBll } from './motion-zone-report.bll';
-import * as ExcelJS from 'exceljs';
-import { saveAs } from 'file-saver';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,
@@ -47,8 +45,7 @@ export class MotionZoneReportPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: MotionZoneReportBll,
-    public popoverController: PopoverController,
-    private storage: StorageService
+    public popoverController: PopoverController
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -71,13 +68,13 @@ export class MotionZoneReportPage extends BaseReport implements OnInit {
     this.isLoading$ = this.bll.isLoading$;
     this.isResponseLoading$ = this.bll.isResponseLoading$;
 
-    this.storage.getAccessRole().then((access: any) => {
+    this.bll.storage.getAccessRole().then((access: any) => {
       const technology = access.TECHNOLOGY as string[];
       this.canManageSensor = technology?.includes('sensorManage');
     });
 
     this.bll.getSensorAssets().then(() => {
-      this.storage.getReportsData().then((data) => {
+      this.bll.storage.getReportsData().then((data) => {
         if (data) {
           let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
           if (storage_location) {
@@ -91,7 +88,7 @@ export class MotionZoneReportPage extends BaseReport implements OnInit {
               if (storage_building) {
                 this.bll.selectedBuildingObj = storage_building
                 this.bll.selectedBuilding = storage_building.buildingId
-                if (this.bll.selectedBuilding){
+                if (this.bll.selectedBuilding) {
                   this.bll.assets.floors = this.bll.assets.floors.filter((floor) => {
                     return floor.buildingId === this.bll.selectedBuilding;
                   });
@@ -313,8 +310,8 @@ export class MotionZoneReportPage extends BaseReport implements OnInit {
 
       // Generate Excel file
       const buffer = await workbook.xlsx.writeBuffer();
-      const blob = new Blob([buffer], { 
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' 
+      const blob = new Blob([buffer], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
       });
       saveAs(blob, 'Motion_Zone_Report.xlsx');
     } catch (error) {

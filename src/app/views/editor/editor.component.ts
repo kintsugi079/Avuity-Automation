@@ -693,6 +693,9 @@ export class EditorComponent extends RoutePage implements OnInit, AfterViewInit,
 
 function openURL(url: string, inWindow?: boolean): void {
   const to = setTimeout(() => {
+    if (this.isDestroyed) {
+      return;
+    }
     clearTimeout(to);
     try {
       if (inWindow) {

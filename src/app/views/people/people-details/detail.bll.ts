@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
+import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { TranslateService } from '@ngx-translate/core';
 import moment from 'moment-timezone';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import { ApiService } from '../../../services/api/api.service';
 import { DetailChangeService } from './detail-change.service';
-import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 
 @Injectable()
 export class DetailBll {
@@ -108,9 +108,9 @@ export class DetailBll {
     })
   }
 
-  async getBookings(timezone: string, start: string, end: string) {
+  async getBookings(timeZone: string, start: string, end: string) {
     this.isLoading.next(true);
-    let url: string = `community/get-bookings?UserId=${this.userId}&start=${start}&end=${end}&timeZone=${timezone}`;
+    let url: string = `community/get-bookings?UserId=${this.userId}&start=${start}&end=${end}&timeZone=${timeZone}`;
     this.api.get(url).pipe(take(1)).subscribe((res: any) => {
       if (res.items.length === 0) {
         this.bookingsNotFound = true;
@@ -151,12 +151,12 @@ export class DetailBll {
     this.date = moment().format("YYYY-MM-DD");
     this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
     this.dayName = [this.translate.instant("Date-picker.weekdays.sunday"), this.translate.instant("Date-picker.weekdays.monday"), this.translate.instant("Date-picker.weekdays.tuesday"), this.translate.instant("Date-picker.weekdays.wednesday"), this.translate.instant("Date-picker.weekdays.thursday"), this.translate.instant("Date-picker.weekdays.friday"), this.translate.instant("Date-picker.weekdays.saturday")]
-    
+
     // For mat-calendar, we don't need to convert to events
     // The calendar will handle date selection and we'll filter bookings based on selected date
   }
 
-  
+
 
   async translateMonths() {
     for (let i = 0; i < 12; i++) {
@@ -197,12 +197,12 @@ export class DetailBll {
       return '';
     }
     const dateString = moment(cellDate).format('YYYY-MM-DD');
-  
+
     // Find the day configuration for this date
-    const dayConfig = this._daysConfig?.find(config => 
-       moment(config.date).format('YYYY-MM-DD') === dateString
+    const dayConfig = this._daysConfig?.find(config =>
+      moment(config.date).format('YYYY-MM-DD') === dateString
     );
-    
+
     if (dayConfig) {
       return dayConfig.cssClass || '';
     }
@@ -216,16 +216,16 @@ export class DetailBll {
     // Check if date is today or later (basic filter)
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    if (date < today) {return false;}
-    if (date > this.endDate) {return false;}
-    
+    if (date < today) { return false; }
+    if (date > this.endDate) { return false; }
+
     // Check daysConfig for specific date restrictions
     const dateString = moment(date).format('YYYY-MM-DD');
-    const dayConfig = this._daysConfig?.find(config => 
+    const dayConfig = this._daysConfig?.find(config =>
       moment(config.date).format('YYYY-MM-DD') === dateString
     );
     // If date has a configuration and is marked as disabled, filter it out
-    if (dayConfig){
+    if (dayConfig) {
       return dayConfig.disable ? false : true;
     }
     return true;

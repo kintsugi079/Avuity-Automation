@@ -37,9 +37,9 @@ export abstract class TourComponent extends Base implements ITour {
       enableBackdrop: true,
       closeOnOutsideClick: true
     });
-    const router = this.injector.get(Router);
+    const router: Router = this.injector.get(Router);
     this.addSubscription(router.events
-      .subscribe(event => {
+      .subscribe((event: any) => {
         if (event instanceof NavigationStart) {
           this.end();
         }

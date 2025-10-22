@@ -221,7 +221,11 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
 
   setInputFocus() {
     $('.md-drppicker').hide();
-    setTimeout(function () {
+    const to = setTimeout(() => {
+      clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
       //alert($('#date-picker').offset().top);
       $('.md-drppicker').css({ "top": $('#date-picker').offset().top + 20 + "px" });
       $('.md-drppicker').show();

@@ -1,16 +1,15 @@
 import { AfterViewInit, Component, DoCheck, ElementRef, ViewChild } from '@angular/core';
+import { MatCalendar } from '@angular/material/datepicker';
 import { MatTabGroup } from '@angular/material/tabs';
 import { ModalController, NavController } from '@ionic/angular';
 import moment from 'moment-timezone';
 import { DeviceService } from '../../services/device/device.service';
-import { StorageService } from '../../services/storage/storage.service';
 import { GroupsPage } from '../groups/groups.page';
 import { CreateGroupPage } from '../modals/create-group/create-group.page';
 import { DetailChangeService } from './people-details/detail-change.service';
 import { DetailBll } from './people-details/detail.bll';
 import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
-import { MatCalendar } from '@angular/material/datepicker';
 
 @Component({
   standalone: false,
@@ -34,7 +33,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   isLoading: boolean = false;
   isLoadingDetail: boolean = false;
   private _isLoadingDetail: boolean = false;
-  timezone: string;
+  private timeZone: string;
   start: string;
   end: string;
   showGroups = true;
@@ -43,13 +42,12 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   selectedDate: Date = new Date();
 
   get baseUrl(): string {
-    return this.storage.baseUrl;
+    return this.bll.storage.baseUrl;
   }
 
   constructor(
     private device: DeviceService,
     private modalController: ModalController,
-    private storage: StorageService,
     private nav: NavController,
     private detailChangeService: DetailChangeService,
     public bll: PeopleBll,
@@ -62,16 +60,16 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.bll.getSearchBar(this.searchBar, this.searchBarMobile);
   }
 
+  ngDoCheck(): void {
+    this.isLoadingDetail = this._isLoadingDetail;
+  }
+
   onDateClick(date: Date) {
     this.selectedDate = date;
     this.calendar?.updateTodaysDate();
     if (this.dbll && this.dbll.onDateChange) {
       this.dbll.onDateChange(moment(date).format('YYYY-MM-DD'));
     }
-  }
-
-  ngDoCheck(): void {
-    this.isLoadingDetail = this._isLoadingDetail;
   }
 
   watchDetailChange() {
@@ -88,7 +86,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     // this.bll.selectedPeopleFilter = 'All';
     this.start = moment().format('YYYY-MM-DDTHH:mm:ss');
     this.end = moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.timezone = moment.tz.guess();
+    this.timeZone = moment.tz.guess();
     this.bll.isLoading$.subscribe(x => this.isLoading = x);
     this.dbll.isLoading$.subscribe(x => this._isLoadingDetail = x);
     this.bll.getPeopleList();
@@ -99,11 +97,11 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.watchDetailChange();
   }
 
-  segmentChanged(event) {
-    if (event.detail.value === 'calendar') {
+  segmentChanged(event: any): void {
+    if (event.detail.value == 'calendar') {
       if (!this.segmentIterate) {
         this.segmentIterate = true;
-        this.dbll.getBookings(this.timezone, this.start, this.end);
+        this.dbll.getBookings(this.timeZone, this.start, this.end);
       }
     }
   }
@@ -123,8 +121,11 @@ export class PeoplePage implements AfterViewInit, DoCheck {
 
   onChange() {
     const to = setTimeout(() => {
+      if (!this.bll) {
+        return;
+      }
       this.bll.getSearchBar(this.searchBar, this.searchBarMobile);
-      this.selectedIndex = this.storage.selectedTabIndex;
+      this.selectedIndex = this.bll.storage.selectedTabIndex;
       clearTimeout(to);
     }, 300);
   }
@@ -196,7 +197,5 @@ export class PeoplePage implements AfterViewInit, DoCheck {
           }
         });
   }
-
-
 
 }

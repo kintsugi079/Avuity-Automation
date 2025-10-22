@@ -67,6 +67,7 @@ export abstract class BaseService extends BaseMoment {
         return this.storage.baseUrl;
     }
 
+    // Site organization name
     get organization(): string {
         return this.storage.organization;
     }
