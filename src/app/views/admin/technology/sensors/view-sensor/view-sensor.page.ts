@@ -6,7 +6,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import Map from 'ol/Map';
 import { take } from 'rxjs';
@@ -108,7 +107,6 @@ export class ViewSensorPage extends BasePage implements OnInit {
   }
 
   constructor(
-    private router: Router,
     private dialog: MatDialog,
     private datePipe: DatePipe,
     public sensorsBll: SensorsBll,
@@ -302,7 +300,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
         }
         this.sensorsBll.deleteSensor(sensor, () => {
           this.bll.toast.showSnackbar({ message: 'Deleted successfully', panelClass: 'success' });
-          this.router.navigate(['/sensors']);
+          this.bll.router.navigate(['/sensors']);
         });
       });
 
@@ -371,11 +369,11 @@ export class ViewSensorPage extends BasePage implements OnInit {
   }
 
   onCancel(): void {
-    this.router.navigate(['/sensors']);
+    this.bll.router.navigate(['/sensors']);
   }
 
   onUpdate(sensorId: string): void {
-    this.router.navigate(['/sensors/edit-sensor', sensorId]);
+    this.bll.router.navigate(['/sensors/edit-sensor', sensorId]);
   }
 
   signalLevelImage(signalVal: string): string | undefined {

@@ -79,15 +79,17 @@ export class MenuService extends Base {
     if (url == state) {
       return;
     }
-    if (state == '/home' && url != '/home') {
-      window.history.pushState({}, 'Home', '/home');
+    if (url.startsWith('/admin/') && url != '/admin/client-dashboard') {
+      window.history.pushState({}, 'Client Dashboard', '#/admin/client-dashboard');
+    } else if (state == '/home' && url != '/home') {
+      window.history.pushState({}, 'Home', '#/home');
     }
     this.router.navigate([url], { replaceUrl: true });
   }
 
-  updateMenu(force?: boolean, loadCommandCenter?: boolean): void {
+  updateMenu(commandCenter?: boolean): void {
 
-    if (this.initializing && !force) {
+    if (this.initializing) {
       return;
     }
 
@@ -95,7 +97,7 @@ export class MenuService extends Base {
     delete this.selection;
 
     // Check command center pages   
-    if (loadCommandCenter) {
+    if (commandCenter) {
       const p: PageView[] = copy(commandCenterPages);
       const org = this.storage.organization;
       if (org) {

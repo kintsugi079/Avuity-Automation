@@ -33,13 +33,13 @@ export class ViewLocationComponent extends BasePage implements OnInit {
     'star'
   ];
 
-  get locationData(): Location {
-    return this.data.location;
+  get locationId(): string {
+    return this.data.location.LocationId;
   }
 
   get allowed(): boolean {
     const locations = this.bll.allowedLocations || [];
-    return locations.length ? locations.includes(this.locationData.LocationId) : true;
+    return locations.length ? locations.includes(this.locationId) : true;
   }
 
   private _canViewBuilding: boolean;
@@ -67,27 +67,30 @@ export class ViewLocationComponent extends BasePage implements OnInit {
   }
 
   constructor(
-    public bll: ViewLocationBll,
-    private dialog: MatDialog,
     @Inject(MAT_DIALOG_DATA) public data: DialogData,
     private dialogRef: MatDialogRef<ViewLocationComponent>,
-    private nav: NavController
+    private nav: NavController,
+    public bll: ViewLocationBll,
+    private dialog: MatDialog
   ) {
     super();
-    this.dialogRef.disableClose = true;
   }
 
   ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.location$.subscribe(res => {
       if (res) {
-        this.location = res[0]
+        this.location = res[0];
       }
     }));
-    if (this.locationData.LocationId) {
-      this.getBuildings(this.locationData.LocationId);
-    } else {
-      this.getBuildings(this.location.LocationId);
+
+    this.addSubscription(this.bll.buildings$.subscribe(res => {
+      this.dataSourceBuildings = new MatTableDataSource(res);
+    }));
+
+    const loc = this.locationId;
+    if (loc) {
+      this.bll.loadBuildings(loc);
     }
 
     this.bll.storage.getAccessRole().then((access: any) => {
@@ -99,26 +102,19 @@ export class ViewLocationComponent extends BasePage implements OnInit {
     });
   }
 
-  getBuildings(id: string) {
-    this.addSubscription(this.bll.buildings$.subscribe(res => {
-      this.dataSourceBuildings = new MatTableDataSource(res);
-    }));
-    this.bll.loadBuildings(id)
+  viewBuilding(building: Building): void {
+    this.dialogRef.close();
+    this.nav.navigateForward('buildings', { state: { building, modal: 'view' } });
   }
 
-  createBuilding(locationId: string) {
-    this.dialogRef.close()
-    this.nav.navigateRoot('buildings', { state: { locationId: locationId, modal: 'create' } })
+  createBuilding(locationId: string): void {
+    this.dialogRef.close();
+    this.nav.navigateForward('buildings', { state: { locationId, modal: 'create' } });
   }
 
-  viewBuilding(building: Building) {
-    this.dialogRef.close()
-    this.nav.navigateRoot('buildings', { state: { building: building, modal: 'view' } })
-  }
-
-  editBuilding(building: Building) {
-    this.dialogRef.close()
-    this.nav.navigateRoot('buildings', { state: { building: building, modal: 'edit' } })
+  editBuilding(building: Building): void {
+    this.dialogRef.close();
+    this.nav.navigateForward('buildings', { state: { building, modal: 'edit' } });
   }
 
   deleteBuilding(building: Building): void {
@@ -145,8 +141,9 @@ export class ViewLocationComponent extends BasePage implements OnInit {
         if (!result) {
           return;
         }
-        if (this.locationData.LocationId) {
-          this.bll.deleteBuilding(building.BuildingId, this.locationData.LocationId)
+        const loc = this.locationId;
+        if (loc) {
+          this.bll.deleteBuilding(building.BuildingId, loc)
         }
       });
   }

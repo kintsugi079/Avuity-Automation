@@ -446,7 +446,8 @@
 
                     <div class="col-span-6 sm:col-span-3" *ngIf="autoAccept != null">
                       <label class="block text-sm font-medium text-gray-700">Auto Accept Follow Request</label>
-                      <ion-select mode="md" (ionChange)="onAutoAcceptChange($event)" [value]="autoAccept" interface="popover" label-placement="floating"
+                      <ion-select mode="md" (ionChange)="onAutoAcceptChange($event)" [value]="autoAccept"
+                        interface="popover" label-placement="floating"
                         class="disabled:contrast-75 bg-primary-background text-gray-700">
                         <ion-select-option [value]="1">Yes</ion-select-option>
                         <ion-select-option [value]="0">No</ion-select-option>

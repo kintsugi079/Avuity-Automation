@@ -34,7 +34,6 @@ export class ViewNeighborhoodComponent extends BasePage implements OnInit {
     private dialogRef: MatDialogRef<ViewNeighborhoodComponent>
   ) {
     super();
-    this.dialogRef.disableClose = true;
   }
 
   ngOnInit(): void {

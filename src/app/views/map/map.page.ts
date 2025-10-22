@@ -148,6 +148,7 @@ export class MapPage extends BasePage {
   }
 
   ionViewWillLeave(): void {
+    super.ionViewWillLeave();
     this.bll.clearRecentBookings();
   }
 

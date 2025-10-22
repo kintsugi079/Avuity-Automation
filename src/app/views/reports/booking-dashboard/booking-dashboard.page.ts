@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
@@ -51,15 +50,14 @@ export class BookingDashboardPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: BookingDashboardBll,
-    private formBuilder: FormBuilder,
-    private router: Router
+    private formBuilder: FormBuilder
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
     this.bookingDashboardForm = this.formBuilder.group({
       locationId: [{ value: '0' }],
-      buildingId: [{ value: '0' }],
-    })
+      buildingId: [{ value: '0' }]
+    });
   }
 
   ngOnInit(): void {
@@ -197,7 +195,7 @@ export class BookingDashboardPage extends BaseReport implements OnInit {
         endDate: this.moment(this.end).format('YYYY-MM-DD')
       }
     };
-    const route = this.router.serializeUrl(this.router.createUrlTree(['/booking-heat-map'], queryParams));
+    const route = this.bll.router.serializeUrl(this.bll.router.createUrlTree(['/booking-heat-map'], queryParams));
     const url = `${baseUrl}${route}`;
     const newTab = window.open(url, '_blank');
     if (newTab) {

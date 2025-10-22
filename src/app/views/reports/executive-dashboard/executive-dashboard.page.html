@@ -67,22 +67,11 @@
 
         <div class="flex flex-row space-x-2 field-row">
           <div class="field">
-            <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
-            <input type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)"
-              [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false" [(ngModel)]="bll.dateSelection"
-              [alwaysShowCalendars]="true" [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges"
-              [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom range' }"
-              [linkedCalendars]="true" (blur)="afterBlurDatePicker($event)"
-              class="date-picker w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4"
-              placeholder="Select date range" />
-            <ion-text color="danger" *ngIf="datePickerError">
-              <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                  color="danger" size="small"></ion-icon>
-                <span>Invalid date range</span>
-              </div>
-            </ion-text>
+            <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+            </mat-date-range>
           </div>
+
           <div class="field">
             <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
             <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
@@ -142,7 +131,7 @@
         </div>
 
         <div class="mt-4">
-          <button [disabled]="!canSearch || datePickerError" (click)="onSearch()" size="large"
+          <button [disabled]="!canSearch" (click)="onSearch()" size="large"
             class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
             <span class="text-white text-xl font-medium">Search</span>
             <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"

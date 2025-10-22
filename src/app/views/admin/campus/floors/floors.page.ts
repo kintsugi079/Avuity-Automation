@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
@@ -20,7 +20,7 @@ import { ViewFloorComponent } from './view-floor/view-floor.component';
   styleUrls: ['./floors.page.scss'],
   providers: [FloorsBll]
 })
-export class FloorsPage extends BasePage implements OnInit {
+export class FloorsPage extends BasePage implements OnInit, AfterViewInit {
 
   @ViewChild(PagerComponent) pager!: PagerComponent;
 
@@ -117,15 +117,24 @@ export class FloorsPage extends BasePage implements OnInit {
 
     this.loadBuildings();
 
-    const building = history.state.buildingId;
-    const floor = history.state.floor;
-    if (floor) {
-      switch (history.state.modal) {
-        case 'view':
-          this.viewFloor(floor);
-          break;
+    this.bll.storage.getAccessRole().then((access: any) => {
+      const config = access?.CAMPUS as string[];
+      this._canView = config?.includes('floorView');
+      this._canCreate = config?.includes('floorCreate');
+      this._canUpdate = config?.includes('floorUpdate');
+      this._canDelete = config?.includes('floorDelete');
+    });
+  }
+
+  ngAfterViewInit(): void {
+    const state = this.bll.router.currentNavigation()?.extras?.state as any;
+    const buildingId = state?.buildingId;
+    const floor = state?.floor;
+    if (buildingId || floor) {
+      const modal = state?.modal;
+      switch (modal) {
         case 'create':
-          this.createEditFloor('create');
+          this.createEditFloor('create', null, buildingId);
           break;
         case 'edit':
           this.createEditFloor('edit', floor);
@@ -134,20 +143,8 @@ export class FloorsPage extends BasePage implements OnInit {
           this.viewFloor(floor);
           break;
       }
+      this.clearHistory();
     }
-
-    // FIXME
-    if (building) {
-      this.createEditFloor('create', null, building);
-    }
-
-    this.bll.storage.getAccessRole().then((access: any) => {
-      const config = access?.CAMPUS as string[];
-      this._canView = config?.includes('floorView');
-      this._canCreate = config?.includes('floorCreate');
-      this._canUpdate = config?.includes('floorUpdate');
-      this._canDelete = config?.includes('floorDelete');
-    });
   }
 
   loadBuildings(): void {
@@ -182,8 +179,7 @@ export class FloorsPage extends BasePage implements OnInit {
     const dialogRef = this.dialog.open(ViewFloorComponent, {
       data,
       width: '60rem',
-      minHeight: '500px',
-      disableClose: true
+      minHeight: '500px'
     });
     dialogRef.afterClosed().subscribe((confirmed: boolean) => {
       if (confirmed) {
@@ -283,7 +279,7 @@ export class FloorsPage extends BasePage implements OnInit {
   }
 
   viewBuilding(buildingId: string): void {
-    this.nav.navigateRoot('buildings', { state: { building: { BuildingId: buildingId }, modal: 'view' } });
+    this.nav.navigateForward('buildings', { state: { building: { BuildingId: buildingId }, modal: 'view' } });
   }
 
   viewMap(floor: Floor): void {

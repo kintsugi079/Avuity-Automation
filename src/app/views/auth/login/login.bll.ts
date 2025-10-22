@@ -26,7 +26,7 @@ export class LoginBll extends BaseBll {
   }
 
   userLogin(formData: FormData): void {
-    const redirectUrl = history.state.redirectUrl;
+
     this.errorSubject.next(false)
     this.loadingSubject.next(true);
     const url: string = 'user/login';
@@ -36,11 +36,11 @@ export class LoginBll extends BaseBll {
         .subscribe({
           next: (res: any) => {
             if (res.statusCode == 200) {
+              const redirectUrl = history.state.redirectUrl;
               this.toast.presentToast('Auth.messages.login-success', 2000, 'success');
               res.user.role = res.roleName;
               res.user.bookingRestrictionName = res.bookingRestrictionName;
               this.storage.setUser(res.user).then(() => {
-                // this.menu.updateMenu(true);
                 if (this.isMobileDevice) {
                   if (redirectUrl && redirectUrl.includes('wayfinder-route/')) {
                     const url: string = redirectUrl.split('wayfinder-route/')[1];

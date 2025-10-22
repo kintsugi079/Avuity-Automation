@@ -7,7 +7,7 @@
 
     <div [formGroup]="calendarForm" novalidate
       class="flex flex-col rounded-sm items-stretch divide-y-2 bg-[#F4F4F4]/20 m-2">
-      <ion-select [interfaceOptions]="{size: 'cover'}" color="primary"
+      <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" color="primary"
         class="rounded-sm h-8 w-full shadow-sm border-gray-300 bg-[#E5E5E5]" interface="popover"
         (ionChange)="LocationChange($event)" formControlName="locationId"
         placeholder="{{'General.select-location'|translate}}" label-placement="floating">
@@ -15,7 +15,7 @@
           {{location.locationName}}</ion-select-option>
       </ion-select>
 
-      <ion-select [interfaceOptions]="{size: 'cover'}"
+      <ion-select mode="md" [interfaceOptions]="{size: 'cover'}"
         class="rounded-sm h-8 w-full shadow-sm border-gray-300 bg-[#E5E5E5] mt-2" interface="popover"
         [attr.disabled]="!bll.selectedLocation || bll.selectedLocation==='' || bll.selectedLocation === undefined"
         (ionChange)="BuildingChange($event)" formControlName="buildingId"
@@ -97,7 +97,7 @@
         </ion-select>
       </div>
       <form [formGroup]="calendarForm" novalidate class="flex items-center gap-1 justify-center flex-wrap">
-        <ion-select #selectLocation [interfaceOptions]="{size: 'cover'}" color="primary"
+        <ion-select mode="md" #selectLocation [interfaceOptions]="{size: 'cover'}" color="primary"
           class="border-2 rounded-sm w-64 h-7 shadow-sm border-gray-300 bg-[#F6F6F9]" interface="popover"
           (ionChange)="LocationChange($event)" formControlName="locationId" placeholder='Select Location'
           label-placement="floating">
@@ -106,7 +106,7 @@
           </ion-select-option>
         </ion-select>
 
-        <ion-select #selectBuilding [interfaceOptions]="{size: 'cover'}"
+        <ion-select mode="md" #selectBuilding [interfaceOptions]="{size: 'cover'}"
           class="border-2 rounded-sm w-64 h-7 shadow-sm border-gray-300 bg-[#F6F6F9]" interface="popover"
           [attr.disabled]="!bll.selectedLocation || bll.selectedLocation===''" (ionChange)="BuildingChange($event)"
           formControlName="buildingId" placeholder="Select Building" label-placement="floating">

@@ -1,6 +1,6 @@
 import { HttpStatusCode } from '@angular/common/http';
 import { Injector } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../services/api/api.service';
 import { StorageService } from '../services/storage/storage.service';
 import { ToastService } from '../services/toast/toast.service';
@@ -38,6 +38,14 @@ export abstract class BaseService extends BaseMoment {
             this._route = this.injector.get(ActivatedRoute);
         }
         return this._route;
+    }
+
+    private _router: Router;
+    get router(): Router {
+        if (!this._router) {
+            this._router = this.injector.get(Router);
+        }
+        return this._router;
     }
 
     readonly errorFn = (error: any) => {

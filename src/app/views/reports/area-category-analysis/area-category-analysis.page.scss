@@ -187,26 +187,3 @@
 .action-icon {
     color: #aaa;
 }
-
-/* Expand/Collapse animations using native CSS and Angular animate.enter/leave */
-.detail-expand-enter {
-  animation: detailExpandOpen 225ms cubic-bezier(0.4, 0.0, 0.2, 1);
-}
-
-.detail-expand-leave {
-  /* Starting style is applied at the beginning of the leave transition */
-  @starting-style {
-    max-height: 1000px;
-  }
-  transition: max-height 225ms cubic-bezier(0.4, 0.0, 0.2, 1);
-  max-height: 0;
-}
-
-@keyframes detailExpandOpen {
-  from {
-    max-height: 0;
-  }
-  to {
-    max-height: 1000px;
-  }
-}

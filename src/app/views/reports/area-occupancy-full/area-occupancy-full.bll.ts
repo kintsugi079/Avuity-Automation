@@ -62,7 +62,7 @@ export class AreaOccupancyFullBll extends BaseReportBll {
   public tableData$ = this.tableDataSubject.asObservable();
 
   get canSearch(): boolean {
-    return !!this.location && this.selectedFloors?.length > 0 && this.weekdays.length > 0 && this.allAreaTypes.length > 0 && !this.timeError;
+    return !!this.location && this.selectedFloors?.length > 0 && this.weekdays.length > 0 && this.allAreaTypes.length > 0 && !this.dateError && !this.timeError;
   }
 
   constructor(injector: Injector) {
@@ -379,8 +379,8 @@ export class AreaOccupancyFullBll extends BaseReportBll {
     const responseData = [];
     const result = groupBy(areaOccupancyData, 'AreaId');
 
-    
-    
+
+
     Object.entries(result).forEach((item, index) => {
       const areaId = item[0];
       var areaDataArr: any = item[1];
@@ -388,7 +388,7 @@ export class AreaOccupancyFullBll extends BaseReportBll {
       occupancy.barChartData = [];
       const areaName = this.assets.areas.find(item => item.id == areaId)?.name;
       const areaSeries = {
-        name: areaName + (occupancy.interval=='1d'?'(Peak)':''),
+        name: areaName + (occupancy.interval == '1d' ? '(Peak)' : ''),
         type: 'line',
         data: [],
         itemStyle: { color: colors[index] }
@@ -400,28 +400,28 @@ export class AreaOccupancyFullBll extends BaseReportBll {
       let startTime = this.moment(this.startTime, 'hh:mm A');
       let endTime = this.moment(this.endTime, 'hh:mm A');
 
-      if(occupancy.interval=='1d'){
-        let dayDataArray:any[] = [];
+      if (occupancy.interval == '1d') {
+        let dayDataArray: any[] = [];
         for (var m = moment(this.dateRange.from); m.isSameOrBefore(moment(this.dateRange.to)); m.add(1, 'days')) {
-          let weekday = this.weekdayList.find(day => day.label == m.format('ddd')).value, currDay = m.format('YYYY-MM-DD'), dayData:any={};
-          if(this.weekdays.includes(weekday)){
+          let weekday = this.weekdayList.find(day => day.label == m.format('ddd')).value, currDay = m.format('YYYY-MM-DD'), dayData: any = {};
+          if (this.weekdays.includes(weekday)) {
             let dataArray = areaDataArr.filter(item => moment(item.startTs).format('YYYY-MM-DD') == currDay);
-            if(dataArray){
+            if (dataArray) {
               let inCount = 0, outCount = 0, peakOccupancy = 0, areaOccupancy = null;
               dataArray.forEach((a: any) => {
-                dayData = {...a};
-                if(areaOccupancy==null){
+                dayData = { ...a };
+                if (areaOccupancy == null) {
                   areaOccupancy = a.occupancy;
-                }else{
+                } else {
                   areaOccupancy = areaOccupancy + a.inCount - a.outCount;
                 }
                 if (areaOccupancy < 0) {
                   areaOccupancy = 0;
                 }
                 if (a.endTs && a.startTs && moment(a.endTs.split(' ')[1], 'HH:mm:ss').diff(startTime) > 0 && moment(a.startTs.split(' ')[1], 'HH:mm:ss').diff(endTime) < 0) {
-                  inCount+=a.inCount;
-                  outCount+=a.outCount;
-                  peakOccupancy = areaOccupancy>peakOccupancy?areaOccupancy:peakOccupancy;
+                  inCount += a.inCount;
+                  outCount += a.outCount;
+                  peakOccupancy = areaOccupancy > peakOccupancy ? areaOccupancy : peakOccupancy;
                 }
               });
               dayData.startTs = currDay + ' ' + startTime.format('HH:mm:ss');
@@ -464,7 +464,7 @@ export class AreaOccupancyFullBll extends BaseReportBll {
           a.areaName = areaName;
 
           occupancy.xAxisData.push(a.endTs);
-          if(occupancy.interval=='1d'){
+          if (occupancy.interval == '1d') {
             occupancy.barChartData.push(a.inCount);
           }
           areaSeries.data.push(a.areaOccupancy);
@@ -485,12 +485,12 @@ export class AreaOccupancyFullBll extends BaseReportBll {
         }
       });
 
-      occupancy.legend.data.push(areaName + (occupancy.interval=='1d'?'(Peak)':''));
+      occupancy.legend.data.push(areaName + (occupancy.interval == '1d' ? '(Peak)' : ''));
       occupancy.legend.selected[areaName] = true;
       occupancy.areaDataSeries.push(areaSeries);
     });
 
-    if(occupancy.interval!='1d'){
+    if (occupancy.interval != '1d') {
       occupancy.xAxisData.forEach(((endTs, _index) => {
         const totalIncount = areaOccupancyData.filter((i: any) => i.endTs == endTs).map((o: any) => o.inCount).reduce((a: any, c: any) => a + c);
         occupancy.barChartData.push(totalIncount);

@@ -33,4 +33,8 @@ export abstract class RoutePage extends BaseMoment {
         document.title = text;
     }
 
+    clearHistory(): void {
+        history.replaceState({}, '', window.location.href);
+    }
+
 }
