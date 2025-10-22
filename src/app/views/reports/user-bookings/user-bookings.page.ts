@@ -252,6 +252,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     this.floorFilter.reset('', opts);
     this.areaFilter.reset('', opts);
     this.filters = {};
+    this.showGuestBookingsOnly = false;
     this.loadUserBookings(true);
   }
 
