@@ -249,7 +249,7 @@
               </div>
 
               <div *ngIf="selectedVal === 'calendar'">
-                <mat-calendar (selectedChange)="onDateClick($event)"
+                <mat-calendar #calendar (selectedChange)="onDateClick($event, calendar)" (viewChanged)="onViewChanged($event, calendar)"
                   [dateClass]="dbll.dateClass" [dateFilter]="dbll.filterDates" class="w-full d-cal">
                 </mat-calendar>
                 <div *ngIf="!(dbll.bookingsNotFound)">

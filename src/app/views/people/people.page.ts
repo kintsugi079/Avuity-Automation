@@ -24,7 +24,6 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   @ViewChild('searchBar') searchBar: ElementRef;
   @ViewChild('searchBarMobile') searchBarMobile: ElementRef;
   @ViewChild(MatTabGroup) mtGroup: MatTabGroup;
-  @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
 
   // isDrawerOpen = false;
   selectedVal = 'profile';
@@ -63,13 +62,18 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.isLoadingDetail = this._isLoadingDetail;
   }
 
-  onDateClick(date: Date): void {
+  onDateClick(date: Date, calendar: MatCalendar<Date>): void {
     this.dbll.onDateChange(date);
-    if(this.calendar) {
-      this.calendar.updateTodaysDate();
-    }
+    calendar.updateTodaysDate();
   }
 
+   onViewChanged(view: 'month' | 'year' | 'multi-year', calendar: MatCalendar<Date>) {
+    if (view !== 'month') {
+      // force it back to year view
+      calendar.currentView = 'year';
+    }
+  }
+  
   watchDetailChange() {
     this.bll.isDrawerOpen = false;
     this.detailChangeService.followStatusChangedSubject.subscribe((change) => {
