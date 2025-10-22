@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
+import { ModalController } from '@ionic/angular';
 import { BehaviorSubject, take } from 'rxjs';
 import { ApiService } from '../../../../services/api/api.service';
 import { DeviceService } from '../../../../services/device/device.service';
@@ -28,7 +28,7 @@ export class MotionZoneEditComponent implements OnInit {
   constructor(
     private api: ApiService,
     private device: DeviceService,
-    private popoverController: PopoverController
+    private modalController: ModalController
   ) {
     this.isMobileDevice = this.device.isMobile();
   }
@@ -66,7 +66,7 @@ export class MotionZoneEditComponent implements OnInit {
     this.api.post(url, bodyFormData).pipe(take(1)).subscribe((res) => {
       this.isLoading.next(false);
       this.onSaveMotionZone({ areaId: this.areaId });
-      this.popoverController.dismiss(true);
+      this.modalController.dismiss(true);
       //this.toast.presentToast('updated successfully',2000);
     }), (err) => {
       this.isLoading.next(false);
@@ -90,7 +90,7 @@ export class MotionZoneEditComponent implements OnInit {
     this.api.get(url).pipe(take(1)).subscribe((res) => {
       this.isLoading.next(false);
       this.onSaveMotionZone({ areaId: this.areaId });
-      this.popoverController.dismiss(true);
+      this.modalController.dismiss(true);
       //this.toast.presentToast('updated successfully',2000);
     }), (err) => {
       this.isLoading.next(false);
@@ -121,7 +121,7 @@ export class MotionZoneEditComponent implements OnInit {
     //this.isLoading$.subscribe((res)=>{
     // if(res==false){
     this.areaId = '';
-    this.popoverController.dismiss(true);
+    this.modalController.dismiss(true);
     // }
     //})
   }
