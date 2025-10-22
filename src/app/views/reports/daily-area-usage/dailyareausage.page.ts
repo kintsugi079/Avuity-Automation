@@ -1,44 +1,66 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { ModalController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { Observable, take } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { CreateEditPageModule } from '../../modals/create-edit-report/create-edit.module';
 import { CreateEditPage } from '../../modals/create-edit-report/create-edit.page';
 import { BaseReport } from '../base.report';
 import { DailyAreaUsageBll } from './dailyareausage.bll';
-import { UsageData, dailyUsageReport } from './dailyareausage.model';
+import { DailyUsageReport, UsageData } from './dailyareausage.model';
 
 @Component({
+  standalone: true,
   selector: 'app-dailyareausage',
   templateUrl: './dailyareausage.page.html',
   styleUrls: ['./dailyareausage.page.scss'],
-  providers: [DailyAreaUsageBll],
-  standalone: false
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatTableModule,
+    MatDialogModule,
+    CreateEditPageModule
+  ],
+  providers: [DailyAreaUsageBll]
 })
 export class DailyAreaUsagePage extends BaseReport implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
+
   @ViewChild(MatSort) sort: MatSort;
 
-  displayedColumns = ['location', 'reportTime', 'actions'];
+  displayedColumns: string[] = ['location', 'reportTime', 'actions'];
+
   dataSource: MatTableDataSource<UsageData>;
 
   isMobileDevice: boolean;
+
   dailyReportList: UsageData[] = [];
+
   singleReportData: UsageData;
+
   isLoading: boolean;
-  dailyUsageReport$: Observable<dailyUsageReport>;
+
+  dailyUsageReport$: Observable<DailyUsageReport>;
 
   constructor(
-    private device: DeviceService,
-    private modalController: ModalController,
-    public bll: DailyAreaUsageBll,
     private dialog: MatDialog,
+    private device: DeviceService,
+    public bll: DailyAreaUsageBll,
+    private modalController: ModalController,
     private usageBooking: UsageBookingService
   ) {
     super(bll);
@@ -47,9 +69,6 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
 
   ngOnInit(): void {
     this.getAreaUsageData();
-  }
-
-  ngAfterViewInit(): void {
     this.usageBooking.getLocationList();
   }
 
@@ -59,7 +78,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
     this.addSubscription(this.bll.api.get(url)
       .pipe(take(1))
       .subscribe({
-        next: (res: dailyUsageReport) => {
+        next: (res: DailyUsageReport) => {
           if (this.isDestroyed) {
             return;
           }
@@ -93,9 +112,9 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
     this.dataSource.filter = filterValue;
   }
 
-  async CreateModal(opts = {
+  async createModal(opts = {
     cssClass: 'create-edit-popup',
-    canDismiss: true,
+    canDismiss: true
   }) {
     const modal = await this.modalController.create({
       component: CreateEditPage,
@@ -118,7 +137,6 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
   }
 
   async openEditModal(id) {
-
     let url: string = `usage-and-booking/daily-reports?id=${id}`;
     this.isLoading = true;
     this.addSubscription(this.bll.api.get(url)
@@ -130,7 +148,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
           }
           this.isLoading = false;
           this.singleReportData = res.items.map((item) => { return { id: item.id, location: item.locationName, LocationId: item.LocationId, reportTime: item.reportTime, booking: item.booking, emails: item.emails } })
-          this.EditModal(id);
+          this.editModal(id);
         },
         error: (error) => {
           switch (error.error?.statusCode) {
@@ -147,7 +165,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
       }));
   }
 
-  async EditModal(id, opts = {
+  async editModal(id, opts = {
     cssClass: 'create-edit-popup',
     canDismiss: true,
   }) {
@@ -173,8 +191,6 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
       }
     })
   }
-
-
 
   async deleteReport(item: UsageData) {
     this.stopEvent(event);
@@ -242,7 +258,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
     this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1))
       .subscribe({
-        next: (res: any) => {
+        next: (_res: any) => {
           if (this.isDestroyed) {
             return;
           }

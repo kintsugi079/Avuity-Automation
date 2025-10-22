@@ -156,22 +156,22 @@ const routes: Routes = [
   },
   {
     path: 'daily-area-usage',
-    loadChildren: () => import('./views/reports/daily-area-usage/dailyareausage.module').then(m => m.DailyAreaUsagePageModule),
+    loadComponent: () => import('./views/reports/daily-area-usage/dailyareausage.page').then(m => m.DailyAreaUsagePage),
     canActivate: [AuthGuard]
   },
   {
     path: 'future-booking',
-    loadChildren: () => import('./views/reports/future-booking/futurebooking.module').then(m => m.FutureBookingPageModule),
+    loadComponent: () => import('./views/reports/future-booking/futurebooking.page').then(m => m.FutureBookingPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'daily-booking',
-    loadChildren: () => import('./views/reports/daily-booking/dailybooking.module').then(m => m.DailyBookingePageModule),
+    loadComponent: () => import('./views/reports/daily-booking/dailybooking.page').then(m => m.DailyBookingPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'automated-booking',
-    loadChildren: () => import('./views/reports/automated-booking/automatedbooking.module').then(m => m.AutomatedBookingPageModule),
+    loadComponent: () => import('./views/reports/automated-booking/automatedbooking.page').then(m => m.AutomatedBookingPage),
     canActivate: [AuthGuard]
   },
   {
@@ -511,7 +511,7 @@ const routes: Routes = [
   },
   {
     path: 'schedule-custom-reports',
-    loadChildren: () => import('./views/reports/schedule-custom-reports/schedule-custom-reports.module').then(m => m.ScheduleCustomReportsPageModule),
+    loadComponent: () => import('./views/reports/schedule-custom-reports/schedule-custom-reports.page').then(m => m.ScheduleCustomReportsPage),
     canActivate: [AuthGuard]
   },
   {

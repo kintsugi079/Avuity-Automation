@@ -1,9 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { ModalController } from '@ionic/angular';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { take } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
@@ -14,10 +17,19 @@ import { AutomatedBookingBll } from './automatedbooking.bll';
 import { UsageData, automatedBookingReport, frequencyData } from './automatedbooking.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-automatedbooking',
   templateUrl: './automatedbooking.page.html',
   styleUrls: ['./automatedbooking.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatPaginatorModule,
+    MatTableModule,
+    MatDialogModule
+  ],
   providers: [AutomatedBookingBll]
 })
 export class AutomatedBookingPage extends BaseReport implements OnInit {
@@ -97,9 +109,9 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
     this.dataSource.filter = filterValue;
   }
 
-  async CreateModal(opts = {
+  async createModal(opts = {
     cssClass: 'create-edit-popup',
-    canDismiss: true,
+    canDismiss: true
   }) {
     const modal = await this.modalController.create({
       component: CreateEditFAPage,
@@ -123,7 +135,6 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
   }
 
   async openEditModal(id) {
-
     let url: string = `usage-and-booking/weekly-reports?id=${id}`;
     this.isLoading = true;
     this.addSubscription(this.bll.api.get(url)
@@ -134,7 +145,7 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
         }
         this.isLoading = false;
         this.singleReportData = res.items.map((item) => { return { id: item.id, location: item.locationName, LocationId: item.LocationId, reportTime: item.reportTime, booking: item.booking, emails: item.emails, reportFrequency: item.frequency, dayOfWeek: item.dayOfWeek } })
-        this.EditModal(id);
+        this.editModal(id);
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
@@ -149,7 +160,7 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
       }));
   }
 
-  async EditModal(id, opts = {
+  async editModal(id, opts = {
     cssClass: 'create-edit-popup',
     canDismiss: true,
   }) {
@@ -257,4 +268,5 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
         }
       }));
   }
+
 }

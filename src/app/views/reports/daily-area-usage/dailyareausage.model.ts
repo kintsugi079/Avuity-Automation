@@ -1,9 +1,10 @@
-export interface dailyUsageReport {
-  items: dailyReports[];
+export interface DailyUsageReport {
+  items: DailyReports[];
   message: string;
   statusCode: number;
 }
-export interface dailyReports {
+
+export interface DailyReports {
   LocationId: number;
   booking: number;
   emails: string;

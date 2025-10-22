@@ -1,23 +1,38 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { ModalController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { Observable, take } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { CreateEditPageModule } from '../../modals/create-edit-report/create-edit.module';
 import { CreateEditPage } from '../../modals/create-edit-report/create-edit.page';
 import { BaseReport } from '../base.report';
 import { DailyBookingBll } from './dailybooking.bll';
 import { UsageData, dailyBookingReport } from './dailybooking.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-dailybooking',
   templateUrl: './dailybooking.page.html',
   styleUrls: ['./dailybooking.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatTableModule,
+    CreateEditPageModule
+  ],
   providers: [DailyBookingBll]
 })
 export class DailyBookingPage extends BaseReport implements OnInit {
@@ -93,9 +108,9 @@ export class DailyBookingPage extends BaseReport implements OnInit {
   }
 
 
-  async CreateModal(opts = {
+  async createModal(opts = {
     cssClass: 'create-edit-popup',
-    canDismiss: true,
+    canDismiss: true
   }) {
     const modal = await this.modalController.create({
       component: CreateEditPage,

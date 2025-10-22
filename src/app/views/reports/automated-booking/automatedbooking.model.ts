@@ -3,6 +3,7 @@ export interface automatedBookingReport {
   message: string;
   statusCode: number;
 }
+
 export interface weeklyReports {
   LocationId: number;
   emails: string;

@@ -8,6 +8,12 @@ import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
 import { frequencyData } from '../../reports/future-booking/futurebooking.model';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { IonicModule } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 
 /** Error when invalid control is dirty, touched, or submitted. */
 export class MyErrorStateMatcher implements ErrorStateMatcher {
@@ -18,10 +24,18 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-create-edit-future-automated',
   templateUrl: './create-edit-future-automated.page.html',
-  styleUrls: ['./create-edit-future-automated.page.scss']
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatFormFieldModule,
+    MatInputModule,
+    TranslateModule
+  ]
 })
 export class CreateEditFAPage implements OnInit {
 
