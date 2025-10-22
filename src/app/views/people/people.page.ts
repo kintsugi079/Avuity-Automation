@@ -106,6 +106,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
 
   toggleMatDrawer(drawer, userId) {
     this.selectedVal = 'profile';
+    this.dbll.initData();
     this.dbll.getPeopleDetail(userId);
     if (!this.bll.isDrawerOpen) { drawer.toggle(); };
     this.bll.isDrawerOpen = true;

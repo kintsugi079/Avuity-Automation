@@ -159,7 +159,7 @@
       </div>
     </div>
     <div *ngIf="selectedVal === 'calendar'">
-      <mat-calendar [selected]="bll.selectedDate" (selectedChange)="bll.onDateClick($event)" [dateClass]="bll.dateClass"
+      <mat-calendar (selectedChange)="onDateClick($event)" [dateClass]="bll.dateClass"
         [dateFilter]="bll.filterDates" class="w-full">
       </mat-calendar>
       <div *ngIf="!(bll.bookingsNotFound)">
