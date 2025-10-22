@@ -606,6 +606,13 @@ ion-checkbox {
 
 .time-select-panel {
   margin-top: 24px !important;
+  mat-option{
+    padding-left: 5px !important;
+    padding-right: 2px !important;
+  }
+}
+.mat-mdc-option{
+  padding: 0 8px !important;
 }
 
 .label {
@@ -1068,3 +1075,8 @@ ion-button {
 .mat-calendar-body-label {
   visibility: hidden;
 }
+
+.calendar-month-select-popover{
+  --width: 110px !important;
+}
+
