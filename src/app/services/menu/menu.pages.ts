@@ -230,25 +230,25 @@ export const appPages: PageView[] = [
           },
           {
             id: 'daily-booking',
-            title: 'Daily Booking Report',
+            title: 'Daily Booking Reports',
             url: '/daily-booking',
             selected: false
           },
           {
             id: 'future-booking',
-            title: 'Future Booking Report',
+            title: 'Future Booking Reports',
             url: '/future-booking',
             selected: false
           },
           {
             id: 'automated-booking',
-            title: 'Automated Booking Report By Site',
+            title: 'Automated Booking Reports By Site',
             url: '/automated-booking',
             selected: false
           },
           {
             id: 'schedule-custom-reports',
-            title: 'Custom Report',
+            title: 'Custom Reports',
             url: '/schedule-custom-reports',
             selected: false
           },

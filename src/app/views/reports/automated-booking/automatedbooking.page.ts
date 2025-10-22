@@ -26,9 +26,9 @@ import { UsageData, automatedBookingReport, frequencyData } from './automatedboo
     FormsModule,
     IonicModule,
     MatButtonModule,
+    MatDialogModule,
     MatPaginatorModule,
-    MatTableModule,
-    MatDialogModule
+    MatTableModule
   ],
   providers: [AutomatedBookingBll]
 })
@@ -53,11 +53,11 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
   isLoading: boolean;
 
   constructor(
+    private dialog: MatDialog,
     private device: DeviceService,
-    private modalController: ModalController,
     public bll: AutomatedBookingBll,
-    private usageBooking: UsageBookingService,
-    private dialog: MatDialog
+    private modalController: ModalController,
+    private usageBooking: UsageBookingService
   ) {
     super(bll);
     this.isMobileDevice = this.device.isMobile();
