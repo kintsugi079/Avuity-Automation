@@ -1,6 +1,7 @@
 import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { inject, NgModule, provideAppInitializer } from '@angular/core';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { MAT_PAGINATOR_DEFAULT_OPTIONS } from '@angular/material/paginator';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouteReuseStrategy } from '@angular/router';
@@ -57,6 +58,12 @@ import { TranslateHttpLoader } from './services/i18n/http.loader';
     {
       provide: RouteReuseStrategy,
       useClass: IonicRouteStrategy
+    },
+    {
+      provide: MAT_PAGINATOR_DEFAULT_OPTIONS,
+      useValue: {
+        formFieldAppearance: 'fill'
+      }
     },
     InAppBrowser,
     DomSanitizerPipe
