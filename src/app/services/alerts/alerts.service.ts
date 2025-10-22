@@ -1,7 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
-import { take } from 'rxjs';
+import { lastValueFrom, take } from 'rxjs';
 import { BaseService } from '../../commons/base.service';
 
 @Injectable({
@@ -43,22 +43,22 @@ export class AlertService extends BaseService {
     let translatedMessage = '', translatedButtonText = '', translatedSubtitle = '', translatedHeader = '';
 
     if (message && message !== '') {
-      await this.translate.get(message).toPromise().then((res: string) => {
+      await lastValueFrom(this.translate.get(message)).then((res: string) => {
         translatedMessage = res;
       });
     }
     if (buttonText && buttonText !== '') {
-      await this.translate.get(buttonText).toPromise().then((res: string) => {
+      await lastValueFrom(this.translate.get(buttonText)).then((res: string) => {
         translatedButtonText = res;
       });
     }
     if (header && header !== '') {
-      await this.translate.get(header).toPromise().then((res: string) => {
+      await lastValueFrom(this.translate.get(header)).then((res: string) => {
         translatedHeader = res;
       });
     }
     if (subtitle && subtitle !== '') {
-      await this.translate.get(subtitle).toPromise().then((res: string) => {
+      await lastValueFrom(this.translate.get(subtitle)).then((res: string) => {
         translatedSubtitle = res;
       });
     }
