@@ -972,7 +972,6 @@ ion-popover {
 .arrow-wrapper {
   transform: translateY(0%) !important;
   height: 16px !important;
-  margin-top: -23px;
   cursor: pointer;
 
   .mat-mdc-select-arrow {
@@ -987,6 +986,12 @@ ion-popover {
   .mat-mdc-select-arrow svg {
     display: none !important;
   }
+}
+
+mat-chip-grid{
+    .arrow-wrapper{
+        margin-top: 0px;
+    }
 }
 
 .mat-mdc-select-arrow svg {

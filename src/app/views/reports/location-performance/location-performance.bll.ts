@@ -343,11 +343,11 @@ export class LocationPerformanceBll extends BaseReportBll {
     this.location = locationId;
     this.locationForm.controls['locationId'].setValue(this.location);
 
-    if (onQuery) {
+    //if (onQuery) {
       // Initial ionChange event not called
       const event = { detail: { value: this.location } };
       this.onLocationChanged(event);
-    }
+    //}
 
     this.loadingSubject.next(true);
 
@@ -370,7 +370,7 @@ export class LocationPerformanceBll extends BaseReportBll {
   }
 
   onLocationChanged(event: any): void {
-    this.location = event.detail.value;
+    this.location = event?.detail?.value;
     this.buildings = [];
     this.allMapLocations.forEach(x => {
       if (x.locationId == this.location && !this.buildings.find((b: any) => b.buildingId == x.buildingId)) {
