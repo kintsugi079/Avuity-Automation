@@ -1062,6 +1062,9 @@ ion-button {
 .mat-calendar-body {
   padding-top: 0px !important;
   padding-bottom: 0px !important;
+  tr[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .mat-calendar-controls {

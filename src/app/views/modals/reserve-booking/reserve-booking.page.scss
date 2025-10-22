@@ -52,7 +52,3 @@ ion-content {
     white-space: nowrap !important;
   } 
 }
-
-::ng-deep tr[aria-hidden="true"] {
-  display: none;
-}
