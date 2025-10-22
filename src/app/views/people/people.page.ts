@@ -64,10 +64,12 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.isLoadingDetail = this._isLoadingDetail;
   }
 
-  onDateClick(date: Date) {
+  onDateClick(date: Date): void {
     this.selectedDate = date;
-    this.calendar?.updateTodaysDate();
-    if (this.dbll && this.dbll.onDateChange) {
+    if (this.calendar) {
+      this.calendar.updateTodaysDate();
+    }
+    if (this.dbll?.onDateChange) {
       this.dbll.onDateChange(moment(date).format('YYYY-MM-DD'));
     }
   }
@@ -183,7 +185,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,

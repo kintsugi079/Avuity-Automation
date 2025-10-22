@@ -1,19 +1,41 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import * as XLSX from 'xlsx';
 import { ChartService } from '../../../services/chart/chart.service';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { BaseReport } from '../base.report';
 import { AreaOccupancyFullBll } from './area-occupancy-full.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-area-occupancy-full',
   templateUrl: './area-occupancy-full.page.html',
   styleUrls: ['./area-occupancy-full.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    SingleSelectComponent,
+    MultiSelectComponent,
+    PagerComponent,
+    MatDateRangeModule
+  ],
   providers: [ChartService, AreaOccupancyFullBll]
 })
 export class AreaOccupancyFullPage extends BaseReport implements OnInit {

@@ -119,6 +119,15 @@ export abstract class BaseBll extends BaseService implements IBll {
         return dates;
     }
 
+    // date picker
+    onDatesSelectionError(error: boolean): void {
+        this.dateError = error;
+    }
+
+    onWeekdaySelectionError(error: boolean): void {
+        this.dateError = error;
+    }
+
     private checkWeekdaysWithinDateRange(): void {
         const count = this.getDayCount();
         this.dateError = count == 0;

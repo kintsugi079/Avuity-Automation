@@ -81,13 +81,13 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'map/:floorId',
-    loadChildren: () => import('./views/map/map.module').then(m => m.MapPageModule),
+    path: 'map',
+    loadComponent: () => import('./views/map/map.page').then(m => m.MapPage),
     canActivate: [AuthGuard]
   },
   {
-    path: 'map',
-    loadChildren: () => import('./views/map/map.module').then(m => m.MapPageModule),
+    path: 'map/:floorId',
+    loadComponent: () => import('./views/map/map.page').then(m => m.MapPage),
     canActivate: [AuthGuard]
   },
   {
@@ -112,27 +112,27 @@ const routes: Routes = [
   },
   {
     path: 'area-performance',
-    loadChildren: () => import('./views/reports/area-performance/area-performance.module').then(m => m.AreaPerformancePageModule),
+    loadComponent: () => import('./views/reports/area-performance/area-performance.page').then(m => m.AreaPerformancePage),
     canActivate: [AuthGuard]
   },
   {
     path: 'area-occupancy-full',
-    loadChildren: () => import('./views/reports/area-occupancy-full/area-occupancy-full.module').then(m => m.AreaOccupancyFullPageModule),
+    loadComponent: () => import('./views/reports/area-occupancy-full/area-occupancy-full.page').then(m => m.AreaOccupancyFullPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'area-occupancy',
-    loadChildren: () => import('./views/reports/area-occupancy/area-occupancy.module').then(m => m.AreaOccupancyPageModule),
+    loadComponent: () => import('./views/reports/area-occupancy/area-occupancy.page').then(m => m.AreaOccupancyPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'temperature-report',
-    loadChildren: () => import('./views/reports/temperature-report/temperature-report.module').then(m => m.TemperatureReportPageModule),
+    loadComponent: () => import('./views/reports/temperature-report/temperature-report.page').then(m => m.TemperatureReportPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'executive-dashboard',
-    loadChildren: () => import('./views/reports/executive-dashboard/executive-dashboard.module').then(m => m.ExecutiveDashboardPageModule),
+    loadComponent: () => import('./views/reports/executive-dashboard/executive-dashboard.page').then(m => m.ExecutiveDashboardPage),
     canActivate: [AuthGuard]
   },
   {
@@ -279,12 +279,12 @@ const routes: Routes = [
   //#region Reports
   {
     path: 'area-category-analysis-legacy',
-    loadChildren: () => import('./views/reports/area-category-analysis/legacy/area-category-analysis.module').then(m => m.AreaCategoryAnalysisPageModule),
+    loadComponent: () => import('./views/reports/area-category-analysis/legacy/area-category-analysis.page').then(m => m.AreaCategoryAnalysisPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'area-category-analysis',
-    loadChildren: () => import('./views/reports/area-category-analysis/area-category-analysis.module').then(m => m.AreaCategoryAnalysisPageModule),
+    loadComponent: () => import('./views/reports/area-category-analysis/area-category-analysis.page').then(m => m.AreaCategoryAnalysisPage),
     canActivate: [AuthGuard]
   },
   {
@@ -313,7 +313,7 @@ const routes: Routes = [
   },
   {
     path: 'building-stack-plan',
-    loadChildren: () => import('./views/reports/building-stack-plan/building-stack-plan.module').then(m => m.BuildingStackPlanPageModule),
+    loadComponent: () => import('./views/reports/building-stack-plan/building-stack-plan.page').then(m => m.BuildingStackPlanPage),
     canActivate: [AuthGuard]
   },
   {

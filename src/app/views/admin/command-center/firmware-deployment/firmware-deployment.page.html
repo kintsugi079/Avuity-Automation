@@ -27,7 +27,7 @@
                 <label>Select your type of deployment:</label>
               </ion-item>
               <div class="item ios item-lines-none item-fill-none in-list hydrated">
-                <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.deploymentType" color="primary"
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.deploymentType" color="primary"
                   placeholder="Select Deployment Type"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -57,7 +57,7 @@
                 <label>Client</label>
               </ion-item>
               <div class="item ios item-lines-none item-fill-none in-list hydrated">
-                <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.client"
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.client"
                   (ionChange)="clientChanged()" color="primary" placeholder="Select Client"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -70,7 +70,7 @@
                 <label>Building</label>
               </ion-item>
               <div class="item ios item-lines-none item-fill-none in-list hydrated">
-                <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.building"
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.building"
                   (ionChange)="buildingChanged()" color="primary" placeholder="Select Building"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   [disabled]="!bll.form.client" label-placement="floating">
@@ -84,7 +84,7 @@
                 <label>Floor</label>
               </ion-item>
               <div class="item ios item-lines-none item-fill-none in-list hydrated">
-                <ion-select [multiple]="true" class="border-2 rounded-md w-full h-8 border-gray-300 bg-white"
+                <ion-select mode="md" [multiple]="true" class="border-2 rounded-md w-full h-8 border-gray-300 bg-white"
                   placeholder="Select Floors" interface="popover" [interfaceOptions]="{size: 'cover'}"
                   [(ngModel)]="bll.form.floors" [disabled]="!bll.form.building" label-placement="floating">
                   <ion-select-option *ngFor="let item of bll.assets.floors" [value]="item.id">
@@ -114,7 +114,7 @@
 
               <ion-item lines="none" style="width: 300px;">
 
-                <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.firmware" color="primary"
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.firmware" color="primary"
                   placeholder="Select Firmware"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">

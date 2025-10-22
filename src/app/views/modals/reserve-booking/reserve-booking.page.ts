@@ -1,6 +1,11 @@
+import { CommonModule } from '@angular/common';
 import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
-import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
-import { ModalController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatSelectModule } from '@angular/material/select';
+import { IonicModule, ModalController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { first, skipWhile, Subject } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
@@ -15,11 +20,19 @@ interface Times {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-reserve-booking',
   templateUrl: './reserve-booking.page.html',
   styleUrls: ['./reserve-booking.page.scss'],
-  providers: [ReserveBookingBll]
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatDatepickerModule,
+    MatSelectModule,
+    TranslateModule
+  ],
+  providers: [provideNativeDateAdapter(), ReserveBookingBll]
 })
 export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
@@ -33,15 +46,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   @Input() areaId: string;
 
-  @Input() areaName: string;
-
   @Input() floorId: string;
-
-  @Input() floorName: string;
-
-  @Input() buildingName: string;
-
-  @Input() locationName: string;
 
   @Input() bookingUID: string;
 
@@ -49,11 +54,11 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   @Input() editAreaId: string;
 
-  @Input() source: string;
-
   @Input() organizer: Organizer;
 
   @Input() guest?: Organizer;
+
+  @Input() source: string;
 
   private eventSubject = new Subject<any>();
 
@@ -166,29 +171,36 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   isRestrictionsLoading: boolean;
 
-  disableBooking: boolean = false;
+  disableBooking: boolean;
 
   isMobileDevice: boolean;
 
-  timeError: boolean = false;
-  timeSlotError: boolean = false;
-  timeSlotUnavailable: boolean = false;
-  restrictedStart: string[] = [];
-  restrictedEnd: string[] = [];
+  timeError: boolean;
 
-  selectedMonth;
-  areaTypeId;
-  areaTypeName;
-  sDates;
-  areaTimezone: string;
-  myBookings: any[];
-  areaSlots: any;
+  timeSlotError: boolean;
+
+  private restrictedStart: string[] = [];
+
+  private restrictedEnd: string[] = [];
+
+  private selectedMonth: number;
+
+  private areaTypeId: string;
+
+  private areaTypeName: string;
+
+  sDates: any[];
+
+  private areaTimezone: string;
+
+  private myBookings: any[];
+
+  private areaSlots: any;
 
   // For mybookings data
   start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
+
   end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
-  tooltip_Time = 0;
-  tooltip_Date = 0;
 
   areaDetails: any;
 
@@ -200,11 +212,15 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   private bookingEndTime: string = '05:00 PM';
 
+  tooltip_Time: number = 0; // unused
+
+  tooltip_Date: number = 0; // unused
+
   constructor(
-    private modalController: ModalController,
+    private alert: AlertService,
     private device: DeviceService,
     public bll: ReserveBookingBll,
-    private alert: AlertService
+    private modalController: ModalController
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -212,22 +228,22 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   async ngOnInit(): Promise<void> {
 
-    this.addSubscription(this.bll.isLoading$.subscribe(loading => {
-      this.isLoading = loading;
+    this.addSubscription(this.bll.isLoading$.subscribe(x => {
+      this.isLoading = x;
     }), 'loadingSub');
 
-    this.addSubscription(this.bll.isCalendarLoading$.subscribe(loading => {
-      this.isCalendarLoading = loading;
+    this.addSubscription(this.bll.isCalendarLoading$.subscribe(x => {
+      this.isCalendarLoading = x;
     }), 'calendarLoadingSub');
 
-    this.addSubscription(this.eventSubject.pipe().subscribe((date) => {
+    this.addSubscription(this.eventSubject.pipe().subscribe((date: any) => {
       const start: string[] = [];
       const end: string[] = [];
       this.resetTimeSlots();
-      this.addSubscription(this.bll.dates$.pipe(first()).subscribe((restrictions) => {
-        this.bll.generateAndManageDatesConfig(restrictions, this.selectedMonth, date);
+      this.addSubscription(this.bll.dates$.pipe(first()).subscribe(() => {
+        this.bll.generateAndManageDatesConfig(this.selectedMonth, date);
       }), 'datesSub');
-      date.forEach((d: any) => { this.getTimeRestrictions(d, start, end); });
+      date.forEach((d: any) => this.getTimeRestrictions(d, start, end));
     }), 'eventSub');
 
     if (!this.organizer) {
@@ -292,7 +308,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
                   this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
                     this.resetTimeSlots();
                     this.resetStartEndTime();
-                    this.sDates.forEach((d: any) => { this.getTimeRestrictions(d, start, end); });
+                    this.sDates.forEach((d: any) => this.getTimeRestrictions(d, start, end));
                   }).catch((_) => {
                     this.sDates.shift(); // Remove the first element from sDates
                     this.sDates = [...this.sDates];
@@ -320,7 +336,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
                 this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
                   this.resetTimeSlots();
                   this.resetStartEndTime();
-                  this.sDates.forEach((d) => { this.getTimeRestrictions(d, start, end); });
+                  this.sDates.forEach((d) => this.getTimeRestrictions(d, start, end));
                 }).catch((_) => {
                   this.sDates.shift(); // Remove the first element from sDates
                   this.sDates = [...this.sDates];
@@ -335,10 +351,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
       }
     });
 
-    if (this.source != 'map') {
-      this.addSubscription(this.bll.selectedDates$.pipe().subscribe((dates) => {
-        this.sDates = dates;
-      }), 'selectedDatesSub');
+    if (this.source != 'map' && !this.sDates) {
+      this.sDates = [];
     }
   }
 
@@ -375,7 +389,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, undefined, this.areaTimezone);
   }
 
-  private async getTimeRestrictions(date: string, startRT, endRT) {
+  private async getTimeRestrictions(date: string, startRT: any[], endRT: any[]) {
     if (date) {
       this.isRestrictionsLoading = true;
     }
@@ -468,12 +482,12 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.isRestrictionsLoading = false;
   }
 
-  resetTimeSlots() {
+  private resetTimeSlots(): void {
     this.timeValuesStart.forEach((timeSlot) => { timeSlot.disabled = !this.canBookInTime(timeSlot); });
     this.timeValuesEnd.forEach((timeSlot) => { timeSlot.disabled = !this.canBookInTime(timeSlot); });
   }
 
-  resetStartEndTime() {
+  private resetStartEndTime(): void {
     if (!this.startTime || !this.endTime) {
       // Do nothing
     } else if (
@@ -498,16 +512,18 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.setTimeSlotError();
   }
 
-
-  timeChange() {
+  timeChange(): void {
     this.timeError = false;
     const st = this.startTime ? this.moment(this.startTime, 'hh:mm A').format('YYYY-MM-DDTHH:mm:ss') : null;
     const et = this.endTime ? this.moment(this.endTime, 'hh:mm A').format('YYYY-MM-DDTHH:mm:ss') : null;
     if (this.moment(st).isAfter(et) || this.moment(st).isSame(et)) {
       this.timeError = true;
-    } else this.timeError = false;
-    if (this.restrictedStart.length > 1)
+    } else {
+      this.timeError = false;
+    }
+    if (this.restrictedStart.length > 1) {
       this.restrictedStart = this.sortContainer();
+    }
 
     this.setTimeSlotError();
     // this.setTimeSlots(st, et, this.restrictedStart, this.restrictedEnd);
@@ -562,9 +578,10 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
   }
 
   private unselectDisabledDates(): void {
-    if (this.bll.calOptions?.daysConfig) {
+    const opt = this.bll.calOptions?.daysConfig;
+    if (opt) {
       this.sDates = this.sDates.filter(date => {
-        const dateConfig = this.bll.calOptions.daysConfig.find(config =>
+        const dateConfig = opt.find((config: any) =>
           this.moment(config.date).format('YYYY-MM-DD') === this.moment(date).format('YYYY-MM-DD')
         );
         return !dateConfig?.disable;
@@ -572,16 +589,16 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-  onDateSelected(sdate: Date): void {
-    const dateString = this.moment(sdate).format('YYYY-MM-DD')
-    const index = this.sDates.findIndex((d: any) => d === dateString);
+  onDateSelected(date: Date): void {
+    const dateString = this.moment(date).format('YYYY-MM-DD')
+    const index = this.sDates.findIndex((d: any) => d == dateString);
     if (index > -1) {
       this.sDates.splice(index, 1);
     } else {
       this.sDates.push(dateString);
     }
 
-    this.sDates = this.sDates.sort((a, b) => {
+    this.sDates = this.sDates.sort((a: any, b: any) => {
       return this.moment(a).diff(this.moment(b));
     });
 
@@ -596,8 +613,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
           this.resetStartEndTime();
           this.getTimeRestrictions(d, start, end);
         }).catch((_) => {
-          this.sDates = this.sDates.filter(date => date !== d);
-          this.sDates = [...this.sDates];
+          const dates = this.sDates.filter(date => date !== d);
+          this.sDates = [...dates];
           this.bll.calendarError = false;
         });
       }

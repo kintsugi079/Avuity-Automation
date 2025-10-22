@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
@@ -20,7 +20,7 @@ import { ViewBuildingComponent } from './view-building/view-building.component';
   styleUrls: ['./buildings.page.scss'],
   providers: [BuildingsBll]
 })
-export class BuildingsPage extends BasePage implements OnInit {
+export class BuildingsPage extends BasePage implements OnInit, AfterViewInit {
 
   @ViewChild(PagerComponent) pager!: PagerComponent;
 
@@ -101,7 +101,7 @@ export class BuildingsPage extends BasePage implements OnInit {
   }
 
   ngOnInit(): void {
-    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 
     this.addSubscription(this.bll.locations$.subscribe(res => {
       this.locationsArray = res;
@@ -116,28 +116,6 @@ export class BuildingsPage extends BasePage implements OnInit {
 
     this.loadLocations();
 
-    const building = history.state.building;
-    if (building) {
-      switch (history.state.modal) {
-        case 'view':
-          this.viewBuilding(building);
-          break;
-        case 'create':
-          this.createEditBuilding('create');
-          break;
-        case 'edit':
-          this.createEditBuilding('edit', building);
-          break;
-        default:
-          this.viewBuilding(building);
-          break;
-      }
-    }
-
-    if (history.state.locationId) {
-      this.createEditBuilding('create', null, history.state.locationId);
-    }
-
     this.bll.storage.getAccessRole().then((access: any) => {
       const config = access?.CAMPUS as string[];
       this._canView = config?.includes('buildingView');
@@ -147,11 +125,32 @@ export class BuildingsPage extends BasePage implements OnInit {
     });
   }
 
-  private loadLocations() {
+  ngAfterViewInit(): void {
+    const state: any = this.bll.state;
+    const locationId = state.locationId;
+    const building = state.building;
+    if (locationId || building) {
+      const modal = state.modal;
+      switch (modal) {
+        case 'create':
+          this.createEditBuilding(modal, undefined, locationId);
+          break;
+        case 'edit':
+          this.createEditBuilding(modal, building);
+          break;
+        default:
+          this.viewBuilding(building);
+          break;
+      }
+      this.clearHistory();
+    }
+  }
+
+  private loadLocations(): void {
     this.bll.loadLocations();
   }
 
-  private loadBuildings() {
+  private loadBuildings(): void {
     this.bll.loadBuildings();
   }
 
@@ -239,7 +238,7 @@ export class BuildingsPage extends BasePage implements OnInit {
   }
 
   viewLocation(locationId: string): void {
-    this.nav.navigateRoot('locations', { state: { id: locationId } });
+    this.nav.navigateForward('locations', { state: { locationId } });
   }
 
   onSortChange(sort: Sort): void {

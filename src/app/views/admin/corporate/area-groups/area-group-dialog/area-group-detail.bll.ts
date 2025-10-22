@@ -90,10 +90,6 @@ export class AreaGroupDetailBll extends BaseBll {
     this.loadAreas(this.floor, this.id);
   }
 
-  onWeekdaySelectionError(error: boolean): void {
-    this.dateError = error;
-  }
-
   private loadAreas(floor: string, id: string): void {
     this.loadingSubject.next(true);
 

@@ -1,23 +1,52 @@
+import { ScrollingModule } from '@angular/cdk/scrolling';
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { ModalController, PopoverController } from '@ionic/angular';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { IonicModule, ModalController, PopoverController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { debounceTime, finalize, take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { Time, timeValues } from '../../../commons/time-picker';
+import { DirectivesModule } from '../../../directives/directives.module';
 import { ApiService } from '../../../services/api/api.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { DayMonthTranslateService } from '../../../services/i18n/day-month-translate.service';
 import { StorageService } from '../../../services/storage/storage.service';
 import { equalsIgnoreCase, focusElement } from '../../../utils/utils';
 import { DatePickerPage } from '../../../views/modals/date-picker/date-picker.page';
+import { MatSearchSelectComponent } from '../../shared/fields/material/search-select/search-select.component';
+import { MatSingleSelectComponent } from '../../shared/fields/material/single-select/single-select.component';
 import { MapBll } from '../map.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-map-details',
   templateUrl: './map-details.component.html',
-  styleUrls: ['./map-details.component.scss']
+  styleUrls: ['./map-details.component.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    FormsModule,
+    ReactiveFormsModule,
+
+    // Material
+    ScrollingModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatIconModule,
+    MatSelectModule,
+    // Material
+
+    DirectivesModule,
+    MatSearchSelectComponent,
+    MatSingleSelectComponent,
+    TranslateModule
+  ]
 })
 export class MapDetailsComponent extends BasePage implements OnInit {
 
@@ -118,10 +147,6 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   private get organizerId(): string | null {
     return this.guest?.email || this.organizer?.UserId;
-  }
-
-  private get bookingRestrictions(): any {
-    return this.mapBll.bookingRestrictions;
   }
 
   get stateDate(): any {
@@ -474,14 +499,6 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   private async getBookingRestrictions(floorId: string, month: any): Promise<void> {
     return new Promise((resolve, _reject) => {
-
-      const res = this.bookingRestrictions;
-      if (res) {
-        this.applyBookingRestrictions(res);
-        resolve();
-        return;
-      }
-
       this.isRestrictionsLoading = true;
       const formData = new FormData();
       formData.append('FloorId', floorId);
@@ -635,7 +652,6 @@ export class MapDetailsComponent extends BasePage implements OnInit {
       componentProps: {
         floorId: this.floor,
         selectedDate: this.date,
-        // bookingRestrictions: this.form.pristine ? this.bookingRestrictions : null,
         selectedType: 'single',
         timeZone: this.timeZone,
         organizer: this.organizer,

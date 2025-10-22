@@ -7,7 +7,7 @@
 
     <div [formGroup]="calendarForm" novalidate
       class="flex flex-col rounded-sm items-stretch divide-y-2 bg-[#F4F4F4]/20 m-2">
-      <ion-select [interfaceOptions]="{size: 'cover'}" color="primary"
+      <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" color="primary"
         class="rounded-sm h-8 w-full shadow-sm border-gray-300 bg-[#E5E5E5]" interface="popover"
         (ionChange)="LocationChange($event)" formControlName="locationId"
         placeholder="{{'General.select-location'|translate}}" label-placement="floating">
@@ -15,7 +15,7 @@
           {{location.locationName}}</ion-select-option>
       </ion-select>
 
-      <ion-select [interfaceOptions]="{size: 'cover'}"
+      <ion-select mode="md" [interfaceOptions]="{size: 'cover'}"
         class="rounded-sm h-8 w-full shadow-sm border-gray-300 bg-[#E5E5E5] mt-2" interface="popover"
         [attr.disabled]="!bll.selectedLocation || bll.selectedLocation==='' || bll.selectedLocation === undefined"
         (ionChange)="BuildingChange($event)" formControlName="buildingId"
@@ -71,11 +71,11 @@
       <span (click)="openCalendarModal(selectedVal)"
         class="text-black w-36 font-medium text-sm"><strong>{{month}}</strong></span>
       <div>
-        <ion-button (click)="gotoPrev()" size="small" color="trasparent" class="px-2">
+        <ion-button (click)="gotoPrev()" size="small" color="trasparent" class="px-2 text-black">
           <ion-icon src="./../../../assets/icon/svg/chevron-back-outline.svg"></ion-icon>
         </ion-button>
 
-        <ion-button (click)="gotoNext()" size="small" color="trasparent" class="px-2">
+        <ion-button (click)="gotoNext()" size="small" color="trasparent" class="px-2 text-black">
           <ion-icon src="./../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
         </ion-button>
       </div>
@@ -87,7 +87,7 @@
           <span class="text-gray-800 font-normal text-base text-center">Today</span>
         </button>
 
-        <ion-select [selectedText]="selectedVal" (ionChange)="ChangeView()" [(ngModel)]="selectedVal"
+        <ion-select mode="md" [selectedText]="selectedVal" (ionChange)="ChangeView()" [(ngModel)]="selectedVal"
           [ngModelOptions]="{standalone: true}" color="primary"
           class="border-2 rounded-sm w-24 h-7 shadow-sm border-gray-300 bg-[#F6F6F9]" interface="popover"
           placeholder="Month" label-placement="floating">
@@ -97,7 +97,7 @@
         </ion-select>
       </div>
       <form [formGroup]="calendarForm" novalidate class="flex items-center gap-1 justify-center flex-wrap">
-        <ion-select #selectLocation [interfaceOptions]="{size: 'cover'}" color="primary"
+        <ion-select mode="md" #selectLocation [interfaceOptions]="{size: 'cover'}" color="primary"
           class="border-2 rounded-sm w-64 h-7 shadow-sm border-gray-300 bg-[#F6F6F9]" interface="popover"
           (ionChange)="LocationChange($event)" formControlName="locationId" placeholder='Select Location'
           label-placement="floating">
@@ -106,7 +106,7 @@
           </ion-select-option>
         </ion-select>
 
-        <ion-select #selectBuilding [interfaceOptions]="{size: 'cover'}"
+        <ion-select mode="md" #selectBuilding [interfaceOptions]="{size: 'cover'}"
           class="border-2 rounded-sm w-64 h-7 shadow-sm border-gray-300 bg-[#F6F6F9]" interface="popover"
           [attr.disabled]="!bll.selectedLocation || bll.selectedLocation===''" (ionChange)="BuildingChange($event)"
           formControlName="buildingId" placeholder="Select Building" label-placement="floating">

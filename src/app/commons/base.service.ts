@@ -1,6 +1,6 @@
 import { HttpStatusCode } from '@angular/common/http';
 import { Injector } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../services/api/api.service';
 import { StorageService } from '../services/storage/storage.service';
 import { ToastService } from '../services/toast/toast.service';
@@ -40,6 +40,14 @@ export abstract class BaseService extends BaseMoment {
         return this._route;
     }
 
+    private _router: Router;
+    get router(): Router {
+        if (!this._router) {
+            this._router = this.injector.get(Router);
+        }
+        return this._router;
+    }
+
     readonly errorFn = (error: any) => {
         if (error['ignore']) {
             return;
@@ -70,6 +78,14 @@ export abstract class BaseService extends BaseMoment {
     // Site organization name
     get organization(): string {
         return this.storage.organization;
+    }
+
+    /**
+     * Signal of the current Navigation object when the router is navigating, and null when idle.
+     * Note: The current navigation becomes to null after the NavigationEnd event is emitted.
+     */
+    get state(): any {
+        return this.router.currentNavigation()?.extras?.state || history.state;
     }
 
     constructor(protected injector: Injector) {

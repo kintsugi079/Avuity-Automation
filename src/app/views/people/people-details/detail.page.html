@@ -28,13 +28,13 @@
     </label>
     <div class="flex gap-1 mb-1 flex-row justify-center flex-wrap">
       <div class="flex flex-row justify-center items-center gap-1">
-        <ion-select (ionChange)="bll.followRequest('remove', UserId)"
+        <ion-select mode="md" (ionChange)="bll.followRequest('remove', UserId)"
           *ngIf="!bll.peopleDetail?.followStatus?.includes('request_received') && bll.peopleDetail?.followStatus?.includes('follower')"
           class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover"
           label-placement="floating" placeholder='Follower'>
           <ion-select-option>{{'Community.people.buttons.remove-follower'|translate}}</ion-select-option>
         </ion-select>
-        <ion-select (ionChange)="bll.followRequest('stop', UserId)"
+        <ion-select mode="md" (ionChange)="bll.followRequest('stop', UserId)"
           *ngIf="bll.peopleDetail?.followStatus?.includes('following')"
           class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover"
           label-placement="floating" placeholder='Following'>

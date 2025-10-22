@@ -87,28 +87,22 @@
         </ion-toggle>
       </div>
     </div>
+
     <div class="w-full">
+      <p class="text-gray-800 font-medium text-sm py-1 pb-4">Map Highlighting</p>
       <ion-radio-group formControlName="report_data">
-        <p class="text-gray-800 font-medium text-sm py-1">Map Highlighting</p>
-
-        <div class="flex flex-auto">
-          <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
-            <ion-label>Booking Data</ion-label>
-            <ion-radio slot="start" value="1"></ion-radio>
-          </ion-item>
-
-          <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
-            <ion-label>Sensor Data</ion-label>
-            <ion-radio slot="start" value="2"></ion-radio>
-          </ion-item>
-
-          <ion-item lines="none" class="text-gray-800 font-normal text-sm py-1">
-            <ion-label>Both</ion-label>
-            <ion-radio slot="start" value="0"></ion-radio>
-          </ion-item>
-        </div>
+        <ion-radio labelPlacement="end" value="1" class="text-gray-800 font-medium text-sm pr-6">
+          Booking Data
+        </ion-radio>
+        <ion-radio labelPlacement="end" value="2" class="text-gray-800 font-medium text-sm pr-6">
+          Sensor Data
+        </ion-radio>
+        <ion-radio labelPlacement="end" value="0" class="text-gray-800 font-medium text-sm pr-6">
+          Both
+        </ion-radio>
       </ion-radio-group>
     </div>
+
     <div [hidden]="!(allowedBooking == 1)" class="flex w-full space-x-2">
       <div class="w-1/2">
         <p class="text-gray-800 font-medium text-sm py-1">Max Booking Days</p>

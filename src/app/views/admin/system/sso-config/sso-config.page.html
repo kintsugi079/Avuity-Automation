@@ -20,8 +20,8 @@
 
             <div class="field field-full">
               <label class="block text-sm font-medium text-gray-700">Type</label>
-              <ion-select formControlName="type" interface="popover" [interfaceOptions]="{'cssClass': 'wider-popover'}"
-                class="disabled:contrast-75 bg-primary-background text-gray-700 rounded-md">
+              <ion-select mode="md" formControlName="type" interface="popover" [interfaceOptions]="{'cssClass': 'wider-popover'}"
+                class="disabled:contrast-75 bg-primary-background text-gray-700 rounded-md" label-placement="floating">
                 <ion-select-option [value]="item.id" *ngFor="let item of types">
                   {{item.name}}
                 </ion-select-option>
@@ -82,8 +82,6 @@
           </div>
         </div>
       </form>
-
     </div>
-
   </div>
 </ion-content>

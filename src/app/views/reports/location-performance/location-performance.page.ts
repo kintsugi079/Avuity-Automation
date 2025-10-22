@@ -1,11 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
 import $ from 'jquery';
 import { ChartService } from '../../../services/chart/chart.service';
-import {
-  RangeParamValue
-} from '../../../services/system/system.service';
+import { RangeParamValue } from '../../../services/system/system.service';
 import { BaseReport } from '../base.report';
 import { LocationPerformanceBll } from './location-performance.bll';
 import { AreaCount } from './location-performance.model';
@@ -38,6 +36,7 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
   styles: any[];
   locationForm: FormGroup;
   visibleLocations: any = [];
+  googleMapId: string = environment.googleMapsMapId;
 
   get legends(): RangeParamValue[] {
     return this.bll.colorLegends;
@@ -49,7 +48,6 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
 
   constructor(
     protected chart: ChartService,
-    private router: Router,
     private formBuilder: FormBuilder,
     public bll: LocationPerformanceBll
   ) {
@@ -204,7 +202,7 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
   async clickLocation(locationId: string, onQuery?: boolean) {
     const route = this.bll.route;
     if (!onQuery && !!this.locationParam) {
-      this.router.navigate(['.'], { relativeTo: route, queryParams: {} }); // reset route
+      this.bll.router.navigate(['.'], { relativeTo: route, queryParams: {} }); // reset route
     }
     await this.bll.clickLocation(locationId, onQuery);
   }

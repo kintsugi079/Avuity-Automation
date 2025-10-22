@@ -1,5 +1,8 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { ModalController, NavController } from '@ionic/angular';
+import { CommonModule } from '@angular/common';
+import { Component, Input, OnInit } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { IonicModule, ModalController, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { DeviceService } from '../../../services/device/device.service';
@@ -7,10 +10,16 @@ import { BookingDetails } from '../../calendar/calendar.model';
 import { BookingPopupBll } from './bookingpopup.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-booking-popup',
   templateUrl: './bookingpopup.page.html',
   styleUrls: ['./bookingpopup.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatIconModule,
+    TranslateModule
+  ],
   providers: [BookingPopupBll]
 })
 export class BookingPopupPage extends BasePage implements OnInit {
@@ -24,11 +33,10 @@ export class BookingPopupPage extends BasePage implements OnInit {
   @Input() isGeneralAdmission: boolean;
   isLoading$: Observable<boolean>;
   checkIn: boolean = false;
-  menu = null;
+  menu: any = null;
   isBeforeCurrentDate: boolean = false;
   isCheckedIn: boolean = false;
   allowedBooking: boolean = true;
-  @ViewChild('dropdown') dropdown: HTMLDivElement;
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
@@ -69,7 +77,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
         });
     }
     else {
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,
@@ -212,7 +220,7 @@ export class BookingPopupPage extends BasePage implements OnInit {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,

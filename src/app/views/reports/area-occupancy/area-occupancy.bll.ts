@@ -1,5 +1,6 @@
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, Observable, Subject, take } from 'rxjs';
+import { FormGroup } from '@angular/forms';
+import { finalize, Observable, Subject, take } from 'rxjs';
 import { copy } from '../../../utils/copy';
 import { isFloat } from '../../../utils/utils';
 import { BaseReportBll } from '../base.report.bll';
@@ -8,16 +9,17 @@ import { sensorAssets } from './area-occupancy.model';
 @Injectable()
 export class AreaOccupancyBll extends BaseReportBll {
 
-  form;
+  form: FormGroup;
+
   params = {
     groupBy: 'time',
     labelBy: 'time',
-    locationName: "",
-    buildingName: "",
-    floorName: "",
-    location: "",
-    building: "",
-    floor: "",
+    locationName: '',
+    buildingName: '',
+    floorName: '',
+    location: '',
+    building: '',
+    floor: '',
     areaTypes: [],
     areas: [],
     interval: '',
@@ -28,6 +30,7 @@ export class AreaOccupancyBll extends BaseReportBll {
     endTime: '05:00 PM',
     valRange: ''
   };
+
   assets = {
     locations: [],
     buildings: [],
@@ -37,51 +40,87 @@ export class AreaOccupancyBll extends BaseReportBll {
     areaTypes: [],
     amenities: [],
     areas: []
-  }
-  areaFound: boolean = true
-  areaCategoryName
+  };
+
+  areaFound: boolean = true;
+
+  areaCategoryName;
+
   selectedLocation;
+
   selectedBuilding;
-  locationName
-  buildingName
-  floorName
-  areaName
-  areaTypeName
-  areaList = []
-  allAreas
-  selectedArea = []
-  selectedAreaType = []
+
+  locationName;
+
+  buildingName;
+
+  floorName;
+
+  areaName;
+
+  areaTypeName;
+
+  areaList = [];
+
+  allAreas;
+
+  selectedArea = [];
+
+  selectedAreaType = [];
+
   showArea: boolean = false;
+
   location: number;
+
   building: number;
+
   floor: number;
+
   allBuildings;
+
   allFloors;
+
   allLocations;
+
   allCategories;
+
   allAreaTypes = [];
+
   amenities;
+
   allAssets: any;
+
   mapFound: boolean;
+
   selectedFloor;
+
   selectedAreaTypes = [];
+
   selectedAmenities = [];
+
   selectedCategory = null;
+
   loadmap: boolean = false;
-  interval = '1day'
+
+  interval = '1day';
+
   labels: any = [];
 
-  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  private isChartsLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private loadingSubject = new Subject<boolean>();
+  isLoading$ = this.loadingSubject.asObservable();
+
+  private chartsLoadingSubject = new Subject<boolean>();
+  isChartsLoading$ = this.chartsLoadingSubject.asObservable();
+
   private areaOccupancyTableData = new Subject<any>();
+
   private occupancyChart = new Subject<any>();
 
   constructor(injector: Injector) {
     super(injector);
   }
 
-  onSearchButtonClick() {
-    this.isChartsLoading.next(true);
+  onSearch(): void {
     this.occupancyChart.next(null)
     let area_types = []
     let areaTypesforApi = []
@@ -126,42 +165,47 @@ export class AreaOccupancyBll extends BaseReportBll {
       this.params.interval = '1d';
     }
 
-    let url: string = `report-area-occupancy?startDate=${this.moment(this.dateRange.from).format('YYYY-MM-DD')}&endDate=${this.moment(this.dateRange.to).format('YYYY-MM-DD')}&startTime=${sTime}&endTime=${eTime}&weekdays[]=${this.weekdays.join('&weekdays[]=')}&interval=${this.params.interval}&BuildingId=${this.building}&floorIds[]=${this.selectedFloor}&ats=${areaTypesforApi}&ars=${areasforApi}`;
-    this.addSubscription(this.api.get(url)
-      .pipe(take(1))
-      .subscribe((res: any) => {
-        if (this.isDestroyed || !res) {
-          return;
-        }
-        const data = res.items;
-        this.initializeChart(data);
-        this.storage.saveReportsWeekdays(this.weekdays)
-        this.storage.saveReportsData({ location: this.selectedLocation, building: this.selectedBuilding });
-      }, (error) => {
-        switch (error.error?.statusCode) {
-          case 400:
-            this.toast.presentToast(error.error?.message);
-            this.isChartsLoading.next(false);
-            break;
-          default:
-            this.toast.presentToast('Errors.issue-connecting-to-server');
-            this.isChartsLoading.next(false);
-            break;
-        }
-      }));
+    this.chartsLoadingSubject.next(true);
+    const url: string = `report-area-occupancy?startDate=${this.moment(this.dateRange.from).format('YYYY-MM-DD')}&endDate=${this.moment(this.dateRange.to).format('YYYY-MM-DD')}&startTime=${sTime}&endTime=${eTime}&weekdays[]=${this.weekdays.join('&weekdays[]=')}&interval=${this.params.interval}&BuildingId=${this.building}&floorIds[]=${this.selectedFloor}&ats=${areaTypesforApi}&ars=${areasforApi}`;
+    this.addSubscription(
+      this.api.get(url)
+        .pipe(take(1), finalize(() => this.chartsLoadingSubject.next(false)))
+        .subscribe((res: any) => {
+          if (this.isDestroyed || !res) {
+            return;
+          }
+          const data = res.items;
+          this.initializeChart(data);
+          this.storage.saveReportsWeekdays(this.weekdays)
+          this.storage.saveReportsData({ location: this.selectedLocation, building: this.selectedBuilding });
+        }, (error) => {
+          switch (error.error?.statusCode) {
+            case 400:
+              this.toast.presentToast(error.error?.message);
+              break;
+            default:
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              break;
+          }
+        }));
   }
 
-  generateDarkColorHex() {
-    let color = "#";
-    for (let i = 0; i < 3; i++)
-      color += ("0" + Math.floor(Math.random() * Math.pow(16, 2) / 2).toString(16)).slice(-2);
-    return color;
-  }
+  private initializeChart(data: any): void {
 
-  private initializeChart(data): void {
+    const colors: string[] = [
+      '#00C0C1',
+      '#B098D6',
+      '#43A8E8',
+      '#FFB07A',
+      '#ae1029',
+      '#0065c2',
+      '#9876aa',
+      '#fb8649',
+      '#d35b5c',
+      '#3399CC'
+    ];
 
-    let colors = ['#00C0C1', '#B098D6', '#43A8E8', '#FFB07A', '#ae1029', '#0065c2', '#9876aa', '#fb8649', '#d35b5c', '#3399CC'];
-    let occupancy = {
+    const occupancy = {
       xAxisData: [],
       barChartData: [],
       areaDataSeries: [],
@@ -218,7 +262,7 @@ export class AreaOccupancyBll extends BaseReportBll {
         itemStyle: { color: colors[index] }
       };
 
-      let prevDate = '', areaInCount = 0, startTime = this.moment(this.startTime, "hh:mm A"), endTime = this.moment(this.endTime, "hh:mm A");
+      let prevDate = '', areaInCount = 0, startTime = this.moment(this.startTime, 'hh:mm A'), endTime = this.moment(this.endTime, 'hh:mm A');
 
       areaDataArr.forEach((dataPoint, index) => {
 
@@ -232,7 +276,7 @@ export class AreaOccupancyBll extends BaseReportBll {
         }
 
         dataPoint.areaInCount = areaInCount;
-        if (this.moment(dataPoint.endTs.split(' ')[1], "HH:mm:ss").diff(startTime) > 0 && this.moment(dataPoint.startTs.split(' ')[1], "HH:mm:ss").diff(endTime) < 0) {
+        if (this.moment(dataPoint.endTs.split(' ')[1], 'HH:mm:ss').diff(startTime) > 0 && this.moment(dataPoint.startTs.split(' ')[1], 'HH:mm:ss').diff(endTime) < 0) {
           dataPoint.locationName = this.params.locationName;
           dataPoint.buildingName = this.params.buildingName;
           dataPoint.floorName = this.params.floorName;
@@ -244,7 +288,7 @@ export class AreaOccupancyBll extends BaseReportBll {
           areaSeries.data.push(dataPoint.inCount);
 
           responseData.push({
-            'StartTs': this.moment(dataPoint.startTs).format("MM-DD-YYYY hh:mm A"), 'EndTs': this.moment(dataPoint.endTs).format("MM-DD-YYYY hh:mm A"),
+            'StartTs': this.moment(dataPoint.startTs).format('MM-DD-YYYY hh:mm A'), 'EndTs': this.moment(dataPoint.endTs).format('MM-DD-YYYY hh:mm A'),
             'LocationName': dataPoint.locationName, 'BuildingName': dataPoint.buildingName, 'FloorName': dataPoint.floorName, 'AreaName': dataPoint.areaName, 'AreaType': dataPoint.areaTypeName,
             'AreaCategory': dataPoint.categoryName, 'TrafficFlow': dataPoint.inCount
           })
@@ -284,7 +328,6 @@ export class AreaOccupancyBll extends BaseReportBll {
 
     this.areaOccupancyTableData.next(responseData)
     this.setAreaOccupancyChart(occupancy, series)
-    this.isChartsLoading.next(false);
   }
 
   setAreaOccupancyChart(occupancy, series) {
@@ -293,22 +336,22 @@ export class AreaOccupancyBll extends BaseReportBll {
       xAxis: {
         //name: 'Date',
         type: 'category',
-        nameLocation: "middle",
+        nameLocation: 'middle',
         nameTextStyle: {
-          color: "#0e86c2",
+          color: '#0e86c2',
           padding: [10, 0, 0, 0]
         },
         axisLine: {
           show: true,
           lineStyle: {
-            color: "#0e86c2"
+            color: '#0e86c2'
           }
         },
         boundaryGap: true,
         splitNumber: 0,
         data: occupancy.xAxisData,
         axisLabel: {
-          color: "#0e86c2",
+          color: '#0e86c2',
           interval: 0,
           rotate: 60,
           showMinLabel: true,
@@ -331,10 +374,10 @@ export class AreaOccupancyBll extends BaseReportBll {
         type: 'value',
         nameLocation: 'middle',
         nameTextStyle: {
-          color: "#0e86c2",
+          color: '#0e86c2',
           lineHeight: 56,
           verticalAlign: 'bottom',
-          fontFamily: "Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif",
+          fontFamily: 'Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif',
           fontWeight: 'bold',
           fontSize: 12,
           padding: [20, 0, 0, 0]
@@ -342,7 +385,7 @@ export class AreaOccupancyBll extends BaseReportBll {
         offset: 0,
         min: 0,
         axisLabel: {
-          color: "#0e86c2"
+          color: '#0e86c2'
         },
       },
       grid: {
@@ -356,9 +399,9 @@ export class AreaOccupancyBll extends BaseReportBll {
         trigger: 'axis',
         formatter: occupancy.formatter,
         padding: [5, 10],
-        backgroundColor: "rgb(0 0 0 / 57%)",
+        backgroundColor: 'rgb(0 0 0 / 57%)',
         textStyle: {
-          color: "#fff"
+          color: '#fff'
         },
       },
       legend: occupancy.legend,
@@ -367,14 +410,13 @@ export class AreaOccupancyBll extends BaseReportBll {
     this.occupancyChart.next(AreaOccupancyChart)
   }
 
-  public async getSensorAssets(aofForm) {
-    this.isLoading.next(true)
-    this.form = aofForm
+  async getSensorAssets(form: FormGroup) {
+    this.loadingSubject.next(true);
+    this.form = form;
     return new Promise(async (resolve, reject) => {
-
       let url: string = `assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=1&only_xovis_sensor=0`;
       this.addSubscription(this.api.get(url)
-        .pipe(take(1))
+        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe((res: sensorAssets) => {
           if (this.isDestroyed) {
             return;
@@ -430,33 +472,28 @@ export class AreaOccupancyBll extends BaseReportBll {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
               reject(error)
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
               reject(error)
               break;
           }
         }));
-
-      this.isLoading.next(false)
     })
   }
 
-  onLocationChanged(event) {
-    this.isLoading.next(true)
-    this.selectedArea = []
+  onLocationChanged(event: any): void {
+    this.selectedArea = [];
     this.location = event.detail.value;
     this.selectedLocation = this.location;
     this.assets.floors = [];
     this.assets.areaCategories = [];
-    this.params.floor = "";
+    this.params.floor = '';
 
-    this.assets.locations?.forEach(loc => {
-      if (loc.locationId === this.location) {
-        this.selectedLocation = loc;
+    this.assets.locations?.forEach(x => {
+      if (x.locationId == this.location) {
+        this.selectedLocation = x;
       }
     });
     this.building = null;
@@ -471,53 +508,46 @@ export class AreaOccupancyBll extends BaseReportBll {
         }
       }
     }
-    //this.params.locationName = this.params.location ? this.assets.locations.find(item => item.id==this.params.location).name : "";
-
     if (this.allBuildings) {
       this.showArea = false
       this.assets.buildings = this.allBuildings.filter((val) => val.locationId === this.location);
       this.building = null;
       this.floor = null;
     }
-    this.isLoading.next(false)
-
-    if (!this.selectedLocation) this.selectedLocation = null;
+    if (!this.selectedLocation) {
+      this.selectedLocation = null;
+    }
   }
 
-  onBuildingsChanged(event) {
-    this.isLoading.next(true)
-    this.selectedArea = []
+  onBuildingsChanged(event: any): void {
+    this.selectedArea = [];
     this.building = event.detail.value;
     this.assets.areaTypes = [];
     this.selectedBuilding = this.building;
     this.assets.buildings?.forEach((building) => {
-      if (building.buildingId === this.building) {
+      if (building.buildingId == this.building) {
         this.selectedBuilding = building;
       }
     });
 
     if (this.allFloors) {
-      this.showArea = false
-      this.selectedFloor = null
-      this.assets.floors = this.allFloors.filter((floor) => { return (floor.buildingId === this.building) });
+      this.showArea = false;
+      this.selectedFloor = null;
+      this.assets.floors = this.allFloors.filter((x: any) => x.buildingId === this.building);
       this.floor = null;
       if (this.building) {
         for (let i = 0; i < this.assets.buildings.length; i++) {
           if (this.building == this.assets.buildings[i].buildingId) {
-            this.buildingName = this.assets.buildings[i].buildingName
-            this.params.building = this.assets.buildings[i].buildingId
-            this.params.buildingName = this.assets.buildings[i].buildingName
+            this.buildingName = this.assets.buildings[i].buildingName;
+            this.params.building = this.assets.buildings[i].buildingId;
+            this.params.buildingName = this.assets.buildings[i].buildingName;
           }
         }
       }
     }
-    //this.params.buildingName = this.params.building ? this.assets.buildings.find(item => item.id==this.params.building).name : "";
-
-    this.isLoading.next(false)
   }
 
   async onFloorsSelected() {
-    this.isLoading.next(true)
     this.selectedArea = []
     this.selectedAreaType = []
     this.assets.areaTypes = [];
@@ -538,8 +568,9 @@ export class AreaOccupancyBll extends BaseReportBll {
       this.toast.presentToast('You can select maximum 4 floors', 2000, 'warn');
       return;
     }
-    let assets = { areaCategories: [{ AreaCategoryId: "0", categoryName: "All Area Categories" }] };
+    let assets = { areaCategories: [{ AreaCategoryId: '0', categoryName: 'All Area Categories' }] };
 
+    this.loadingSubject.next(true);
     let url: string = `assets/area-categories-v2?floorIds[]=${this.selectedFloor}&include_capacity=1&with_line_counter_sensor=1`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1))
@@ -554,26 +585,24 @@ export class AreaOccupancyBll extends BaseReportBll {
             return JSON.stringify(obj) === _thing;
           });
         });
-        assets.areaCategories.unshift({ AreaCategoryId: "0", categoryName: "All Area Categories" });
+        assets.areaCategories.unshift({ AreaCategoryId: '0', categoryName: 'All Area Categories' });
         this.allCategories = assets.areaCategories;
         this.assets.areaCategories = assets.areaCategories;
       }, (error) => {
         switch (error.error?.statusCode) {
           case 400:
             this.toast.presentToast(error.error?.message);
-            this.isLoading.next(false);
             break;
           default:
             this.toast.presentToast('Errors.issue-connecting-to-server');
-            this.isLoading.next(false);
             break;
         }
       }));
 
-    let area_assets = { areas: [{ AreaCategoryId: "0", AreaTypeId: "", Id: '', name: '' }] };
+    let area_assets = { areas: [{ AreaCategoryId: '0', AreaTypeId: '', Id: '', name: '' }] };
     url = `assets/get-areas?floorId=${this.selectedFloor}&with_sensor=0&with_line_counter_sensor=1&with_amenities=0&with_sensor_list=0`;
     this.addSubscription(this.api.get(url)
-      .pipe(take(1))
+      .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe((res: any) => {
         if (this.isDestroyed) {
           return;
@@ -595,11 +624,9 @@ export class AreaOccupancyBll extends BaseReportBll {
         switch (error.error?.statusCode) {
           case 400:
             this.toast.presentToast(error.error?.message);
-            this.isLoading.next(false);
             break;
           default:
             this.toast.presentToast('Errors.issue-connecting-to-server');
-            this.isLoading.next(false);
             break;
         }
       }));
@@ -632,21 +659,15 @@ export class AreaOccupancyBll extends BaseReportBll {
         switch (error.error?.statusCode) {
           case 400:
             this.toast.presentToast(error.error?.message);
-            this.isLoading.next(false);
             break;
           default:
             this.toast.presentToast('Errors.issue-connecting-to-server');
-            this.isLoading.next(false);
             break;
         }
       }));
-
-    this.isLoading.next(false);
   }
 
   async onAreaTypeSelected() {
-    this.isLoading.next(true)
-
     this.selectedArea = []
     this.areaList = []
 
@@ -660,20 +681,16 @@ export class AreaOccupancyBll extends BaseReportBll {
           }
         }
       }
-
-    } else
-      if (this.selectedCategory == 0) {
-        this.areaList = this.assets.areas;
-      }
-
-    this.isLoading.next(false)
+    } else if (this.selectedCategory == 0) {
+      this.areaList = this.assets.areas;
+    }
   }
 
   onAreaSelected() {
     this.params.areas = this.selectedArea
   }
 
-  groupBy(array, key) {
+  private groupBy(array, key) {
     // Return the end result
     return array.reduce((result, currentValue) => {
       // If an array already present for key, push it to the array. Else create an array and push the object
@@ -683,16 +700,8 @@ export class AreaOccupancyBll extends BaseReportBll {
       // Return the current iteration `result` value, this will be taken as next iteration `result` value and accumulate
       return result;
     }, {}); // empty object is the initial value for result object
-  };
-
-  //#region Observable Getters
-  public get isLoading$(): Observable<boolean> {
-    return this.isLoading.asObservable();
   }
 
-  public get isChartsLoading$(): Observable<boolean> {
-    return this.isChartsLoading.asObservable();
-  }
 
   public get occupancyChart$(): Observable<any> {
     return this.occupancyChart.asObservable();
@@ -701,5 +710,5 @@ export class AreaOccupancyBll extends BaseReportBll {
   public get areaOccupancyTableData$(): Observable<any> {
     return this.areaOccupancyTableData.asObservable();
   }
-  //#region Observable Getters
+
 }

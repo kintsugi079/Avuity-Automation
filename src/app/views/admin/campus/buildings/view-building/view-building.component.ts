@@ -86,12 +86,11 @@ export class ViewBuildingComponent extends BasePage implements OnInit {
     private nav: NavController
   ) {
     super(bll)
-    this.dialogRef.disableClose = true;
     this.building = this.buildingData;
   }
 
   ngOnInit(): void {
-    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.addSubscription(this.bll.buildings$.subscribe(res => {
       if (res) {
         this.building = res[0]
@@ -115,27 +114,32 @@ export class ViewBuildingComponent extends BasePage implements OnInit {
     });
   }
 
-  getBuilding(id: string) {
-    this.bll.loadBuilding(id)
+  getBuilding(id: string): void {
+    this.bll.loadBuilding(id);
   }
 
-  getFloors(id: string) {
-    this.bll.loadFloors(id)
+  getFloors(id: string): void {
+    this.bll.loadFloors(id);
   }
 
-  createFloor(buildingId: string) {
-    this.dialogRef.close()
-    this.nav.navigateRoot('floors', { state: { buildingId: buildingId, modal: 'create' } })
+  createFloor(buildingId: string): void {
+    this.dialogRef.close();
+    this.nav.navigateForward('floors', { state: { buildingId, modal: 'create' } });
   }
 
-  viewFloor(floor: Floor) {
-    this.dialogRef.close()
-    this.nav.navigateRoot('floors', { state: { floor: floor, modal: 'view' } })
+  viewFloor(floor: Floor): void {
+    this.dialogRef.close();
+    this.nav.navigateForward('floors', { state: { floor, modal: 'view' } });
   }
 
-  editFloor(floor: Floor) {
-    this.dialogRef.close()
-    this.nav.navigateRoot('floors', { state: { floor: floor, modal: 'edit' } })
+  editFloor(floor: Floor): void {
+    this.dialogRef.close();
+    this.nav.navigateForward('floors', { state: { floor, modal: 'edit' } });
+  }
+
+  viewLocation(locationId: string): void {
+    this.dialogRef.close();
+    this.nav.navigateForward('locations', { state: { locationId } });
   }
 
   deleteFloor(floor: Floor): void {
@@ -189,14 +193,8 @@ export class ViewBuildingComponent extends BasePage implements OnInit {
     });
   }
 
-  viewLocation(locationId: string) {
-    this.nav.navigateRoot('locations', { state: { id: locationId } })
-    this.dialogRef.close()
-  }
-
   onCancel(): void {
     this.dialogRef.close();
   }
-
 
 }

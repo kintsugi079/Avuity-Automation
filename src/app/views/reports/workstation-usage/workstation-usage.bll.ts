@@ -222,14 +222,6 @@ export class WorkstationUsageBll extends BaseReportBll {
     this.weekdayList = days;
   }
 
-  onWeekdaySelectionError(error: boolean): void {
-    this.dateError = error;
-  }
-
-  onDatesSelectionError(error: boolean): void {
-    this.dateError = error;
-  }
-
   getTotalActiveAreas(floor: string): number {
     return this.total[floor]?.activeCount || 0;
   }
@@ -895,13 +887,13 @@ export class WorkstationUsageBll extends BaseReportBll {
   }
 
   loadWorkStationUsage(building: string, isExport: boolean = false): void {
-    if(isExport){
+    if (isExport) {
       delete this.dailyUsageByFloors;
       delete this.dailyUsageByNeighborhoods;
       this.isExportingSubject.next(true);
-    }else{
+    } else {
       delete this.wksByFloors;
-      delete this.wksByNeighborhoods;  
+      delete this.wksByNeighborhoods;
       this.wksuSubject.next(true);
     }
     const { params } = this;
@@ -911,9 +903,9 @@ export class WorkstationUsageBll extends BaseReportBll {
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => {
-          if(isExport){
+          if (isExport) {
             this.isExportingSubject.next(false);
-          }else{
+          } else {
             this.wksuSubject.next(false);
           }
         }))
@@ -922,7 +914,7 @@ export class WorkstationUsageBll extends BaseReportBll {
             if (this.isDestroyed) {
               return;
             }
-            if(isExport){
+            if (isExport) {
               this.dailyUsageByFloors = res.items.byFloor;
               this.dailyUsageByNeighborhoods = res.items.byNeighborhood;
               return;

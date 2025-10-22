@@ -36,7 +36,7 @@
 
           <ng-container matColumnDef="select-building">
             <th mat-header-cell *matHeaderCellDef="let a" [attr.colspan]="1" class="center-text">
-              <ion-select (ionChange)="filter()" [(ngModel)]="selectedBuilding" [interfaceOptions]="{size: 'cover'}"
+              <ion-select mode="md" (ionChange)="filter()" [(ngModel)]="selectedBuilding" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
                 style="border-width: thin; color: #666;" interface="popover" placeholder="Search by Building"
                 label-placement="floating">

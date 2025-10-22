@@ -16,7 +16,7 @@
   }
 }
 
-mat-grid-tile {
+mat-mdc-grid-tile {
   border: 10px solid white;
 }
 
@@ -49,4 +49,41 @@ mat-grid-tile {
 ::ng-deep .map-container {
   width: 100% !important;
   height: 380px !important;
+}
+
+.mat-mdc-chip.mat-mdc-standard-chip {
+  border-radius: 30px;
+}
+
+mat-chip.mat-primary mat-icon{
+    --mat-icon-color: #fff;
+}
+
+mat-chip mat-label{
+  display: block;
+  float: right;
+  line-height: 26px;
+  border-color: rgb(224, 224, 224);
+  border: 1px solid rgb(224, 224, 224);
+}
+
+mat-chip{
+  --mat-chip-elevated-container-color: rgb(224, 224, 224);
+  --mat-chip-label-text-color: #393939;
+  mat-icon{
+    --mat-icon-color: #393939;
+  }
+  mat-label{
+    display: block;
+    float: right;
+    line-height: 26px;
+  }
+}
+
+mat-button-toggle-group{
+  border-radius: 0px;
+}
+
+.mat-grid-tile{
+    border: 10px solid white;
 }
