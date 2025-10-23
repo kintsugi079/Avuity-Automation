@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatPaginatorModule } from '@angular/material/paginator';
 import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { FloorMapComponent } from '../../components/floor-map/floor-map.component';
@@ -18,7 +17,6 @@ import { SensorMessageComponent } from './sensor-message/sensor-message.componen
     ReactiveFormsModule,
     MaterialModule,
     IonicModule,
-    MatPaginatorModule,
     FloorMapComponent,
     MotionZoneMapModule,
     NgxDaterangepickerMd.forRoot(),
