@@ -450,9 +450,9 @@
                     <td><ion-label class="text-gray-600 text-md font-bold">Report Time: </ion-label>
                       {{basicForm.controls.deliveryTime.value}}</td>
                     <td><ion-label class="text-gray-600 text-md font-bold">Start Date: </ion-label>
-                      {{customReport.startDate | date:'MM-dd-YYYY'}}</td>
+                      {{customReport.startDate | date:'MM-dd-yyyy'}}</td>
                     <td><ion-label class="text-gray-600 text-md font-bold">End Date: </ion-label> <span
-                        *ngIf="customReport.endDate">{{customReport.endDate | date:'MM-dd-YYYY'}}</span> <span
+                        *ngIf="customReport.endDate">{{customReport.endDate | date:'MM-dd-yyyy'}}</span> <span
                         *ngIf="!customReport.endDate">No End Date</span></td>
                   </tr>
                   <tr>

@@ -75,14 +75,14 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
     })
   }
 
-  applyFilter(event: any) {
+  applyFilter(event: any): void {
     let filterValue: string = event.target.value;
     filterValue = filterValue.trim();
     filterValue = filterValue.toLowerCase();
     this.dataSource.filter = filterValue;
   }
 
-  deleteItem(item: CustomReport) {
+  deleteItem(item: CustomReport): void {
 
     const dialogId = 'delete-confirmation-dialog';
     let dialogRef = this.dialog.getDialogById(dialogId);
@@ -142,4 +142,5 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
         }
       }));
   }
+
 }
