@@ -1014,6 +1014,12 @@ mat-chip-grid{
     }
 }
 
+mat-multi-select-grp{
+   .arrow-wrapper{
+        height: auto !important;
+    }
+}
+
 .mat-mdc-select-arrow svg {
   fill: #0000008a !important;
 }
