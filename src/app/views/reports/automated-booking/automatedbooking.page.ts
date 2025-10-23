@@ -20,7 +20,6 @@ import { UsageData, automatedBookingReport, frequencyData } from './automatedboo
   standalone: true,
   selector: 'app-automatedbooking',
   templateUrl: './automatedbooking.page.html',
-  styleUrls: ['./automatedbooking.page.scss'],
   imports: [
     CommonModule,
     FormsModule,
@@ -101,9 +100,8 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
       }));
   }
 
-  applyFilter($event) {
-    let filterValue: string = $event.target.value;
-
+  applyFilter(event: any) {
+    let filterValue: string = event.target.value;
     filterValue = filterValue.trim();
     filterValue = filterValue.toLowerCase();
     this.dataSource.filter = filterValue;

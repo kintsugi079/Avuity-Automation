@@ -11,7 +11,6 @@ import { Observable, take } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
-import { CreateEditPageModule } from '../../modals/create-edit-report/create-edit.module';
 import { CreateEditPage } from '../../modals/create-edit-report/create-edit.page';
 import { BaseReport } from '../base.report';
 import { DailyBookingBll } from './dailybooking.bll';
@@ -21,7 +20,6 @@ import { UsageData, dailyBookingReport } from './dailybooking.model';
   standalone: true,
   selector: 'app-dailybooking',
   templateUrl: './dailybooking.page.html',
-  styleUrls: ['./dailybooking.page.scss'],
   imports: [
     CommonModule,
     FormsModule,
@@ -30,22 +28,28 @@ import { UsageData, dailyBookingReport } from './dailybooking.model';
     MatDialogModule,
     MatPaginatorModule,
     MatSortModule,
-    MatTableModule,
-    CreateEditPageModule
+    MatTableModule
   ],
   providers: [DailyBookingBll]
 })
 export class DailyBookingPage extends BaseReport implements OnInit {
 
-  displayedColumns = ['location', 'reportTime', 'actions'];
+  displayedColumns: string[] = ['location', 'reportTime', 'actions'];
+
   dataSource: MatTableDataSource<UsageData>;
+
   @ViewChild(MatPaginator) paginator: MatPaginator;
+
   @ViewChild(MatSort) sort: MatSort;
 
   isMobileDevice: boolean;
+
   dailyReportList: UsageData[] = [];
+
   singleReportData: UsageData;
+
   isLoading: boolean;
+
   dailyUsageReport$: Observable<dailyBookingReport>;
 
   constructor(
@@ -61,9 +65,6 @@ export class DailyBookingPage extends BaseReport implements OnInit {
 
   ngOnInit(): void {
     this.getAreaUsageData();
-  }
-
-  ngAfterViewInit() {
     this.usageBooking.getLocationList();
   }
 
@@ -99,14 +100,12 @@ export class DailyBookingPage extends BaseReport implements OnInit {
       }));
   }
 
-  applyFilter($event) {
-    let filterValue: string = $event.target.value;
-
+  applyFilter(event: any) {
+    let filterValue: string = event.target.value;
     filterValue = filterValue.trim();
     filterValue = filterValue.toLowerCase();
     this.dataSource.filter = filterValue;
   }
-
 
   async createModal(opts = {
     cssClass: 'create-edit-popup',
@@ -117,7 +116,7 @@ export class DailyBookingPage extends BaseReport implements OnInit {
       ...opts,
       componentProps: {
         actionType: 'Create',
-        reportType: 'booking',
+        reportType: 'booking'
       }
     });
     modal.present();
@@ -133,7 +132,6 @@ export class DailyBookingPage extends BaseReport implements OnInit {
   }
 
   async openEditModal(id) {
-
     let url: string = `usage-and-booking/daily-reports?id=${id}`;
     this.isLoading = true;
     this.addSubscription(this.bll.api.get(url)
@@ -145,7 +143,7 @@ export class DailyBookingPage extends BaseReport implements OnInit {
           }
           this.isLoading = false;
           this.singleReportData = res.items.map((item) => { return { id: item.id, location: item.locationName, LocationId: item.LocationId, reportTime: item.reportTime, booking: item.booking, emails: item.emails } })
-          this.EditModal(id);
+          this.editModal(id);
         },
         error: (error) => {
           switch (error.error?.statusCode) {
@@ -162,9 +160,9 @@ export class DailyBookingPage extends BaseReport implements OnInit {
       }));
   }
 
-  async EditModal(id, opts = {
+  async editModal(id: any, opts = {
     cssClass: 'create-edit-popup',
-    canDismiss: true,
+    canDismiss: true
   }) {
     const modal = await this.modalController.create({
       component: CreateEditPage,
@@ -174,7 +172,7 @@ export class DailyBookingPage extends BaseReport implements OnInit {
         reportType: 'booking',
         loading: this.isLoading,
         reportData: this.singleReportData,
-        id: id,
+        id,
       }
     });
     modal.present();

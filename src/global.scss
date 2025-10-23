@@ -30,7 +30,6 @@
 @use "./assets/flag-icons/css/flag-icons.css";
 @use "./assets/editor/css/editor.scss";
 
-
 html,
 body {
   height: 100%;
@@ -544,14 +543,19 @@ mat-icon.mat-warn {
   --mat-button-filled-container-color: var(--error);
 }
 
-.mat-mdc-chip.mat-mdc-standard-chip{
- border-radius: 15px;
- border-color: var(--primary);
- border: 1px solid var(--primary);
+.mat-mdc-outlined-button:not(:disabled).mat-primary {
+  --mat-button-outlined-label-text-color: white;
+  background-color: var(--primary);
 }
 
-.mat-mdc-chip.mat-mdc-chip-focus-overlay{
- background-color: var(--primary) !important;
+.mat-mdc-chip.mat-mdc-standard-chip {
+  border-radius: 15px;
+  border-color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.mat-mdc-chip.mat-mdc-chip-focus-overlay {
+  background-color: var(--primary) !important;
 }
 
 .mat-mdc-chip.mat-mdc-standard-chip.mat-mdc-chip-selected.mat-primary {
@@ -567,7 +571,7 @@ mat-icon.mat-warn {
 .mat-mdc-chip-remove {
   border-width: 0px !important;
 }
-.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before{
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before {
   border-color: transparent !important;
 }
 
@@ -622,12 +626,12 @@ ion-checkbox {
 
 .time-select-panel {
   margin-top: 24px !important;
-  mat-option{
+  mat-option {
     padding-left: 5px !important;
     padding-right: 2px !important;
   }
 }
-.mat-mdc-option{
+.mat-mdc-option {
   padding: 0 8px !important;
 }
 
@@ -834,10 +838,6 @@ div.color-picker.open {
   }
 }
 
- .mdc-button__label {
-
- }
-
 .mat-mdc-card-subtitle {
   display: flex;
   font-weight: 500;
@@ -1005,10 +1005,10 @@ ion-popover {
   }
 }
 
-mat-chip-grid{
-    .arrow-wrapper{
-        margin-top: 0px;
-    }
+mat-chip-grid {
+  .arrow-wrapper {
+    margin-top: 0px;
+  }
 }
 
 .mat-mdc-select-arrow svg {
@@ -1100,7 +1100,6 @@ ion-button {
   visibility: hidden;
 }
 
-.calendar-month-select-popover{
+.calendar-month-select-popover {
   --width: 110px !important;
 }
-

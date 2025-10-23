@@ -124,7 +124,7 @@ export class FutureBookingPage extends BaseReport implements OnInit {
 
   async createModal(opts = {
     cssClass: 'create-edit-popup',
-    canDismiss: true,
+    canDismiss: true
   }) {
     const modal = await this.modalController.create({
       component: CreateEditFAPage,
@@ -137,7 +137,7 @@ export class FutureBookingPage extends BaseReport implements OnInit {
     });
     modal.present();
 
-    modal.onDidDismiss().then((res) => {
+    modal.onDidDismiss().then((res: any) => {
       if (res.data.reportCreated == true) {
         this.bll.toast.presentToast('Report Created Successfully', 3000, 'success')
         this.getAreaUsageData();
@@ -176,9 +176,9 @@ export class FutureBookingPage extends BaseReport implements OnInit {
       }));
   }
 
-  async editModal(id, opts = {
+  async editModal(id: any, opts = {
     cssClass: 'create-edit-popup',
-    canDismiss: true,
+    canDismiss: true
   }) {
     const modal = await this.modalController.create({
       component: CreateEditFAPage,
@@ -188,13 +188,13 @@ export class FutureBookingPage extends BaseReport implements OnInit {
         reportType: 'future',
         loading: this.isLoading,
         reportData: this.singleReportData,
-        id: id,
+        id,
         days: this.days
       }
     });
     modal.present();
 
-    modal.onDidDismiss().then((res) => {
+    modal.onDidDismiss().then((res: any) => {
       if (res.data.reportCreated == true) {
         this.bll.toast.presentToast('Report Updated Successfully', 3000, 'success')
         this.getAreaUsageData();
@@ -259,7 +259,7 @@ export class FutureBookingPage extends BaseReport implements OnInit {
       });
   }
 
-  async runReportNow(id) {
+  async runReportNow(id: any) {
     this.isLoading = true;
     const formData = new FormData();
     formData.append('id', id);
@@ -274,7 +274,8 @@ export class FutureBookingPage extends BaseReport implements OnInit {
           this.getAreaUsageData();
           this.bll.toast.presentToast('Updated successfully', 1000, 'success')
           this.isLoading = false;
-        }, error: (error) => {
+        },
+        error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.bll.toast.presentToast(error.error?.message);

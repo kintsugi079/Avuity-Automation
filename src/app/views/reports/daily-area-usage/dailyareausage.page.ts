@@ -3,7 +3,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
@@ -12,7 +11,6 @@ import { Observable, take } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
-import { CreateEditPageModule } from '../../modals/create-edit-report/create-edit.module';
 import { CreateEditPage } from '../../modals/create-edit-report/create-edit.page';
 import { BaseReport } from '../base.report';
 import { DailyAreaUsageBll } from './dailyareausage.bll';
@@ -22,7 +20,6 @@ import { DailyUsageReport, UsageData } from './dailyareausage.model';
   standalone: true,
   selector: 'app-dailyareausage',
   templateUrl: './dailyareausage.page.html',
-  styleUrls: ['./dailyareausage.page.scss'],
   imports: [
     CommonModule,
     FormsModule,
@@ -31,8 +28,7 @@ import { DailyUsageReport, UsageData } from './dailyareausage.model';
     MatPaginatorModule,
     MatSortModule,
     MatTableModule,
-    MatDialogModule,
-    CreateEditPageModule
+    MatDialogModule
   ],
   providers: [DailyAreaUsageBll]
 })
@@ -104,9 +100,8 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
       }));
   }
 
-  applyFilter($event): void {
-    let filterValue: string = $event.target.value;
-
+  applyFilter(event: any): void {
+    let filterValue: string = event.target.value;
     filterValue = filterValue.trim();
     filterValue = filterValue.toLowerCase();
     this.dataSource.filter = filterValue;
@@ -165,7 +160,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
       }));
   }
 
-  async editModal(id, opts = {
+  async editModal(id: any, opts = {
     cssClass: 'create-edit-popup',
     canDismiss: true,
   }) {
@@ -177,7 +172,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
         reportType: 'daily',
         loading: this.isLoading,
         reportData: this.singleReportData,
-        id: id,
+        id
       }
     });
     modal.present();

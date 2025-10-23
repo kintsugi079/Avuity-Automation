@@ -75,9 +75,8 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
     })
   }
 
-  applyFilter($event) {
-    let filterValue: string = $event.target.value;
-
+  applyFilter(event: any) {
+    let filterValue: string = event.target.value;
     filterValue = filterValue.trim();
     filterValue = filterValue.toLowerCase();
     this.dataSource.filter = filterValue;
