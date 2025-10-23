@@ -22,7 +22,7 @@
     (event)="bll.countdownEventHandler($event)">
   </countdown>
 
-  <ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+  <mat-progress-bar [class.invisible]="!isOperationRunning" mode="indeterminate"></mat-progress-bar>
 
   <div class="font-bold text-center text-sm w-full p-1 text-gray-400">
     <div *ngIf="!isMobileDevice" class="w-full flex flex-row justify-evenly my-3 py-3 flex-wrap">

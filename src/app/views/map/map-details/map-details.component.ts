@@ -22,6 +22,7 @@ import { DatePickerPage } from '../../../views/modals/date-picker/date-picker.pa
 import { MatSearchSelectComponent } from '../../shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../shared/fields/material/single-select/single-select.component';
 import { MapBll } from '../map.bll';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   standalone: true,
@@ -39,6 +40,7 @@ import { MapBll } from '../map.bll';
     MatButtonModule,
     MatCheckboxModule,
     MatIconModule,
+    MatProgressBarModule,
     MatSelectModule,
     // Material
 

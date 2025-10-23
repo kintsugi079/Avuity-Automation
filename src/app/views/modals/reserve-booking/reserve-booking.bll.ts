@@ -429,15 +429,15 @@ export class ReserveBookingBll extends BaseBll {
         const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDates, isPreSelected);
+        console.log('totalSumw', totalSumw);
         if (totalSumw >= this.weeklyLimit) {
-          const range = []
+          const range = [];
           weekRange.forEach((wr) => {
             if (!floorBookedDates.includes(wr.format('YYYY-MM-DD')) && !selectedDates.includes(wr.format('YYYY-MM-DD'))) {
               range.push(wr);
             }
           })
           this.addToDaysConfig(_daysConfig, range, true, 'cal-limit-highlight', 'Limit');
-          //_daysConfig = this.disableBookedDates(_daysConfig, otherBookedDates, weekRange, selectedDates)
         }
       })
       //End All weeks of month check
@@ -566,29 +566,30 @@ export class ReserveBookingBll extends BaseBll {
     let selectedCount: number = 0;
 
     weekRange.forEach(wr => {
-      if (selectedDates && selectedDates.length > 0) {
+      if (selectedDates?.length > 0) {
         if (selectedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
           selectedCount++;
         }
       }
+
       if (userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
         bookingCount++;
       }
 
-      userBookedDates.forEach(bd => {
-        if (this.moment(bd).startOf('day').isSame(this.moment(wr).startOf('day'))) {
-          if (selectedDates && selectedDates.length > 0) {
+      if (selectedDates?.length > 0) {
+        userBookedDates.forEach(bd => {
+          if (this.moment(bd).startOf('day').isSame(this.moment(wr).startOf('day'))) {
             if (selectedDates.includes(this.moment(bd).format('YYYY-MM-DD'))) {
               selectedCount--;
             }
           }
-        }
-      });
+        });
+      }
     });
 
     if (bookingCount >= this.weeklyLimit) {
       if (isPreSelected) {
-        const index = selectedDates.findIndex((sd) => { return weekRange.find((wr) => { return wr.format('YYYY-MM-DD') === sd && !userBookedDates.includes(sd) }) })
+        const index = selectedDates.findIndex((sd) => weekRange.find((wr) => wr.format('YYYY-MM-DD') == sd && !userBookedDates.includes(sd)));
         if (index !== -1) {
           selectedDates.splice(index, 1);
         }

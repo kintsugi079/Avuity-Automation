@@ -72,7 +72,7 @@ const routes: Routes = [
   },
   {
     path: 'calendar',
-    loadChildren: () => import('./views/calendar/calendar.module').then(m => m.CalendarPageModule),
+    loadComponent: () => import('./views/calendar/calendar.page').then(m => m.CalendarPage),
     canActivate: [AuthGuard]
   },
   {

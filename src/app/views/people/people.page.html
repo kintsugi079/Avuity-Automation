@@ -1,6 +1,6 @@
 <div *ngIf="!isMobileDevice">
   <div class="w-full h-1 bg-white">
-    <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+    <mat-progress-bar *ngIf="isLoading" mode="indeterminate"></mat-progress-bar>
   </div>
   <div class="flex items-center justify-start bg-white h-12 w-full">
     <ion-label class="px-4 text-center text-lg font-bold text-gray-800">People</ion-label>
@@ -62,7 +62,7 @@
     </div>
     <div class="bg-white p-4" *ngIf="isLoading && isMobileDevice">
       <div class="flex justify-center gap-x-2 mt-28">
-        <ion-spinner name="crescent" type="indeterminate" color="primary"></ion-spinner>
+        <ion-spinner name="crescent" mode="indeterminate" color="primary"></ion-spinner>
         <span class="text-base text-gray-800">{{'General.fetching-records'|translate}}</span>
       </div>
       <div *ngFor="let l of [1,2,3,4,5]" class="bg-white shadow-sm rounded-xl p-4 mt-4">
@@ -112,10 +112,7 @@
                   </div>
                 </ion-avatar>
               </div>
-              <!-- <div class="float-right w-[28.5em] h-1 -mt-1">
-                <ion-progress-bar *ngIf="!isMobileDevice && (isLoadingDetail)" type="indeterminate">
-                </ion-progress-bar>
-              </div> -->
+
               <div class="flex flex-row justify-between">
                 <div class=" ml-[10px] w-64 px-2 py-4">
                   <label class="text-gray-700 font-medium text-base">{{dbll.peopleDetail?.firstName}}

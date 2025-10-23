@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'calendar',
-        loadChildren: () => import('../calendar/calendar.module').then(m => m.CalendarPageModule),
+        loadComponent: () => import('../calendar/calendar.page').then(m => m.CalendarPage),
         canActivate: [AuthGuard]
       },
       {

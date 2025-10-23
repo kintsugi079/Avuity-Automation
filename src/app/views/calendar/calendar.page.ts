@@ -1,7 +1,9 @@
+import { CommonModule } from '@angular/common';
 import { Component, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { FullCalendarComponent } from '@fullcalendar/angular';
-import { PopoverController } from '@ionic/angular';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FullCalendarComponent, FullCalendarModule } from '@fullcalendar/angular';
+import { IonicModule, PopoverController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable, skipWhile } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
@@ -9,12 +11,22 @@ import { Home } from '../home/home.model';
 import { DatePickerPage } from '../modals/date-picker/date-picker.page';
 import { CalendarBll } from './calendar.bll';
 import { BookingDetails, BuildingDetails, CommunityDetails, Data } from './calendar.model';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-calendar',
   templateUrl: './calendar.page.html',
   styleUrls: ['./calendar.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatProgressBarModule,
+    FullCalendarModule,
+    TranslateModule
+  ],
   providers: [CalendarBll]
 })
 export class CalendarPage extends BasePage {

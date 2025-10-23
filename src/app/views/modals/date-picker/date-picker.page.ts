@@ -10,6 +10,7 @@ import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
 import { DatePickerBll } from './date-picker.bll';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   standalone: true,
@@ -20,10 +21,14 @@ import { DatePickerBll } from './date-picker.bll';
     CommonModule,
     FormsModule,
     IonicModule,
+    MatProgressBarModule,
     TranslateModule,
     MatDatepickerModule
   ],
-  providers: [provideNativeDateAdapter(), DatePickerBll]
+  providers: [
+    provideNativeDateAdapter(),
+    DatePickerBll
+  ]
 })
 export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 

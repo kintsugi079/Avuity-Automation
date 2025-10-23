@@ -273,8 +273,8 @@ export class DatePickerBll extends BaseBll {
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDate, type, isPreSelected);
         if (totalSumw >= this.weeklyLimit) {
-          const range = []
-          weekRange.forEach((wr) => {
+          const range = [];
+          weekRange.forEach((wr: any) => {
             if (type == 'multi') {
               if (!res.userBookedDates.includes(wr.format('YYYY-MM-DD')) && !selectedDate.includes(wr.format('YYYY-MM-DD'))) {
                 range.push(wr)
@@ -349,7 +349,7 @@ export class DatePickerBll extends BaseBll {
     weekRange.forEach((wr: any) => {
       if (date && type != 'multi') {
 
-        if (date === this.moment(wr).format('YYYY-MM-DD')) {
+        if (date == this.moment(wr).format('YYYY-MM-DD')) {
           selectedCount++;
         }
         if (userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {

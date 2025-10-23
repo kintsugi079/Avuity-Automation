@@ -15,7 +15,7 @@
 <ion-content>
 
   <div *ngIf="isLoading">
-    <ion-progress-bar type="indeterminate" color="primary"></ion-progress-bar>
+    <mat-progress-bar color="primary" mode="indeterminate"></mat-progress-bar>
     <div class="text-center mt-1 py-6">
       <ion-label class="text-gray-400">
         {{'General.checking-availibility' | translate}}

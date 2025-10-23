@@ -34,7 +34,10 @@ interface Times {
     MatSelectModule,
     TranslateModule
   ],
-  providers: [provideNativeDateAdapter(), ReserveBookingBll]
+  providers: [
+    provideNativeDateAdapter(), 
+    ReserveBookingBll
+  ]
 })
 export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
