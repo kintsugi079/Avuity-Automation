@@ -14,9 +14,10 @@
 
   <form [formGroup]="form">
 
-    <div *ngIf="getControl('isGuestBooking')" class="w-full pl-[2px]">
+    <div *ngIf="getControl('isGuestBooking')" class="w-full pl-[18px]">
       <div class="w-full checkbox">
-        <mat-checkbox class="w-full my-6" color="primary" formControlName="isGuestBooking">
+        <mat-checkbox color="primary" formControlName="isGuestBooking" class="w-full my-6"
+          [class.!opacity-75]="fromEditBooking">
           {{'General.guest-booking' | translate}}
         </mat-checkbox>
       </div>
@@ -28,8 +29,8 @@
           <ion-label>
             {{'General.guest-email' | translate}}<ion-text color="danger"> *</ion-text>
           </ion-label>
-          <input type="text" id="focusField" formControlName="guestEmail" autocomplete="off"
-            class="block w-full !p-0 !border-0 !h-7" (blur)="onFocusOutEmail()">
+          <input type="text" id="focusField" formControlName="guestEmail" [readonly]="fromEditBooking"
+            autocomplete="off" class="block w-full !p-0 !border-0 !h-7" (blur)="onFocusOutEmail()">
           <ng-container *ngVar="form.controls.guestEmail as c">
             <mat-hint class="py-1" *ngIf="c.pristine && c.errors?.required">
               <span class="field-hint">
@@ -117,7 +118,6 @@
       [disabled]="!floor" (click)="popupDatePicker($event)">
       {{'General.choose-dates' | translate}}
     </button>
-    <ion-spinner *ngIf="isDatesLoading" style="margin-left: 12px;" name="crescent" color="primary"></ion-spinner>
   </ion-item>
 
   <ion-item>

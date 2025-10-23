@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { IonicModule } from '@ionic/angular';
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
-import { FloorMapModule } from '../../components/floor-map/floor-map.module';
+import { FloorMapComponent } from '../../components/floor-map/floor-map.component';
 import { MotionZoneMapModule } from '../../components/motion-zone-map/motion-zone-map.module';
 import { MaterialModule } from './material.module';
 import { MotionZoneAnalyzerPageRoutingModule } from './motion-zone-analyzer-routing.module';
@@ -19,7 +19,7 @@ import { SensorMessageComponent } from './sensor-message/sensor-message.componen
     MaterialModule,
     IonicModule,
     MatPaginatorModule,
-    FloorMapModule,
+    FloorMapComponent,
     MotionZoneMapModule,
     NgxDaterangepickerMd.forRoot(),
     MotionZoneAnalyzerPageRoutingModule

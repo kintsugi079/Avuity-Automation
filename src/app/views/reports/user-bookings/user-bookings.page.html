@@ -20,7 +20,7 @@
                 class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
                 <div class="flex w-full justify-between flex-row h-5" (click)="startPicker.open()">
                   <input readonly class="date-input mat-input" matInput [matDatepicker]="startPicker" required
-                    (dateChange)="onDateChange()" [(ngModel)]="startDate" >
+                    (dateChange)="onDateChange()" [(ngModel)]="startDate">
                   <mat-datepicker-toggle class="flex items-center" matIconSuffix
                     [for]="startPicker"></mat-datepicker-toggle>
                   <mat-datepicker [startAt]="startDate" #startPicker></mat-datepicker>
@@ -57,12 +57,8 @@
         </div>
         <div class="guest-bookings-switch flex items-center">
           <span class="mr-2 text-sm text-gray-700">Only Guest Bookings</span>
-          <ion-toggle 
-            ion-toggle-text="yes;no" 
-            [disabled]="isOperationRunning" 
-            [checked]="showGuestBookingsOnly" 
-            (ionChange)="toggleGuestBookings()"
-            color="primary">
+          <ion-toggle ion-toggle-text="yes;no" [disabled]="isOperationRunning" [checked]="showGuestBookingsOnly"
+            (ionChange)="toggleGuestBookings()" color="primary">
           </ion-toggle>
         </div>
       </div>
@@ -176,14 +172,14 @@
                   <ion-icon class="text-[#0165C3] cursor-pointer"
                     src="./../../../../assets/icon/svg/checkmark-circle-outline.svg"></ion-icon>
                 </div>
-                <div *ngIf="!row.pastBooking && !row.isCancelled" (click)="showConfirmDialog(row.areaId, row.UID, row.Id)"
-                  matTooltip="Delete Record" class="cursor-pointer">
+                <div *ngIf="!row.pastBooking && !row.isCancelled"
+                  (click)="showConfirmDialog(row.areaId, row.UID, row.Id)" matTooltip="Delete Record"
+                  class="cursor-pointer">
                   <ion-icon class="text-[#0165C3] cursor-pointer" src="./../../../../assets/icon/svg/trash-outline.svg">
                   </ion-icon>
                 </div>
-                <div *ngIf="!row.pastBooking && !row.isCheckedIn"
-                  (click)="editBooking(row.areaId, row.UID, row.Id, row.floorId, row.gaDate, row.StartDateTime, row.EndDateTime)"
-                  matTooltip="Edit/Update" class="cursor-pointer">
+                <div *ngIf="!row.pastBooking && !row.isCheckedIn" (click)="editBooking(row)" matTooltip="Edit/Update"
+                  class="cursor-pointer">
                   <ion-icon class="text-[#0165C3] cursor-pointer"
                     src="./../../../../assets/icon/svg/create-outline.svg"></ion-icon>
                 </div>

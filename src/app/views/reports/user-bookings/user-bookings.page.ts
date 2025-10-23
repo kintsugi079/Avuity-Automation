@@ -98,6 +98,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
   busy: boolean;
 
   private exportFormat: string;
+
   showGuestBookingsOnly: boolean = false;
 
   get isOperationRunning(): boolean {
@@ -156,6 +157,11 @@ export class UserBookingsPage extends BaseReport implements OnInit {
       }));
   }
 
+  ionViewWillEnter(): void {
+    super.ionViewWillEnter();
+    this.loadUserBookings();
+  }
+
   handlePageEvent(e: PageEvent): void {
     this.pageSize = e.pageSize;
     this.pageIndex = e.pageIndex;
@@ -201,7 +207,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
             return {
               StartDateTime: item.StartTs,
               EndDateTime: item.EndTs,
-              User: item.isGuest==1 ? item.organizer : item.username,
+              User: item.isGuest == 1 ? item.organizer : item.username,
               Building: item.buildingName,
               Floor: item.floorName,
               Area: item.areaName,
@@ -218,7 +224,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
             return {
               StartDateTime: item.StartTs,
               EndDateTime: item.EndTs,
-              User: item.isGuest==1 ? item.organizer : item.username,
+              User: item.isGuest == 1 ? item.organizer : item.username,
               Building: item.buildingName,
               Floor: item.floorName,
               Area: item.areaName,
@@ -304,22 +310,28 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     alertDialog.present();
   }
 
-  editBooking(areaId: string, UID: string, Id: string, floorId: string, gaDate: string, startTs: string, endTs: string): void {
+  editBooking(row: any): void {
+    const areaId = row.areaId;
+    const startTs = row.StartDateTime;
+    const endTs = row.EndDateTime;
+
     const format: string = 'MM/DD/YY hh:mm A';
-    const date: any = areaId ? startTs : gaDate;
-    this.nav.navigateForward('map',
-      {
-        state: {
-          floorId: floorId,
-          date: this.moment(new Date(date), format).format('YYYY-MM-DD'),
-          startTime: areaId ? this.moment(new Date(startTs), format).format('YYYY-MM-DDTHH:mm:ss') : null,
-          endTime: areaId ? this.moment(new Date(endTs), format).format('YYYY-MM-DDTHH:mm:ss') : null,
-          fromEditBooking: true,
-          UID: UID,
-          generalAdmissionId: Id,
-          areaId: areaId
-        }
-      });
+    const date: any = areaId ? startTs : row.gaDate;
+    this.nav.navigateForward('map', {
+      state: {
+        areaId,
+        floorId: row.floorId,
+        date: this.moment(new Date(date), format).format('YYYY-MM-DD'),
+        startTime: areaId ? this.moment(new Date(startTs), format).format('YYYY-MM-DDTHH:mm:ss') : null,
+        endTime: areaId ? this.moment(new Date(endTs), format).format('YYYY-MM-DDTHH:mm:ss') : null,
+        fromEditBooking: true,
+        isGuest: row.isGuest,
+        organizer: row.User,
+        timeZone: row.timeZone,
+        UID: row.UID,
+        generalAdmissionId: row.Id
+      }
+    });
   }
 
   private isPastBooking(item: any): boolean {

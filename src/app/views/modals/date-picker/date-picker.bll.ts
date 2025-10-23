@@ -184,11 +184,6 @@ export class DatePickerBll extends BaseBll {
       this.addToDaysConfig(_daysConfig, [this.moment().format('YYYY-MM-DD')], true, 'cal-limit-highlight');
     }
 
-    //#region Hide Dates
-    // const hideDates = this.generateHiddenDates(month, date.userBookedDates);
-    // this.addToDaysConfig(_daysConfig, hideDates, true,'')
-    //#endregion Hide Dates
-
     //#region Taken checks
     if (res.areaBookedDates?.length > 0) {
       if (type === 'multi') {
@@ -269,19 +264,6 @@ export class DatePickerBll extends BaseBll {
         }
       });
 
-      //if(!this.isGeneralAdmission){
-      // Disable booked dates from previous month
-      // const firstDayofStartWeek = this.moment(start).startOf('week');
-      // const lastDayofStartWeek = this.moment(start).endOf('week');
-      // const firstWeekRange = Array.from(this.Moment.range(firstDayofStartWeek, lastDayofStartWeek).by('day'));
-      //_daysConfig = this.disableBookedDates(_daysConfig, date.userBookedDates, firstWeekRange,selectedDate,type)
-
-      //Disable booked dates from next month
-      // const firstDayofEndWeek = this.moment(end).startOf('week');
-      // const lastDayofEndWeek = this.moment(end).endOf('week');
-      // const lastWeekRange = Array.from(this.Moment.range(firstDayofEndWeek, lastDayofEndWeek).by('day'));
-      //_daysConfig = this.disableBookedDates(_daysConfig, date.userBookedDates, lastWeekRange,selectedDate,type)
-      // }
       //All weeks of month check
 
       _weeks.forEach(w => {
@@ -305,7 +287,6 @@ export class DatePickerBll extends BaseBll {
           });
 
           this.addToDaysConfig(_daysConfig, range, true, 'cal-limit-highlight', 'Limit');
-          //_daysConfig = this.disableBookedDates(_daysConfig, otherBookedDates, weekRange, selectedDate, type)
         }
       });
       //End All weeks of month check
@@ -313,8 +294,6 @@ export class DatePickerBll extends BaseBll {
 
     //#endregion Disable Dates based on Weekly Limit Check
 
-    // if (selectedDate && selectedDate.length > 0 && type === 'multi')
-    //   _daysConfig = _daysConfig.filter(v => !selectedDate.includes(this.moment(v.date).format('YYYY-MM-DD')));
     this.dayName = [
       this.translate.instant('Date-picker.weekdays.sun_1'),
       this.translate.instant('Date-picker.weekdays.mon_1'),
@@ -396,7 +375,7 @@ export class DatePickerBll extends BaseBll {
           }
           userBookedDates.forEach((bd: any) => {
             if (this.moment(bd, 'YYYY-MM-DD').isSame(this.moment(wr))) {
-              if (date && date.length > 0) {
+              if (date?.length > 0) {
                 if (date.includes(this.moment(bd).format('YYYY-MM-DD'))) {
                   selectedCount--;
                 }
