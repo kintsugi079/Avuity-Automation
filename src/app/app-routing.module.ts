@@ -328,7 +328,7 @@ const routes: Routes = [
   },
   {
     path: 'user-bookings',
-    loadChildren: () => import('./views/reports/user-bookings/user-bookings.module').then(m => m.UserBookingsPageModule),
+    loadComponent: () => import('./views/reports/user-bookings/user-bookings.page').then(m => m.UserBookingsPage),
     canActivate: [AuthGuard]
   },
   {

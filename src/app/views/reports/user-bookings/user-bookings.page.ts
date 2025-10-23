@@ -1,12 +1,17 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PageEvent } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
-import { AlertController, NavController } from '@ionic/angular';
+import { AlertController, IonicModule, NavController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
 import { ExportColumn, exportAs } from '../../../utils/export';
 import { isNullOrEmpty } from '../../../utils/utils';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { BaseReport } from '../base.report';
+import { MaterialModule } from './material.module';
 import { UserBookingsBll } from './user-bookings.bll';
 import {
   Booking,
@@ -17,10 +22,20 @@ import {
 } from './user-bookings.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-user-bookings',
   templateUrl: './user-bookings.page.html',
   styleUrls: ['./user-bookings.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MaterialModule,
+    NoDataFoundComponent,
+    MultiSelectComponent,
+    PagerComponent
+  ],
   providers: [UserBookingsBll]
 })
 export class UserBookingsPage extends BaseReport implements OnInit {
