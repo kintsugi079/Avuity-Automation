@@ -15,7 +15,7 @@ export class SelectDestinationComponent implements OnInit {
 
   @Input() buildingId: number;
   @Input() buildingName: number;
-  @Input() floorId;
+  @Input() floorId: string;
 
   areas$: Observable<[]>;
   isLoading$: Observable<boolean>;

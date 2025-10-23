@@ -8,8 +8,8 @@ import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { SelectDestinationComponent } from './select-destination/select-destination.component';
 import { WayfinderRoutePageRoutingModule } from './wayfinder-route-routing.module';
-import { WayfinderRoutePage } from './wayfinder-route.page';
 import { WayFinderRouteBll } from './wayfinder-route.bll';
+import { WayfinderRoutePage } from './wayfinder-route.page';
 
 @NgModule({
   providers: [WayFinderRouteBll],

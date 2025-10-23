@@ -9,10 +9,10 @@ export class UserBookingsBll extends BaseReportBll {
   readonly maxDate: Date = new Date();
 
   private loadingSubject = new Subject<boolean>();
-  public isLoading$ = this.loadingSubject.asObservable();
+  isLoading$ = this.loadingSubject.asObservable();
 
   private userBookingsSubject = new Subject<BookingsResponse>();
-  public userBookings$ = this.userBookingsSubject.asObservable();
+  userBookings$ = this.userBookingsSubject.asObservable();
 
   constructor(injector: Injector) {
     super(injector);

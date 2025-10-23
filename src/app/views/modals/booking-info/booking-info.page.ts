@@ -8,7 +8,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { DeviceService } from '../../../services/device/device.service';
-import { ToastService } from '../../../services/toast/toast.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { ReserveBookingPage } from '../../modals/reserve-booking/reserve-booking.page';
 import { BookingInfoBll } from './booking-info.bll';
@@ -57,14 +56,13 @@ export class BookingInfoPage extends BasePage implements OnInit {
   }
 
   constructor(
-    private reserveModal: ModalController,
-    private modalController: ModalController,
-    private formBuilder: FormBuilder,
-    private device: DeviceService,
-    private nav: NavController,
-    private toast: ToastService,
     private dialog: MatDialog,
-    public bll: BookingInfoBll
+    public bll: BookingInfoBll,
+    private nav: NavController,
+    private device: DeviceService,
+    private formBuilder: FormBuilder,
+    private reserveModal: ModalController,
+    private modalController: ModalController
   ) {
     super(bll);
     this.isMobileDevice = this.device.isMobile();
@@ -174,7 +172,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
     this.addSubscription(this.bll.floorDetails$.subscribe((f: any) => {
       if (f?.message == 'You are not allowed to book in this floor') {
         this.allowedBooking = false;
-        this.toast.presentToast(f.message);
+        this.bll.toast.presentToast(f.message);
       }
       const d = f?.data;
       if (d) {
@@ -245,68 +243,64 @@ export class BookingInfoPage extends BasePage implements OnInit {
     }
     this.modalController.dismiss({ isEditBooking: true });
     if (this.isMobileDevice)
-      this.nav.navigateForward('tabs/map',
-        {
-          state: {
-            floorId: this.myBooking.FloorId,
-            date: date,
-            startTime: this.myBooking.areaId ? this.moment(this.myBooking.startDateTime).utc().tz(this.myBooking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: this.myBooking.areaId ? this.moment(this.myBooking.endDateTime).utc().tz(this.myBooking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            timeZone: this.myBooking.timeZone,
-            fromEditBooking: true,
-            UID: this.myBooking.areaId ? this.myBooking.UID : null,
-            generalAdmissionId: !this.myBooking.areaId ? this.myBooking.Id : null,
-            areaId: this.myBooking.areaId
-          }
-        });
+      this.nav.navigateForward('tabs/map', {
+        state: {
+          floorId: this.myBooking.FloorId,
+          date: date,
+          startTime: this.myBooking.areaId ? this.moment(this.myBooking.startDateTime).utc().tz(this.myBooking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          endTime: this.myBooking.areaId ? this.moment(this.myBooking.endDateTime).utc().tz(this.myBooking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          timeZone: this.myBooking.timeZone,
+          fromEditBooking: true,
+          UID: this.myBooking.areaId ? this.myBooking.UID : null,
+          generalAdmissionId: !this.myBooking.areaId ? this.myBooking.Id : null,
+          areaId: this.myBooking.areaId
+        }
+      });
     else
-      this.nav.navigateForward('map',
-        {
-          state: {
-            floorId: this.myBooking.FloorId,
-            date: date,
-            startTime: this.myBooking.areaId ? this.moment(this.myBooking.startDateTime).utc().tz(this.myBooking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: this.myBooking.areaId ? this.moment(this.myBooking.endDateTime).utc().tz(this.myBooking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            timeZone: this.myBooking.timeZone,
-            fromEditBooking: true,
-            UID: this.myBooking.areaId ? this.myBooking.UID : null,
-            generalAdmissionId: !this.myBooking.areaId ? this.myBooking.Id : null,
-            areaId: this.myBooking.areaId
-          }
-        });
+      this.nav.navigateForward('map', {
+        state: {
+          floorId: this.myBooking.FloorId,
+          date: date,
+          startTime: this.myBooking.areaId ? this.moment(this.myBooking.startDateTime).utc().tz(this.myBooking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          endTime: this.myBooking.areaId ? this.moment(this.myBooking.endDateTime).utc().tz(this.myBooking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          timeZone: this.myBooking.timeZone,
+          fromEditBooking: true,
+          UID: this.myBooking.areaId ? this.myBooking.UID : null,
+          generalAdmissionId: !this.myBooking.areaId ? this.myBooking.Id : null,
+          areaId: this.myBooking.areaId
+        }
+      });
   }
 
   navigateToMap(booking, groupId?) {
     if (this.isMobileDevice)
-      this.nav.navigateForward('tabs/map',
-        {
-          state: {
-            floorId: booking.FloorId,
-            date: booking.areaId ? this.moment(booking.startDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date ? booking.date : this.moment(booking.startDateTime).format('YYYY-MM-DD'),
-            userId: booking.Id,
-            groupId: groupId,
-            startTime: booking.areaId ? this.moment(booking.startDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.areaId ? this.moment(booking.endDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            timeZone: this.myBooking.timeZone,
-            fromCommunity: booking.areaId ? true : false,
-            isFromCommunityGA: booking.areaId ? false : true,
-          }
-        });
+      this.nav.navigateForward('tabs/map', {
+        state: {
+          floorId: booking.FloorId,
+          date: booking.areaId ? this.moment(booking.startDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date ? booking.date : this.moment(booking.startDateTime).format('YYYY-MM-DD'),
+          userId: booking.Id,
+          groupId: groupId,
+          startTime: booking.areaId ? this.moment(booking.startDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          endTime: booking.areaId ? this.moment(booking.endDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          timeZone: this.myBooking.timeZone,
+          fromCommunity: booking.areaId ? true : false,
+          isFromCommunityGA: booking.areaId ? false : true,
+        }
+      });
     else
-      this.nav.navigateForward('map',
-        {
-          state: {
-            floorId: booking.FloorId,
-            date: booking.areaId ? this.moment(booking.startDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date ? booking.date : this.moment(booking.startDateTime).format('YYYY-MM-DD'),
-            userId: booking.Id,
-            groupId: groupId,
-            startTime: booking.areaId ? this.moment(booking.startDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.areaId ? this.moment(booking.endDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            timeZone: this.myBooking.timeZone,
-            fromCommunity: booking.areaId ? true : false,
-            isFromCommunityGA: booking.areaId ? false : true
-          }
-        });
+      this.nav.navigateForward('map', {
+        state: {
+          floorId: booking.FloorId,
+          date: booking.areaId ? this.moment(booking.startDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date ? booking.date : this.moment(booking.startDateTime).format('YYYY-MM-DD'),
+          userId: booking.Id,
+          groupId: groupId,
+          startTime: booking.areaId ? this.moment(booking.startDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          endTime: booking.areaId ? this.moment(booking.endDateTime).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          timeZone: this.myBooking.timeZone,
+          fromCommunity: booking.areaId ? true : false,
+          isFromCommunityGA: booking.areaId ? false : true
+        }
+      });
     this.modalController.dismiss({ isEditBooking: true });
   }
 
