@@ -4,15 +4,11 @@
 
 @use "@angular/material" as mat;
 
-body {
-	margin: 0;
-	height: 100%;
+html {
 	color-scheme: light;
-
 	@include mat.theme(
 		(
 			color: (
-				theme-type: light,
 				primary: mat.$azure-palette,
 				accent: mat.$violet-palette,
 				warn: mat.$red-palette
@@ -24,16 +20,16 @@ body {
 }
 
 :root {
-  --primary: #ff9a00;
-  --primary-background: #f5f5f5;
-  --navbar-background: #0e172a;
-  --primary-background-light: #f6f4f3;
+	--primary: #ff9a00;
+	--primary-background: #f5f5f5;
+	--navbar-background: #0e172a;
+	--primary-background-light: #f6f4f3;
 
-  /* Scrollbar theme variables */
-  --scrollbar-width: 10px;
-  --scrollbar-track-color: #f1f5f9;
-  --scrollbar-thumb-color: #cbd5e1;
-  --scrollbar-thumb-hover-color: #94a3b8;
+	/* Scrollbar theme variables */
+	--scrollbar-width: 10px;
+	--scrollbar-track-color: #f1f5f9;
+	--scrollbar-thumb-color: #cbd5e1;
+	--scrollbar-thumb-hover-color: #94a3b8;
 
 	--error: #eb445a;
 
@@ -99,9 +95,10 @@ body {
 	--placeholder-opacity: 1;
 
 	--mat-sys-surface: #ffffff;
-	--mat-sidenav-container-background-color: #ffffff;
 	--mat-sys-primary: var(--primary);
-	--mat-button-toggle-selected-state-background-color: var(--primary);
+	--mat-sys-error: var(--error);
+
+	--mat-sidenav-container-background-color: #ffffff;
 
 	--mat-dialog-subhead-size: 20px;
 	--mat-dialog-subhead-weight: 500;
@@ -153,6 +150,8 @@ body {
 	--mat-button-filled-label-text-size: 14px;
 	--mat-button-outlined-label-text-size: 14px;
 
+	--mat-button-toggle-selected-state-background-color: var(--primary);
+
 	--mat-select-enabled-arrow-color: #0000008a;
 	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", sans-serif;
 
@@ -177,15 +176,7 @@ body {
 	--mat-tooltip-supporting-text-size: 13px;
 	--mat-tooltip-supporting-text-weight: 500;
 
-	--mat-tab-label-text-font: Roboto,Helvetica Neue,sans-serif;
-}
+	--mat-tab-label-text-font: Roboto, Helvetica Neue, sans-serif;
 
-html,
-body {
-	height: 100%;
-}
-
-body {
-	margin: 0;
-	font-family: Roboto, "Helvetica Neue", sans-serif;
+	--mat-checkbox-selected-icon-color: var(--primary);
 }

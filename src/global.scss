@@ -38,13 +38,11 @@ body {
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  --mat-sys-primary: var(--primary);
 }
 
 :root {
   scrollbar-width: auto;
   scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
-  --ion-color-primary: var(--primary);
   .popover-content {
     width: 75%;
   }
@@ -499,6 +497,14 @@ button.cal-booked-highlight {
   border: none !important;
 }
 
+.mat-step-icon {
+  background-color: var(--primary) !important;
+}
+
+.mat-step-icon .mat-icon {
+  --mat-icon-color: white;
+}
+
 .mat-primary mat-icon,
 mat-icon.mat-primary {
   --mat-icon-color: var(--primary);
@@ -891,10 +897,6 @@ ul {
   li {
     margin: 10px 0;
   }
-}
-
-.mat-step-icon {
-  background-color: var(--primary) !important;
 }
 
 .map-control {
