@@ -10,8 +10,8 @@
   </div>
 </ion-header>
 
-<div class="modal-wrapper" scroll-y="false">
-  <div class="flex flex-row items-center p-6 justify-between gap-x-2">
+<div class="modal-wrapper p-6" scroll-y="false">
+  <div class="flex flex-row items-center justify-between gap-x-2">
 
     <div class="w-1/2">
       <p class="text-gray-800 font-medium text-sm py-1">Location</p>
@@ -45,24 +45,32 @@
     </div>
   </div>
 
-  <div class="px-6" *ngIf="reportType != 'booking'">
+  <div class="mt-6" *ngIf="reportType != 'booking'">
     <p class="text-gray-800 font-medium text-sm py-1">Include booking data?</p>
     <ion-toggle ion-toggle-text="yes;no" [checked]="toggle" [(ngModel)]="toggle">
     </ion-toggle>
   </div>
 
-  <div class="p-6">
-    <ion-label class="font-medium text-gray-800 text-sm py-1">Email</ion-label>
-    <mat-form-field class="w-full" appearance="fill">
-      <input type="email" matInput [formControl]="emailsControl" [errorStateMatcher]="matcher"
-        placeholder="Enter emails" class="h-8 rounded-md">
-      <mat-hint *ngIf="emailsControl.valid">
-        <p class="text-gray-500 font-normal text-xs">Comma Separated Emails</p>
-      </mat-hint>
-      <mat-error *ngIf="emailsControl.hasError('required')">
-        Email is <strong>required</strong>
-      </mat-error>
-    </mat-form-field>
+  <div class="min-h-[90px] mt-6">
+    <div class="flex flex-row items-center space-x-1">
+      <p class="text-gray-800 font-medium text-sm py-1">Emails *</p>
+      <mat-icon class="small-icon" svgIcon="info" matTooltipPosition="right"
+        matTooltip="Enter comma separated email addresses of the recipients">
+      </mat-icon>
+    </div>
+
+    <div class="relative rounded-md shadow-sm">
+      <input type="text" [(ngModel)]="emails" autocomplete="off" placeholder="Enter comma separated emails"
+        class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+    </div>
+    <mat-hint class="py-1" *ngIf="!emails">
+      <span class="field-hint">
+        {{errorEmail}}
+      </span>
+    </mat-hint>
+    <mat-error class="py-1" *ngIf="emails">
+      {{errorEmail}}
+    </mat-error>
   </div>
 </div>
 

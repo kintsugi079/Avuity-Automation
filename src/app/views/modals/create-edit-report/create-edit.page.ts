@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { take } from 'rxjs';
@@ -11,21 +12,20 @@ import { BaseMoment } from '../../../commons/base.moment';
 import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
-import { InstantError } from '../../../utils/errors';
+import { validateEmail } from '../../../utils/forms';
 
 @Component({
   standalone: true,
   selector: 'app-create-edit',
   templateUrl: './create-edit.page.html',
-  styleUrls: ['./create-edit.page.scss'],
   imports: [
     CommonModule,
     FormsModule,
-    ReactiveFormsModule,
     IonicModule,
     MatButtonModule,
     MatFormFieldModule,
-    MatInputModule,
+    MatIconModule,
+    MatTooltipModule,
     TranslateModule
   ]
 })
@@ -41,10 +41,6 @@ export class CreateEditPage extends BaseMoment implements OnInit {
 
   @Input() reportType: string;
 
-  emailsControl = new FormControl('', [Validators.required]);
-
-  matcher = new InstantError();
-
   location: string;
 
   locationList: any;
@@ -59,12 +55,22 @@ export class CreateEditPage extends BaseMoment implements OnInit {
 
   reportTime: string;
 
-  get emails(): string {
-    return this.emailsControl.value;
-  }
+  emails: string;
 
   get canSave(): boolean {
     return !!this.selectedLocation && !!this.emails.length;
+  }
+
+  get errorEmail(): string | undefined {
+    const emails = (this.emails || '').trim();
+    if (!emails) {
+      return '* Required';
+    }
+    const arr = emails.split(',');
+    if (arr.some((x: string) => !validateEmail(x.trim()))) {
+      return 'Invalid input';
+    }
+    return undefined;
   }
 
   constructor(
@@ -85,8 +91,7 @@ export class CreateEditPage extends BaseMoment implements OnInit {
       this.selectedLocation = this.reportData[0].location;
       this.reportTime = this.moment(this.reportData[0].reportTime, 'hh:mm a').format('YYYY-MM-DDTHH:mm:ss');
       this.toggle = this.reportData[0].booking == 1 ? true : false;
-      const emails = this.reportData[0].emails;
-      this.emailsControl.setValue(emails);
+      this.emails = this.reportData[0].emails;
     }
     if (this.reportType == 'booking') {
       this.toggle = true;
