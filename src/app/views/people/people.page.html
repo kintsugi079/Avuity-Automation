@@ -78,7 +78,7 @@
       <div *ngFor="let person of bll.peopleListUpdated; let i = index;"
         class="justify-between px-2 w-full h-20 inline-flex items-center border-b align-middle rounded-sm border-gray-300 my-0.5">
 
-        <mat-drawer class="sm:block hidden" #drawer position="end">
+        <mat-drawer class="sm:block hidden" #drawer position="end" (openedChange)="onDrawerOpenedChange($event)">
           <div class="h-8"> </div>
           <div [hidden]="!isLoadingDetail"
             class="flex flex-col w-full h-[80em] px-5 mt-4 border-t bg-slate-100 border-gray-200">

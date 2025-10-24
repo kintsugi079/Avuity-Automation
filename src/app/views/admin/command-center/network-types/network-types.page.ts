@@ -105,7 +105,8 @@ export class NetworkTypesPage extends BasePage implements OnInit {
       });
   }
 
-  presentPopover(type: NetworkType): void {
+  presentPopover(event: any, type: NetworkType): void {
+    this.stopEvent(event);
     type['isOpen'] = true;
   }
 

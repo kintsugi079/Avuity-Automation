@@ -109,9 +109,10 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   }
 
   toggleMatDrawer(drawer, userId) {
+    console.log(userId);
     this.selectedVal = 'profile';
     this.dbll.getPeopleDetail(userId);
-    if (!this.bll.isDrawerOpen) { drawer.toggle(); };
+    drawer.open();
     this.bll.isDrawerOpen = true;
     this.segmentIterate = false;
   }
@@ -119,6 +120,10 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   closeDrawer(drawer) {
     this.bll.isDrawerOpen = false;
     drawer.close();
+  }
+
+  onDrawerOpenedChange(opened: boolean) {
+    this.bll.isDrawerOpen = opened;
   }
 
   onChange() {
