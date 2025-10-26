@@ -144,7 +144,6 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     this.endDate = new Date(today + 2419200000);
 
     this.subscribeData();
-    this.loadUserBookings();
 
     const debounce = debounceTime(200);
     this.addSubscription(this.userFilter.valueChanges
