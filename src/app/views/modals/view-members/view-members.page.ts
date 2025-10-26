@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ModalController, NavController } from '@ionic/angular';
-import { BaseMoment } from 'src/app/commons/base.moment';
+import { BaseMoment } from '../../../commons/base.moment';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 

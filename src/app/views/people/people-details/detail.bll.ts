@@ -2,7 +2,7 @@ import { Injectable, Injector } from '@angular/core';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, lastValueFrom, Observable, take } from 'rxjs';
-import { BaseBll } from 'src/app/commons/base.bll';
+import { BaseBll } from '../../../commons/base.bll';
 import { DetailChangeService } from './detail-change.service';
 
 @Injectable()
