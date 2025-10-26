@@ -1,15 +1,32 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { MatTableDataSource } from '@angular/material/table';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatRippleModule } from '@angular/material/core';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { finalize, take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { ApiService } from '../../../../../services/api/api.service';
 import { ToastService } from '../../../../../services/toast/toast.service';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-area-upload',
   templateUrl: './area-upload.page.html',
-  styleUrls: ['./area-upload.page.scss']
+  styleUrls: ['./area-upload.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatPaginatorModule,
+    MatRippleModule,
+    MatSortModule,
+    MatTableModule
+  ]
 })
 export class AreaUploadPage extends BasePage {
 

@@ -20,14 +20,14 @@
     .mat-mdc-table {
         width: 100%;
 
-                th {
+        th {
             font-weight: bold;
             font-size: 14px;
             color: gray;
         }
 
         td span {
-           line-break: anywhere;
+            line-break: anywhere;
         }
 
         .mat-mdc-cell,
@@ -42,7 +42,7 @@
         }
 
         .mat-mdc-header-cell:first-of-type,
-        .mat-mdc-cell:first-of-type, 
+        .mat-mdc-cell:first-of-type,
         .mat-footer-cell:first-of-type {
             padding-left: 10px;
         }

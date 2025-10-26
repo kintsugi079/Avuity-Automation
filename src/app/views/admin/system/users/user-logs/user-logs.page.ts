@@ -1,20 +1,46 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatSort, Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { debounceTime } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
+import { DirectivesModule } from '../../../../../directives/directives.module';
+import { DomSanitizerPipeModule } from '../../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../../../pipes/highlight/highlight.pipe.module';
 import { isNullOrEmpty } from '../../../../../utils/utils';
+import { PagerComponent } from '../../../../../views/shared/pager/pager.component';
+import { ModalPanelModule } from '../../../../modals/modal-panel/modal-panel.module';
 import { QueryParams } from '../users.model';
-import { UserLog, UserLogssBll } from './user-logs.bll';
+import { UserLog, UserLogsBll } from './user-logs.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-user-logs',
   templateUrl: './user-logs.page.html',
   styleUrls: ['./user-logs.page.scss'],
-  providers: [UserLogssBll]
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    ModalPanelModule,
+    PagerComponent,
+    DomSanitizerPipeModule,
+    HighlightPipeModule,
+    DirectivesModule
+  ],
+  providers: [UserLogsBll]
 })
 export class UserLogsPage extends BasePage implements OnInit {
 
@@ -58,10 +84,7 @@ export class UserLogsPage extends BasePage implements OnInit {
     return this.dataSource?.data;
   }
 
-
-  constructor(
-    public bll: UserLogssBll
-  ) {
+  constructor(public bll: UserLogsBll) {
     super(bll)
   }
 
@@ -88,7 +111,7 @@ export class UserLogsPage extends BasePage implements OnInit {
       .pipe(debounce)
       .subscribe((dateTime: string) => {
         try {
-          let conv = this.moment(dateTime).utc().format('YYYY-MM-DD');
+          const conv = this.moment(dateTime).utc().format('YYYY-MM-DD');
           if (conv != 'Invalid date') {
             dateTime = conv;
           }
@@ -120,7 +143,6 @@ export class UserLogsPage extends BasePage implements OnInit {
 
     this.loadUserLogs();
   }
-
 
   private onFilter(param: UserLog): void {
     const entries = Object.entries(param);
@@ -199,7 +221,6 @@ export class UserLogsPage extends BasePage implements OnInit {
           }
         });
       }
-
     });
 
     this.openModal = true;
@@ -210,7 +231,7 @@ export class UserLogsPage extends BasePage implements OnInit {
     this.openLogDetails(log);
   }
 
-  onModalDismissed(event: any): void {
+  onModalDismissed(_event: any): void {
     this.openModal = false;
   }
 
