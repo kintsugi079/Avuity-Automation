@@ -11,7 +11,6 @@ import { Home } from '../home/home.model';
 import { DatePickerPage } from '../modals/date-picker/date-picker.page';
 import { CalendarBll } from './calendar.bll';
 import { BookingDetails, BuildingDetails, CommunityDetails, Data } from './calendar.model';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   standalone: true,
@@ -23,7 +22,6 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    MatProgressBarModule,
     FullCalendarModule,
     TranslateModule
   ],
