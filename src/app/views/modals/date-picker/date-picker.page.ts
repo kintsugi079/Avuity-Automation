@@ -10,7 +10,6 @@ import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
 import { DatePickerBll } from './date-picker.bll';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   standalone: true,
@@ -21,7 +20,6 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     CommonModule,
     FormsModule,
     IonicModule,
-    MatProgressBarModule,
     TranslateModule,
     MatDatepickerModule
   ],

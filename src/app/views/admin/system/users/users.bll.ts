@@ -64,7 +64,7 @@ export class UsersBll extends BaseBll {
   }
 
   private async getUserRole() {
-    await this.storage.getUser().then(async (res) => {
+    await this.storage.getUser().then((res) => {
       if (res) {
         this.userRoleName = res.role;
       }

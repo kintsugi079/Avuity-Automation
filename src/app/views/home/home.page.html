@@ -439,8 +439,8 @@
 </div>
 
 <ng-container *ngIf="!isMobileDevice">
-  <mat-progress-bar *ngIf="(isLoading$ | async) || (isFavoritesLoading$ | async)"
-    mode="indeterminate"></mat-progress-bar>
+  <ion-progress-bar *ngIf="(isLoading$ | async) || (isFavoritesLoading$ | async)"
+    type="indeterminate"></ion-progress-bar>
 
   <div *ngIf="(isLoading$ | async) === false"
     class="bg-primary-background h-full w-full p-4 flex flex-col gap-y-4 overflow-y-scroll">

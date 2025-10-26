@@ -63,7 +63,7 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
   async ngOnInit(): Promise<void> {
     this.isLoading = true
 
-    await this.storage.getUser().then(async (res) => {
+    await this.storage.getUser().then((res) => {
       if (res) {
         this.tempInF = res.unitOfTempInF == 1;
         this.unit = this.tempInF ? '°F' : '°C';

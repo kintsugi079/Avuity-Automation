@@ -12,7 +12,6 @@ import { Organizer } from '../../../commons/organizer';
 import { AlertService } from '../../../services/alerts/alerts.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { ReserveBookingBll } from './reserve-booking.bll';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 interface Times {
   timeValue: string;
@@ -30,12 +29,11 @@ interface Times {
     FormsModule,
     IonicModule,
     MatDatepickerModule,
-    MatProgressBarModule,
     MatSelectModule,
     TranslateModule
   ],
   providers: [
-    provideNativeDateAdapter(), 
+    provideNativeDateAdapter(),
     ReserveBookingBll
   ]
 })

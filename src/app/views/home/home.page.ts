@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
 import { IonicModule, ModalController, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
@@ -30,7 +29,6 @@ import { Booking, CommunityFeed, Favorite, Feed, GeneralAdmission, Group, Home }
     FormsModule,
     IonicModule,
     MatIconModule,
-    MatProgressBarModule,
     TranslateModule,
     ViewMembersPageModule
   ],

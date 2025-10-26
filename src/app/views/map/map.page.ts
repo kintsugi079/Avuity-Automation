@@ -3,7 +3,6 @@ import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AlertController, IonicModule, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { CountdownComponent, CountdownModule } from 'ngx-countdown';
@@ -35,7 +34,6 @@ import { Amenity, AreaType, Neighborhood } from './map.model';
     // Material
     MatButtonModule,
     MatIconModule,
-    MatProgressBarModule,
     MatMenuModule,
     // Material
 
