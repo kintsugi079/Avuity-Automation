@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSortModule } from '@angular/material/sort';
@@ -28,7 +27,6 @@ import { SensorPerformancePage } from './sensor-performance.page';
     ReactiveFormsModule,
     IonicModule,
     MatButtonModule,
-    MatDividerModule,
     MatIconModule,
     MatMenuModule,
     MatSortModule,

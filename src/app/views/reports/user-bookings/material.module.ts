@@ -3,7 +3,6 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { MatButtonModule } from '@angular/material/button';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
@@ -39,7 +38,6 @@ const DATE_FORMATS = {
     MatButtonModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatDividerModule,
     MatIconModule,
     MatInputModule,
     MatMenuModule,

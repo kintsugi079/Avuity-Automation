@@ -18,7 +18,6 @@ import { MatTooltipModule } from '@angular/material/tooltip';
         MatButtonModule,
         MatCheckboxModule,
         MatDialogModule,
-        MatDividerModule,
         MatIconModule,
         MatMenuModule,
         MatPaginatorModule,
