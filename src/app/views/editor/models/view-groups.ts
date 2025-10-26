@@ -85,7 +85,7 @@ export const ViewGroups: any[] = [
                 orientation: 'vertical',
                 ribbon: {
                     right: 'Vert',
-                    color: 'var(--ion-color-success)'
+                    color: 'var(--success)'
                 }
             },
             {
@@ -97,7 +97,7 @@ export const ViewGroups: any[] = [
                 orientation: 'horizontal',
                 ribbon: {
                     right: 'Horiz',
-                    color: 'var(--ion-color-success)'
+                    color: 'var(--success)'
                 }
             },
             {
@@ -131,7 +131,7 @@ export const ViewGroups: any[] = [
                 svgIcon: true,
                 ribbon: {
                     left: 'WIP',
-                    color: 'var(--ion-color-success)'
+                    color: 'var(--success)'
                 }
             },
             {

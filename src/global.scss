@@ -341,11 +341,6 @@ ion-menu {
   max-width: 280px !important;
 }
 
-ion-select {
-  opacity: 1 !important;
-  color: black;
-}
-
 ion-toolbar {
   --border-width: 0 0 0px !important;
 }
@@ -767,7 +762,7 @@ mat-error {
 }
 
 .field-ok {
-  color: var(--ion-color-success);
+  color: var(--success);
   font-weight: 600;
 }
 
@@ -861,7 +856,7 @@ div.color-picker.open {
 }
 
 .success-snackbar {
-  --mat-snack-bar-container-color: var(--ion-color-success);
+  --mat-snack-bar-container-color: var(--success);
 }
 
 .info-snackbar {
@@ -957,7 +952,7 @@ input {
 
 .mat-mdc-tab-group.mat-primary .mat-ink-bar,
 .mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
-  background: var(--ion-color-primary);
+  background: var(--primary);
 }
 
 .mdc-tab.mdc-tab--active {
@@ -1042,10 +1037,6 @@ ion-checkbox {
 
 ion-checkbox.checkbox-checked::part(container) {
   padding: 3px;
-}
-
-ion-select {
-  --ion-color-primary: transperent !important;
 }
 
 ion-select::part(container) {
