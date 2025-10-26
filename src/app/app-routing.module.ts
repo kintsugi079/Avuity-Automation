@@ -216,11 +216,11 @@ const routes: Routes = [
   {
     path: 'gym-occupancy',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/reports/gym-occupancy/gym-occupancy.module').then(m => m.GymOccupancyModule)
+    loadComponent: () => import('./views/reports/gym-occupancy/gym-occupancy.page').then(m => m.GymOccupancyPage)
   },
   {
     path: 'gym-occupancy-configs',
-    loadChildren: () => import('./views/admin/gym-config/gym-occupancy-configs.module').then(m => m.GymOccupancyConfigModule),
+    loadComponent: () => import('./views/admin/gym-config/gym-occupancy-configs.page').then(m => m.GymOccupancyConfigsPage),
     canActivate: [AuthGuard]
   },
   {

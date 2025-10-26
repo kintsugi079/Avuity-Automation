@@ -555,13 +555,12 @@
 </ng-template>
 
 <mat-menu #dayMenu="matMenu">
-  <ng-container *ngFor="let day of days; last as last">
+  <ng-container *ngFor="let day of days">
     <button mat-menu-item (click)="bll.onDaySelection(day)" [class.selected]="bll.isDaySelected(day)"
       *ngVar="bll.hasDataForDay(day) as hasData">
       <mat-icon [ngStyle]="{'color': hasData ? '#2ec7c9' : '#aaa'}">bar_chart</mat-icon>
       <span [ngStyle]="{'color': hasData ? 'black' : '#aaa'}">{{day.label}}</span>
     </button>
-    <mat-divider *ngIf="!last"></mat-divider>
   </ng-container>
 </mat-menu>
 

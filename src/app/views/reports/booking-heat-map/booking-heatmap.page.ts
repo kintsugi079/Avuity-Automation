@@ -5,7 +5,6 @@ import { fromEvent } from 'rxjs';
 import { HeatMapService } from '../../../services/heat-map/heatmap.service';
 import { BaseReport } from '../base.report';
 import { BookingHeatMapBll, DAYS_BOOKED, HOURS_BOOKED } from './booking-heatmap.bll';
-import { CommonModule } from '@angular/common';
 
 @Component({
   standalone: false,

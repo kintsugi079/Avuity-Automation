@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRippleModule } from '@angular/material/core';
-import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { PageEvent } from '@angular/material/paginator';
@@ -49,7 +48,6 @@ import {
     IonicModule,
     MatCheckboxModule,
     MatButtonModule,
-    MatDividerModule,
     MatIconModule,
     MatMenuModule,
     MatRippleModule,

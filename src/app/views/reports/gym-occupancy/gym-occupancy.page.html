@@ -73,8 +73,7 @@
 <ng-template #navigateDay>
   <div class="flex w-full px-2 z-10" [ngStyle]="fontStyle">
     <span *ngIf="!isSmallScreen" class="flex-grow"></span>
-    <button [disabled]="bll.isLoadingPoularTimes" matIconButton (click)="bll.onPreviousDay()"
-      matTooltip="Previous day">
+    <button [disabled]="bll.isLoadingPoularTimes" matIconButton (click)="bll.onPreviousDay()" matTooltip="Previous day">
       <mat-icon>chevron_left</mat-icon>
     </button>
     <span *ngIf="isSmallScreen" class="flex-grow"></span>
@@ -85,10 +84,9 @@
 </ng-template>
 
 <mat-menu #dayMenu="matMenu">
-  <ng-container *ngFor="let day of bll.days; last as last">
+  <ng-container *ngFor="let day of bll.days">
     <button mat-menu-item (click)="bll.onDaySelection(day)" [class.selected]="bll.isDaySelected(day)">
       {{day.label}}
     </button>
-    <mat-divider *ngIf="!last"></mat-divider>
   </ng-container>
 </mat-menu>
