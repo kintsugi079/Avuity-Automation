@@ -98,8 +98,8 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
     this.i18n.setFallbackLang('en-US');
 
-    const theme = await this.storage.getTheme();
-    this.theme.setTheme(theme);
+    const color = await this.storage.getTheme();
+    this.theme.setTheme(color);
 
     this.icon.addIcons();
 
