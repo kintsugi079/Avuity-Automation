@@ -1,3 +1,5 @@
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
 <div *ngIf="isMobileDevice" class="bg-white h-full px-6 pt-32">
   <div class="flex flex-col items-center justify-center">
     <div *ngIf="logo" class="h-2/3 w-2/3 flex items-center">
@@ -86,7 +88,6 @@
 </div>
 
 <div *ngIf="!isMobileDevice" class="flex bg-white h-screen w-screen">
-  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
   <div class="flex-1 flex flex-row py-4 sm:px-6" *ngIf="!isLoading">
     <div class="mx-auto w-5/6 h-full">
       <div class="h-14 w-auto flex items-center mt-4 justify-center">
