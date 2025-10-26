@@ -270,7 +270,7 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
     var hour = now.getHours();
     var minutes = now.getMinutes();
     var minStr = '';
-    var ampm = "AM";
+    var ampm = 'AM';
     if (minutes > 0 && minutes < 30) {
       minStr = '00';
     } else if (minutes >= 30 && minutes < 60) {
@@ -282,20 +282,20 @@ export class RealTimeDashboardV2Bll extends BaseReportBll {
 
     if (hour > 23) {
       hour = 12;
-      ampm = "PM";
+      ampm = 'PM';
     } else if (hour > 12) {
       hour = hour - 12;
-      ampm = "PM";
+      ampm = 'PM';
     } else if (hour == 12) {
-      ampm = "PM";
+      ampm = 'PM';
     } else if (hour == 0) {
       hour = 12;
     }
 
-    return (hour + ":" + minStr + " " + ampm);
+    return (hour + ':' + minStr + ' ' + ampm);
   }
 
-  merge(a, b, i = 0) {
+  private merge(a: any, b: any, i: number = 0): any[] {
     return a.slice(0, i).concat(b, a.slice(i));
   }
 

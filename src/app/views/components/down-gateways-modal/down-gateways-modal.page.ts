@@ -2,9 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
-import moment from 'moment';
 import { take } from 'rxjs';
-import { Base } from '../../../commons/base';
+import { BaseMoment } from '../../../commons/base.moment';
 import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
 import { ModalPanelModule } from '../../modals/modal-panel/modal-panel.module';
@@ -21,15 +20,21 @@ import { ModalPanelModule } from '../../modals/modal-panel/modal-panel.module';
     ModalPanelModule
   ]
 })
-export class DownGatewaysModalPage extends Base {
+export class DownGatewaysModalPage extends BaseMoment {
 
-  isGateway = true;
+  isGateway: boolean = true;
 
   isLoading: boolean;
 
-  columns: string[] = ['gatewayId', 'networkName', 'location', 'gatwayType', 'lastLog'];
+  columns: string[] = [
+    'gatewayId',
+    'networkName',
+    'location',
+    'gatwayType',
+    'lastLog'
+  ];
 
-  downGatewaysTableData: [] = [];
+  downGatewaysTableData: any[] = [];
 
   constructor(
     private el: ElementRef,
@@ -85,7 +90,7 @@ export class DownGatewaysModalPage extends Base {
   }
 
   formatDate(value: string): string {
-    return moment(value).format('MM-DD-YYYY HH:mm:ss');
+    return this.moment(value).format('MM-DD-YYYY HH:mm:ss');
   }
 
 }

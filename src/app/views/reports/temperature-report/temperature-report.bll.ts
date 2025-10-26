@@ -6,8 +6,8 @@ import { BaseReportBll } from '../base.report.bll';
 @Injectable()
 export class TemperatureReportBll extends BaseReportBll {
 
-  coldTemp = 70
-  hotTemp = 75
+  coldTemp = 70;
+  hotTemp = 75;
 
   PastWeekAlertCount = 0;
 

@@ -1,8 +1,7 @@
 <ion-progress-bar *ngIf="(bll.isLoading$|async)" type="indeterminate"></ion-progress-bar>
 
-
 <ion-content>
-  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll" (scroll)="adjustDatePickerPosition($event)">
+  <div class="w-full h-full flex bg-[#ECECFB] flex-col cdkScrollable">
     <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
       <div class="flex items-center justify-start bg-white h-12 w-full">
         <ion-label class="text-black font-bold p-2" style="font-size: 15px;">Sensor Status</ion-label>
@@ -158,21 +157,9 @@
       <div class="w-full flex flex-col px-2 mt-4" style="margin-bottom: 15px;">
         <div class="w-full flex items-center space-x-2">
           <div style="width: 18rem;">
-            <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
-            <input id="date-picker" type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)"
-              [ngModelOptions]="{standalone: true}" [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false"
-              [(ngModel)]="bll.dateSelection" (click)="adjustDatePickerPosition($event)" [alwaysShowCalendars]="true"
-              [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges" [linkedCalendars]="true"
-              (blur)="afterBlurDatePicker($event)" placeholder="Select date..."
-              [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom Range' }"
-              class="w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4" />
-            <ion-text color="danger" *ngIf="datePickerError">
-              <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                  color="danger" size="small"></ion-icon>
-                <span>Invalid date range</span>
-              </div>
-            </ion-text>
+            <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+            </mat-date-range>
           </div>
 
           <div style="width: 18rem;">
@@ -265,9 +252,7 @@
 
     </div>
   </div>
-
 </ion-content>
-
 
 <app-modal-panel [hidden]="!openModal" [backdropDismiss]="false" (close)="onModalDismissed($event)">
   <down-gateways-modal #downGateways></down-gateways-modal>

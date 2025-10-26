@@ -4,7 +4,6 @@ import { copy } from '../../../utils/copy';
 import { isFloat } from '../../../utils/utils';
 import { BaseReportBll } from '../base.report.bll';
 import { sensorAssets } from './area-occupancy-full.model';
-import moment from 'moment-timezone';
 
 @Injectable()
 export class AreaOccupancyFullBll extends BaseReportBll {
@@ -383,7 +382,7 @@ export class AreaOccupancyFullBll extends BaseReportBll {
 
     Object.entries(result).forEach((item, index) => {
       const areaId = item[0];
-      var areaDataArr: any = item[1];
+      let areaDataArr: any = item[1];
       occupancy.xAxisData = [];
       occupancy.barChartData = [];
       const areaName = this.assets.areas.find(item => item.id == areaId)?.name;
@@ -402,10 +401,10 @@ export class AreaOccupancyFullBll extends BaseReportBll {
 
       if (occupancy.interval == '1d') {
         let dayDataArray: any[] = [];
-        for (var m = moment(this.dateRange.from); m.isSameOrBefore(moment(this.dateRange.to)); m.add(1, 'days')) {
+        for (const m = this.moment(this.dateRange.from); m.isSameOrBefore(this.moment(this.dateRange.to)); m.add(1, 'days')) {
           let weekday = this.weekdayList.find(day => day.label == m.format('ddd')).value, currDay = m.format('YYYY-MM-DD'), dayData: any = {};
           if (this.weekdays.includes(weekday)) {
-            let dataArray = areaDataArr.filter(item => moment(item.startTs).format('YYYY-MM-DD') == currDay);
+            let dataArray = areaDataArr.filter(item => this.moment(item.startTs).format('YYYY-MM-DD') == currDay);
             if (dataArray) {
               let inCount = 0, outCount = 0, peakOccupancy = 0, areaOccupancy = null;
               dataArray.forEach((a: any) => {
@@ -418,7 +417,7 @@ export class AreaOccupancyFullBll extends BaseReportBll {
                 if (areaOccupancy < 0) {
                   areaOccupancy = 0;
                 }
-                if (a.endTs && a.startTs && moment(a.endTs.split(' ')[1], 'HH:mm:ss').diff(startTime) > 0 && moment(a.startTs.split(' ')[1], 'HH:mm:ss').diff(endTime) < 0) {
+                if (a.endTs && a.startTs && this.moment(a.endTs.split(' ')[1], 'HH:mm:ss').diff(startTime) > 0 && this.moment(a.startTs.split(' ')[1], 'HH:mm:ss').diff(endTime) < 0) {
                   inCount += a.inCount;
                   outCount += a.outCount;
                   peakOccupancy = areaOccupancy > peakOccupancy ? areaOccupancy : peakOccupancy;

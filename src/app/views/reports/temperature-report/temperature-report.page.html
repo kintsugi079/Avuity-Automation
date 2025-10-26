@@ -1,17 +1,20 @@
-<ion-progress-bar *ngIf="(isLoading$|async) " type="indeterminate"></ion-progress-bar>
-<ion-progress-bar type="indeterminate"
-  *ngIf="(isDaytimeTempLoading$|async) || (isNighttimeTempLoading$|async) || (isTableLoading$|async) || (isResponseLoading$|async) || (isScatterPlotChartsFetched$|async)">
-</ion-progress-bar>
 <ion-header>
-  <!--Header-->
   <div class="flex items-center justify-start bg-white h-12 w-full">
-    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Temperature Report</ion-label>
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Temperature Report
+    </ion-label>
   </div>
-  <!--Header-->
+  <ion-progress-bar *ngIf="(isLoading$|async) 
+    || (isDaytimeTempLoading$|async) 
+    || (isNighttimeTempLoading$|async) 
+    || (isTableLoading$|async) 
+    || (isResponseLoading$|async) 
+    || (isScatterPlotChartsFetched$|async)" type="indeterminate">
+  </ion-progress-bar>
 </ion-header>
 
 <ion-content>
-  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll" (scroll)="adjustDatePickerPosition($event)">
+  <div class="w-full h-full flex flex-col bg-[#ECECFB] cdkScrollable">
 
     <!-- Region: Temperature Alerts -->
     <div class="rounded-md bg-white shadow-lg m-4 mb-0">
@@ -187,14 +190,12 @@
         </div>
         <div class="w-full h-full flex flex-col px-2">
           <div class="w-full flex items-center gap-x-2">
-
             <div class="w-1/4">
               <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
                 [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
               </mat-date-range>
             </div>
-
-            <div class="w-2/5" class="field">
+            <div class="w-2/5">
               <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
               <div class="flex flex-row text-center justify-start h-8 gap-x-0.5">
                 <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
@@ -206,6 +207,7 @@
               </div>
             </div>
           </div>
+
           <div class="mt-6">
             <button (click)="onSearch()"
               class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
@@ -219,7 +221,7 @@
               || !bll.location 
               || bll.selectedFloors?.length == 0 
               || !bll.selectedBuilding
-              || datePickerError">
+              || bll.dateError">
               <span class="text-white text-xl font-medium">Search</span>
               <ion-spinner *ngIf="(isResponseLoading$|async)" name="crescent" type="indeterminate"
                 class="text-white ml-2 flex justify-center" size="small"> </ion-spinner>
@@ -442,7 +444,6 @@
 
     </div>
     <!-- EndRegion:  Nightime Temperature- canvas -->
-
 
     <!--Region: temperature - table  -->
 

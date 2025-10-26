@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import moment from 'moment-timezone';
 import { finalize, take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { ApiService } from '../../../../services/api/api.service';
@@ -97,7 +96,7 @@ export class SSOConfigPage extends BasePage implements OnInit {
         formData.append('pass', this.getFormValue('pass'));
       }
       if (this.getFormValue('keyExpirationDate')) {
-        formData.append('keyExpirationDate', moment(this.getFormValue('keyExpirationDate')).format('YYYY-MM-DD'));
+        formData.append('keyExpirationDate', this.moment(this.getFormValue('keyExpirationDate')).format('YYYY-MM-DD'));
       } else {
         formData.append('keyExpirationDate', '');
       }

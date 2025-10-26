@@ -2,11 +2,11 @@ import { Injectable, Injector } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { finalize, Observable, Subject, take } from 'rxjs';
 import { AssetsService } from '../../../services/assets/assets.service';
+import { MapService } from '../../../services/map/map.service';
 import { RangeParamValue, SystemService } from '../../../services/system/system.service';
 import { copy } from '../../../utils/copy';
 import { BaseReportBll } from '../base.report.bll';
 import { AreaCount, BuildingTableRow, LocationDetail, Neighborhood, SensorAssets } from './location-performance.model';
-import { MapService } from '../../../services/map/map.service';
 
 @Injectable()
 export class LocationPerformanceBll extends BaseReportBll {
@@ -344,7 +344,7 @@ export class LocationPerformanceBll extends BaseReportBll {
     });
   }
 
-  async clickLocation(locationId: string, onQuery?: boolean) {
+  async clickLocation(locationId: string, _onQuery?: boolean) {
 
     this.showLocationInfo = true;
 
@@ -352,9 +352,9 @@ export class LocationPerformanceBll extends BaseReportBll {
     this.locationForm.controls['locationId'].setValue(this.location);
 
     //if (onQuery) {
-      // Initial ionChange event not called
-      const event = { detail: { value: this.location } };
-      this.onLocationChanged(event);
+    // Initial ionChange event not called
+    const event = { detail: { value: this.location } };
+    this.onLocationChanged(event);
     //}
 
     this.loadingSubject.next(true);
@@ -374,7 +374,7 @@ export class LocationPerformanceBll extends BaseReportBll {
   }
 
   onCloseLocationInfo() {
-    this.showLocationInfo = false
+    this.showLocationInfo = false;
   }
 
   onLocationChanged(event: any): void {
@@ -922,6 +922,6 @@ export class LocationPerformanceBll extends BaseReportBll {
     return this.system.getPerformanceColor(value);
   }
 
-  
+
 
 }

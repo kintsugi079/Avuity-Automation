@@ -1,6 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import $ from 'jquery';
-import moment from 'moment';
 import { DownGatewaysModalPage } from '../../../components/down-gateways-modal/down-gateways-modal.page';
 import { BaseReport } from '../../../reports/base.report';
 import { ClientDashboardBll } from './client-dashboard.bll';
@@ -36,14 +34,6 @@ export class ClientDashboardPage extends BaseReport implements OnInit {
 
   private merge(a: any, b: any, i: number = 0): any[] {
     return a.slice(0, i).concat(b, a.slice(i));
-  }
-
-  setInputFocus(): void {
-    $('.md-drppicker').hide();
-    setTimeout(function () {
-      $('.md-drppicker').css({ "top": $('#date-picker').offset().top + 20 + "px" });
-      $('.md-drppicker').show();
-    }, 500);
   }
 
   loadSensorTableData(node: any): void {
@@ -152,11 +142,11 @@ export class ClientDashboardPage extends BaseReport implements OnInit {
   }
 
   formatDate(value: string): string {
-    return moment(value).format('MM-DD-YYYY HH:mm:ss');
+    return this.moment(value).format('MM-DD-YYYY HH:mm:ss');
   }
 
   formatNoteDate(value: string): string {
-    return moment.utc(value).local().format('MM-DD-YYYY hh:mm A');
+    return this._moment.utc(value).local().format('MM-DD-YYYY hh:mm A');
   }
 
   onModalDismissed(_event: any): void {

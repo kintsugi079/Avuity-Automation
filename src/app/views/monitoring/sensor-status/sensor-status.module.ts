@@ -6,29 +6,31 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
-import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { ModalPanelModule } from '../../modals/modal-panel/modal-panel.module';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { DownGatewaysModalPage } from './down-gateways-modal/down-gateways-modal.page';
 import { SensorStatusPageRoutingModule } from './sensor-status-routing.module';
 import { SensorStatusPage } from './sensor-status.page';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @NgModule({
+  declarations: [
+    SensorStatusPage,
+    DownGatewaysModalPage
+  ],
   imports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
+    ScrollingModule,
     MatDividerModule,
     MatIconModule,
     MatSelectModule,
     MatTableModule,
     ModalPanelModule,
-    NgxDaterangepickerMd.forRoot(),
+    MatDateRangeModule,
     SensorStatusPageRoutingModule
-  ],
-  declarations: [
-    SensorStatusPage,
-    DownGatewaysModalPage
   ]
 })
 export class SensorStatusPageModule { }

@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
-import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
+import { MatDateRangeModule } from 'src/app/views/shared/fields/material/date-range/date-range.module';
 import { DownGatewaysModalPage } from '../../../components/down-gateways-modal/down-gateways-modal.page';
 import { ModalPanelModule } from '../../../modals/modal-panel/modal-panel.module';
 import { ClientDashboardPageRoutingModule } from './client-dashboard-routing.module';
@@ -22,8 +22,8 @@ import { ClientDashboardPage } from './client-dashboard.page';
     MatSelectModule,
     MatTableModule,
     ModalPanelModule,
+    MatDateRangeModule,
     DownGatewaysModalPage,
-    NgxDaterangepickerMd.forRoot(),
     ClientDashboardPageRoutingModule
   ],
   declarations: [ClientDashboardPage]

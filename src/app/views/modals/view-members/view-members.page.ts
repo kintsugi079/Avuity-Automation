@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ModalController, NavController } from '@ionic/angular';
-import moment from 'moment-timezone';
+import { BaseMoment } from 'src/app/commons/base.moment';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 
@@ -10,7 +10,7 @@ import { StorageService } from '../../../services/storage/storage.service';
   templateUrl: './view-members.page.html',
   styleUrls: ['./view-members.page.scss']
 })
-export class ViewMembersPage {
+export class ViewMembersPage extends BaseMoment {
 
   @Input() feedGroupMembers: any;
 
@@ -21,11 +21,12 @@ export class ViewMembersPage {
   }
 
   constructor(
-    private storage: StorageService,
-    private modalController: ModalController,
+    private nav: NavController,
     private device: DeviceService,
-    private nav: NavController
+    private storage: StorageService,
+    private modalController: ModalController
   ) {
+    super();
     this.isMobileDevice = this.device.isMobile();
   }
 
@@ -36,10 +37,10 @@ export class ViewMembersPage {
         {
           state: {
             floorId: booking.FloorId,
-            date: booking.AreaId ? moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
+            date: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
             userId: booking.UserId,
-            startTime: booking.AreaId ? moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.AreaId ? moment(booking.EndTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+            startTime: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+            endTime: booking.AreaId ? this.moment(booking.EndTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
             fromCommunity: booking.AreaId ? true : false,
             isFromCommunityGA: booking.AreaId ? false : true,
           }
@@ -49,10 +50,10 @@ export class ViewMembersPage {
         {
           state: {
             floorId: booking.FloorId,
-            date: booking.AreaId ? moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
+            date: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
             userId: booking.UserId,
-            startTime: booking.AreaId ? moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.AreaId ? moment(booking.EndTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+            startTime: booking.AreaId ? this.moment(booking.StartTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+            endTime: booking.AreaId ? this.moment(booking.EndTs).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
             fromCommunity: booking.AreaId ? true : false,
             isFromCommunityGA: booking.AreaId ? false : true
           }

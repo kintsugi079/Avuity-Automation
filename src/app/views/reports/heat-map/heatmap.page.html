@@ -18,7 +18,7 @@
             <form class="flex items-center justify-evenly gap-x-1 w-full" [formGroup]="formGroup" novalidate>
               <div class="w-1/3">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" formControlName="locationId" color="primary"
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" formControlName="locationId"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   placeholder="Select Location" label-placement="floating">
                   <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">

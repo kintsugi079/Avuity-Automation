@@ -1,10 +1,10 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatTable, MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
-import $ from 'jquery';
 import { Observable } from 'rxjs';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
@@ -25,6 +25,7 @@ import { NestedTable } from './temperature-report.model';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
+    ScrollingModule,
     MatTableModule,
     MatDateRangeModule
   ],
@@ -413,13 +414,4 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     }
   }
 
-  adjustDatePickerPosition(event: any): void {
-    const to = setTimeout(() => {
-      clearTimeout(to);
-      if (this.isDestroyed) {
-        return;
-      }
-      $('.md-drppicker').css({ "top": ($('#date-picker').offset().top - 20) + "px" });
-    }, 100);
-  }
 }

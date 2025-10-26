@@ -584,7 +584,11 @@ mat-icon.mat-warn {
   background-color: #6362622b !important;
 }
 
-mat-option {
+.mat-mdc-option .mat-pseudo-checkbox {
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--primary) !important;
+}
+
+.mat-mdc-option {
   border-bottom: 1px solid #e0e0e0;
 }
 
@@ -634,11 +638,7 @@ ion-checkbox {
 }
 
 .time-select-panel {
-  margin-top: 24px !important;
-  mat-option {
-    padding-left: 5px !important;
-    padding-right: 2px !important;
-  }
+  margin-top: 4px !important;
 }
 
 .label {
@@ -990,7 +990,7 @@ ion-popover {
 
 .arrow-wrapper {
   transform: translateY(0%) !important;
-  height: 16px !important;
+  // height: 16px !important;
   cursor: pointer;
 
   .mat-mdc-select-arrow {

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { environment } from '../../../../environments/environment';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import $ from 'jquery';
+import { environment } from '../../../../environments/environment';
 import { ChartService } from '../../../services/chart/chart.service';
 import { RangeParamValue } from '../../../services/system/system.service';
 import { BaseReport } from '../base.report';
@@ -213,20 +212,6 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
 
   changeAreaCountByNeighborhood() {
     this.bll.loadAreaCountsByNeighborhood();
-  }
-
-  setInputFocus() {
-    $('.md-drppicker').hide();
-    const to = setTimeout(() => {
-      clearTimeout(to);
-      if (this.isDestroyed) {
-        return;
-      }
-      //alert($('#date-picker').offset().top);
-      $('.md-drppicker').css({ "top": $('#date-picker').offset().top + 20 + "px" });
-      $('.md-drppicker').show();
-      //$('.md-drppicker').css({"inset": "auto auto"+$('#date-picker').offset().top+"px 42px"});
-    }, 500);
   }
 
   // mouse over event

@@ -1,13 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { TranslateService } from '@ngx-translate/core';
-import moment from 'moment-timezone';
 import { BehaviorSubject, lastValueFrom, Observable, take } from 'rxjs';
-import { ApiService } from '../../../services/api/api.service';
+import { BaseBll } from 'src/app/commons/base.bll';
 import { DetailChangeService } from './detail-change.service';
 
 @Injectable()
-export class DetailBll {
+export class DetailBll extends BaseBll {
 
   userId: any;
   date;
@@ -51,12 +50,13 @@ export class DetailBll {
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   constructor(
-    private api: ApiService,
+    injector: Injector,
     private translate: TranslateService,
     private detailChangeService: DetailChangeService
   ) {
-    this.date = moment().format("YYYY-MM-DD");
-    this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
+    super(injector);
+    this.date = this.moment().format('YYYY-MM-DD');
+    this.endDate = this.moment(this.date, 'YYYY-MM-DD').add(30, 'd').toDate();
     this.selectedDate = new Date();
   }
 
@@ -84,23 +84,23 @@ export class DetailBll {
         this.peopleDetail.followStatus = [];
       }
 
-      if (requestType === "send") {
+      if (requestType === 'send') {
         this.peopleDetail.followStatus.push('request_sent');
       }
-      else if (requestType === "accept") {
+      else if (requestType === 'accept') {
         this.peopleDetail.followStatus = this.peopleDetail.followStatus.filter(
           (status) => (status !== 'request_received')
         );
         // this.peopleDetail.followStatus.push('remove_follower');
         this.peopleDetail.followStatus.push('follower');
       }
-      else if (requestType === "reject") {
+      else if (requestType === 'reject') {
         this.peopleDetail.followStatus = this.peopleDetail.followStatus.filter((status) => (status !== 'request_received'));
       }
-      else if (requestType === "stop") {
+      else if (requestType === 'stop') {
         this.peopleDetail.followStatus = this.peopleDetail.followStatus.filter((status) => (status !== 'following'));
       }
-      else if (requestType === "remove") {
+      else if (requestType === 'remove') {
         this.peopleDetail.followStatus = this.peopleDetail.followStatus.filter((status) => (status !== 'follower'));
       }
       this.isLoading.next(false);
@@ -125,10 +125,10 @@ export class DetailBll {
         this.bookings = [];
         this.bookingsList = res.items;
         this.bookingsList.forEach((b) => {
-          b.StartTimeTz = moment.utc(b.StartTs).tz(moment.tz.guess()).format('MM/DD/YYYY hh:mm a');
-          b.EndTimeTz = moment.utc(b.EndTs).tz(moment.tz.guess()).format('MM/DD/YYYY hh:mm a');
+          b.StartTimeTz = this._moment.utc(b.StartTs).tz(this.zoneName).format('MM/DD/YYYY hh:mm a');
+          b.EndTimeTz = this._moment.utc(b.EndTs).tz(this.zoneName).format('MM/DD/YYYY hh:mm a');
         });
-        this.bookings = this.bookingsList.filter((b) => { return b.date === this.date });
+        this.bookings = this.bookingsList.filter((b) => b.date === this.date);
         this.highlightBookingsOnDates();
       }
       this.isLoading.next(false);
@@ -139,7 +139,7 @@ export class DetailBll {
     this._daysConfig = [];
     this.bookingsList.forEach((booking) => {
       this._daysConfig.push({
-        date: moment(booking.date, 'YYYY-MM-DD'),
+        date: this.moment(booking.date, 'YYYY-MM-DD'),
         disable: false,
         cssClass: 'cal-booked-highlight'
       });
@@ -148,9 +148,9 @@ export class DetailBll {
   }
 
   disableDates() {
-    this.date = moment().format("YYYY-MM-DD");
-    this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
-    this.dayName = [this.translate.instant("Date-picker.weekdays.sunday"), this.translate.instant("Date-picker.weekdays.monday"), this.translate.instant("Date-picker.weekdays.tuesday"), this.translate.instant("Date-picker.weekdays.wednesday"), this.translate.instant("Date-picker.weekdays.thursday"), this.translate.instant("Date-picker.weekdays.friday"), this.translate.instant("Date-picker.weekdays.saturday")]
+    this.date = this.moment().format('YYYY-MM-DD');
+    this.endDate = this.moment(this.date, 'YYYY-MM-DD').add(30, 'd').toDate();
+    this.dayName = [this.translate.instant('Date-picker.weekdays.sunday'), this.translate.instant('Date-picker.weekdays.monday'), this.translate.instant('Date-picker.weekdays.tuesday'), this.translate.instant('Date-picker.weekdays.wednesday'), this.translate.instant('Date-picker.weekdays.thursday'), this.translate.instant('Date-picker.weekdays.friday'), this.translate.instant('Date-picker.weekdays.saturday')]
 
     // For mat-calendar, we don't need to convert to events
     // The calendar will handle date selection and we'll filter bookings based on selected date
@@ -165,7 +165,7 @@ export class DetailBll {
   }
 
   onDateChange(event: any): void {
-    this.date = moment(event).format('YYYY-MM-DD');
+    this.date = this.moment(event).format('YYYY-MM-DD');
     this.bookingsNotFound = false;
     if (this.bookingsList.length > 0) {
       this.bookings = this.bookingsList.filter((b) => b.date === this.date);
@@ -180,10 +180,10 @@ export class DetailBll {
   // Mat-calendar event handlers
   onDateClick(date: Date) {
     this.selectedDate = date;
-    this.date = moment(date).format("YYYY-MM-DD");
+    this.date = this.moment(date).format('YYYY-MM-DD');
     this.bookingsNotFound = false;
     if (this.bookingsList.length > 0) {
-      this.bookings = this.bookingsList.filter((b) => { return b.date === this.date });
+      this.bookings = this.bookingsList.filter((b) => b.date == this.date);
       if (this.bookings.length < 1) {
         this.bookingsNotFound = true;
       }
@@ -196,17 +196,16 @@ export class DetailBll {
     if (view !== 'month') {
       return '';
     }
-    const dateString = moment(cellDate).format('YYYY-MM-DD');
+    const dateString = this.moment(cellDate).format('YYYY-MM-DD');
 
     // Find the day configuration for this date
     const dayConfig = this._daysConfig?.find(config =>
-      moment(config.date).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).format('YYYY-MM-DD') === dateString
     );
 
     if (dayConfig) {
       return dayConfig.cssClass || '';
     }
-
 
     return '';
   };
@@ -220,9 +219,9 @@ export class DetailBll {
     if (date > this.endDate) { return false; }
 
     // Check daysConfig for specific date restrictions
-    const dateString = moment(date).format('YYYY-MM-DD');
+    const dateString = this.moment(date).format('YYYY-MM-DD');
     const dayConfig = this._daysConfig?.find(config =>
-      moment(config.date).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).format('YYYY-MM-DD') === dateString
     );
     // If date has a configuration and is marked as disabled, filter it out
     if (dayConfig) {
