@@ -7,7 +7,7 @@ import { debounceTime } from 'rxjs';
 import { ToastService } from '../../../services/toast/toast.service';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
-import { BaseReport } from '../base.report';
+import { BaseReport } from '../../reports/base.report';
 import { SensorPerformanceBll } from './sensor-performance.bll';
 import {
   FilterParams,
