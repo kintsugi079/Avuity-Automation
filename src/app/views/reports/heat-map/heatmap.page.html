@@ -95,22 +95,9 @@
         <div class="w-full flex flex-col">
           <div class="w-full flex flex-wrap items-center gap-x-1 mt-2">
             <div class="w-1/4">
-              <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
-              <input type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)"
-                [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false" [(ngModel)]="bll.dateSelection"
-                [alwaysShowCalendars]="true" [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges"
-                [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom Range' }"
-                [linkedCalendars]="true"
-                class=" w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4"
-                placeholder="Select date..." (blur)="afterBlurDatePicker($event)" />
-              <ion-text color="danger" *ngIf="bll.dateError || datePickerError">
-                <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                    color="danger" size="small"></ion-icon>
-                  <span *ngIf="bll.dateError">Weekday selection is required</span>
-                  <span *ngIf="datePickerError">Invalid date range</span>
-                </div>
-              </ion-text>
+              <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+              </mat-date-range>
             </div>
 
             <div class="w-1/4">

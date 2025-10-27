@@ -6,7 +6,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
-import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { AreaOccupancyPageRoutingModule } from './area-occupancy-routing.module';
 import { AreaOccupancyPage } from './area-occupancy.page';
 
@@ -25,7 +25,7 @@ import { AreaOccupancyPage } from './area-occupancy.page';
     MatSortModule,
     MatTableModule,
     // Material
-    NgxDaterangepickerMd.forRoot(),
+    MatDateRangeModule,
     AreaOccupancyPageRoutingModule
   ]
 })

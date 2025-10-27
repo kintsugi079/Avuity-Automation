@@ -6,7 +6,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
-import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { BookingAnalysisPageRoutingModule } from './booking-analysis-routing.module';
 import { BookingAnalysisPage } from './booking-analysis.page';
 
@@ -23,7 +23,7 @@ import { BookingAnalysisPage } from './booking-analysis.page';
     MatSortModule,
     MatTableModule,
     ReactiveFormsModule,
-    NgxDaterangepickerMd.forRoot(),
+    MatDateRangeModule,
     BookingAnalysisPageRoutingModule
   ]
 })

@@ -1,6 +1,5 @@
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { DragDropModule } from '@angular/cdk/drag-drop';
-import { ScrollingModule } from '@angular/cdk/scrolling';
 import { NgModule } from '@angular/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,7 +16,6 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   exports: [
     ClipboardModule,
     DragDropModule,
-    ScrollingModule,
     MatAutocompleteModule,
     MatButtonModule,
     MatCheckboxModule,

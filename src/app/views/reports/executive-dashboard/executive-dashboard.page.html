@@ -8,221 +8,219 @@
 </ion-header>
 
 <ion-content>
+  <!-- <div class="w-full h-full flex flex-col bg-[#ECECFB] overflow-scroll"> -->
+  <!--Content-->
+  <div id="filters">
+    <!-- Filters -->
+    <div class="flex flex-col bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex flex-row space-x-2 field-row">
 
-  <div class="w-full h-full flex flex-col bg-[#ECECFB] overflow-scroll">
-    <!--Content-->
-    <div id="filters">
-      <!-- Filters -->
-      <div class="flex flex-col bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
-        <div class="flex flex-row space-x-2 field-row">
-
-          <div class="w-1/3">
-            <single-select [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
-              placeholder="Select Location" labelKey="locationName" valueKey="locationId"
-              (modelChange)="bll.onLocationChanged()">
-            </single-select>
-          </div>
-
-          <div class="w-1/3">
-            <multi-select [disabled]="!bll.location" [options]="bll.assets?.buildings" [model]="bll.selectedBuildings"
-              [placeholder]="bll.assets?.buildings?.length > 0 ? 'Select Buildings' : 'No Buildings'" label="Buildings"
-              labelKey="buildingName" valueKey="buildingId" (change)="bll.onBuildingsChanged()">
-            </multi-select>
-          </div>
-
-          <div class="w-1/3">
-            <multi-select [disabled]="!bll.selectedBuildings?.length" [options]="bll.assets?.floors"
-              [placeholder]="bll.assets?.floors?.length > 0 ? 'Select Floors' : 'No Floors'"
-              [model]="bll.selectedFloors" label="Floors" valueKey="floorId" labelKey="floorName"
-              (change)="bll.onFloorsSelected()">
-            </multi-select>
-          </div>
+        <div class="w-1/3">
+          <single-select [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
+            placeholder="Select Location" labelKey="locationName" valueKey="locationId"
+            (modelChange)="bll.onLocationChanged()">
+          </single-select>
         </div>
 
-        <div class="flex flex-row space-x-2 field-row">
-
-          <div class="w-1/3">
-            <multi-select [disabled]="!bll.allNeighborhoods?.length || !bll.selectedFloors?.length"
-              [options]="bll.allNeighborhoods" [model]="bll.selecteNeighborhoods" label="Neighborhoods"
-              [placeholder]="bll.allNeighborhoods?.length > 0 ? 'Select Neighborhoods' : 'No Neighborhoods'"
-              labelKey="name" valueKey="NeighborhoodId" (change)="bll.onNeighborhoodsChanged()">
-            </multi-select>
-          </div>
-
-          <div class="w-1/3">
-            <multi-select required [disabled]="!bll.allCategories?.length || !bll.selectedFloors?.length"
-              [options]="bll.allCategories" [model]="bll.selectedCategories" label="Area Categories"
-              [placeholder]="bll.allCategories?.length > 0 ? 'Select Area Categories' : 'No Categories'"
-              labelKey="categoryName" valueKey="AreaCategoryId" (change)="bll.onCategoriesChanged()">
-            </multi-select>
-          </div>
-
-          <div class="w-1/3">
-            <multi-select required [disabled]="!bll.allowedAreaTypes?.length" [options]="bll.allowedAreaTypes"
-              [model]="bll.selectedAreaTypes" label="Area Types" labelKey="AreaTypeName" valueKey="AreaTypeId"
-              [placeholder]="bll.allowedAreaTypes?.length > 0 ? 'Select Area Types' : 'No Area Types'">
-            </multi-select>
-          </div>
+        <div class="w-1/3">
+          <multi-select [disabled]="!bll.location" [options]="bll.assets?.buildings" [model]="bll.selectedBuildings"
+            [placeholder]="bll.assets?.buildings?.length > 0 ? 'Select Buildings' : 'No Buildings'" label="Buildings"
+            labelKey="buildingName" valueKey="buildingId" (change)="bll.onBuildingsChanged()">
+          </multi-select>
         </div>
 
-        <div class="flex flex-row space-x-2 field-row">
-          <div class="field">
-            <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
-              [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
-            </mat-date-range>
-          </div>
+        <div class="w-1/3">
+          <multi-select [disabled]="!bll.selectedBuildings?.length" [options]="bll.assets?.floors"
+            [placeholder]="bll.assets?.floors?.length > 0 ? 'Select Floors' : 'No Floors'" [model]="bll.selectedFloors"
+            label="Floors" valueKey="floorId" labelKey="floorName" (change)="bll.onFloorsSelected()">
+          </multi-select>
+        </div>
+      </div>
 
-          <div class="field">
-            <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-            <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
-              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+      <div class="flex flex-row space-x-2 field-row">
 
-                <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.startTime"
-                  (selectionChange)="changeTimeValues()" label-placement="floating">
-                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                    {{time.timeValue}}
-                  </mat-option>
-                </mat-select>
+        <div class="w-1/3">
+          <multi-select [disabled]="!bll.allNeighborhoods?.length || !bll.selectedFloors?.length"
+            [options]="bll.allNeighborhoods" [model]="bll.selecteNeighborhoods" label="Neighborhoods"
+            [placeholder]="bll.allNeighborhoods?.length > 0 ? 'Select Neighborhoods' : 'No Neighborhoods'"
+            labelKey="name" valueKey="NeighborhoodId" (change)="bll.onNeighborhoodsChanged()">
+          </multi-select>
+        </div>
 
-              </div>
-              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+        <div class="w-1/3">
+          <multi-select required [disabled]="!bll.allCategories?.length || !bll.selectedFloors?.length"
+            [options]="bll.allCategories" [model]="bll.selectedCategories" label="Area Categories"
+            [placeholder]="bll.allCategories?.length > 0 ? 'Select Area Categories' : 'No Categories'"
+            labelKey="categoryName" valueKey="AreaCategoryId" (change)="bll.onCategoriesChanged()">
+          </multi-select>
+        </div>
 
-                <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.endTime"
-                  (selectionChange)="changeTimeValues()" label-placement="floating">
-                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                    {{time.timeValue}}
-                  </mat-option>
-                </mat-select>
+        <div class="w-1/3">
+          <multi-select required [disabled]="!bll.allowedAreaTypes?.length" [options]="bll.allowedAreaTypes"
+            [model]="bll.selectedAreaTypes" label="Area Types" labelKey="AreaTypeName" valueKey="AreaTypeId"
+            [placeholder]="bll.allowedAreaTypes?.length > 0 ? 'Select Area Types' : 'No Area Types'">
+          </multi-select>
+        </div>
+      </div>
 
-              </div>
+      <div class="flex flex-row space-x-2 field-row">
+        <div class="field">
+          <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+            [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+          </mat-date-range>
+        </div>
+
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
+          <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+            <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+
+              <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.startTime"
+                (selectionChange)="changeTimeValues()" label-placement="floating">
+                <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                  {{time.timeValue}}
+                </mat-option>
+              </mat-select>
+
             </div>
-            <mat-error class="pt-1" *ngIf="bll.timeError">
-              End time must be greater than start time
-            </mat-error>
-          </div>
+            <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
 
-          <div class="field">
-            <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
-            <div class="flex flex-row text-center justify-start h-8 pt-[4px] gap-x-0.5">
-              <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
-                [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
-                [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
-                class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
-                <span class="text-gray-700 font-normal text-center text-sm">{{day.label}}</span>
-              </button>
+              <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.endTime"
+                (selectionChange)="changeTimeValues()" label-placement="floating">
+                <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                  {{time.timeValue}}
+                </mat-option>
+              </mat-select>
+
             </div>
           </div>
+          <mat-error class="pt-1" *ngIf="bll.timeError">
+            End time must be greater than start time
+          </mat-error>
         </div>
 
-        <div>
-          <p class="text-gray-800 font-medium text-sm py-1 group-by">Group By</p>
-          <ion-segment class="custom-segment" [(ngModel)]="bll.groupBy">
-            <ion-segment-button value="AreaCategoryId" class="w-fit p-1">
-              <ion-label class="text-gray-500" [class.text-primary]="bll.isGroupByArea">
-                Area Categories
-              </ion-label>
-            </ion-segment-button>
-            <ion-segment-button [disabled]="!bll.allNeighborhoods?.length" value="NeighborhoodId" class="w-fit p-1">
-              <ion-label class="text-gray-500" [class.text-primary]="bll.isGroupByNeiborhood">
-                Neighborhoods
-              </ion-label>
-            </ion-segment-button>
-          </ion-segment>
+        <div class="field">
+          <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+          <div class="flex flex-row text-center justify-start h-8 pt-[4px] gap-x-0.5">
+            <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+              [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+              [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+              class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+              <span class="text-gray-700 font-normal text-center text-sm">{{day.label}}</span>
+            </button>
+          </div>
         </div>
+      </div>
 
-        <div class="mt-4">
-          <button [disabled]="!canSearch" (click)="onSearch()" size="large"
-            class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
-            <span class="text-white text-xl font-medium">Search</span>
-            <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
-              size="small">
-            </ion-spinner>
-            <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
-              src="./../../../../assets/icon/svg/search-outline.svg">
-            </ion-icon>
-          </button>
-        </div>
+      <div>
+        <p class="text-gray-800 font-medium text-sm py-1 group-by">Group By</p>
+        <ion-segment class="custom-segment" [(ngModel)]="bll.groupBy">
+          <ion-segment-button value="AreaCategoryId" class="w-fit p-1">
+            <ion-label class="text-gray-500" [class.text-primary]="bll.isGroupByArea">
+              Area Categories
+            </ion-label>
+          </ion-segment-button>
+          <ion-segment-button [disabled]="!bll.allNeighborhoods?.length" value="NeighborhoodId" class="w-fit p-1">
+            <ion-label class="text-gray-500" [class.text-primary]="bll.isGroupByNeiborhood">
+              Neighborhoods
+            </ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <div class="mt-4">
+        <button [disabled]="!canSearch" (click)="onSearch()" size="large"
+          class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
+          <span class="text-white text-xl font-medium">Search</span>
+          <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+            size="small">
+          </ion-spinner>
+          <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
+            src="./../../../../assets/icon/svg/search-outline.svg">
+          </ion-icon>
+        </button>
       </div>
     </div>
-
-    <!--Charts start-->
-    <div class="rounded-md bg-white shadow-lg mx-4 relative" [hidden]="!showChart">
-
-      <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED]  pr-[2rem] pl-8 py-3">
-        <div class="flex items-center space-x-1">
-          <ion-label class="text-md text-black">Time Used %</ion-label>
-          <!--Code Block for tooltip starts-->
-          <div class="relative md:mt-0" (mouseenter)="manageTooltip('hoverOn', 'chart-1')"
-            (mouseleave)="manageTooltip('hoverOut', 'chart-1')">
-            <div class="mr-2 cursor-pointer">
-              <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
-            </div>
-            <div *ngIf="tooltipChart1 == 1" (mouseenter)="manageTooltip('hoverOn', 'chart-1')"
-              (mouseleave)="manageTooltip('hoverOut', 'chart-1')" role="tooltip"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded border border-[#e0e0e0]">
-              <p class="text-base font-bold text-gray-800 pb-1">Time Used<br></p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                <br><strong>Average Time Used % </strong> - Average percentage of time used by at least one person for
-                time period, grouped by Area Category OR Neighborhood. Based on hourly calculation and excluding time
-                not occupied.<br>
-                <br><strong>Peak Time Used % </strong>- Maximum percentage of time used by at least one person in an
-                hourly time slot for each Area Category OR Neighborhood for time period.<br>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row-wrap">
-        <bar-chart class="flex-base h-full" [percent]="true" [canvas]="'canvas-1'" [title]="'Average Time Used %'"
-          [key]="'avgUtilization'" [data]="bll.chartData">
-        </bar-chart>
-        <bar-chart class="flex-base h-full" [percent]="true" [canvas]="'canvas-2'" [title]="'Peak Time Used %'"
-          [key]="'peakUtilization'" [data]="bll.chartData">
-        </bar-chart>
-      </div>
-
-      <div *ngIf="isResponseLoading" class="w-full center-xy">
-        <ion-spinner name="lines-sharp-small"></ion-spinner>
-      </div>
-    </div>
-
-    <div class="rounded-md bg-white shadow-lg mx-4 mt-[18px] relative" [hidden]="!showChart">
-
-      <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-3">
-        <div class="flex items-center space-x-1">
-          <ion-label class="text-md text-black">Average People</ion-label>
-          <!--Code Block for tooltip starts-->
-          <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'chart-2')"
-            (mouseleave)="manageTooltip( 'hoverOut', 'chart-2')">
-            <div class="mr-2 cursor-pointer">
-              <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
-            </div>
-            <div *ngIf="tooltipChart2 == 1" (mouseenter)="manageTooltip( 'hoverOn', 'chart-2')"
-              (mouseleave)="manageTooltip( 'hoverOut', 'chart-2')" role="tooltip"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Average People<br></p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                <br>Average count of people, when occupied, across all areas of an Area Category OR Neighborhood for
-                time period.<br>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <bar-chart class="w-full h-full" [canvas]="'canvas-3'" [title]="'Average People'" [key]="'avgPeople'"
-        [data]="bll.chartData">
-      </bar-chart>
-
-      <div *ngIf="isResponseLoading" class="w-full h-full center-xy">
-        <ion-spinner name="lines-sharp-small"></ion-spinner>
-      </div>
-
-    </div>
-    <!--Charts end-->
-    <!--Content-->
   </div>
+
+  <!--Charts start-->
+  <div class="rounded-md bg-white shadow-lg mx-4 relative" [hidden]="!showChart">
+
+    <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED]  pr-[2rem] pl-8 py-3">
+      <div class="flex items-center space-x-1">
+        <ion-label class="text-md text-black">Time Used %</ion-label>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0" (mouseenter)="manageTooltip('hoverOn', 'chart-1')"
+          (mouseleave)="manageTooltip('hoverOut', 'chart-1')">
+          <div class="mr-2 cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipChart1 == 1" (mouseenter)="manageTooltip('hoverOn', 'chart-1')"
+            (mouseleave)="manageTooltip('hoverOut', 'chart-1')" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded border border-[#e0e0e0]">
+            <p class="text-base font-bold text-gray-800 pb-1">Time Used<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              <br><strong>Average Time Used % </strong> - Average percentage of time used by at least one person for
+              time period, grouped by Area Category OR Neighborhood. Based on hourly calculation and excluding time
+              not occupied.<br>
+              <br><strong>Peak Time Used % </strong>- Maximum percentage of time used by at least one person in an
+              hourly time slot for each Area Category OR Neighborhood for time period.<br>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row-wrap">
+      <bar-chart class="flex-base h-full" [percent]="true" [canvas]="'canvas-1'" [title]="'Average Time Used %'"
+        [key]="'avgUtilization'" [data]="bll.chartData">
+      </bar-chart>
+      <bar-chart class="flex-base h-full" [percent]="true" [canvas]="'canvas-2'" [title]="'Peak Time Used %'"
+        [key]="'peakUtilization'" [data]="bll.chartData">
+      </bar-chart>
+    </div>
+
+    <div *ngIf="isResponseLoading" class="w-full center-xy">
+      <ion-spinner name="lines-sharp-small"></ion-spinner>
+    </div>
+  </div>
+
+  <div class="rounded-md bg-white shadow-lg mx-4 mt-[18px] relative" [hidden]="!showChart">
+
+    <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-3">
+      <div class="flex items-center space-x-1">
+        <ion-label class="text-md text-black">Average People</ion-label>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'chart-2')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'chart-2')">
+          <div class="mr-2 cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipChart2 == 1" (mouseenter)="manageTooltip( 'hoverOn', 'chart-2')"
+            (mouseleave)="manageTooltip( 'hoverOut', 'chart-2')" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Average People<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              <br>Average count of people, when occupied, across all areas of an Area Category OR Neighborhood for
+              time period.<br>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <bar-chart class="w-full h-full" [canvas]="'canvas-3'" [title]="'Average People'" [key]="'avgPeople'"
+      [data]="bll.chartData">
+    </bar-chart>
+
+    <div *ngIf="isResponseLoading" class="w-full h-full center-xy">
+      <ion-spinner name="lines-sharp-small"></ion-spinner>
+    </div>
+
+  </div>
+  <!--Charts end-->
+  <!--Content-->
+  <!-- </div> -->
 </ion-content>
 
 <ng-template #infoIcon>

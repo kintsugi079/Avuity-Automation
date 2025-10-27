@@ -1,189 +1,184 @@
 <ion-header>
     <div class="flex items-center justify-start bg-white h-12 w-full">
-        <ion-label class="px-4 text-center text-lg font-bold text-gray-800"> Sensor Map </ion-label>
+        <ion-label class="px-4 text-center text-lg font-bold text-gray-800">Sensor Map</ion-label>
     </div>
     <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
-    <div class="content w-full h-full flex flex-col bg-[#ECECFB] overflow-scroll">
-        <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
-            <section>
-                <div class="w-full h-full">
-                    <div id="filters">
-                        <div class="bg-white p-4 border-2 border-[#EDEDED] relative">
-                            <div class="w-full flex flex-col">
-                                <div class="flex flex-row space-x-2 items-end">
-                                    <div class="w-1/3">
-                                        <mat-search-select [model]="getControl('BuildingId')" [options]="bll.buildings"
-                                            label="Building" placeholder="Select Building" valueKey="BuildingId"
-                                            labelKey="buildingName" (modelChange)="onBuildingChanged($event)"
-                                            optionLabel>
-                                        </mat-search-select>
-                                    </div>
-                                    <div class="w-1/3">
-                                        <mat-search-select [model]="getControl('floorId')"
-                                            [options]="bll.filteredFloors" label="Floor" placeholder="Select Floor"
-                                            valueKey="FloorId" labelKey="floorName"
-                                            (modelChange)="onFloorChanged($event)" optionLabel>
-                                        </mat-search-select>
-                                    </div>
-                                    <div class="w-1/3">
-                                        <button [disabled]="!canSearch"
-                                            class="flex items-center justify-center bg-primary" (click)="onSearch()"
-                                            matButton="filled" color="primary">
-                                            <span>&nbsp;&nbsp;&nbsp;Load&nbsp;&nbsp;&nbsp;</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-white pt-4 relative">
+    <!-- <div class="content w-full h-full flex flex-col bg-[#ECECFB] overflow-scroll"> -->
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+        <section>
+            <div class="w-full h-full">
+                <div id="filters">
+                    <div class="bg-white p-4 border-2 border-[#EDEDED] relative">
                         <div class="w-full flex flex-col">
-                            <div class="w-full flex flex-row items-end" *ngIf="showFloorMap">
+                            <div class="flex flex-row space-x-2 items-end">
                                 <div class="w-1/3">
-                                    <form [formGroup]="form">
-                                        <mat-multi-select-grp class="multi-select-fix-height"
-                                            [control]="getControl('layerGroups')" [model]="get('layerGroups')"
-                                            filterCriteria="deep" clearAll [groups]="layerGroups" label="Search Map"
-                                            placeholder="Search Map">
-                                        </mat-multi-select-grp>
-                                    </form>
+                                    <mat-search-select [model]="getControl('BuildingId')" [options]="bll.buildings"
+                                        label="Building" placeholder="Select Building" valueKey="BuildingId"
+                                        labelKey="buildingName" (modelChange)="onBuildingChanged($event)" optionLabel>
+                                    </mat-search-select>
                                 </div>
                                 <div class="w-1/3">
+                                    <mat-search-select [model]="getControl('floorId')" [options]="bll.filteredFloors"
+                                        label="Floor" placeholder="Select Floor" valueKey="FloorId" labelKey="floorName"
+                                        (modelChange)="onFloorChanged($event)" optionLabel>
+                                    </mat-search-select>
                                 </div>
                                 <div class="w-1/3">
-                                    <div class="flex justify-end">
-                                        <button class="flex items-center justify-center bg-primary"
-                                            (click)="gotoMapView()" matButton="filled" color="primary">
-                                            <span>Open for Edit</span>
-                                        </button>
-                                    </div>
+                                    <button [disabled]="!canSearch" class="flex items-center justify-center bg-primary"
+                                        (click)="onSearch()" matButton="filled" color="primary">
+                                        <span>&nbsp;&nbsp;&nbsp;Load&nbsp;&nbsp;&nbsp;</span>
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div id="sensorMap" class="w-full bg-white" [class.h-full]="fullscreen" [hidden]="!showFloorMap">
-                    <div id="map-wrapper" class="relative w-full h-full bg-white my-4 p-2 border-2 border-[#EDEDED]">
-                        <div class="w-full px-4 flex items-start -top-4 justify-start" [class.h-full]="fullscreen"
-                            [class.h-[52em]]="!fullscreen">
-                            <div class="absolute top-0 right-0 z-10 p-2">
-                                <button *ngIf="!isLoading" matIconButton (click)="toggleFullscreen()"
-                                    matTooltip="{{fullscreen ? 'Exit fullscreen' : 'Fullscreen'}}"
-                                    matTooltipPosition="above">
-                                    <mat-icon class="text-zinc-500">{{fullscreen ? 'fullscreen_exit' :
-                                        'fullscreen'}}</mat-icon>
-                                </button>
+                <div class="bg-white pt-4 relative">
+                    <div class="w-full flex flex-col">
+                        <div class="w-full flex flex-row items-end" *ngIf="showFloorMap">
+                            <div class="w-1/3">
+                                <form [formGroup]="form">
+                                    <mat-multi-select-grp class="multi-select-fix-height"
+                                        [control]="getControl('layerGroups')" [model]="get('layerGroups')"
+                                        filterCriteria="deep" clearAll [groups]="layerGroups" label="Search Map"
+                                        placeholder="Search Map">
+                                    </mat-multi-select-grp>
+                                </form>
                             </div>
-                            <div class="w-full h-full" id="sensor-map" [class.pt-2]="fullscreen"
-                                crossorigin="anonymous"></div>
+                            <div class="w-1/3">
+                            </div>
+                            <div class="w-1/3">
+                                <div class="flex justify-end">
+                                    <button class="flex items-center justify-center bg-primary" (click)="gotoMapView()"
+                                        matButton="filled" color="primary">
+                                        <span>Open for Edit</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </section>
-            <section [hidden]="!showFloorMap" class="w-full bg-white">
-                <div class="row mt-6">
-                    <div class=" col-xl-9">
-                        <label>Channel Colors:</label>
-                        <div id="colors" class="field">
+            </div>
+            <div id="sensorMap" class="w-full bg-white" [class.h-full]="fullscreen" [hidden]="!showFloorMap">
+                <div id="map-wrapper" class="relative w-full h-full bg-white my-4 p-2 border-2 border-[#EDEDED]">
+                    <div class="w-full px-4 flex items-start -top-4 justify-start" [class.h-full]="fullscreen"
+                        [class.h-[52em]]="!fullscreen">
+                        <div class="absolute top-0 right-0 z-10 p-2">
+                            <button *ngIf="!isLoading" matIconButton (click)="toggleFullscreen()"
+                                matTooltip="{{fullscreen ? 'Exit fullscreen' : 'Fullscreen'}}"
+                                matTooltipPosition="above">
+                                <mat-icon class="text-zinc-500">{{fullscreen ? 'fullscreen_exit' :
+                                    'fullscreen'}}</mat-icon>
+                            </button>
+                        </div>
+                        <div class="w-full h-full" id="sensor-map" [class.pt-2]="fullscreen" crossorigin="anonymous">
                         </div>
                     </div>
-                    <div class="col-xl-3">
-                        <label class="bold">Legend</label>
-                        <div class="legend-table">
-                            <div class="row">
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="selectedParam === 'sensor'"
-                                        (click)="toggleSearch('sensor')"><mat-icon>circle</mat-icon><span>Vu Ai
-                                            Sensor</span></a>
-                                    <a href="javascript:void(0);" *ngIf="selectedParam === 'sensor'"
-                                        (click)="toggleSensor(true)"><img src="
+                </div>
+            </div>
+        </section>
+        <section [hidden]="!showFloorMap" class="w-full bg-white">
+            <div class="row mt-6">
+                <div class=" col-xl-9">
+                    <label>Channel Colors:</label>
+                    <div id="colors" class="field">
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <label class="bold">Legend</label>
+                    <div class="legend-table">
+                        <div class="row">
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="selectedParam === 'sensor'"
+                                    (click)="toggleSearch('sensor')"><mat-icon>circle</mat-icon><span>Vu Ai
+                                        Sensor</span></a>
+                                <a href="javascript:void(0);" *ngIf="selectedParam === 'sensor'"
+                                    (click)="toggleSensor(true)"><img src="
                                     ../../../../assets/icon/png/ID_icon.png" style="width: 18px;height: 18px;"></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="selectedParam === 'gateway'"
-                                        (click)="toggleSearch('gateway')"><mat-icon
-                                            aria-hidden="true">check_box_outline_blank</mat-icon>
-                                        <span>Gateway</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="selectedParam === 'occupancy'"
-                                        (click)="toggleSearch('occupancy')"><mat-icon
-                                            class="rotate-45">check_box_outline_blank</mat-icon>
-                                        <span>Vu Sensor</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="selectedParam === 'pirGateway'"
-                                        (click)="toggleSearch('pirGateway')"><mat-icon
-                                            class="rotate-270">play_arrow</mat-icon>
-                                        <span>PIR Gateway</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="selectedParam === 'pir'"
-                                        (click)="toggleSearch('pir')"><mat-icon>star_outline</mat-icon>
-                                        <span>PIR</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="selectedParam === 'area'"
-                                        (click)="toggleSearch('area')"><mat-icon
-                                            style="color: #00b1e2a8;">stop</mat-icon>
-                                        <span>Area</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="showLowBattery"
-                                        (click)="toggleLowBattery(true)">
-                                        <div style="display: flex; align-items: center;">
-                                            <mat-icon style="color: #FF0016; float: left; margin-top: 3px;">
-                                                circle
-                                            </mat-icon>
-                                            <div class="legend-low-battery">xx:xx</div> <!-- Bind your value here -->
-                                        </div><span>Low Battery</span>
-                                    </a>
-                                    <a href="javascript:void(0)" (click)="exportToPdf()"
-                                        *ngIf="showLowBattery"><mat-icon
-                                            style="color: red; font-size: 18px; margin-left: 4px; display: inline-block;">
-                                            picture_as_pdf
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="selectedParam === 'gateway'"
+                                    (click)="toggleSearch('gateway')"><mat-icon
+                                        aria-hidden="true">check_box_outline_blank</mat-icon>
+                                    <span>Gateway</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="selectedParam === 'occupancy'"
+                                    (click)="toggleSearch('occupancy')"><mat-icon
+                                        class="rotate-45">check_box_outline_blank</mat-icon>
+                                    <span>Vu Sensor</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="selectedParam === 'pirGateway'"
+                                    (click)="toggleSearch('pirGateway')"><mat-icon
+                                        class="rotate-270">play_arrow</mat-icon>
+                                    <span>PIR Gateway</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="selectedParam === 'pir'"
+                                    (click)="toggleSearch('pir')"><mat-icon>star_outline</mat-icon>
+                                    <span>PIR</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="selectedParam === 'area'"
+                                    (click)="toggleSearch('area')"><mat-icon style="color: #00b1e2a8;">stop</mat-icon>
+                                    <span>Area</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="showLowBattery"
+                                    (click)="toggleLowBattery(true)">
+                                    <div style="display: flex; align-items: center;">
+                                        <mat-icon style="color: #FF0016; float: left; margin-top: 3px;">
+                                            circle
                                         </mat-icon>
-                                    </a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="showVuBook"
-                                        (click)="toggleVuBook(true)"><mat-icon
-                                            style="color: #00b1e2a8;">stop</mat-icon><span>VuBook</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="showDownSensors"
-                                        (click)="toggleDownSensor(true)"><span>Down Sensors</span></a>
-                                    <a href="javascript:void(0);" *ngIf="showDownSensors || showDownSensorIds"
-                                        (click)="toggleDownSensorIds(true)"><img src="
+                                        <div class="legend-low-battery">xx:xx</div> <!-- Bind your value here -->
+                                    </div><span>Low Battery</span>
+                                </a>
+                                <a href="javascript:void(0)" (click)="exportToPdf()" *ngIf="showLowBattery"><mat-icon
+                                        style="color: red; font-size: 18px; margin-left: 4px; display: inline-block;">
+                                        picture_as_pdf
+                                    </mat-icon>
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="showVuBook"
+                                    (click)="toggleVuBook(true)"><mat-icon
+                                        style="color: #00b1e2a8;">stop</mat-icon><span>VuBook</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="showDownSensors"
+                                    (click)="toggleDownSensor(true)"><span>Down Sensors</span></a>
+                                <a href="javascript:void(0);" *ngIf="showDownSensors || showDownSensorIds"
+                                    (click)="toggleDownSensorIds(true)"><img src="
                                     ../../../../assets/icon/png/ID_icon.png" style="width: 18px;height: 18px;"></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="showDownGateways"
-                                        (click)="toggleDownGateway(true)"><span>Down Gateways</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="showInterference"
-                                        (click)="toggleInterference(true)"><span>Interference</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="showAutoscan"
-                                        (click)="toggleAutoscan(true)"><span>Autoscan</span></a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="javascript:void(0);" [class.selected]="showIsMonitored"
-                                        (click)="toggleIsMonitored(true)"><span>Is Monitored?</span></a>
-                                    <a href="javascript:void(0);" *ngIf="showIsMonitored"
-                                        (click)="toggleIsMonitoredSensors(true)"><img src="
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="showDownGateways"
+                                    (click)="toggleDownGateway(true)"><span>Down Gateways</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="showInterference"
+                                    (click)="toggleInterference(true)"><span>Interference</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="showAutoscan"
+                                    (click)="toggleAutoscan(true)"><span>Autoscan</span></a>
+                            </div>
+                            <div class="col-6">
+                                <a href="javascript:void(0);" [class.selected]="showIsMonitored"
+                                    (click)="toggleIsMonitored(true)"><span>Is Monitored?</span></a>
+                                <a href="javascript:void(0);" *ngIf="showIsMonitored"
+                                    (click)="toggleIsMonitoredSensors(true)"><img src="
                                     ../../../../assets/icon/png/ID_icon.png" style="width: 18px;height: 18px;"></a>
-                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
-        </div>
+            </div>
+        </section>
     </div>
+    <!-- </div> -->
 </ion-content>

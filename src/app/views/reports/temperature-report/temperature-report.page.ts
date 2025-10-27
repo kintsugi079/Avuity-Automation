@@ -1,5 +1,4 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { ScrollingModule } from '@angular/cdk/scrolling';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -25,7 +24,6 @@ import { NestedTable } from './temperature-report.model';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    ScrollingModule,
     MatTableModule,
     MatDateRangeModule
   ],

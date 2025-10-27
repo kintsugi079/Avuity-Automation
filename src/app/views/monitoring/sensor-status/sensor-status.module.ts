@@ -11,7 +11,6 @@ import { MatDateRangeModule } from '../../shared/fields/material/date-range/date
 import { DownGatewaysModalPage } from './down-gateways-modal/down-gateways-modal.page';
 import { SensorStatusPageRoutingModule } from './sensor-status-routing.module';
 import { SensorStatusPage } from './sensor-status.page';
-import { ScrollingModule } from '@angular/cdk/scrolling';
 
 @NgModule({
   declarations: [
@@ -23,7 +22,6 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    ScrollingModule,
     MatDividerModule,
     MatIconModule,
     MatSelectModule,

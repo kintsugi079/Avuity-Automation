@@ -1,4 +1,4 @@
-::ng-deep .table-container {
+.table-container {
   overflow: auto;
   margin-top: 15px;
   border-left: 1px solid rgba(0, 0, 0, 0.12);
@@ -7,28 +7,28 @@
   background: white;
 }
 
-::ng-deep .mat-mdc-table {
+.mat-mdc-table {
   width: 100%;
 }
 
-::ng-deep .mat-mdc-table td,
+.mat-mdc-table td,
 .mat-mdc-table th {
   padding: 10px;
 }
 
-::ng-deep td.mat-mdc-cell,
+td.mat-mdc-cell,
 th.mat-mdc-header-cell {
   border-right: 1px solid rgba(0, 0, 0, 0.12);
   padding: 10px !important;
 }
 
-::ng-deep td.mat-mdc-cell:first-child,
+td.mat-mdc-cell:first-child,
 th.mat-mdc-header-cell:first-child {
   padding-left: 10px !important;
   border-left: 0px solid rgba(0, 0, 0, 0.12);
 }
 
-::ng-deep .mat-mdc-table th {
+.mat-mdc-table th {
   font-size: 16px;
   font-weight: 700;
   top: -1px !important;
@@ -36,7 +36,7 @@ th.mat-mdc-header-cell:first-child {
 
 /* Removed old button-related CSS rules - now using flexbox layout */
 
-::ng-deep .location-cell {
+.location-cell {
   display: flex;
   align-items: flex-start;
   gap: 0px;
@@ -45,16 +45,16 @@ th.mat-mdc-header-cell:first-child {
   min-height: 32px;
 }
 
-::ng-deep .location-cell:hover {
+.location-cell:hover {
   background-color: rgba(0, 0, 0, 0.04);
 }
 
-::ng-deep .expand-icon {
+.expand-icon {
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-::ng-deep .location-name {
+.location-name {
   flex: 1;
   word-wrap: break-word;
   white-space: normal;
@@ -63,7 +63,7 @@ th.mat-mdc-header-cell:first-child {
   margin-top: 5px;
 }
 
-::ng-deep .red {
+.red {
   width: 100%;
   padding: 10px;
   text-align: center;
@@ -72,7 +72,7 @@ th.mat-mdc-header-cell:first-child {
   cursor: pointer;
 }
 
-::ng-deep .yellow {
+.yellow {
   width: 100%;
   padding: 10px;
   background-color: yellow;
@@ -81,7 +81,7 @@ th.mat-mdc-header-cell:first-child {
   cursor: pointer;
 }
 
-::ng-deep .gray {
+.gray {
   width: calc(100% - 5px);
   padding: 10px;
   background-color: rgb(145, 145, 141);
@@ -90,7 +90,7 @@ th.mat-mdc-header-cell:first-child {
   cursor: pointer;
 }
 
-::ng-deep .green {
+.green {
   width: 100%;
   padding: 10px;
   background-color: rgb(14, 212, 3);
@@ -99,22 +99,21 @@ th.mat-mdc-header-cell:first-child {
   cursor: pointer;
 }
 
-::ng-deep .no-pointer {
+.no-pointer {
   cursor: unset;
 }
 
-::ng-deep .na {
+.na {
   padding: 10px;
   text-align: center;
 }
 
-::ng-deep .offline_hardware {
+.offline_hardware {
   color: #000000;
   font-weight: bold;
 }
 
 /// Timer Picker ///
-
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
@@ -147,3 +146,4 @@ th.mat-mdc-header-cell:first-child {
   border-bottom: white transparent !important;
   height: 0px !important;
 }
+/// Timer Picker ///

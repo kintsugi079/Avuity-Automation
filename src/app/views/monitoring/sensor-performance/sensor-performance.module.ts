@@ -16,6 +16,7 @@ import { SingleSelectComponent } from '../../../views/shared/fields/single-selec
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { SensorPerformanceRoutingModule } from './sensor-performance-routing.module';
 import { SensorPerformancePage } from './sensor-performance.page';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 
 @NgModule({
   declarations: [
@@ -37,7 +38,7 @@ import { SensorPerformancePage } from './sensor-performance.page';
     MultiSelectComponent,
     NoDataFoundComponent,
     MatTimeRangeComponent,
-    NgxDaterangepickerMd.forRoot(),
+    MatDateRangeModule,
     SensorPerformanceRoutingModule
   ]
 })
