@@ -82,8 +82,6 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
 
   showTable: boolean = false;
 
-  showDiv: boolean = false;
-
   tableData: any;
 
   timeUsedChart: any;
@@ -170,7 +168,7 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
   }
 
   private getAreaPerformanceData(): void {
-    this.addSubscription(this.bll.areaPerformanceData$.subscribe((res) => {
+    this.addSubscription(this.bll.areaPerformanceData$.subscribe((res: any) => {
       if (this.isDestroyed) {
         return;
       }
@@ -199,7 +197,6 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
 
   setTableData(): void {
     if (this.tableData) {
-      this.dataSource = null;
       this.dataSource = new MatTableDataSource(this.tableData);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
@@ -251,7 +248,6 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
           }
         }
         else {
-
           if (a.areaName == b.areaName) {
             if (a.start == b.start) {
               if (a.buildingName == b.buildingName) {
@@ -309,11 +305,11 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
   }
 
   private createAveragePeopleChart(): void {
-    this.addSubscription(this.bll.avgPeople$.subscribe((res) => {
+    this.addSubscription(this.bll.avgPeople$.subscribe((res: any) => {
       if (this.isDestroyed || !res) {
         return;
       }
-      this.showavgPeopleChart = true
+      this.showavgPeopleChart = true;
       this.initChart('PeopleChart', res);
     }));
   }
