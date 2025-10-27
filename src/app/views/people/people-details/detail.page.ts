@@ -1,11 +1,11 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { MatCalendar } from '@angular/material/datepicker';
 import { ModalController, NavController } from '@ionic/angular';
 import moment from 'moment-timezone';
 import { Observable } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 import { DetailBll } from './detail.bll';
-import { MatCalendar } from '@angular/material/datepicker';
 
 @Component({
   standalone: false,

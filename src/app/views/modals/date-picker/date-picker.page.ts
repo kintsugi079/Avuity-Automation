@@ -94,7 +94,6 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
 
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
-    // this.onMonthChanged(this.month);
 
     this.addSubscription(this.bll.selectedDate$.subscribe((date: any) => {
       if (this.isMultiSelect && !this.initialValue && this.selectedDates && this.selectedDates.length != date.length) {
