@@ -18,8 +18,8 @@ export class DetailPage implements OnInit {
   @Input() UserId: any;
   @Input() bll: DetailBll;
 
-   @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
-   
+  @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
+
   isMobileDevice: boolean;
   selectedVal = 'profile';
   imageBaseURL: string;
@@ -66,16 +66,15 @@ export class DetailPage implements OnInit {
     }
   }
 
-  onDateClick(date: Date) {
-    console.log(date);
+  onDateClick(date: Date): void {
     const clickedDate = moment(date).format('YYYY-MM-DD');
     this.bll.onDateChange(clickedDate);
-     if (this.calendar) {
+    if (this.calendar) {
       this.calendar.updateTodaysDate();
     }
   }
 
-  onViewChanged(view: 'month' | 'year' | 'multi-year') {
+  onViewChanged(view: 'month' | 'year' | 'multi-year'): void {
     if (view !== 'month') {
       this.calendar.currentView = 'year';
     }

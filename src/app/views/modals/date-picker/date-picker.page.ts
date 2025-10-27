@@ -81,8 +81,6 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 
   ngOnInit(): void {
     this.initialValue = true;
-    //console.log('selectedDate', this.selectedDate);
-
 
     // Initialize selectedDates array for multi-select
     if (this.isMultiSelect) {
@@ -150,7 +148,6 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
       }
     } else {
       this.selectedDate = date;
-      console.log('onDateClick', this.selectedDate);
     }
     if (this.calendar) {
       this.calendar.updateTodaysDate();
@@ -185,9 +182,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     if (view !== 'month') {
       return '';
     }
-    //console.log('dateClass', cellDate, this.bll.timeZone);
     const dateString = this.moment(cellDate).tz(this.bll.timeZone).format('YYYY-MM-DD');
-
     if (this.isMultiSelect && this.selectedDates.some(selected => this.moment(selected).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString)) {
       return 'cal-selected';
     } else if (this.selectedDate && this.moment(this.selectedDate).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString) {
