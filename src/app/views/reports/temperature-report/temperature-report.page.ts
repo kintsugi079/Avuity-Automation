@@ -141,7 +141,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
             this.bll.selectedLocationObj = storage_location
             this.bll.location = storage_location.locationId
             this.bll.locationName = storage_location.locationName
-            this.bll.onLocationChanged()
+            this.bll.onLocationChanged();
           }
         }
       })

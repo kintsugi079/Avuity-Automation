@@ -8,7 +8,7 @@ import { BaseReportBll } from '../base.report.bll';
 @Injectable()
 export class RealTimeDashboardV2Bll extends BaseReportBll {
 
-  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
 
   private isNotesLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 

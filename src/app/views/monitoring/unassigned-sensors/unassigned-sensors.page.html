@@ -77,8 +77,8 @@
 
         <div style="width: 13.5rem;">
           <p class="text-gray-800 font-medium text-sm py-1">Sensor Type</p>
-          <ion-select mode="md" [(ngModel)]="bll.sensorType" (ionChange)="bll.filterSensor()" [interfaceOptions]="{size: 'cover'}"
-            color="primary" placeholder="Sensor Type"
+          <ion-select mode="md" [(ngModel)]="bll.sensorType" (ionChange)="bll.filterSensor()"
+            [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Sensor Type"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white padding-left-15"
             interface="popover" label-placement="floating">
             <ion-select-option *ngFor="let name of (bll.sensorTypeNames)" value="{{name}}">{{name}}</ion-select-option>
@@ -92,9 +92,10 @@
             placeholder="Select Sensor"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white p-2 padding-left-15"></ion-input>
 
-          <ion-select mode="md" *ngIf="false" [(ngModel)]="bll.sensorId" [interfaceOptions]="{size: 'cover'}" color="primary"
-            placeholder="Select Sensor" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
-            interface="popover" label-placement="floating">
+          <ion-select mode="md" *ngIf="false" [(ngModel)]="bll.sensorId" [interfaceOptions]="{size: 'cover'}"
+            color="primary" placeholder="Select Sensor"
+            class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+            label-placement="floating">
 
           </ion-select>
         </div>
