@@ -31,7 +31,7 @@
 
     <div class="flex flex-row space-x-6 field-row">
       <div class="field">
-        <mat-mix-multi-select [disabled]="!bll.building || bll.neighborhoods.length > 0" label="Floors"
+        <mat-mix-multi-select required [disabled]="!bll.building || bll.neighborhoods.length > 0" label="Floors"
           [max]="bll.maxFloors" [control]="bll.floorsControl" [options]="bll.floorOptions"
           [allOptions]="bll.allFloorOptions" (message)="bll.onMaxFloor($event)" (modelChange)="bll.onFloorsChanged()"
           [placeholder]="bll.floorOptions?.length > 0 ? 'Select Floors' : 'No Floors'">

@@ -4,7 +4,6 @@ import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { debounceTime } from 'rxjs';
-import { ToastService } from '../../../services/toast/toast.service';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
 import { BaseReport } from '../../reports/base.report';
@@ -162,7 +161,7 @@ export class OccupancySensorStatusPage extends BaseReport implements OnInit {
     return !this.isOperationRunning && this.headers?.length && !!this.dataSource;
   }
 
-  constructor(public bll: OccupancySensorStatusBll, private toast: ToastService) {
+  constructor(public bll: OccupancySensorStatusBll) {
     super(bll);
   }
 

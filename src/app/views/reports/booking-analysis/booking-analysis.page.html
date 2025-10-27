@@ -1,6 +1,8 @@
 <ion-header>
   <div class="flex items-center justify-start bg-white h-12 w-full">
-    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Booking Analysis</ion-label>
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Booking Analysis
+    </ion-label>
   </div>
   <ion-progress-bar *ngIf="(isLoading$|async) || 
     (bll.isLoadingwBkngFloorTblData$|async) || 
@@ -14,7 +16,7 @@
 <ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
     <div id="filter-chart1">
-      <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="!(isLoading$ | async)">
+      <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
         <div class="w-full flex flex-col">
           <div class="w-full flex flex-col gap-x-1 gap-y-2">
             <div class="flex flex-row gap-x-1">
@@ -68,7 +70,7 @@
         <div class="w-full flex flex-col mt-4">
           <div class="w-full flex items-center gap-x-1">
             <div style="width: 18rem;">
-              <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
                 [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
               </mat-date-range>
             </div>

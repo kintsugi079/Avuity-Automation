@@ -64,7 +64,7 @@
         <div class="w-full flex flex-col mt-2">
           <div class="w-full flex items-center gap-x-1">
             <div style="width: 20rem;">
-              <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
                 [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
               </mat-date-range>
             </div>

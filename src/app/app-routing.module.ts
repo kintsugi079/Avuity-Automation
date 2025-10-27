@@ -354,6 +354,11 @@ const routes: Routes = [
     loadChildren: () => import('./views/monitoring/down-sensor-areas/down-sensor-areas.module').then(m => m.DownSensorAreasModule),
     canActivate: [AuthGuard]
   },
+  // {
+  //   path: 'occupancy-status',
+  //   loadChildren: () => import('./views/monitoring/occupancy-sensor-status/occupancy-sensor-status.module').then(m => m.OccupancySensorStatusModule),
+  //   canActivate: [AuthGuard]
+  // },
   {
     path: 'sensor-performance',
     loadChildren: () => import('./views/monitoring/sensor-performance/sensor-performance.module').then(m => m.SensorPerformanceModule),
