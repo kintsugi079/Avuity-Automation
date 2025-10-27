@@ -356,7 +356,7 @@ const routes: Routes = [
   },
   {
     path: 'sensor-performance',
-    loadChildren: () => import('./views/reports/sensor-performance/sensor-performance.module').then(m => m.SensorPerformanceModule),
+    loadChildren: () => import('./views/monitoring/sensor-performance/sensor-performance.module').then(m => m.SensorPerformanceModule),
     canActivate: [AuthGuard]
   },
   {
