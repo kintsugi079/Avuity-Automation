@@ -1,3 +1,7 @@
+ion-content {
+  --background: #ececfb;
+}
+
 .table-container {
   overflow: auto;
   margin-top: 15px;
@@ -35,6 +39,7 @@ th.mat-mdc-header-cell:first-child {
 .mat-mdc-table th {
   font-size: 16px;
   font-weight: 700;
+  color: gray;
   top: -1px !important;
 }
 
