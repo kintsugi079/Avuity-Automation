@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { AcessTokenComponent } from './acess-token.component';
+import { AccessTokenComponent } from './access-token.component';
 
 describe('AcessTokenComponent', () => {
-  let component: AcessTokenComponent;
-  let fixture: ComponentFixture<AcessTokenComponent>;
+  let component: AccessTokenComponent;
+  let fixture: ComponentFixture<AccessTokenComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [AcessTokenComponent],
+      declarations: [AccessTokenComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AcessTokenComponent);
+    fixture = TestBed.createComponent(AccessTokenComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   }));

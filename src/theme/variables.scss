@@ -7,7 +7,6 @@
 body {
 	margin: 0;
 	height: 100%;
-	font-family: Roboto, "Helvetica Neue", sans-serif;
 	color-scheme: light;
 
 	@include mat.theme(
@@ -18,17 +17,23 @@ body {
 				accent: mat.$violet-palette,
 				warn: mat.$red-palette
 			),
-			// typography: Roboto,
+			//typography: "Roboto, Helvetica Neue, sans-serif",
 			density: 0
 		)
 	);
 }
 
 :root {
-	--primary: #ff9a00;
-	--primary-background: #f5f5f5;
-	--navbar-background: #0e172a;
-	--primary-background-light: #f6f4f3;
+  --primary: #ff9a00;
+  --primary-background: #f5f5f5;
+  --navbar-background: #0e172a;
+  --primary-background-light: #f6f4f3;
+
+  /* Scrollbar theme variables */
+  --scrollbar-width: 10px;
+  --scrollbar-track-color: #f1f5f9;
+  --scrollbar-thumb-color: #cbd5e1;
+  --scrollbar-thumb-hover-color: #94a3b8;
 
 	--error: #eb445a;
 
@@ -87,7 +92,6 @@ body {
 	--ion-color-light-contrast-rgb: 0, 0, 0;
 	--ion-color-light-shade: #d7d8da;
 	--ion-color-light-tint: #f5f6f9;
-	--ion-font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Roboto", sans-serif;
 
 	--border-radius: 50%;
 
@@ -95,12 +99,21 @@ body {
 	--placeholder-opacity: 1;
 
 	--mat-sys-surface: #ffffff;
+	--mat-sidenav-container-background-color: #ffffff;
 	--mat-sys-primary: var(--primary);
+	--mat-button-toggle-selected-state-background-color: var(--primary);
+
+	--mat-dialog-subhead-size: 20px;
+	--mat-dialog-subhead-weight: 500;
+	--mat-dialog-subhead-line-height: 20px;
+	--mat-dialog-subhead-tracking: normal;
+	--mat-dialog-subhead-font: Roboto, Helvetica Neue, sans-serif;
 
 	--mat-dialog-container-shape: 5px;
 	--mat-dialog-container-max-width: 98%;
 	--mat-dialog-container-max-height: 98%;
 	--mat-dialog-container-color: #ffffff;
+
 	--mat-stepper-container-color: #ffffff;
 
 	--mat-divider-color: rgba(0, 0, 0, 0.12);
@@ -130,13 +143,15 @@ body {
 	--mat-chip-label-text-weight: 500;
 	--mat-chip-label-text-color: #ffffff;
 	--mat-chip-with-trailing-icon-trailing-icon-color: #ffffff;
+	--mat-chip-focus-state-layer-color: var(--primary);
 
 	--mat-icon-button-touch-target-display: none;
 	--mat-button-outlined-container-shape: 5px;
 	--mat-button-filled-container-shape: 5px;
 	--mat-button-outlined-outline-color: rgba(0, 0, 0, 0.12);
-	// --mat-button-filled-container-color: var(--primary);
 	--mat-button-outlined-label-text-color: #333;
+	--mat-button-filled-label-text-size: 14px;
+	--mat-button-outlined-label-text-size: 14px;
 
 	--mat-select-enabled-arrow-color: #0000008a;
 	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", sans-serif;
@@ -161,4 +176,16 @@ body {
 	--mat-tooltip-supporting-text-font: Roboto, "Helvetica Neue", sans-serif;
 	--mat-tooltip-supporting-text-size: 13px;
 	--mat-tooltip-supporting-text-weight: 500;
+
+	--mat-tab-label-text-font: Roboto,Helvetica Neue,sans-serif;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: Roboto, "Helvetica Neue", sans-serif;
 }

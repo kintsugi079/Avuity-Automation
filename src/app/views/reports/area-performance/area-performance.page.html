@@ -1,12 +1,12 @@
-<ion-progress-bar *ngIf="(isLoading$ | async) || (isChartsLoading$ | async)" type="indeterminate"></ion-progress-bar>
 <ion-header>
-
-  <!--Header-->
   <div class="flex items-center justify-start bg-white h-12 w-full">
-    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Area Performance</ion-label>
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Area Performance
+    </ion-label>
   </div>
-  <!--Header-->
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
+
 <ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
 
@@ -17,13 +17,15 @@
 
         <div class="w-full flex flex-col">
           <div class="flex flex-row space-x-2">
-            <form style="width: 40.5rem;" class="flex items-center justify-between" [formGroup]="areaPerformanceForm"
+            <form style="width: 40.5rem;" class="flex items-center justify-between gap-x-2" [formGroup]="form"
               novalidate>
+
               <div style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
+                <ion-select mode="md" (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
                   [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
                     {{location.locationName}}</ion-select-option>
                 </ion-select>
@@ -31,11 +33,13 @@
                   No Data
                 </ion-select-option>
               </div>
+
               <div style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select (ionChange)="bll.onBuildingsChanged($event)" formControlName="buildingId"
+                <ion-select mode="md" (ionChange)="bll.onBuildingsChanged($event)" formControlName="buildingId"
                   [attr.disabled]="!bll.location" [interfaceOptions]="{size: 'cover'}" placeholder="Select Building"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
                     {{building.buildingName}}
                   </ion-select-option>
@@ -45,9 +49,10 @@
                 </ion-select>
               </div>
             </form>
+
             <div style="width: 20rem;">
               <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-              <ion-select (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloor"
+              <ion-select mode="md" (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloor"
                 [disabled]="!bll.building" placeholder="Select Floors"
                 class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                 [interfaceOptions]="{size: 'cover'}" label-placement="floating">
@@ -59,6 +64,7 @@
                 </ion-select-option>
               </ion-select>
             </div>
+
             <div class="w-1/6 flex justify-end">
               <button (click)="downloadAsPdf()"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="27"
                   viewBox="0 0 48 27" fill="none">
@@ -118,19 +124,19 @@
             </div>
           </div>
 
-
         </div>
 
         <div class="w-full flex">
           <div class="w-full flex flex-col">
 
-            <div class=" flex flex-row gap-x-2 mt-4 pb-3">
+            <div class="flex flex-row gap-x-2 mt-4 pb-3">
               <div [hidden]="!(bll.showArea)" style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
-                <ion-select (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"
+                <ion-select mode="md" (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"
                   [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.selectedFloor"
                   placeholder="Select Area Category"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option *ngFor="let area of bll.allCategories" value="{{ area.AreaCategoryId }}">
                     {{ area.categoryName }}
                   </ion-select-option>
@@ -139,9 +145,10 @@
                   </ion-select-option>
                 </ion-select>
               </div>
+
               <div *ngIf="(bll.showArea)" style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Areas</p>
-                <ion-select [disabled]="bll.selectedAreas.length >= 10" (ionChange)="bll.onAreaSelected()"
+                <ion-select mode="md" [disabled]="bll.selectedAreas.length >= 10" (ionChange)="bll.onAreaSelected()"
                   [(ngModel)]="bll.selectedArea" [interfaceOptions]="{size: 'cover'}" [multiple]="true"
                   placeholder="Select Areas" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
                   interface="popover" label-placement="floating">
@@ -153,11 +160,13 @@
                   </ion-select-option>
                 </ion-select>
               </div>
+
               <div *ngIf="(bll.showArea)" style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
-                <ion-select (ionChange)="setTableData()" [(ngModel)]="interval" [interfaceOptions]="{size: 'cover'}"
-                  placeholder="Select Interval"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
+                <ion-select mode="md" (ionChange)="setTableData()" [(ngModel)]="interval"
+                  [interfaceOptions]="{size: 'cover'}" placeholder="Select Interval"
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
                   <ion-select-option value="hour">Hour</ion-select-option>
                   <ion-select-option value="day">Day</ion-select-option>
                   <ion-select-option value="week">Week</ion-select-option>
@@ -165,44 +174,33 @@
                 </ion-select>
               </div>
             </div>
-            <div class="w-full flex flex-wrap items-center gap-x-2">
+
+            <div class="w-full flex flex-wrap items-center gap-x-2 gap-y-4">
 
               <div style="width: 20rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
-
-                <input type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)"
-                  [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false" [alwaysShowCalendars]="true"
-                  [autoApply]="true" [(ngModel)]="bll.dateSelection" [closeOnAutoApply]="true" [ranges]="ranges"
-                  [locale]="{ format: 'MM-DD-YYYY', separator: ' to ' }" [linkedCalendars]="true"
-                  (blur)="afterBlurDatePicker($event)"
-                  class="w-full text-gray-800 h-8 flex items-center justify-center border-2 border-gray-300 rounded-md gap-x-4"
-                  placeholder="Select date..." />
-                <ion-text color="danger" *ngIf="datePickerError">
-                  <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                    <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                      color="danger" size="small"></ion-icon>
-                    <span>Invalid date range</span>
-                  </div>
-                </ion-text>
+                <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+                  [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+                </mat-date-range>
               </div>
+
               <div style="width: 20rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
                 <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
                   <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                      <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                        [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                        <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                          {{time.timeValue}}
-                        </mat-option>
-                      </mat-select>
+                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                      [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                      <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                        {{time.timeValue}}
+                      </mat-option>
+                    </mat-select>
                   </div>
                   <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                      <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                        [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                        <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                          {{time.timeValue}}
-                        </mat-option>
-                      </mat-select>
+                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                      [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                      <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                        {{time.timeValue}}
+                      </mat-option>
+                    </mat-select>
                   </div>
                 </div>
                 <ion-text color="danger" *ngIf="bll.timeError">
@@ -213,6 +211,7 @@
                   </div>
                 </ion-text>
               </div>
+
               <div style="width: 20rem;" class="field">
                 <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
                 <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
@@ -225,11 +224,13 @@
                 </div>
               </div>
             </div>
-            <div class="mt-6 flex flex-wrap" *ngIf="bll.selectedAreas.length>0">
+
+            <div class="mt-6 flex flex-wrap" *ngIf="bll.selectedAreas.length > 0">
               <div *ngFor="let area of bll.selectedAreas">
                 <ion-chip class="bg-primary-background-light rounded-md">
                   <ion-label class="text-primary text-sm">
-                    {{area.buildingName}}>{{area.floorName}}>{{area.areaName}}</ion-label>
+                    {{area.buildingName}}>{{area.floorName}}>{{area.areaName}}
+                  </ion-label>
                   <svg (click)="bll.removeSelectedArea(area)" xmlns="http://www.w3.org/2000/svg" fill="none"
                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary pl-2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -237,16 +238,17 @@
                 </ion-chip>
               </div>
             </div>
+
             <div class="mt-6">
               <button (click)="onSearch()"
                 class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
                 size="large"
-                [disabled]="(isChartsLoading$|async) || bll.selectedAreas.length == 0 || bll.weekdays?.length == 0 || bll.timeError || datePickerError">
+                [disabled]="isChartsLoading || bll.selectedAreas.length == 0 || bll.weekdays?.length == 0 || bll.timeError || datePickerError">
                 <span class="text-white text-xl font-medium">Search</span>
-                <ion-spinner *ngIf="(isChartsLoading$|async)" name="crescent" type="indeterminate"
+                <ion-spinner *ngIf="isChartsLoading" name="crescent" type="indeterminate"
                   class="text-white w-5 h-5 ml-2" size="small">
                 </ion-spinner>
-                <ion-icon *ngIf="!(isChartsLoading$|async)" class="text-white ml-2" size="small"
+                <ion-icon *ngIf="!isChartsLoading" class="text-white ml-2" size="small"
                   src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
               </button>
             </div>
@@ -322,13 +324,12 @@
           <!--Code Block for white tooltip ends-->
 
         </div>
-        <!-- <div class="border-2 border-[#EDEDED] rounded-md" style="width: 100%; height: 100%;">
-                <canvas id="AvgOccupancyChart" class="pt-2 px-2"></canvas>
-              </div> -->
+
         <div class="rounded-md" style="width:100%;align-items:center;">
           <div style="text-align:center;width:100%;">
             <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
-              select data displayed in line graph</label>
+              select data displayed in line graph
+            </label>
           </div>
           <div class="resize_chart">
             <div id="AvgOccupancyChart" class="w-full h-full"></div>
@@ -359,9 +360,7 @@
           </div>
           <!--Code Block for white tooltip ends-->
         </div>
-        <!-- <div class="border-2 border-[#EDEDED] rounded-md" style="width: 100%; height: 100%;">
-                <canvas id="AvgPeopleChart" class="pt-2 px-2"></canvas>
-              </div> -->
+
         <div class="rounded-md" style="width:100%;align-items:center;">
           <div style="text-align:center;width:100%;">
             <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
@@ -417,17 +416,9 @@
           </button>
         </div>
       </div>
-      <ion-progress-bar *ngIf="(isLoading$|async)" type="indeterminate"></ion-progress-bar>
+      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
       <mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)" matSortStart="desc">
-
-        <!-- ID Column -->
-
-        <!-- <ng-container [hidden]="true" matColumnDef="start">
-          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
-              class="text-gray-800 font-medium text-sm text-center"> start </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.start }}  </mat-cell>
-        </ng-container> -->
 
         <!-- Interval Column -->
         <ng-container matColumnDef="interval">

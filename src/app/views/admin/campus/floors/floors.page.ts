@@ -1,9 +1,9 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { ModalController, NavController } from '@ionic/angular';
+import { NavController } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
@@ -20,7 +20,7 @@ import { ViewFloorComponent } from './view-floor/view-floor.component';
   styleUrls: ['./floors.page.scss'],
   providers: [FloorsBll]
 })
-export class FloorsPage extends BasePage implements OnInit {
+export class FloorsPage extends BasePage implements OnInit, AfterViewInit {
 
   @ViewChild(PagerComponent) pager!: PagerComponent;
 
@@ -93,17 +93,16 @@ export class FloorsPage extends BasePage implements OnInit {
   }
 
   constructor(
-    public bll: FloorsBll,
     private dialog: MatDialog,
-    private modalController: ModalController,
-    private nav: NavController
+    private nav: NavController,
+    public bll: FloorsBll
   ) {
     super(bll)
   }
 
   ngOnInit(): void {
 
-    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 
     this.addSubscription(this.bll.buildings$.subscribe(res => {
       this.buildingsArray = res;
@@ -118,27 +117,6 @@ export class FloorsPage extends BasePage implements OnInit {
 
     this.loadBuildings();
 
-    if (history.state.floor) {
-      switch (history.state.modal) {
-        case 'view':
-          this.viewFloor(history.state.floor);
-          break;
-        case 'create':
-          this.createEditFloor('create');
-          break;
-        case 'edit':
-          this.createEditFloor('edit', history.state.floor);
-          break;
-        default:
-          this.viewFloor(history.state.floor);
-          break;
-      }
-    }
-
-    if (history.state.buildingId) {
-      this.createEditFloor('create', null, history.state.buildingId);
-    }
-
     this.bll.storage.getAccessRole().then((access: any) => {
       const config = access?.CAMPUS as string[];
       this._canView = config?.includes('floorView');
@@ -146,6 +124,27 @@ export class FloorsPage extends BasePage implements OnInit {
       this._canUpdate = config?.includes('floorUpdate');
       this._canDelete = config?.includes('floorDelete');
     });
+  }
+
+  ngAfterViewInit(): void {
+    const state: any = this.bll.state;
+    const buildingId = state.buildingId;
+    const floor = state.floor;
+    if (buildingId || floor) {
+      const modal = state.modal;
+      switch (modal) {
+        case 'create':
+          this.createEditFloor(modal, undefined, buildingId);
+          break;
+        case 'edit':
+          this.createEditFloor(modal, floor);
+          break;
+        default:
+          this.viewFloor(floor);
+          break;
+      }
+      this.clearHistory();
+    }
   }
 
   loadBuildings(): void {
@@ -162,32 +161,31 @@ export class FloorsPage extends BasePage implements OnInit {
   }
 
   createEditFloor(type: string, floor?: Floor, buildingId?: string): void {
-    const data = { type: type, floor: floor, buildingId: buildingId };
+    const data: any = { type, floor, buildingId };
     const dialogRef = this.dialog.open(CreateEditFloorComponent, {
       data,
-      width: '40rem'
+      width: '40rem',
+      minHeight: '500px'
     });
     dialogRef.afterClosed().subscribe((confirmed: boolean) => {
       if (confirmed) {
         this.loadFloors()
       }
-    })
+    });
   }
 
-  async viewFloor(floor: Floor): Promise<void> {
-    const modal = await this.modalController.create({
-      component: ViewFloorComponent,
-      cssClass: 'sc-ion-modal-ga-web',
-      componentProps: {
-        floor: floor
-      }
+  viewFloor(floor: Floor): void {
+    const data: any = { floor };
+    const dialogRef = this.dialog.open(ViewFloorComponent, {
+      data,
+      width: '60rem',
+      minHeight: '500px'
     });
-    modal.onDidDismiss().then((result: any) => {
-      if (result && result.data) {
+    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+      if (confirmed) {
         this.loadFloors();
       }
     });
-    await modal.present();
   }
 
   deleteFloor(floor: Floor): void {
@@ -206,7 +204,7 @@ export class FloorsPage extends BasePage implements OnInit {
     dialogRef = this.dialog.open(DeleteConfirmationComponent, {
       id: dialogId,
       width: '520px',
-      data: data
+      data
     });
     dialogRef.afterClosed()
       .pipe(take(1))
@@ -281,7 +279,7 @@ export class FloorsPage extends BasePage implements OnInit {
   }
 
   viewBuilding(buildingId: string): void {
-    this.nav.navigateRoot('buildings', { state: { building: { BuildingId: buildingId }, modal: 'view' } });
+    this.nav.navigateForward('buildings', { state: { building: { BuildingId: buildingId }, modal: 'view' } });
   }
 
   viewMap(floor: Floor): void {

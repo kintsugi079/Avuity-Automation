@@ -98,7 +98,7 @@ export class DetailPage implements OnInit {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,

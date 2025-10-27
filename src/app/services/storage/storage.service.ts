@@ -69,15 +69,6 @@ export class StorageService {
     });
   }
 
-  emitUser(user: any): void {
-    this.userSubject.next(user);
-  }
-
-  clearUser(): void {
-    this.setUser(null);
-    this.emitUser(null);
-  }
-
   async setUser(user: any): Promise<boolean> {
     return await this.storage.set('user', user).then(_res => {
       return true;
@@ -88,6 +79,15 @@ export class StorageService {
 
   getUser(): Promise<any> {
     return this.storage.get('user');
+  }
+
+  emitUser(user: any): void {
+    this.userSubject.next(user);
+  }
+
+  clearUser(): void {
+    this.setUser(null);
+    this.emitUser(null);
   }
 
   async setAccessRole(accessRoles: any) {
@@ -117,7 +117,7 @@ export class StorageService {
     return this.storage.get('hierarchy');
   }
 
-  async setAllowedLocations(allowedLocations) {
+  async setAllowedLocations(allowedLocations: any) {
     return await this.storage.set('allowedLocations', allowedLocations).then(_res => {
       return true;
     }).catch((_) => {
@@ -200,6 +200,14 @@ export class StorageService {
     });
   }
 
+  async getCalendarBuildingFloor() {
+    return await this.storage.get('CalendarbuildingFloor').then(res => {
+      return JSON.parse(res);
+    }).catch((_) => {
+      return false;
+    });
+  }
+
   async saveReportsData(reportData) {
     const stringify = JSON.stringify(reportData);
     return await this.storage.set('LocationBuilding', stringify).then(_res => {
@@ -251,14 +259,6 @@ export class StorageService {
     });
   }
 
-  async getCalendarBuildingFloor() {
-    return await this.storage.get('CalendarbuildingFloor').then(res => {
-      return JSON.parse(res);
-    }).catch((_) => {
-      return false;
-    });
-  }
-
   async saveHighlightBy(highlightBy) {
     return await this.storage.set('HighlightBy', highlightBy).then(_res => {
       return true;
@@ -281,7 +281,7 @@ export class StorageService {
     });
   }
 
-  async setSelectedLanguage(lang) {
+  async setSelectedLanguage(lang: any) {
     return await this.storage.set('language', lang).then((_res) => {
       return true;
     }).catch((_) => {
@@ -289,7 +289,7 @@ export class StorageService {
     })
   }
 
-  setTabCount(tabCount) {
+  setTabCount(tabCount: any) {
     localStorage.setItem('openedTabCount', tabCount.toString());
   }
 

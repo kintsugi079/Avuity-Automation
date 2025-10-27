@@ -1,3 +1,4 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../../commons/base.bll';
@@ -21,11 +22,11 @@ export class ViewLocationBll extends BaseBll {
   private loadingSubject = new Subject<boolean>();
   public isLoading$ = this.loadingSubject.asObservable();
 
-  private location = new Subject<any>();
-  public location$ = this.location.asObservable();
+  private locationSubject = new Subject<any>();
+  public location$ = this.locationSubject.asObservable();
 
-  private buildings = new Subject<Building[]>();
-  public buildings$ = this.buildings.asObservable();
+  private buildingsSubject = new Subject<Building[]>();
+  public buildings$ = this.buildingsSubject.asObservable();
 
   constructor(injector: Injector) {
     super(injector);
@@ -43,11 +44,11 @@ export class ViewLocationBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.locationData = res.items.map(loc => {
+          this.locationData = res.items.map((loc: any) => {
             let buildingsList: any[] = []
-            this.buildingsData.items.forEach(b => {
+            this.buildingsData.items.forEach((b: any) => {
               if (b.LocationId == loc.LocationId) {
-                buildingsList.push(b)
+                buildingsList.push(b);
               }
             });
             return {
@@ -62,23 +63,23 @@ export class ViewLocationBll extends BaseBll {
               anonymizeRetentionDays: loc.anonymizeRetentionDays
             }
           })
-          this.location.next(this.locationData);
+          this.locationSubject.next(this.locationData);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
       }), 'loadLocationSub');
   }
 
-  loadBuildings(id?: string): void {
+  loadBuildings(id: string): void {
     delete this.errorMessage;
     this.loadingSubject.next(true);
     const url: string = `building?LocationId=${id}`;
@@ -90,18 +91,18 @@ export class ViewLocationBll extends BaseBll {
             return;
           }
           this.buildingsData = res;
-          let buildingsList = res.items.sort((a, b) => a.buildingName.localeCompare(b.buildingName));
-          this.buildings.next(buildingsList);
-          this.loadLocation(id)
+          const buildingsList = res.items.sort((a: any, b: any) => a.buildingName.localeCompare(b.buildingName));
+          this.buildingsSubject.next(buildingsList);
+          this.loadLocation(id);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -123,18 +124,18 @@ export class ViewLocationBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
+          if (res.statusCode == HttpStatusCode.Ok) {
             this.toast.showSnackbar({ message: 'Location Deleted Successfully.', panelClass: 'success' });
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -156,18 +157,18 @@ export class ViewLocationBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          if (res.statusCode == 200) {
+          if (res.statusCode == HttpStatusCode.Ok) {
             this.toast.showSnackbar({ message: 'Building Deleted Successfully.', panelClass: 'success' });
           }
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.errorMessage = error.error?.message;
-              this.toast.showSnackbar({ message: this.errorMessage, panelClass: 'error' });
+              this.toast.showSnackbar({ message: this.errorMessage });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }

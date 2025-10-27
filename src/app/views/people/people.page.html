@@ -123,14 +123,14 @@
                   </label>
                 </div>
                 <diV class="flex flex-row justify-end flex-wrap items-center">
-                  <ion-select (ionChange)="followRequest('remove', person.UserId)"
+                  <ion-select mode="md" (ionChange)="followRequest('remove', person.UserId)"
                     *ngIf="!dbll.peopleDetail?.followStatus?.includes('request_received') && dbll.peopleDetail?.followStatus?.includes('follower')"
                     [interfaceOptions]="{size: 'cover'}" color="primary"
                     class="border-2 rounded-md w-56 h-7 shadow-sm border-green-400 bg-white m-2" interface="popover"
                     placeholder='Follower' label-placement="floating">
                     <ion-select-option>{{'Community.people.buttons.remove-follower'|translate}}</ion-select-option>
                   </ion-select>
-                  <ion-select (ionChange)="followRequest('stop', person.UserId)"
+                  <ion-select mode="md" (ionChange)="followRequest('stop', person.UserId)"
                     *ngIf="dbll.peopleDetail?.followStatus?.includes('following')" [interfaceOptions]="{size: 'cover'}"
                     color="primary" class="border-2 rounded-md w-56 h-7 shadow-sm border-green-400 bg-white m-2"
                     interface="popover" placeholder='Following' label-placement="floating">

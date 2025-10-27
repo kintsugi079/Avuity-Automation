@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
@@ -19,7 +19,7 @@ import { ViewLocationComponent } from './view-location/view-location.component';
   styleUrls: ['./locations.page.scss'],
   providers: [LocationsBll]
 })
-export class LocationsPage extends BasePage implements OnInit {
+export class LocationsPage extends BasePage implements OnInit, AfterViewInit {
 
   @ViewChild(PagerComponent) pager!: PagerComponent;
 
@@ -109,10 +109,6 @@ export class LocationsPage extends BasePage implements OnInit {
 
     this.loadLocations();
 
-    if (history.state.id) {
-      this.viewLocation(history.state.id);
-    }
-
     this.bll.storage.getAccessRole().then((access: any) => {
       const config = access?.CAMPUS as string[];
       this._canView = config?.includes('locationView');
@@ -120,6 +116,14 @@ export class LocationsPage extends BasePage implements OnInit {
       this._canUpdate = config?.includes('locationUpdate');
       this._canDelete = config?.includes('locationDelete');
     });
+  }
+
+  ngAfterViewInit(): void {
+    const LocationId = this.bll.state.locationId;
+    if (LocationId) {
+      this.viewLocation({ LocationId } as any);
+      this.clearHistory();
+    }
   }
 
   private loadLocations(): void {
@@ -164,9 +168,8 @@ export class LocationsPage extends BasePage implements OnInit {
     });
   }
 
-
   createEditLocation(type: string, location?: Location): void {
-    const data = { type: type, location: location };
+    const data = { type: type, location };
     const dialogRef = this.dialog.open(CreateEditLocationComponent, {
       data,
       width: '40rem'

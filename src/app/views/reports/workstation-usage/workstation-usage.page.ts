@@ -1,6 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
-import { Router } from '@angular/router';
 import * as htmlToImage from 'html-to-image';
 import jsPDF from 'jspdf';
 import { fromEvent } from 'rxjs';
@@ -8,7 +7,7 @@ import * as XLSX from 'xlsx';
 import { Position } from '../../../commons/position';
 import { HeatMapService } from '../../../services/heat-map/heatmap.service';
 import { NumberParamValue } from '../../../services/system/system.service';
-import { download, exportAs, ExportColumn } from '../../../utils/export';
+import { download, ExportColumn } from '../../../utils/export';
 import { baseUrl } from '../../../utils/utils';
 import { BaseReport } from '../base.report';
 import { WorkstationUsageBll } from './workstation-usage.bll';
@@ -99,7 +98,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
   // Excel sheet names have a 31 character limit
   private readonly MAX_SHEET_NAME_LENGTH = 31;
 
-  constructor(public bll: WorkstationUsageBll, private router: Router) {
+  constructor(public bll: WorkstationUsageBll) {
     super(bll);
   }
 
@@ -217,20 +216,20 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
       return;
     }
     this.isExportingXlsx = true;
-    
+
     try {
       const floorsTable: boolean = table == 'floors';
       const dpType = floorsTable ? this.bll.dpType1 : this.bll.dpType2;
-      
+
       // Get the current building from params
       const building = this.bll.params?.building;
       if (!building) {
-        this.bll.toast.showSnackbar({ message: 'No building selected', panelClass: 'error' });
+        this.bll.toast.showSnackbar({ message: 'No building selected' });
         this.isExportingXlsx = false;
         return;
       }
 
-      
+
       // Wait for the data to be loaded and then export
       const subscription = this.bll.isExporting$.subscribe({
         next: (isExporting: boolean) => {
@@ -243,7 +242,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         },
         error: (error: any) => {
           console.error('Error loading data for export:', error);
-          this.bll.toast.showSnackbar({ message: 'Error loading data for export', panelClass: 'error' });
+          this.bll.toast.showSnackbar({ message: 'Error loading data for export' });
           subscription.unsubscribe();
           this.isExportingXlsx = false;
         }
@@ -252,10 +251,10 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
 
       // Reuse the existing loadWorkStationUsage method to get fresh data
       this.bll.loadWorkStationUsage(building, true);
-      
+
     } catch (err: any) {
       console.error(err.message);
-      this.bll.toast.showSnackbar({ message: 'Error starting export', panelClass: 'error' });
+      this.bll.toast.showSnackbar({ message: 'Error starting export' });
       this.isExportingXlsx = false;
     }
   }
@@ -277,13 +276,13 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         { name: 'Peak Date', key: 'peakDate' },
         ...(floorsTable ? [] : [{ name: 'Headcount', key: 'headCount' }])
       ];
-      
+
       const fileName = `Workstation-Usage-by-${table.titlecase()}`;
-      
+
       // Use the data that was just loaded by loadWorkStationUsage
       let data: any[] = [];
       let dailyData: any[] = [];
-      
+
       if (floorsTable) {
         data = this.bll.wksByFloors || [];
         dailyData = this.bll.dailyUsageByFloors || [];
@@ -291,9 +290,9 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         data = this.bll.wksByNeighborhoods || [];
         dailyData = this.bll.dailyUsageByNeighborhoods || [];
       }
-      
+
       const tabs = [{ name: 'Summary', data, columns }];
-      
+
       // Add daily usage sheets
       if (floorsTable) {
         this.bll.floorOptions.forEach(floor => {
@@ -324,24 +323,24 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
           });
         });
       }
-      
+
       // Create workbook with multiple sheets
       const workbook = this.createWorkbookWithMultipleSheets(tabs);
-      
+
       XLSX.writeFile(workbook, `${fileName}.xlsx`);
-      
+
       this.isExportingXlsx = false;
-      
+
     } catch (err: any) {
       console.error('Error processing export data:', err.message);
-      this.bll.toast.showSnackbar({ message: 'Error processing export data', panelClass: 'error' });
+      this.bll.toast.showSnackbar({ message: 'Error processing export data' });
       this.isExportingXlsx = false;
     }
   }
 
   private createDailyWorkstationData(data: any[]): any[] {
     const dailyData: any[] = [];
-    
+
     if (!data || !data.length) {
       return dailyData;
     }
@@ -349,7 +348,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     // Get date range from the BLL
     const startDate = this.bll.dateRange?.from;
     const endDate = this.bll.dateRange?.to;
-    
+
     if (!startDate || !endDate) {
       return dailyData;
     }
@@ -358,7 +357,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     const start = this.moment(startDate);
     const end = this.moment(endDate);
     const current = start.clone();
-    
+
     // Generate daily data (only selected weekdays)
     while (current.isSameOrBefore(end)) {
       // Check if current day is in the selected weekdays
@@ -369,16 +368,16 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
         const dateStr = current.format('YYYY-MM-DD');
 
         const currData = data.find((item: any) => item.date === dateStr);
-        
+
         dailyData.push({
           date: dateStr,
           workstationsUsed: currData ? currData.wkstnUsed : 0
         });
       }
-      
+
       current.add(1, 'day');
     }
-    
+
     return dailyData;
   }
 
@@ -386,7 +385,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     if (name.length <= this.MAX_SHEET_NAME_LENGTH) {
       return name;
     }
-    
+
     // Truncate to 28 characters and add "..." to indicate truncation
     return name.substring(0, 28) + '...';
   }
@@ -404,9 +403,9 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
     return sanitized;
   }
 
-  private createWorkbookWithMultipleSheets(sheets: Array<{name: string, data: any[], columns: ExportColumn[]}>): any {
+  private createWorkbookWithMultipleSheets(sheets: Array<{ name: string, data: any[], columns: ExportColumn[] }>): any {
     const workbook = XLSX.utils.book_new();
-    
+
     sheets.forEach(sheet => {
       if (sheet.data && sheet.data.length) {
         const keys = sheet.columns.map((col: any) => col.key);
@@ -417,22 +416,22 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
           });
           return result;
         });
-        
+
         const worksheet = XLSX.utils.json_to_sheet(selectiveData);
         const names = sheet.columns.map((col: any) => col.name);
         XLSX.utils.sheet_add_aoa(worksheet, [names]);
-        
+
         // Set column widths
         const wscols = sheet.columns.map(() => ({ wch: 20 }));
         worksheet['!cols'] = wscols;
-        
+
         // Sanitize and truncate sheet name to Excel's rules
         const safeName = this.sanitizeSheetName(sheet.name);
         const truncatedSheetName = this.truncateSheetName(safeName);
         XLSX.utils.book_append_sheet(workbook, worksheet, truncatedSheetName);
       }
     });
-    
+
     return workbook;
   }
 
@@ -506,7 +505,7 @@ export class WorkstationUsagePage extends BaseReport implements OnInit {
       queryParams.floorId = floorId;
     }
     queryParams.startDate = startDate;
-    const url = this.router.serializeUrl(this.router.createUrlTree(['/heat-map'], { queryParams }));
+    const url = this.bll.router.serializeUrl(this.bll.router.createUrlTree(['/heat-map'], { queryParams }));
     window.open(`${baseUrl}${url}`, '_blank');
   }
 

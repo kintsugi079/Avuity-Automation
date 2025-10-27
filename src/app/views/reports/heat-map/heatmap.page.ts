@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { LoadingController } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
-import 'ol/ol.css';
 import { fromEvent } from 'rxjs';
 import { HeatMapService } from '../../../services/heat-map/heatmap.service';
 import { BaseReport } from '../base.report';

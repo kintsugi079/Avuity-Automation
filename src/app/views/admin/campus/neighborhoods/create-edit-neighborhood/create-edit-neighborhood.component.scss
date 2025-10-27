@@ -9,25 +9,6 @@ mat-select {
   overflow-x: hidden;
   min-height: 100px;
   max-height: calc(100vh - 150px);
-
-  // Custom scrollbar styles for wider scrollbar
-  &::-webkit-scrollbar {
-    width: 16px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 8px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 8px;
-
-    &:hover {
-      background: #a8a8a8;
-    }
-  }
 }
 
 .table-container {
@@ -36,30 +17,9 @@ mat-select {
   height: 350px;
   overflow: auto;
 
-  // Custom scrollbar styles for wider scrollbar
-  &::-webkit-scrollbar {
-    width: 16px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 8px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 8px;
-
-    &:hover {
-      background: #a8a8a8;
-    }
-  }
-
   .mat-mdc-table {
     width: 100%;
-    border-top: 1px solid #e0e0e0;
-    border-left: 1px solid #e0e0e0;
-    border-collapse: separate;
+    // border: 1px solid #e0e0e0;
 
     th {
       font-weight: bold;

@@ -1,5 +1,5 @@
 <button matIconButton tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
-  <mat-icon style="opacity: 0.70;">close</mat-icon>
+  <mat-icon class="opacity-70">close</mat-icon>
 </button>
 
 <h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
@@ -14,12 +14,12 @@
 
     <div class="h-full min-w-0 flex-auto overflow-y-auto">
 
-      <h2 class="mt-2 mb-4 text-xl font-semibold text-gray-500">Tokens</h2>
+      <!-- <h2 class="mt-2 mb-4 text-xl font-semibold text-gray-500">Tokens</h2> -->
       <h2 *ngIf="tokens.length == 0 && !isLoading" class="mt-2 mb-4 text-xl font-semibold text-gray-300 text-center">
         No Access Tokens Available
       </h2>
 
-      <table class="w-full">
+      <table class="w-full mt-6 mb-4">
         <tbody>
           <tr *ngFor="let token of tokens; let i = index"
             [class]="{'bg-gray-100': i % 2 === 0, 'bg-gray-200': i % 2 !== 0}">
@@ -31,11 +31,12 @@
             <td class="p-2 flex justify-end">
 
               <ion-icon name="copy" (click)="copyToClipboard(token.accessToken)"
-                style="font-size: 20px; cursor: pointer;" matTooltip="Copy to Clipboard" matTooltipPosition="above">
+                style="font-size: 20px; color: grey; cursor: pointer;" matTooltip="Copy to Clipboard"
+                matTooltipPosition="above">
               </ion-icon>
 
               <ion-icon name="trash" (click)="deleteToken(token.AccessTokenId)"
-                style="font-size: 20px;margin-left: 20px;color: red; cursor: pointer;" matTooltip="Delete Token"
+                style="font-size: 20px; margin-left: 20px; color: red; cursor: pointer;" matTooltip="Delete Token"
                 matTooltipPosition="above">
               </ion-icon>
 

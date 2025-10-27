@@ -1,6 +1,8 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ModalController, PopoverController } from '@ionic/angular';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { IonicModule, ModalController, PopoverController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
@@ -8,10 +10,16 @@ import { DatePickerPage } from '../../modals/date-picker/date-picker.page';
 import { GeneralAdmissionBll } from './general-admission.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-general-admission',
   templateUrl: './general-admission.page.html',
   styleUrls: ['./general-admission.page.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    TranslateModule
+  ],
   providers: [GeneralAdmissionBll]
 })
 export class GeneralAdmissionPage extends BasePage implements OnInit {
@@ -27,10 +35,6 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
   @Input() areaId: string;
 
   @Input() timeZone: string;
-
-  @Input() set bookingRestrictions(value: any) {
-    this.bll.bookingRestrictions = value; // For logged in user
-  }
 
   @Input() set organizer(value: Organizer) {
     this.bll.organizer = value;
@@ -49,11 +53,11 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
   isMobileDevice: boolean;
 
   constructor(
-    private popoverController: PopoverController,
-    private modalController: ModalController,
-    private formBuilder: FormBuilder,
     private device: DeviceService,
-    public bll: GeneralAdmissionBll
+    public bll: GeneralAdmissionBll,
+    private formBuilder: FormBuilder,
+    private modalController: ModalController,
+    private popoverController: PopoverController
   ) {
     super(bll);
     this.isMobileDevice = this.device.isMobile();
@@ -78,7 +82,6 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
   private getBookingRestrictions(): void {
     const month = this.moment(this.selectedDate).month() + 1;
     this.bll.getBookingRestrictions(this.floorId, month, this.selectedDate).then((res: any) => {
-      this.bookingRestrictions = res.response;
       this.selectedDate = res.date;
       this.selectedDates = res.date ? [this.selectedDate] : [];
     });
@@ -116,7 +119,6 @@ export class GeneralAdmissionPage extends BasePage implements OnInit {
       componentProps: {
         floorId: this.floorId,
         selectedDates: this.selectedDates,
-        bookingRestrictions: this.bll.bookingRestrictions,
         selectedType: 'multi',
         timeZone: this.timeZone,
         organizer: this.organizer

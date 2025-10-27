@@ -16,7 +16,7 @@ import { AppSettings } from '../../services/app-settings/app-settings';
 import { DeviceService } from '../../services/device/device.service';
 import { SessionService } from '../../services/session/session.service';
 import { getAbsoluteUrl, isUndefined, mailto, toBoolean } from '../../utils/utils';
-import { AcessTokenComponent } from '../modals/acess-token/acess-token.component';
+import { AccessTokenComponent } from '../modals/access-token/access-token.component';
 import { I18nService } from './../../services/i18n/i18n.service';
 import { ProfileBll } from './profile.bll';
 import { FloorDetails, User } from './profile.model';
@@ -58,11 +58,6 @@ export class ProfilePage extends BasePage implements OnInit {
   autoAccept: boolean; // 0/1 number
 
   private autoAcceptSelected: boolean; // 0/1 number
-
-  imagePickerOptions = {
-    maximumImagesCount: 1,
-    quality: 50
-  };
 
   picture: string; // selected image as Base64Image
 
@@ -471,7 +466,7 @@ export class ProfilePage extends BasePage implements OnInit {
   }
 
   viewAccessTokens(): void {
-    this.dialog.open(AcessTokenComponent, {
+    this.dialog.open(AccessTokenComponent, {
       data: { UserId: this.userData.UserId },
       width: '50%',
       maxWidth: '500px',

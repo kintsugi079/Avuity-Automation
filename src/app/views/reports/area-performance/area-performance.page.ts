@@ -1,61 +1,116 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import * as XLSX from 'xlsx';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { BaseReport } from '../base.report';
 import { AreaPerformanceBll } from './area-performance.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-area-performance',
   templateUrl: './area-performance.page.html',
   styleUrls: ['./area-performance.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    // Material
+    MatPaginatorModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    // Material
+    MatDateRangeModule
+  ],
   providers: [ChartService, AreaPerformanceBll]
 })
 export class AreaPerformancePage extends BaseReport implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
+
   @ViewChild(MatSort) sort: MatSort;
+
   isMobileDevice: boolean;
-  isLoading$: Observable<boolean>;
-  isChartsLoading$: Observable<boolean>;
-  isDownloading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
-  panelOpenState = false;
+  isLoading: boolean;
+
+  isChartsLoading: boolean;
+
+  isDownloading = new BehaviorSubject<boolean>(false);
+
   start: string;
-  end: string;
-  selectOptions: any;
-  selectLabelOptions: any;
-  tooltip_Time = 0;
-  tooltip_Occupancy = 0
-  tooltip_People = 0
-  tooltip_Area = 0
-  interval = 'day'
-  responseTableData
-  sortedTableData
-  areaPerformanceForm: FormGroup;
 
-  type: 'string';
-  showtimeUsedChart: boolean = false
-  showavgPeopleChart: boolean = false
-  showaverageOccupancyChart: boolean = false
-  showTable: boolean = false
-  showDiv: boolean = false
-  tableData
-  timeUsedChart
-  averageOccupancyChart
-  avgPeopleChart
-  displayedColumns = ['interval', 'buildingName', 'floor', 'areaName', 'areaType', 'timeUsed', 'avgOccupancy', 'avgPeople', 'maxPeople', 'capacity', 'amenities'];
+  end: string;
+
+  selectOptions: any;
+
+  selectLabelOptions: any;
+
+  tooltip_Time = 0;
+
+  tooltip_Occupancy = 0;
+
+  tooltip_People = 0;
+
+  tooltip_Area = 0;
+
+  interval = 'day';
+
+  responseTableData: any;
+
+  sortedTableData: any;
+
+  form: FormGroup;
+
+  showtimeUsedChart: boolean = false;
+
+  showavgPeopleChart: boolean = false;
+
+  showaverageOccupancyChart: boolean = false;
+
+  showTable: boolean = false;
+
+  showDiv: boolean = false;
+
+  tableData: any;
+
+  timeUsedChart: any;
+
+  averageOccupancyChart: any;
+
+  avgPeopleChart: any;
+
+  displayedColumns: any[] = [
+    'interval',
+    'buildingName',
+    'floor',
+    'areaName',
+    'areaType',
+    'timeUsed',
+    'avgOccupancy',
+    'avgPeople',
+    'maxPeople',
+    'capacity',
+    'amenities'
+  ];
+
   dataSource: MatTableDataSource<any>;
 
-  pdfName = 'area-performance-report';
+  get isOperationRunning(): boolean {
+    return this.isLoading || this.isChartsLoading;
+  }
 
   constructor(
     private device: DeviceService,
@@ -66,39 +121,36 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
 
-    this.areaPerformanceForm = this.formBuilder.group({
-      locationId: [{ value: '' }],
-      buildingId: [{ value: '' }],
+    this.form = this.formBuilder.group({
+      locationId: [],
+      buildingId: []
     });
   }
 
   ngOnInit(): void {
     this.subscribeData();
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.isChartsLoading$.subscribe(x => this.isChartsLoading = x));
     this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
     this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.isLoading$ = this.bll.isLoading$;
-    this.isChartsLoading$ = this.bll.isChartsLoading$;
 
-    //await this.bll.getStorageData();
     this.bll.storage.getReportsWeekdays().then((weekdays => {
       if (weekdays) {
         this.bll.weekdays = weekdays
       }
     }))
-    this.bll.getSensorAssets(this.areaPerformanceForm).then(() => {
-      this.bll.storage.getReportsData().then((data) => {
-        if (data) {
-          if (data.location) {
-            let storage_location = this.bll.assets.locations.find(location => location.locationId === data.location?.locationId)
-            if (storage_location) {
-              this.areaPerformanceForm.controls['locationId'].setValue(storage_location.locationId);
-              this.bll.location = storage_location.locationId
-              if (data.building) {
-                let storage_building = this.bll.assets.buildings.find(building => building.buildingId === data.building?.buildingId)
-                if (storage_building) {
-                  this.areaPerformanceForm.controls['buildingId'].setValue(storage_building.buildingId)
-                  this.bll.building = storage_building.buildingId
-                }
+    this.bll.loadSensorAssets(this.form).then(() => {
+      this.bll.storage.getReportsData().then((data: any) => {
+        if (data?.location) {
+          const location = this.bll.assets.locations.find((x: any) => x.locationId === data.location.locationId);
+          if (location) {
+            this.form.controls['locationId'].setValue(location.locationId);
+            this.bll.onLocationChanged({ detail: { value: location.locationId } });
+            if (data.building) {
+              const building = this.bll.assets.buildings.find((x: any) => x.buildingId == data.building.buildingId);
+              if (building) {
+                this.form.controls['buildingId'].setValue(building.buildingId);
+                this.bll.onBuildingsChanged({ detail: { value: building.buildingId } });
               }
             }
           }
@@ -124,10 +176,10 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
       }
       if (res) {
         this.responseTableData = res
-        this.tableData = res.sort((a, b) => {
-          if (a.start === b.start) {
-            if (a.buildingName === b.buildingName) {
-              if (a.floor === b.floor) {
+        this.tableData = res.sort((a: any, b: any) => {
+          if (a.start == b.start) {
+            if (a.buildingName == b.buildingName) {
+              if (a.floor == b.floor) {
                 return a.areaName > b.areaName ? 1 : -1;
               } else {
                 return a.floor > b.floor ? 1 : -1;
@@ -139,24 +191,24 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
             return this.moment(a.start).toDate() > this.moment(b.start).toDate() ? 1 : -1;
           }
         })
-        this.sort.direction = 'asc'
-        this.setTableData()
+        this.sort.direction = 'asc';
+        this.setTableData();
       }
     }));
   }
 
-  setTableData() {
+  setTableData(): void {
     if (this.tableData) {
       this.dataSource = null;
       this.dataSource = new MatTableDataSource(this.tableData);
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
-      this.showTable = true
+      this.showTable = true;
     }
   }
 
   //#region Interval Break Downs
-  intervalBreakDowns(start) {
+  intervalBreakDowns(start: any): any {
     switch (this.interval) {
       case 'day': {
         return `${this.moment(start).format('MM-DD-YYYY')}`;
@@ -175,16 +227,14 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
       }
     }
   }
-  //#endregion
 
-  //#region Sorting Table Show by Area
-  sortData(e) {
-    if (e.direction === 'asc' || e.direction === 'desc') {
-      this.tableData = this.tableData.sort((a, b) => {
+  sortData(e: any): void {
+    if (e.direction == 'asc' || e.direction == 'desc') {
+      this.tableData = this.tableData.sort((a: any, b: any) => {
         if (e.active == 'interval') {
-          if (a.start === b.start) {
-            if (a.buildingName === b.buildingName) {
-              if (a.floor === b.floor) {
+          if (a.start == b.start) {
+            if (a.buildingName == b.buildingName) {
+              if (a.floor == b.floor) {
                 return a.areaName > b.areaName ? 1 : -1;
               } else {
                 return a.floor > b.floor ? 1 : -1;
@@ -193,7 +243,6 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
               return a.buildingName > b.buildingName ? 1 : -1;
             }
           } else {
-
             if (e.direction == 'asc') {
               return this.moment(a.start).toDate() > this.moment(b.start).toDate() ? 1 : -1;
             } else {
@@ -203,10 +252,9 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
         }
         else {
 
-          if (a.areaName === b.areaName) {
-
-            if (a.start === b.start) {
-              if (a.buildingName === b.buildingName) {
+          if (a.areaName == b.areaName) {
+            if (a.start == b.start) {
+              if (a.buildingName == b.buildingName) {
                 return a.floor > b.floor ? 1 : -1;
               } else {
                 return a.buildingName > b.buildingName ? 1 : -1;
@@ -214,7 +262,6 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
             } else {
               return this.moment(a.start).toDate() > this.moment(b.start).toDate() ? 1 : -1;
             }
-
           } else {
             if (e.direction == 'asc') {
               return a.areaName > b.areaName ? 1 : -1;
@@ -223,29 +270,26 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
             }
           }
         }
-
-      })
-      this.setTableData()
+      });
+      this.setTableData();
     }
   }
-  //#endregion
 
-  exportExcel() {
+  exportExcel(): void {
     this.isDownloading.next(true)
-    let dataToExport = this.tableData
-      .map(obj => ({
-        'Interval': this.intervalBreakDowns(obj.interval),
-        'Building Name': obj.buildingName,
-        'Floor': obj.floor,
-        'Area Name': obj.areaName,
-        'Area Type': obj.areaType,
-        'Time Used(%)': obj.timeUsed,
-        'Avg. Occupancy(%)': obj.avgOccupancy,
-        'Avg. People': obj.avgPeople,
-        'Max. People': obj.maxPeople,
-        'Capacity': obj.capacity,
-        'Amenities': obj.amenities,
-
+    const dataToExport = this.tableData
+      .map(x => ({
+        'Interval': this.intervalBreakDowns(x.interval),
+        'Building Name': x.buildingName,
+        'Floor': x.floor,
+        'Area Name': x.areaName,
+        'Area Type': x.areaType,
+        'Time Used(%)': x.timeUsed,
+        'Avg. Occupancy(%)': x.avgOccupancy,
+        'Avg. People': x.avgPeople,
+        'Max. People': x.maxPeople,
+        'Capacity': x.capacity,
+        'Amenities': x.amenities
       }));
     const workSheet = XLSX.utils.json_to_sheet(dataToExport, { header: [] });
     const workBook: XLSX.WorkBook = XLSX.utils.book_new();
@@ -290,13 +334,11 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
   }
 
   async downloadAsPdf() {
-    var pdf = new jsPDF('p', 'cm');
+    const pdf = new jsPDF('p', 'cm');
+    const pageWidth = pdf.internal.pageSize.width;
 
-    var pageWidth = pdf.internal.pageSize.width;
-    var pageHeight = pdf.internal.pageSize.height;
-
-    let dataUrl1 = await htmlToImage.toPng(document.getElementById('filter-chart1'), { quality: 1, height: document.getElementById('filter-chart1').offsetWidth, width: document.getElementById('filter-chart1').offsetWidth });
-    let dataUrl2 = await htmlToImage.toPng(document.getElementById('charts'), { quality: 1, height: document.getElementById('charts').offsetWidth, width: document.getElementById('charts').offsetWidth });
+    const dataUrl1 = await htmlToImage.toPng(document.getElementById('filter-chart1'), { quality: 1, height: document.getElementById('filter-chart1').offsetWidth, width: document.getElementById('filter-chart1').offsetWidth });
+    const dataUrl2 = await htmlToImage.toPng(document.getElementById('charts'), { quality: 1, height: document.getElementById('charts').offsetWidth, width: document.getElementById('charts').offsetWidth });
     pdf.text('Area Performance', (pageWidth / 2) - 1.5, 1, null, { fontSize: 16, bold: true });
     pdf.addImage(dataUrl1, 'PNG', 0, 2, pageWidth, pageWidth);
     pdf.addPage();
@@ -304,17 +346,16 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
     pdf.save('AreaPerformance.pdf')
   }
 
-  mouseleave(index) {
+  mouseleave(index: number): void {
     switch (index) {
       case 0: this.tooltip_Time = 0; break;
       case 1: this.tooltip_Occupancy = 0; break;
       case 2: this.tooltip_People = 0; break;
       case 3: this.tooltip_Area = 0; break;
     }
-
   }
 
-  mouseover(index) {
+  mouseover(index: number): void {
     switch (index) {
       case 0: this.tooltip_Time = 1; break;
       case 1: this.tooltip_Occupancy = 1; break;
@@ -323,11 +364,4 @@ export class AreaPerformancePage extends BaseReport implements OnInit {
     }
   }
 
-  // datepicker
-  choosedDate(event) {
-    if (event.startDate) {
-      this.bll.dateRange.from = event.startDate.format('YYYY-MM-DD')
-      this.bll.dateRange.to = event.endDate.format('YYYY-MM-DD')
-    }
-  }
 }

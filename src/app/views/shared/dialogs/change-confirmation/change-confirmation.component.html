@@ -6,7 +6,7 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-    <button *ngIf="data.keepEditingButtonText" matButton (click)="keepEditing()" cdkFocusRegionstart>
+    <button *ngIf="data.keepEditingButtonText" matButton="outlined" (click)="keepEditing()" cdkFocusRegionstart>
         {{data.keepEditingButtonText}}
     </button>
     <button *ngIf="data.discardButtonText" matButton="outlined" (click)="discard()" color="warn">

@@ -3,7 +3,6 @@ import { FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { MatTooltip } from '@angular/material/tooltip';
-import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { debounceTime, fromEvent, take } from 'rxjs';
 import { IPage } from '../../../../../commons/page';
@@ -184,10 +183,9 @@ export class MapPage extends RoutePage implements OnInit, IPage {
   }
 
   constructor(
-    private router: Router,
+    public bll: MapBll,
     private nav: NavController,
-    private tooltip: MatTooltip,
-    public bll: MapBll
+    private tooltip: MatTooltip
   ) {
     super();
   }
@@ -200,7 +198,7 @@ export class MapPage extends RoutePage implements OnInit, IPage {
     this.tooltip.tooltipClass = 'map-tooltip';
     this.bll.setTooltip(this.tooltip);
     this.addResizeListener();
-    const state = this.router.getCurrentNavigation()?.extras?.state as any;
+    const state: any = this.bll.state;
     if (state?.id) {
       this.map = state;
       this.updateTitle();

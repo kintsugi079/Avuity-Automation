@@ -84,7 +84,7 @@
       <div class="flex flex-row mt-4 space-x-2">
         <div class="field">
           <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-          <ion-select [disabled]="selectedAreaCount > 0 || !activeForm" (ionChange)="bll.onLocationChanged()"
+          <ion-select mode="md" [disabled]="selectedAreaCount > 0 || !activeForm" (ionChange)="bll.onLocationChanged()"
             placeholder="Select location" [(ngModel)]="bll.location" [interfaceOptions]="{size: 'cover'}"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
             [class.disabled]="selectedAreaCount > 0" interface="popover" label-placement="floating">
@@ -95,7 +95,7 @@
         </div>
         <div class="field">
           <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-          <ion-select [disabled]="(!bll.location || selectedAreaCount > 0) || !activeForm"
+          <ion-select mode="md" [disabled]="(!bll.location || selectedAreaCount > 0) || !activeForm"
             (ionChange)="bll.onBuildingChanged()" placeholder="Select Building" [(ngModel)]="bll.building"
             [interfaceOptions]="{size: 'cover'}"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
@@ -110,7 +110,7 @@
         </div>
         <div style="width: 20rem;">
           <p class="text-gray-800 font-medium text-sm py-1">Floor</p>
-          <ion-select [disabled]="!bll.building || !activeForm" [(ngModel)]="bll.floor" placeholder="Select Floor"
+          <ion-select mode="md" [disabled]="!bll.building || !activeForm" [(ngModel)]="bll.floor" placeholder="Select Floor"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" [class.disabled]="!bll.building"
             interface="popover" [interfaceOptions]="{size: 'cover'}" label-placement="floating">
             <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">

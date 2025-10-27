@@ -303,13 +303,13 @@ export class OrganizationBll extends BaseBll {
 
   private checkForSelectedLanguage(): void {
     this.storage.getLanguage().then(async (lang: Language) => {
-      if (!lang) {
+      if (lang) {
+        this.i18n.setFallbackLang(lang.TranslationFile);
+      } else {
         const modal = await this.modalController.create({
           component: SelectLanguagePage
         });
         return await modal.present();
-      } else {
-        this.i18n.setDefaultLang(lang.TranslationFile);
       }
     });
   }

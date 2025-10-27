@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>{{locationData?.locationName}}</h1>
+<h1 mat-dialog-title>{{data.location?.locationName}}</h1>
 
 <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
@@ -117,7 +117,7 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button [disabled]="isLoading" cdkFocusInitial matButton="outlined" color="basic" (click)="onCancel()">
+  <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
     Cancel
   </button>
 </mat-dialog-actions>

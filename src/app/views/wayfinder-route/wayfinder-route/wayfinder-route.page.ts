@@ -8,8 +8,6 @@ import { getOrganization } from '../../../utils/utils';
 import { WayFinderRouteBll } from './wayfinder-route.bll';
 import { area, building, floor, location } from './wayfinder-route.model';
 
-import 'ol/ol.css';
-
 @Component({
   standalone: false,
   selector: 'app-wayfinder-route',
@@ -57,7 +55,7 @@ export class WayfinderRoutePage extends BasePage {
     });
   }
 
-  ionViewDidEnter() {
+  ionViewDidEnter(): void {
     this.areas$ = this.bll.areas$;
     this.isAreaLoading$ = this.bll.isAreaLoading$;
     this.isLoading$ = this.bll.isLoading$;
@@ -66,7 +64,9 @@ export class WayfinderRoutePage extends BasePage {
     this.floor$ = this.bll.floor$;
     this.bll.clearData();
     this.entryId = +this.bll.route.snapshot.paramMap.get('entry');
-    if (!this.entryId) this.entryId = history.state.entryId;
+    if (!this.entryId) {
+      this.entryId = history.state.entryId;
+    }
     this._organization = this.bll.route.snapshot.paramMap.get('organization');
     if (this._organization) {
       this.bll.storage.setOrganization(this._organization).then(() => {

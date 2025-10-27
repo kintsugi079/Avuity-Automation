@@ -5,7 +5,7 @@ import { BaseMoment } from '../../../../../commons/base.moment';
 import { DataType, Property } from '../../../../../commons/property';
 import { copy } from '../../../../../utils/copy';
 import { evaluate } from '../../../../../utils/utils';
-import { AcessTokenComponent } from '../../../../../views/modals/acess-token/acess-token.component';
+import { AccessTokenComponent } from '../../../../../views/modals/access-token/access-token.component';
 import { UserDetailBll } from '../user-detail.bll';
 import { UserDialogComponent } from '../user-dialog/user-dialog.component';
 import { UsersBll } from '../users.bll';
@@ -248,7 +248,7 @@ export class ViewUserComponent extends BaseMoment implements OnInit {
   }
 
   viewAccessTokens(): void {
-    this.dialog.open(AcessTokenComponent, {
+    this.dialog.open(AccessTokenComponent, {
       data: { UserId: this.user.id },
       width: '50%',
       maxWidth: '500px',

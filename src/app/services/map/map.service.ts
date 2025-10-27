@@ -18,8 +18,6 @@ import { isUndefined } from '../../utils/utils';
 import { DeviceService } from '../device/device.service';
 import { StorageService } from '../storage/storage.service';
 
-import 'ol/ol.css';
-
 @Injectable({
   providedIn: 'root'
 })
@@ -354,6 +352,69 @@ export class MapService extends Base {
       }
     });
     return layer;
+  }
+
+  /**
+   * Creates content element compatible with Google Advanced Marker.
+   * Allows optional label styling to fit different report UIs.
+   */
+  public createAdvancedContent(
+    text: string,
+    iconUrl: string,
+    labelOptions?: { color?: string; fontWeight?: string; fontFamily?: string; fontSize?: string }
+  ): HTMLElement {
+    const container = document.createElement('div');
+    container.style.display = 'flex';
+    container.style.alignItems = 'center';
+    container.style.gap = '6px';
+
+    const toColor = (url: string): string => {
+      if (!url) return '#1890FF';
+      if (url.includes('red-dot')) return '#EA4335';
+      if (url.includes('green-dot')) return '#34A853';
+      if (url.includes('yellow-dot')) return '#FBBC04';
+      if (url.includes('blue-dot')) return '#4285F4';
+      if (url.includes('marker-black')) return '#000000';
+      return '#1890FF';
+    };
+    const bg = toColor(iconUrl);
+
+    try {
+      const PinCtor: any = (google as any)?.maps?.marker?.PinElement;
+      if (PinCtor) {
+        const pin = new PinCtor({ background: bg, borderColor: '#202124', glyphColor: '#ffffff' });
+        container.appendChild(pin.element || pin);
+      } else {
+        const pin = document.createElement('div');
+        pin.style.width = '24px';
+        pin.style.height = '24px';
+        pin.style.borderRadius = '50%';
+        pin.style.background = bg;
+        pin.style.border = '2px solid #fff';
+        pin.style.boxShadow = '0 1px 2px rgba(0,0,0,0.3)';
+        container.appendChild(pin);
+      }
+    } catch {
+      const pin = document.createElement('div');
+      pin.style.width = '24px';
+      pin.style.height = '24px';
+      pin.style.borderRadius = '50%';
+      pin.style.background = bg;
+      pin.style.border = '2px solid #fff';
+      pin.style.boxShadow = '0 1px 2px rgba(0,0,0,0.3)';
+      container.appendChild(pin);
+    }
+
+    const label = document.createElement('span');
+    label.textContent = text || '';
+    // Default styling (Booking/Sensor dashboards)
+    label.style.color = labelOptions?.color ?? 'blue';
+    label.style.fontWeight = labelOptions?.fontWeight ?? 'bold';
+    if (labelOptions?.fontFamily) label.style.fontFamily = labelOptions.fontFamily;
+    if (labelOptions?.fontSize) label.style.fontSize = labelOptions.fontSize;
+    container.appendChild(label);
+
+    return container;
   }
 
   drawFeature(map: Map, type: any): any {

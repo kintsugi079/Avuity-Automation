@@ -45,8 +45,8 @@ export abstract class BaseReport extends BasePage {
         const dates = event.target.value.split(' to '); // MHK NOTE: improvement needed
         if (dates && dates.length == 2) {
             this.datePickerError = false;
-            const startDate = this.dayjs(dates[0]);
-            const endDate = this.dayjs(dates[1]);
+            const startDate = this.moment(dates[0], 'MM-DD-YYYY');
+            const endDate = this.moment(dates[1], 'MM-DD-YYYY');
             if (!startDate.isValid() || !endDate.isValid()) {
                 this.datePickerError = true;
                 return;
@@ -55,7 +55,7 @@ export abstract class BaseReport extends BasePage {
                 this.datePickerError = true;
                 return;
             }
-            if (endDate.isAfter(this.dayjs())) {
+            if (endDate.isAfter(this.moment())) {
                 this.datePickerError = true;
                 return;
             }

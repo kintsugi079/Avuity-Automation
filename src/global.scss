@@ -38,9 +38,13 @@ body {
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
+  --mat-sys-primary: var(--primary);
 }
 
 :root {
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
+  --ion-color-primary: var(--primary);
   .popover-content {
     width: 75%;
   }
@@ -50,38 +54,57 @@ body {
   display: none !important;
 }
 
-/* width */
-::-webkit-scrollbar {
-  width: 3px;
+/* ion-content specific scrollbar styling */
+ion-popover::part(content),
+ion-content::part(scroll) {
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
 }
 
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: rgb(166, 166, 166);
+::-webkit-scrollbar,
+ion-popover::part(content)::-webkit-scrollbar,
+ion-content::part(scroll)::-webkit-scrollbar {
+  width: var(--scrollbar-width);
 }
 
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-  background: lightgrey;
+::-webkit-scrollbar-track,
+ion-popover::part(content)::-webkit-scrollbar-track,
+ion-content::part(scroll)::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-color);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb,
+ion-popover::part(content)::-webkit-scrollbar-thumb,
+ion-content::part(scroll)::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-color);
+  border-radius: 6px;
+  border: 1px solid var(--scrollbar-track-color);
+}
+
+::-webkit-scrollbar-thumb:hover,
+ion-popover::part(content)::-webkit-scrollbar-thumb:hover,
+ion-content::part(scroll)::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover-color);
 }
 
 .scrollbar::-webkit-scrollbar {
-  width: 16px;
+  width: var(--scrollbar-width);
 }
 
 .scrollbar::-webkit-scrollbar-track {
-  border-radius: 100vh;
-  background: #f7f4ed;
+  background: var(--scrollbar-track-color);
+  border-radius: 6px;
 }
 
 .scrollbar::-webkit-scrollbar-thumb {
-  background: #e0cbcb;
-  border-radius: 100vh;
-  border: 3px solid #f6f7ed;
+  background: var(--scrollbar-thumb-color);
+  border-radius: 6px;
+  border: 1px solid var(--scrollbar-track-color);
 }
 
 .scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #c0a0b9;
+  background: var(--scrollbar-thumb-hover-color);
 }
 
 button {
@@ -359,10 +382,10 @@ button.cal-limit-highlight {
     //font-size: 1.2em;
     //height: 35% !important;
   }
-  .mat-calendar-body-cell-content::after{
-     content: "\ALimit";
-     display: block;
-     font-size: 10px;
+  .mat-calendar-body-cell-content::after {
+    content: "\ALimit";
+    display: block;
+    font-size: 10px;
   }
 }
 
@@ -526,7 +549,17 @@ mat-icon.mat-warn {
   --mat-button-filled-container-color: var(--error);
 }
 
-.mat-mdc-chip.mat-standard-chip.mat-mdc-chip-selected.mat-primary {
+.mat-mdc-chip.mat-mdc-standard-chip {
+  border-radius: 15px;
+  border-color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.mat-mdc-chip.mat-mdc-chip-focus-overlay {
+  background-color: var(--primary) !important;
+}
+
+.mat-mdc-chip.mat-mdc-standard-chip.mat-mdc-chip-selected.mat-primary {
   background-color: var(--primary) !important;
   color: white !important;
 }
@@ -538,6 +571,9 @@ mat-icon.mat-warn {
 
 .mat-mdc-chip-remove {
   border-width: 0px !important;
+}
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before {
+  border-color: transparent !important;
 }
 
 .mat-mdc-row:last-child {
@@ -577,15 +613,8 @@ ion-toggle {
 }
 
 div.ol-zoom {
-  display: table;
-  background-color: transparent;
-  margin-left: 10px;
-}
-
-div.ol-full-screen {
-  display: table;
-  background-color: transparent;
-  margin-left: 10px;
+  display: inline-block;
+  background: transparent;
 }
 
 ion-checkbox {
@@ -598,6 +627,13 @@ ion-checkbox {
 
 .time-select-panel {
   margin-top: 24px !important;
+  mat-option {
+    padding-left: 5px !important;
+    padding-right: 2px !important;
+  }
+}
+.mat-mdc-option {
+  padding: 0 8px !important;
 }
 
 .label {
@@ -627,7 +663,7 @@ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
   border-color: var(--primary) !important;
   border-radius: 4px !important;
   padding: 4px;
-  overflow-y: auto !important;
+  // overflow-y: auto !important;
 }
 
 .mat-mdc-tooltip {
@@ -798,10 +834,12 @@ div.color-picker.open {
     display: flex;
     align-items: center;
     padding-left: 16px;
-    font-family: Roboto, "Helvetica Neue", sans-serif;
     font-size: 14px;
     font-weight: 500;
   }
+}
+
+.mdc-button__label {
 }
 
 .mat-mdc-card-subtitle {
@@ -955,7 +993,6 @@ ion-popover {
 .arrow-wrapper {
   transform: translateY(0%) !important;
   height: 16px !important;
-  margin-top: -23px;
   cursor: pointer;
 
   .mat-mdc-select-arrow {
@@ -969,6 +1006,12 @@ ion-popover {
 
   .mat-mdc-select-arrow svg {
     display: none !important;
+  }
+}
+
+mat-chip-grid {
+  .arrow-wrapper {
+    margin-top: 0px;
   }
 }
 
@@ -1057,8 +1100,6 @@ ion-button {
   min-height: 40px;
 }
 
-
-
 .mat-calendar-body {
   padding-top: 0px !important;
   padding-bottom: 0px !important;
@@ -1079,12 +1120,12 @@ ion-button {
 }
 
 .mat-calendar-table-header th {
- text-align: center !important;
- padding: 0px !important;
- padding-bottom: 8px !important;
+  text-align: center !important;
+  padding: 0px !important;
+  padding-bottom: 8px !important;
 }
 
-.mat-calendar-body-label{
+.mat-calendar-body-label {
   visibility: hidden;
 }
 
@@ -1094,7 +1135,11 @@ ion-button {
   width: 30px !important;
 }
 
-mat-year-view .mat-calendar-body-cell{
+mat-year-view .mat-calendar-body-cell {
   height: 30px !important;
   width: 60px !important;
+}
+
+.calendar-month-select-popover {
+  --width: 110px !important;
 }

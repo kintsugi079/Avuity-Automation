@@ -1,9 +1,10 @@
-mat-dialog-content .flex {
+mat-dialog-content {
   display: flex !important;
   overflow-x: hidden;
   min-height: 200px;
   max-height: 100vh;
 }
+
 mat-select {
   display: flex;
   height: 2rem /* 32px */;

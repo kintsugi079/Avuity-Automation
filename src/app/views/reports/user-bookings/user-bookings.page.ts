@@ -233,6 +233,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
               pastBooking: this.isPastBooking(item),
               checkInStatus: this.checkInStatus(item),
               isCheckedIn: item.status == 0 ? false : true,
+              isCancelled: item.status == 2 ? true : false,
               checkin: item.checkin,
               cancelled: item.cancelled,
               isGuest: item.isGuest === 1 || item.isGuest === true
@@ -251,6 +252,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
     this.floorFilter.reset('', opts);
     this.areaFilter.reset('', opts);
     this.filters = {};
+    this.showGuestBookingsOnly = false;
     this.loadUserBookings(true);
   }
 
@@ -305,7 +307,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
   editBooking(areaId: string, UID: string, Id: string, floorId: string, gaDate: string, startTs: string, endTs: string): void {
     const format: string = 'MM/DD/YY hh:mm A';
     const date: any = areaId ? startTs : gaDate;
-    this.nav.navigateRoot('map',
+    this.nav.navigateForward('map',
       {
         state: {
           floorId: floorId,

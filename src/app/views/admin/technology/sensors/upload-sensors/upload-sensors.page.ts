@@ -188,10 +188,10 @@ export class UploadSensorsPage extends BasePage implements OnInit {
         error: (error: any) => {
           switch (error.error.statusCode) {
             case 400:
-              this.bll.toast.showSnackbar({ message: error.error.message, panelClass: 'error' });
+              this.bll.toast.showSnackbar({ message: error.error.message });
               break;
             default:
-              this.bll.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.bll.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }

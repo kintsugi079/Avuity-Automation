@@ -42,7 +42,6 @@ export class SocialLoginAuthPage implements OnInit {
       .subscribe((res: any) => {
         this.toast.presentToast('Login Successful', 2000, 'success');
         this.storage.setUser(res.user).then(() => {
-          // this.menu.updateMenu(true);
           const redirectUrl = this.route.snapshot.queryParamMap.get('redirect');
           const route = this.isMobileDevice ? 'tabs/home' : (redirectUrl || 'home');
           this.nav.navigateRoot(route, { replaceUrl: true });

@@ -5,7 +5,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { Params, Router } from '@angular/router';
+import { Params } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
@@ -188,11 +188,10 @@ export class DownSensorPage extends BasePage implements OnInit {
   }
 
   constructor(
-    public bll: DownSensorsBll,
-    private downsensorBll: DownSensorBll,
-    private nav: NavController,
     private dialog: MatDialog,
-    private router: Router
+    private nav: NavController,
+    public bll: DownSensorsBll,
+    private downSensorBll: DownSensorBll
   ) {
     super(bll);
   }
@@ -224,7 +223,7 @@ export class DownSensorPage extends BasePage implements OnInit {
       this.loadDownSensors();
     }));
 
-    this.addSubscription(this.downsensorBll.areas$.subscribe(() => {
+    this.addSubscription(this.downSensorBll.areas$.subscribe(() => {
       this.loadDownSensors();
     }));
 
@@ -488,7 +487,7 @@ export class DownSensorPage extends BasePage implements OnInit {
       ids = Array.from(new Set(ids.concat(others)));
     }
     const queryParams: any = ids.length ? { selectedDownSensors: ids.join() } : undefined;
-    this.router.navigate([], {
+    this.bll.router.navigate([], {
       relativeTo: this.bll.route, // stay on same route
       queryParams: queryParams
     }).then(() => this.preventSelection = false);

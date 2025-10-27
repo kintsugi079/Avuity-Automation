@@ -138,10 +138,10 @@ export class AreaUploadPage extends BasePage {
         error: (error: any) => {
           switch (error.error.statusCode) {
             case 400:
-              this.toast.showSnackbar({ message: error.error.message, panelClass: 'error' });
+              this.toast.showSnackbar({ message: error.error.message });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }

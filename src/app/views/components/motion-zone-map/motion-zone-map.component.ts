@@ -11,7 +11,6 @@ import { DragRotateAndZoom as RotateAndZoom, Snap, defaults } from 'ol/interacti
 import ImageLayer from 'ol/layer/Image';
 import Vector from 'ol/layer/Vector';
 import Map from 'ol/Map';
-import 'ol/ol.css';
 import Projection from 'ol/proj/Projection';
 import { Vector as VectorSource } from 'ol/source';
 import Static from 'ol/source/ImageStatic';
@@ -58,12 +57,12 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   constructor(
+    private router: Router,
     private api: ApiService,
     private toast: ToastService,
-    private modalController: ModalController,
-    private router: Router
+    private modalController: ModalController
   ) {
-
+    // noop
   }
 
   ngOnInit(): void {
@@ -170,8 +169,6 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   async showEditDialog(feature) {
-
-
     feature.unset('interactions');
     const writer = new GeoJSON();
     const geoJsonFeature = JSON.parse(writer.writeFeature(feature));
@@ -745,4 +742,5 @@ function getAvailableZones(service, sensorId, motionZoneId) {
         }
       });
   });
+
 }

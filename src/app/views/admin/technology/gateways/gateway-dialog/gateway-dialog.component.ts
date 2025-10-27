@@ -8,7 +8,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
-import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { finalize, take } from 'rxjs';
 import { Base } from '../../../../../commons/base';
@@ -175,33 +174,32 @@ export class GatewayDialogComponent extends Base implements OnInit {
   }
 
   constructor(
-    private dialogRef: MatDialogRef<GatewayDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: DialogData,
-    private toast: ToastService,
+    public bll: GatewaysBll,
     private api: ApiService,
-    public gatewaysBll: GatewaysBll,
-    private router: Router
+    private toast: ToastService,
+    @Inject(MAT_DIALOG_DATA) public data: DialogData,
+    private dialogRef: MatDialogRef<GatewayDialogComponent>
   ) {
     super();
   }
 
   ngOnInit(): void {
 
-    this.addSubscription(this.gatewaysBll.isLoading$.subscribe(res => this.isLoading = res));
-    this.addSubscription(this.gatewaysBll.networks$.subscribe(res => {
+    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.networks$.subscribe(res => {
       if (res) {
         this.networks = res;
       }
     }));
 
-    this.addSubscription(this.gatewaysBll.gatewayTypes$.subscribe(res => {
+    this.addSubscription(this.bll.gatewayTypes$.subscribe(res => {
       if (res) {
         this.gatewayTypes = res;
       }
     }));
 
     this.isLoading = true;
-    this.gatewaysBll.loadAssets();
+    this.bll.loadAssets();
 
     this.NetworkId = this.VMNetworkId;
     this.GatewayId = this.VMGatewayId;
@@ -262,10 +260,10 @@ export class GatewayDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error.statusCode) {
             case 400:
-              this.toast.showSnackbar({ message: error.error?.message, panelClass: 'error' });
+              this.toast.showSnackbar({ message: error.error?.message });
               break;
             default:
-              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -291,7 +289,7 @@ export class GatewayDialogComponent extends Base implements OnInit {
           this.close();
 
           if (!this.isExternal) {
-            this.router.navigate(['/gateways/edit-gateway', this.GatewayId]);
+            this.bll.router.navigate(['/gateways/edit-gateway', this.GatewayId]);
           }
         },
         error: (error: any) => {

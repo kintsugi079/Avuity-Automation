@@ -1,26 +1,34 @@
+import { CommonModule } from '@angular/common';
 import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
-import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
-import { PopoverController } from '@ionic/angular';
-import { first } from 'rxjs';
+import { FormsModule } from '@angular/forms';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
+import { IonicModule, PopoverController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
 import { DatePickerBll } from './date-picker.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-date-picker',
   templateUrl: './date-picker.page.html',
   styleUrls: ['./date-picker.page.scss'],
-  providers: [DatePickerBll]
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    TranslateModule,
+    MatDatepickerModule
+  ],
+  providers: [provideNativeDateAdapter(), DatePickerBll]
 })
 export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 
   @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
 
-  @Input() set floorId(value: string) {
-    this.bll.floorId = value;
-  }
+  @Input() floorId: string;
 
   @Input() set timeZone(value: string) {
     this.bll.timeZone = value;
@@ -31,10 +39,6 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
   @Input() selectedDates: any[];
 
   @Input() selectedType: 'multi' | 'single';
-
-  @Input() set bookingRestrictions(value: any) {
-    this.bll.bookingRestrictions = value; // For logged in user
-  }
 
   @Input() set organizer(value: Organizer) {
     this.bll.organizer = value;
@@ -67,9 +71,9 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
   }
 
   constructor(
-    private popoverController: PopoverController,
+    public bll: DatePickerBll,
     private device: DeviceService,
-    public bll: DatePickerBll
+    private popoverController: PopoverController
   ) {
     super();
     this.isMobileDevice = this.device.isMobile();
@@ -78,16 +82,16 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
   ngOnInit(): void {
     this.initialValue = true;
     //console.log('selectedDate', this.selectedDate);
- 
+
 
     // Initialize selectedDates array for multi-select
     if (this.isMultiSelect) {
-      if(this.selectedDates){
+      if (this.selectedDates) {
 
-      }else{
+      } else {
         this.selectedDates = [];
       }
-    }else{
+    } else {
       this.selectedDate = this.selectedDate ? this.moment(this.selectedDate) : this.moment();
     }
 
@@ -113,7 +117,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }));
 
     if (this.calendar) {
-        this.calendar.updateTodaysDate();
+      this.calendar.updateTodaysDate();
     }
   }
 
@@ -131,8 +135,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-  onDateClick(date: any) {
-    //console.log('onDateClick', date, this.bll.timeZone);
+  onDateClick(date: any): void {
     if (this.isMultiSelect) {
       // Toggle date in selectedDates
       const dateStr = this.moment(date).format('YYYY-MM-DD');
@@ -146,8 +149,8 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
         this.selectedDates.push(dateStr);
       }
     } else {
-        this.selectedDate = date;
-        console.log('onDateClick', this.selectedDate);
+      this.selectedDate = date;
+      console.log('onDateClick', this.selectedDate);
     }
     if (this.calendar) {
       this.calendar.updateTodaysDate();
@@ -158,14 +161,13 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     const month = event?.newMonth?.months;
     if (month) {
       this.selectedMonth = month;
-      await this.bll.getDatesAvailability(this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
+      await this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
       this.calendar.currentView = 'month';
       this.calendar.updateTodaysDate();
     }
   }
 
-
-  onViewChanged(view: 'month' | 'year' | 'multi-year') {
+  onViewChanged(view: 'month' | 'year' | 'multi-year'): void {
     if (view !== 'month') {
       // force it back to year view
       this.calendar.currentView = 'year';
@@ -188,7 +190,7 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 
     if (this.isMultiSelect && this.selectedDates.some(selected => this.moment(selected).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString)) {
       return 'cal-selected';
-    }else if(this.selectedDate && this.moment(this.selectedDate).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString){
+    } else if (this.selectedDate && this.moment(this.selectedDate).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString) {
       return 'cal-selected';
     }
     return this.bll.dateClass(cellDate, view);

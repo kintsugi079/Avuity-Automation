@@ -1,7 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { ModalController, NavController } from '@ionic/angular';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { IonicModule, ModalController, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { DeviceService } from '../../../services/device/device.service';
@@ -12,10 +15,18 @@ import { BookingInfoBll } from './booking-info.bll';
 import { AreaDetails } from './booking-info.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-booking-info',
   templateUrl: './booking-info.page.html',
   styleUrls: ['./booking-info.page.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatDialogModule,
+    MatIconModule,
+    TranslateModule
+  ],
   providers: [BookingInfoBll]
 })
 export class BookingInfoPage extends BasePage implements OnInit {
@@ -249,7 +260,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: this.myBooking.FloorId,
@@ -282,7 +293,7 @@ export class BookingInfoPage extends BasePage implements OnInit {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,

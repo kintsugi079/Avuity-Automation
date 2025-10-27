@@ -306,10 +306,10 @@ export class SensorDialogComponent extends Base implements OnInit {
         error: (error: any) => {
           switch (error.error.statusCode) {
             case 400:
-              this.bll.toast.showSnackbar({ message: error.error?.message, panelClass: 'error' });
+              this.bll.toast.showSnackbar({ message: error.error?.message });
               break;
             default:
-              this.bll.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.', panelClass: 'error' });
+              this.bll.toast.showSnackbar({ message: 'There was an issue connecting to server. Please try again.' });
               break;
           }
         }
@@ -421,7 +421,7 @@ export class SensorDialogComponent extends Base implements OnInit {
           if (res.statusCode == 200) {
             this.bll.toast.showSnackbar({ message: res.message, panelClass: 'success' });
             this.close();
-            this.nav.navigateRoot(`sensors/view-sensor/${this.NewSensorId}`, { replaceUrl: true });
+            this.nav.navigateForward(`sensors/view-sensor/${this.NewSensorId}`, { replaceUrl: true });
           }
         },
         error: (error: any) => {

@@ -10,12 +10,12 @@
 <ion-content>
 
   <div class="content w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-    
+
     <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
 
-      <mat-stepper [linear]="true" #stepper>  
-        
-        <mat-step class="step-container items-center" color="primary">  
+      <mat-stepper [linear]="true" #stepper>
+
+        <mat-step class="step-container items-center" color="primary">
           <ng-template matStepLabel>Select Deployment Type</ng-template>
           <ng-template matStepperIcon="edit">
             <mat-icon>home</mat-icon>
@@ -23,27 +23,29 @@
 
           <div class="flex w-1/2 flex-row flex-grow items-center" style="margin-left: 25%;">
             <div style="width: 100%;">
-                <ion-item lines="none" class="custom-item-label">
-                    <label>Select your type of deployment:</label>
-                </ion-item>
-                <div class="item ios item-lines-none item-fill-none in-list hydrated">
-                    <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.deploymentType" color="primary" placeholder="Select Deployment Type"
-                      class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
-                      <ion-select-option *ngFor="let item of [{id: 1, name: 'VuAi Gateway'}]"  value="{{item.id}}">
-                        {{item.name}}
-                      </ion-select-option>
-                    </ion-select>   
-                </div> 
-                <ion-item lines="none">
-                  <div class="button-container">  
-                    <button matButton="filled" matStepperNext color="primary">Next</button>  
-                  </div> 
-                </ion-item> 
-              </div>    
+              <ion-item lines="none" class="custom-item-label">
+                <label>Select your type of deployment:</label>
+              </ion-item>
+              <div class="item ios item-lines-none item-fill-none in-list hydrated">
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.deploymentType" color="primary"
+                  placeholder="Select Deployment Type"
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
+                  <ion-select-option *ngFor="let item of [{id: 1, name: 'VuAi Gateway'}]" value="{{item.id}}">
+                    {{item.name}}
+                  </ion-select-option>
+                </ion-select>
+              </div>
+              <ion-item lines="none">
+                <div class="button-container">
+                  <button matButton="filled" matStepperNext color="primary">Next</button>
+                </div>
+              </ion-item>
+            </div>
           </div>
-        </mat-step> 
-        
-        <mat-step>  
+        </mat-step>
+
+        <mat-step>
           <ng-template matStepLabel>Search Gateway</ng-template>
           <ng-template matStepperIcon="edit">
             <mat-icon>search</mat-icon>
@@ -51,141 +53,154 @@
 
           <div class="flex w-1/2 flex-row flex-grow items-center" style="margin-left: 25%;">
             <div style="width: 100%;">
-                <ion-item lines="none" class="custom-item-label">
-                  <label>Client</label>
-                </ion-item>
-                <div class="item ios item-lines-none item-fill-none in-list hydrated">
-                  <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.client" (ionChange)="clientChanged()" color="primary" placeholder="Select Client"
-                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
-                    <ion-select-option *ngFor="let item of bll.assets.clients"  value="{{item.ClientId}}">
-                      {{item.ClientName}}
-                    </ion-select-option>
-                  </ion-select>  
+              <ion-item lines="none" class="custom-item-label">
+                <label>Client</label>
+              </ion-item>
+              <div class="item ios item-lines-none item-fill-none in-list hydrated">
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.client"
+                  (ionChange)="clientChanged()" color="primary" placeholder="Select Client"
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
+                  <ion-select-option *ngFor="let item of bll.assets.clients" value="{{item.ClientId}}">
+                    {{item.ClientName}}
+                  </ion-select-option>
+                </ion-select>
+              </div>
+              <ion-item lines="none" [disabled]="!bll.form.client" class="custom-item-label">
+                <label>Building</label>
+              </ion-item>
+              <div class="item ios item-lines-none item-fill-none in-list hydrated">
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.building"
+                  (ionChange)="buildingChanged()" color="primary" placeholder="Select Building"
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  [disabled]="!bll.form.client" label-placement="floating">
+                  <ion-select-option *ngFor="let item of bll.assets.buildings" value="{{item.id}}">
+                    {{item.name}}
+                  </ion-select-option>
+                </ion-select>
+              </div>
+
+              <ion-item lines="none" [disabled]="!bll.form.building" class="custom-item-label">
+                <label>Floor</label>
+              </ion-item>
+              <div class="item ios item-lines-none item-fill-none in-list hydrated">
+                <ion-select mode="md" [multiple]="true" class="border-2 rounded-md w-full h-8 border-gray-300 bg-white"
+                  placeholder="Select Floors" interface="popover" [interfaceOptions]="{size: 'cover'}"
+                  [(ngModel)]="bll.form.floors" [disabled]="!bll.form.building" label-placement="floating">
+                  <ion-select-option *ngFor="let item of bll.assets.floors" [value]="item.id">
+                    {{item.name}}
+                  </ion-select-option>
+                </ion-select>
+              </div>
+              <ion-item lines="none">
+                <div class="button-container">
+                  <button matButton="outlined" matStepperPrevious color="primary">Prev</button>
+                  <button matButton="filled" matStepperNext color="primary" [disabled]="bll.form.floors.length==0"
+                    (click)="showFirmwares()">Next</button>
                 </div>
-                <ion-item lines="none" [disabled]="!bll.form.client" class="custom-item-label">
-                  <label>Building</label>
-                </ion-item>
-                <div class="item ios item-lines-none item-fill-none in-list hydrated">
-                  <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.building" (ionChange)="buildingChanged()" color="primary" placeholder="Select Building"
-                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" [disabled]="!bll.form.client" label-placement="floating">
-                    <ion-select-option *ngFor="let item of bll.assets.buildings"  value="{{item.id}}">
-                      {{item.name}}
-                    </ion-select-option>
-                  </ion-select>
-                </div> 
-
-                <ion-item lines="none" [disabled]="!bll.form.building" class="custom-item-label">
-                  <label>Floor</label>
-                </ion-item >
-                <div class="item ios item-lines-none item-fill-none in-list hydrated">
-                    <ion-select [multiple]="true" class="border-2 rounded-md w-full h-8 border-gray-300 bg-white"
-                                placeholder="Select Floors"
-                                interface="popover"
-                                [interfaceOptions]="{size: 'cover'}"
-                                [(ngModel)]="bll.form.floors"
-                                [disabled]="!bll.form.building"
-                                label-placement="floating">
-                      <ion-select-option *ngFor="let item of bll.assets.floors" [value]="item.id">
-                        {{item.name}}
-                      </ion-select-option>
-                    </ion-select>       
-                </div> 
-                <ion-item lines="none">
-                  <div class="button-container">  
-                    <button matButton="outlined" matStepperPrevious color="primary">Prev</button>  
-                    <button matButton="filled" matStepperNext color="primary"  [disabled]="bll.form.floors.length==0" (click)="showFirmwares()">Next</button>  
-                  </div> 
-                </ion-item> 
-              </div>    
+              </ion-item>
+            </div>
           </div>
-        </mat-step>  
+        </mat-step>
 
 
-        <mat-step>  
+        <mat-step>
           <ng-template matStepLabel>Select Firmware & Deploy</ng-template>
           <div class="flex w-full flex-row flex-grow items-center" style="width:100%;">
             <ion-list style="width:100%;">
-                <ion-item lines="none" class="custom-item-label" style="width: 300px;margin-left: 0px;">
-                  <label>Select Firmware</label>
-                </ion-item>
-            
-                <ion-item lines="none"  style="width: 300px;">
+              <ion-item lines="none" class="custom-item-label" style="width: 300px;margin-left: 0px;">
+                <label>Select Firmware</label>
+              </ion-item>
 
-                  <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.firmware" color="primary" placeholder="Select Firmware"
-                    class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover" label-placement="floating">
-                    <ion-select-option *ngFor="let item of bll.assets.firmwares"  value="{{item.FirmwareId}}">
-                      {{item.FirmwareLocation}}
-                    </ion-select-option>
-                  </ion-select>
+              <ion-item lines="none" style="width: 300px;">
 
-                </ion-item> 
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="bll.form.firmware" color="primary"
+                  placeholder="Select Firmware"
+                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                  label-placement="floating">
+                  <ion-select-option *ngFor="let item of bll.assets.firmwares" value="{{item.FirmwareId}}">
+                    {{item.FirmwareLocation}}
+                  </ion-select-option>
+                </ion-select>
 
-                <ion-item lines="none"  class="custom-item-label" style="margin-left: 0px;margin-bottom: 0px;">
-                  <label>Total Gateway Count: {{bll.assets.gateways.length}}</label>
-                </ion-item>
+              </ion-item>
 
-                <ion-item lines="none">
-                  <table mat-table [dataSource]="bll.assets.gateways" *ngIf="bll.assets.gateways.length>0" class="gateway-table">
-                    
-                    <ng-container matColumnDef="GatewayId" sticky>
-                      <th mat-header-cell *matHeaderCellDef> Gateway Id</th>
-                      <td mat-cell *matCellDef="let item"> {{item.GatewayId}} </td>
-                    </ng-container>
+              <ion-item lines="none" class="custom-item-label" style="margin-left: 0px;margin-bottom: 0px;">
+                <label>Total Gateway Count: {{bll.assets.gateways.length}}</label>
+              </ion-item>
 
-                    <ng-container matColumnDef="Floor" sticky>
-                      <th mat-header-cell *matHeaderCellDef> Floor</th>
-                      <td mat-cell *matCellDef="let item"> {{item.floorName}} </td>
-                    </ng-container>
+              <ion-item lines="none">
+                <table mat-table [dataSource]="bll.assets.gateways" *ngIf="bll.assets.gateways.length>0"
+                  class="gateway-table">
+
+                  <ng-container matColumnDef="GatewayId" sticky>
+                    <th mat-header-cell *matHeaderCellDef> Gateway Id</th>
+                    <td mat-cell *matCellDef="let item"> {{item.GatewayId}} </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="Floor" sticky>
+                    <th mat-header-cell *matHeaderCellDef> Floor</th>
+                    <td mat-cell *matCellDef="let item"> {{item.floorName}} </td>
+                  </ng-container>
 
 
-                    <ng-container matColumnDef="uptime" sticky>
-                      <th mat-header-cell *matHeaderCellDef> Up Time</th>
-                      <td mat-cell *matCellDef="let item"> {{getTimeInWord(item.uptime)}} </td>
-                    </ng-container>
+                  <ng-container matColumnDef="uptime" sticky>
+                    <th mat-header-cell *matHeaderCellDef> Up Time</th>
+                    <td mat-cell *matCellDef="let item"> {{getTimeInWord(item.uptime)}} </td>
+                  </ng-container>
 
-                    <ng-container matColumnDef="updatedTs" sticky>
-                      <th mat-header-cell *matHeaderCellDef> Last Check-In</th>
-                      <td mat-cell *matCellDef="let item"> {{formatDate(item.updatedTs)}} </td>
-                    </ng-container>
+                  <ng-container matColumnDef="updatedTs" sticky>
+                    <th mat-header-cell *matHeaderCellDef> Last Check-In</th>
+                    <td mat-cell *matCellDef="let item"> {{formatDate(item.updatedTs)}} </td>
+                  </ng-container>
 
-                    <ng-container matColumnDef="firmware" sticky>
-                      <th mat-header-cell *matHeaderCellDef> Firmware</th>
-                      <td mat-cell *matCellDef="let item;let i = index;" > 
-                        <table><tr>
+                  <ng-container matColumnDef="firmware" sticky>
+                    <th mat-header-cell *matHeaderCellDef> Firmware</th>
+                    <td mat-cell *matCellDef="let item;let i = index;">
+                      <table>
+                        <tr>
                           <td>
-                          {{item.firmware}} 
+                            {{item.firmware}}
                           </td>
-                          <td *ngIf="isDeployed && isInProgress(i)"><mat-spinner [diameter]="20" style="margin-left: 10px;"></mat-spinner></td>
+                          <td *ngIf="isDeployed && isInProgress(i)"><mat-spinner [diameter]="20"
+                              style="margin-left: 10px;"></mat-spinner></td>
                           <td *ngIf="isDeployed && !isInProgress(i)">
-                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="icon-success" style="width: 30px;fill:#67c23a;margin-left: 5px;">
-                              <path d="M24,4 C35.045695,4 44,12.954305 44,24 C44,35.045695 35.045695,44 24,44 C12.954305,44 4,35.045695 4,24 C4,12.954305 12.954305,4 24,4 Z M34.5548098,16.4485711 C33.9612228,15.8504763 32.9988282,15.8504763 32.4052412,16.4485711 L32.4052412,16.4485711 L21.413757,27.5805811 L21.413757,27.5805811 L21.4034642,27.590855 C21.0097542,27.9781674 20.3766105,27.9729811 19.9892981,27.5792711 L19.9892981,27.5792711 L15.5947588,23.1121428 C15.0011718,22.514048 14.0387772,22.514048 13.4451902,23.1121428 C12.8516033,23.7102376 12.8516033,24.6799409 13.4451902,25.2780357 L13.4451902,25.2780357 L19.6260786,31.5514289 C20.2196656,32.1495237 21.1820602,32.1495237 21.7756472,31.5514289 L21.7756472,31.5514289 L34.5548098,18.614464 C35.1483967,18.0163692 35.1483967,17.0466659 34.5548098,16.4485711 Z"></path>
+                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="icon-success"
+                              style="width: 30px;fill:#67c23a;margin-left: 5px;">
+                              <path
+                                d="M24,4 C35.045695,4 44,12.954305 44,24 C44,35.045695 35.045695,44 24,44 C12.954305,44 4,35.045695 4,24 C4,12.954305 12.954305,4 24,4 Z M34.5548098,16.4485711 C33.9612228,15.8504763 32.9988282,15.8504763 32.4052412,16.4485711 L32.4052412,16.4485711 L21.413757,27.5805811 L21.413757,27.5805811 L21.4034642,27.590855 C21.0097542,27.9781674 20.3766105,27.9729811 19.9892981,27.5792711 L19.9892981,27.5792711 L15.5947588,23.1121428 C15.0011718,22.514048 14.0387772,22.514048 13.4451902,23.1121428 C12.8516033,23.7102376 12.8516033,24.6799409 13.4451902,25.2780357 L13.4451902,25.2780357 L19.6260786,31.5514289 C20.2196656,32.1495237 21.1820602,32.1495237 21.7756472,31.5514289 L21.7756472,31.5514289 L34.5548098,18.614464 C35.1483967,18.0163692 35.1483967,17.0466659 34.5548098,16.4485711 Z">
+                              </path>
                             </svg>
                           </td>
-                        </tr></table>
-                      </td>
-                    </ng-container>
+                        </tr>
+                      </table>
+                    </td>
+                  </ng-container>
 
-                    <tr mat-header-row *matHeaderRowDef="['GatewayId', 'Floor', 'uptime', 'updatedTs', 'firmware']; sticky: true;"></tr>
-                    <tr mat-row *matRowDef="let row; columns: ['GatewayId', 'Floor', 'uptime', 'updatedTs', 'firmware'];"></tr>
+                  <tr mat-header-row
+                    *matHeaderRowDef="['GatewayId', 'Floor', 'uptime', 'updatedTs', 'firmware']; sticky: true;"></tr>
+                  <tr mat-row *matRowDef="let row; columns: ['GatewayId', 'Floor', 'uptime', 'updatedTs', 'firmware'];">
+                  </tr>
 
-                  </table>  
-                </ion-item>  
-            
-                <ion-item lines="none">
-                  <div class="button-container" *ngIf="!isTimerRunning">  
-                    <button matButton="outlined" matStepperPrevious color="primary">Prev</button>  
-                    <button matButton="filled" color="primary"  [disabled]="!bll.form.firmware" (click)="deploy()">Deploy</button>  
-                  </div> 
-                </ion-item> 
+                </table>
+              </ion-item>
+
+              <ion-item lines="none">
+                <div class="button-container" *ngIf="!isTimerRunning">
+                  <button matButton="outlined" matStepperPrevious color="primary">Prev</button>
+                  <button matButton="filled" color="primary" [disabled]="!bll.form.firmware"
+                    (click)="deploy()">Deploy</button>
+                </div>
+              </ion-item>
 
             </ion-list>
-          </div>      
-        </mat-step>  
+          </div>
+        </mat-step>
 
-      </mat-stepper>  
-       
+      </mat-stepper>
+
 
     </div>
 
-   </div> 
+  </div>
 </ion-content>

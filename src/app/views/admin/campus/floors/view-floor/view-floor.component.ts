@@ -1,13 +1,17 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { Component, Inject, OnInit } from '@angular/core';
+import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
-import { ModalController, NavController, PopoverController } from '@ionic/angular';
+import { NavController } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { DeleteConfirmationComponent } from '../../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
-import { MultiDatePickerPage } from '../../../../../views/modals/multi-date-picker/multi-date-picker.page';
 import { Floor } from '../../model';
 import { ViewFloorBll } from './view-floor.bll';
+
+interface DialogData {
+  floor: Floor;
+}
 
 @Component({
   standalone: false,
@@ -27,9 +31,19 @@ export class ViewFloorComponent extends BasePage implements OnInit {
     'star'
   ];
 
-  selectedDate: Date[] = [];
+  selectedDates: Date[] = [];
 
-  dateList: string;
+  private readonly maxSelections: number = 50;
+
+  private readonly minDate: Date = new Date();
+
+  private maxDate: Date;
+
+  private disabledDates: Date[] = [];
+
+  dateList: string; // display dates
+
+  floor: Floor;
 
   private _canViewMap: boolean;
 
@@ -43,10 +57,8 @@ export class ViewFloorComponent extends BasePage implements OnInit {
     return !this.isLoading && this._canCreateMap;
   }
 
-  @Input() floor: Floor;
-
   get floorData(): Floor {
-    return this.floor;
+    return this.data.floor;
   }
 
   get allowed(): boolean {
@@ -57,15 +69,15 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   constructor(
     public bll: ViewFloorBll,
     private dialog: MatDialog,
-    private modalController: ModalController,
     private nav: NavController,
-    private popoverController: PopoverController
+    @Inject(MAT_DIALOG_DATA) public data: DialogData,
+    private dialogRef: MatDialogRef<ViewFloorComponent>
   ) {
     super();
   }
 
   ngOnInit(): void {
-    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.addSubscription(this.bll.floor$.subscribe(res => {
       if (res) {
         this.floor = res[0];
@@ -78,7 +90,7 @@ export class ViewFloorComponent extends BasePage implements OnInit {
 
     if (this.floorData) {
       this.bll.loadDates(this.floorData.FloorId);
-    } else {
+    } else if (this.floor) {
       this.bll.loadDates(this.floor.FloorId);
     }
 
@@ -94,18 +106,18 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   }
 
   addDate(floorId: string): void {
-    if (this.selectedDate && this.selectedDate.length > 0) {
+    if (this.selectedDates?.length > 0) {
       // Convert Date objects to formatted strings
-      const formattedDates = this.selectedDate.map(date => this.formatDate(date));
+      const formattedDates = this.selectedDates.map(date => this.formatDate(date));
       this.bll.addDate(floorId, formattedDates.join(','));
       this.clearDateList();
     }
   }
 
   updateDateList(): void {
-    if (this.selectedDate && this.selectedDate.length > 0) {
-      let list: string[] = [];
-      this.selectedDate.forEach(date => {
+    if (this.selectedDates?.length > 0) {
+      const list: string[] = [];
+      this.selectedDates.forEach(date => {
         list.push(this.formatDate(date));
       });
       this.dateList = list.join(', ');
@@ -121,50 +133,90 @@ export class ViewFloorComponent extends BasePage implements OnInit {
     return `${year}-${month}-${day}`;
   }
 
-  async openMultiDatePicker(): Promise<void> {
-    const popover = await this.popoverController.create({
-      component: MultiDatePickerPage,
-      componentProps: {
-        selectedDates: this.selectedDate,
-        maxSelections: 50, // Allow up to 50 dates
-        minDate: new Date(), // Can't select past dates
-        disabledDates: [] // No specific disabled dates
-      },
-      cssClass: 'multi-date-picker-popover',
-      backdropDismiss: false,
-      showBackdrop: true
-    });
+  dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+    if (view === 'month') {
+      const dateStr = this.moment(cellDate).format('YYYY-MM-DD');
+      const isSelected = this.selectedDates.some(date =>
+        this.moment(date).format('YYYY-MM-DD') === dateStr
+      );
 
-    await popover.present();
-
-    const { data } = await popover.onDidDismiss();
-    if (data) {
-      this.selectedDate = data;
-      this.updateDateList();
+      if (isSelected) {
+        return 'selected-date';
+      }
     }
+    return '';
   }
 
+  filterDates = (date: Date | null): boolean => {
+    if (!date) return false;
 
+    // Check if date is in disabled dates
+    const dateStr = this.moment(date).format('YYYY-MM-DD');
+    const isDisabled = this.disabledDates.some(disabledDate =>
+      this.moment(disabledDate).format('YYYY-MM-DD') === dateStr
+    );
+
+    if (isDisabled) return false;
+
+    // Check min date
+    if (this.minDate) {
+      this.minDate.setHours(0, 0, 0, 0);
+    }
+    if (this.minDate && date < this.minDate) return false;
+
+    // Check max date
+    if (this.maxDate && date > this.maxDate) return false;
+
+    return true;
+  }
+
+  onDateClick(date: Date, calendar: MatCalendar<Date>): void {
+    if (!date) {
+      return;
+    }
+
+    const dateStr = this.moment(date).format('YYYY-MM-DD');
+    const existingIndex = this.selectedDates.findIndex(d =>
+      this.moment(d).format('YYYY-MM-DD') === dateStr
+    );
+
+    if (existingIndex > -1) {
+      // Remove date if already selected
+      this.selectedDates.splice(existingIndex, 1);
+    } else {
+      // Add date if not at max limit
+      if (this.selectedDates.length < this.maxSelections) {
+        this.selectedDates.push(date);
+      }
+    }
+
+    if (calendar) {
+      calendar.updateTodaysDate();
+    }
+
+    this.updateDateList();
+  }
 
   clearDateList(): void {
-    this.selectedDate = [];
+    this.selectedDates = [];
     this.dateList = null;
   }
 
   getSelectedDatesDisplay(): string {
-    if (!this.selectedDate || this.selectedDate.length === 0) {
-      return 'Select Date(s)...';
+    const length = this.selectedDates?.length;
+    if (!length) {
+      return 'Select Dates...';
     }
 
-    if (this.selectedDate.length === 1) {
-      return this.moment(this.selectedDate[0]).format('MMM DD, YYYY');
+    if (length == 1) {
+      return this.moment(this.selectedDates[0]).format('MMM DD, YYYY');
     }
 
-    if (this.selectedDate.length <= 3) {
-      return this.selectedDate.map(date => this.moment(date).format('MMM DD')).join(', ');
+    if (length <= 3) {
+      return this.selectedDates.map(date => this.moment(date).format('MMM DD')).join(', ');
     }
 
-    return `${this.selectedDate.length} date(s) selected`;
+    return `${length} date(s) selected`;
   }
 
   deleteDate(date: any): void {
@@ -204,7 +256,7 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   }
 
   viewMap(floor: Floor): void {
-    this.modalController.dismiss({ data: true });
+    this.cancel();
     this.nav.navigateForward(`maps/${floor.MapId}`, {
       state: {
         id: floor.MapId,
@@ -214,12 +266,12 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   }
 
   addMap(): void {
-    this.modalController.dismiss({ data: true });
+    this.cancel();
     this.nav.navigateForward('maps');
   }
 
   cancel(): void {
-    this.modalController.dismiss();
+    this.dialogRef.close();
   }
 
 }

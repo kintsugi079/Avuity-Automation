@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { FloorMapComponent } from './floor-map.component';
 
 describe('FloorMapComponent', () => {
@@ -9,7 +8,7 @@ describe('FloorMapComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ FloorMapComponent ],
+      declarations: [FloorMapComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
