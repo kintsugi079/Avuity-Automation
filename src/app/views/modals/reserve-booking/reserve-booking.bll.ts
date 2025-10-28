@@ -70,7 +70,7 @@ export class ReserveBookingBll extends BaseBll {
     'Date-picker.months.dec'
   ];
 
-  private allBookings: any[];
+  private myBookings: any[]; // My Bookings for around 30 days
 
   private bookingRestrictions: any;
 
@@ -106,7 +106,9 @@ export class ReserveBookingBll extends BaseBll {
     });
   }
 
-  async getMyBookings(start: any, end: any): Promise<boolean> {
+  async getMyBookings(): Promise<boolean> {
+    const start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).startOf('week').format('YYYY-MM-DDTHH:mm:ss')
+    const end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
     return new Promise((resolve, _reject) => {
       let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
       if (this.organizerId) {
@@ -126,15 +128,7 @@ export class ReserveBookingBll extends BaseBll {
             if (this.isDestroyed) {
               return;
             }
-            this.allBookings = res.data;
-            // this.allBookings.forEach((x, i) => { // Test code
-            //   if (i == 0) {
-            //     x.startDateTime = "2025-10-26 13:30:00"
-            //   }
-            //   else if (i == 1) {
-            //     x.startDateTime = "2025-10-27 13:30:00"
-            //   }
-            // });
+            this.myBookings = res?.data || [];
             resolve(true);
           }), 'myBookingsSub');
     });
@@ -163,14 +157,14 @@ export class ReserveBookingBll extends BaseBll {
               if (this.isDestroyed) {
                 return;
               }
-              if (!this.allBookings) {
+              if (!this.myBookings) {
                 return;
               }
               if (!this.calDates) {
                 return;
               }
               res.calendar.forEach((cal: any) => {
-                this.allBookings.push({
+                this.myBookings.push({
                   startDateTime: cal.start.dateTime.replace('T', ' '),
                   endDateTime: cal.end.dateTime.replace('T', ' '),
                   timeZone: cal.start.timezone,
@@ -180,7 +174,7 @@ export class ReserveBookingBll extends BaseBll {
                 });
               });
               this.calDates.push(date);
-              this.bookingsSubject.next(this.allBookings);
+              this.bookingsSubject.next(this.myBookings);
               resolve(true);
             },
             error: (err) => {
@@ -320,7 +314,7 @@ export class ReserveBookingBll extends BaseBll {
 
       const floorBookedDates = [];
       res.userBookedDates.forEach((date: any) => {
-        if (this.allBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
+        if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
           && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
           floorBookedDates.push(date);
         }
@@ -412,20 +406,16 @@ export class ReserveBookingBll extends BaseBll {
     //#region Disable Dates based on Weekly Limit Check
     if (this.weeklyLimit < 7) {
 
-      //All weeks of month check
+      // All weeks of month check
       const start = this.moment().month(month - 1).startOf('month');
       const end = this.moment().month(month - 1).endOf('month');
       const _weeks = Array.from(this.Moment.range(start, end).by('week'));
       if (_weeks.length < 5) {
         _weeks.push(_weeks[_weeks.length - 1].clone().add(7, 'days'));
       }
-
-      // brs.userBookedDates.push("2025-10-26"); // test code
-      // brs.userBookedDates.push("2025-10-27"); // test code
-
       const floorBookedDates: any[] = [];
       brs.userBookedDates.forEach((date: any) => {
-        if (this.allBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
+        if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
           && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
           floorBookedDates.push(date);
         }
@@ -437,15 +427,14 @@ export class ReserveBookingBll extends BaseBll {
         const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDates, isPreSelected);
-        console.log('totalSumw', totalSumw);
         if (totalSumw >= this.weeklyLimit) {
-          const range = [];
+          const range: any = [];
           weekRange.forEach((wr) => {
             const wrd = wr.format('YYYY-MM-DD');
             if (!floorBookedDates.includes(wrd) && !selectedDates.includes(wrd)) {
               range.push(wr);
             }
-          })
+          });
           this.addToDaysConfig(_daysConfig, range, true, 'cal-limit-highlight', 'Limit');
         }
       })
@@ -454,7 +443,7 @@ export class ReserveBookingBll extends BaseBll {
 
     //APD-3803
     if (!this.editArea) { //APD-3855
-      this.allBookings.forEach(booking => {
+      this.myBookings.forEach(booking => {
         if (!booking.organizer || booking.organizer == this.organizer?.email) {
           const areaTypeName = (this.areaTypeName || '').toLowerCase();
           const bookingAreaTypeName = (booking.areaTypeName || '').toLowerCase();
@@ -577,22 +566,22 @@ export class ReserveBookingBll extends BaseBll {
     let bookingCount: number = 0;
     let selectedCount: number = 0;
 
-    console.log(userBookedDates, selectedDates);
-
     weekRange.forEach(wr => {
+      const wrd = this.moment(wr).format('YYYY-MM-DD');
       if (selectedDates?.length > 0) {
-        if (selectedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
+        if (selectedDates.includes(wrd)) {
           selectedCount++;
         }
       }
 
-      if (userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
+      if (userBookedDates.includes(wrd)) {
         bookingCount++;
       }
 
       if (selectedDates?.length > 0) {
+        const wd = this.moment(wr).startOf('day');
         userBookedDates.forEach(bd => {
-          if (this.moment(bd).startOf('day').isSame(this.moment(wr).startOf('day'))) {
+          if (this.moment(bd).startOf('day').isSame(wd)) {
             if (selectedDates.includes(this.moment(bd).format('YYYY-MM-DD'))) {
               selectedCount--;
             }
@@ -603,13 +592,12 @@ export class ReserveBookingBll extends BaseBll {
 
     if (bookingCount >= this.weeklyLimit) {
       if (isPreSelected) {
-        const index = selectedDates.findIndex((sd) => weekRange.find((wr) => wr.format('YYYY-MM-DD') == sd && !userBookedDates.includes(sd)));
+        const index = selectedDates.findIndex((sd: string) => weekRange.find((wr: any) => wr.format('YYYY-MM-DD') == sd && !userBookedDates.includes(sd)));
         if (index !== -1) {
           selectedDates.splice(index, 1);
         }
       }
     }
-    console.log(bookingCount, selectedCount);
     return bookingCount + selectedCount;
   }
 

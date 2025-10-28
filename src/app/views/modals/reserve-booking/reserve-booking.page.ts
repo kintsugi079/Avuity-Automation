@@ -200,11 +200,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   private areaSlots: any;
 
-  // For mybookings data
-  start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
-
-  end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
-
   areaDetails: any;
 
   editAreaDetails: any;
@@ -299,7 +294,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
           this.areaSlots = slots;
         }), 'areaSlotsSub');
 
-        this.bll.getMyBookings(this.start, this.end).then(() => {
+        this.bll.getMyBookings().then(() => {
           const start: string[] = [];
           const end: string[] = [];
           if (this.editAreaId) {
