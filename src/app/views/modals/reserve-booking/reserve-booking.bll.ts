@@ -47,7 +47,7 @@ export class ReserveBookingBll extends BaseBll {
 
   endTime: string = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('HH:mm');
 
-  disableWeeks = [0, 1, 2, 3, 4, 5, 6];
+  disableWeeks: number[] = [0, 1, 2, 3, 4, 5, 6];
 
   Moment = extendMoment(this._moment as any);
 
@@ -55,7 +55,7 @@ export class ReserveBookingBll extends BaseBll {
 
   preSelectedDate: any;
 
-  private monthPickerFormat = [
+  private monthPickerFormat: string[] = [
     'Date-picker.months.jan',
     'Date-picker.months.feb',
     'Date-picker.months.mar',
@@ -107,7 +107,7 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   async getMyBookings(): Promise<boolean> {
-    const start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).startOf('week').format('YYYY-MM-DDTHH:mm:ss')
+    const start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).startOf('week').format('YYYY-MM-DDTHH:mm:ss');
     const end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
     return new Promise((resolve, _reject) => {
       let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
@@ -195,7 +195,7 @@ export class ReserveBookingBll extends BaseBll {
 
   async getDatesAvailability(month: number, floorId: string, dates: string[], areaId: string, isPreSelected?: boolean, areaTimeZone?: string) {
 
-    await this.translateMonths()
+    await this.translateMonths();
 
     this.calendarLoadingSubject.next(true);
 
@@ -290,18 +290,17 @@ export class ReserveBookingBll extends BaseBll {
     if (!res.weekdaysAllowed.includes(this.moment(selectedDate).format('ddd'))) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-      return this.checkIfValidDate(newDate)
+      return this.checkIfValidDate(newDate);
     }
 
-    if (res.datesBlocked?.length > 0
-      && res.datesBlocked.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
+    const sd = this.moment(selectedDate).format('YYYY-MM-DD');
+    if (res.datesBlocked?.length > 0 && res.datesBlocked.includes(sd)) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
-    if (res.floorCapacity && res.floorDates?.length > 0
-      && res.floorDates.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
+    if (res.floorCapacity && res.floorDates?.length > 0 && res.floorDates.includes(sd)) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
@@ -344,7 +343,7 @@ export class ReserveBookingBll extends BaseBll {
 
   }
 
-  generateAndManageDatesConfig(month: number, selectedDates: any[], isPreSelected?: boolean, areaTimeZone?: string) {
+  generateAndManageDatesConfig(month: number, selectedDates: any[], isPreSelected?: boolean, areaTimeZone?: string): void {
 
     const brs = this.bookingRestrictions;
 
@@ -389,7 +388,7 @@ export class ReserveBookingBll extends BaseBll {
 
     //#region Dates blocked
     if (brs.datesBlocked?.length > 0) {
-      selectedDates = selectedDates.filter((d: any) => !brs.datesBlocked.includes(d))
+      selectedDates = selectedDates.filter((d: any) => !brs.datesBlocked.includes(d));
       this.addToDaysConfig(_daysConfig, brs.datesBlocked, true);
     }
     //#endregion Dates Blocked
