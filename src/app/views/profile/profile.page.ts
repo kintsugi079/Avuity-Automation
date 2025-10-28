@@ -132,7 +132,7 @@ export class ProfilePage extends BasePage implements OnInit {
   }
 
   ionViewDidEnter(): void {
-    this.bll.storage.getLanguage().then((lang: any) => {
+    this.bll.storage.getLanguage().then((lang: Language) => {
       if (lang) {
         this.userForm.controls['language'].setValue(lang.LanguageName);
       }

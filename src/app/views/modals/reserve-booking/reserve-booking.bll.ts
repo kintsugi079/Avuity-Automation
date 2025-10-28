@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
 import { BehaviorSubject, catchError, finalize, lastValueFrom, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
+import { Language } from '../../../commons/i18n.model';
 import { Organizer } from '../../../commons/organizer';
 import { SystemService } from '../../../services/system/system.service';
 import { RecentBooking, recentBookings$ } from './reserve-booking.shared';
@@ -98,7 +99,7 @@ export class ReserveBookingBll extends BaseBll {
   ) {
     super(injector);
     this.wkstnTypes = system.workstations;
-    this.storage.getLanguage().then((lang) => {
+    this.storage.getLanguage().then((lang: Language) => {
       if (lang) {
         this._moment.locale(lang.TranslationFile);
       }
@@ -126,6 +127,14 @@ export class ReserveBookingBll extends BaseBll {
               return;
             }
             this.allBookings = res.data;
+            // this.allBookings.forEach((x, i) => { // Test code
+            //   if (i == 0) {
+            //     x.startDateTime = "2025-10-26 13:30:00"
+            //   }
+            //   else if (i == 1) {
+            //     x.startDateTime = "2025-10-27 13:30:00"
+            //   }
+            // });
             resolve(true);
           }), 'myBookingsSub');
     });
@@ -160,14 +169,14 @@ export class ReserveBookingBll extends BaseBll {
               if (!this.calDates) {
                 return;
               }
-              res.calendar.forEach(cal => {
+              res.calendar.forEach((cal: any) => {
                 this.allBookings.push({
                   startDateTime: cal.start.dateTime.replace('T', ' '),
                   endDateTime: cal.end.dateTime.replace('T', ' '),
                   timeZone: cal.start.timezone,
                   UID: cal.id,
-                  areId: areaId,
-                  areaTypeId: areaTypeId
+                  areaId,
+                  areaTypeId
                 });
               });
               this.calDates.push(date);
@@ -411,6 +420,9 @@ export class ReserveBookingBll extends BaseBll {
         _weeks.push(_weeks[_weeks.length - 1].clone().add(7, 'days'));
       }
 
+      // brs.userBookedDates.push("2025-10-26"); // test code
+      // brs.userBookedDates.push("2025-10-27"); // test code
+
       const floorBookedDates: any[] = [];
       brs.userBookedDates.forEach((date: any) => {
         if (this.allBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
@@ -425,6 +437,7 @@ export class ReserveBookingBll extends BaseBll {
         const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDates, isPreSelected);
+        console.log('totalSumw', totalSumw);
         if (totalSumw >= this.weeklyLimit) {
           const range = [];
           weekRange.forEach((wr) => {
@@ -560,9 +573,11 @@ export class ReserveBookingBll extends BaseBll {
     return daysConfig;
   }
 
-  private generateCountForWeeklyLimit(weekRange: any[], userBookedDates: any[], selectedDates: any[], isPreSelected?: boolean): number {
+  private generateCountForWeeklyLimit(weekRange: any[], userBookedDates: string[], selectedDates: string[], isPreSelected?: boolean): number {
     let bookingCount: number = 0;
     let selectedCount: number = 0;
+
+    console.log(userBookedDates, selectedDates);
 
     weekRange.forEach(wr => {
       if (selectedDates?.length > 0) {
@@ -594,6 +609,7 @@ export class ReserveBookingBll extends BaseBll {
         }
       }
     }
+    console.log(bookingCount, selectedCount);
     return bookingCount + selectedCount;
   }
 

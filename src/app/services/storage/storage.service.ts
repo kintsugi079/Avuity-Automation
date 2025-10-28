@@ -63,8 +63,9 @@ export class StorageService {
 
   async getLanguage() {
     return await this.storage.get('language').then((res) => {
-      if (res)
+      if (res) {
         return res;
+      }
       return false;
     });
   }

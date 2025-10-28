@@ -5,6 +5,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
 import { catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
+import { Language } from '../../../commons/i18n.model';
 import { Organizer } from '../../../commons/organizer';
 
 @Injectable()
@@ -59,7 +60,7 @@ export class DatePickerBll extends BaseBll {
     private translate: TranslateService
   ) {
     super(injector);
-    this.storage.getLanguage().then((lang: any) => {
+    this.storage.getLanguage().then((lang: Language) => {
       if (lang) {
         this._moment.locale(lang.TranslationFile);
       }
