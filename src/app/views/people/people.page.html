@@ -53,7 +53,7 @@
         </ion-searchbar>
       </div>
       <mat-tab-group mat-stretch-tabs class="w-full text-sm mat-elevation-z4" [selectedIndex]="selectedIndex"
-        (selectedTabChange)="bll.onTabChanged($event)">
+        (selectedTabChange)="onTabChanged($event)">
         <mat-tab label="{{'Community.people.views.all'|translate}}"></mat-tab>
         <mat-tab label="{{'Community.people.views.followers'|translate}}"></mat-tab>
         <mat-tab label="{{'Community.people.views.following'|translate}}"></mat-tab>
@@ -78,7 +78,7 @@
       <div *ngFor="let person of bll.peopleListUpdated; let i = index;"
         class="justify-between px-2 w-full h-20 inline-flex items-center border-b align-middle rounded-sm border-gray-300 my-0.5">
 
-        <mat-drawer class="sm:block hidden" #drawer position="end" (openedChange)="onDrawerOpenedChange($event)">
+        <mat-drawer class="sm:block hidden" #drawer position="end">
           <div class="h-8"> </div>
           <div [hidden]="!isLoadingDetail"
             class="flex flex-col w-full h-[80em] px-5 mt-4 border-t bg-slate-100 border-gray-200">
