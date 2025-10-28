@@ -404,11 +404,11 @@ export class DatePickerBll extends BaseBll {
     if (view !== 'month') {
       return '';
     }
-    const dateString = this.moment(cellDate).format('YYYY-MM-DD');
+    const dateString = this.moment(cellDate).tz(this.timeZone).format('YYYY-MM-DD');
 
     // Find the day configuration for this date
     const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
-      this.moment(config.date).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') === dateString
     );
 
     if (dayConfig) {
@@ -420,8 +420,9 @@ export class DatePickerBll extends BaseBll {
   filterDates = (date: Date | null): boolean => {
     if (!date) return false;
 
+    //date = this.moment(date).tz(this.timeZone).toDate();
     // Check if date is today or later (basic filter)
-    const today = new Date();
+    const today = this.moment(this.moment(new Date()).tz(this.timeZone).format('YYYY-MM-DD'), 'YYYY-MM-DD').toDate();
     today.setHours(0, 0, 0, 0);
     if (date < today) {
       return false;
@@ -431,9 +432,9 @@ export class DatePickerBll extends BaseBll {
     }
 
     // Check daysConfig for specific date restrictions
-    const dateString = this.moment(date).format('YYYY-MM-DD');
+    const dateString = this.moment(date).tz(this.timeZone).format('YYYY-MM-DD');
     const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
-      this.moment(config.date).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') === dateString
     );
     // If date has a configuration and is marked as disabled, filter it out
     if (dayConfig) {

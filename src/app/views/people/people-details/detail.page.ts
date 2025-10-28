@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { MatCalendar } from '@angular/material/datepicker';
 import { ModalController, NavController } from '@ionic/angular';
 import { Observable } from 'rxjs';
 import { BaseMoment } from '../../../commons/base.moment';
@@ -16,6 +17,8 @@ export class DetailPage extends BaseMoment implements OnInit {
 
   @Input() UserId: any;
   @Input() bll: DetailBll;
+
+  @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
 
   isMobileDevice: boolean;
   selectedVal = 'profile';
@@ -64,9 +67,18 @@ export class DetailPage extends BaseMoment implements OnInit {
     }
   }
 
-  onDateClick(date: Date) {
-    const clickedDate = this.moment(date).format('YYYY-MM-DD');
-    this.bll.onDateChange(clickedDate);
+  onDateClick(date: Date): void {
+    const d = this.moment(date).format('YYYY-MM-DD');
+    this.bll.onDateChange(d);
+    if (this.calendar) {
+      this.calendar.updateTodaysDate();
+    }
+  }
+
+  onViewChanged(view: 'month' | 'year' | 'multi-year'): void {
+    if (view !== 'month') {
+      this.calendar.currentView = 'year';
+    }
   }
 
   navigateToMap(booking, groupId?) {

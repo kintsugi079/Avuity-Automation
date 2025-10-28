@@ -369,10 +369,17 @@ button.cal-full-highlight {
 
 button.cal-limit-highlight {
   .mat-calendar-body-cell-content {
+    display: contents;
     color: rgba(0, 0, 0, 0.25) !important;
     font-weight: 600 !important;
-    font-size: 1.2em;
-    height: 35% !important;
+    //font-size: 1.2em;
+    //height: 35% !important;
+  }
+
+  .mat-calendar-body-cell-content::after {
+    content: "\ALimit";
+    display: block;
+    font-size: 10px;
   }
 }
 
@@ -1094,8 +1101,44 @@ ion-button {
   min-height: 40px;
 }
 
+.mat-calendar-body {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+  tr[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+.mat-calendar-controls {
+  margin: 5px !important;
+}
+
+.mat-calendar-body td {
+  text-align: center;
+  height: 35px !important;
+  padding-top: 0px !important;
+  padding-bottom: 8px !important;
+}
+
+.mat-calendar-table-header th {
+  text-align: center !important;
+  padding: 0px !important;
+  padding-bottom: 8px !important;
+}
+
 .mat-calendar-body-label {
   visibility: hidden;
+}
+
+.mat-calendar-body-cell {
+  position: relative !important;
+  height: 30px !important;
+  width: 30px !important;
+}
+
+mat-year-view .mat-calendar-body-cell {
+  height: 30px !important;
+  width: 60px !important;
 }
 
 .calendar-month-select-popover {

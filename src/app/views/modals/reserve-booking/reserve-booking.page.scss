@@ -45,26 +45,6 @@ ion-content {
   opacity: 0.5;
 }
 
-::ng-deep .mat-calendar-controls {
-  margin: 5px !important;
-}
-
-::ng-deep .mat-calendar-body {
-  padding-top: 0px !important;
-  padding-bottom: 0px !important;
-}
-
-::ng-deep .mat-calendar-body td {
-  height: 35px !important;
-  padding-top: 0px !important;
-  padding-bottom: 0px !important;
-}
-
-::ng-deep .mat-calendar-body-cell {
-  height: 30px !important;
-  width: 30px !important;
-}
-
 ::ng-deep .mat-mdc-select-panel-above {
   width: 100px !important;
   .mdc-list-item__primary-text {

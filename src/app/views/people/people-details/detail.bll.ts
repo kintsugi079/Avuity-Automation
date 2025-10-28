@@ -15,7 +15,6 @@ export class DetailBll extends BaseBll {
   bookings = [];
   bookingsList = [];
   bookingsNotFound = false;
-  selectedDate: Date;
   _daysConfig = [];
   dayName: string[] = [];
   monthName: string[] = [];
@@ -57,13 +56,12 @@ export class DetailBll extends BaseBll {
     super(injector);
     this.date = this.moment().format('YYYY-MM-DD');
     this.endDate = this.moment(this.date, 'YYYY-MM-DD').add(30, 'd').toDate();
-    this.selectedDate = new Date();
   }
 
-  public async getPeopleDetail(userId) {
+  public async getPeopleDetail(userId: string) {
     await this.translateMonths()
     this.isLoading.next(true);
-    let url: string = `user/user-profile?UserId=${userId}`;
+    const url: string = `user/user-profile?UserId=${userId}`;
     this.userId = userId;
     this.api.get(url).pipe(take(1)).subscribe((res: any) => {
       this.peopleDetail = null;
@@ -178,8 +176,7 @@ export class DetailBll extends BaseBll {
   }
 
   // Mat-calendar event handlers
-  onDateClick(date: Date) {
-    this.selectedDate = date;
+  onDateClick(date: Date): void {
     this.date = this.moment(date).format('YYYY-MM-DD');
     this.bookingsNotFound = false;
     if (this.bookingsList.length > 0) {
@@ -187,7 +184,9 @@ export class DetailBll extends BaseBll {
       if (this.bookings.length < 1) {
         this.bookingsNotFound = true;
       }
-    } else this.bookingsNotFound = true;
+    } else {
+      this.bookingsNotFound = true;
+    }
   }
 
   // Date class function for mat-calendar
@@ -198,6 +197,9 @@ export class DetailBll extends BaseBll {
     }
     const dateString = this.moment(cellDate).format('YYYY-MM-DD');
 
+    if (this.date === dateString) {
+      return 'cal-selected';
+    }
     // Find the day configuration for this date
     const dayConfig = this._daysConfig?.find(config =>
       this.moment(config.date).format('YYYY-MM-DD') === dateString
