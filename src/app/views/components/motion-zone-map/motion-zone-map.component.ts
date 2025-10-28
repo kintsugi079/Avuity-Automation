@@ -67,6 +67,7 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
 
   ngOnInit(): void {
     this.mapId = 'sensor-mapping-' + this.sensorId.replace(/:/g, '-') + this.areaId;
+    this.areas = [...this.areas];
   }
 
   ngOnDestroy(): void {

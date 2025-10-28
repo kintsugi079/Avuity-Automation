@@ -926,20 +926,20 @@ export const enableEditMode = (map, { enabled: editOptionsEnabled = false, onSav
   }
   const scaleFeature = async function (reset = true) {
       reset && deleteInteractions.call(this);
-      window['ol'] = ol;
+      window['ol'] = {...ol};
       window['ol']['color'] = {};
-      window['ol']['sphere'] = sphere;
-      window['ol']['control'] = control;
-      window['ol']['style'] = style;
-      window['ol']['layer'] = layer;
-      window['ol']['layer']['Base'] = LayerBase;
-      window['ol']['layer']['Base']['prototype']  = prototype;
-      window['ol']['format'] = format;
-      window['ol']['geom'] = geom;
-      window['ol']['extent'] = await import('ol/extent');
-      window['ol']['coordinate'] = coordinate;
-      window['ol']['source'] = source;
-      window['ol']['interaction'] = interaction;
+      window['ol']['sphere'] = {...sphere};
+      window['ol']['control'] = {...control};
+      window['ol']['style'] = {...style};
+      window['ol']['layer'] = {...layer};
+      window['ol']['layer']['Base'] = {...LayerBase};
+      window['ol']['layer']['Base']['prototype']  = {...prototype};
+      window['ol']['format'] = {...format};
+      window['ol']['geom'] = {...geom};
+      window['ol']['extent'] = {...(await import('ol/extent'))};
+      window['ol']['coordinate'] = {...coordinate};
+      window['ol']['source'] = {...source};
+      window['ol']['interaction'] = {...interaction};
       Polygon['fromExtent'] = fromExtent;
       Observable['unByKey'] = unByKey;
       import('ol-ext').then(olext => {
