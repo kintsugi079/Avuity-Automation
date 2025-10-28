@@ -136,8 +136,8 @@ export class ReserveBookingBll extends BaseBll {
 
   async getCalendar(date: any, areaId: string, areaTypeId: string): Promise<boolean> {
     return new Promise((resolve, reject) => {
-      const start = date + ' T00:00:00';
-      const end = date + ' T23:59:59';
+      const start = date + 'T00:00:00';
+      const end = date + 'T23:59:59';
       let url: string = `booking/get-calendar?start=${start}&end=${end}&timeZone=${this.zoneName}&areaId=${areaId}`;
       if (this.organizerId) {
         url += `&organizer=${this.organizerId}`;

@@ -543,6 +543,7 @@ export class MapPage extends BasePage {
       if (data) {
         this.noFloorSelected = false;
         this.bll.clearRecentBookings();
+        this.bll.clearAmenitiesFilter();
         this.clearNeighborhoodFilter();
         this.date = data.date
         this.floorId = data.floorId;

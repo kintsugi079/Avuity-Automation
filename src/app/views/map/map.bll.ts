@@ -283,6 +283,13 @@ export class MapBll extends BaseBll {
     recentBookings$.next([]);
   }
 
+  clearAmenitiesFilter(): void {
+    const amenities = this.amenitiesSubject?.getValue();
+    if (amenities?.length) {
+      amenities.length = 0;
+    }
+  }
+
   getMapData(floorId: string, date: any, startTime: any, endTime: any,
     container: string, fromCommunity?: boolean, userId?: any, UID?: any,
     editAreaId?: any, Id?: any, groupId?: any, filterList?: any[]): void {
