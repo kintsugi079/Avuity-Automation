@@ -21,7 +21,7 @@ export class DatePickerBll extends BaseBll {
 
   private Moment = extendMoment(this._moment as any);
 
-  private myBookings: any;
+  private myBookings: any[];
 
   private dayName: string[] = [];
 
@@ -69,9 +69,8 @@ export class DatePickerBll extends BaseBll {
 
   async getDatesAvailability(floorId: string, month: number, date: any, type: string, isPreSelected?: boolean): Promise<void> {
     this.loadingSubject.next(true);
-    const start = this.moment().set('month', month - 1).startOf('month').format('YYYY-MM-DD');
-    const end = this.moment().set('month', month - 1).endOf('month').format('YYYY-MM-DD');
-    await this.getMyBookings(start, end);
+
+    await this.getMyBookings(month);
 
     const formData = new FormData();
     formData.append('FloorId', floorId);
@@ -154,7 +153,9 @@ export class DatePickerBll extends BaseBll {
     }
   }
 
-  private async getMyBookings(start: string, end: string): Promise<boolean> {
+  private async getMyBookings(month: number): Promise<boolean> {
+    const start = this.moment().set('month', month - 1).startOf('month').format('YYYY-MM-DD');
+    const end = this.moment().set('month', month - 1).endOf('month').format('YYYY-MM-DD');
     return new Promise((resolve, _reject) => {
       let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
       if (this.organizerId) {
@@ -171,7 +172,7 @@ export class DatePickerBll extends BaseBll {
             })
           )
           .subscribe((res: any) => {
-            this.myBookings = res.data;
+            this.myBookings = res?.data || [];
             resolve(true);
           }), 'myBookingsSub');
     });
@@ -250,7 +251,7 @@ export class DatePickerBll extends BaseBll {
       const end = this.moment().month(month - 1).endOf('month');
       const _weeks = Array.from(this.Moment.range(start, end).by('week'));
 
-      const floorBookedDates = [];
+      const floorBookedDates: string[] = [];
       res.userBookedDates.forEach((date: any) => {
         if (this.myBookings.find((x: any) => (!x.organizer || x.organizer == this.organizer?.email)
           && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
@@ -258,15 +259,14 @@ export class DatePickerBll extends BaseBll {
         }
       });
 
-      const otherBookedDates = [];
+      const otherBookedDates: string[] = [];
       res.userBookedDates.forEach((date: any) => {
         if (this.myBookings.find((x: any) => this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
           otherBookedDates.push(date);
         }
       });
 
-      //All weeks of month check
-
+      // All weeks of month check
       _weeks.forEach(w => {
         const startWeek = this.moment(w).startOf('week');
         const endWeek = this.moment(w).endOf('week');
@@ -274,15 +274,16 @@ export class DatePickerBll extends BaseBll {
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDate, type, isPreSelected);
         if (totalSumw >= this.weeklyLimit) {
-          const range = [];
+          const range: any[] = [];
           weekRange.forEach((wr: any) => {
+            const wrd = wr.format('YYYY-MM-DD');
             if (type == 'multi') {
-              if (!res.userBookedDates.includes(wr.format('YYYY-MM-DD')) && !selectedDate.includes(wr.format('YYYY-MM-DD'))) {
-                range.push(wr)
+              if (!res.userBookedDates.includes(wrd) && !selectedDate.includes(wrd)) {
+                range.push(wr);
               }
             } else {
-              if (!floorBookedDates.includes(wr.format('YYYY-MM-DD')) && selectedDate != wr.format('YYYY-MM-DD')) {
-                range.push(wr)
+              if (!floorBookedDates.includes(wrd) && selectedDate != wrd) {
+                range.push(wr);
               }
             }
           });
@@ -338,7 +339,7 @@ export class DatePickerBll extends BaseBll {
           date: this.moment(d, 'YYYY-MM-DD'),
           subTitle: subTitle ? subTitle : '',
           disable: this.disableWeekdays.includes(this.moment(d).day()) ? true : disable,
-          cssClass: cssClass
+          cssClass
         });
       }
     });
@@ -348,12 +349,12 @@ export class DatePickerBll extends BaseBll {
     let bookingCount: number = 0;
     let selectedCount: number = 0;
     weekRange.forEach((wr: any) => {
+      const wrd = this.moment(wr).format('YYYY-MM-DD');
       if (date && type != 'multi') {
-
-        if (date == this.moment(wr).format('YYYY-MM-DD')) {
+        if (date == wrd) {
           selectedCount++;
         }
-        if (userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
+        if (userBookedDates.includes(wrd)) {
           bookingCount++;
         }
         userBookedDates.forEach((bd: any) => {
@@ -366,12 +367,12 @@ export class DatePickerBll extends BaseBll {
 
       } else {
         if (date?.length > 0) {
-          if (date.includes(this.moment(wr).format('YYYY-MM-DD'))) {
+          if (date.includes(wrd)) {
             selectedCount++;
           }
         }
         if (userBookedDates) {
-          if (userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
+          if (userBookedDates.includes(wrd)) {
             bookingCount++;
           }
           userBookedDates.forEach((bd: any) => {
@@ -389,7 +390,7 @@ export class DatePickerBll extends BaseBll {
 
     if (bookingCount >= this.weeklyLimit && type == 'multi') {
       if (isPreSelected) {
-        const index = date.findIndex((sd: any) => weekRange.find((wr: any) => wr.format('YYYY-MM-DD') === sd))
+        const index = date.findIndex((sd: any) => weekRange.find((wr: any) => wr.format('YYYY-MM-DD') == sd))
         if (index !== -1) {
           date.splice(index, 1);
           this.selectedDateSubject.next(date);
@@ -421,7 +422,6 @@ export class DatePickerBll extends BaseBll {
   filterDates = (date: Date | null): boolean => {
     if (!date) return false;
 
-    //date = this.moment(date).tz(this.timeZone).toDate();
     // Check if date is today or later (basic filter)
     const today = this.moment(this.moment(new Date()).tz(this.timeZone).format('YYYY-MM-DD'), 'YYYY-MM-DD').toDate();
     today.setHours(0, 0, 0, 0);
