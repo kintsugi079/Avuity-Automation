@@ -72,8 +72,18 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     if (this.dbll?.onDateChange) {
       this.dbll.onDateChange(moment(date).format('YYYY-MM-DD'));
     }
+    if (this.calendar) {
+      this.calendar.updateTodaysDate();
+    }
   }
 
+   onViewChanged(view: 'month' | 'year' | 'multi-year') {
+    if (view !== 'month') {
+      // force it back to year view
+      this.calendar.currentView = 'year';
+    }
+  }
+  
   watchDetailChange() {
     this.bll.isDrawerOpen = false;
     this.detailChangeService.followStatusChangedSubject.subscribe((change) => {
