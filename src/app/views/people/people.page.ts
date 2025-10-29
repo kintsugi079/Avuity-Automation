@@ -10,6 +10,7 @@ import { DetailChangeService } from './people-details/detail-change.service';
 import { DetailBll } from './people-details/detail.bll';
 import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
+import { transformWithProjections } from 'ol/proj';
 
 @Component({
   standalone: false,
@@ -40,6 +41,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   selectedIndex;
   segmentIterate = false;
   selectedDate: Date = new Date();
+  currentDrawer;
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
@@ -118,10 +120,22 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     }
   }
 
+  onTabChanged(e) {
+    if (this.currentDrawer && this.bll.isDrawerOpen) {
+      this.currentDrawer.close(); 
+      this.bll.isDrawerOpen = false;
+    };
+    this.bll.onTabChanged(e);
+  }
+
   toggleMatDrawer(drawer, userId) {
+    this.currentDrawer = drawer;
     this.selectedVal = 'profile';
     this.dbll.getPeopleDetail(userId);
-    if (!this.bll.isDrawerOpen) { drawer.toggle(); };
+    if (this.bll.isDrawerOpen) { 
+      drawer.close(); 
+    }
+    drawer.open(); 
     this.bll.isDrawerOpen = true;
     this.segmentIterate = false;
   }

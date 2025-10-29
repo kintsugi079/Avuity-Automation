@@ -53,7 +53,7 @@
         </ion-searchbar>
       </div>
       <mat-tab-group mat-stretch-tabs class="w-full text-sm mat-elevation-z4" [selectedIndex]="selectedIndex"
-        (selectedTabChange)="bll.onTabChanged($event)">
+        (selectedTabChange)="onTabChanged($event)">
         <mat-tab label="{{'Community.people.views.all'|translate}}"></mat-tab>
         <mat-tab label="{{'Community.people.views.followers'|translate}}"></mat-tab>
         <mat-tab label="{{'Community.people.views.following'|translate}}"></mat-tab>
