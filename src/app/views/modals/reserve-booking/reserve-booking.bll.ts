@@ -285,42 +285,33 @@ export class ReserveBookingBll extends BaseBll {
 
   checkIfValidDate(selectedDate: any): any {
 
-    const moment = this.moment(selectedDate);
     const res = this.bookingRestrictions;
     let resolve: boolean = true;
 
-    if (!res.weekdaysAllowed.includes(moment.format('ddd'))) {
+    if (!res.weekdaysAllowed.includes(this.moment(selectedDate).format('ddd'))) {
       resolve = false;
-      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
-    const sd = moment.format('YYYY-MM-DD');
+    const sd = this.moment(selectedDate).format('YYYY-MM-DD');
     if (res.datesBlocked?.length > 0 && res.datesBlocked.includes(sd)) {
       resolve = false;
-      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
     if (res.floorCapacity && res.floorDates?.length > 0 && res.floorDates.includes(sd)) {
       resolve = false;
-      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
     if (this.weeklyLimit < 7) {
       const weekRange = Array.from(this.Moment.range(
-        moment.startOf('week'),
-        moment.endOf('week')
+        this.moment(selectedDate).startOf('week'),
+        this.moment(selectedDate).endOf('week')
       ).by('day'));
-
-      // const userBookedDates: string[] = [];
-      // res.userBookedDates.forEach((date: any) => {
-      //   if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
-      //     && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
-      //     userBookedDates.push(date);
-      //   }
-      // });
 
       let bookedCount: number = 0;
       weekRange.forEach((wr) => {
@@ -335,7 +326,7 @@ export class ReserveBookingBll extends BaseBll {
         } else {
           resolve = false;
         }
-        const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
+        const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
         return this.checkIfValidDate(newDate);
       }
     }

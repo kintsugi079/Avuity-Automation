@@ -198,13 +198,11 @@ export class MapBll extends BaseBll {
             if (this.isDestroyed) {
               return;
             }
-            console.log(selectedDate);
             const advanceBookingDays: number = res.building.advanceBookingdays;
             if (advanceBookingDays > 0) {
               selectedDate = this.moment().add(advanceBookingDays - 1, 'days').format('YYYY-MM-DD');
             }
             selectedDate = this.checkIfValidDate(selectedDate, res);
-            console.log(selectedDate);
             resolve(selectedDate);
           },
             (error: any) => {
