@@ -11,6 +11,7 @@ import { MotionZoneEditComponent } from './motion-zone-edit/motion-zone-edit.com
 import { MotionZoneReportPageRoutingModule } from './motion-zone-report-routing.module';
 import { MotionZoneReportPage } from './motion-zone-report.page';
 import { MatButtonModule } from '@angular/material/button';
+import { NoDataFoundComponent } from '../../shared/fallback/no-data-found/no-data-found.component';
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { MatButtonModule } from '@angular/material/button';
     MatPaginatorModule,
     FloorMapModule,
     MotionZoneMapModule,
+    NoDataFoundComponent,
     NgxDaterangepickerMd.forRoot(),
     MotionZoneReportPageRoutingModule
   ],
