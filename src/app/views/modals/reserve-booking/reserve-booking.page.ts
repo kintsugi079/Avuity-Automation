@@ -41,7 +41,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
 
-  @Input() selectedDate: any[];
+  @Input() selectedDate: any;
 
   @Input() startTime: string;
 
@@ -258,8 +258,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.bll.organizer = this.organizer;
     this.bll.guest = this.guest;
 
-    this.sDates = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')]
-    this.selectedDate = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')]
+    this.sDates = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')];
     this.bll.preSelectedDate = this.sDates[0];
     if (this.startTime) {
       this.startTime = this.moment(this.startTime).format('hh:mm A');
@@ -272,82 +271,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.selectedMonth = month;
     this.bll.calDates = [];
 
-    this.bll.getAreaDetails(this.areaId, false, this.source).then((areaDetails: any) => {
-      this.areaDetails = areaDetails;
-      this.floorId = areaDetails.FloorId;
-      this.areaTypeId = areaDetails.areaTypeId;
-      this.areaTypeName = areaDetails.areaTypeName;
-      this.bll.areaTypeName = areaDetails.areaTypeName;
-      this.areaTimezone = areaDetails.timezone;
-
-      if (!areaDetails.o365_name) {
-        this.disableBooking = true;
-        this.sDates = [];
-        this.startTime = null;
-        this.endTime = null;
-      } else {
-        this.addSubscription(this.bll.bookings$.pipe(skipWhile(value => value == null)).subscribe((bookings: any[]) => {
-          this.myBookings = bookings;
-        }), 'myBookingsSub');
-
-        this.addSubscription(this.bll.areaBookedSlots$.pipe(skipWhile(value => !value)).subscribe((slots) => {
-          this.areaSlots = slots;
-        }), 'areaSlotsSub');
-
-        this.bll.getMyBookings().then(() => {
-          const start: string[] = [];
-          const end: string[] = [];
-          if (this.editAreaId) {
-            this.bll.getAreaDetails(this.editAreaId, true, this.source).then((data: any) => {
-              this.editAreaDetails = data;
-              this.bll.getDatesAvailability(month, this.floorId, this.sDates, this.areaId, true, this.areaTimezone).then(() => {
-                this.unselectDisabledDates();
-                if (this.sDates?.length > 0) {
-                  this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
-                    this.resetTimeSlots();
-                    this.resetStartEndTime();
-                    this.sDates.forEach((d: any) => this.getTimeRestrictions(d, start, end));
-                  }).catch((_) => {
-                    this.sDates.shift(); // Remove the first element from sDates
-                    this.sDates = [...this.sDates];
-                    this.bll.calendarError = false;
-                  });
-                }
-              });
-            })
-          } else {
-            this.bll.getDatesAvailability(month, this.floorId, this.sDates, this.areaId, true, this.areaTimezone).then(() => {
-              this.bookingStartTime = areaDetails.bookingStartTime;
-              this.bookingEndTime = areaDetails.bookingEndTime;
-              if (!this.startTime) {
-                this.startTime = this.bookingStartTime;
-                this.endTime = this.bookingEndTime;
-              }
-              this.unselectDisabledDates();
-              if (this.sDates?.length > 0 && this.sDates[0] != null) {
-                if (this.source == 'favorite') {
-                  const sDate = this.bll.checkIfValidDate(this.sDates[0]);
-                  if (sDate) {
-                    this.sDates = [sDate];
-                  }
-                }
-                this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
-                  this.resetTimeSlots();
-                  this.resetStartEndTime();
-                  this.sDates.forEach((d) => this.getTimeRestrictions(d, start, end));
-                }).catch((_) => {
-                  this.sDates.shift(); // Remove the first element from sDates
-                  this.sDates = [...this.sDates];
-                  this.bll.calendarError = false;
-                });
-              } else {
-                this.sDates = [];
-              }
-            });
-          }
-        });
-      }
-    });
+    this.getAreaDetails();
 
     if (this.source != 'map' && !this.sDates) {
       this.sDates = [];
@@ -387,6 +311,85 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     await this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, undefined, this.areaTimezone);
     this.calendar.currentView = 'month';
     this.calendar.updateTodaysDate();
+  }
+
+  private getAreaDetails(): void {
+    this.bll.getAreaDetails(this.areaId, false, this.source).then((areaDetails: any) => {
+      this.areaDetails = areaDetails;
+      this.floorId = areaDetails.FloorId;
+      this.areaTypeId = areaDetails.areaTypeId;
+      this.areaTypeName = areaDetails.areaTypeName;
+      this.bll.areaTypeName = areaDetails.areaTypeName;
+      this.areaTimezone = areaDetails.timezone;
+
+      if (!areaDetails.o365_name) {
+        this.disableBooking = true;
+        this.sDates = [];
+        this.startTime = null;
+        this.endTime = null;
+      } else {
+        this.addSubscription(this.bll.bookings$.pipe(skipWhile(value => value == null)).subscribe((bookings: any[]) => {
+          this.myBookings = bookings;
+        }), 'myBookingsSub');
+
+        this.addSubscription(this.bll.areaBookedSlots$.pipe(skipWhile(value => !value)).subscribe((slots) => {
+          this.areaSlots = slots;
+        }), 'areaSlotsSub');
+
+        this.bll.getMyBookings().then(() => {
+          const start: string[] = [];
+          const end: string[] = [];
+          if (this.editAreaId) {
+            this.bll.getAreaDetails(this.editAreaId, true, this.source).then((data: any) => {
+              this.editAreaDetails = data;
+              this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, true, this.areaTimezone).then(() => {
+                this.unselectDisabledDates();
+                if (this.sDates?.length > 0) {
+                  this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
+                    this.resetTimeSlots();
+                    this.resetStartEndTime();
+                    this.sDates.forEach((d: any) => this.getTimeRestrictions(d, start, end));
+                  }).catch((_) => {
+                    this.sDates.shift(); // Remove the first element from sDates
+                    this.sDates = [...this.sDates];
+                    this.bll.calendarError = false;
+                  });
+                }
+              });
+            })
+          } else {
+            this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, true, this.areaTimezone).then(() => {
+              this.bookingStartTime = areaDetails.bookingStartTime;
+              this.bookingEndTime = areaDetails.bookingEndTime;
+              if (!this.startTime) {
+                this.startTime = this.bookingStartTime;
+                this.endTime = this.bookingEndTime;
+              }
+              this.unselectDisabledDates();
+              if (this.sDates?.length > 0 && this.sDates[0] != null) {
+                if (this.source == 'favorite') {
+                  const sDate = this.bll.checkIfValidDate(this.sDates[0]);
+                  if (sDate) {
+                    this.sDates = [sDate];
+                  }
+                }
+                this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
+                  this.resetTimeSlots();
+                  this.resetStartEndTime();
+                  this.sDates.forEach((d) => this.getTimeRestrictions(d, start, end));
+                }).catch((_) => {
+                  this.sDates.shift(); // Remove the first element from sDates
+                  this.sDates = [...this.sDates];
+                  this.bll.calendarError = false;
+                });
+              } else {
+                this.sDates = [];
+              }
+            });
+          }
+        });
+      }
+    });
   }
 
   private async getTimeRestrictions(date: string, startRT: any[], endRT: any[]) {
