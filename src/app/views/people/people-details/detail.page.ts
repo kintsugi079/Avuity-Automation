@@ -68,8 +68,7 @@ export class DetailPage extends BaseMoment implements OnInit {
   }
 
   onDateClick(date: Date): void {
-    const d = this.moment(date).format('YYYY-MM-DD');
-    this.bll.onDateChange(d);
+    this.bll.onDateChange(date);
     if (this.calendar) {
       this.calendar.updateTodaysDate();
     }

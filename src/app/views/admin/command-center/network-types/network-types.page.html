@@ -72,7 +72,7 @@
               </button>
 
               <button [disabled]="!canDelete" id="delete-{{i}}" matIconButton color="warn" class="small-icon-button"
-                (click)="presentPopover(type)">
+                              (click)="presentPopover($event, type)">
                 <mat-icon>delete</mat-icon>
               </button>
 

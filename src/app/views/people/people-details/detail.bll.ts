@@ -54,8 +54,12 @@ export class DetailBll extends BaseBll {
     private detailChangeService: DetailChangeService
   ) {
     super(injector);
-    this.date = this.moment().format('YYYY-MM-DD');
-    this.endDate = this.moment(this.date, 'YYYY-MM-DD').add(30, 'd').toDate();
+    this.initData();
+  }
+
+  public initData(): void {
+    this.date = this.moment().format("YYYY-MM-DD");
+    this.endDate = this.moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
   }
 
   public async getPeopleDetail(userId: string) {
@@ -162,6 +166,7 @@ export class DetailBll extends BaseBll {
     }
   }
 
+
   onDateChange(event: any): void {
     this.date = this.moment(event).format('YYYY-MM-DD');
     this.bookingsNotFound = false;
@@ -191,6 +196,7 @@ export class DetailBll extends BaseBll {
 
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+
     // Only apply classes in month view
     if (view !== 'month') {
       return '';
@@ -200,6 +206,7 @@ export class DetailBll extends BaseBll {
     if (this.date === dateString) {
       return 'cal-selected';
     }
+
     // Find the day configuration for this date
     const dayConfig = this._daysConfig?.find(config =>
       this.moment(config.date).format('YYYY-MM-DD') === dateString

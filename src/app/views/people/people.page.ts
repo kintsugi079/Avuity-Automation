@@ -24,7 +24,6 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
   @ViewChild('searchBar') searchBar: ElementRef;
   @ViewChild('searchBarMobile') searchBarMobile: ElementRef;
   @ViewChild(MatTabGroup) mtGroup: MatTabGroup;
-  @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
 
   selectedVal = 'profile';
   isMobileDevice: boolean;
@@ -37,7 +36,10 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
   showGroups = true;
   selectedIndex;
   segmentIterate = false;
+
   selectedDate: Date = new Date();
+  currentDrawer;
+
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
@@ -63,26 +65,23 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
     this.isLoadingDetail = this._isLoadingDetail;
   }
 
-  onDateClick(date: Date): void {
+  onDateClick(date: Date, calendar: MatCalendar<Date>): void {
     this.selectedDate = date;
-    if (this.calendar) {
-      this.calendar.updateTodaysDate();
-    }
     if (this.dbll?.onDateChange) {
       this.dbll.onDateChange(this.moment(date).format('YYYY-MM-DD'));
     }
-    if (this.calendar) {
-      this.calendar.updateTodaysDate();
+    if (calendar) {
+      calendar.updateTodaysDate();
     }
   }
 
-   onViewChanged(view: 'month' | 'year' | 'multi-year') {
+  onViewChanged(view: 'month' | 'year' | 'multi-year', calendar: MatCalendar<Date>) {
     if (view !== 'month') {
       // force it back to year view
-      this.calendar.currentView = 'year';
+      calendar.currentView = 'year';
     }
   }
-  
+
   watchDetailChange() {
     this.bll.isDrawerOpen = false;
     this.detailChangeService.followStatusChangedSubject.subscribe((change) => {
@@ -118,10 +117,23 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
     }
   }
 
+  onTabChanged(e) {
+    if (this.currentDrawer && this.bll.isDrawerOpen) {
+      this.currentDrawer.close();
+      this.bll.isDrawerOpen = false;
+    };
+    this.bll.onTabChanged(e);
+  }
+
   toggleMatDrawer(drawer, userId) {
+    this.currentDrawer = drawer;
     this.selectedVal = 'profile';
+    this.dbll.initData();
     this.dbll.getPeopleDetail(userId);
-    if (!this.bll.isDrawerOpen) { drawer.toggle(); };
+    if (this.bll.isDrawerOpen) {
+      drawer.close();
+    }
+    drawer.open();
     this.bll.isDrawerOpen = true;
     this.segmentIterate = false;
   }
