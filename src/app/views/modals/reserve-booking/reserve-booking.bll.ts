@@ -193,7 +193,7 @@ export class ReserveBookingBll extends BaseBll {
     });
   }
 
-  async getDatesAvailability(month: number, floorId: string, dates: string[], areaId: string, isPreSelected?: boolean, areaTimeZone?: string) {
+  async getDatesAvailability(floorId: string, month: number, dates: string[], areaId: string, isPreSelected?: boolean, areaTimeZone?: string) {
 
     await this.translateMonths();
 

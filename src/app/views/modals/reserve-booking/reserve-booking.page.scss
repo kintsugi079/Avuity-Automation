@@ -1,13 +1,3 @@
-::ng-deep .sc-ion-modal-md-h {
-  --height: 800px;
-  align-items: flex-end;
-}
-
-::ng-deep .sc-ion-modal-ga-web {
-  --height: 780px;
-  align-items: flex-start;
-}
-
 ion-content {
   --offset-bottom: auto !important;
   --overflow: hidden;
@@ -16,6 +6,16 @@ ion-content {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+::ng-deep .sc-ion-modal-md-h {
+  --height: 800px;
+  align-items: flex-end;
+}
+
+::ng-deep .sc-ion-modal-ga-web {
+  --height: 780px;
+  align-items: flex-start;
 }
 
 ::ng-deep .days-btn.ng-star-inserted.on-selected {
@@ -40,14 +40,14 @@ ion-content {
   padding: 0% !important;
 }
 
-.disabled-calendar {
-  pointer-events: none;
-  opacity: 0.5;
-}
-
 ::ng-deep .mat-mdc-select-panel-above {
   width: 100px !important;
   .mdc-list-item__primary-text {
     white-space: nowrap !important;
   }
+}
+
+.disabled-calendar {
+  pointer-events: none;
+  opacity: 0.5;
 }
