@@ -1147,3 +1147,14 @@ mat-year-view .mat-calendar-body-cell {
 .calendar-month-select-popover {
   --width: 110px !important;
 }
+
+
+.graph-header{
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.graph-body{
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}

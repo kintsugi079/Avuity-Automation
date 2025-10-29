@@ -63,6 +63,15 @@ ion-content {
   margin-right: 12px;
 }
 
+::ng-deep .mat-mdc-option {
+  .mat-pseudo-checkbox-minimal {
+    margin-left: 5px !important;
+  } 
+  .mat-pseudo-checkbox::after {
+    --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--primary);
+  }
+}
+
 .date-input {
   cursor: pointer !important;
 }

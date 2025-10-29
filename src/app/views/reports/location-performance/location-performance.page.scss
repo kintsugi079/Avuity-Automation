@@ -53,10 +53,11 @@ mat-mdc-grid-tile {
 
 .mat-mdc-chip.mat-mdc-standard-chip {
   border-radius: 30px;
+  border-color: rgba(0, 0, 0, 0.1);
 }
 
 mat-chip.mat-primary mat-icon{
-    --mat-icon-color: #fff;
+    --mat-icon-color: #393939;
 }
 
 mat-chip mat-label{
