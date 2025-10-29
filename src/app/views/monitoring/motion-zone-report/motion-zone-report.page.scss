@@ -138,3 +138,8 @@
 .sc-ion-input-ios-h{
   min-height: auto;
 }
+
+::ng-deep .native-input.sc-ion-input-ios {
+  margin-left: 5px !important;
+}
+
