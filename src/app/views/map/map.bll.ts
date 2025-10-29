@@ -198,11 +198,13 @@ export class MapBll extends BaseBll {
             if (this.isDestroyed) {
               return;
             }
+            console.log(selectedDate);
             const advanceBookingDays: number = res.building.advanceBookingdays;
             if (advanceBookingDays > 0) {
               selectedDate = this.moment().add(advanceBookingDays - 1, 'days').format('YYYY-MM-DD');
             }
             selectedDate = this.checkIfValidDate(selectedDate, res);
+            console.log(selectedDate);
             resolve(selectedDate);
           },
             (error: any) => {
@@ -220,52 +222,44 @@ export class MapBll extends BaseBll {
   }
 
   private checkIfValidDate(selectedDate: any, restrictions: any): any {
-    const moment = this.moment(selectedDate);
     let resolve: boolean = true;
-    if (!restrictions.weekdaysAllowed.includes(moment.locale('en').format('ddd'))) {
+    if (!restrictions.weekdaysAllowed.includes(this.moment(selectedDate).locale('en').format('ddd'))) {
       resolve = false;
-      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate, restrictions);
     }
-
     if (restrictions.datesBlocked?.length > 0
-      && restrictions.datesBlocked.includes(moment.format('YYYY-MM-DD'))) {
+      && restrictions.datesBlocked.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
-      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate, restrictions);
     }
-
     if (restrictions.floorCapacity && restrictions.floorDates?.length > 0
-      && restrictions.floorDates.includes(moment.format('YYYY-MM-DD'))) {
+      && restrictions.floorDates.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
-      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate, restrictions);
     }
-
-    const weeklyLimit: number = restrictions.userWeeklyLimit;
-    if (weeklyLimit) {
-      const weekRange = Array.from(this.Moment.range(
-        moment.startOf('week'),
-        moment.endOf('week')
-      ).by('day'));
-      let bookedCount: number = 0;
+    if (restrictions.userWeeklyLimit) {
+      const startWeek = this.moment(selectedDate).startOf('week');
+      const endWeek = this.moment(selectedDate).endOf('week');
+      const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+      let bookedCount = 0;
       weekRange.forEach((wr) => {
         if (restrictions.userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
           bookedCount++;
         }
-      });
-
-      if (bookedCount >= weeklyLimit) {
-        if (restrictions.userBookedDates.includes(moment.format('YYYY-MM-DD'))) {
+      })
+      if (bookedCount >= restrictions.userWeeklyLimit) {
+        if (restrictions.userBookedDates.includes(selectedDate)) {
           resolve = true;
         } else {
           resolve = false;
-          const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
+          const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
           return this.checkIfValidDate(newDate, restrictions);
         }
       }
     }
-
     if (resolve) {
       return selectedDate;
     }
