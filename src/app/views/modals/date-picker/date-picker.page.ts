@@ -120,14 +120,12 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
 
   ngDoCheck(): void {
     if (this.calendar) {
-      const currentDate = this.calendar.activeDate;
-      const currentMonth = this.moment(currentDate).month() + 1;
+      const currentMonth = this.moment(this.calendar.activeDate).month() + 1;
       if (!this.previousMonth || currentMonth != this.previousMonth) {
         this.previousMonth = currentMonth;
         const event: any = {};
         event.preselected = !this.isMultiSelect;
         event.newMonth = { months: currentMonth };
-        console.log('ngDoCheck', currentMonth);
         this.onMonthChanged(event);
       }
     }

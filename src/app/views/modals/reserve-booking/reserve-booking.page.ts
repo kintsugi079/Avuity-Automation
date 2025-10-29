@@ -286,9 +286,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
 
   ngDoCheck(): void {
     if (this.calendar) {
-      const currentDate = this.calendar.activeDate;
-      const currentMonth = this.moment(currentDate).month() + 1;
-      if (!this.previousMonth || currentMonth !== this.previousMonth) {
+      const currentMonth = this.moment(this.calendar.activeDate).month() + 1;
+      if (!this.previousMonth || currentMonth != this.previousMonth) {
         this.previousMonth = currentMonth;
         const event: any = {};
         event.newMonth = { months: currentMonth };
