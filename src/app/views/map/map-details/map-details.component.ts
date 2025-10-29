@@ -82,7 +82,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   readonly fieldStyles: { [key: string]: string } = {
     'border': 'none !important',
-    'padding': '0 !important',
+    'padding': '0 8px 0 0 !important',
     'height': '46px !important',
     'font-size': '17px !important'
   };

@@ -1,7 +1,7 @@
 <p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
   {{label}} {{required ? '*' : ''}}
 </p>
-<div>
+<div class="flex items-center">
   <input type="text" #input matInput [formControl]="model" [matAutocomplete]="auto" placeholder="{{placeholder}}"
     class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
     [style.border]="styles['border']" [style.padding]="styles['padding']" [style.height]="styles['height']"
