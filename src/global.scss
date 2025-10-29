@@ -199,11 +199,11 @@ button {
 
 .popover-content-web {
   --width: 35% !important;
-  --offset-y: -17%;
+  --offset-y: -22%;
   --offset-x: -10%;
 
   --height: auto;
-  --max-height: 50%;
+  --max-height: 60%;
 
   @supports (--max-height: -webkit-fill-available) {
     --max-height: -webkit-fill-available;
