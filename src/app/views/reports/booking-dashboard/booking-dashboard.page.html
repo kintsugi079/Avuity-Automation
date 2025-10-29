@@ -16,7 +16,7 @@
     <div class="rounded-md bg-white p-4 shadow pb-10">
       <div class="relative flex flex-row">
         <form class="flex flex-row w-full" [formGroup]="bookingDashboardForm">
-          <div class="w-2/6 p-2">
+          <div class="w-2/6 mr-5">
             <ion-label class="text-md text-black">Location<ion-text color="danger">*</ion-text></ion-label>
             <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md" (ionChange)="onLocationChanged()"
               formControlName="locationId" interface="popover" [interfaceOptions]="{size: 'cover'}"
@@ -30,7 +30,7 @@
               </ion-select-option>
             </ion-select>
           </div>
-          <div class="w-2/6 p-2">
+          <div class="w-2/6">
             <ion-label class="text-md text-black">Building<ion-text color="danger">*</ion-text></ion-label>
             <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md" (ionChange)="onBuildingChanged()"
               formControlName="buildingId" interface="popover" [interfaceOptions]="{size: 'cover'}"
@@ -45,7 +45,7 @@
             </ion-select>
           </div>
         </form>
-        <div class="w-1/6 p-2 absolute top-0 right-0">
+        <div class="w-1/6  absolute top-0 right-0">
           <ion-label class="text-md text-black">Filter By:</ion-label>
           <ion-select
             class="w-full min-w-full py-1 pl-2 text-sm bg-primary text-white border-2 border-primary rounded-md"
