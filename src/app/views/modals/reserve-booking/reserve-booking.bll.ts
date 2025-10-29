@@ -307,17 +307,18 @@ export class ReserveBookingBll extends BaseBll {
     }
 
     if (this.weeklyLimit < 7) {
-      const startWeek = this.moment(selectedDate).startOf('week');
-      const endWeek = this.moment(selectedDate).endOf('week');
-      const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+      const weekRange = Array.from(this.Moment.range(
+        this.moment(selectedDate).startOf('week'),
+        this.moment(selectedDate).endOf('week')
+      ).by('day'));
 
-      const floorBookedDates = [];
-      res.userBookedDates.forEach((date: any) => {
-        if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
-          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
-          floorBookedDates.push(date);
-        }
-      });
+      // const userBookedDates: string[] = [];
+      // res.userBookedDates.forEach((date: any) => {
+      //   if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
+      //     && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
+      //     userBookedDates.push(date);
+      //   }
+      // });
 
       let bookedCount: number = 0;
       weekRange.forEach((wr) => {
@@ -406,31 +407,35 @@ export class ReserveBookingBll extends BaseBll {
     if (this.weeklyLimit < 7) {
 
       // All weeks of month check
-      const start = this.moment().month(month - 1).startOf('month');
-      const end = this.moment().month(month - 1).endOf('month');
-      const _weeks = Array.from(this.Moment.range(start, end).by('week'));
+      const _weeks = Array.from(this.Moment.range(
+        this.moment().month(month - 1).startOf('month'),
+        this.moment().month(month - 1).endOf('month')
+      ).by('week'));
+
       if (_weeks.length < 5) {
         _weeks.push(_weeks[_weeks.length - 1].clone().add(7, 'days'));
       }
-      const floorBookedDates: any[] = [];
+
+      const userBookedDates: string[] = [];
       brs.userBookedDates.forEach((date: any) => {
         if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
           && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
-          floorBookedDates.push(date);
+          userBookedDates.push(date);
         }
       });
 
       _weeks.forEach(w => {
-        const startWeek = this.moment(w).startOf('week');
-        const endWeek = this.moment(w).endOf('week');
-        const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+        const weekRange = Array.from(this.Moment.range(
+          this.moment(w).startOf('week'),
+          this.moment(w).endOf('week')
+        ).by('day'));
 
-        const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDates, isPreSelected);
+        const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDates, isPreSelected);
         if (totalSumw >= this.weeklyLimit) {
           const range: any = [];
           weekRange.forEach((wr) => {
             const wrd = wr.format('YYYY-MM-DD');
-            if (!floorBookedDates.includes(wrd) && !selectedDates.includes(wrd)) {
+            if (!userBookedDates.includes(wrd) && !selectedDates.includes(wrd)) {
               range.push(wr);
             }
           });

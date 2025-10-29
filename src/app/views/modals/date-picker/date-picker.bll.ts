@@ -247,32 +247,34 @@ export class DatePickerBll extends BaseBll {
 
     //#region Disable Dates based on Weekly Limit Check
     if (this.weeklyLimit) {
-      const start = this.moment().month(month - 1).startOf('month');
-      const end = this.moment().month(month - 1).endOf('month');
-      const _weeks = Array.from(this.Moment.range(start, end).by('week'));
+      const _weeks = Array.from(this.Moment.range(
+        this.moment().month(month - 1).startOf('month'),
+        this.moment().month(month - 1).endOf('month')
+      ).by('week'));
 
-      const floorBookedDates: string[] = [];
+      const userBookedDates: string[] = [];
       res.userBookedDates.forEach((date: any) => {
         if (this.myBookings.find((x: any) => (!x.organizer || x.organizer == this.organizer?.email)
           && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
-          floorBookedDates.push(date);
+          userBookedDates.push(date);
         }
       });
 
-      const otherBookedDates: string[] = [];
-      res.userBookedDates.forEach((date: any) => {
-        if (this.myBookings.find((x: any) => this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
-          otherBookedDates.push(date);
-        }
-      });
+      // const otherBookedDates: string[] = [];
+      // res.userBookedDates.forEach((date: any) => {
+      //   if (this.myBookings.find((x: any) => this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
+      //     otherBookedDates.push(date);
+      //   }
+      // });
 
       // All weeks of month check
       _weeks.forEach(w => {
-        const startWeek = this.moment(w).startOf('week');
-        const endWeek = this.moment(w).endOf('week');
-        const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+        const weekRange = Array.from(this.Moment.range(
+          this.moment(w).startOf('week'),
+          this.moment(w).endOf('week')
+        ).by('day'));
 
-        const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDate, type, isPreSelected);
+        const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDate, type, isPreSelected);
         if (totalSumw >= this.weeklyLimit) {
           const range: any[] = [];
           weekRange.forEach((wr: any) => {
@@ -282,7 +284,7 @@ export class DatePickerBll extends BaseBll {
                 range.push(wr);
               }
             } else {
-              if (!floorBookedDates.includes(wrd) && selectedDate != wrd) {
+              if (!userBookedDates.includes(wrd) && selectedDate != wrd) {
                 range.push(wr);
               }
             }

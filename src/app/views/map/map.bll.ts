@@ -243,9 +243,10 @@ export class MapBll extends BaseBll {
 
     const weeklyLimit: number = restrictions.userWeeklyLimit;
     if (weeklyLimit) {
-      const startWeek = this.moment(selectedDate).startOf('week');
-      const endWeek = this.moment(selectedDate).endOf('week');
-      const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+      const weekRange = Array.from(this.Moment.range(
+        this.moment(selectedDate).startOf('week'),
+        this.moment(selectedDate).endOf('week')
+      ).by('day'));
       let bookedCount: number = 0;
       weekRange.forEach((wr) => {
         if (restrictions.userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
