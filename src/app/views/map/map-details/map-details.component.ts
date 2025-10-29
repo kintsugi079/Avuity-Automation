@@ -524,16 +524,19 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   private applyBookingRestrictions(res: any): void {
 
-    if (res.building.advanceBookingDays > 0) {
-      const advanceBookingDate = this.moment().add(res.building.advanceBookingDays - 1, 'days').toDate();
+    const advanceBookingDays: number = res.building.advanceBookingdays;
+    const bookingDays: number = res.building.bookingDays;
+
+    if (advanceBookingDays > 0) {
+      const advanceBookingDate = this.moment().add(advanceBookingDays - 1, 'days').toDate();
       if (this.moment(this.date).isBefore(advanceBookingDate)) {
         this.date = null;
         return;
       }
     }
 
-    if (res.building.bookingDays > 0) {
-      const bookingLimitDate = this.moment().add(res.building.bookingDays - 1, 'days').toDate();
+    if (bookingDays > 0) {
+      const bookingLimitDate = this.moment().add(bookingDays - 1, 'days').toDate();
       if (this.moment(this.date).isAfter(bookingLimitDate)) {
         this.date = null;
         return;

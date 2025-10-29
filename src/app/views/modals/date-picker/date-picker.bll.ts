@@ -108,8 +108,8 @@ export class DatePickerBll extends BaseBll {
     const currentMoment = this.moment(this.moment().tz(this.timeZone).format('YYYY-MM-DD'), 'YYYY-MM-DD');
     this.advanceBookingDate = currentMoment.toDate();
 
-    const advanceBookingDays: number = +res.building.advanceBookingdays;
-    const bookingDays: number = +res.building.bookingDays;
+    const advanceBookingDays: number = res.building.advanceBookingdays;
+    const bookingDays: number = res.building.bookingDays;
 
     if (advanceBookingDays > 0) {
       this.advanceBookingDate = this.moment(currentMoment).add(advanceBookingDays - 1, 'days').toDate();
@@ -275,6 +275,7 @@ export class DatePickerBll extends BaseBll {
         ).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDate, type, isPreSelected);
+        console.log('totalSumw', totalSumw);
         if (totalSumw >= this.weeklyLimit) {
           const range: any[] = [];
           weekRange.forEach((wr: any) => {

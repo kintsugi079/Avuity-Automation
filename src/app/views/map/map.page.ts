@@ -361,7 +361,6 @@ export class MapPage extends BasePage {
   private async createMap(timeZone?: string): Promise<void> {
     if (!timeZone) {
       console.warn('No timezone found');
-      // TODO: show floor selection popup for missing timeZone
     } else {
       this.bll.timeZone = timeZone;
       if (!this.fromCalendar) {
@@ -545,7 +544,7 @@ export class MapPage extends BasePage {
         this.bll.clearRecentBookings();
         this.bll.clearAmenitiesFilter();
         this.clearNeighborhoodFilter();
-        this.date = data.date
+        this.date = data.date;
         this.floorId = data.floorId;
         this.bll.timeZone = data.timeZone;
         this.startTime = data.startTime;

@@ -47,9 +47,9 @@ export class ReserveBookingBll extends BaseBll {
 
   endTime: string = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('HH:mm');
 
-  disableWeeks: number[] = [0, 1, 2, 3, 4, 5, 6];
+  private disableWeekdays: number[] = [0, 1, 2, 3, 4, 5, 6];
 
-  Moment = extendMoment(this._moment as any);
+  private Moment = extendMoment(this._moment as any);
 
   weeklyLimit: number;
 
@@ -224,8 +224,8 @@ export class ReserveBookingBll extends BaseBll {
             const currentMoment = this.moment(this.moment().tz(areaTimeZone).format('YYYY-MM-DD'));
             this.advanceBookingDate = currentMoment.toDate();
 
-            const advanceBookingDays: number = +res.building.advanceBookingdays;
-            const bookingDays: number = +res.building.bookingDays;
+            const advanceBookingDays: number = res.building.advanceBookingdays;
+            const bookingDays: number = res.building.bookingDays;
 
             if (advanceBookingDays > 0) {
               this.advanceBookingDate = this.moment(currentMoment).add(advanceBookingDays - 1, 'days').toDate();
@@ -244,27 +244,27 @@ export class ReserveBookingBll extends BaseBll {
             }
 
             if (res.weekdaysAllowed) {
-              this.disableWeeks = [0, 1, 2, 3, 4, 5, 6];
+              this.disableWeekdays = [0, 1, 2, 3, 4, 5, 6];
               res.weekdaysAllowed.forEach((weekday: string) => {
                 if (weekday == 'Sun')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 0);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 0);
                 else if (weekday == 'Mon')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 1);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 1);
                 else if (weekday == 'Tue')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 2);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 2);
                 else if (weekday == 'Wed')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 3);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 3);
                 else if (weekday == 'Thu')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 4);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 4);
                 else if (weekday == 'Fri')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 5);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 5);
                 else if (weekday == 'Sat')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 6);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 6);
 
               })
-              dates = dates.filter((d: any) => !this.disableWeeks.includes(this.moment(d).day()));
+              dates = dates.filter((d: any) => !this.disableWeekdays.includes(this.moment(d).day()));
             } else {
-              this.disableWeeks = [];
+              this.disableWeekdays = [];
             }
             this.datesSubject.next(res);
             this.generateAndManageDatesConfig(month, dates, isPreSelected, areaTimeZone);
@@ -284,32 +284,34 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   checkIfValidDate(selectedDate: any): any {
-    const res = this.bookingRestrictions;
-    let resolve = true;
 
-    if (!res.weekdaysAllowed.includes(this.moment(selectedDate).format('ddd'))) {
+    const moment = this.moment(selectedDate);
+    const res = this.bookingRestrictions;
+    let resolve: boolean = true;
+
+    if (!res.weekdaysAllowed.includes(moment.format('ddd'))) {
       resolve = false;
-      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
-    const sd = this.moment(selectedDate).format('YYYY-MM-DD');
+    const sd = moment.format('YYYY-MM-DD');
     if (res.datesBlocked?.length > 0 && res.datesBlocked.includes(sd)) {
       resolve = false;
-      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
     if (res.floorCapacity && res.floorDates?.length > 0 && res.floorDates.includes(sd)) {
       resolve = false;
-      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
     if (this.weeklyLimit < 7) {
       const weekRange = Array.from(this.Moment.range(
-        this.moment(selectedDate).startOf('week'),
-        this.moment(selectedDate).endOf('week')
+        moment.startOf('week'),
+        moment.endOf('week')
       ).by('day'));
 
       // const userBookedDates: string[] = [];
@@ -333,7 +335,7 @@ export class ReserveBookingBll extends BaseBll {
         } else {
           resolve = false;
         }
-        const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+        const newDate = moment.add(1, 'days').format('YYYY-MM-DD');
         return this.checkIfValidDate(newDate);
       }
     }
@@ -373,8 +375,8 @@ export class ReserveBookingBll extends BaseBll {
       this.areaBookedSlotsSubject.next(brs.areaBookedDates);
       let areaBookedDates = Object.keys(brs.areaBookedDates);
       areaBookedDates = areaBookedDates.filter((d) => !this.moment(d).startOf('day').isSame(this.moment(this.preSelectedDate).startOf('day')));
-      const disable = areaBookedDates.filter((d) => this.disableWeeks.includes(this.moment(d).day()));
-      const enable = areaBookedDates.filter((d) => !this.disableWeeks.includes(this.moment(d).day()));
+      const disable = areaBookedDates.filter((d) => this.disableWeekdays.includes(this.moment(d).day()));
+      const enable = areaBookedDates.filter((d) => !this.disableWeekdays.includes(this.moment(d).day()));
       this.addToDaysConfig(_daysConfig, disable, true, 'cal-full-highlight');
       this.addToDaysConfig(_daysConfig, enable, true, 'cal-full-highlight');
     }
@@ -396,8 +398,8 @@ export class ReserveBookingBll extends BaseBll {
 
     //#region Booked Dates
     if (brs.userBookedDates) {
-      const disbaleBookedDates = brs.userBookedDates.filter((d: any) => this.disableWeeks.includes(this.moment(d).day()));
-      const enableBookedDates = brs.userBookedDates.filter((d: any) => !this.disableWeeks.includes(this.moment(d).day()));
+      const disbaleBookedDates = brs.userBookedDates.filter((d: any) => this.disableWeekdays.includes(this.moment(d).day()));
+      const enableBookedDates = brs.userBookedDates.filter((d: any) => !this.disableWeekdays.includes(this.moment(d).day()));
       this.addToDaysConfig(_daysConfig, disbaleBookedDates, true, 'cal-booked-highlight');
       this.addToDaysConfig(_daysConfig, enableBookedDates, false, 'cal-booked-highlight');
     }
@@ -507,7 +509,7 @@ export class ReserveBookingBll extends BaseBll {
     this.calOptions = {
       daysConfig: _daysConfig,
       validRange: validRange,
-      hiddenDays: this.disableWeeks
+      hiddenDays: this.disableWeekdays
     };
     this.daysConfigSubject.next(_daysConfig);
   }
@@ -541,13 +543,13 @@ export class ReserveBookingBll extends BaseBll {
       const prevConfig = daysConfig.find((x: any) => x.date.format('YYYY-MM-DD') == this.moment(d, 'YYYY-MM-DD').format('YYYY-MM-DD'));
       if (prevConfig) {
         prevConfig.subTitle = subTitle || '';
-        prevConfig.disable = this.disableWeeks.includes(this.moment(d).day()) ? true : disable;
+        prevConfig.disable = this.disableWeekdays.includes(this.moment(d).day()) ? true : disable;
         prevConfig.cssClass = cssClass;
       } else {
         daysConfig.push({
           date: this.moment(d, 'YYYY-MM-DD'),
           subTitle: subTitle || '',
-          disable: this.disableWeeks.includes(this.moment(d).day()) ? true : disable,
+          disable: this.disableWeekdays.includes(this.moment(d).day()) ? true : disable,
           cssClass
         });
       }
@@ -782,11 +784,7 @@ export class ReserveBookingBll extends BaseBll {
       this.moment(config.date).format('YYYY-MM-DD') == dateString
     );
 
-    if (dayConfig) {
-      return dayConfig.cssClass || '';
-    }
-
-    return '';
+    return dayConfig?.cssClass || '';
   }
 
   filterDates = (date: Date | null): boolean => {
