@@ -421,7 +421,7 @@ export class SensorDialogComponent extends Base implements OnInit {
           if (res.statusCode == 200) {
             this.bll.toast.showSnackbar({ message: res.message, panelClass: 'success' });
             this.close();
-            this.nav.navigateRoot(`sensors/view-sensor/${this.NewSensorId}`, { replaceUrl: true });
+            this.nav.navigateForward(`sensors/view-sensor/${this.NewSensorId}`, { replaceUrl: true });
           }
         },
         error: (error: any) => {

@@ -34,7 +34,6 @@ export class CreateEditFloorBll extends BaseBll {
     private dialogRef: MatDialogRef<CreateEditFloorComponent>
   ) {
     super(injector);
-    this.dialogRef.disableClose = true;
   }
 
   loadBuildings(): void {

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { TranslateService } from '@ngx-translate/core';
 import moment from 'moment-timezone';
-import { BehaviorSubject, Observable, take } from 'rxjs';
+import { BehaviorSubject, lastValueFrom, Observable, take } from 'rxjs';
 import { ApiService } from '../../../services/api/api.service';
 import { DetailChangeService } from './detail-change.service';
 
@@ -158,27 +158,40 @@ export class DetailBll {
     // The calendar will handle date selection and we'll filter bookings based on selected date
   }
 
-
-
-  async translateMonths() {
+  private async translateMonths(): Promise<void> {
     for (let i = 0; i < 12; i++) {
-      await this.translate.get(this.monthPickerFormat[i]).toPromise().then((res: string) => {
+      await lastValueFrom(this.translate.get(this.monthPickerFormat[i])).then((res: string) => {
         this.monthPickerFormat[i] = res;
       });
     }
   }
 
-  onDateChange(event) {
-    this.date = moment(event).format("YYYY-MM-DD");
+
+  onDateChange(event: any): void {
+    this.date = moment(event).format('YYYY-MM-DD');
     this.bookingsNotFound = false;
     if (this.bookingsList.length > 0) {
-      this.bookings = this.bookingsList.filter((b) => { return b.date === this.date })
+      this.bookings = this.bookingsList.filter((b) => b.date === this.date);
+      if (this.bookings.length < 1) {
+        this.bookingsNotFound = true;
+      }
+    } else {
+      this.bookingsNotFound = true;
+    }
+  }
+
+  // Mat-calendar event handlers
+  onDateClick(date: Date) {
+    this.date = moment(date).format("YYYY-MM-DD");
+    this.bookingsNotFound = false;
+    if (this.bookingsList.length > 0) {
+      this.bookings = this.bookingsList.filter((b) => { return b.date === this.date });
       if (this.bookings.length < 1) {
         this.bookingsNotFound = true;
       }
     } else this.bookingsNotFound = true;
   }
-  
+
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     
@@ -187,9 +200,9 @@ export class DetailBll {
       return '';
     }
     const dateString = moment(cellDate).format('YYYY-MM-DD');
-    if (this.date === dateString) {
-       console.log(dateString, this.date);
-       return 'cal-selected';
+
+    if(this.date === dateString){
+      return 'cal-selected';
     }
     // Find the day configuration for this date
     const dayConfig = this._daysConfig?.find(config =>

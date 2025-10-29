@@ -20,7 +20,7 @@
             <div class="flex flex-row gap-x-1">
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
+                <ion-select mode="md" [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
                   [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -31,7 +31,7 @@
               </div>
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
+                <ion-select mode="md" (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
                   [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.location" placeholder="Select Building"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -42,7 +42,7 @@
               </div>
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-                <ion-select [multiple]="true" (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloors"
+                <ion-select mode="md" [multiple]="true" (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloors"
                   [disabled]="!bll.selectedBuilding" placeholder="Select Floor(s)"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   [interfaceOptions]="{size: 'cover'}" label-placement="floating">
@@ -53,7 +53,7 @@
               </div>
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
-                <ion-select [(ngModel)]="bll.interval" [interfaceOptions]="{size: 'cover'}"
+                <ion-select mode="md" [(ngModel)]="bll.interval" [interfaceOptions]="{size: 'cover'}"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
                   <ion-select-option *ngFor="let i of intervals" value="{{i.id}}">{{i.name}}</ion-select-option>

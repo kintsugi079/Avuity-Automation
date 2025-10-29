@@ -122,3 +122,8 @@ ion-toggle {
 ion-item::part(native) {
   padding-left: unset;
 }
+
+.sc-ion-label-ios-h {
+    white-space: nowrap!important;
+}
+

@@ -44,7 +44,6 @@ export class CreateEditNeighborhoodBll extends BaseBll {
     private dialogRef: MatDialogRef<CreateEditNeighborhoodComponent>
   ) {
     super(injector);
-    this.dialogRef.disableClose = true;
   }
 
   loadBuildings(buildingId?: string): void {

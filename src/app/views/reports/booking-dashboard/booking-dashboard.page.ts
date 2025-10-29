@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { environment } from '../../../../environments/environment';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
@@ -44,20 +44,20 @@ export class BookingDashboardPage extends BaseReport implements OnInit {
   tooltip_Amenities = 0;
   styles: google.maps.MapTypeStyle[];
   mapOptions: google.maps.MapOptions;
+  googleMapId: string = environment.googleMapsMapId;
 
   constructor(
     private device: DeviceService,
     protected chart: ChartService,
     public bll: BookingDashboardBll,
-    private formBuilder: FormBuilder,
-    private router: Router
+    private formBuilder: FormBuilder
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
     this.bookingDashboardForm = this.formBuilder.group({
       locationId: [{ value: '0' }],
-      buildingId: [{ value: '0' }],
-    })
+      buildingId: [{ value: '0' }]
+    });
   }
 
   ngOnInit(): void {
@@ -78,9 +78,8 @@ export class BookingDashboardPage extends BaseReport implements OnInit {
         stylers: [{ visibility: "off" }]
       }
     ];
-    this.mapOptions = {
-      styles: this.styles
-    };
+    const hasMapId = !!this.googleMapId;
+    this.mapOptions = hasMapId ? {} : { styles: this.styles };
     if (new Date().getDate() < 8) {
       this.filter = 'last-7-days'
       this.start = this.moment(new Date()).subtract(7, 'd').format('YYYY-MM-DD');
@@ -196,7 +195,7 @@ export class BookingDashboardPage extends BaseReport implements OnInit {
         endDate: this.moment(this.end).format('YYYY-MM-DD')
       }
     };
-    const route = this.router.serializeUrl(this.router.createUrlTree(['/booking-heat-map'], queryParams));
+    const route = this.bll.router.serializeUrl(this.bll.router.createUrlTree(['/booking-heat-map'], queryParams));
     const url = `${baseUrl}${route}`;
     const newTab = window.open(url, '_blank');
     if (newTab) {

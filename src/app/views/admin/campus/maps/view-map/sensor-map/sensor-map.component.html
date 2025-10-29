@@ -1,12 +1,10 @@
 <button matIconButton tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
-  <mat-icon style="opacity: 0.70;">close</mat-icon>
+  <mat-icon class="opacity-70">close</mat-icon>
 </button>
 
-<div class="flex flex-row items-center gap-x-3 !cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane"
-  cdkDragHandle>
-  <mat-icon class="header-icon">sensors</mat-icon>
-  <h1 mat-dialog-title>Map Sensor / Gateway</h1>
-</div>
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+  Map Sensor / Gateway
+</h1>
 
 <ion-progress-bar [class.invisible]="!isOperationRunning" [class.mb-6]="isEditFlow"
   type="indeterminate"></ion-progress-bar>

@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { MatCalendar } from '@angular/material/datepicker';
 import { ModalController, NavController } from '@ionic/angular';
 import moment from 'moment-timezone';
 import { Observable } from 'rxjs';
@@ -66,10 +67,16 @@ export class DetailPage implements OnInit {
     }
   }
 
-  onDateClick(date: Date) {
+onDateClick(date: Date): void {
     this.bll.onDateChange(date);
-    if(this.calendar) {
+    if (this.calendar) {
       this.calendar.updateTodaysDate();
+    }
+  }
+
+  onViewChanged(view: 'month' | 'year' | 'multi-year'): void {
+    if (view !== 'month') {
+      this.calendar.currentView = 'year';
     }
   }
 
@@ -90,7 +97,7 @@ export class DetailPage implements OnInit {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,

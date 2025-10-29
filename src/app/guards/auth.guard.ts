@@ -52,7 +52,7 @@ export const AuthGuard: CanActivateFn = (
                     resolve(true);
                 } else {
                     const checkValidPages = () => {
-                        let canAccess = false;
+                        let canAccess: boolean = false;
                         const authPages = menu.authPages;
                         if (authPages?.length > 0) {
                             authPages.forEach((p1: PageView) => {

@@ -148,7 +148,7 @@
                 <div class="flex flex-row my-2 space-x-2">
                     <div class="field w-1/3">
                         <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                        <ion-select (ionChange)="bll.onLocationChanged()" placeholder="Select location"
+                        <ion-select mode="md" (ionChange)="bll.onLocationChanged()" placeholder="Select location"
                             [(ngModel)]="bll.location" [interfaceOptions]="{size: 'cover'}"
                             class="border-2 rounded-md w-full h-9 shadow-sm border-gray-300 bg-white"
                             interface="popover" label-placement="floating">
@@ -160,7 +160,7 @@
                     </div>
                     <div class="field w-1/3">
                         <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                        <ion-select [disabled]="!bll.location" (ionChange)="bll.onBuildingChanged()"
+                        <ion-select mode="md" [disabled]="!bll.location" (ionChange)="bll.onBuildingChanged()"
                             placeholder="Select Building" [(ngModel)]="bll.building"
                             [interfaceOptions]="{size: 'cover'}"
                             class="border-2 rounded-md w-full h-9 shadow-sm border-gray-300 bg-white"

@@ -1,42 +1,40 @@
 
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
+import { finalize, Subject, take } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
 import { group } from './groups.model';
 
 @Injectable()
 export class GroupsBll extends BaseBll {
 
-    private loadingSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-    private groups: BehaviorSubject<group[]> = new BehaviorSubject<group[]>(null);
+    private loadingSubject = new Subject<boolean>();
+    isLoading$ = this.loadingSubject.asObservable();
+
+    private groupsSubject = new Subject<group[]>();
+    groups$ = this.groupsSubject.asObservable();
 
     constructor(injector: Injector) {
         super(injector);
     }
 
-    getGroupsData(): void {
+    loadGroupsData(): void {
         this.loadingSubject.next(true);
         const url: string = 'group/get-groups';
         this.api.get(url)
             .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
             .subscribe((res) => {
+                if (this.isDestroyed) {
+                    return;
+                }
                 if (res.statusCode == 200) {
-                    const groupsData = res.data;
+                    const groupsData = res.data || [];
                     for (let [_k, group] of Object.entries(groupsData)) {
                         const members = group['members'];
                         group['members'] = [...new Set(members)];
                     }
-                    this.groups.next(groupsData)
+                    this.groupsSubject.next(groupsData);
                 }
             });
-    }
-
-    get isLoading$(): Observable<boolean> {
-        return this.loadingSubject.asObservable();
-    }
-
-    get groups$(): Observable<group[]> {
-        return this.groups.asObservable();
     }
 
 }

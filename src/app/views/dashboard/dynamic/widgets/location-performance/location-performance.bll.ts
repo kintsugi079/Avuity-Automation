@@ -223,10 +223,6 @@ export class LocationPerformanceBll extends BaseReportBll implements IWidgetBll 
     this.loadChartData();
   }
 
-  onWeekdaySelectionError(error: boolean): void {
-    this.dateError = error;
-  }
-
   loadAssets(): void {
     this.defineInitialValue(
       FilterType.DateRange,

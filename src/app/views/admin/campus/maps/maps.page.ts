@@ -4,7 +4,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular';
 import { debounceTime, take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
@@ -116,7 +115,6 @@ export class MapsPage extends BasePage implements OnInit {
   constructor(
     private nav: NavController,
     private dialog: MatDialog,
-    private router: Router,
     public bll: MapsBll
   ) {
     super(bll);
@@ -125,7 +123,7 @@ export class MapsPage extends BasePage implements OnInit {
   ngOnInit(): void {
     this.addSubscription(this.bll.route.queryParams.subscribe(params => {
       if (params.refresh) {
-        this.router.navigate(['.'], { relativeTo: this.bll.route, queryParams: {} });
+        this.bll.router.navigate(['.'], { relativeTo: this.bll.route, queryParams: {} });
         this.loadMaps();
       }
     }));

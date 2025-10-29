@@ -8,7 +8,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
-import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { finalize, Subject, take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
@@ -164,7 +163,6 @@ export class EditGatewayPage extends BasePage implements OnInit {
   }
 
   constructor(
-    private router: Router,
     public gatewaysBll: GatewaysBll,
     private formBuilder: FormBuilder,
     private cdr: ChangeDetectorRef,
@@ -356,7 +354,7 @@ export class EditGatewayPage extends BasePage implements OnInit {
   }
 
   onCancel() {
-    this.router.navigate(['/gateways']);
+    this.bll.router.navigate(['/gateways']);
   }
 
   onTabChanged(e: any) {
@@ -434,7 +432,7 @@ export class EditGatewayPage extends BasePage implements OnInit {
           const message: string = 'Updated successfully';
           this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
-          this.router.navigate(['/gateways/view-gateway', this.GatewayId]);
+          this.bll.router.navigate(['/gateways/view-gateway', this.GatewayId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
@@ -474,7 +472,7 @@ export class EditGatewayPage extends BasePage implements OnInit {
           const message: string = 'Updated successfully';
           this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
-          this.router.navigate(['/gateways/view-gateway', this.GatewayId]);
+          this.bll.router.navigate(['/gateways/view-gateway', this.GatewayId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
@@ -506,7 +504,7 @@ export class EditGatewayPage extends BasePage implements OnInit {
       .subscribe({
         next: () => {
           this.bll.toast.showSnackbar({ message: 'Updated successfully', panelClass: 'success' });
-          this.router.navigate(['/gateways/view-gateway', this.GatewayId]);
+          this.bll.router.navigate(['/gateways/view-gateway', this.GatewayId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {

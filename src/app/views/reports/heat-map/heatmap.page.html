@@ -18,7 +18,7 @@
             <form class="flex items-center justify-evenly gap-x-1 w-full" [formGroup]="formGroup" novalidate>
               <div class="w-1/3">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select [interfaceOptions]="{size: 'cover'}" formControlName="locationId" color="primary"
+                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" formControlName="locationId" color="primary"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   placeholder="Select Location" label-placement="floating">
                   <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
@@ -28,7 +28,7 @@
               </div>
               <div class="w-1/3">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select [attr.disabled]="!bll.selectedLocation" [interfaceOptions]="{size: 'cover'}"
+                <ion-select mode="md" [attr.disabled]="!bll.selectedLocation" [interfaceOptions]="{size: 'cover'}"
                   formControlName="buildingId" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
                   placeholder="Select Building" interface="popover" label-placement="floating">
                   <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{building.buildingId}}">
@@ -38,7 +38,7 @@
               </div>
               <div class="w-1/3" (click)="bll.warnMaxFloors()">
                 <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-                <ion-select [attr.disabled]="bll.floorsData.length >= 4 || !bll.selectedBuilding"
+                <ion-select mode="md" [attr.disabled]="bll.floorsData.length >= 4 || !bll.selectedBuilding"
                   formControlName="floorId" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
                   [multiple]="true" interface="popover" [interfaceOptions]="{size: 'cover'}" placeholder="Select Floors"
                   label-placement="floating">
@@ -82,7 +82,7 @@
 
             <div class="w-1/3">
               <p class="text-gray-800 font-medium text-sm py-1">Area Categories</p>
-              <ion-select [selectedText]="bll.selectedCategory" [(ngModel)]="bll.selectedCategory"
+              <ion-select mode="md" [selectedText]="bll.selectedCategory" [(ngModel)]="bll.selectedCategory"
                 class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
                 [interfaceOptions]="{size: 'cover'}" interface="popover" label-placement="floating">
                 <ion-select-option *ngFor="let area of bll.allCategories" value="{{area.categoryName}}">
@@ -402,7 +402,7 @@
 
               <div class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Label By</p>
-                <!-- <ion-select [interfaceOptions]="{size: 'cover'}" [(ngModel)]="selectedLabel" (ionChange)="labelChange()"
+                <!-- <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="selectedLabel" (ionChange)="labelChange()"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs" interface="popover" label-placement="floating">
                   <ion-select-option *ngFor="let l of labelByList" value={{l.value}} class="text-xs">
                     <div class="flex flex-row justify-start items-center">
@@ -438,7 +438,7 @@
               </div>
               <div *ngIf="bll.areaTypes?.length>0" class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Filter By Area Type</p>
-                <ion-select [(ngModel)]="bll.selectedAreaTypes" (ionChange)="bll.applyFilters()"
+                <ion-select mode="md" [(ngModel)]="bll.selectedAreaTypes" (ionChange)="bll.applyFilters()"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
                   placeholder="Select Area Type" [multiple]="true" interface="popover" label-placement="floating"
                   [interfaceOptions]="{size: 'cover'}">
@@ -452,9 +452,9 @@
               </div>
               <div *ngIf="bll.amenities?.length>0" class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Filter By Amenities</p>
-                <ion-select [(ngModel)]="bll.selectedAmenities" (ionChange)="bll.applyFilters()"
+                <ion-select mode="md" [(ngModel)]="bll.selectedAmenities" (ionChange)="bll.applyFilters()"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
-                  placeholder="Select Amenities" [multiple]="true" interface="popover"
+                  placeholder="Select Amenities" [multiple]="true" interface="popover" label-placement="floating"
                   [interfaceOptions]="{size: 'cover'}">
                   <ion-select-option *ngFor="let amenity of bll.amenities" value="{{ amenity.AmenityId }}"
                     class="text-xs">

@@ -134,7 +134,7 @@
 
           <ng-container matColumnDef="header-useInCapacity">
             <th mat-header-cell *matHeaderCellDef="let a" [attr.colspan]="1" class="center-text">
-              <ion-select [formControl]="useInCapacityFilter" [interfaceOptions]="{size: 'cover'}"
+              <ion-select mode="md" [formControl]="useInCapacityFilter" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
                 style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option *ngFor="let option of capacityOptions" value="{{option.value}}">

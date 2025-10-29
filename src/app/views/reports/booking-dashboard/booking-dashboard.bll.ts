@@ -2,6 +2,7 @@ import { Injectable, Injector } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { BehaviorSubject, Observable, Subject, take } from 'rxjs';
 import { BaseReportBll } from '../base.report.bll';
+import { MapService } from '../../../services/map/map.service';
 
 @Injectable()
 export class BookingDashboardBll extends BaseReportBll {
@@ -56,7 +57,7 @@ export class BookingDashboardBll extends BaseReportBll {
 
   least_booked: any;
 
-  constructor(injector: Injector) {
+  constructor(injector: Injector, private mapService: MapService) {
     super(injector);
   }
 
@@ -159,6 +160,8 @@ export class BookingDashboardBll extends BaseReportBll {
         text: building.buildingName
       }
       building.label = label
+      // Advanced marker content for MapAdvancedMarker
+      building.content = this.mapService.createAdvancedContent(building.buildingName, icon.url);
 
     })
     this.mapBuildings = this.allMapBuildings
@@ -1166,18 +1169,10 @@ export class BookingDashboardBll extends BaseReportBll {
     await this.getAdvanceBookingData(start, end)
   }
 
-  clickBuilding(e) {
+  clickBuilding(building) {
     this.showBuildingInfo = true
-    // this.reportTotalAreaCount=0
-    this.mapBuildings.forEach((building: any) => {
-      if ((+building.latlng.split(',')[0] == e.latitude) && (+building.latlng.split(',')[1] == e.longitude)) {
-        this.building = building.BuildingId
-        this.bookingDashboardForm.controls['buildingId'].setValue(this.building.toString());
-        // this.mapBuilding = building;
-        //this.reportTotalAreaCount=parseInt(building.sensor_area_count)
-        return;
-      }
-    })
+    this.building = building.BuildingId
+    this.bookingDashboardForm.controls['buildingId'].setValue(this.building.toString());
     let url = `/reports/building-details?buildingId=${this.building}`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1))
@@ -1273,5 +1268,7 @@ export class BookingDashboardBll extends BaseReportBll {
     return this.amenities.asObservable();
   }
   //#endregion Observable Getters
+
+  
 
 }

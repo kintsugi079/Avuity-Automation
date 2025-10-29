@@ -57,12 +57,12 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   constructor(
+    private router: Router,
     private api: ApiService,
     private toast: ToastService,
-    private modalController: ModalController,
-    private router: Router
+    private modalController: ModalController
   ) {
-
+    // noop
   }
 
   ngOnInit(): void {
@@ -169,8 +169,6 @@ export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
   async showEditDialog(feature) {
-
-
     feature.unset('interactions');
     const writer = new GeoJSON();
     const geoJsonFeature = JSON.parse(writer.writeFeature(feature));
@@ -744,4 +742,5 @@ function getAvailableZones(service, sensorId, motionZoneId) {
         }
       });
   });
+
 }

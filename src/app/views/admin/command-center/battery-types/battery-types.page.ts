@@ -106,7 +106,8 @@ export class BatteryTypesPage extends BasePage implements OnInit {
       });
   }
 
-  presentPopover(type: BatteryType): void {
+  presentPopover(event: any, type: BatteryType): void {
+    this.stopEvent(event);
     type['isOpen'] = true;
   }
 

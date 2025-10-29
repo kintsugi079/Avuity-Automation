@@ -17,7 +17,7 @@
 
 <ion-content>
 
-  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
   <div *ngIf="!isLoading" class="mt-1">
     <div class="grid grid-cols-4 justify-items-start bg-primary-background-light px-4 py-1">
@@ -74,7 +74,7 @@
       <ion-label class="text-black text-xs">{{areaDetails.areaTypeName}}</ion-label>
       <ion-label class="text-black text-xs">{{areaDetails.capacity}}</ion-label>
       <ng-container *ngIf="areaDetails.amenities?.length > 0">
-        <ion-label class=" {{isMobileDevice ? 'w-48' : 'w-64'}} text-black text-xs ">
+        <ion-label class="{{isMobileDevice ? 'w-48' : 'w-64'}} text-black text-xs ">
           <span *ngFor="let amenity of areaDetails.amenities; let i = index">
             {{amenity.Name}}<span *ngIf="i !== areaDetails.amenities?.length-1">, </span>
           </span>
@@ -131,7 +131,7 @@
       <ion-label class="text-black text-xs  py-2 w-full">{{editAreaDetails.floorName}}</ion-label>
       <ion-label class="text-black text-xs  py-2 w-full">{{editAreaDetails.areaName}}</ion-label>
     </div>
-    <div class=" flex flex-row items-center mt-4 px-4 space-x-2">
+    <div class="flex flex-row items-center mt-4 px-4 space-x-2">
       <ion-label class="text-black text-sm font-semibold">
         {{'Reserve-popup.calendar.booking-dates' | translate}}
       </ion-label>
@@ -153,15 +153,15 @@
       <!--Code Block for white tooltip ends-->
     </div>
     <div>
-      <ion-progress-bar *ngIf="isCalendarLoading" type="indeterminate"></ion-progress-bar>
-      <div [hidden]="isCalendarLoading" class="border-2 rounded-sm border-gray-50">
-        <mat-calendar [style.height.px]="300" class="custom-calendar" [dateClass]="dateClass"
-          [dateFilter]="bll.filterDates" (selectedChange)="onDateSelected($event)">
+      <ion-progress-bar class="fixed" *ngIf="isCalendarLoading" type="indeterminate"></ion-progress-bar>
+      <div class="border-2 rounded-sm border-gray-50">
+        <mat-calendar class="custom-calendar" [dateClass]="dateClass" [dateFilter]="bll.filterDates"
+          (selectedChange)="onDateSelected($event)" (viewChanged)="onViewChanged($event)">
         </mat-calendar>
       </div>
     </div>
     <div class="mt-2">
-      <div class=" flex flex-row items-center mt-4 px-4 space-x-2">
+      <div class="flex flex-row items-center mt-4 px-4 space-x-2">
         <ion-label class="text-black text-sm font-semibold">
           {{'Reserve-popup.time.booking-time' | translate}}
         </ion-label>
@@ -182,10 +182,10 @@
         <!--Code Block for white tooltip ends-->
       </div>
       <div class="flex flex-col">
-        <div class="grid grid-cols-2  justify-items-center">
+        <div class="grid grid-cols-2 justify-items-center">
           <ion-item id="click-trigger-start" lines="none">
-            <mat-spinner color="primary" class="custom-spinner" *ngIf="isRestrictionsLoading" diameter="20">
-            </mat-spinner>
+            <!-- <mat-spinner color="primary" class="custom-spinner" *ngIf="isRestrictionsLoading" diameter="20">
+            </mat-spinner> -->
             <div class="custom-form-field-reserve items-center">
               <mat-label>{{'General.start-time' | translate}}</mat-label>
               <div class="flex justify-between items-center w-full h-full">
@@ -208,8 +208,8 @@
             </div>
           </ion-item>
           <ion-item id="click-trigger-end" lines="none">
-            <mat-spinner color="primary" class="custom-spinner" *ngIf="isRestrictionsLoading" diameter="20">
-            </mat-spinner>
+            <!-- <mat-spinner color="primary" class="custom-spinner" *ngIf="isRestrictionsLoading" diameter="20">
+            </mat-spinner> -->
             <div class="custom-form-field-reserve items-center">
               <mat-label>{{'General.end-time' | translate}}</mat-label>
               <div class="flex justify-between items-center w-full h-full">

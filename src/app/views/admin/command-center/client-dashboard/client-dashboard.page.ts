@@ -1,11 +1,9 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ClientDashboardBll } from './client-dashboard.bll';
-import { BaseReport } from '../../../reports/base.report';
-import { Subject, fromEvent, takeUntil } from 'rxjs';
-import { ModalController } from '@ionic/angular';
-import { DownGatewaysModalPage } from '../../../components/down-gateways-modal/down-gateways-modal.page';
-import moment from 'moment';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import $ from 'jquery';
+import moment from 'moment';
+import { DownGatewaysModalPage } from '../../../components/down-gateways-modal/down-gateways-modal.page';
+import { BaseReport } from '../../../reports/base.report';
+import { ClientDashboardBll } from './client-dashboard.bll';
 
 @Component({
   standalone: false,
@@ -14,113 +12,105 @@ import $ from 'jquery';
   styleUrls: ['./client-dashboard.page.scss'],
   providers: [ClientDashboardBll]
 })
-export class ClientDashboardPage extends BaseReport implements OnInit, OnDestroy{
+export class ClientDashboardPage extends BaseReport implements OnInit {
 
   @ViewChild(DownGatewaysModalPage) private downGateways!: DownGatewaysModalPage;
 
-  showToolTip = false;
+  isLoading: boolean;
 
-  openModal = false;
+  isNotesLoading: boolean;
 
-  private unsubscriber : Subject<void> = new Subject<void>();
+  showToolTip: boolean = false;
 
-  constructor( public bll: ClientDashboardBll,
-    private modal:ModalController) {
+  openModal: boolean = false;
+
+  constructor(public bll: ClientDashboardBll) {
     super(bll);
-    //Prevent browser back button. Need to move this to command center page
-    history.pushState(null, '');
-    fromEvent(window, 'popstate').pipe(
-      takeUntil(this.unsubscriber)
-    ).subscribe((_) => {
-      history.pushState(null, '');
-    });
   }
 
-  async ngOnInit(): Promise<void> {
-    await this.bll.getSensorStatus();
+  ngOnInit(): void {
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.isNotesLoading$.subscribe(x => this.isNotesLoading = x));
+    this.bll.getSensorStatus();
   }
-  
-  merge(a, b, i=0) {
+
+  private merge(a: any, b: any, i: number = 0): any[] {
     return a.slice(0, i).concat(b, a.slice(i));
   }
 
-  setInputFocus(){
+  setInputFocus(): void {
     $('.md-drppicker').hide();
-    setTimeout(function(){
-        $('.md-drppicker').css({"top": $('#date-picker').offset().top+20+"px"});
-        $('.md-drppicker').show();
-      },500);
+    setTimeout(function () {
+      $('.md-drppicker').css({ "top": $('#date-picker').offset().top + 20 + "px" });
+      $('.md-drppicker').show();
+    }, 500);
   }
 
-  loadSensorTableData(node){
-    if(node.level==4){return}
-    let nodeIndex = this.bll.sensorTable.sensorTotalData.findIndex(i=>i.uid==node.uid) + 1;
+  loadSensorTableData(node: any): void {
+    if (node.level == 4) {
+      return;
+    }
+    let nodeIndex = this.bll.sensorTable.sensorTotalData.findIndex(i => i.uid == node.uid) + 1;
     node.expanded = !node.expanded;
     let data = null;
 
-    if(node.id=='client'){
-      data = this.bll.countDataByType([], 'client','', '', 1, node.client);
-    }else if(node.level==1){   
-      data = this.bll.countDataByType([], 'locationName','client', node.id, 2, node.client);
-    }else if(node.level==2){
-       data = this.bll.countDataByType([], 'buildingName', 'locationName', node.id, 3, node.client);
-    } else if(node.level==3){
-       data = this.bll.countDataByType([], 'floorName', 'buildingName', node.id, 4, node.client);
+    if (node.id == 'client') {
+      data = this.bll.countDataByType([], 'client', '', '', 1, node.client);
+    } else if (node.level == 1) {
+      data = this.bll.countDataByType([], 'locationName', 'client', node.id, 2, node.client);
+    } else if (node.level == 2) {
+      data = this.bll.countDataByType([], 'buildingName', 'locationName', node.id, 3, node.client);
+    } else if (node.level == 3) {
+      data = this.bll.countDataByType([], 'floorName', 'buildingName', node.id, 4, node.client);
     }
 
-    if(node.expanded){
+    if (node.expanded) {
       this.bll.sensorTable.sensorTotalData = this.merge(this.bll.sensorTable.sensorTotalData, data, nodeIndex);
       this.bll.sensorTable.sensorTotalData = [...this.bll.sensorTable.sensorTotalData];
-    }else{
-      let lastIndex = this.bll.sensorTable.sensorTotalData.findIndex((item, index)=>{return item.level==node.level && index>nodeIndex });
-      if(lastIndex<=0){
-        lastIndex = this.bll.sensorTable.sensorTotalData.findLastIndex((item, index)=>{return item.level>node.level && index>=nodeIndex }) + 1;
+    } else {
+      let lastIndex = this.bll.sensorTable.sensorTotalData.findIndex((item, index) => { return item.level == node.level && index > nodeIndex });
+      if (lastIndex <= 0) {
+        lastIndex = this.bll.sensorTable.sensorTotalData.findLastIndex((item, index) => { return item.level > node.level && index >= nodeIndex }) + 1;
       }
-      this.bll.sensorTable.sensorTotalData.splice(nodeIndex, lastIndex-nodeIndex);
+      this.bll.sensorTable.sensorTotalData.splice(nodeIndex, lastIndex - nodeIndex);
       this.bll.sensorTable.sensorTotalData = [...this.bll.sensorTable.sensorTotalData];
     }
-  
-    //this.table.renderRows();
-    //this.treeControl.toggle(node)
-
   }
 
-  loadSensorNotesTableData(node){
-    let nodeIndex = this.bll.sensorNotesTableData.findIndex(i=>i.uid==node.uid) + 1;
+  loadSensorNotesTableData(node: any): void {
+    let nodeIndex = this.bll.sensorNotesTableData.findIndex(i => i.uid == node.uid) + 1;
     node.expanded = !node.expanded;
 
-    if(node.expanded){
+    if (node.expanded) {
       this.bll.sensorNotesTableData = this.merge(this.bll.sensorNotesTableData, node.children, nodeIndex);
       this.bll.sensorNotesTableData = [...this.bll.sensorNotesTableData];
-    }else{
-      let lastIndex = this.bll.sensorNotesTableData.findIndex((item, index)=>{return item.level==node.level && index>nodeIndex });
-      if(lastIndex<=0){
-        lastIndex = nodeIndex + node.children.length  + 1;
+    } else {
+      let lastIndex = this.bll.sensorNotesTableData.findIndex((item, index) => { return item.level == node.level && index > nodeIndex });
+      if (lastIndex <= 0) {
+        lastIndex = nodeIndex + node.children.length + 1;
       }
-      this.bll.sensorNotesTableData.splice(nodeIndex, lastIndex-nodeIndex);
+      this.bll.sensorNotesTableData.splice(nodeIndex, lastIndex - nodeIndex);
       this.bll.sensorNotesTableData = [...this.bll.sensorNotesTableData];
     }
-
   }
 
-  choosedDate(event) {
+  choosedDate(event: any): any {
     if (event.startDate) {
-      this.bll.dateRange.from = event.startDate.format('YYYY-MM-DD')
-      this.bll.dateRange.to = event.endDate.format('YYYY-MM-DD')
+      this.bll.dateRange.from = event.startDate.format('YYYY-MM-DD');
+      this.bll.dateRange.to = event.endDate.format('YYYY-MM-DD');
     }
   }
-  
 
-  mouseleave(index) {
+  mouseleave(_index: number): void {
     this.showToolTip = false;
-   }
- 
-   mouseover(index) {
-     this.showToolTip = true;
-   }
+  }
 
-   async showDownSensors(node, type){
-    if((type.gatewayType || type.sensorType) && node.FloorId && node[type.gatewayType?type.gatewayType:type.sensorType].downCount>0){
+  mouseover(_index: number): void {
+    this.showToolTip = true;
+  }
+
+  showDownSensors(node, type): void {
+    if ((type.gatewayType || type.sensorType) && node.FloorId && node[type.gatewayType ? type.gatewayType : type.sensorType].downCount > 0) {
       node.gatewayType = type.gatewayType;
       node.sensorType = type.sensorType;
       this.openModal = true;
@@ -128,37 +118,37 @@ export class ClientDashboardPage extends BaseReport implements OnInit, OnDestroy
     }
   }
 
-  async gotoSensorMap(client, buildingId, floorId) {     
-    let url = 'https://'+client+'.avuity.com/VuSpace2/#/sensor-map';
-    if(buildingId){
-      url+='?buildingId='+buildingId;
+  async gotoSensorMap(client, buildingId, floorId) {
+    let url = 'https://' + client + '.avuity.com/VuSpace2/#/sensor-map';
+    if (buildingId) {
+      url += '?buildingId=' + buildingId;
     }
-    if(floorId){
-      url+='&floorId='+floorId;
+    if (floorId) {
+      url += '&floorId=' + floorId;
     }
-    window.open(url,'_blank');
+    window.open(url, '_blank');
   }
 
-  async gotoSensorDetail(client, type, floorId) {     
-    let url = 'https://'+client+'.avuity.com/VuSpace2/#/down-sensors';
-    if(type){
-      url+='?sensortype='+type;
+  async gotoSensorDetail(client, type, floorId) {
+    let url = 'https://' + client + '.avuity.com/VuSpace2/#/down-sensors';
+    if (type) {
+      url += '?sensortype=' + type;
     }
-    if(floorId){
-      url+='&floorid='+floorId;
+    if (floorId) {
+      url += '&floorid=' + floorId;
     }
-    window.open(url,'_blank');
+    window.open(url, '_blank');
   }
 
-  gotoGatewayDetail(client, type, floorId) {      
-    let url = 'https://'+client+'.avuity.com/VuSpace2/#/down-gateways';
-    if(type){
-      url+='?gatewaytype='+type;
+  gotoGatewayDetail(client, type, floorId): void {
+    let url = 'https://' + client + '.avuity.com/VuSpace2/#/down-gateways';
+    if (type) {
+      url += '?gatewaytype=' + type;
     }
-    if(floorId){
-      url+='&floorid='+floorId;
+    if (floorId) {
+      url += '&floorid=' + floorId;
     }
-    window.open(url,'_blank');
+    window.open(url, '_blank');
   }
 
   formatDate(value: string): string {
@@ -169,13 +159,8 @@ export class ClientDashboardPage extends BaseReport implements OnInit, OnDestroy
     return moment.utc(value).local().format('MM-DD-YYYY hh:mm A');
   }
 
-  onModalDismissed(event: any): void {
-   this.openModal = false;
-  }
-
-  ngOnDestroy(): void {
-    this.unsubscriber.next();
-    this.unsubscriber.complete();
+  onModalDismissed(_event: any): void {
+    this.openModal = false;
   }
 
 }

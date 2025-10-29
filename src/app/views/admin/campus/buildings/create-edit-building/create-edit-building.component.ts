@@ -1,20 +1,17 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { BasePage } from '../../../../../commons/base.page';
+import { integerValidator, timeRangeValidator } from '../../../../../commons/validators';
 import { toBoolean } from '../../../../../utils/utils';
 import { Building } from '../../model';
 import { CreateEditBuildingBll } from './create-edit-building.bll';
-import { integerValidator, timeRangeValidator } from '../../../../../commons/validators';
 
 interface DialogData {
   type: string;
   building: Building;
   locationId: string;
 }
-
-// removed inline timeValidator in favor of shared validator
-
 
 @Component({
   standalone: false,
@@ -57,16 +54,16 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
   ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.locations$.subscribe(res => {
-      this.locations = res
+      this.locations = res;
       if (this.locations && this.locationId) {
-        this.form.controls['LocationId'].setValue(this.locationId)
+        this.form.controls['LocationId'].setValue(this.locationId);
       }
-      this.bll.checkAllowedBookings()
+      this.bll.checkAllowedBookings();
     }));
     this.addSubscription(this.bll.isAllowedBooking$.subscribe(res => {
       if (res) {
-        this.allowedBooking = res
-        this.form.controls['is_allowed_booking'].setValue(res)
+        this.allowedBooking = res;
+        this.form.controls['is_allowed_booking'].setValue(res);
         if (res == 1) {
           this.form.get('bookingDays').setValidators(Validators.required);
           this.form.get('bookingTime').setValidators(Validators.required);
@@ -79,7 +76,7 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
       }
     }));
 
-    this.populateLocations()
+    this.populateLocations();
     if (this.type == 'edit') {
       this.form.patchValue(this.buildingData);
       this.form.controls['latlng'].disable();
@@ -112,12 +109,12 @@ export class CreateEditBuildingComponent extends BasePage implements OnInit {
     }, { validators: timeRangeValidator('bookingStartTime', 'bookingEndTime') });
   }
 
-  populateLocations() {
-    this.bll.loadLocations()
+  populateLocations(): void {
+    this.bll.loadLocations();
   }
 
-  onCreateUpdateBuilding() {
-    this.bll.createUpdateBuilding(this.form.value)
+  onCreateUpdateBuilding(): void {
+    this.bll.createUpdateBuilding(this.form.value);
   }
 
   onCancel(): void {

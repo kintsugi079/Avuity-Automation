@@ -1,31 +1,39 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, QueryList, ViewChildren } from '@angular/core';
-import { MatTable, MatTableDataSource } from '@angular/material/table';
-import { Router } from '@angular/router';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatTable, MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import $ from 'jquery';
 import { Observable } from 'rxjs';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { baseUrl, celsiusToFahrenheit, fahrenheitToCelsius } from '../../../utils/utils';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { BaseReport } from '../base.report';
 import { TemperatureReportBll } from './temperature-report.bll';
 import { NestedTable } from './temperature-report.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-temperature-report',
   templateUrl: './temperature-report.page.html',
   styleUrls: ['./temperature-report.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatTableModule,
+    MatDateRangeModule
+  ],
   providers: [ChartService, TemperatureReportBll],
   animations: [
     trigger('detailExpand', [
       state('collapsed', style({ height: '0px', minHeight: '0' })),
       state('expanded', style({ height: '*' })),
-      transition(
-        'expanded <=> collapsed',
-        animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')
-      )
+      transition('expanded <=> collapsed', animate('300ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ])
   ]
 })
@@ -36,25 +44,39 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
   data: NestedTable[];
 
   dataSource: MatTableDataSource<NestedTable>;
+
   tableData: NestedTable[] = [];
+
   columnsToDisplay = ['name', 'areaCount', 'avgDayTime', 'avgNightTime', 'coldAreas', 'hotAreas', 'avgHumidity', 'empty'];
+
   innerDisplayedColumns = ['name', 'areaCount', 'avgDayTime', 'avgNightTime', 'coldAreas', 'hotAreas', 'avgHumidity', 'empty'];
+
   innerInnerDisplayedColumns = ['name', 'areaCount', 'avgDayTime', 'avgNightTime', 'coldAreas', 'hotAreas', 'avgHumidity', 'Show Floor Map'];
+
   expandedElement: NestedTable | null;
+
   expandedElements: any[] = [];
 
   isMobileDevice: boolean;
+
   isLoading$: Observable<boolean>;
+
   isDaytimeTempLoading$: Observable<boolean>;
+
   isNighttimeTempLoading$: Observable<boolean>;
 
   isResponseLoading$: Observable<boolean>;
+
   isScatterPlotChartsFetched$: Observable<boolean>;
+
   isTableLoading$: Observable<boolean>
+
   start: string;
+
   showCharts: boolean = false //remove me
 
   end: string;
+
   TREE_DATA: NestedTable[] = [];
 
   //temp alerts
@@ -89,8 +111,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     private device: DeviceService,
     protected chart: ChartService,
     public bll: TemperatureReportBll,
-    private cd: ChangeDetectorRef,
-    private router: Router
+    private cd: ChangeDetectorRef
   ) {
     super(bll, chart);
     this.isMobileDevice = this.device.isMobile();
@@ -276,13 +297,13 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
   }
 
   //navigate to heat Map
-  navigateToHeatMap(floor) {
-    let url = this.router.serializeUrl(this.router.createUrlTree(['/heat-map'], {
+  navigateToHeatMap(floor: any): void {
+    let url = this.bll.router.serializeUrl(this.bll.router.createUrlTree(['/heat-map'], {
       queryParams: {
         floorId: floor.id,
         startDate: this.moment(this.bll.calendarChartData.selectedDate).format('YYYY-MM-DD'),
       }
-    }))
+    }));
     url = `${baseUrl}${url}`;
     const newTab = window.open(url, '_blank');
 
