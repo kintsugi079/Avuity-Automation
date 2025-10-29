@@ -1,7 +1,6 @@
 import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
-import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
 import { catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
@@ -23,9 +22,9 @@ export class DatePickerBll extends BaseBll {
 
   private myBookings: any[];
 
-  private dayName: string[] = [];
+  // private dayName: string[] = [];
 
-  private monthName: string[] = [];
+  // private monthName: string[] = [];
 
   weeklyLimit: number;
 
@@ -55,16 +54,13 @@ export class DatePickerBll extends BaseBll {
   private daysConfigSubject = new Subject<any>();
   daysConfig$ = this.daysConfigSubject.asObservable();
 
-  constructor(
-    protected injector: Injector,
-    private translate: TranslateService
-  ) {
+  constructor(protected injector: Injector) {
     super(injector);
     this.storage.getLanguage().then((lang: Language) => {
       if (lang) {
         this._moment.locale(lang.TranslationFile);
       }
-    })
+    });
   }
 
   async getDatesAvailability(floorId: string, month: number, date: any, type: string, isPreSelected?: boolean): Promise<void> {
@@ -275,7 +271,6 @@ export class DatePickerBll extends BaseBll {
         ).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDate, type, isPreSelected);
-        console.log('totalSumw', totalSumw);
         if (totalSumw >= this.weeklyLimit) {
           const range: any[] = [];
           weekRange.forEach((wr: any) => {
@@ -299,30 +294,30 @@ export class DatePickerBll extends BaseBll {
 
     //#endregion Disable Dates based on Weekly Limit Check
 
-    this.dayName = [
-      this.translate.instant('Date-picker.weekdays.sun_1'),
-      this.translate.instant('Date-picker.weekdays.mon_1'),
-      this.translate.instant('Date-picker.weekdays.tue_1'),
-      this.translate.instant('Date-picker.weekdays.wed_1'),
-      this.translate.instant('Date-picker.weekdays.thu_1'),
-      this.translate.instant('Date-picker.weekdays.fri_1'),
-      this.translate.instant('Date-picker.weekdays.sat_1')
-    ];
+    // this.dayName = [
+    //   this.translate.instant('Date-picker.weekdays.sun_1'),
+    //   this.translate.instant('Date-picker.weekdays.mon_1'),
+    //   this.translate.instant('Date-picker.weekdays.tue_1'),
+    //   this.translate.instant('Date-picker.weekdays.wed_1'),
+    //   this.translate.instant('Date-picker.weekdays.thu_1'),
+    //   this.translate.instant('Date-picker.weekdays.fri_1'),
+    //   this.translate.instant('Date-picker.weekdays.sat_1')
+    // ];
 
-    this.monthName = [
-      this.translate.instant('Date-picker.months.jan'),
-      this.translate.instant('Date-picker.months.feb'),
-      this.translate.instant('Date-picker.months.mar'),
-      this.translate.instant('Date-picker.months.apr'),
-      this.translate.instant('Date-picker.months.may'),
-      this.translate.instant('Date-picker.months.jun'),
-      this.translate.instant('Date-picker.months.jul'),
-      this.translate.instant('Date-picker.months.aug'),
-      this.translate.instant('Date-picker.months.sep'),
-      this.translate.instant('Date-picker.months.oct'),
-      this.translate.instant('Date-picker.months.nov'),
-      this.translate.instant('Date-picker.months.dec')
-    ];
+    // this.monthName = [
+    //   this.translate.instant('Date-picker.months.jan'),
+    //   this.translate.instant('Date-picker.months.feb'),
+    //   this.translate.instant('Date-picker.months.mar'),
+    //   this.translate.instant('Date-picker.months.apr'),
+    //   this.translate.instant('Date-picker.months.may'),
+    //   this.translate.instant('Date-picker.months.jun'),
+    //   this.translate.instant('Date-picker.months.jul'),
+    //   this.translate.instant('Date-picker.months.aug'),
+    //   this.translate.instant('Date-picker.months.sep'),
+    //   this.translate.instant('Date-picker.months.oct'),
+    //   this.translate.instant('Date-picker.months.nov'),
+    //   this.translate.instant('Date-picker.months.dec')
+    // ];
 
     // Store daysConfig in calendarOptions for dateClass function to access
     this.calendarOptions.daysConfig = _daysConfig;
@@ -416,10 +411,7 @@ export class DatePickerBll extends BaseBll {
       this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') === dateString
     );
 
-    if (dayConfig) {
-      return dayConfig.cssClass || '';
-    }
-    return '';
+    return dayConfig?.cssClass || '';
   };
 
   filterDates = (date: Date | null): boolean => {

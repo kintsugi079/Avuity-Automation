@@ -184,12 +184,15 @@ export class DatePickerPage extends BasePage implements OnInit, DoCheck {
     if (view !== 'month') {
       return '';
     }
+
     const dateString = this.moment(cellDate).tz(this.bll.timeZone).format('YYYY-MM-DD');
+
     if (this.isMultiSelect && this.selectedDates.some(selected => this.moment(selected).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString)) {
       return 'cal-selected';
     } else if (this.selectedDate && this.moment(this.selectedDate).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString) {
-      return 'cal-selected';
+      return this.bll.dateClass(cellDate, view) || 'cal-selected';
     }
+
     return this.bll.dateClass(cellDate, view);
   };
 
