@@ -54,6 +54,10 @@ export class DetailBll {
     private translate: TranslateService,
     private detailChangeService: DetailChangeService
   ) {
+   this.initData();
+  }
+
+  public initData() {
     this.date = moment().format("YYYY-MM-DD");
     this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
   }
@@ -162,6 +166,7 @@ export class DetailBll {
     }
   }
 
+
   onDateChange(event: any): void {
     this.date = moment(event).format('YYYY-MM-DD');
     this.bookingsNotFound = false;
@@ -189,13 +194,14 @@ export class DetailBll {
 
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+    
     // Only apply classes in month view
     if (view !== 'month') {
       return '';
     }
     const dateString = moment(cellDate).format('YYYY-MM-DD');
 
-     if(this.date === dateString){
+    if(this.date === dateString){
       return 'cal-selected';
     }
     // Find the day configuration for this date
@@ -206,7 +212,6 @@ export class DetailBll {
     if (dayConfig) {
       return dayConfig.cssClass || '';
     }
-
 
     return '';
   };

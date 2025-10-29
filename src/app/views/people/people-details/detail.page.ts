@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 import { DetailBll } from './detail.bll';
+import { MatCalendar } from '@angular/material/datepicker';
 
 @Component({
   standalone: false,
@@ -66,9 +67,8 @@ export class DetailPage implements OnInit {
     }
   }
 
-  onDateClick(date: Date): void {
-    const clickedDate = moment(date).format('YYYY-MM-DD');
-    this.bll.onDateChange(clickedDate);
+onDateClick(date: Date): void {
+    this.bll.onDateChange(date);
     if (this.calendar) {
       this.calendar.updateTodaysDate();
     }
