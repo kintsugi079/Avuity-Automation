@@ -198,7 +198,7 @@ export class MapBll extends BaseBll {
             if (this.isDestroyed) {
               return;
             }
-            const advanceBookingDays = +res.building.advanceBookingdays;
+            const advanceBookingDays: number = res.building.advanceBookingdays;
             if (advanceBookingDays > 0) {
               selectedDate = this.moment().add(advanceBookingDays - 1, 'days').format('YYYY-MM-DD');
             }
@@ -220,39 +220,35 @@ export class MapBll extends BaseBll {
   }
 
   private checkIfValidDate(selectedDate: any, restrictions: any): any {
-    let resolve = true;
+    let resolve: boolean = true;
     if (!restrictions.weekdaysAllowed.includes(this.moment(selectedDate).locale('en').format('ddd'))) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate, restrictions);
     }
-
     if (restrictions.datesBlocked?.length > 0
       && restrictions.datesBlocked.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate, restrictions);
     }
-
     if (restrictions.floorCapacity && restrictions.floorDates?.length > 0
       && restrictions.floorDates.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate, restrictions);
     }
-
-    const weeklyLimit: number = restrictions.userWeeklyLimit;
-    if (weeklyLimit) {
+    if (restrictions.userWeeklyLimit) {
       const startWeek = this.moment(selectedDate).startOf('week');
       const endWeek = this.moment(selectedDate).endOf('week');
       const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
-      let bookedCount: number = 0;
+      let bookedCount = 0;
       weekRange.forEach((wr) => {
         if (restrictions.userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
           bookedCount++;
         }
-      });
-      if (bookedCount >= weeklyLimit) {
+      })
+      if (bookedCount >= restrictions.userWeeklyLimit) {
         if (restrictions.userBookedDates.includes(selectedDate)) {
           resolve = true;
         } else {
@@ -262,7 +258,6 @@ export class MapBll extends BaseBll {
         }
       }
     }
-
     if (resolve) {
       return selectedDate;
     }
@@ -281,6 +276,13 @@ export class MapBll extends BaseBll {
 
   clearRecentBookings(): void {
     recentBookings$.next([]);
+  }
+
+  clearAmenitiesFilter(): void {
+    const amenities = this.amenitiesSubject?.getValue();
+    if (amenities?.length) {
+      amenities.length = 0;
+    }
   }
 
   getMapData(floorId: string, date: any, startTime: any, endTime: any,

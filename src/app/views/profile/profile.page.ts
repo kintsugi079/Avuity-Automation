@@ -390,7 +390,6 @@ export class ProfilePage extends BasePage implements OnInit {
             if (this.userType == 'office365' && isIntune == 'true') {
               const { IntuneMAM } = await import('@ionic-enterprise/intune'); // To avoid import on web
               const enrolled = await IntuneMAM.enrolledAccount()
-              console.log('Enrolled Account ', enrolled);
               if (enrolled?.upn) {
                 try {
                   await IntuneMAM.deRegisterAndUnenrollAccount(enrolled);

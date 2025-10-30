@@ -23,11 +23,9 @@
     </div>
   </div>
 
-  <div class="calendar-container" style="position: relative;" [style.display]="isLoading ? 'none' : 'block'">
-    <mat-calendar [dateClass]="dateClass" [dateFilter]="bll.filterDates" (viewChanged)="onViewChanged($event)"
-      (selectedChange)="onDateClick($event)">
-    </mat-calendar>
-  </div>
+  <mat-calendar [hidden]="isLoading" [dateClass]="dateClass" [dateFilter]="bll.filterDates"
+    (viewChanged)="onViewChanged($event)" (selectedChange)="onDateClick($event)">
+  </mat-calendar>
 
   <div *ngIf="!isLoading" class="flex justify-around items-center pt-3 px-3">
     <div class="{{isMobileDevice ? 'bg-green-500 h-1 w-6 rounded-md' : 'bg-green-500 h-1 w-8 rounded-md'}}">
