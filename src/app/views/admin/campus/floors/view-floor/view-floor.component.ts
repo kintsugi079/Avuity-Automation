@@ -205,7 +205,7 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   getSelectedDatesDisplay(): string {
     const length = this.selectedDates?.length;
     if (!length) {
-      return 'Select Date(s)...';
+      return 'Select Dates...';
     }
 
     if (length == 1) {

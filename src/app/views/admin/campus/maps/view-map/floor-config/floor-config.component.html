@@ -1,12 +1,10 @@
 <button matIconButton tabindex="-1" class="close-button" aria-label="close dialog" mat-dialog-close>
-    <mat-icon style="opacity: 0.70;">close</mat-icon>
+    <mat-icon class="opacity-70">close</mat-icon>
 </button>
 
-<div class="flex flex-row items-center gap-x-3 !cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane"
-    cdkDragHandle>
-    <mat-icon class="header-icon">room_preferences</mat-icon>
-    <h1 mat-dialog-title>Floor Configuration</h1>
-</div>
+<h1 mat-dialog-title class="!cursor-move" cdkDrag cdkDragRootElement=".cdk-overlay-pane" cdkDragHandle>
+    Floor Configuration
+</h1>
 
 <ion-progress-bar [class.invisible]="!isLoading" type="indeterminate"></ion-progress-bar>
 

@@ -23,17 +23,16 @@ export const AdminGuard: CanActivateFn = (
             }
             resolve(false);
         } else {
-            const user = await storage.getUser();
+            const user: any = await storage.getUser();
             storage.emitUser(user);
             if (!user) {
                 router.navigate(['']);
                 resolve(false);
             } else if (user.adminAccess == 1) {
-                menu.updateMenu(false, true);
+                menu.updateMenu(true);
                 resolve(true);
             } else {
                 toast.presentToast('You don\'t have access to command center.', 2000, 'warn')
-                // menu.updateMenu();
                 if (url.startsWith('/admin') && router.url == '/') {
                     router.navigate(['home']);
                 }

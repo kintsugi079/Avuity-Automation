@@ -123,7 +123,7 @@
             <div class="flex flex-row space-x-2">
               <div class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
+                <ion-select mode="md" [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
                   [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -134,7 +134,8 @@
               </div>
               <div class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select [multiple]="true" (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
+                <ion-select mode="md" [multiple]="true" (ionChange)="bll.onBuildingChanged()"
+                  [(ngModel)]="bll.selectedBuilding"
                   [attr.disabled]="(!bll.location || bll.location === '' || bll.location === undefined)"
                   [interfaceOptions]="{size: 'cover'}" placeholder="Select Building(s)"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
@@ -146,7 +147,7 @@
               </div>
               <div class="w-1/4">
                 <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-                <ion-select [multiple]="true" [(ngModel)]="bll.selectedFloors" placeholder="Select Floor(s)"
+                <ion-select mode="md" [multiple]="true" [(ngModel)]="bll.selectedFloors" placeholder="Select Floor(s)"
                   [disabled]="!bll.selectedBuilding || bll.selectedBuilding.length==0"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   [interfaceOptions]="{size: 'cover'}" label-placement="floating">
@@ -186,24 +187,13 @@
         </div>
         <div class="w-full h-full flex flex-col px-2">
           <div class="w-full flex items-center gap-x-2">
-            <div class="w-1/4">
-              <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
 
-              <input id="date-picker" type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)" drops="up"
-                [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false" [(ngModel)]="bll.dateSelection"
-                [alwaysShowCalendars]="true" [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges"
-                [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom Range' }"
-                [linkedCalendars]="true" (click)="adjustDatePickerPosition($event)" (blur)="afterBlurDatePicker($event)"
-                class=" w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4"
-                placeholder="Select date..." />
-              <ion-text color="danger" *ngIf="datePickerError">
-                <div class="text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                    color="danger" size="small"></ion-icon>
-                  <span>Invalid date range</span>
-                </div>
-              </ion-text>
+            <div class="w-1/4">
+              <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+              </mat-date-range>
             </div>
+
             <div class="w-2/5" class="field">
               <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
               <div class="flex flex-row text-center justify-start h-8 gap-x-0.5">

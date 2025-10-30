@@ -106,7 +106,7 @@ export class CurrentOccupancyBll extends BaseReportBll {
   private getMapData(floorId: string): void {
     this.busySubject.next(true);
     const uatMode = this.form?.get('uatMode')?.value ? 1 : 0;
-    const url = `map/sensor-data?floorId=${floorId}&uatMode=${uatMode}`;
+    const url = `map/sensor-data?floorId=${floorId}&uatMode=${uatMode}&with_line_counter_sensor=2`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1))
       .subscribe({

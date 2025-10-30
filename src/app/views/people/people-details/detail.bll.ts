@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { TranslateService } from '@ngx-translate/core';
 import moment from 'moment-timezone';
-import { BehaviorSubject, Observable, take } from 'rxjs';
+import { BehaviorSubject, lastValueFrom, Observable, take } from 'rxjs';
 import { ApiService } from '../../../services/api/api.service';
 import { DetailChangeService } from './detail-change.service';
 
@@ -16,7 +16,6 @@ export class DetailBll {
   bookings = [];
   bookingsList = [];
   bookingsNotFound = false;
-  selectedDate: Date;
   _daysConfig = [];
   dayName: string[] = [];
   monthName: string[] = [];
@@ -55,9 +54,12 @@ export class DetailBll {
     private translate: TranslateService,
     private detailChangeService: DetailChangeService
   ) {
+   this.initData();
+  }
+
+  public initData() {
     this.date = moment().format("YYYY-MM-DD");
     this.endDate = moment(this.date, "YYYY-MM-DD").add(30, 'd').toDate();
-    this.selectedDate = new Date();
   }
 
   public async getPeopleDetail(userId) {
@@ -156,30 +158,30 @@ export class DetailBll {
     // The calendar will handle date selection and we'll filter bookings based on selected date
   }
 
-
-
-  async translateMonths() {
+  private async translateMonths(): Promise<void> {
     for (let i = 0; i < 12; i++) {
-      await this.translate.get(this.monthPickerFormat[i]).toPromise().then((res: string) => {
+      await lastValueFrom(this.translate.get(this.monthPickerFormat[i])).then((res: string) => {
         this.monthPickerFormat[i] = res;
       });
     }
   }
 
-  async onDateChange(event) {
-    this.date = moment(event).format("YYYY-MM-DD");
+
+  onDateChange(event: any): void {
+    this.date = moment(event).format('YYYY-MM-DD');
     this.bookingsNotFound = false;
     if (this.bookingsList.length > 0) {
-      this.bookings = this.bookingsList.filter((b) => { return b.date === this.date })
+      this.bookings = this.bookingsList.filter((b) => b.date === this.date);
       if (this.bookings.length < 1) {
         this.bookingsNotFound = true;
       }
-    } else this.bookingsNotFound = true;
+    } else {
+      this.bookingsNotFound = true;
+    }
   }
 
   // Mat-calendar event handlers
   onDateClick(date: Date) {
-    this.selectedDate = date;
     this.date = moment(date).format("YYYY-MM-DD");
     this.bookingsNotFound = false;
     if (this.bookingsList.length > 0) {
@@ -192,12 +194,16 @@ export class DetailBll {
 
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
+    
     // Only apply classes in month view
     if (view !== 'month') {
       return '';
     }
     const dateString = moment(cellDate).format('YYYY-MM-DD');
 
+    if(this.date === dateString){
+      return 'cal-selected';
+    }
     // Find the day configuration for this date
     const dayConfig = this._daysConfig?.find(config =>
       moment(config.date).format('YYYY-MM-DD') === dateString
@@ -206,7 +212,6 @@ export class DetailBll {
     if (dayConfig) {
       return dayConfig.cssClass || '';
     }
-
 
     return '';
   };

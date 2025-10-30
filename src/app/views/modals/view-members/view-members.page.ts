@@ -45,7 +45,7 @@ export class ViewMembersPage {
           }
         });
     else
-      this.nav.navigateRoot('map',
+      this.nav.navigateForward('map',
         {
           state: {
             floorId: booking.FloorId,

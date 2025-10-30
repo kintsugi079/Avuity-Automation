@@ -4,8 +4,8 @@
       Area Category Analysis
     </ion-label>
     <a [href]="getPageLink()">
-      <button matButton="outlined" (click)="openLegacyVersion()" class="w-[130px] text-stone-500"
-        style="border-radius: 18px !important;">
+      <button matButton="outlined" (click)="openLegacyVersion()" class="w-[145px] text-stone-500 single-line"
+        style="border-radius: 18px !important">
         <span class="text-stone-500">Legacy Version</span>
       </button>
     </a>
@@ -244,7 +244,8 @@
           <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
           <ng-container matColumnDef="expandedDetail">
             <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumnsForCategory.length">
-              <div [id]="getRowId(row)" *ngIf="row.expanded" animate.enter="detail-expand-enter" animate.leave="detail-expand-leave" class="overflow-hidden">
+              <div [id]="getRowId(row)" [@detailExpand]="row.expanded ? 'expanded' : 'collapsed'"
+                class="overflow-hidden">
 
                 <div class="w-full p-4 pr-0">
                   <ng-container *ngTemplateOutlet="areaTypesTemp; context: {key: 'range1', row: row}"></ng-container>

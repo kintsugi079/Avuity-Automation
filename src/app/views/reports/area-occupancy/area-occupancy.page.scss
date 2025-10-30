@@ -9,8 +9,6 @@ mat-table {
     min-width: 1540px;
   }
 
-  ;
-
   .mat-mdc-header-row {
     min-width: 1540px;
   }
@@ -19,15 +17,12 @@ mat-table {
     min-width: 170px;
   }
 
-  ;
-
   .mat-mdc-header-cell {
     min-width: 170px;
   }
 }
 
 /// time picker ///
-
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
@@ -70,6 +65,4 @@ mat-table {
   border-bottom: white transparent !important;
   height: 0px !important;
 }
-
-
 /// time picker ///

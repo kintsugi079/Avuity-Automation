@@ -4,12 +4,11 @@
   </ion-content>
   <ion-split-pane *ngIf="!isMobileDevice" contentId="main" when="xs">
     <ion-menu type="overlay" contentId="main" [disabled]="true">
-      <div class="bg-navbar-background h-full w-[280px] overflow-y-auto">
+      <div class="bg-navbar-background w-[280px] h-full overflow-y-auto">
         <div class="w-full">
           <!-- HEADER BAR -->
-          <div id="fixedDiv"
-            class="fixed w-full h-[18.4rem] flex flex-col items-center justify-start content-center z-50 top-0 bg-[#0E172A]">
-            <div class="h-24 w-56 flex items-center gap-x-8 justify-between">
+          <div class="fixed w-full flex flex-col items-center justify-start content-center z-50 top-0 bg-[#0E172A]">
+            <div class="w-56 h-24 flex items-center gap-x-8 justify-between">
               <div *ngIf="logo" class="h-7 w-30 flex items-center">
                 <a href="/#/home"><img [src]="logo" alt="Avuity" class="object-cover" /></a>
               </div>
@@ -18,7 +17,7 @@
               </div>
               <div class="flex gap-x-3 items-center">
                 <a [ngStyle]="{'margin-bottom': (alertCount != '0') ? '23px' : ''}" (click)="openAlerts($event)"
-                  id="profile-menu" class="cursor-pointer w-9">
+                  class="cursor-pointer w-9">
                   <ion-badge color="danger" class="-my-3 mx-2" *ngIf="alertCount != '0'">
                     {{alertCount}}
                   </ion-badge>
@@ -74,24 +73,24 @@
               <div class="flex justify-center text-gray-400 font-light">
                 <span>{{email}}</span>
               </div>
+
             </div>
 
-            <div class="flex flex-col mt-8">
-              <div class="flex justify-center text-white text-2xl" *ngIf="isCommandCenter">
+            <div class="flex flex-col mt-8" *ngIf="isCommandCenter">
+              <div class="flex justify-center text-white text-2xl">
                 Command Center
               </div>
             </div>
-
           </div>
           <!-- HEADER BAR -->
 
           <!-- NAVIGATION AREA -->
 
-          <div id="nav-div" class="grid items-center mt-72">
+          <div class="grid items-center mt-72" [class.mt-[360px]]="isCommandCenter">
             <nav class="mt-5 flex-1 px-2 space-y-1">
               <div class="flex flex-col justify-start" *ngFor="let p of menu.pages">
-                <a [href]="getPageLink(p)" *ngIf="!p.pages" (click)="$event.preventDefault();navigateToPage(p.url)"
-                  [ngClass]="p.selected ? 'bg-primary text-white':'text-gray-300 hover:bg-gray-700 hover:text-white'"
+                <a [href]="getPageLink(p)" *ngIf="!p.pages" (click)="navigateToPage($event, p.url)"
+                  [ngClass]="p.selected ? 'bg-primary text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white'"
                   class="flex gap-x-3 items-center px-2 py-2 text-sm font-medium rounded-md cursor-pointer">
                   <div [innerHtml]="p.icon | domSanitizer"></div>
                   <span>{{p.title}}</span>
@@ -109,8 +108,7 @@
                     <mat-panel-description class="flex-col contents px-2">
                       <div class="block items-start justify-start" *ngFor="let subPages of p.pages">
                         <a [href]="getPageLink(subPages)" *ngIf="!subPages.pages"
-                          (click)="$event.preventDefault();navigateToPage(subPages.url)"
-                          class="flex py-2 px-3 cursor-pointer"
+                          (click)="navigateToPage($event, subPages.url)" class="flex py-2 px-3 cursor-pointer"
                           [ngClass]="subPages.selected ? 'bg-primary text-white':'text-gray-300 hover:bg-gray-700 hover:text-white'"
                           class="flex gap-x-3 items-center px-2 py-2 text-sm font-medium rounded-md cursor-pointer">
                           <span class="text-white font-normal text-sm">{{subPages.title}}</span>
@@ -126,7 +124,7 @@
                             </mat-expansion-panel-header>
                             <mat-panel-description class="flex-col contents px-2">
                               <div class="block items-start justify-start" *ngFor="let sub of subPages.pages">
-                                <a [href]="getPageLink(sub)" (click)="$event.preventDefault();navigateToPage(sub.url)"
+                                <a [href]="getPageLink(sub)" (click)="navigateToPage($event, sub.url)"
                                   class="flex py-2 px-3 cursor-pointer"
                                   [ngClass]="sub.selected ? 'bg-primary text-white':'text-gray-300 hover:bg-gray-700 hover:text-white'"
                                   class="flex gap-x-3 items-center px-2 py-2 text-sm font-medium rounded-md cursor-pointer">

@@ -15,7 +15,7 @@
         <div class="flex items-center gap-x-2 w-full">
           <div class="w-1/3">
             <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-            <ion-select (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
+            <ion-select mode="md" (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
               [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
               class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
               label-placement="floating">
@@ -26,7 +26,7 @@
           </div>
           <div class="w-1/3">
             <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-            <ion-select (ionChange)="bll.onBuildingChanged($event)" formControlName="buildingId"
+            <ion-select mode="md" (ionChange)="bll.onBuildingChanged($event)" formControlName="buildingId"
               [attr.disabled]="!bll.location" [interfaceOptions]="{size: 'cover'}" placeholder="Select Building"
               class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
               label-placement="floating">
@@ -37,7 +37,7 @@
           </div>
           <div class="w-1/3">
             <p class="text-gray-800 font-medium text-sm py-1">Floor</p>
-            <ion-select (ionChange)="bll.onFloorChanged($event)" [attr.disabled]="!bll.building"
+            <ion-select mode="md" (ionChange)="bll.onFloorChanged($event)" [attr.disabled]="!bll.building"
               placeholder="Select Floor" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
               formControlName="floorId" interface="popover" [interfaceOptions]="{size: 'cover'}"
               label-placement="floating">
@@ -212,5 +212,5 @@
 
 <button *ngIf="bll.loadMap" [disabled]="!bll.canRefresh" matFab color="primary" (click)="bll.onRefresh()"
   class="refresh-button disabled:contrast-50 disabled:cursor-not-allowed">
-  <mat-icon>refresh</mat-icon>
+  <mat-icon class="text-white">refresh</mat-icon>
 </button>

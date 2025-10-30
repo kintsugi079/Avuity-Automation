@@ -205,14 +205,6 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     this.timeError = event.error;
   }
 
-  onWeekdaySelectionError(error: boolean): void {
-    this.dateError = error;
-  }
-
-  onDatesSelectionError(error: boolean): void {
-    this.dateError = error;
-  }
-
   onCompareDatesSelectionError(error: boolean): void {
     this.compareDateError = error;
   }

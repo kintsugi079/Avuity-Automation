@@ -71,6 +71,7 @@ export class ExecutiveDashboardBll extends BaseReportBll {
       && this.selectedFloors.length > 0
       && !!this.allCategories
       && this.selectedAreaTypes.length > 0
+      && !this.dateError
       && !this.timeError;
   }
 

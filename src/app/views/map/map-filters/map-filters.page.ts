@@ -1,14 +1,20 @@
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { IonicModule, ModalController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { MapBll } from './../map.bll';
 import { Amenity, AreaType, Neighborhood } from './../map.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-map-filters',
   templateUrl: './map-filters.page.html',
-  styleUrls: ['./map-filters.page.scss']
+  imports: [
+    CommonModule,
+    IonicModule,
+    TranslateModule
+  ]
 })
 export class MapFiltersPage extends BasePage implements OnInit, AfterViewInit {
 

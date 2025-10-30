@@ -30,7 +30,6 @@
 @use "./assets/flag-icons/css/flag-icons.css";
 @use "./assets/editor/css/editor.scss";
 
-
 html,
 body {
   height: 100%;
@@ -361,16 +360,19 @@ ion-toolbar {
 }
 
 button.cal-selected {
-  background: var(--primary);
-  border-radius: 100%;
+  background: var(--primary) !important;;
+  border: var(--primary) 1px solid !important;;
+  border-radius: 50%;
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
 }
 
+
 button.cal-full-highlight {
   background: #eb445a !important;
-  border-radius: 100%;
+  border: #eb445a 1px solid !important;;
+  border-radius: 50%;
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
@@ -378,10 +380,17 @@ button.cal-full-highlight {
 
 button.cal-limit-highlight {
   .mat-calendar-body-cell-content {
+    display: contents;
     color: rgba(0, 0, 0, 0.25) !important;
     font-weight: 600 !important;
-    font-size: 1.2em;
-    height: 35% !important;
+    //font-size: 1.2em;
+    //height: 35% !important;
+  }
+
+  .mat-calendar-body-cell-content::after {
+    content: "\ALimit";
+    display: block;
+    font-size: 10px;
   }
 }
 
@@ -545,14 +554,14 @@ mat-icon.mat-warn {
   --mat-button-filled-container-color: var(--error);
 }
 
-.mat-mdc-chip.mat-mdc-standard-chip{
- border-radius: 15px;
- border-color: var(--primary);
- border: 1px solid var(--primary);
+.mat-mdc-chip.mat-mdc-standard-chip {
+  border-radius: 15px;
+  border-color: var(--primary);
+  border: 1px solid var(--primary);
 }
 
-.mat-mdc-chip.mat-mdc-chip-focus-overlay{
- background-color: var(--primary) !important;
+.mat-mdc-chip.mat-mdc-chip-focus-overlay {
+  background-color: var(--primary) !important;
 }
 
 .mat-mdc-chip.mat-mdc-standard-chip.mat-mdc-chip-selected.mat-primary {
@@ -568,7 +577,7 @@ mat-icon.mat-warn {
 .mat-mdc-chip-remove {
   border-width: 0px !important;
 }
-.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before{
+.mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before {
   border-color: transparent !important;
 }
 
@@ -623,12 +632,12 @@ ion-checkbox {
 
 .time-select-panel {
   margin-top: 24px !important;
-  mat-option{
+  mat-option {
     padding-left: 5px !important;
     padding-right: 2px !important;
   }
 }
-.mat-mdc-option{
+.mat-mdc-option {
   padding: 0 8px !important;
 }
 
@@ -835,9 +844,8 @@ div.color-picker.open {
   }
 }
 
- .mdc-button__label {
-
- }
+.mdc-button__label {
+}
 
 .mat-mdc-card-subtitle {
   display: flex;
@@ -896,6 +904,9 @@ ul {
 
 .mat-step-icon {
   background-color: var(--primary) !important;
+}
+.mat-step-icon-content mat-icon{
+  color: #ffffff !important;
 }
 
 .map-control {
@@ -1006,9 +1017,15 @@ ion-popover {
   }
 }
 
-mat-chip-grid{
-    .arrow-wrapper{
-        margin-top: 0px;
+mat-chip-grid {
+  .arrow-wrapper {
+    margin-top: 0px;
+  }
+}
+
+mat-multi-select-grp{
+   .arrow-wrapper{
+        height: auto !important;
     }
 }
 
@@ -1097,11 +1114,53 @@ ion-button {
   min-height: 40px;
 }
 
+.mat-calendar-body {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+  tr[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+.mat-calendar-controls {
+  margin: 5px !important;
+}
+
+.mat-calendar-body td {
+  text-align: center;
+  height: 35px !important;
+  padding-top: 0px !important;
+  padding-bottom: 8px !important;
+}
+
+.mat-calendar-table-header th {
+  text-align: center !important;
+  padding: 0px !important;
+  padding-bottom: 8px !important;
+}
+
 .mat-calendar-body-label {
   visibility: hidden;
 }
 
-.calendar-month-select-popover{
-  --width: 110px !important;
+.mat-calendar-body-cell {
+  position: relative !important;
+  height: 30px !important;
+  width: 30px !important;
 }
 
+ion-input{
+  .native-input.sc-ion-input-ios {
+    padding-left: 5px !important;
+    padding-bottom: 5px !important;
+  }
+}
+
+mat-year-view .mat-calendar-body-cell {
+  height: 30px !important;
+  width: 60px !important;
+}
+
+.calendar-month-select-popover {
+  --width: 110px !important;
+}

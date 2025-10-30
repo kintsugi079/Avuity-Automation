@@ -1,5 +1,4 @@
-<ion-progress-bar *ngIf="(bll.isLoading$|async)" type="indeterminate"></ion-progress-bar>
-
+<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 
 <ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
@@ -216,13 +215,13 @@
 
           <div>
             <button (click)="bll.onSearch()" style="margin-top: 30px;"
-              class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
-              size="large" [disabled]="(bll.isNotesLoading$|async)">
+              class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+              size="large" [disabled]="isNotesLoading">
               <span class="text-white text-xl font-medium">Search</span>
-              <ion-spinner *ngIf="(bll.isNotesLoading$|async)" name="crescent" type="indeterminate"
-                class="text-white w-5 h-5 ml-2" size="small">
+              <ion-spinner *ngIf="isNotesLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+                size="small">
               </ion-spinner>
-              <ion-icon *ngIf="!(bll.isNotesLoading$|async)" class="text-white ml-2" size="small"
+              <ion-icon *ngIf="!isNotesLoading" class="text-white ml-2" size="small"
                 src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
             </button>
           </div>

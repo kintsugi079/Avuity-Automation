@@ -8,7 +8,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
-import { Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { finalize, Subject, take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
@@ -195,7 +194,6 @@ export class EditSensorPage extends BasePage implements OnInit {
   }
 
   constructor(
-    private router: Router,
     public bll: EditSensorBll,
     public sensorsBll: SensorsBll,
     private cdr: ChangeDetectorRef,
@@ -447,7 +445,7 @@ export class EditSensorPage extends BasePage implements OnInit {
   }
 
   onCancel(): void {
-    this.router.navigate(['/sensors']);
+    this.bll.router.navigate(['/sensors']);
   }
 
   onTabChanged(e: any): void {
@@ -485,7 +483,7 @@ export class EditSensorPage extends BasePage implements OnInit {
           const message: any = 'Updated successfully';
           this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
-          this.router.navigate(['/sensors/view-sensor', this.SensorId]);
+          this.bll.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
@@ -535,7 +533,7 @@ export class EditSensorPage extends BasePage implements OnInit {
           const message: any = 'Updated successfully';
           this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
-          this.router.navigate(['/sensors/view-sensor', this.SensorId]);
+          this.bll.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
@@ -598,7 +596,7 @@ export class EditSensorPage extends BasePage implements OnInit {
           const message: any = 'Updated successfully';
           this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
-          this.router.navigate(['/sensors/view-sensor', this.SensorId]);
+          this.bll.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
@@ -633,7 +631,7 @@ export class EditSensorPage extends BasePage implements OnInit {
           const message: any = 'Updated successfully';
           this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
-          this.router.navigate(['/sensors/view-sensor', this.SensorId]);
+          this.bll.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {
@@ -662,7 +660,7 @@ export class EditSensorPage extends BasePage implements OnInit {
           const message: any = 'Images cleared';
           this.bll.toast.showSnackbar({ message, panelClass: 'success' });
 
-          this.router.navigate(['/sensors/view-sensor', this.SensorId]);
+          this.bll.router.navigate(['/sensors/view-sensor', this.SensorId]);
         },
         error: (error: any) => {
           switch (error.error?.statusCode) {

@@ -4,17 +4,18 @@
       Area Category Analysis
     </ion-label>
     <a [href]="getPageLink()">
-      <button matButton="outlined" (click)="openNewVersion()" class="w-[130px]" style="border-radius: 18px !important;">
+      <button matButton="outlined" (click)="openNewVersion()" class="w-[130px] single-line"
+        style="border-radius: 18px !important">
         <span class="text-teal-500">New Version</span>
       </button>
     </a>
   </div>
   <div class="w-full h-1 bg-white">
-    <ion-progress-bar *ngIf="(isLoading$|async) || (isResponseLoading$|async)" type="indeterminate"></ion-progress-bar>
+    <ion-progress-bar *ngIf="isLoading || isResponseLoading" type="indeterminate"></ion-progress-bar>
   </div>
 </ion-header>
 
-<ion-content [hidden]="(isLoading$|async)">
+<ion-content>
   <div id="dataToExport" class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
     <!--Content-->
     <div id="filter-chart">
@@ -25,7 +26,7 @@
             <div class="flex flex-row space-x-2">
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select (ionChange)="bll.onLocationChanged()" [(ngModel)]="bll.location"
+                <ion-select mode="md" (ionChange)="bll.onLocationChanged()" [(ngModel)]="bll.location"
                   [interfaceOptions]="{size: 'cover'}" color="primary"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -36,8 +37,8 @@
               </div>
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select (ionChange)="bll.onBuildingsChanged()" [multiple]="true" [disabled]="!bll.location"
-                  [(ngModel)]="bll.selectedBuildings" [interfaceOptions]="{size: 'cover'}"
+                <ion-select mode="md" (ionChange)="bll.onBuildingsChanged()" [multiple]="true"
+                  [disabled]="!bll.location" [(ngModel)]="bll.selectedBuildings" [interfaceOptions]="{size: 'cover'}"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
                   <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
@@ -47,10 +48,10 @@
               </div>
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-                <ion-select (ionChange)="bll.onFloorsSelected()" [multiple]="true" [(ngModel)]="bll.selectedFloors"
-                  [disabled]="bll.selectedBuildings?.length ==  0" label-placement="floating"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  [interfaceOptions]="{size: 'cover'}">
+                <ion-select mode="md" (ionChange)="bll.onFloorsSelected()" [multiple]="true"
+                  [(ngModel)]="bll.selectedFloors" [disabled]="bll.selectedBuildings?.length ==  0"
+                  label-placement="floating" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
+                  interface="popover" [interfaceOptions]="{size: 'cover'}">
                   <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
                     {{floor.floorName}}
                   </ion-select-option>
@@ -58,7 +59,7 @@
               </div>
               <div style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
-                <ion-select (ionChange)="setAreaTypeTableData()" [(ngModel)]="bll.interval"
+                <ion-select mode="md" (ionChange)="setAreaTypeTableData()" [(ngModel)]="bll.interval"
                   [interfaceOptions]="{size: 'cover'}"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
@@ -71,7 +72,7 @@
             <div class=" flex flex-row space-x-2">
               <div *ngIf="(bll.showArea)" style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
-                <ion-select (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategories"
+                <ion-select mode="md" (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategories"
                   [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.selectedFloors" [multiple]="true"
                   placeholder="All" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
                   interface="popover" label-placement="floating">
@@ -83,8 +84,8 @@
 
               <div *ngIf="(bll.showArea)" style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Capacity</p>
-                <ion-select (ionChange)="bll.onCapacitySelected()" placeholder="All" [(ngModel)]="bll.selectedCapacity"
-                  [interfaceOptions]="{size: 'cover'}"
+                <ion-select mode="md" (ionChange)="bll.onCapacitySelected()" placeholder="All"
+                  [(ngModel)]="bll.selectedCapacity" [interfaceOptions]="{size: 'cover'}"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                   label-placement="floating">
                   <ion-select-option *ngFor="let capacity of bll.totalCapacity" value="{{ capacity }}">
@@ -97,24 +98,13 @@
         </div>
         <div class="w-full h-full flex flex-col px-2 mt-4">
           <div class="w-full flex items-center space-x-2">
-            <div style="width: 18rem;">
-              <p class="text-gray-800 font-medium text-sm py-1">Date Range</p>
 
-              <input type="text" ngxDaterangepickerMd (datesUpdated)="choosedDate($event)"
-                [isCustomDate]="bll.isCustomDate" [showCustomRangeLabel]="false" [(ngModel)]="bll.dateSelection"
-                [alwaysShowCalendars]="true" [autoApply]="true" [closeOnAutoApply]="true" [ranges]="ranges"
-                [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom Range' }"
-                [linkedCalendars]="true" (blur)="afterBlurDatePicker($event)"
-                class="w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4"
-                placeholder="Select date..." />
-              <ion-text color="danger" *ngIf="datePickerError">
-                <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                    color="danger" size="small"></ion-icon>
-                  <span>Invalid date range</span>
-                </div>
-              </ion-text>
+            <div style="width: 18rem;">
+              <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+              </mat-date-range>
             </div>
+
             <div style="width: 18rem;">
               <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
               <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
@@ -164,12 +154,12 @@
             <button (click)="onSearch()"
               class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
               size="large"
-              [disabled]="(isResponseLoading$|async) || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors.length == 0 || !bll.allowedCategories || !bll.selectedCapacity || datePickerError">
+              [disabled]="isResponseLoading || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors.length == 0 || !bll.allowedCategories || !bll.selectedCapacity || bll.dateError">
               <span class="text-white text-xl font-medium">Search</span>
-              <ion-spinner *ngIf="(isResponseLoading$|async)" name="crescent" type="indeterminate"
+              <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate"
                 class="text-white w-5 h-5 ml-2" size="small">
               </ion-spinner>
-              <ion-icon *ngIf="!(isResponseLoading$|async)" class="text-white ml-2" size="small"
+              <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
                 src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
             </button>
           </div>
@@ -338,7 +328,7 @@
             <img src="/assets/logos/exportTable.png" />
           </button>
         </div>
-        <ion-progress-bar [hidden]="!(isLoading$|async)" type="indeterminate"></ion-progress-bar>
+        <ion-progress-bar [hidden]="!isLoading" type="indeterminate"></ion-progress-bar>
 
         <!-- table -->
         <mat-table [dataSource]="areaTypeDataSource" matSort (matSortChange)="sortAreaTypeData()"
@@ -393,8 +383,8 @@
             <mat-cell *matCellDef="let row"> {{row['AvgCapacity']}} </mat-cell>
           </ng-container>
 
-          <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="AreaTypeTableColumns"></mat-header-row>
-          <mat-row *matRowDef="let row; columns: AreaTypeTableColumns;"> </mat-row>
+          <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="areaTypeTableColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: areaTypeTableColumns;"> </mat-row>
         </mat-table>
         <mat-paginator #paginatorAreaType="matPaginator" [pageSize]="10"
           [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
@@ -454,7 +444,7 @@
             <img src="/assets/logos/exportTable.png" />
           </button>
         </div>
-        <ion-progress-bar [hidden]="!(isLoading$|async)" type="indeterminate"></ion-progress-bar>
+        <ion-progress-bar [hidden]="!isLoading" type="indeterminate"></ion-progress-bar>
 
         <mat-table [dataSource]="areaDataSource" matSort (matSortChange)="sortAreaData()" #matSortArea="matSort">
 
@@ -521,8 +511,8 @@
             <mat-cell *matCellDef="let row"> {{row['Amenities']}} </mat-cell>
           </ng-container>
 
-          <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="AreaTableColumns"></mat-header-row>
-          <mat-row *matRowDef="let row; columns: AreaTableColumns;"> </mat-row>
+          <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="areaTableColumns"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: areaTableColumns;"> </mat-row>
         </mat-table>
         <mat-paginator #paginatorArea="matPaginator" [pageSize]="10"
           [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>

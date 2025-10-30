@@ -1,5 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, Observable, Subject, take } from 'rxjs';
+import { finalize, Observable, Subject, take } from 'rxjs';
 import { BaseReportBll } from '../../base.report.bll';
 import { sensorAssets } from './area-category-analysis.model';
 
@@ -189,11 +189,17 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     series: [],
   };
 
-  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private loadingSubject = new Subject<boolean>();
+  isLoading$ = this.loadingSubject.asObservable();
+
+  private responseLoadingSubject = new Subject<boolean>();
+  isResponseLoading$ = this.responseLoadingSubject.asObservable();
+
   private areaCategoryAnalysis = new Subject<any>();
+
   private areaTypeData = new Subject<any>();
+
   private areaData = new Subject<any>();
-  private isResponseLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   constructor(injector: Injector) {
     super(injector);
@@ -204,6 +210,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
   }
 
   async getAreaCategoryAnalysisReport(sTime, eTime, selectedCategoryIds) {
+    this.responseLoadingSubject.next(true);
     let url: string = `report-area-category-analysis?startDate=${this.moment(
       this.dateRange.from
     ).format('YYYY-MM-DD')}&endDate=${this.moment(this.dateRange.to).format(
@@ -228,7 +235,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
 
     this.addSubscription(this.api
       .get(url)
-      .pipe(take(1))
+      .pipe(take(1), finalize(() => this.responseLoadingSubject.next(false)))
       .subscribe(
         (res: any) => {
           if (this.isDestroyed) {
@@ -368,19 +375,14 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
             }
           }
           this.areaCategoryAnalysis.next(this.option);
-          this.isResponseLoading.next(false);
         },
         (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
               break;
           }
         }
@@ -423,15 +425,15 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
 
           for (let i = 0; i < data.length; i++) {
             let areaTypeObj = this.allAreaTypes.find((a) => {
-              return a.AreaTypeId === data[i].AreaTypeId;
+              return a.AreaTypeId == data[i].AreaTypeId;
             });
 
             let buildingObj = this.allBuildings.find((building) => {
-              return building.buildingId === data[i].BuildingId;
+              return building.buildingId == data[i].BuildingId;
             });
 
             let floorObj = this.allFloors.find((floor) => {
-              return floor.floorId === data[i].FloorId;
+              return floor.floorId == data[i].FloorId;
             });
             let avgPeople = data[i].avgPeople ? parseFloat((data[i].avgPeople || 0).toFixed(2)) : 0;
             let capacity = data[i].capacity ? Math.round(parseInt(data[i].capacity)) : 0;
@@ -457,19 +459,14 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
           }
 
           this.areaData.next(responseData);
-          this.isResponseLoading.next(false);
         },
         (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
               break;
           }
         }
@@ -512,7 +509,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
 
           for (let i = 0; i < data.length; i++) {
             let areaTypeObj = this.allAreaTypes.find(
-              (a) => a.AreaTypeId === data[i].AreaTypeId
+              (a) => a.AreaTypeId == data[i].AreaTypeId
             );
             let avgPeople = data[i].avgPeople ? parseFloat((data[i].avgPeople || 0).toFixed(2)) : 0;
             let avgOccupancy = data[i].avgOccupancy ? parseFloat(((data[i].avgOccupancy || 0) * 100).toString()).toFixed(2) : 0;
@@ -541,19 +538,14 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
           }
 
           this.areaTypeData.next(responseData);
-          this.isResponseLoading.next(false);
         },
         (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
               break;
           }
         }
@@ -561,7 +553,6 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
   }
 
   onSearchButtonClick() {
-    this.isResponseLoading.next(true);
     let sTime = this.moment(this.startTime, 'hh:mm a').format('hh:mm A');
     let eTime = this.moment(this.endTime, 'hh:mm a').format('hh:mm A');
 
@@ -575,10 +566,10 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     this.getAreaTypeTableData(sTime, eTime, selectedCategoryIds);
 
     this.selectedLocationObj = this.assets.locations.find(
-      (val) => val.locationId === this.location
+      (val) => val.locationId == this.location
     );
     this.selectedBuildingObj = this.assets.buildings.find(
-      (val) => val.buildingId === this.selectedBuildings[0]
+      (val) => val.buildingId == this.selectedBuildings[0]
     );
 
     this.storage.saveReportsWeekdays(this.weekdays)
@@ -590,12 +581,12 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
       });
   }
 
-  public async getSensorAssets() {
-    this.isLoading.next(true);
+  async loadSensorAssets() {
+    this.loadingSubject.next(true);
     let url: string = `assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=1&only_xovis_sensor=0`;
     return new Promise(async (resolve, reject) => {
       this.addSubscription(this.api.get(url)
-        .pipe(take(1))
+        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe(
           (res: sensorAssets) => {
             if (this.isDestroyed) {
@@ -603,7 +594,6 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
             }
             let assets = { locations: [], buildings: [], floors: [] };
             this.allAssets = res;
-            //this.allowedFloors = res.allowedFloors;
             assets.locations = res.data.map((obj) => {
               return {
                 locationId: obj.locationId,
@@ -659,86 +649,77 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
             this.allBuildings = assets.buildings;
             this.allFloors = assets.floors;
             this.allLocations = assets.locations;
-            //this.assets = this.filterByAllowedFloors(assets);
             this.showArea = false;
             if (this.location) {
-              assets.buildings = assets.buildings.filter((building) => {
-                return building.locationId === this.location;
+              assets.buildings = assets.buildings.filter((x) => {
+                return x.locationId == this.location;
               });
             }
 
             this.assets = assets;
 
-            if (this.assets.floors)
+            if (this.assets.floors) {
               resolve(true);
+            }
           },
           (error) => {
             switch (error.error?.statusCode) {
               case 400:
                 this.toast.presentToast(error.error?.message);
-                this.isLoading.next(false);
                 reject(error)
                 break;
               default:
                 this.toast.presentToast('Errors.issue-connecting-to-server');
-                this.isLoading.next(false);
                 reject(error)
                 break;
             }
           }
         ));
-      this.isLoading.next(false);
     })
   }
 
 
-  onLocationChanged() {
-    this.isLoading.next(true);
+  onLocationChanged(): void {
     if (this.allBuildings) {
       this.showArea = false;
       this.assets.buildings = this.allBuildings.filter(
-        (val) => val.locationId === this.location
+        (x: any) => x.locationId == this.location
       );
       this.selectedLocationObj = this.assets.locations.find(
-        (val) => val.locationId === this.location
+        (x: any) => x.locationId == this.location
       );
       this.selectedBuildings = [];
-      this.assets.buildings.forEach(building => {
-        this.selectedBuildings.push(building.buildingId)
-      })
+      this.assets.buildings.forEach((x: any) => {
+        this.selectedBuildings.push(x.buildingId);
+      });
     }
-    this.isLoading.next(false);
   }
-  onBuildingsChanged() {
-    this.isLoading.next(true);
 
+  onBuildingsChanged(): void {
     if (this.selectedBuildings.length > 0) {
       this.showArea = false;
       this.selectedFloors = [];
 
-      this.selectedBuildingObj = this.assets.buildings.find((val) => { return val.buildingId === this.selectedBuildings[0] })
+      this.selectedBuildingObj = this.assets.buildings.find((x: any) => x.buildingId == this.selectedBuildings[0]);
 
       let floors = [];
       this.selectedBuildings.forEach((id) => {
-        this.allFloors.map((floor) => {
-          if (floor.buildingId === id) {
-            this.selectedFloors.push(floor.floorId)
-            return floors.push(floor);
+        this.allFloors.map((x: any) => {
+          if (x.buildingId == id) {
+            this.selectedFloors.push(x.floorId)
+            return floors.push(x);
           }
         });
       });
       this.assets.floors = floors;
     }
-    this.isLoading.next(false);
   }
 
-  async onFloorsSelected() {
-    this.isLoading.next(true);
-
-    if (this.selectedFloors.length === 0) {
+  onFloorsSelected(): void {
+    if (this.selectedFloors.length == 0) {
       this.showArea = false;
     }
-
+    this.loadingSubject.next(true);
     let assets = { areaCategories: [] };
     let url: string = `assets/area-categories-v2?with_line_counter_sensor=2&floorIds[]=${this.selectedFloors.join(
       '&floorIds[]='
@@ -755,7 +736,6 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
           assets.areaCategories = assets.areaCategories.filter(
             (category, index) => {
               const _category = JSON.stringify(category);
-
               return (
                 index ===
                 assets.areaCategories.findIndex((obj) => {
@@ -788,11 +768,9 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
               break;
           }
         }
@@ -804,7 +782,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     )}&with_line_counter_sensor=2`;
     this.addSubscription(this.api
       .get(url)
-      .pipe(take(1))
+      .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe(
         (res: any) => {
           if (this.isDestroyed) {
@@ -833,33 +811,27 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
             );
           });
           this.allAreaTypes = type_assets;
-          //this.selectedCapacity = this.totalCapacity[0]
         },
         (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
               break;
           }
         }
       ));
-    this.isLoading.next(false);
   }
 
   async onAreaCategorySelected() {
-    this.isLoading.next(true);
-
     this.totalCapacity = [];
     this.totalCapacity.unshift('All');
     if (this.selectedCategories?.length > 0) {
       this.selectedCategories.map((categoryId) => {
         let categoryObj = this.allCategories.find(
-          (c) => c.AreaCategoryId === categoryId
+          (c) => c.AreaCategoryId == categoryId
         );
         categoryObj?.capacity?.forEach((value) =>
           this.totalCapacity?.includes(value)
@@ -881,12 +853,10 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     this.totalCapacity.sort(function (a, b) {
       return a - b;
     });
-    this.isLoading.next(false);
   }
 
   onCapacitySelected() {
-
-    if (this.selectedCapacity === 'All') {
+    if (this.selectedCapacity == 'All') {
       this.allowedCategories = this.allCategories;
     } else if (this.selectedCapacity) {
       //capacity selected then, refresh allowed categories
@@ -899,7 +869,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
       this.selectedCategories.map((selectedCategory) => {
         this.allCategories.forEach((category) => {
           if (
-            selectedCategory === category.AreaCategoryId &&
+            selectedCategory == category.AreaCategoryId &&
             category.capacity.includes(this.selectedCapacity)
           ) {
             filteredCategories.push(category.AreaCategoryId);
@@ -919,25 +889,16 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     this.selectedCapacity = 'All'
   }
 
-  //#region Observable Getters
-  public get isLoading$(): Observable<boolean> {
-    return this.isLoading.asObservable();
-  }
-
-  public get isResponseLoading$(): Observable<boolean> {
-    return this.isResponseLoading.asObservable();
-  }
-
-  public get areaCategoryAnalysis$(): Observable<any> {
+  get areaCategoryAnalysis$(): Observable<any> {
     return this.areaCategoryAnalysis.asObservable();
   }
 
-  public get areaTypeData$(): Observable<any> {
+  get areaTypeData$(): Observable<any> {
     return this.areaTypeData.asObservable();
   }
 
-  public get areaData$(): Observable<any> {
+  get areaData$(): Observable<any> {
     return this.areaData.asObservable();
   }
-  //#endregion Observable Getters
+
 }
