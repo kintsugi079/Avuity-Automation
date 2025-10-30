@@ -169,9 +169,9 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
           let entryId: string;
           let url: string = data.url.split('wayfinder-route/')[1];
           if (url.includes('/')) {
-            entryId = url.split('/')[0]
+            entryId = url.split('/')[0];
           } else {
-            entryId = url
+            entryId = url;
           }
           this.storage.Url = 'tabs/wayfinder-route/' + entryId;
           this.zone.run(() => {
