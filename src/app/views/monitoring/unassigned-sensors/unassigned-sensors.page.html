@@ -106,7 +106,7 @@
 
     <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.sensorList.length>0">
 
-      <mat-paginator #paginator (page)="bll.handlePageEvent($event)" [pageSize]="bll.sensorPaging.perPage"
+      <mat-paginator #paginator *ngIf="bll.filteredSensors.length > 0" (page)="bll.handlePageEvent($event)" [pageSize]="bll.sensorPaging.perPage"
         [pageSizeOptions]="[10, 25, 50, 100]" [pageIndex]="bll.sensorPaging.currentPage"
         [length]="bll.sensorPaging.totalCount"></mat-paginator>
 
@@ -147,9 +147,10 @@
           </td>
         </tr>
       </table>
-      <mat-paginator (page)="bll.handlePageEvent($event)" [pageSize]="bll.sensorPaging.perPage"
+      <mat-paginator *ngIf="bll.filteredSensors.length > 0" (page)="bll.handlePageEvent($event)" [pageSize]="bll.sensorPaging.perPage"
         [pageSizeOptions]="[10, 25, 50, 100]" [pageIndex]="bll.sensorPaging.currentPage"
         [length]="bll.sensorPaging.totalCount"></mat-paginator>
+      <no-data-found *ngIf="bll.filteredSensors.length === 0"></no-data-found>   
     </div>
   </div>
 </ion-content>
