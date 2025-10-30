@@ -244,6 +244,23 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
       date.forEach((d: any) => this.getTimeRestrictions(d, start, end));
     }), 'eventSub');
 
+    this.sDates = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')];
+    this.bll.preSelectedDate = this.sDates[0];
+    if (this.source != 'map' && !this.sDates) {
+      this.sDates = [];
+    }
+
+    if (this.startTime) {
+      this.startTime = this.moment(this.startTime).format('hh:mm A');
+      this.endTime = this.moment(this.endTime).format('hh:mm A');
+      this.bll.startTime = this.moment(this.startTime, 'hh:mm A').format('HH:mm');
+      this.bll.endTime = this.moment(this.endTime, 'hh:mm A').format('HH:mm');
+    }
+
+    const month = this.moment(this.sDates[0]).month() + 1;
+    this.selectedMonth = month;
+    this.bll.calDates = [];
+
     if (!this.organizer) {
       const user = await this.bll.storage.getUser();
       if (user) {
@@ -258,29 +275,13 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     this.bll.organizer = this.organizer;
     this.bll.guest = this.guest;
 
-    this.sDates = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')];
-    this.bll.preSelectedDate = this.sDates[0];
-    if (this.startTime) {
-      this.startTime = this.moment(this.startTime).format('hh:mm A');
-      this.endTime = this.moment(this.endTime).format('hh:mm A');
-      this.bll.startTime = this.moment(this.startTime, 'hh:mm A').format('HH:mm');
-      this.bll.endTime = this.moment(this.endTime, 'hh:mm A').format('HH:mm');
-    }
-
-    const month = this.moment(this.sDates[0]).month() + 1;
-    this.selectedMonth = month;
-    this.bll.calDates = [];
-
     this.getAreaDetails();
-
-    if (this.source != 'map' && !this.sDates) {
-      this.sDates = [];
-    }
   }
 
   ngAfterViewInit(): void {
     if (this.calendar) {
-      this.calendar.activeDate = this.moment(this.sDates[0]).toDate();
+      const date = this.sDates?.length ? this.sDates[0] : undefined;
+      this.calendar.activeDate = this.moment(date).toDate();
     }
   }
 
@@ -535,7 +536,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
       this.restrictedStart = this.sortContainer();
     }
     this.setTimeSlotError();
-    // this.setTimeSlots(st, et, this.restrictedStart, this.restrictedEnd);
   }
 
   private sortContainer(): string[] {
@@ -635,21 +635,20 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
   }
 
   onViewChanged(view: 'month' | 'year' | 'multi-year') {
-    if (view !== 'month') {
+    if (view != 'month') {
       // force it back to year view
       this.calendar.currentView = 'year';
     }
   }
 
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
-    if (view === 'month') {
+    if (view == 'month' && this.sDates) {
       const dateString = this.moment(cellDate).format('YYYY-MM-DD');
       if (this.sDates.some(selected => selected === dateString)) {
         return 'cal-selected';
       }
       return this.bll.dateClass(cellDate, view);
     }
-
     return '';
   };
 
