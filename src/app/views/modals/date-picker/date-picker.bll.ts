@@ -401,21 +401,23 @@ export class DatePickerBll extends BaseBll {
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     // Only apply classes in month view
-    if (view !== 'month') {
+    if (view != 'month') {
       return '';
     }
     const dateString = this.moment(cellDate).tz(this.timeZone).format('YYYY-MM-DD');
 
     // Find the day configuration for this date
     const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
-      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') == dateString
     );
 
-    return dayConfig?.cssClass || '';
+    return dayConfig?.cssClass;
   };
 
   filterDates = (date: Date | null): boolean => {
-    if (!date) return false;
+    if (!date) {
+      return false;
+    }
 
     // Check if date is today or later (basic filter)
     const today = this.moment(this.moment(new Date()).tz(this.timeZone).format('YYYY-MM-DD'), 'YYYY-MM-DD').toDate();
@@ -430,7 +432,7 @@ export class DatePickerBll extends BaseBll {
     // Check daysConfig for specific date restrictions
     const dateString = this.moment(date).tz(this.timeZone).format('YYYY-MM-DD');
     const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
-      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') == dateString
     );
     // If date has a configuration and is marked as disabled, filter it out
     if (dayConfig) {

@@ -76,7 +76,7 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
   }
 
   onViewChanged(view: 'month' | 'year' | 'multi-year', calendar: MatCalendar<Date>) {
-    if (view !== 'month') {
+    if (view != 'month') {
       // force it back to year view
       calendar.currentView = 'year';
     }

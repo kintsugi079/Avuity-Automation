@@ -133,7 +133,6 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
 
   private async onMonthChanged(event: any): Promise<void> {
     this.selectedMonth = event.newMonth.months;
-    console.log('onMonthChanged', this.selectedMonth);
     await this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
     this.calendar.currentView = 'month';
     this.calendar.updateTodaysDate();
@@ -159,7 +158,7 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
   }
 
   onViewChanged(view: 'month' | 'year' | 'multi-year'): void {
-    if (view !== 'month') {
+    if (view != 'month') {
       // force it back to year view
       this.calendar.currentView = 'year';
     }
@@ -173,15 +172,16 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     // Only apply classes in month view
-    if (view !== 'month') {
+    if (view != 'month') {
       return '';
     }
 
-    const dateString = this.moment(cellDate).tz(this.bll.timeZone).format('YYYY-MM-DD');
+    const tz = this.bll.timeZone;
+    const dateString = this.moment(cellDate).tz(tz).format('YYYY-MM-DD');
 
-    if (this.isMultiSelect && this.selectedDates.some(selected => this.moment(selected).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString)) {
+    if (this.isMultiSelect && this.selectedDates.some(selected => this.moment(selected).tz(tz).format('YYYY-MM-DD') === dateString)) {
       return 'cal-selected';
-    } else if (this.selectedDate && this.moment(this.selectedDate).tz(this.bll.timeZone).format('YYYY-MM-DD') === dateString) {
+    } else if (this.selectedDate && this.moment(this.selectedDate).tz(tz).format('YYYY-MM-DD') == dateString) {
       return this.bll.dateClass(cellDate, view) || 'cal-selected';
     }
 

@@ -75,7 +75,7 @@ export class DetailPage extends BaseMoment implements OnInit {
   }
 
   onViewChanged(view: 'month' | 'year' | 'multi-year'): void {
-    if (view !== 'month') {
+    if (view != 'month') {
       this.calendar.currentView = 'year';
     }
   }
