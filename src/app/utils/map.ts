@@ -925,44 +925,44 @@ export const enableEditMode = (map, { enabled: editOptionsEnabled = false, onSav
     contextMenu.setPosition(undefined);
   }
   const scaleFeature = async function (reset = true) {
-    reset && deleteInteractions.call(this);
-    window['ol'] = ol;
-    window['ol']['color'] = {};
-    window['ol']['sphere'] = sphere;
-    window['ol']['control'] = control;
-    window['ol']['style'] = style;
-    window['ol']['layer'] = layer;
-    window['ol']['layer']['Base'] = LayerBase;
-    window['ol']['layer']['Base']['prototype'] = prototype;
-    window['ol']['format'] = format;
-    window['ol']['geom'] = geom;
-    window['ol']['extent'] = await import('ol/extent');
-    window['ol']['coordinate'] = coordinate;
-    window['ol']['source'] = source;
-    window['ol']['interaction'] = interaction;
-    Polygon['fromExtent'] = fromExtent;
-    Observable['unByKey'] = unByKey;
-    import('ol-ext').then(olext => {
-      this.feature.setStyle(EDIT_FEATURE_STYLE);
-      const transform = new window['ol']['interaction'].Transform({
-        features: new Collection([this.feature]),
-        enableRotatedTransform: false,
-        hitTolerance: 2,
-        translateFeature: true,
-        scale: true,
-        rotate: false,
-        keepAspectRatio: always,
-        translate: false,
-        stretch: true
+      reset && deleteInteractions.call(this);
+      window['ol'] = {...ol};
+      window['ol']['color'] = {};
+      window['ol']['sphere'] = {...sphere};
+      window['ol']['control'] = {...control};
+      window['ol']['style'] = {...style};
+      window['ol']['layer'] = {...layer};
+      window['ol']['layer']['Base'] = {...LayerBase};
+      window['ol']['layer']['Base']['prototype']  = {...prototype};
+      window['ol']['format'] = {...format};
+      window['ol']['geom'] = {...geom};
+      window['ol']['extent'] = {...(await import('ol/extent'))};
+      window['ol']['coordinate'] = {...coordinate};
+      window['ol']['source'] = {...source};
+      window['ol']['interaction'] = {...interaction};
+      Polygon['fromExtent'] = fromExtent;
+      Observable['unByKey'] = unByKey;
+      import('ol-ext').then(olext => {
+          this.feature.setStyle(EDIT_FEATURE_STYLE);
+          const transform = new  window['ol']['interaction'].Transform({
+              features: new Collection([this.feature]),
+              enableRotatedTransform: false,
+              hitTolerance: 2,
+              translateFeature: true,
+              scale: true,
+              rotate: false,
+              keepAspectRatio: always,
+              translate: false,
+              stretch: true
+          });
+          const interactions = this.feature.get('interactions') || [];
+          interactions.push(transform);
+          this.feature.set('interactions', interactions);
+          map.addInteraction(transform);
+          contextMenu.setPosition(undefined);
       });
-      const interactions = this.feature.get('interactions') || [];
-      interactions.push(transform);
-      this.feature.set('interactions', interactions);
-      map.addInteraction(transform);
-      contextMenu.setPosition(undefined);
-    });
 
-
+      
   }
   const dragFeature = function (reset = true) {
     reset && deleteInteractions.call(this);
