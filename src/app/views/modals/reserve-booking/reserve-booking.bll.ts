@@ -33,9 +33,9 @@ export class ReserveBookingBll extends BaseBll {
 
   private bookingLimitDate: any;
 
-  bookingLimitDateCount: number;
-
   private advanceBookingDate: any;
+
+  bookingLimitDateCount: number;
 
   advanceBookingDateCount: number;
 
@@ -434,7 +434,7 @@ export class ReserveBookingBll extends BaseBll {
           });
           this.addToDaysConfig(_daysConfig, range, true, 'cal-limit-highlight', 'Limit');
         }
-      })
+      });
       //End All weeks of month check
     }
 
@@ -529,18 +529,20 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   // Add configured dates to days config
-  private addToDaysConfig(daysConfig: any[], dates: any[], disable: boolean, cssClass?: string, subTitle?: string) {
+  private addToDaysConfig(daysConfig: any[], dates: any[], disable: boolean, cssClass?: string, subTitle?: string): void {
     dates.forEach(d => {
-      const prevConfig = daysConfig.find((x: any) => x.date.format('YYYY-MM-DD') == this.moment(d, 'YYYY-MM-DD').format('YYYY-MM-DD'));
+      const df = this.moment(d, 'YYYY-MM-DD');
+      const disabled = this.disableWeekdays.includes(this.moment(d).day()) ? true : disable;
+      const prevConfig = daysConfig.find((x: any) => x.date.format('YYYY-MM-DD') == df.format('YYYY-MM-DD'));
       if (prevConfig) {
         prevConfig.subTitle = subTitle || '';
-        prevConfig.disable = this.disableWeekdays.includes(this.moment(d).day()) ? true : disable;
+        prevConfig.disable = disabled;
         prevConfig.cssClass = cssClass;
       } else {
         daysConfig.push({
-          date: this.moment(d, 'YYYY-MM-DD'),
+          date: df,
           subTitle: subTitle || '',
-          disable: this.disableWeekdays.includes(this.moment(d).day()) ? true : disable,
+          disable: disabled,
           cssClass
         });
       }
@@ -600,7 +602,6 @@ export class ReserveBookingBll extends BaseBll {
 
   async getAreaDetails(areaId: string, editArea?: boolean, source?: string): Promise<any> {
     this.editArea = editArea;
-    // this.loadingSubject.next(true);
     return new Promise((resolve, _reject) => {
       let url: string = `assets/get-area?areaId=${areaId}`;
       if (source != 'favorite') {
@@ -768,6 +769,7 @@ export class ReserveBookingBll extends BaseBll {
     if (view != 'month') {
       return '';
     }
+
     const dateString = this.moment(cellDate).format('YYYY-MM-DD');
 
     // Find the day configuration for this date
@@ -775,7 +777,7 @@ export class ReserveBookingBll extends BaseBll {
       this.moment(config.date).format('YYYY-MM-DD') == dateString
     );
 
-    return dayConfig?.cssClass || '';
+    return dayConfig?.cssClass;
   }
 
   filterDates = (date: Date | null): boolean => {

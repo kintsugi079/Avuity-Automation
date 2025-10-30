@@ -153,11 +153,9 @@
       <!--Code Block for white tooltip ends-->
     </div>
 
-    <div class="border-2 rounded-sm border-gray-50">
-      <mat-calendar [dateClass]="dateClass" [dateFilter]="bll.filterDates" (selectedChange)="onDateSelected($event)"
-        (viewChanged)="onViewChanged($event)">
-      </mat-calendar>
-    </div>
+    <mat-calendar [dateClass]="dateClass" [dateFilter]="bll.filterDates" (selectedChange)="onDateSelected($event)"
+      (viewChanged)="onViewChanged($event)">
+    </mat-calendar>
 
     <div class="mt-2">
       <div class="flex flex-row items-center mt-4 px-4 space-x-2">
@@ -189,7 +187,7 @@
               <mat-label>{{'General.start-time' | translate}}</mat-label>
               <div class="flex justify-between items-center w-full h-full">
                 <mat-select class="mat-selects" [(ngModel)]="startTime" (selectionChange)="timeChange()"
-                  [disabled]="isRestrictionsLoading || sDates?.length < 1 || disableBooking">
+                  [disabled]="isRestrictionsLoading || !hasSelection || disableBooking">
                   <ng-container *ngFor="let time of timeValuesStart">
                     <mat-option [value]="time.timeValue" [disabled]="time.disabled">
                       {{time.timeValue}}
@@ -213,7 +211,7 @@
               <mat-label>{{'General.end-time' | translate}}</mat-label>
               <div class="flex justify-between items-center w-full h-full">
                 <mat-select class="mat-selects" [(ngModel)]="endTime" (selectionChange)="timeChange()"
-                  [disabled]="isRestrictionsLoading || sDates?.length < 1 || disableBooking">
+                  [disabled]="isRestrictionsLoading || !hasSelection || disableBooking">
                   <ng-container *ngFor="let time of timeValuesEnd">
                     <mat-option [value]="time.timeValue" [disabled]="time.disabled || time.timeValue==startTime">
                       {{time.timeValue}}
@@ -286,12 +284,12 @@
 
 <ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
   <button *ngIf="!editAreaId" class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50"
-    [disabled]="isLoading || timeError || timeSlotError || sDates?.length < 1 || !startTime || !endTime || isRestrictionsLoading || disableBooking || bll.calendarError"
+    [disabled]="isLoading || timeError || timeSlotError || !hasSelection || !startTime || !endTime || isRestrictionsLoading || disableBooking || bll.calendarError"
     (click)="reserveSlot()" expand='block'>
     {{'Reserve-popup.button.confirm-booking' | translate}}
   </button>
   <button *ngIf="editAreaId" class="text-white bg-primary w-full py-3 rounded-md disabled:contrast-50"
-    [disabled]="isLoading || timeError || timeSlotError || sDates?.length < 1 || !startTime || !endTime || isRestrictionsLoading || disableBooking || bll.calendarError"
+    [disabled]="isLoading || timeError || timeSlotError || !hasSelection || !startTime || !endTime || isRestrictionsLoading || disableBooking || bll.calendarError"
     (click)="reserveSlot()" expand='block'>
     {{'Reserve-popup.button.update-booking' | translate}}
   </button>
