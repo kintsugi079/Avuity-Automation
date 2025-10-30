@@ -65,7 +65,7 @@ export class SensorMessageComponent implements OnInit {
     this.params.get('parent').showLog(message);
   }
 
-  showAllLog($event) {
+  showAllLog(_event: any) {
     this.showAll = !this.showAll;
     this.sensorMessages.forEach(m => { m.isVisible = this.showAll });
     this.sensorMessages = [...this.sensorMessages];

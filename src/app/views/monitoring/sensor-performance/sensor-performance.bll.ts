@@ -1,7 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
-import { BaseReportBll } from '../base.report.bll';
-import { SensorPerformanceResponse, QueryParams, sensorAssets } from './sensor-performance.model';
+import { BaseReportBll } from '../../reports/base.report.bll';
+import { QueryParams, SensorPerformanceResponse, sensorAssets } from './sensor-performance.model';
 
 @Injectable()
 export class SensorPerformanceBll extends BaseReportBll {
@@ -141,11 +141,11 @@ export class SensorPerformanceBll extends BaseReportBll {
     if (this.endTime) {
       url = `${url}&endTime=${encodeURIComponent(this.endTime)}`;
     }
-    
+
     if (this.selectedFloors?.length) {
       url = `${url}&FloorIds[]=${this.selectedFloors.join('&FloorIds[]=')}`;
     }
-   
+
     url = this.appendFilters(url, params);
     const isExport = params.is_export == 1;
     this.addSubscription(this.api

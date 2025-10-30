@@ -9,12 +9,17 @@ import Static from 'ol/source/ImageStatic';
 import View from 'ol/View';
 import { ApiService } from '../../../services/api/api.service';
 import { addSensorMarkers, createFeatureLabelStyle, DEFAULT_COLOR_FEATURE, drawArea, LABEL_OVERLAY, makeVectorLayerSource, OVERLAY } from '../../../utils/map';
+import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'floor-map',
   templateUrl: './floor-map.component.html',
-  styleUrls: ['./floor-map.component.scss']
+  imports: [
+    CommonModule,
+    IonicModule
+  ]
 })
 export class FloorMapComponent implements AfterViewInit, OnDestroy {
 
@@ -37,7 +42,7 @@ export class FloorMapComponent implements AfterViewInit, OnDestroy {
       this.mapData = await this.getMapData(this.floorId);
     }
 
-    if (this.mapData.map && this.mapData.map.floorplanImg) {
+    if (this.mapData.map?.floorplanImg) {
       let layers = [];
       this.mapData.layers.forEach(layer => {
         let area = this.mapData.areas.find(area => area.AreaId == layer.AreaId)
@@ -80,7 +85,6 @@ export class FloorMapComponent implements AfterViewInit, OnDestroy {
         }
         this.map.resizeMap();
       }, 1000);
-
     }
   }
 

@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { take } from 'rxjs';
-import { BasePage } from 'src/app/commons/base.page';
+import { BasePage } from '../../commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
 import { CreateGroupPage } from '../modals/create-group/create-group.page';
 import { EditGroupPage } from '../modals/edit-group/edit-group.page';

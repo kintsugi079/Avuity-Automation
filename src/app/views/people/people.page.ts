@@ -2,7 +2,7 @@ import { AfterViewInit, Component, DoCheck, ElementRef, ViewChild } from '@angul
 import { MatCalendar } from '@angular/material/datepicker';
 import { MatTabGroup } from '@angular/material/tabs';
 import { ModalController, NavController } from '@ionic/angular';
-import moment from 'moment-timezone';
+import { BasePage } from '../../commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
 import { GroupsPage } from '../groups/groups.page';
 import { CreateGroupPage } from '../modals/create-group/create-group.page';
@@ -10,7 +10,6 @@ import { DetailChangeService } from './people-details/detail-change.service';
 import { DetailBll } from './people-details/detail.bll';
 import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
-import { transformWithProjections } from 'ol/proj';
 
 @Component({
   standalone: false,
@@ -19,16 +18,14 @@ import { transformWithProjections } from 'ol/proj';
   styleUrls: ['./people.page.scss'],
   providers: [DetailBll, PeopleBll]
 })
-export class PeoplePage implements AfterViewInit, DoCheck {
+export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
 
   @ViewChild(GroupsPage, { static: true }) child: GroupsPage;
   @ViewChild('searchBar') searchBar: ElementRef;
   @ViewChild('searchBarMobile') searchBarMobile: ElementRef;
   @ViewChild(MatTabGroup) mtGroup: MatTabGroup;
 
-  // isDrawerOpen = false;
   selectedVal = 'profile';
-  // drawerToggle: any;
   isMobileDevice: boolean;
   isLoading: boolean = false;
   isLoadingDetail: boolean = false;
@@ -49,13 +46,14 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   }
 
   constructor(
+    public bll: PeopleBll,
+    public dbll: DetailBll,
+    private nav: NavController,
     private device: DeviceService,
     private modalController: ModalController,
-    private nav: NavController,
-    private detailChangeService: DetailChangeService,
-    public bll: PeopleBll,
-    public dbll: DetailBll
+    private detailChangeService: DetailChangeService
   ) {
+    super(bll);
     this.isMobileDevice = this.device.isMobile();
   }
 
@@ -67,10 +65,14 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.isLoadingDetail = this._isLoadingDetail;
   }
 
-
   onDateClick(date: Date, calendar: MatCalendar<Date>): void {
-    this.dbll.onDateChange(date);
-    calendar.updateTodaysDate();
+    this.selectedDate = date;
+    if (this.dbll?.onDateChange) {
+      this.dbll.onDateChange(this.moment(date).format('YYYY-MM-DD'));
+    }
+    if (calendar) {
+      calendar.updateTodaysDate();
+    }
   }
 
   onViewChanged(view: 'month' | 'year' | 'multi-year', calendar: MatCalendar<Date>) {
@@ -79,7 +81,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
       calendar.currentView = 'year';
     }
   }
-  
+
   watchDetailChange() {
     this.bll.isDrawerOpen = false;
     this.detailChangeService.followStatusChangedSubject.subscribe((change) => {
@@ -88,13 +90,14 @@ export class PeoplePage implements AfterViewInit, DoCheck {
   }
 
   ionViewDidEnter() {
-    if (!this.isMobileDevice) this.onChange();
+    if (!this.isMobileDevice) {
+      this.onChange();
+    }
     this.watchDetailChange();
     this.bll.isDrawerOpen = false;
-    // this.bll.selectedPeopleFilter = 'All';
-    this.start = moment().format('YYYY-MM-DDTHH:mm:ss');
-    this.end = moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.timeZone = moment.tz.guess();
+    this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
+    this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
+    this.timeZone = this.zoneName;
     this.bll.isLoading$.subscribe(x => this.isLoading = x);
     this.dbll.isLoading$.subscribe(x => this._isLoadingDetail = x);
     this.bll.getPeopleList();
@@ -116,7 +119,7 @@ export class PeoplePage implements AfterViewInit, DoCheck {
 
   onTabChanged(e) {
     if (this.currentDrawer && this.bll.isDrawerOpen) {
-      this.currentDrawer.close(); 
+      this.currentDrawer.close();
       this.bll.isDrawerOpen = false;
     };
     this.bll.onTabChanged(e);
@@ -127,10 +130,10 @@ export class PeoplePage implements AfterViewInit, DoCheck {
     this.selectedVal = 'profile';
     this.dbll.initData();
     this.dbll.getPeopleDetail(userId);
-    if (this.bll.isDrawerOpen) { 
-      drawer.close(); 
+    if (this.bll.isDrawerOpen) {
+      drawer.close();
     }
-    drawer.open(); 
+    drawer.open();
     this.bll.isDrawerOpen = true;
     this.segmentIterate = false;
   }
@@ -190,33 +193,31 @@ export class PeoplePage implements AfterViewInit, DoCheck {
 
   navigateToMap(booking, groupId?) {
     if (this.isMobileDevice)
-      this.nav.navigateForward('tabs/map',
-        {
-          state: {
-            floorId: booking.FloorId,
-            date: booking.AreaId ? moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
-            userId: booking.UserId,
-            groupId: groupId,
-            startTime: booking.AreaId ? moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.AreaId ? moment(booking.EndTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            fromCommunity: booking.AreaId ? true : false,
-            isFromCommunityGA: booking.AreaId ? false : true,
-          }
-        });
+      this.nav.navigateForward('tabs/map', {
+        state: {
+          floorId: booking.FloorId,
+          date: booking.AreaId ? this.moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
+          userId: booking.UserId,
+          groupId: groupId,
+          startTime: booking.AreaId ? this.moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          endTime: booking.AreaId ? this.moment(booking.EndTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          fromCommunity: booking.AreaId ? true : false,
+          isFromCommunityGA: booking.AreaId ? false : true,
+        }
+      });
     else
-      this.nav.navigateForward('map',
-        {
-          state: {
-            floorId: booking.FloorId,
-            date: booking.AreaId ? moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
-            userId: booking.UserId,
-            groupId: groupId,
-            startTime: booking.AreaId ? moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.AreaId ? moment(booking.EndTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            fromCommunity: booking.AreaId ? true : false,
-            isFromCommunityGA: booking.AreaId ? false : true
-          }
-        });
+      this.nav.navigateForward('map', {
+        state: {
+          floorId: booking.FloorId,
+          date: booking.AreaId ? this.moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
+          userId: booking.UserId,
+          groupId: groupId,
+          startTime: booking.AreaId ? this.moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          endTime: booking.AreaId ? this.moment(booking.EndTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+          fromCommunity: booking.AreaId ? true : false,
+          isFromCommunityGA: booking.AreaId ? false : true
+        }
+      });
   }
 
 }

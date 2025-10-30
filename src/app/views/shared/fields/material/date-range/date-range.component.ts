@@ -41,7 +41,11 @@ export class DateRangeComponent extends BaseMoment implements OnInit, OnChanges 
 
   @Input() isCustomDate?: (date: any) => any = (_date: any) => { };
 
+  @Input() isInvalidDate?: (date: any) => any = (_date: any) => { };
+
   @Input() ranges: any = this._ranges;
+
+  @Input() dateLimit: number;
 
   @Input('readonly') set _readonly(value: any) {
     this.readonly = coerceBooleanProperty(value);

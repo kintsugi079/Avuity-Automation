@@ -14,403 +14,401 @@
 </ion-header>
 
 <ion-content>
+  <!-- <div class="w-full h-full flex flex-col bg-[#ECECFB] overflow-scroll"> -->
+  <!--Content-->
+  <!-- Filters -->
+  <div class="flex flex-col bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
 
-  <div class="w-full h-full flex flex-col bg-[#ECECFB] overflow-scroll">
-    <!--Content-->
-    <!-- Filters -->
-    <div class="flex flex-col bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+    <div class="flex flex-row space-x-2 field-row">
 
-      <div class="flex flex-row space-x-2 field-row">
-
-        <div class="field">
-          <single-select required [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
-            placeholder="Select Location" labelKey="locationName" valueKey="locationId"
-            (modelChange)="bll.onLocationChanged()">
-          </single-select>
-        </div>
-
-        <div class="field">
-          <multi-select required [disabled]="!bll.location" [options]="bll.assets?.buildings"
-            [model]="bll.selectedBuildings" allSelectedText="All Buildings"
-            [placeholder]="bll.assets?.buildings?.length > 0 ? 'Select Buildings' : 'No Buildings'" label="Buildings"
-            labelKey="buildingName" valueKey="buildingId" (change)="bll.onBuildingsChanged()">
-          </multi-select>
-        </div>
-
-        <div class="field">
-          <multi-select required [disabled]="!bll.selectedBuildings?.length" [options]="bll.assets?.floors"
-            [placeholder]="bll.assets?.floors?.length > 0 ? 'Select Floors' : 'No Floors'" [model]="bll.selectedFloors"
-            label="Floors" allSelectedText="All Floors" labelKey="floorName" valueKey="floorId"
-            (change)="bll.onFloorsChanged()">
-          </multi-select>
-        </div>
+      <div class="field">
+        <single-select required [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
+          placeholder="Select Location" labelKey="locationName" valueKey="locationId"
+          (modelChange)="bll.onLocationChanged()">
+        </single-select>
       </div>
 
-      <div class="flex flex-row space-x-2 field-row">
-
-        <div class="field">
-          <multi-select [disabled]="!bll.allCategories?.length || !bll.selectedFloors?.length"
-            [options]="bll.allCategories" [model]="bll.selectedCategories" label="Area Categories"
-            allSelectedText="All Area Categories" labelKey="categoryName" valueKey="AreaCategoryId"
-            [placeholder]="bll.allCategories?.length > 0 ? 'Select Area Categories' : 'No Categories'"
-            (change)="bll.onCategoriesChanged()">
-          </multi-select>
-        </div>
-
-        <div class="field">
-          <multi-select [disabled]="!bll.allowedAreaTypes?.length" [options]="bll.allowedAreaTypes"
-            [model]="bll.selectedAreaTypes" label="Area Types" allSelectedText="All Area Types"
-            [placeholder]="bll.allowedAreaTypes?.length > 0 ? 'Select Area Types' : 'No Area Types'"
-            labelKey="AreaTypeName" valueKey="AreaTypeId">
-          </multi-select>
-        </div>
+      <div class="field">
+        <multi-select required [disabled]="!bll.location" [options]="bll.assets?.buildings"
+          [model]="bll.selectedBuildings" allSelectedText="All Buildings"
+          [placeholder]="bll.assets?.buildings?.length > 0 ? 'Select Buildings' : 'No Buildings'" label="Buildings"
+          labelKey="buildingName" valueKey="buildingId" (change)="bll.onBuildingsChanged()">
+        </multi-select>
       </div>
 
-      <div class="flex flex-row space-x-2 field-row">
-        <div class="field">
-          <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
-            [isCustomDate]="bll.isCustomDate" (modelChange)="bll.onDatesSelect($event)"
-            (error)="bll.onDatesSelectionError($event)" emitInitial>
-          </mat-date-range>
-        </div>
-
-        <div class="field">
-          <mat-time-range required label="Time Range" [timeGap]="30"
-            (change)="bll.onTimesSelect($event)"></mat-time-range>
-        </div>
-
-        <div class="field">
-          <weekdays required label="Weekdays" [(model)]="bll.weekdays" [dateRange]="bll.dateRange"
-            (error)="bll.onWeekdaySelectionError($event)">
-          </weekdays>
-        </div>
-      </div>
-
-      <div class="field checkbox mt-2 mb-6">
-        <mat-checkbox color="primary" [(ngModel)]="bll.enableComparison" class="sm:text-sm">
-          Compare Date Range
-        </mat-checkbox>
-      </div>
-
-      <div *ngIf="bll.enableComparison" class="flex flex-row space-x-2 field-row mt-2">
-        <div class="field">
-          <mat-date-range [model]="bll.compareDateRange" [selection]="bll.compareDates"
-            [isCustomDate]="bll.isCustomDate" (error)="bll.onCompareDatesSelectionError($event)">
-          </mat-date-range>
-        </div>
-      </div>
-
-      <div [class.mt-2]="!bll.enableComparison">
-        <button matRipple [disabled]="!canSearch" (click)="onSearch()" size="large"
-          class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-default cursor-pointer text-white w-32 h-9 text-center rounded-lg">
-          <span class="text-white text-xl font-medium">Search</span>
-          <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
-            size="small">
-          </ion-spinner>
-          <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
-            src="./../../../../assets/icon/svg/search-outline.svg">
-          </ion-icon>
-        </button>
+      <div class="field">
+        <multi-select required [disabled]="!bll.selectedBuildings?.length" [options]="bll.assets?.floors"
+          [placeholder]="bll.assets?.floors?.length > 0 ? 'Select Floors' : 'No Floors'" [model]="bll.selectedFloors"
+          label="Floors" allSelectedText="All Floors" labelKey="floorName" valueKey="floorId"
+          (change)="bll.onFloorsChanged()">
+        </multi-select>
       </div>
     </div>
 
-    <div *ngIf="showData" class="rounded-md bg-white shadow-lg mx-4 pb-6">
+    <div class="flex flex-row space-x-2 field-row">
 
-      <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-2">
-        <div class="flex items-center space-x-1">
-          <ion-label class="text-md text-black">Area Category Utilization</ion-label>
-          <!--Code Block for tooltip starts-->
-          <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
-            (mouseleave)="manageTooltip('hoverOut', 'section-1')">
-            <div class="mr-2 cursor-pointer">
-              <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
-            </div>
-            <div *ngIf="tooltipSection1 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
-              (mouseleave)="manageTooltip('hoverOut', 'section-1')" role="tooltip"
-              class="z-10 -mt-8 w-[450px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
-              <div class="w-full text-sm font-normal text-gray-800 py-1">
-                This first table shows utilization by Area Category for the Location / Building / Floors selected.
-                Here is some additional information regarding the data displayed in the table, all of which depends on
-                the filter selections above:
-                <ul>
-                  <li><strong>Total Areas</strong> - The total count of areas in the system for the given Area Category.
-                  </li>
-
-                  <li><strong>Avg. # Areas Used per Hour</strong> - Hourly average number of areas with occupancy for
-                    the given Area Category.</li>
-
-                  <li><strong>Avg. People per Hour</strong> - When occupied, this is the hourly average number of people
-                    detected for the given Area Category.</li>
-
-                  <li><strong>Avg. Capacity per Used Area</strong> - This value is calculated by dividing the hourly
-                    average sum of the used areas' capacity by the hourly average number of used areas.</li>
-
-                  <li><strong>% Areas Utilized</strong> - This value is calculated by dividing Avg. # Areas Used per
-                    Hour by the Total Areas. These values are highlighted based on the legend. The colors and percentage
-                    ranges can be configured via system parameters.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button matIconButton [disabled]="isOperationRunning" (click)="exportAreaCategories()"
-          class="disabled:contrast-50" matTooltip="Export as image" matTooltipPosition="above">
-          <mat-icon class="action-icon">download</mat-icon>
-        </button>
+      <div class="field">
+        <multi-select [disabled]="!bll.allCategories?.length || !bll.selectedFloors?.length"
+          [options]="bll.allCategories" [model]="bll.selectedCategories" label="Area Categories"
+          allSelectedText="All Area Categories" labelKey="categoryName" valueKey="AreaCategoryId"
+          [placeholder]="bll.allCategories?.length > 0 ? 'Select Area Categories' : 'No Categories'"
+          (change)="bll.onCategoriesChanged()">
+        </multi-select>
       </div>
 
-      <div id="utilization" class="w-full">
-        <ng-container *ngTemplateOutlet="utilizationTemp; context: {key: 'range1'}"></ng-container>
-        <ng-container *ngIf="enableComparison">
-          <ng-container *ngTemplateOutlet="utilizationTemp; context: {key: 'range2'}"></ng-container>
-        </ng-container>
+      <div class="field">
+        <multi-select [disabled]="!bll.allowedAreaTypes?.length" [options]="bll.allowedAreaTypes"
+          [model]="bll.selectedAreaTypes" label="Area Types" allSelectedText="All Area Types"
+          [placeholder]="bll.allowedAreaTypes?.length > 0 ? 'Select Area Types' : 'No Area Types'"
+          labelKey="AreaTypeName" valueKey="AreaTypeId">
+        </multi-select>
       </div>
-
     </div>
 
-    <div *ngIf="showData" class="rounded-md bg-white shadow-lg mx-4 mt-6" [class.pb-6]="bll.categories?.length">
-
-      <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-3">
-        <div class="flex items-center space-x-1">
-          <ion-label class="text-md text-black single-line">Area Type by Category</ion-label>
-          <!--Code Block for tooltip starts-->
-          <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-2')"
-            (mouseleave)="manageTooltip('hoverOut', 'section-2')">
-            <div class="mr-2 cursor-pointer">
-              <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
-            </div>
-            <div *ngIf="tooltipSection2 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-2')"
-              (mouseleave)="manageTooltip('hoverOut', 'section-2')" role="tooltip"
-              class="z-10 -mt-8 w-[550px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
-              <div class="w-full text-sm font-normal text-gray-800 py-1">
-                For each Area Category, this section displays utilization information for each Area Type that belongs to
-                the Area Category. The Area Types are ordered with the highest percentage of used areas first to lowest
-                percentage (based on count of used areas vs. total areas of that type). Some values are highlighted
-                based on the legend. The colors and percentage ranges can be configured via system parameters, same as
-                the above section. Click on an Area Type box to view more detailed information about popular times and
-                individual area utilization. Here is some additional information regarding the data displayed in the
-                table for each type, all of which depends on the filter selections above:
-                <ul>
-                  <li>The first row after the Area Type name displays the hourly average number of <strong>areas with
-                      occupancy</strong> out of the <strong>total number of areas</strong> for the given Area Type. It
-                    also displays the hourly peak number of areas used.</li>
-
-                  <li>The next row displays the <strong>single occupant</strong> information. Across all areas for the
-                    given Area Type in the selection, it sums the number of hours where the area was occupied by only a
-                    single occupant vs. the total number of occupied hours.</li>
-
-                  <li><strong>Time Used</strong> - The average percentage of time where at least one person was detected
-                    in areas for the given type.</li>
-
-                  <li><strong>Avg. People</strong> - When occupied, this is the average count of people detected per
-                    hour per average count of used areas.</li>
-
-                  <li><strong>Avg. Capacity</strong> - This value is calculated by dividing the hourly average sum of
-                    the used areas' capacity by the hourly average number of used areas.</li>
-
-                  <li><strong>Avg. Occupancy</strong> - This value is calculated by dividing the Avg. People value by
-                    the Avg. Capacity value.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <span class="subtitle">
-            Click an Area Type box to view the list of area data under the selected value
-          </span>
-        </div>
+    <div class="flex flex-row space-x-2 field-row">
+      <div class="field">
+        <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+          [isCustomDate]="bll.isCustomDate" (modelChange)="bll.onDatesSelect($event)"
+          (error)="bll.onDatesSelectionError($event)" emitInitial>
+        </mat-date-range>
       </div>
 
-      <section class="area-types">
-        <table mat-table [dataSource]="bll.categories" multiTemplateDataRows>
+      <div class="field">
+        <mat-time-range required label="Time Range" [timeGap]="30"
+          (change)="bll.onTimesSelect($event)"></mat-time-range>
+      </div>
 
-          <!-- Expand Column -->
-          <ng-container matColumnDef="expand">
-            <td mat-cell *matCellDef="let row">
-              <button matIconButton (click)="expandRow(row, $event)">
-                <mat-icon>
-                  {{row.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'}}
-                </mat-icon>
-              </button>
-            </td>
-          </ng-container>
-
-          <!-- Row Title Column -->
-          <ng-container matColumnDef="category">
-            <td mat-cell *matCellDef="let a" class="area-type">
-              {{getRowTitle(a)}}
-            </td>
-          </ng-container>
-
-          <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
-          <ng-container matColumnDef="expandedDetail">
-            <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumnsForCategory.length">
-              <div [id]="getRowId(row)" [@detailExpand]="row.expanded ? 'expanded' : 'collapsed'"
-                class="overflow-hidden">
-
-                <div class="w-full p-4 pr-0">
-                  <ng-container *ngTemplateOutlet="areaTypesTemp; context: {key: 'range1', row: row}"></ng-container>
-                  <ng-container *ngIf="enableComparison">
-                    <ng-container *ngTemplateOutlet="areaTypesTemp; context: {key: 'range2', row: row}"></ng-container>
-                  </ng-container>
-                </div>
-
-              </div>
-            </td>
-          </ng-container>
-
-          <!-- Star Column -->
-          <ng-container matColumnDef="star" stickyEnd>
-            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
-            <td class="items-center center-text" mat-cell *matCellDef="let row">
-              <button *ngIf="row.expanded" matIconButton [disabled]="isOperationRunning"
-                (click)="stopEvent($event); exportAreaTypes(row)" class="disabled:contrast-50"
-                matTooltip="Export as image" matTooltipPosition="above">
-                <mat-icon class="action-icon">download</mat-icon>
-              </button>
-            </td>
-          </ng-container>
-
-          <tr mat-row *matRowDef="let row; columns: displayedColumnsForCategory;" (click)="expandRow(row)"
-            class="element-row" [class.expanded-row]="row.expanded">
-          </tr>
-          <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
-        </table>
-
-        <no-data-found *ngIf="!isLoading && !bll.categories?.length" message="Nothing selected" hideImage>
-        </no-data-found>
-      </section>
+      <div class="field">
+        <weekdays required label="Weekdays" [(model)]="bll.weekdays" [dateRange]="bll.dateRange"
+          (error)="bll.onWeekdaySelectionError($event)">
+        </weekdays>
+      </div>
     </div>
 
-    <div *ngIf="typeSelection" id="areaSection" class="rounded-md bg-white shadow-lg mx-4 mt-6 pb-3">
-
-      <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-3">
-        <div class="flex items-center space-x-1">
-          <ion-label class="text-md text-black">{{areaTypeName}}</ion-label>
-          <span class="subtitle">({{periodOfAreaType}})</span>
-        </div>
-      </div>
-
-      <div class="flex justify-end pt-2 px-4">
-        <button matIconButton [disabled]="isOperationRunning" (click)="exportPopularTimesChart()"
-          class="disabled:contrast-50" matTooltip="Export as image" matTooltipPosition="above">
-          <mat-icon class="action-icon">download</mat-icon>
-        </button>
-      </div>
-
-      <!-- Extra div needed to keep the margin of the exported element in png file -->
-      <div id="popularTimesChart">
-        <div class="m-4 mt-2 border-2 border-[#EDEDED] relative">
-          <div class="flex flex-row justify-between border-b-2 border-[#EDEDED] pl-8 pr-4 py-3">
-            <div class="flex flex-row items-center space-x-4">
-              <ion-label class="text-md text-black single-line">
-                Popular Times
-              </ion-label>
-              <button [disabled]="isAreasLoading" class="day-button" matButton="outlined" [matMenuTriggerFor]="dayMenu">
-                <span>{{bll.weekday}}</span>
-                <mat-icon>expand_more</mat-icon>
-              </button>
-              <!--Code Block for tooltip starts-->
-              <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-3')"
-                (mouseleave)="manageTooltip('hoverOut', 'section-3')">
-                <div class="mr-2 cursor-pointer">
-                  <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
-                </div>
-                <div *ngIf="tooltipSection3 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-3')"
-                  (mouseleave)="manageTooltip('hoverOut', 'section-3')" role="tooltip"
-                  class="z-10 -mt-8 w-[450px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
-                  <div class="w-full text-sm font-normal text-gray-800 py-1">
-                    The Popular Times chart displays the average number of areas used per hour for the different days of
-                    the week for the Area Type selected in the above section. This chart will look back 4 weeks from the
-                    end date selected in the filter unless you select more than 4 weeks - in that case it will use your
-                    exact selection. The chart will also ignore your Weekdays selection in the filter and include all
-                    weekdays. You select which weekday you want to view in the chart itself.
-                  </div>
-                </div>
-              </div>
-            </div>
-            <ng-container *ngTemplateOutlet="navigateDay; context: {loading: isAreasLoading}"></ng-container>
-          </div>
-
-          <no-data-found *ngIf="!isAreasLoading && !popularTimes?.categories?.length; else barChart"
-            message="No data available for this weekday" class="w-full mt-4" [style]="{height: '300px'}">
-          </no-data-found>
-          <ng-template #barChart>
-            <bar-chart [canvas]="'popular-times'" [data]="popularTimes" [style]="{height: '300px'}"></bar-chart>
-          </ng-template>
-
-          <div *ngIf="isAreasLoading" class="w-full spinner">
-            <ion-spinner name="lines-sharp-small"></ion-spinner>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-12">
-
-        <div class="flex flex-row justify-between space-x-1 px-4">
-          <!--Code Block for tooltip starts-->
-          <div class="flex items-center relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-4')"
-            (mouseleave)="manageTooltip('hoverOut', 'section-4')">
-            <div class="mr-2 cursor-pointer">
-              <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
-            </div>
-            <div *ngIf="tooltipSection4 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-4')"
-              (mouseleave)="manageTooltip('hoverOut', 'section-4')" role="tooltip"
-              class="z-10 -mt-8 w-[550px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
-              <div class="w-full text-sm font-normal text-gray-800 py-1">
-                This table displays various utilization data points per individual area for the Area Type selected in
-                the above section. By default the areas are order by the highest total hours used to the least total
-                hours used, but you can change the ordering by clicking on the different column headers. The area with
-                the highest total hours used will be listed as the “Most Utilized Area” at the top of the chart. The
-                Avg. Occupancy value is highlighted based on the legend. The colors and percentage ranges can be
-                configured via system parameters, same as the above sections. Use the pagination controls to page
-                through the data and the export button to export the chart out into a spreadsheet. Here is some
-                additional information regarding the data displayed in the table for each area, all of which depends on
-                the filter selections above, and the Area Type selected:
-                <ul>
-                  <li><strong>Avg. People</strong> - When occupied, this is the average count of people detected per
-                    hour for the area.</li>
-
-                  <li><strong>Peak People</strong> - This value is the hourly peak occupancy.</li>
-
-                  <li><strong>Avg. Occupancy</strong> - This value is calculated by dividing the Avg. People value by
-                    the Capacity value.</li>
-
-                  <li><strong>Avg. Hours Used</strong> - This value is calculated by dividing the Total Hours Used by
-                    the number of days in the date range selected.</li>
-
-                  <li><strong>Hours with 1 Occupant</strong> - This value is the total number of hours where the
-                    occupancy was equal to one.</li>
-
-                  <li><strong>Total Hours Used</strong> - This value is the total number of hours where the occupancy
-                    was greater than zero.</li>
-
-                  <li><strong>Avg. Temp</strong> - This value is the average hourly temperature for the area.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <button matButton [disabled]="isOperationRunning || !areaCount" (click)="exportAreas()"
-            class="disabled:contrast-50 icon-button">
-            <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
-          </button>
-        </div>
-
-        <div class="flex flex-row justify-between px-4 py-2">
-          <div class="flex items-center space-x-1" *ngVar="mostUtilizedAreaName as name">
-            <ion-label class="text-md text-black single-line">Most Utilized Area:</ion-label>
-            <ion-skeleton-text *ngIf="!name" [animated]="isAreasLoading" class="w-[150px] h-6"></ion-skeleton-text>
-            <span *ngIf="name" class="subtitle">{{name}}</span>
-          </div>
-          <ng-container *ngTemplateOutlet="legendTemp"></ng-container>
-        </div>
-
-        <ng-container *ngTemplateOutlet="areasTemp"></ng-container>
-      </div>
-
+    <div class="field checkbox mt-2 mb-6">
+      <mat-checkbox color="primary" [(ngModel)]="bll.enableComparison" class="sm:text-sm">
+        Compare Date Range
+      </mat-checkbox>
     </div>
 
-    <!--Content-->
+    <div *ngIf="bll.enableComparison" class="flex flex-row space-x-2 field-row mt-2">
+      <div class="field">
+        <mat-date-range [model]="bll.compareDateRange" [selection]="bll.compareDates" [isCustomDate]="bll.isCustomDate"
+          (error)="bll.onCompareDatesSelectionError($event)">
+        </mat-date-range>
+      </div>
+    </div>
+
+    <div [class.mt-2]="!bll.enableComparison">
+      <button matRipple [disabled]="!canSearch" (click)="onSearch()" size="large"
+        class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-default cursor-pointer text-white w-32 h-9 text-center rounded-lg">
+        <span class="text-white text-xl font-medium">Search</span>
+        <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+          size="small">
+        </ion-spinner>
+        <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
+          src="./../../../../assets/icon/svg/search-outline.svg">
+        </ion-icon>
+      </button>
+    </div>
   </div>
+
+  <div *ngIf="showData" class="rounded-md bg-white shadow-lg mx-4 pb-6">
+
+    <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-2">
+      <div class="flex items-center space-x-1">
+        <ion-label class="text-md text-black">Area Category Utilization</ion-label>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-1')">
+          <div class="mr-2 cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipSection1 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-1')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-1')" role="tooltip"
+            class="z-10 -mt-8 w-[450px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+            <div class="w-full text-sm font-normal text-gray-800 py-1">
+              This first table shows utilization by Area Category for the Location / Building / Floors selected.
+              Here is some additional information regarding the data displayed in the table, all of which depends on
+              the filter selections above:
+              <ul>
+                <li><strong>Total Areas</strong> - The total count of areas in the system for the given Area Category.
+                </li>
+
+                <li><strong>Avg. # Areas Used per Hour</strong> - Hourly average number of areas with occupancy for
+                  the given Area Category.</li>
+
+                <li><strong>Avg. People per Hour</strong> - When occupied, this is the hourly average number of people
+                  detected for the given Area Category.</li>
+
+                <li><strong>Avg. Capacity per Used Area</strong> - This value is calculated by dividing the hourly
+                  average sum of the used areas' capacity by the hourly average number of used areas.</li>
+
+                <li><strong>% Areas Utilized</strong> - This value is calculated by dividing Avg. # Areas Used per
+                  Hour by the Total Areas. These values are highlighted based on the legend. The colors and percentage
+                  ranges can be configured via system parameters.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button matIconButton [disabled]="isOperationRunning" (click)="exportAreaCategories()"
+        class="disabled:contrast-50" matTooltip="Export as image" matTooltipPosition="above">
+        <mat-icon class="action-icon">download</mat-icon>
+      </button>
+    </div>
+
+    <div id="utilization" class="w-full">
+      <ng-container *ngTemplateOutlet="utilizationTemp; context: {key: 'range1'}"></ng-container>
+      <ng-container *ngIf="enableComparison">
+        <ng-container *ngTemplateOutlet="utilizationTemp; context: {key: 'range2'}"></ng-container>
+      </ng-container>
+    </div>
+
+  </div>
+
+  <div *ngIf="showData" class="rounded-md bg-white shadow-lg mx-4 mt-6" [class.pb-6]="bll.categories?.length">
+
+    <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-3">
+      <div class="flex items-center space-x-1">
+        <ion-label class="text-md text-black single-line">Area Type by Category</ion-label>
+        <!--Code Block for tooltip starts-->
+        <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-2')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-2')">
+          <div class="mr-2 cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipSection2 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-2')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-2')" role="tooltip"
+            class="z-10 -mt-8 w-[550px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+            <div class="w-full text-sm font-normal text-gray-800 py-1">
+              For each Area Category, this section displays utilization information for each Area Type that belongs to
+              the Area Category. The Area Types are ordered with the highest percentage of used areas first to lowest
+              percentage (based on count of used areas vs. total areas of that type). Some values are highlighted
+              based on the legend. The colors and percentage ranges can be configured via system parameters, same as
+              the above section. Click on an Area Type box to view more detailed information about popular times and
+              individual area utilization. Here is some additional information regarding the data displayed in the
+              table for each type, all of which depends on the filter selections above:
+              <ul>
+                <li>The first row after the Area Type name displays the hourly average number of <strong>areas with
+                    occupancy</strong> out of the <strong>total number of areas</strong> for the given Area Type. It
+                  also displays the hourly peak number of areas used.</li>
+
+                <li>The next row displays the <strong>single occupant</strong> information. Across all areas for the
+                  given Area Type in the selection, it sums the number of hours where the area was occupied by only a
+                  single occupant vs. the total number of occupied hours.</li>
+
+                <li><strong>Time Used</strong> - The average percentage of time where at least one person was detected
+                  in areas for the given type.</li>
+
+                <li><strong>Avg. People</strong> - When occupied, this is the average count of people detected per
+                  hour per average count of used areas.</li>
+
+                <li><strong>Avg. Capacity</strong> - This value is calculated by dividing the hourly average sum of
+                  the used areas' capacity by the hourly average number of used areas.</li>
+
+                <li><strong>Avg. Occupancy</strong> - This value is calculated by dividing the Avg. People value by
+                  the Avg. Capacity value.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <span class="subtitle">
+          Click an Area Type box to view the list of area data under the selected value
+        </span>
+      </div>
+    </div>
+
+    <section class="area-types">
+      <table mat-table [dataSource]="bll.categories" multiTemplateDataRows>
+
+        <!-- Expand Column -->
+        <ng-container matColumnDef="expand">
+          <td mat-cell *matCellDef="let row">
+            <button matIconButton (click)="expandRow(row, $event)">
+              <mat-icon>
+                {{row.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'}}
+              </mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Row Title Column -->
+        <ng-container matColumnDef="category">
+          <td mat-cell *matCellDef="let a" class="area-type">
+            {{getRowTitle(a)}}
+          </td>
+        </ng-container>
+
+        <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+        <ng-container matColumnDef="expandedDetail">
+          <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumnsForCategory.length">
+            <div [id]="getRowId(row)" [@detailExpand]="row.expanded ? 'expanded' : 'collapsed'" class="overflow-hidden">
+
+              <div class="w-full p-4 pr-0">
+                <ng-container *ngTemplateOutlet="areaTypesTemp; context: {key: 'range1', row: row}"></ng-container>
+                <ng-container *ngIf="enableComparison">
+                  <ng-container *ngTemplateOutlet="areaTypesTemp; context: {key: 'range2', row: row}"></ng-container>
+                </ng-container>
+              </div>
+
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Star Column -->
+        <ng-container matColumnDef="star" stickyEnd>
+          <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+          <td class="items-center center-text" mat-cell *matCellDef="let row">
+            <button *ngIf="row.expanded" matIconButton [disabled]="isOperationRunning"
+              (click)="stopEvent($event); exportAreaTypes(row)" class="disabled:contrast-50"
+              matTooltip="Export as image" matTooltipPosition="above">
+              <mat-icon class="action-icon">download</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumnsForCategory;" (click)="expandRow(row)"
+          class="element-row" [class.expanded-row]="row.expanded">
+        </tr>
+        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
+      </table>
+
+      <no-data-found *ngIf="!isLoading && !bll.categories?.length" message="Nothing selected" hideImage>
+      </no-data-found>
+    </section>
+  </div>
+
+  <div *ngIf="typeSelection" id="areaSection" class="rounded-md bg-white shadow-lg mx-4 mt-6 pb-3">
+
+    <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-3">
+      <div class="flex items-center space-x-1">
+        <ion-label class="text-md text-black">{{areaTypeName}}</ion-label>
+        <span class="subtitle">({{periodOfAreaType}})</span>
+      </div>
+    </div>
+
+    <div class="flex justify-end pt-2 px-4">
+      <button matIconButton [disabled]="isOperationRunning" (click)="exportPopularTimesChart()"
+        class="disabled:contrast-50" matTooltip="Export as image" matTooltipPosition="above">
+        <mat-icon class="action-icon">download</mat-icon>
+      </button>
+    </div>
+
+    <!-- Extra div needed to keep the margin of the exported element in png file -->
+    <div id="popularTimesChart">
+      <div class="m-4 mt-2 border-2 border-[#EDEDED] relative">
+        <div class="flex flex-row justify-between border-b-2 border-[#EDEDED] pl-8 pr-4 py-3">
+          <div class="flex flex-row items-center space-x-4">
+            <ion-label class="text-md text-black single-line">
+              Popular Times
+            </ion-label>
+            <button [disabled]="isAreasLoading" class="day-button" matButton="outlined" [matMenuTriggerFor]="dayMenu">
+              <span>{{bll.weekday}}</span>
+              <mat-icon>expand_more</mat-icon>
+            </button>
+            <!--Code Block for tooltip starts-->
+            <div class="relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-3')"
+              (mouseleave)="manageTooltip('hoverOut', 'section-3')">
+              <div class="mr-2 cursor-pointer">
+                <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+              </div>
+              <div *ngIf="tooltipSection3 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-3')"
+                (mouseleave)="manageTooltip('hoverOut', 'section-3')" role="tooltip"
+                class="z-10 -mt-8 w-[450px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+                <div class="w-full text-sm font-normal text-gray-800 py-1">
+                  The Popular Times chart displays the average number of areas used per hour for the different days of
+                  the week for the Area Type selected in the above section. This chart will look back 4 weeks from the
+                  end date selected in the filter unless you select more than 4 weeks - in that case it will use your
+                  exact selection. The chart will also ignore your Weekdays selection in the filter and include all
+                  weekdays. You select which weekday you want to view in the chart itself.
+                </div>
+              </div>
+            </div>
+          </div>
+          <ng-container *ngTemplateOutlet="navigateDay; context: {loading: isAreasLoading}"></ng-container>
+        </div>
+
+        <no-data-found *ngIf="!isAreasLoading && !popularTimes?.categories?.length; else barChart"
+          message="No data available for this weekday" class="w-full mt-4" [style]="{height: '300px'}">
+        </no-data-found>
+        <ng-template #barChart>
+          <bar-chart [canvas]="'popular-times'" [data]="popularTimes" [style]="{height: '300px'}"></bar-chart>
+        </ng-template>
+
+        <div *ngIf="isAreasLoading" class="w-full spinner">
+          <ion-spinner name="lines-sharp-small"></ion-spinner>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12">
+
+      <div class="flex flex-row justify-between space-x-1 px-4">
+        <!--Code Block for tooltip starts-->
+        <div class="flex items-center relative md:mt-0 z-[104]" (mouseenter)="manageTooltip('hoverOn', 'section-4')"
+          (mouseleave)="manageTooltip('hoverOut', 'section-4')">
+          <div class="mr-2 cursor-pointer">
+            <ng-container *ngTemplateOutlet="infoIcon"></ng-container>
+          </div>
+          <div *ngIf="tooltipSection4 == 1" (mouseenter)="manageTooltip('hoverOn', 'section-4')"
+            (mouseleave)="manageTooltip('hoverOut', 'section-4')" role="tooltip"
+            class="z-10 -mt-8 w-[550px] absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-2xl bg-white p-3 rounded border border-[#e0e0e0]">
+            <div class="w-full text-sm font-normal text-gray-800 py-1">
+              This table displays various utilization data points per individual area for the Area Type selected in
+              the above section. By default the areas are order by the highest total hours used to the least total
+              hours used, but you can change the ordering by clicking on the different column headers. The area with
+              the highest total hours used will be listed as the “Most Utilized Area” at the top of the chart. The
+              Avg. Occupancy value is highlighted based on the legend. The colors and percentage ranges can be
+              configured via system parameters, same as the above sections. Use the pagination controls to page
+              through the data and the export button to export the chart out into a spreadsheet. Here is some
+              additional information regarding the data displayed in the table for each area, all of which depends on
+              the filter selections above, and the Area Type selected:
+              <ul>
+                <li><strong>Avg. People</strong> - When occupied, this is the average count of people detected per
+                  hour for the area.</li>
+
+                <li><strong>Peak People</strong> - This value is the hourly peak occupancy.</li>
+
+                <li><strong>Avg. Occupancy</strong> - This value is calculated by dividing the Avg. People value by
+                  the Capacity value.</li>
+
+                <li><strong>Avg. Hours Used</strong> - This value is calculated by dividing the Total Hours Used by
+                  the number of days in the date range selected.</li>
+
+                <li><strong>Hours with 1 Occupant</strong> - This value is the total number of hours where the
+                  occupancy was equal to one.</li>
+
+                <li><strong>Total Hours Used</strong> - This value is the total number of hours where the occupancy
+                  was greater than zero.</li>
+
+                <li><strong>Avg. Temp</strong> - This value is the average hourly temperature for the area.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button matButton [disabled]="isOperationRunning || !areaCount" (click)="exportAreas()"
+          class="disabled:contrast-50 icon-button">
+          <img class="w-[36px] h-[20px]" src="/assets/icons/png/xls.png" />
+        </button>
+      </div>
+
+      <div class="flex flex-row justify-between px-4 py-2">
+        <div class="flex items-center space-x-1" *ngVar="mostUtilizedAreaName as name">
+          <ion-label class="text-md text-black single-line">Most Utilized Area:</ion-label>
+          <ion-skeleton-text *ngIf="!name" [animated]="isAreasLoading" class="w-[150px] h-6"></ion-skeleton-text>
+          <span *ngIf="name" class="subtitle">{{name}}</span>
+        </div>
+        <ng-container *ngTemplateOutlet="legendTemp"></ng-container>
+      </div>
+
+      <ng-container *ngTemplateOutlet="areasTemp"></ng-container>
+    </div>
+
+  </div>
+
+  <!--Content-->
+  <!-- </div> -->
 </ion-content>
 
 <ng-template #areasTemp>
@@ -555,13 +553,12 @@
 </ng-template>
 
 <mat-menu #dayMenu="matMenu">
-  <ng-container *ngFor="let day of days; last as last">
+  <ng-container *ngFor="let day of days">
     <button mat-menu-item (click)="bll.onDaySelection(day)" [class.selected]="bll.isDaySelected(day)"
       *ngVar="bll.hasDataForDay(day) as hasData">
       <mat-icon [ngStyle]="{'color': hasData ? '#2ec7c9' : '#aaa'}">bar_chart</mat-icon>
       <span [ngStyle]="{'color': hasData ? 'black' : '#aaa'}">{{day.label}}</span>
     </button>
-    <mat-divider *ngIf="!last"></mat-divider>
   </ng-container>
 </mat-menu>
 

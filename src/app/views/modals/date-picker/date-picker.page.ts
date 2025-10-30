@@ -22,7 +22,10 @@ import { DatePickerBll } from './date-picker.bll';
     TranslateModule,
     MatDatepickerModule
   ],
-  providers: [provideNativeDateAdapter(), DatePickerBll]
+  providers: [
+    provideNativeDateAdapter(),
+    DatePickerBll
+  ]
 })
 export class DatePickerPage extends BasePage implements OnInit, DoCheck {
 

@@ -4,7 +4,6 @@ import { ChangeDetectorRef, Component, OnInit, QueryList, ViewChildren } from '@
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatTable, MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
-import $ from 'jquery';
 import { Observable } from 'rxjs';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
@@ -33,7 +32,7 @@ import { NestedTable } from './temperature-report.model';
     trigger('detailExpand', [
       state('collapsed', style({ height: '0px', minHeight: '0' })),
       state('expanded', style({ height: '*' })),
-      transition('expanded <=> collapsed', animate('300ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+      transition('expanded <=> collapsed', animate('300ms cubic-bezier(0.4, 0.0, 0.2, 1)'))
     ])
   ]
 })
@@ -142,7 +141,7 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
             this.bll.selectedLocationObj = storage_location
             this.bll.location = storage_location.locationId
             this.bll.locationName = storage_location.locationName
-            this.bll.onLocationChanged()
+            this.bll.onLocationChanged();
           }
         }
       })
@@ -413,13 +412,4 @@ export class TemperatureReportPage extends BaseReport implements OnInit {
     }
   }
 
-  adjustDatePickerPosition(event: any): void {
-    const to = setTimeout(() => {
-      clearTimeout(to);
-      if (this.isDestroyed) {
-        return;
-      }
-      $('.md-drppicker').css({ "top": ($('#date-picker').offset().top - 20) + "px" });
-    }, 100);
-  }
 }

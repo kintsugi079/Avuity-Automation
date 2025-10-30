@@ -31,7 +31,6 @@
             </td>
           </ng-container>
 
-
           <ng-container matColumnDef="action">
             <th mat-header-cell *matHeaderCellDef mat-sort-header style="min-width: 150px;">Action</th>
             <td mat-cell *matCellDef="let a">
@@ -65,14 +64,12 @@
             </th>
           </ng-container>
 
-
           <ng-container matColumnDef="header-username">
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
               <input type="search" matInput [formControl]="usernameFilter" placeholder="Search by User"
                 class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
             </th>
           </ng-container>
-
 
           <ng-container matColumnDef="header-action">
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
@@ -87,7 +84,6 @@
                 class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary">
             </th>
           </ng-container>
-
 
           <ng-container matColumnDef="header-star" stickyEnd>
             <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
@@ -117,7 +113,6 @@
     </div>
   </div>
 </ion-content>
-
 
 <ng-template #cellText let-value="value" let-filter="filter">
   <ng-container *ngVar="filter.value as txt">
@@ -159,11 +154,10 @@
     </table>
   </section>
 
-
   <div class="actions flex flex-row flex-grow items-center">
     <span class="flex-grow"></span>
     <button matButton="outlined" style="margin-bottom: 15px;" (click)="onModalDismissed($event)">
-      Ok
+      OK
     </button>
   </div>
 

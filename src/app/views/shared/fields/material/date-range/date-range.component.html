@@ -12,9 +12,10 @@
 </div>
 
 <input #inputField type="text" [readonly]="readonly" ngxDaterangepickerMd [placeholder]="placeholder"
-  (datesUpdated)="onChange($event)" [isCustomDate]="isCustomDate" [(ngModel)]="selection" [ranges]="ranges"
-  [alwaysShowCalendars]="!hideCalendars" [showRangeLabelOnInput]="showRangeLabelOnInput" [autoApply]="true"
-  [closeOnAutoApply]="true" [linkedCalendars]="true" (input)="onInput($event)" (focus)="onFocus()" (blur)="onBlur()"
+  (datesUpdated)="onChange($event)" [isCustomDate]="isCustomDate" [isInvalidDate]="isInvalidDate"
+  [(ngModel)]="selection" [ranges]="ranges" [alwaysShowCalendars]="!hideCalendars"
+  [showRangeLabelOnInput]="showRangeLabelOnInput" [autoApply]="true" [closeOnAutoApply]="true" [linkedCalendars]="true"
+  (input)="onInput($event)" (focus)="onFocus()" (blur)="onBlur()"
   [locale]="{ format: 'MM-DD-YYYY', separator: ' to ',  customRangeLabel: 'Custom range' }"
   class="flex flex-grow w-full text-gray-800 text-sm h-7 z-10 cursor-pointer" (rangeClicked)="rangeClicked($event)" />
 

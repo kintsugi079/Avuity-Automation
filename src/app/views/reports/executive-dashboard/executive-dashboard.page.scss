@@ -1,3 +1,7 @@
+ion-content {
+  --background: #ececfb;
+}
+
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
@@ -27,19 +31,11 @@
   transform: translateY(0%) !important;
 }
 
-// ::ng-deep .custom-mat-select .mat-mdc-select-trigger {
-//   bottom: 6.5px !important;
-// }
-
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-flex {
   background-color: white !important;
   padding: 0% !important;
   border-bottom: white transparent !important;
   height: 0px !important;
-}
-
-.date-picker {
-  min-width: 195px;
 }
 
 .field-row {

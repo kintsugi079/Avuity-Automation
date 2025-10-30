@@ -4,7 +4,6 @@ import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { debounceTime } from 'rxjs';
-import { ToastService } from '../../../services/toast/toast.service';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
 import { BaseReport } from '../../reports/base.report';
@@ -55,13 +54,12 @@ export class OccupancySensorStatusPage extends BaseReport implements OnInit {
   dataSource: MatTableDataSource<OccupancySensorVM>;
 
   // date picker
-  dateLimit: number = 30;
-
   readonly isInvalidDate = (m: moment.Moment) => {
     const lastday = this.moment().subtract(1, 'days');
     return m.isAfter(lastday);
   }
 
+  // date picker
   readonly ranges: any = {
     'Last 7 Days': [
       this.moment().subtract(7, 'days'),
@@ -163,7 +161,7 @@ export class OccupancySensorStatusPage extends BaseReport implements OnInit {
     return !this.isOperationRunning && this.headers?.length && !!this.dataSource;
   }
 
-  constructor(public bll: OccupancySensorStatusBll, private toast: ToastService) {
+  constructor(public bll: OccupancySensorStatusBll) {
     super(bll);
   }
 
@@ -316,24 +314,6 @@ export class OccupancySensorStatusPage extends BaseReport implements OnInit {
   openLogs(): void {
     const url = `https://sqa.avuity.com/VuSpace/vu-ai-gateway/view-logs?client=${this.bll.organization}`;
     window.open(url);
-  }
-
-  // datepicker
-  choosedDate(event: any): void {
-    if (event.startDate) {
-      this.bll.dateRange.from = event.startDate.format('YYYY-MM-DD');
-      this.bll.dateRange.to = event.endDate.format('YYYY-MM-DD');
-    }
-    const duration = this.moment(this.bll.dateRange.to).diff(this.moment(this.bll.dateRange.from), 'days');
-    if (duration > this.dateLimit) {
-      this.bll.dateSelection = {
-        startDate: event.startDate,
-        endDate: this.dayjs(event.startDate).add(1, 'months')
-      }
-      this.bll.dateRange.from = this.bll.dateSelection.startDate.format('YYYY-MM-DD');
-      this.bll.dateRange.to = this.bll.dateSelection.endDate.format('YYYY-MM-DD');
-      this.toast.presentToast('Maximum 31 days can be selected.', 5000, 'warn');
-    }
   }
 
 }

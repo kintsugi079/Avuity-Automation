@@ -38,14 +38,11 @@ body {
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  --mat-sys-primary: var(--primary);
-  --mat-sys-surface: #ffffff;
 }
 
 :root {
   scrollbar-width: auto;
   scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
-  --ion-color-primary: var(--primary);
   .popover-content {
     width: 75%;
   }
@@ -344,11 +341,6 @@ ion-menu {
   max-width: 280px !important;
 }
 
-ion-select {
-  opacity: 1 !important;
-  color: black;
-}
-
 ion-toolbar {
   --border-width: 0 0 0px !important;
 }
@@ -360,18 +352,17 @@ ion-toolbar {
 }
 
 button.cal-selected {
-  background: var(--primary) !important;;
-  border: var(--primary) 1px solid !important;;
+  background: var(--primary) !important;
+  border: var(--primary) 1px solid !important;
   border-radius: 50%;
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
 }
 
-
 button.cal-full-highlight {
   background: #eb445a !important;
-  border: #eb445a 1px solid !important;;
+  border: #eb445a 1px solid !important;
   border-radius: 50%;
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
@@ -510,6 +501,14 @@ button.cal-booked-highlight {
   border: none !important;
 }
 
+.mat-step-icon {
+  background-color: var(--primary) !important;
+}
+
+.mat-step-icon .mat-icon {
+  --mat-icon-color: white;
+}
+
 .mat-primary mat-icon,
 mat-icon.mat-primary {
   --mat-icon-color: var(--primary);
@@ -554,6 +553,11 @@ mat-icon.mat-warn {
   --mat-button-filled-container-color: var(--error);
 }
 
+.mat-mdc-outlined-button:not(:disabled).mat-primary {
+  --mat-button-outlined-label-text-color: white;
+  background-color: var(--primary);
+}
+
 .mat-mdc-chip.mat-mdc-standard-chip {
   border-radius: 15px;
   border-color: var(--primary);
@@ -587,6 +591,18 @@ mat-icon.mat-warn {
 
 .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
   background-color: #6362622b !important;
+}
+
+.mat-mdc-option .mat-pseudo-checkbox {
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--primary) !important;
+}
+
+.mat-mdc-option {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.mat-mdc-menu-item {
+  border-bottom: 1px solid #e0e0e0 !important;
 }
 
 ion-toggle {
@@ -631,14 +647,7 @@ ion-checkbox {
 }
 
 .time-select-panel {
-  margin-top: 24px !important;
-  mat-option {
-    padding-left: 5px !important;
-    padding-right: 2px !important;
-  }
-}
-.mat-mdc-option {
-  padding: 0 8px !important;
+  margin-top: 4px !important;
 }
 
 .label {
@@ -766,7 +775,7 @@ mat-error {
 }
 
 .field-ok {
-  color: var(--ion-color-success);
+  color: var(--success);
   font-weight: 600;
 }
 
@@ -844,9 +853,6 @@ div.color-picker.open {
   }
 }
 
-.mdc-button__label {
-}
-
 .mat-mdc-card-subtitle {
   display: flex;
   font-weight: 500;
@@ -863,7 +869,7 @@ div.color-picker.open {
 }
 
 .success-snackbar {
-  --mat-snack-bar-container-color: var(--ion-color-success);
+  --mat-snack-bar-container-color: var(--success);
 }
 
 .info-snackbar {
@@ -900,13 +906,6 @@ ul {
   li {
     margin: 10px 0;
   }
-}
-
-.mat-step-icon {
-  background-color: var(--primary) !important;
-}
-.mat-step-icon-content mat-icon{
-  color: #ffffff !important;
 }
 
 .map-control {
@@ -966,7 +965,7 @@ input {
 
 .mat-mdc-tab-group.mat-primary .mat-ink-bar,
 .mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
-  background: var(--ion-color-primary);
+  background: var(--primary);
 }
 
 .mdc-tab.mdc-tab--active {
@@ -1000,7 +999,7 @@ ion-popover {
 
 .arrow-wrapper {
   transform: translateY(0%) !important;
-  height: 16px !important;
+  // height: 16px !important;
   cursor: pointer;
 
   .mat-mdc-select-arrow {
@@ -1023,10 +1022,10 @@ mat-chip-grid {
   }
 }
 
-mat-multi-select-grp{
-   .arrow-wrapper{
-        height: auto !important;
-    }
+mat-multi-select-grp {
+  .arrow-wrapper {
+    height: auto !important;
+  }
 }
 
 .mat-mdc-select-arrow svg {
@@ -1057,10 +1056,6 @@ ion-checkbox {
 
 ion-checkbox.checkbox-checked::part(container) {
   padding: 3px;
-}
-
-ion-select {
-  --ion-color-primary: transperent !important;
 }
 
 ion-select::part(container) {
@@ -1149,7 +1144,7 @@ ion-button {
   width: 30px !important;
 }
 
-ion-input{
+ion-input {
   .native-input.sc-ion-input-ios {
     padding-left: 5px !important;
     padding-bottom: 5px !important;

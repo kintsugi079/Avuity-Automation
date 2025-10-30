@@ -452,14 +452,6 @@ export class HeatMapPage extends BaseReport implements OnInit {
     });
   }
 
-  // datepicker
-  choosedDate(event: any): void {
-    if (event.startDate) {
-      this.bll.dateRange.from = event.startDate.format('YYYY-MM-DD');
-      this.bll.dateRange.to = event.endDate.format('YYYY-MM-DD');
-    }
-  }
-
   onSearch(): void {
     if (this.isResponseLoading) {
       return;

@@ -70,8 +70,6 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   isRestrictionsLoading: boolean;
 
-  isDatesLoading: boolean;
-
   assets: any;
 
   timeError: boolean;
@@ -153,6 +151,10 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     return history.state.date;
   }
 
+  get fromEditBooking(): boolean {
+    return history.state.fromEditBooking;
+  }
+
   constructor(
     private api: ApiService,
     private device: DeviceService,
@@ -193,7 +195,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
       }
 
       if (this.allowGuestBooking) {
-        const control = new FormControl();
+        const control = new FormControl({ value: false, disabled: this.fromEditBooking });
         this.form.addControl('isGuestBooking', control, { emitEvent: false });
         this.addSubscription(control.valueChanges
           .subscribe((value: boolean) => {
@@ -327,7 +329,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   onLocationChanged(): void {
     const loc = this.location;
-    if (this.allBuildings) {
+    if (this.allBuildings && this.assets) {
       this.assets.buildings = this.allBuildings.filter(x => x.locationId == loc);
     }
     this.timeZone = this.allLocations.find(x => x.locationId == loc)?.timeZone;

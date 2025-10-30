@@ -34,7 +34,7 @@ export class AreaPerformanceBll extends BaseReportBll {
 
   selectedArea: any[] = [];
 
-  showArea: boolean = false;
+  showArea: boolean;
 
   location: number;
 
@@ -79,17 +79,24 @@ export class AreaPerformanceBll extends BaseReportBll {
 
   heatMapdata: any[];
 
-  loadmap: boolean = false;
-
-  isLimitReached: boolean = false;
+  loadmap: boolean;
 
   interval: string;
 
   labels: any[] = [];
 
   params: any = {
-    location: '', building: '', floor: '', areaCategory: '0', floors: [], neighborhoods: [], amenities: [], areas: [],
-    startTime: '08:00 AM', endTime: '05:00 PM', valRange: ''
+    location: '',
+    building: '',
+    floor: '',
+    areaCategory: '0',
+    floors: [],
+    neighborhoods: [],
+    amenities: [],
+    areas: [],
+    startTime: '08:00 AM',
+    endTime: '05:00 PM',
+    valRange: ''
   };
 
   dataSeries: any = 'Avg. Occupancy';
@@ -108,13 +115,13 @@ export class AreaPerformanceBll extends BaseReportBll {
   private chartsLoadingSubject = new Subject<boolean>();
   isChartsLoading$ = this.chartsLoadingSubject.asObservable();
 
-  private timeUsed = new Subject<any>();
+  private timeUsedSubject = new Subject<any>();
 
-  private avgOccupancy = new Subject<any>();
+  private avgOccupancySubject = new Subject<any>();
 
-  private avgPeople = new Subject<any>();
+  private avgPeopleSubject = new Subject<any>();
 
-  private areaPerformanceData = new Subject<any>();
+  private areaPerformanceDataSubject = new Subject<any>();
 
   lineData: any = {
     type: 'line',
@@ -135,17 +142,17 @@ export class AreaPerformanceBll extends BaseReportBll {
   onSearchButtonClick(interval: string): void {
     this.interval = interval;
     this.chartsLoadingSubject.next(true)
-    let sTime = this.moment(this.startTime, 'hh:mm A').format('hh:mm A');
-    let eTime = this.moment(this.endTime, 'hh:mm A').format('hh:mm A');
+    const sTime = this.moment(this.startTime, 'hh:mm A').format('hh:mm A');
+    const eTime = this.moment(this.endTime, 'hh:mm A').format('hh:mm A');
 
     let url: string = `report-area-performance?startDate=${this.moment(this.dateRange.from).format('YYYY-MM-DD')}&endDate=${this.moment(this.dateRange.to).format('YYYY-MM-DD')}&startTime=${sTime}&endTime=${eTime}&weekdays[]=${this.weekdays.join('&weekdays[]=')}`;
     if (this.selectedAreas) {
       url += '&ars=';
-      for (let index = 0; index < this.selectedAreas.length; index++) {
-        if (index == this.selectedAreas.length - 1) {
-          url += this.selectedAreas[index].areaId;
+      for (let i = 0; i < this.selectedAreas.length; i++) {
+        if (i == this.selectedAreas.length - 1) {
+          url += this.selectedAreas[i].areaId;
         } else {
-          url += this.selectedAreas[index].areaId + ',';
+          url += this.selectedAreas[i].areaId + ',';
         }
       }
     }
@@ -173,31 +180,31 @@ export class AreaPerformanceBll extends BaseReportBll {
   }
 
   private initializeCharts(data: any): void {
-    let tableData = [];
-    let timeUsedData = {
+    const tableData = [];
+    const timeUsedData = {
       series: [],
       legend: [],
       colors: []
     };
-    let avgOccupancyData = {
+    const avgOccupancyData = {
       series: [],
       legend: [],
       colors: []
     };
-    let avgPeopleData = {
+    const avgPeopleData = {
       series: [],
       legend: [],
       colors: []
     };
-    let maxPeopleData = {
+    const maxPeopleData = {
       series: [],
       legend: [],
       colors: []
     };
-    let colors = ['#00C0C1', '#B098D6', '#43A8E8', '#FFB07A', '#ae1029', '#0065c2', '#26c238', '#9876aa', '#fb8649', '#57904b', '#d35b5c'];
+    const colors = ['#00C0C1', '#B098D6', '#43A8E8', '#FFB07A', '#ae1029', '#0065c2', '#26c238', '#9876aa', '#fb8649', '#57904b', '#d35b5c'];
 
     this.selectedAreas.forEach((areaDetail, i) => {
-      let name = areaDetail.buildingName + '>' + areaDetail.floorName + '>' + areaDetail.areaName;
+      const name = areaDetail.buildingName + '>' + areaDetail.floorName + '>' + areaDetail.areaName;
 
       timeUsedData.legend.push(name);
       timeUsedData.series.push({ name: name, type: 'line', itemStyle: { color: colors[i] }, smooth: false, data: [] });
@@ -217,25 +224,25 @@ export class AreaPerformanceBll extends BaseReportBll {
     });
 
     data.forEach((dataPoint) => {
-      //let areaCategory = this.assets.areaCategories.find(element => element.AreaCategoryId == dataPoint.AreaCategoryId);
-      let areaDetail = this.selectedAreas.find(element => element.areaId == dataPoint.AreaId);
+      //const areaCategory = this.assets.areaCategories.find(element => element.AreaCategoryId == dataPoint.AreaCategoryId);
+      const areaDetail = this.selectedAreas.find(element => element.areaId == dataPoint.AreaId);
 
-      let timeUsed = Math.ceil(dataPoint.avgUtilization);
-      let avgPeople = dataPoint.avgPeople ? parseFloat(dataPoint.avgPeople).toFixed(1) : 0;
-      let avgCapacity = dataPoint.avgCapacity ? parseFloat(dataPoint.avgCapacity).toFixed(1) : 0;
-      let avg = Number(avgPeople) / Number(avgCapacity) * 100
-      let avgOccupancy = avgPeople && avgCapacity ? parseFloat(avg.toString()).toFixed(1) : 0;
-      let maxPeople = dataPoint.maxPeople ? dataPoint.maxPeople : 0;
-      //let totalCapacity = dataPoint.totalCapacity?parseFloat(dataPoint.totalCapacity).toFixed(0):0;
-      let name = areaDetail.buildingName + '>' + areaDetail.floorName + '>' + areaDetail.areaName;
-      let index = timeUsedData.legend.findIndex(item => item == name);
-      let cat = this.getAxisCategory(dataPoint.startTs);
+      const timeUsed = Math.ceil(dataPoint.avgUtilization);
+      const avgPeople = dataPoint.avgPeople ? parseFloat(dataPoint.avgPeople).toFixed(1) : 0;
+      const avgCapacity = dataPoint.avgCapacity ? parseFloat(dataPoint.avgCapacity).toFixed(1) : 0;
+      const avg = Number(avgPeople) / Number(avgCapacity) * 100
+      const avgOccupancy = avgPeople && avgCapacity ? parseFloat(avg.toString()).toFixed(1) : 0;
+      const maxPeople = dataPoint.maxPeople ? dataPoint.maxPeople : 0;
+      //const totalCapacity = dataPoint.totalCapacity?parseFloat(dataPoint.totalCapacity).toFixed(0):0;
+      const name = areaDetail.buildingName + '>' + areaDetail.floorName + '>' + areaDetail.areaName;
+      const index = timeUsedData.legend.findIndex(item => item == name);
+      const cat = this.getAxisCategory(dataPoint.startTs);
 
       timeUsedData.series[index].data.push([cat, timeUsed]);
       avgOccupancyData.series[index].data.push([cat, avgOccupancy]);
       avgPeopleData.series[index].data.push([cat, avgPeople]);
       maxPeopleData.series[index].data.push([cat, dataPoint.maxPeople]);
-      //let amenity=this.areaName.amenities?this.areaName.amenities[0].Name:''
+      //const amenity=this.areaName.amenities?this.areaName.amenities[0].Name:''
       tableData.push({
         interval: dataPoint.startTs, start: dataPoint.startTs, end: dataPoint.endTs, buildingName: areaDetail.buildingName, floor: areaDetail.floorName, areaName: areaDetail.areaName,
         areaType: areaDetail.areaTypeName, timeUsed: timeUsed, avgOccupancy: avgOccupancy, avgPeople: avgPeople, maxPeople: maxPeople, capacity: avgCapacity, amenities: areaDetail.amenities
@@ -247,7 +254,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     this.createTimeChart(timeUsedData);
     this.createOccupancyChart(avgOccupancyData);
     this.createPeopleChart(avgPeopleData);
-    this.areaPerformanceData.next(tableData);
+    this.areaPerformanceDataSubject.next(tableData);
   }
 
   private createTimeChart(timeUsedData: any): void {
@@ -255,7 +262,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     if (this.interval == 'hour' && timeUsedData.series.length > 0 && timeUsedData.series[0].data.length > 0) {
       xAxisName = 'Hour of ' + this.moment(timeUsedData.series[0].data[0][0]).format('MM-DD-YYYY');
     }
-    let timeChart = {
+    const timeChart = {
       xAxis: {
         name: xAxisName,
         type: 'category',
@@ -280,13 +287,13 @@ export class AreaPerformanceBll extends BaseReportBll {
           rotate: 60,
           showMinLabel: true,
           showMaxLabel: true,
-          formatter: (value) => {
+          formatter: (value: any) => {
             if (this.interval == 'hour') {
               return this.moment(value).format('hh:mmA');
             } else if (this.interval == 'day') {
               return this.moment(value).format('MM-DD-YYYY');
             } else if (this.interval == 'week') {
-              var m = this.moment(value);
+              const m = this.moment(value);
               return m.startOf('week').format('MM-DD-YY');
             } else if (this.interval == 'month') {
               return this.moment(value).format('MMM, YYYY');
@@ -307,7 +314,7 @@ export class AreaPerformanceBll extends BaseReportBll {
           interval: 0,
           showMinLabel: true,
           showMaxLabel: true,
-          formatter: (value) => {
+          formatter: (value: any) => {
             return value + '%';
           },
         },
@@ -331,7 +338,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         textStyle: {
           color: '#fff'
         },
-        formatter: (params) => {
+        formatter: (params: any[]) => {
           let tooltip = 'Date: ' + this.getTooltipFromInterval(params[0].value[0]) + '<br/>';
           params.forEach(param => {
             tooltip += '<span style="margin-right:5px;font-size:25px;color:' + param.color + '">\u25CF</span><strong>' + param.seriesName + ':</strong> ' + param.value[1] + '%<br/>';
@@ -341,11 +348,12 @@ export class AreaPerformanceBll extends BaseReportBll {
         padding: [5, 10]
       },
       legend: {
+        top: 'top',
         data: timeUsedData.legend
       },
       series: timeUsedData.series
     }
-    this.timeUsed.next(timeChart);
+    this.timeUsedSubject.next(timeChart);
   }
 
   private createOccupancyChart(avgOccupancyData: any): void {
@@ -353,7 +361,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     if (this.interval == 'hour' && avgOccupancyData.series.length > 0 && avgOccupancyData.series[0].data.length > 0) {
       xAxisName = 'Hour of ' + this.moment(avgOccupancyData.series[0].data[0][0]).format('MM-DD-YYYY');
     }
-    let occupancyChart = {
+    const occupancyChart = {
       xAxis: {
         name: xAxisName,
         type: 'category',
@@ -384,7 +392,7 @@ export class AreaPerformanceBll extends BaseReportBll {
             } else if (this.interval == 'day') {
               return this.moment(value).format('MM-DD-YYYY');
             } else if (this.interval == 'week') {
-              var m = this.moment(value);
+              const m = this.moment(value);
               return m.startOf('week').format('MM-DD-YY');
             } else if (this.interval == 'month') {
               return this.moment(value).format('MMM, YYYY');
@@ -439,11 +447,12 @@ export class AreaPerformanceBll extends BaseReportBll {
         padding: [5, 10]
       },
       legend: {
+        top: 'top',
         data: avgOccupancyData.legend
       },
       series: avgOccupancyData.series
     }
-    this.avgOccupancy.next(occupancyChart);
+    this.avgOccupancySubject.next(occupancyChart);
   }
 
   private createPeopleChart(avgPeopleData: any): void {
@@ -451,7 +460,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     if (this.interval == 'hour' && avgPeopleData.series.length > 0 && avgPeopleData.series[0].data.length > 0) {
       xAxisName = 'Hour of ' + this.moment(avgPeopleData.series[0].data[0][0]).format('MM-DD-YYYY');
     }
-    let peopleChart = {
+    const peopleChart = {
       xAxis: {
         name: xAxisName,
         type: 'category',
@@ -482,7 +491,7 @@ export class AreaPerformanceBll extends BaseReportBll {
             } else if (this.interval == 'day') {
               return this.moment(value).format('MM-DD-YYYY');
             } else if (this.interval == 'week') {
-              var m = this.moment(value);
+              const m = this.moment(value);
               return m.startOf('week').format('MM-DD-YY');
             } else if (this.interval == 'month') {
               return this.moment(value).format('MMM, YYYY');
@@ -527,14 +536,14 @@ export class AreaPerformanceBll extends BaseReportBll {
         textStyle: {
           color: '#fff'
         },
-        formatter: (params) => {
+        formatter: (params: any[]) => {
           let tooltip = 'Date: ' + this.getTooltipFromInterval(params[0].value[0]) + '<br/>';
-          let areas = [];
-          params.forEach((param, index) => {
-            let areaName = param.seriesName.replace('(Max.)', '').replace('(Avg.)', '');
+          const areas = [];
+          params.forEach((param, _index) => {
+            const areaName = param.seriesName.replace('(Max.)', '').replace('(Avg.)', '');
             if (!areas.find(item => item.name == areaName)) {
-              let max = params.find(item => item.seriesName == areaName + '(Max.)');
-              let avg = params.find(item => item.seriesName == areaName + '(Avg.)');
+              const max = params.find(item => item.seriesName == areaName + '(Max.)');
+              const avg = params.find(item => item.seriesName == areaName + '(Avg.)');
               areas.push({ color: param.color, name: areaName, max: max ? 'Max.: ' + max.value[1] : '', avg: avg ? 'Avg.: ' + avg.value[1] : '' })
             }
           });
@@ -547,21 +556,22 @@ export class AreaPerformanceBll extends BaseReportBll {
         padding: [5, 10]
       },
       legend: {
+        top: 'top',
         data: avgPeopleData.legend
       },
       series: avgPeopleData.series
     }
-    this.avgPeople.next(peopleChart);
+    this.avgPeopleSubject.next(peopleChart);
   }
 
   getTooltipFromInterval(value: any): any {
     if (this.interval == 'hour') {
-      var m = this.moment(value);
+      const m = this.moment(value);
       return m.format('MM-DD-YYYY hh:mma') + ' - ' + m.add(1, 'hours').format('hh:mma');
     } else if (this.interval == 'day') {
       return this.moment(value).format('MM-DD-YYYY');
     } else if (this.interval == 'week') {
-      var m = this.moment(value);
+      const m = this.moment(value);
       return m.startOf('week').format('MM-DD-YY');
     } else if (this.interval == 'month') {
       return this.moment(value).format('MMM, YYYY');
@@ -570,7 +580,7 @@ export class AreaPerformanceBll extends BaseReportBll {
 
   getAxisCategory(value: any): any {
     if (this.interval == 'week') {
-      var m = this.moment(value);
+      const m = this.moment(value);
       return m.startOf('week').format('MM-DD-YY');
     } else if (this.interval == 'month') {
       return this.moment(value).format('MMM, YYYY');
@@ -591,7 +601,7 @@ export class AreaPerformanceBll extends BaseReportBll {
             if (this.isDestroyed) {
               return;
             }
-            let assets = { locations: [], buildings: [], floors: [] };
+            const assets = { locations: [], buildings: [], floors: [] };
             this.allAssets = res;
             assets.locations = res.data.map((obj) => { return { locationId: obj.locationId, locationName: obj.locationName } });
             assets.buildings = res.data.map((obj) => { return { locationId: obj.locationId, buildingId: obj.buildingId, buildingName: obj.buildingName } });
@@ -679,7 +689,7 @@ export class AreaPerformanceBll extends BaseReportBll {
 
     if (this.allBuildings) {
       this.showArea = false
-      this.assets.buildings = this.allBuildings.filter((val) => val.locationId == this.location);
+      this.assets.buildings = this.allBuildings.filter((val: any) => val.locationId == this.location);
       this.building = null;
       this.floor = null;
     }
@@ -737,7 +747,7 @@ export class AreaPerformanceBll extends BaseReportBll {
     this.showArea = false
     this.params.floor = this.selectedFloor;
     this.loadingSubject.next(true);
-    let url_areaTypes = `assets/area-types-v2?floorIds[]=${this.selectedFloor}&with_line_counter_sensor=0`;
+    const url_areaTypes = `assets/area-types-v2?floorIds[]=${this.selectedFloor}&with_line_counter_sensor=0`;
     this.addSubscription(this.api.get(url_areaTypes)
       .pipe(take(1))
       .subscribe((res: any) => {
@@ -759,7 +769,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         }
       }));
 
-    let url_category: string = `assets/area-categories-v2?floorIds[]=${this.selectedFloor}&include_capacity=1`;
+    const url_category: string = `assets/area-categories-v2?floorIds[]=${this.selectedFloor}&include_capacity=1`;
     this.addSubscription(this.api.get(url_category)
       .pipe(take(1))
       .subscribe((res: any) => {
@@ -800,7 +810,7 @@ export class AreaPerformanceBll extends BaseReportBll {
           this.areaList = this.assets.areas
           if (this.selectedAreas) {
             this.selectedAreas.forEach((area) => {
-              let preselect = this.areaList.find(a => a.id == area.areaId)
+              const preselect = this.areaList.find(a => a.id == area.areaId)
               if (preselect) {
                 this.selectedArea.push(area.areaId)
               }
@@ -830,14 +840,14 @@ export class AreaPerformanceBll extends BaseReportBll {
       this.areaList = [...this.assets.areas];
       if (this.selectedAreas) {
         this.selectedAreas.forEach((area) => {
-          let preselect = this.areaList.find(a => a.id == area.areaId);
+          const preselect = this.areaList.find(a => a.id == area.areaId);
           if (preselect) {
             this.selectedArea.push(area.areaId);
           }
         })
       }
     } else {
-      let areas = [];
+      const areas = [];
       this.assets.areaCategories.forEach((category) => {
         if (category.AreaCategoryId == this.selectedCategory) {
           this.params.areaCategory = category;
@@ -851,7 +861,7 @@ export class AreaPerformanceBll extends BaseReportBll {
       this.areaList = areas;
       if (this.selectedAreas) {
         this.selectedAreas.forEach((area) => {
-          let preselect = this.areaList.find(a => a.id == area.areaId)
+          const preselect = this.areaList.find(a => a.id == area.areaId)
           if (preselect) {
             this.selectedArea.push(area.areaId);
           }
@@ -868,12 +878,12 @@ export class AreaPerformanceBll extends BaseReportBll {
         } else {
           this.selectedAreas = this.selectedAreas.filter(el => el.floorId != this.params.floor);
         }
-        let selectedAreas = [];
+        const selectedAreas = [];
         this.selectedArea.forEach((areaId) => {
-          let buildingName = this.assets?.buildings.find((x: any) => x.buildingId == this.params.building)?.buildingName;
-          let floorName = this.assets?.floors.find((x: any) => x.floorId == this.params.floor)?.floorName;
-          let area = (this.areaList || this.assets?.areas).find((x: any) => x.id == areaId);
-          let areaTypeName = (this.assets?.areaTypes.find((x: any) => x.AreaTypeId == area.areaTypeId) || {}).AreaTypeName;
+          const buildingName = this.assets?.buildings.find((x: any) => x.buildingId == this.params.building)?.buildingName;
+          const floorName = this.assets?.floors.find((x: any) => x.floorId == this.params.floor)?.floorName;
+          const area = (this.areaList || this.assets?.areas).find((x: any) => x.id == areaId);
+          const areaTypeName = (this.assets?.areaTypes.find((x: any) => x.AreaTypeId == area.areaTypeId) || {}).AreaTypeName;
           selectedAreas.push({
             areaId: areaId,
             areaName: area.name,
@@ -896,7 +906,7 @@ export class AreaPerformanceBll extends BaseReportBll {
         });
       }
       else {
-        let a = this.selectedArea.filter(el => this.selectedAreas.find((a) => a.areaId == el));
+        const a = this.selectedArea.filter(el => this.selectedAreas.find((a) => a.areaId == el));
         this.preventAreaChange = true;
         this.selectedArea = a;
         this.toast.presentToast('You can select maximum 10 Areas', 2000, 'warn');
@@ -916,19 +926,19 @@ export class AreaPerformanceBll extends BaseReportBll {
   }
 
   public get timeUsed$(): Observable<any> {
-    return this.timeUsed.asObservable();
+    return this.timeUsedSubject.asObservable();
   }
 
   public get avgOccupancy$(): Observable<any> {
-    return this.avgOccupancy.asObservable();
+    return this.avgOccupancySubject.asObservable();
   }
 
   public get avgPeople$(): Observable<any> {
-    return this.avgPeople.asObservable();
+    return this.avgPeopleSubject.asObservable();
   }
 
   public get areaPerformanceData$(): Observable<any> {
-    return this.areaPerformanceData.asObservable();
+    return this.areaPerformanceDataSubject.asObservable();
   }
 
 }

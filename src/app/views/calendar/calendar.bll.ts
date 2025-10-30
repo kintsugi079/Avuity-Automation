@@ -7,6 +7,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import { ModalController } from '@ionic/angular';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
+import { Language } from '../../commons/i18n.model';
 import { Home } from '../home/home.model';
 import { BookingInfoPage } from '../modals/booking-info/booking-info.page';
 import { BookingPopupPage } from '../modals/booking-popup/bookingpopup.page';
@@ -123,7 +124,7 @@ export class CalendarBll extends BaseBll {
     this.isLoaded = true;
     forwardRef(() => Calendar);
     let selectedLang = '';
-    this.storage.getLanguage().then(async (lang) => {
+    this.storage.getLanguage().then((lang: Language) => {
       selectedLang = lang['FlagCode'];
       this.calendarOptions = {
         plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],

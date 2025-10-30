@@ -27,7 +27,7 @@
           </ng-container>
           <ng-template #elseBlock>
             <ng-container *ngIf="a.value && a.key == 'accessToken'; else otherBlock">
-              <button [disabled]="!canUpdate"  matButton="filled" color="primary" (click)="viewAccessTokens()">
+              <button [disabled]="!canUpdate" matButton="filled" color="primary" (click)="viewAccessTokens()">
                 Access Token
               </button>
             </ng-container>

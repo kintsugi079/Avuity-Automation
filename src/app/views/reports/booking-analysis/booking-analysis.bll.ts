@@ -1,5 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, Observable, Subject, take } from 'rxjs';
+import { BehaviorSubject, finalize, Observable, Subject, take } from 'rxjs';
 import { BaseReportBll } from '../base.report.bll';
 
 @Injectable()
@@ -306,8 +306,8 @@ export class BookingAnalysisBll extends BaseReportBll {
     series: [],
   };
 
-  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-  private isResponseLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private loadingSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private responseLoadingSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   private workStationChart = new Subject<any>();
   private bkngByHoursChart = new Subject<any>();
@@ -363,13 +363,13 @@ export class BookingAnalysisBll extends BaseReportBll {
 
   async getAssets() {
 
-    this.isLoading.next(true);
+    this.loadingSubject.next(true);
 
     //get data to set dropdowns
-    return new Promise(async (resolve, reject) => {
+    return new Promise((resolve, reject) => {
       let url: string = `assets/get-assets-with-sensors?include_all_locations=1&with_line_counter_sensor=0&only_xovis_sensor=0`;
       this.addSubscription(this.api.get(url)
-        .pipe(take(1))
+        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe({
           next: (res: any) => {
             if (this.isDestroyed) {
@@ -444,30 +444,27 @@ export class BookingAnalysisBll extends BaseReportBll {
             }
 
             this.assets = assets;
-            if (this.assets.floors)
+            if (this.assets.floors) {
               resolve(true);
+            }
           },
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
                 this.toast.presentToast(error.error?.message);
-                this.isLoading.next(false);
                 reject(error)
                 break;
               default:
                 this.toast.presentToast('Errors.issue-connecting-to-server');
-                this.isLoading.next(false);
                 reject(error)
                 break;
             }
           }
         }));
-      this.isLoading.next(false);
     })
   }
 
   async onLocationChanged(location_param?) {
-    this.isLoading.next(true);
     if (location_param) this.location = location_param
     if (this.allBuildings) {
       this.assets.buildings = this.allBuildings.filter(
@@ -479,11 +476,9 @@ export class BookingAnalysisBll extends BaseReportBll {
     if (this.location !== this.selectedBuildingObj?.locationId) {
       this.selectedBuilding = '';
     }
-    this.isLoading.next(false);
   }
 
   async onBuildingChanged(buidling_param?) {
-    this.isLoading.next(true)
     if (buidling_param) this.selectedBuilding = buidling_param
     this.assets.buildings?.forEach((building) => {
       if (building.buildingId === this.selectedBuilding) {
@@ -498,8 +493,6 @@ export class BookingAnalysisBll extends BaseReportBll {
     this.assets.floors.forEach(floor => {
       this.selectedFloors.push(floor.floorId)
     });
-
-    this.isLoading.next(false)
   }
 
   async onFloorsSelected() {
@@ -507,7 +500,6 @@ export class BookingAnalysisBll extends BaseReportBll {
   }
 
   async getBookingsByWorkstationChart(sTime, eTime) {
-
     let url: string = `report-hoteling-analysis/booking-by-work-station?startDate=${this.moment(this.dateRange.from).format('YYYY-MM-DD')
       }&endDate=${this.moment(this.dateRange.to).format('YYYY-MM-DD')
       }&startTime=${sTime}&endTime=${eTime}&weekdays[]=${this.weekdays.join(
@@ -536,7 +528,7 @@ export class BookingAnalysisBll extends BaseReportBll {
             workstation_booked_data_Points.push(data[i].totalBooked);
             total_bookable_data_Points.push(data[i].totalBookable);
             people_with_bookings_data_Points.push(data[i].totalPeople);
-            x_axis_points.push(this.moment(data[i].date,'YYYY-MM-DD').format('MM-DD-YYYY'))
+            x_axis_points.push(this.moment(data[i].date, 'YYYY-MM-DD').format('MM-DD-YYYY'))
           }
 
           dataToPlot = [
@@ -638,19 +630,16 @@ export class BookingAnalysisBll extends BaseReportBll {
           this.workstationChartSettings.series = dataToPlot
           this.workstationChartSettings.xAxis.data = x_axis_points;
           this.workStationChart.next(this.workstationChartSettings);
-          this.isResponseLoading.next(false);
+          this.responseLoadingSubject.next(false);
         },
         error: (error) => {
+          this.responseLoadingSubject.next(false);
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
               break;
           }
         }
@@ -675,7 +664,7 @@ export class BookingAnalysisBll extends BaseReportBll {
             return;
           }
           let data: any = Object.values(res.data);
-          
+
           data.sort((a, b) => this.moment(a.date, 'YYYY-MM-DD').diff(this.moment(b.date, 'YYYY-MM-DD')));
 
           let hours_booked_data_Points = [];
@@ -692,7 +681,7 @@ export class BookingAnalysisBll extends BaseReportBll {
             hours_used_withOut_booking_data_Points.push(
               data[i].totalUsedTimeWithoutBooking ? parseFloat((data[i].totalUsedTimeWithoutBooking / 60).toFixed(1)) : 0);
 
-            x_axis_points.push(this.moment(data[i].date,'YYYY-MM-DD').format('MM-DD-YYYY'))
+            x_axis_points.push(this.moment(data[i].date, 'YYYY-MM-DD').format('MM-DD-YYYY'))
           }
           // ["Hours Booked", "Hours Used (requires sensors)", "Hours Used Without Booking(requires sensors)"]
 
@@ -794,19 +783,17 @@ export class BookingAnalysisBll extends BaseReportBll {
           this.bkngbyHoursChartSettings.series = dataToPlot
           this.bkngbyHoursChartSettings.xAxis.data = x_axis_points;
           this.bkngByHoursChart.next(this.bkngbyHoursChartSettings);
-          this.isResponseLoading.next(false);
+          this.responseLoadingSubject.next(false);
         },
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               break;
           }
         }
@@ -938,19 +925,17 @@ export class BookingAnalysisBll extends BaseReportBll {
           this.bkngInAdvanceChartSettings.series = dataToPlot
           this.bkngInAdvanceChartSettings.xAxis.data = x_axis_points;
           this.bkngInAdvanceChart.next(this.bkngInAdvanceChartSettings);
-          this.isResponseLoading.next(false);
+          this.responseLoadingSubject.next(false);
         },
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               break;
           }
 
@@ -1054,20 +1039,18 @@ export class BookingAnalysisBll extends BaseReportBll {
           })
           this.wBkngFloorTblData.next(sorted_data);
           this.isLoadingwBkngFloorTblData.next(false);
-          this.isResponseLoading.next(false);
+          this.responseLoadingSubject.next(false);
 
         },
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               this.isLoadingwBkngFloorTblData.next(false);
               break;
           }
@@ -1146,19 +1129,17 @@ export class BookingAnalysisBll extends BaseReportBll {
 
           this.wBkngAreaTblData.next(sorted_array);
           this.isLoadingwBkngAreaTblData.next(false);
-          this.isResponseLoading.next(false);
+          this.responseLoadingSubject.next(false);
         },
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               break;
             default:
               this.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               this.isLoadingwBkngAreaTblData.next(false);
               break;
           }
@@ -1228,22 +1209,18 @@ export class BookingAnalysisBll extends BaseReportBll {
 
           this.woBkngFloorTblData.next(sorted_data);
           this.isLoadingwoBkngFloorTblData.next(false);
-          this.isResponseLoading.next(false);
+          this.responseLoadingSubject.next(false);
         },
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               this.isLoadingwoBkngFloorTblData.next(false);
               break;
             default:
-              this.toast.presentToast(
-                'Errors.issue-connecting-to-server',
-                4000);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              this.responseLoadingSubject.next(false);
               this.isLoadingwoBkngFloorTblData.next(false);
               break;
           }
@@ -1312,22 +1289,18 @@ export class BookingAnalysisBll extends BaseReportBll {
           });
 
           this.woBkngAreaTblData.next(sorted_data);
-          this.isResponseLoading.next(false);
+          this.responseLoadingSubject.next(false);
           this.isLoadingwoBkngAreaTblData.next(false);
         },
         error: (error) => {
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.responseLoadingSubject.next(false);
               break;
             default:
-              this.toast.presentToast(
-                'Errors.issue-connecting-to-server',
-                4000);
-              this.isLoading.next(false);
-              this.isResponseLoading.next(false)
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              this.responseLoadingSubject.next(false);
               this.isLoadingwoBkngAreaTblData.next(false);
               break;
           }
@@ -1336,14 +1309,13 @@ export class BookingAnalysisBll extends BaseReportBll {
   }
 
   async onSearchButtonClick() {
-    this.isResponseLoading.next(true);
-    this.wBkngAreaTblData.next(null)
-    this.wBkngFloorTblData.next(null)
-    this.woBkngAreaTblData.next(null)
-    this.woBkngFloorTblData.next(null)
+    this.wBkngAreaTblData.next(null);
+    this.wBkngFloorTblData.next(null);
+    this.woBkngAreaTblData.next(null);
+    this.woBkngFloorTblData.next(null);
     let sTime = this.moment(this.startTime, 'hh:mm A').format('hh:mm A');
     let eTime = this.moment(this.endTime, 'hh:mm A').format('hh:mm A');
-
+    this.responseLoadingSubject.next(true);
     this.getBookingsByWorkstationChart(sTime, eTime);
     this.getBookingsByHoursChart(sTime, eTime);
     this.getDaysBookedInAdvanceChart(sTime, eTime);
@@ -1364,11 +1336,11 @@ export class BookingAnalysisBll extends BaseReportBll {
 
   //#region Observable Getters
   public get isLoading$(): Observable<boolean> {
-    return this.isLoading.asObservable();
+    return this.loadingSubject.asObservable();
   }
 
   public get isResponseLoading$(): Observable<boolean> {
-    return this.isResponseLoading.asObservable();
+    return this.responseLoadingSubject.asObservable();
   }
 
   public get workStationChart$(): Observable<any> {

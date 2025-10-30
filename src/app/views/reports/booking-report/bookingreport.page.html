@@ -1,18 +1,14 @@
-<ion-content>
-
-  <div class="w-full h-1 bg-white">
-    <ion-progress-bar *ngIf="bll.isLoading || isLoading" type="indeterminate"></ion-progress-bar>
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Booking Report
+    </ion-label>
   </div>
+  <ion-progress-bar class="fixed" *ngIf="bll.isLoading || isLoading" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
+<ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-    <!--Header-->
-    <div>
-      <div class="flex items-center justify-start bg-white h-12 w-full">
-        <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Booking Report</ion-label>
-      </div>
-    </div>
-    <!--Header-->
-
-
     <div *ngIf="!bll.isLoading" id="accordion" class="w-full h-auto flex p-4 rounded-sm">
       <mat-accordion class="w-full">
         <mat-expansion-panel [expanded]="true" #matExpansionpanel (opened)="panelOpenState = true"
@@ -58,26 +54,28 @@
               <div class="mat-selects w-full flex flex-wrap items-center justify-start gap-x-8">
                 <div class="w-[28rem]">
                   <p class="text-gray-800 font-medium text-sm py-1">Start Date</p>
-                  <div class="custom-class flex items-center justify-between border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-                      <div class="flex w-full justify-between flex-row h-5" (click)="startPicker.open()">
-                        <input class="mat-input" matInput [matDatepicker]="startPicker" required
-                          (dateChange)="dateChanged ()" [(ngModel)]="startDate" >
-                        <mat-datepicker-toggle class="flex items-center" matIconSuffix
-                          [for]="startPicker"></mat-datepicker-toggle>
-                        <mat-datepicker [startAt]="startDate" #startPicker></mat-datepicker>
-                      </div>
+                  <div
+                    class="custom-class flex items-center justify-between border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+                    <div class="flex w-full justify-between flex-row h-5" (click)="startPicker.open()">
+                      <input class="mat-input" matInput [matDatepicker]="startPicker" required
+                        (dateChange)="dateChanged ()" [(ngModel)]="startDate">
+                      <mat-datepicker-toggle class="flex items-center" matIconSuffix
+                        [for]="startPicker"></mat-datepicker-toggle>
+                      <mat-datepicker [startAt]="startDate" #startPicker></mat-datepicker>
+                    </div>
                   </div>
                 </div>
                 <div class="w-[28rem]">
                   <p class="text-gray-800 font-medium text-sm py-1">End Date</p>
-                  <div class="custom-class flex items-center justify-between border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-                      <div class="flex w-full justify-between flex-row h-5" (click)="endPicker.open()">
-                        <input class="mat-input" matInput [matDatepicker]="endPicker" required
-                          (dateChange)="dateChanged ()" [(ngModel)]="endDate" >
-                        <mat-datepicker-toggle class="flex items-center" matIconSuffix
-                          [for]=" endPicker"></mat-datepicker-toggle>
-                        <mat-datepicker [startAt]="endDate" #endPicker></mat-datepicker>
-                      </div>
+                  <div
+                    class="custom-class flex items-center justify-between border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+                    <div class="flex w-full justify-between flex-row h-5" (click)="endPicker.open()">
+                      <input class="mat-input" matInput [matDatepicker]="endPicker" required
+                        (dateChange)="dateChanged ()" [(ngModel)]="endDate">
+                      <mat-datepicker-toggle class="flex items-center" matIconSuffix
+                        [for]=" endPicker"></mat-datepicker-toggle>
+                      <mat-datepicker [startAt]="endDate" #endPicker></mat-datepicker>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -111,7 +109,7 @@
       <div class="flex items-center justify-evenly w-1/3 gap-x-2 bg-white">
         <div class="w-48 h-8 flex items-center rounded-md border-2 border-gray-300 ">
           <mat-select [formControl]="tableHeaders" class="border-0 h-4 flex items-center justify-center" #select
-            multiple >
+            multiple>
             <mat-select-trigger>
               <span class="text-gray-400 font-normal">
                 Export Columns

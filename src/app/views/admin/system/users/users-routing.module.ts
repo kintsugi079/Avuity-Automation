@@ -9,7 +9,7 @@ const routes: Routes = [
   },
   {
     path: 'user-logs',
-    loadChildren: () => import('./user-logs/user-logs.module').then( m => m.UserLogsPageModule)
+    loadComponent: () => import('./user-logs/user-logs.page').then(m => m.UserLogsPage)
   }
 ];
 

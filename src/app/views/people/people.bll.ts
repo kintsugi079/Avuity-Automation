@@ -31,9 +31,9 @@ export class PeopleBll extends BaseBll {
     }
   }
 
-  public async searchPeople($event) {
+  public async searchPeople(event: any) {
     this.firstLoad = false;
-    this.searchTerm = $event.detail.value;
+    this.searchTerm = event.detail.value;
     this.SearchPeopleFunc(this.searchTerm);
   }
 

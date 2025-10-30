@@ -19,8 +19,8 @@
     <div class="bg-white m-4 p-4 mb-0 pb-0 rounded-md border-2 border-[#EDEDED]">
       <div class="flex space-x-2 items-center pb-4">
         <div>
-          <button *ngIf="canUpdate" (click)="updateSensor()" matButton="filled" autofocus color="primary">
-            <span>Update Sensors</span>
+          <button *ngIf="canUpdate" (click)="updateSensor()" matButton="filled" color="primary">
+            Update Sensors
           </button>
         </div>
         <span class="flex-grow"></span>
@@ -44,7 +44,6 @@
             <ion-icon src="../../../assets/icon/svg/csv.svg" alt=""></ion-icon>
             <span class="ml-4">CSV</span>
           </button>
-          <mat-divider></mat-divider>
           <button mat-menu-item (click)="onExport('xlsx')">
             <ion-icon src="../../../assets/icon/svg/xlsx.svg" alt=""></ion-icon>
             <span class="ml-4">Excel 2007+</span>

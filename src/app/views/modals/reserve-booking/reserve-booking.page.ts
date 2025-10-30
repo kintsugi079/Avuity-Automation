@@ -32,7 +32,10 @@ interface Times {
     MatSelectModule,
     TranslateModule
   ],
-  providers: [provideNativeDateAdapter(), ReserveBookingBll]
+  providers: [
+    provideNativeDateAdapter(),
+    ReserveBookingBll
+  ]
 })
 export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
@@ -384,7 +387,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
- async onMonthChanged(event: any): Promise<void> {
+  async onMonthChanged(event: any): Promise<void> {
     this.selectedMonth = event.newMonth.months;
     await this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, undefined, this.areaTimezone);
     this.calendar.currentView = 'month';
@@ -526,7 +529,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     if (this.restrictedStart.length > 1) {
       this.restrictedStart = this.sortContainer();
     }
-
     this.setTimeSlotError();
     // this.setTimeSlots(st, et, this.restrictedStart, this.restrictedEnd);
   }
@@ -546,7 +548,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     return sortedData;
   }
 
-  setTimeSlotError(): void {
+  private setTimeSlotError(): void {
     // if any time slot in between selected start time and end time is disabled, error is true
     this.timeSlotError = this.hasBookedTimeBetween();
   }
@@ -629,13 +631,13 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     }
   }
 
-   onViewChanged(view: 'month' | 'year' | 'multi-year') {
+  onViewChanged(view: 'month' | 'year' | 'multi-year') {
     if (view !== 'month') {
       // force it back to year view
       this.calendar.currentView = 'year';
     }
   }
-  
+
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     if (view === 'month') {
       const dateString = this.moment(cellDate).format('YYYY-MM-DD');

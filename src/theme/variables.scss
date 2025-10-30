@@ -4,15 +4,11 @@
 
 @use "@angular/material" as mat;
 
-body {
-	margin: 0;
-	height: 100%;
+html {
 	color-scheme: light;
-
 	@include mat.theme(
 		(
 			color: (
-				theme-type: light,
 				primary: mat.$azure-palette,
 				accent: mat.$violet-palette,
 				warn: mat.$red-palette
@@ -35,9 +31,10 @@ body {
 	--scrollbar-thumb-color: #cbd5e1;
 	--scrollbar-thumb-hover-color: #94a3b8;
 
+	--success: #2dd36f;
 	--error: #eb445a;
 
-	--ion-color-primary: var(--primary);
+	--ion-color-primary: var(--primary); // Effective set from ThemeService
 	--ion-color-primary-rgb: 255, 154, 0;
 	--ion-color-primary-contrast: #000000;
 	--ion-color-primary-contrast-rgb: 0, 0, 0;
@@ -58,7 +55,7 @@ body {
 	--ion-color-tertiary-shade: #4854e0;
 	--ion-color-tertiary-tint: #6370ff;
 
-	--ion-color-success: #2dd36f;
+	--ion-color-success: var(--success); // Effective set from ThemeService
 	--ion-color-success-rgb: 45, 211, 111;
 	--ion-color-success-contrast: #000000;
 	--ion-color-success-contrast-rgb: 0, 0, 0;
@@ -99,9 +96,10 @@ body {
 	--placeholder-opacity: 1;
 
 	--mat-sys-surface: #ffffff;
-	--mat-sidenav-container-background-color: #ffffff;
 	--mat-sys-primary: var(--primary);
-	--mat-button-toggle-selected-state-background-color: var(--primary);
+	--mat-sys-error: var(--error);
+
+	--mat-sidenav-container-background-color: #ffffff;
 
 	--mat-dialog-subhead-size: 20px;
 	--mat-dialog-subhead-weight: 500;
@@ -153,6 +151,8 @@ body {
 	--mat-button-filled-label-text-size: 14px;
 	--mat-button-outlined-label-text-size: 14px;
 
+	--mat-button-toggle-selected-state-background-color: var(--primary);
+
 	--mat-select-enabled-arrow-color: #0000008a;
 	--mat-select-trigger-text-font: Roboto, "Helvetica Neue", sans-serif;
 
@@ -178,14 +178,6 @@ body {
 	--mat-tooltip-supporting-text-weight: 500;
 
 	--mat-tab-label-text-font: Roboto, Helvetica Neue, sans-serif;
-}
 
-html,
-body {
-	height: 100%;
-}
-
-body {
-	margin: 0;
-	font-family: Roboto, "Helvetica Neue", sans-serif;
+	--mat-checkbox-selected-icon-color: var(--primary);
 }

@@ -1,6 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import $ from 'jquery';
-import moment from 'moment';
 import { BaseReport } from '../../reports/base.report';
 import { DownGatewaysModalPage } from './down-gateways-modal/down-gateways-modal.page';
 import { SensorStatusdBll } from './sensor-status.bll';
@@ -16,33 +14,26 @@ export class SensorStatusPage extends BaseReport implements OnInit {
 
   @ViewChild(DownGatewaysModalPage) private downGateways: DownGatewaysModalPage;
 
-  showToolTip = false;
+  showToolTip: boolean = false;
 
-  openModal = false;
+  openModal: boolean = false;
 
-  constructor(
-    public bll: SensorStatusdBll
-  ) {
+  constructor(public bll: SensorStatusdBll) {
     super(bll);
   }
 
-  async ngOnInit(): Promise<void> {
-    await this.bll.getSensorStatus();
+  ngOnInit(): void {
+    this.bll.getSensorStatus();
   }
 
-
-  merge(a, b, i = 0) {
+  private merge(a: any, b: any, i: number = 0): any[] {
     return a.slice(0, i).concat(b, a.slice(i));
   }
 
-  adjustDatePickerPosition(_event: any) {
-    setTimeout(() => {
-      $('.md-drppicker').css({ "top": ($('#date-picker').offset().top + 30) + "px" });
-    }, 100);
-  }
-
-  loadSensorTableData(node) {
-    if (node.level == 4) { return }
+  loadSensorTableData(node: any): void {
+    if (node.level == 4) {
+      return;
+    }
     let nodeIndex = this.bll.sensorTable.sensorTotalData.findIndex(i => i.uid == node.uid);
     node.expanded = !node.expanded;
     let data = null;
@@ -53,16 +44,7 @@ export class SensorStatusPage extends BaseReport implements OnInit {
     } else if (node.level == 3) {
       data = this.bll.countDataByType([], 'floorName', 'buildingName', node.id, 4);
     }
-    //alert($('#date-picker').offset().top);
 
-
-    /*if(node.id=='client' ){
-      if(node.expanded){
-        $('.md-drppicker').css({"top":"unset","bottom":"0px"});
-      }else{
-        $('.md-drppicker').css({"top":"auto","bottom":"unset"});
-      }
-    }*/
     if (node.expanded) {
       this.bll.sensorTable.sensorTotalData = this.merge(this.bll.sensorTable.sensorTotalData, data, nodeIndex + 1);
       this.bll.sensorTable.sensorTotalData = [...this.bll.sensorTable.sensorTotalData];
@@ -74,10 +56,6 @@ export class SensorStatusPage extends BaseReport implements OnInit {
       this.bll.sensorTable.sensorTotalData.splice(nodeIndex + 1, lastIndex - nodeIndex - 1);
       this.bll.sensorTable.sensorTotalData = [...this.bll.sensorTable.sensorTotalData];
     }
-
-    //this.table.renderRows();
-    //this.treeControl.toggle(node)
-
   }
 
   choosedDate(event) {
@@ -87,12 +65,11 @@ export class SensorStatusPage extends BaseReport implements OnInit {
     }
   }
 
-
-  mouseleave(index) {
+  mouseleave(_index: number): void {
     this.showToolTip = false;
   }
 
-  mouseover(index) {
+  mouseover(_index: number): void {
     this.showToolTip = true;
   }
 
@@ -106,17 +83,15 @@ export class SensorStatusPage extends BaseReport implements OnInit {
   }
 
   formatDate(value: string): string {
-    return moment(value).format('MM-DD-YYYY HH:mm:ss');
+    return this.moment(value).format('MM-DD-YYYY HH:mm:ss');
   }
 
   formatNoteDate(value: string): string {
-    return moment.utc(value).local().format('MM-DD-YYYY hh:mm A');
+    return this._moment.utc(value).local().format('MM-DD-YYYY hh:mm A');
   }
 
-  onModalDismissed(event: any): void {
+  onModalDismissed(_event: any): void {
     this.openModal = false;
   }
 
 }
-
-

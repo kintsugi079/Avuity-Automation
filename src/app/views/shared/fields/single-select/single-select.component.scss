@@ -67,10 +67,9 @@ ion-radio.radio-checked::part(container) {
 ion-radio.radio-checked::part(mark) {
     width: 8px;
     height: 13px;
-
     border-width: 0px 2px 2px 0px;
     border-style: solid;
-    border-color: var(--ion-color-primary);
+    border-color: var(--primary);
     transform: rotate(45deg);
 }
 

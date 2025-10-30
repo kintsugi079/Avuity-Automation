@@ -128,7 +128,7 @@ export class UserRolesPage extends BasePage implements OnInit {
     this.subscribeData();
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 
-    await this.bll.storage.getUser().then(async (res) => {
+    await this.bll.storage.getUser().then((res) => {
       if (res) {
         this.bll.userRoleName = res.role;
       }

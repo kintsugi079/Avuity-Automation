@@ -1,6 +1,5 @@
 <ion-progress-bar *ngIf="(isLoading$|async) || (isResponseLoading$|async)" type="indeterminate"></ion-progress-bar>
 <ion-header>
-
   <!--Header-->
   <div class="flex items-center justify-start bg-white h-12 w-full">
     <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Motion Zone Report</ion-label>
@@ -24,9 +23,9 @@
   </div>
   <!--Header-->
 </ion-header>
+
 <ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-
 
     <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
       <div class="w-full flex flex-col">
@@ -60,8 +59,8 @@
 
             <div style="width: 19rem;">
               <p class="text-gray-800 font-medium text-sm py-1">Floor</p>
-              <ion-select mode="md" [multiple]="false" (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloor"
-                [disabled]="!bll.selectedBuilding"
+              <ion-select mode="md" [multiple]="false" (ionChange)="bll.onFloorsSelected()"
+                [(ngModel)]="bll.selectedFloor" [disabled]="!bll.selectedBuilding"
                 class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
                 [interfaceOptions]="{size: 'cover'}" label-placement="floating">
                 <ion-select-option *ngFor="let floors of bll.assets?.floors" value="{{floors.floorId}}">
@@ -127,8 +126,8 @@
             [clearInput]="true" [(ngModel)]="bll.filterOptions.areaName" placeholder="Select Area"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white p-2 padding-left-15"></ion-input>
 
-          <ion-select mode="md" *ngIf="false" [(ngModel)]="bll.filterOptions.areaId" [interfaceOptions]="{size: 'cover'}"
-            color="primary" placeholder="Select Area"
+          <ion-select mode="md" *ngIf="false" [(ngModel)]="bll.filterOptions.areaId"
+            [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Area"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
             label-placement="floating">
             <ion-item-group *ngFor="let area of bll.areaList">
@@ -144,8 +143,8 @@
             placeholder="Select Sensor"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white p-2 padding-left-15"></ion-input>
 
-          <ion-select mode="md" *ngIf="false" [(ngModel)]="bll.filterOptions.sensorId" [interfaceOptions]="{size: 'cover'}"
-            color="primary" placeholder="Select Sensor"
+          <ion-select mode="md" *ngIf="false" [(ngModel)]="bll.filterOptions.sensorId"
+            [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Sensor"
             class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
             label-placement="floating">
             <ion-item-group *ngFor="let area of bll.areaList">

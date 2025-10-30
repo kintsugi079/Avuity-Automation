@@ -14,10 +14,8 @@ export interface UserLog {
   old?: string
 }
 
-
 @Injectable()
-export class UserLogssBll extends BaseBll {
-
+export class UserLogsBll extends BaseBll {
 
   private loadingSubject = new Subject<boolean>();
   public isLoading$ = this.loadingSubject.asObservable();
@@ -25,8 +23,7 @@ export class UserLogssBll extends BaseBll {
   private logs = new Subject<any>();
   public logs$ = this.logs.asObservable();
 
-  constructor(injector: Injector
-  ) {
+  constructor(injector: Injector) {
     super(injector);
   }
 

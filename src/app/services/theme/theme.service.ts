@@ -17,6 +17,8 @@ export class ThemeService {
       color = this.defaultColor;
     }
     document.documentElement.style.setProperty('--primary', color);
+    document.documentElement.style.setProperty('--ion-color-primary', color);
+    document.documentElement.style.setProperty('--ion-color-success', color);
   }
 
 }

@@ -439,7 +439,7 @@
 </div>
 
 <ng-container *ngIf="!isMobileDevice">
-  <ion-progress-bar *ngIf="((isLoading$ | async) || (isFavoritesLoading$ | async))"
+  <ion-progress-bar *ngIf="(isLoading$ | async) || (isFavoritesLoading$ | async)"
     type="indeterminate"></ion-progress-bar>
 
   <div *ngIf="(isLoading$ | async) === false"

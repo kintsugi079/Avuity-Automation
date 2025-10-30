@@ -1,8 +1,13 @@
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef, Input, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { finalize, take } from 'rxjs';
 import { Base } from '../../../../commons/base';
 import { ApiService } from '../../../../services/api/api.service';
 import { ToastService } from '../../../../services/toast/toast.service';
+import { ColorComponent } from '../../../../views/shared/fields/color/color.component';
+import { SingleSelectComponent } from '../../../../views/shared/fields/single-select/single-select.component';
 import { GymOccupancyConfigsBll } from '../gym-occupancy-configs.bll';
 import { GymConfig, OccupancyMap } from '../gym-occupancy-configs.model';
 
@@ -13,10 +18,17 @@ export interface ModalData {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'create-or-update-modal',
   templateUrl: './create-or-update-modal.component.html',
-  styleUrls: ['./create-or-update-modal.component.scss']
+  styleUrls: ['./create-or-update-modal.component.scss'],
+  imports: [
+    CommonModule,
+    MatButtonModule,
+    MatProgressBarModule,
+    SingleSelectComponent,
+    ColorComponent
+  ],
 })
 export class CreateOrUpdateModalComponent extends Base implements OnInit {
 

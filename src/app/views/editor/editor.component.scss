@@ -138,24 +138,22 @@ $button-hover-background-color: #b7b7b768;
     &:hover {
         .resize-handle {
             background-color: #6292f9;
-          }
+        }
     }
-    
 }
 
 .resize__right {
     right: -15px; // 15px to take the explorer right border to center of resize bar
-    button{
+    button {
         right: -12px;
     }
 }
 
 .resize__left {
     left: -15px; // 15px to take the property left border to center of resize bar
-    button{
+    button {
         left: -12px;
     }
-       
 }
 
 .resize-padding {
@@ -165,13 +163,12 @@ $button-hover-background-color: #b7b7b768;
     margin-left: -12px; // 50% (12px) of padding is placed on both left and right side of resize line
 }
 
-
 .resize-handle {
     position: absolute;
     z-index: 10;
-    background-color: transparent; 
-  }
-  
+    background-color: transparent;
+}
+
 .resize-left {
     top: 0;
     left: 0;
@@ -187,8 +184,6 @@ $button-hover-background-color: #b7b7b768;
     height: 100%;
     cursor: ew-resize;
 }
-  
-
 
 .left-viewer-content,
 .right-viewer-content {
@@ -324,14 +319,14 @@ $button-hover-background-color: #b7b7b768;
 .screen-size input:invalid,
 .scale-input:invalid {
     outline: none;
-    border: 2px solid var(--ion-color-warning) !important;
+    border: 2px solid var(--error) !important;
     border-radius: 3px;
 }
 
 .screen-size input:focus,
 .scale-input:focus {
     outline: none;
-    border: 2px solid var(--ion-color-primary);
+    border: 2px solid var(--primary) !important;
     border-radius: 3px;
 }
 
