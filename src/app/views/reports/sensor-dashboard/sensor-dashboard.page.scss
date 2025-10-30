@@ -33,3 +33,7 @@ li {
     width: 100% !important;
     height: 400px !important;
 }
+
+ ion-select.bg-primary::part(icon) {
+   color: #fff;
+ }
