@@ -150,37 +150,34 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
 
   private addCapacitorListener(): void {
     Capacitor.addListener('App', 'appUrlOpen', (data: any) => {
-      console.log('App URL Opened:', data);
-      if (data) {
-        if (data.url) {
-          if (data.url.includes('map/')) {
-            let floorId: string = data.url.split('map/')[1];
-            this.zone.run(() => {
-              const url = 'tabs/map/' + floorId;
-              this.storage.Url = url;
-              this.nav.navigateRoot(url);
-            });
+      if (data?.url) {
+        if (data.url.includes('map/')) {
+          let floorId: string = data.url.split('map/')[1];
+          this.zone.run(() => {
+            const url = 'tabs/map/' + floorId;
+            this.storage.Url = url;
+            this.nav.navigateRoot(url);
+          });
+        }
+        else if (data.url.includes('MQR-')) {
+          let locationId: string = data.url.split('MQR-')[1];
+          this.zone.run(() => {
+            this.nav.navigateRoot('tabs/home/' + locationId);
+          });
+        }
+        else if (data.url.includes('wayfinder-route')) {
+          let entryId: string;
+          let url: string = data.url.split('wayfinder-route/')[1];
+          if (url.includes('/')) {
+            entryId = url.split('/')[0]
+          } else {
+            entryId = url
           }
-          else if (data.url.includes('MQR-')) {
-            let locationId: string = data.url.split('MQR-')[1];
-            this.zone.run(() => {
-              this.nav.navigateRoot('tabs/home/' + locationId);
-            });
-          }
-          else if (data.url.includes('wayfinder-route')) {
-            let entryId: string;
-            let url: string = data.url.split('wayfinder-route/')[1];
-            if (url.includes('/')) {
-              entryId = url.split('/')[0]
-            } else {
-              entryId = url
-            }
-            this.storage.Url = 'tabs/wayfinder-route/' + entryId;
-            this.zone.run(() => {
-              this.router.navigateByUrl('/refresh', { skipLocationChange: true, replaceUrl: true }).then(() =>
-                this.nav.navigateRoot('tabs/wayfinder-route/' + entryId));
-            });
-          }
+          this.storage.Url = 'tabs/wayfinder-route/' + entryId;
+          this.zone.run(() => {
+            this.router.navigateByUrl('/refresh', { skipLocationChange: true, replaceUrl: true }).then(() =>
+              this.nav.navigateRoot('tabs/wayfinder-route/' + entryId));
+          });
         }
       }
     });

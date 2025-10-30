@@ -437,7 +437,6 @@ export class ReserveBookingBll extends BaseBll {
         const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDates, isPreSelected);
-        console.log('totalSumw', totalSumw);
         if (totalSumw >= this.weeklyLimit) {
           const range = [];
           weekRange.forEach((wr) => {
@@ -577,8 +576,6 @@ export class ReserveBookingBll extends BaseBll {
     let bookingCount: number = 0;
     let selectedCount: number = 0;
 
-    console.log(userBookedDates, selectedDates);
-
     weekRange.forEach(wr => {
       if (selectedDates?.length > 0) {
         if (selectedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
@@ -609,7 +606,6 @@ export class ReserveBookingBll extends BaseBll {
         }
       }
     }
-    console.log(bookingCount, selectedCount);
     return bookingCount + selectedCount;
   }
 
