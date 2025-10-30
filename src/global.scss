@@ -904,6 +904,9 @@ ul {
 .mat-step-icon {
   background-color: var(--primary) !important;
 }
+.mat-step-icon-content mat-icon{
+  color: #ffffff !important;
+}
 
 .map-control {
   display: flex;
@@ -1017,6 +1020,12 @@ mat-chip-grid {
   .arrow-wrapper {
     margin-top: 0px;
   }
+}
+
+mat-multi-select-grp{
+   .arrow-wrapper{
+        height: auto !important;
+    }
 }
 
 .mat-mdc-select-arrow svg {
@@ -1137,6 +1146,13 @@ ion-button {
   position: relative !important;
   height: 30px !important;
   width: 30px !important;
+}
+
+ion-input{
+  .native-input.sc-ion-input-ios {
+    padding-left: 5px !important;
+    padding-bottom: 5px !important;
+  }
 }
 
 mat-year-view .mat-calendar-body-cell {
