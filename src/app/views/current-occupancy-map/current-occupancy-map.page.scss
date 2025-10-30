@@ -79,9 +79,6 @@
     color: var(--font-color) !important;
   }
 
-  .mat-icon {
-    color: var(--button-color);
-  }
 
   .mat-form-field-appearance-outline .mat-mdc-form-field-infix {
     padding: 0.5em 0 !important;
@@ -127,4 +124,8 @@ img-file {
       position: absolute;
     }
   }
+}
+
+mat-pseudo-checkbox{
+  color: var(--primary);
 }

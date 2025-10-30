@@ -272,7 +272,11 @@ export class MotionZoneReportBll extends BaseReportBll {
 
   async onLoadSensorConfig(areaId, sensorId, config) {
     this.isLoading.next(true);
-    this.areas.find(i => i.id == areaId).sensors.find(i => i.SensorId == sensorId).config = config;
+    const area = this.areas?.find(i => i.id == areaId);
+    const sensor = area?.sensors?.find(i => i.SensorId == sensorId);
+    if (sensor) {
+      sensor.config = config;
+    }
     this.isLoading.next(false);
   }
 
@@ -437,20 +441,22 @@ export class MotionZoneReportBll extends BaseReportBll {
   }
 
   getMode(areaId, sensorId) {
-    let sensor = this.areas.find(i => i.id == areaId).sensors.find(i => i.SensorId == sensorId);
-    if (sensor.config && sensor.config.vuaiSensor) {
+    const area = this.areas?.find(i => i.id == areaId);
+    const sensor = area?.sensors?.find(i => i.SensorId == sensorId);
+    if (sensor?.config && sensor.config.vuaiSensor) {
       return sensor.config.vuaiSensor.mode;
-    } else if (sensor.config && sensor.config.sensorConfig) {
+    } else if (sensor?.config && sensor.config.sensorConfig) {
       return sensor.config.sensorConfig.mode;
     }
     return '';
   }
 
   getInterval(areaId, sensorId) {
-    let sensor = this.areas.find(i => i.id == areaId).sensors.find(i => i.SensorId == sensorId);
-    if (sensor.config && sensor.config.vuaiSensor) {
+    const area = this.areas?.find(i => i.id == areaId);
+    const sensor = area?.sensors?.find(i => i.SensorId == sensorId);
+    if (sensor?.config && sensor.config.vuaiSensor) {
       return sensor.config.vuaiSensor.activities_interval;
-    } else if (sensor.config && sensor.config.sensorConfig) {
+    } else if (sensor?.config && sensor.config.sensorConfig) {
       if (sensor.config.sensorConfig.frequency > 0) {
         return parseFloat((sensor.config.sensorConfig.frequency / 60).toFixed(2));
       } else {

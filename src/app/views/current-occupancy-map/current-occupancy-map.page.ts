@@ -225,4 +225,13 @@ export class CurrentOccupancyMapPage extends BaseReport implements OnInit {
     super.onDestroy();
   }
 
+  // Trigger manual reset of view and refresh occupancy layers
+  onResetView(): void {
+    if (this.isOperationRunning) {
+      return;
+    }
+    this.bll.resetView();
+    this.bll.refreshMap();
+  }
+
 }

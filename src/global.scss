@@ -352,18 +352,17 @@ ion-toolbar {
 }
 
 button.cal-selected {
-  background: var(--primary) !important;;
-  border: var(--primary) 1px solid !important;;
+  background: var(--primary) !important;
+  border: var(--primary) 1px solid !important;
   border-radius: 50%;
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
 }
 
-
 button.cal-full-highlight {
   background: #eb445a !important;
-  border: #eb445a 1px solid !important;;
+  border: #eb445a 1px solid !important;
   border-radius: 50%;
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
@@ -1023,6 +1022,12 @@ mat-chip-grid {
   }
 }
 
+mat-multi-select-grp {
+  .arrow-wrapper {
+    height: auto !important;
+  }
+}
+
 .mat-mdc-select-arrow svg {
   fill: #0000008a !important;
 }
@@ -1137,6 +1142,13 @@ ion-button {
   position: relative !important;
   height: 30px !important;
   width: 30px !important;
+}
+
+ion-input {
+  .native-input.sc-ion-input-ios {
+    padding-left: 5px !important;
+    padding-bottom: 5px !important;
+  }
 }
 
 mat-year-view .mat-calendar-body-cell {

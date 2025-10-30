@@ -101,7 +101,13 @@
       </div>
 
       <div class="col-span-12 md:col-span-9 z-10 pl-0">
-        <div class="border-2 border-gray-200 shadow-sm w-full h-full" id="current-occupancy-map"></div>
+        <div class="border-2 border-gray-200 shadow-sm w-full h-full relative">
+          <div class="w-full h-full" id="current-occupancy-map"></div>
+          <button (click)="onResetView()" [disabled]="isOperationRunning"
+            class="absolute bottom-4 right-4 bg-primary w-12 h-12 rounded-full flex items-center justify-center shadow-md disabled:contrast-50">
+            <mat-icon class="text-white">refresh</mat-icon>
+          </button>
+        </div>
       </div>
     </div>
   </div>
