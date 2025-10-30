@@ -10,6 +10,7 @@ import { MaterialModule } from './material.module';
 import { MotionZoneAnalyzerPageRoutingModule } from './motion-zone-analyzer-routing.module';
 import { MotionZoneAnalyzerPage } from './motion-zone-analyzer.page';
 import { SensorMessageComponent } from './sensor-message/sensor-message.component';
+import { NoDataFoundComponent } from '../../shared/fallback/no-data-found/no-data-found.component';
 
 @NgModule({
   imports: [
@@ -21,6 +22,7 @@ import { SensorMessageComponent } from './sensor-message/sensor-message.componen
     MatPaginatorModule,
     FloorMapModule,
     MotionZoneMapModule,
+    NoDataFoundComponent,
     NgxDaterangepickerMd.forRoot(),
     MotionZoneAnalyzerPageRoutingModule
   ],
