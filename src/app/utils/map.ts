@@ -1,29 +1,18 @@
-import { prototype } from 'events';
 import $ from 'jquery';
-import * as ol from 'ol';
-import { Collection, Observable, Overlay } from 'ol';
-import * as control from 'ol/control';
+import { Collection, Overlay } from 'ol';
 import { Control, Control as ControlClass } from 'ol/control';
-import * as coordinate from 'ol/coordinate';
 import { always } from 'ol/events/condition';
 import Feature from 'ol/Feature';
-import * as format from 'ol/format';
 import { GeoJSON } from 'ol/format';
-import * as geom from 'ol/geom';
 import { Circle as CircleObj, Point, Polygon } from 'ol/geom';
-import { fromExtent } from 'ol/geom/Polygon';
 import * as interaction from 'ol/interaction';
 import { Draw, Modify, Translate } from 'ol/interaction';
+import Transform from 'ol-ext/interaction/Transform';
 import { createBox } from 'ol/interaction/Draw';
 import * as layer from 'ol/layer';
-import * as LayerBase from 'ol/layer/Base';
 import Vector from 'ol/layer/Vector';
 import Map from 'ol/Map';
-import { unByKey } from 'ol/Observable';
-import * as source from 'ol/source';
 import { Vector as VectorSource } from 'ol/source';
-import * as sphere from 'ol/sphere';
-import * as style from 'ol/style';
 import { Circle, Fill, Icon, Stroke, Style, Text } from 'ol/style';
 
 const LayerFn: any = {};
@@ -926,43 +915,23 @@ export const enableEditMode = (map, { enabled: editOptionsEnabled = false, onSav
   }
   const scaleFeature = async function (reset = true) {
       reset && deleteInteractions.call(this);
-      window['ol'] = {...ol};
-      window['ol']['color'] = {};
-      window['ol']['sphere'] = {...sphere};
-      window['ol']['control'] = {...control};
-      window['ol']['style'] = {...style};
-      window['ol']['layer'] = {...layer};
-      window['ol']['layer']['Base'] = {...LayerBase};
-      window['ol']['layer']['Base']['prototype']  = {...prototype};
-      window['ol']['format'] = {...format};
-      window['ol']['geom'] = {...geom};
-      window['ol']['extent'] = {...(await import('ol/extent'))};
-      window['ol']['coordinate'] = {...coordinate};
-      window['ol']['source'] = {...source};
-      window['ol']['interaction'] = {...interaction};
-      Polygon['fromExtent'] = fromExtent;
-      Observable['unByKey'] = unByKey;
-      import('ol-ext').then(olext => {
-          this.feature.setStyle(EDIT_FEATURE_STYLE);
-          const transform = new  window['ol']['interaction'].Transform({
-              features: new Collection([this.feature]),
-              enableRotatedTransform: false,
-              hitTolerance: 2,
-              translateFeature: true,
-              scale: true,
-              rotate: false,
-              keepAspectRatio: always,
-              translate: false,
-              stretch: true
-          });
-          const interactions = this.feature.get('interactions') || [];
-          interactions.push(transform);
-          this.feature.set('interactions', interactions);
-          map.addInteraction(transform);
-          contextMenu.setPosition(undefined);
+      this.feature.setStyle(EDIT_FEATURE_STYLE);
+      const transform = new Transform({
+          features: new Collection([this.feature]),
+          enableRotatedTransform: false,
+          hitTolerance: 2,
+          translateFeature: true,
+          scale: true,
+          rotate: false,
+          keepAspectRatio: always,
+          translate: false,
+          stretch: true
       });
-
-      
+      const interactions = this.feature.get('interactions') || [];
+      interactions.push(transform);
+      this.feature.set('interactions', interactions);
+      map.addInteraction(transform);
+      contextMenu.setPosition(undefined);
   }
   const dragFeature = function (reset = true) {
     reset && deleteInteractions.call(this);
