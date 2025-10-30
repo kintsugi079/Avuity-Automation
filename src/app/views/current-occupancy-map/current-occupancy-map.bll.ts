@@ -224,6 +224,26 @@ export class CurrentOccupancyMapBll extends BaseBll {
     this.loadAreaColors();
   }
 
+  // Reset view to original center and zoom based on map dimensions
+  resetView(): void {
+    if (!this.map || !this.mapConfig) {
+      return;
+    }
+    const width = Number(this.mapConfig.mapWidth) || 1000;
+    const height = Number(this.mapConfig.mapHeight) || 1000;
+    const scale = Number(this.mapConfig.mapScale) || 1;
+    const extent: [number, number, number, number] = [0, 0, width / scale, height / scale];
+    const padding = [20, 20, 20, 20];
+    try {
+      this.map.updateSize();
+      const view = this.map.getView();
+      view.setRotation(0);
+      view.fit(extent, { padding });
+    } catch (_e) {
+      // noop
+    }
+  }
+
   private clearMap(): void {
     const map = this.map;
     if (!map) return;

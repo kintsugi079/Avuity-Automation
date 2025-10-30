@@ -7,6 +7,7 @@ import { FloorMapModule } from '../../components/floor-map/floor-map.module';
 import { MotionZoneMapModule } from '../../components/motion-zone-map/motion-zone-map.module';
 import { UnassignedSensorsPageRoutingModule } from './unassigned-sensors-routing.module';
 import { UnassignedSensorsPage } from './unassigned-sensors.page';
+import { NoDataFoundComponent } from '../../shared/fallback/no-data-found/no-data-found.component';
 
 @NgModule({
   imports: [
@@ -16,6 +17,7 @@ import { UnassignedSensorsPage } from './unassigned-sensors.page';
     MatPaginatorModule,
     FloorMapModule,
     MotionZoneMapModule,
+    NoDataFoundComponent,
     UnassignedSensorsPageRoutingModule
   ],
   declarations: [UnassignedSensorsPage]
