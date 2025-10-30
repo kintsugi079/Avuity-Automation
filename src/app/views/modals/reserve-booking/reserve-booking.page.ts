@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
@@ -37,11 +37,11 @@ interface Times {
     ReserveBookingBll
   ]
 })
-export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
+export class ReserveBookingPage extends BasePage implements OnInit, AfterViewInit, DoCheck {
 
   @ViewChild(MatCalendar) calendar!: MatCalendar<Date>;
 
-  @Input() selectedDate: any[];
+  @Input() selectedDate: any;
 
   @Input() startTime: string;
 
@@ -200,11 +200,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
 
   private areaSlots: any;
 
-  // For mybookings data
-  start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).format('YYYY-MM-DDTHH:mm:ss');
-
-  end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
-
   areaDetails: any;
 
   editAreaDetails: any;
@@ -263,8 +258,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.bll.organizer = this.organizer;
     this.bll.guest = this.guest;
 
-    this.sDates = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')]
-    this.selectedDate = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')]
+    this.sDates = this.selectedDate ? [this.moment(this.selectedDate).format('YYYY-MM-DD')] : [this.moment().format('YYYY-MM-DD')];
     this.bll.preSelectedDate = this.sDates[0];
     if (this.startTime) {
       this.startTime = this.moment(this.startTime).format('hh:mm A');
@@ -277,6 +271,56 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     this.selectedMonth = month;
     this.bll.calDates = [];
 
+    this.getAreaDetails();
+
+    if (this.source != 'map' && !this.sDates) {
+      this.sDates = [];
+    }
+  }
+
+  ngAfterViewInit(): void {
+    if (this.calendar) {
+      this.calendar.activeDate = this.moment(this.sDates[0]).toDate();
+    }
+  }
+
+  ngDoCheck(): void {
+    if (this.calendar) {
+      const currentMonth = this.moment(this.calendar.activeDate).month() + 1;
+      if (!this.previousMonth || currentMonth != this.previousMonth) {
+        this.previousMonth = currentMonth;
+        const event: any = {};
+        event.newMonth = { months: currentMonth };
+        this.onMonthChanged(event);
+      }
+    }
+  }
+
+  private async onMonthChanged(event: any): Promise<void> {
+    this.selectedMonth = event.newMonth.months;
+    if (this.areaTimezone) {
+      await this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.sDates, this.areaId, undefined, this.areaTimezone);
+    }
+    this.calendar.currentView = 'month';
+    this.calendar.updateTodaysDate();
+  }
+
+  reserveSlot(): void {
+    this.setTimeSlotError();
+    if (!this.timeSlotError) {
+      if (this.bookingUID) {
+        this.bll.deleteBooking(this.editAreaId, this.bookingUID, this.areaId, this.sDates, this.startTime, this.endTime, this.modalController);
+      }
+      if (this.generalAdmissionId) {
+        this.bll.deleteGeneralAdmission(this.generalAdmissionId, this.areaId, this.sDates, this.startTime, this.endTime, this.modalController);
+      }
+      if (!this.editAreaId) {
+        this.bll.reserveSlot(this.areaId, this.sDates, this.startTime, this.endTime, this.modalController);
+      }
+    }
+  }
+
+  private getAreaDetails(): void {
     this.bll.getAreaDetails(this.areaId, false, this.source).then((areaDetails: any) => {
       this.areaDetails = areaDetails;
       this.floorId = areaDetails.FloorId;
@@ -299,13 +343,13 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
           this.areaSlots = slots;
         }), 'areaSlotsSub');
 
-        this.bll.getMyBookings(this.start, this.end).then(() => {
+        this.bll.getMyBookings().then(() => {
           const start: string[] = [];
           const end: string[] = [];
           if (this.editAreaId) {
             this.bll.getAreaDetails(this.editAreaId, true, this.source).then((data: any) => {
               this.editAreaDetails = data;
-              this.bll.getDatesAvailability(month, this.floorId, this.sDates, this.areaId, true, this.areaTimezone).then(() => {
+              this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.sDates, this.areaId, true, this.areaTimezone).then(() => {
                 this.unselectDisabledDates();
                 if (this.sDates?.length > 0) {
                   this.bll.getCalendar(this.sDates[0], this.areaId, this.areaTypeId).then(() => {
@@ -321,7 +365,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
               });
             })
           } else {
-            this.bll.getDatesAvailability(month, this.floorId, this.sDates, this.areaId, true, this.areaTimezone).then(() => {
+            this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.sDates, this.areaId, true, this.areaTimezone).then(() => {
               this.bookingStartTime = areaDetails.bookingStartTime;
               this.bookingEndTime = areaDetails.bookingEndTime;
               if (!this.startTime) {
@@ -353,45 +397,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
         });
       }
     });
-
-    if (this.source != 'map' && !this.sDates) {
-      this.sDates = [];
-    }
-  }
-
-  ngDoCheck(): void {
-    if (this.calendar) {
-      const currentDate = this.calendar.activeDate;
-      const currentMonth = this.moment(currentDate).month() + 1;
-      if (!this.previousMonth || currentMonth !== this.previousMonth) {
-        this.previousMonth = currentMonth;
-        const event: any = {};
-        event.newMonth = { months: currentMonth };
-        this.onMonthChanged(event);
-      }
-    }
-  }
-
-  reserveSlot(): void {
-    this.setTimeSlotError();
-    if (!this.timeSlotError) {
-      if (this.bookingUID) {
-        this.bll.deleteBooking(this.editAreaId, this.bookingUID, this.areaId, this.sDates, this.startTime, this.endTime, this.modalController);
-      }
-      if (this.generalAdmissionId) {
-        this.bll.deleteGeneralAdmission(this.generalAdmissionId, this.areaId, this.sDates, this.startTime, this.endTime, this.modalController);
-      }
-      if (!this.editAreaId) {
-        this.bll.reserveSlot(this.areaId, this.sDates, this.startTime, this.endTime, this.modalController);
-      }
-    }
-  }
-
-  async onMonthChanged(event: any): Promise<void> {
-    this.selectedMonth = event.newMonth.months;
-    await this.bll.getDatesAvailability(this.selectedMonth, this.floorId, this.sDates, this.areaId, undefined, this.areaTimezone);
-    this.calendar.currentView = 'month';
-    this.calendar.updateTodaysDate();
   }
 
   private async getTimeRestrictions(date: string, startRT: any[], endRT: any[]) {
@@ -626,9 +631,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, DoCheck {
     });
 
     // Force MatCalendar to re-render so that dateClass is re-evaluated
-    if (this.calendar) {
-      this.calendar.updateTodaysDate();
-    }
+    this.calendar.updateTodaysDate();
   }
 
   onViewChanged(view: 'month' | 'year' | 'multi-year') {

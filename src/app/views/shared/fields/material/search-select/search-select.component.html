@@ -1,12 +1,11 @@
 <p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
   {{label}} {{required ? '*' : ''}}
 </p>
-<div class="flex items-center">
+<div class="wrapper flex flex-row items-center" [class.focus-ring]="focused" [style.border]="styles['border']">
   <input type="text" #input matInput [formControl]="model" [matAutocomplete]="auto" placeholder="{{placeholder}}"
-    class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
-    [style.border]="styles['border']" [style.padding]="styles['padding']" [style.height]="styles['height']"
-    [style.font-size]="styles['font-size']" (focus)="!isMobileDevice && input.select()"
-    (keydown.enter)="stopEvent($event)">
+    (focus)="!isMobileDevice && input.select();onFocus()" (blur)="onBlur()" (keydown.enter)="stopEvent($event)"
+    class="w-full pl-3" [style.padding]="styles['padding']" [style.height]="styles['height']"
+    [style.font-size]="styles['font-size']">
   <div class="mat-mdc-select-arrow-wrapper arrow-wrapper float-right" [class.disabled]="disabled"
     (click)="stopEvent($event);input.focus()">
     <button *ngIf="canClear" matIconButton class="opacity-50 small-icon-button" (click)="clearField()">

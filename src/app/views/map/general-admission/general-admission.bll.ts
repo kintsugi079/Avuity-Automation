@@ -137,17 +137,19 @@ export class GeneralAdmissionBll extends BaseBll {
   }
 
   private applyBookingRestrictions(res: any, date: any): any {
-    const building = res.building;
 
-    if (building.advanceBookingDays > 0) {
-      const advanceBookingDate = this.moment().add(building.advanceBookingDays - 1, 'days').toDate();
+    const advanceBookingDays: number = res.building.advanceBookingdays;
+    const bookingDays: number = res.building.bookingDays;
+
+    if (advanceBookingDays > 0) {
+      const advanceBookingDate = this.moment().add(advanceBookingDays - 1, 'days').toDate();
       if (this.moment(date).isBefore(advanceBookingDate)) {
         return null;
       }
     }
 
-    if (building.bookingDays > 0) {
-      const bookingLimitDate = this.moment().add(building.bookingDays - 1, 'days').toDate();
+    if (bookingDays > 0) {
+      const bookingLimitDate = this.moment().add(bookingDays - 1, 'days').toDate();
       if (this.moment(date).isAfter(bookingLimitDate)) {
         return null;
       }
