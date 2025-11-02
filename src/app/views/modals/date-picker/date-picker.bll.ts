@@ -88,6 +88,7 @@ export class DatePickerBll extends BaseBll {
           error: (error: any) => {
             const code = error.status;
             switch (code) {
+              case HttpStatusCode.NotFound:
               case HttpStatusCode.BadRequest:
                 this.toast.presentToast(error.error?.message);
                 break;

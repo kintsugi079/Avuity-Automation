@@ -272,6 +272,7 @@ export class ReserveBookingBll extends BaseBll {
           }, (error) => {
             reject()
             switch (error.error?.statusCode) {
+              case HttpStatusCode.NotFound:
               case HttpStatusCode.BadRequest:
                 this.toast.presentToast(error.error?.message);
                 break;
