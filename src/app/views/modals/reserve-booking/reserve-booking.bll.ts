@@ -639,7 +639,7 @@ export class ReserveBookingBll extends BaseBll {
     });
   }
 
-  reserveSlot(areaId: any, dates: any[], startTime: string, endTime: string, modal: ModalController) {
+  reserveSlot(areaId: any, dates: any[], startTime: string, endTime: string, modal: ModalController): void {
     this.loadingSubject.next(true);
     const recentBookings: RecentBooking[] = [];
     const formData = new FormData();
@@ -650,12 +650,10 @@ export class ReserveBookingBll extends BaseBll {
       endTime = this.moment(endTime, 'hh:mm A').format('HH:mm:ss');
       formData.append(`dates[${index}][start]`, this.moment(date + ' ' + startTime).format('YYYY-MM-DDTHH:mm:ss'));
       formData.append(`dates[${index}][end]`, this.moment(date + ' ' + endTime).format('YYYY-MM-DDTHH:mm:ss'));
-      formData.append('timeZone', this.zoneName);
-
       const recentBooking: RecentBooking = { areaId, date };
       recentBookings.push(recentBooking);
     });
-
+    formData.append('timeZone', this.zoneName);
     if (this.guest) {
       formData.append('isGuest', '1');
       formData.append('organizer', this.guest.email);
