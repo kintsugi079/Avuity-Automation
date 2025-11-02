@@ -531,25 +531,21 @@ export class ReserveBookingBll extends BaseBll {
   // Add configured dates to days config
   private addToDaysConfig(daysConfig: any[], dates: any[], disable: boolean, cssClass?: string, subTitle?: string): void {
     dates.forEach(d => {
-      const df = this.moment(d, 'YYYY-MM-DD');
-      const disabled = this.disableWeekdays.includes(this.moment(d).day()) ? true : disable;
-      const prevConfig = daysConfig.find((x: any) => x.date.format('YYYY-MM-DD') == df.format('YYYY-MM-DD'));
+      const date = this.moment(d, 'YYYY-MM-DD');
+      subTitle = subTitle || '';
+      disable = this.disableWeekdays.includes(this.moment(d).day()) ? true : disable;
+      const prevConfig = daysConfig.find((x: any) => x.date.format('YYYY-MM-DD') == date.format('YYYY-MM-DD'));
       if (prevConfig) {
-        prevConfig.subTitle = subTitle || '';
-        prevConfig.disable = disabled;
+        prevConfig.subTitle = subTitle;
+        prevConfig.disable = disable;
         prevConfig.cssClass = cssClass;
       } else {
-        daysConfig.push({
-          date: df,
-          subTitle: subTitle || '',
-          disable: disabled,
-          cssClass
-        });
+        daysConfig.push({ date, subTitle, disable, cssClass });
       }
     });
   }
 
-  private disableDates(daysConfig: any[], dates: any[], bookedDates: any[]) {
+  private disableDates(daysConfig: any[], dates: any[], bookedDates: any[]): any[] {
     dates.forEach(d => {
       if (!bookedDates.includes(this.moment(d).format('YYYY-MM-DD'))) {
         daysConfig.push({

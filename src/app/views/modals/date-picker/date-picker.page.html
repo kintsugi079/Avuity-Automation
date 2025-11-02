@@ -1,5 +1,5 @@
-<ion-header collapse="fade">
-  <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
+<ion-header>
+  <div class="flex items-center justify-between rounded-lg bg-gray-100 py-2 pl-7 pr-2">
     <label class="text-gray-700 font-semibold pt-1">
       {{'Date-picker.header' | translate}}
     </label>
@@ -10,54 +10,54 @@
       </svg>
     </button>
   </div>
+  <ion-progress-bar [class.invisible]="!isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
 
-  <div *ngIf="isLoading">
+  <!-- <div *ngIf="isLoading">
     <ion-progress-bar color="primary" type="indeterminate"></ion-progress-bar>
     <div class="text-center mt-1 py-6">
       <ion-label class="text-gray-400">
         {{'General.checking-availibility' | translate}}
       </ion-label>
     </div>
-  </div>
+  </div> -->
 
-  <mat-calendar [hidden]="isLoading" [dateClass]="dateClass" [dateFilter]="bll.filterDates"
-    (viewChanged)="onViewChanged($event)" (selectedChange)="onDateClick($event)">
+  <mat-calendar [dateClass]="dateClass" [dateFilter]="bll.filterDates" (viewChanged)="onViewChanged($event)"
+    (selectedChange)="onDateClick($event)">
   </mat-calendar>
 
-  <div *ngIf="!isLoading" class="flex justify-around items-center pt-3 px-3">
-    <div class="{{isMobileDevice ? 'bg-green-500 h-1 w-6 rounded-md' : 'bg-green-500 h-1 w-8 rounded-md'}}">
-    </div>
+  <div [hidden]="isLoading" class="flex justify-around items-center pt-3 px-3">
+    <div class="{{isMobileDevice ? 'bg-green-500 h-1 w-6 rounded-md' : 'bg-green-500 h-1 w-8 rounded-md'}}"></div>
     <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-xs text-gray-400'}}">
       {{'Date-picker.user-booked' | translate}}
     </span>
-    <div class="{{isMobileDevice ? 'ml-1 bg-red-500 h-1 w-6 rounded-md' : 'ml-1 bg-red-500 h-1 w-8 rounded-md'}}">
-    </div>
+
+    <div class="{{isMobileDevice ? 'ml-1 bg-red-500 h-1 w-6 rounded-md' : 'ml-1 bg-red-500 h-1 w-8 rounded-md'}}"></div>
     <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-xs text-gray-400'}}">
       {{'Date-picker.no-availability' | translate}}
     </span>
+
     <div class="{{isMobileDevice ? 'ml-1 bg-gray-500 h-1 w-6 rounded-md' : 'ml-1 bg-gray-500 h-1 w-8 rounded-md'}}">
     </div>
     <span class="{{isMobileDevice ? 'ml-1 text-xs text-gray-400' : 'ml-1 text-xs text-gray-400'}}">
       {{'Date-picker.blocked-by-admin' | translate}}
     </span>
-
   </div>
 
-  <div class="flex">
-    <div *ngIf="bll.bookingLimitDateCount && !isLoading">
+  <div class="flex mt-1">
+    <div *ngIf="bll.bookingLimitDateCount">
       <ion-chip class="bg-primary-background-light">
         {{'Date-picker.floor-bookable-days' | translate}}:{{bll.bookingLimitDateCount}}
       </ion-chip>
     </div>
-    <div *ngIf="bll.advanceBookingDateCount && !isLoading">
+    <div *ngIf="bll.advanceBookingDateCount">
       <ion-chip class="bg-primary-background-light">
         {{'Date-picker.min-advance-days' | translate}}:{{bll.advanceBookingDateCount}}
       </ion-chip>
     </div>
-    <div *ngIf="bll.weeklyLimit && !isLoading">
+    <div *ngIf="bll.weeklyLimit">
       <ion-chip class="bg-primary-background-light">
         {{'Date-picker.weekly-limit' | translate}}:{{bll.weeklyLimit}}
       </ion-chip>
@@ -66,12 +66,11 @@
 
 </ion-content>
 
-<ion-footer *ngIf="!isLoading" class="p-2" [class.pb-safe-bottom]="isMobileDevice">
+<ion-footer class="p-2" [class.pb-safe-bottom]="isMobileDevice">
   <button *ngIf="isMultiSelect" [disabled]="isLoading || selectedDates?.length < 1" (click)="closePopover()"
     size="default" expand="block" class="text-white disabled:contrast-50 bg-primary w-full py-4 rounded-md">
     {{'General.done' | translate}}
   </button>
-
   <button *ngIf="!isMultiSelect" [disabled]="isLoading || !selectedDate" (click)="closePopover()" size="default"
     expand="block" class="text-white disabled:contrast-50 bg-primary w-full py-4 rounded-md">
     {{'General.done' | translate}}

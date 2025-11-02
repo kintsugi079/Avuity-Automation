@@ -97,7 +97,7 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
 
     this.addSubscription(this.bll.selectedDate$.subscribe((date: any) => {
-      if (this.isMultiSelect && !this.initialValue && this.selectedDates && this.selectedDates.length != date.length) {
+      if (this.isMultiSelect && !this.initialValue && this.selectedDates?.length != date.length) {
         this.selectedDates = date;
       }
       if (this.initialValue) {
@@ -112,15 +112,13 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
   }
 
   ngAfterViewInit(): void {
-    if (this.calendar) {
-      const selectedDate = this.isMultiSelect ? (this.selectedDates?.length ? this.selectedDates[0] : undefined) : this.selectedDate;
-      this.calendar.activeDate = this.moment(selectedDate).toDate();
-    }
+    const date = this.isMultiSelect ? this.selectedDates[0] : this.selectedDate;
+    this.calendar.activeDate = this.moment(date).toDate();
   }
 
   ngDoCheck(): void {
     if (this.calendar) {
-      const currentMonth = this.moment(this.calendar.activeDate).month() + 1;
+      const currentMonth = this.calendar.activeDate.getMonth() + 1;
       if (!this.previousMonth || currentMonth != this.previousMonth) {
         this.previousMonth = currentMonth;
         const event: any = {};
@@ -135,7 +133,7 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
     this.selectedMonth = event.newMonth.months;
     await this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
     this.calendar.currentView = 'month';
-    this.calendar.updateTodaysDate();
+    // this.calendar.updateTodaysDate();
   }
 
   onDateClick(date: any): void {

@@ -283,15 +283,13 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
   }
 
   ngAfterViewInit(): void {
-    if (this.calendar) {
-      const date = this.selection?.length ? this.selection[0] : undefined;
-      this.calendar.activeDate = this.moment(date).toDate();
-    }
+    const date = this.selection?.length ? this.selection[0] : undefined;
+    this.calendar.activeDate = this.moment(date).toDate();
   }
 
   ngDoCheck(): void {
     if (this.calendar) {
-      const currentMonth = this.moment(this.calendar.activeDate).month() + 1;
+      const currentMonth = this.calendar.activeDate.getMonth() + 1;
       if (!this.previousMonth || currentMonth != this.previousMonth) {
         this.previousMonth = currentMonth;
         const event: any = {};
@@ -307,7 +305,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
       await this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.selection, this.areaId, undefined, this.areaTimezone);
     }
     this.calendar.currentView = 'month';
-    this.calendar.updateTodaysDate();
+    // this.calendar.updateTodaysDate();
   }
 
   reserveSlot(): void {
@@ -506,8 +504,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
   }
 
   private resetTimeSlots(): void {
-    this.timeValuesStart.forEach((timeSlot) => { timeSlot.disabled = !this.canBookInTime(timeSlot); });
-    this.timeValuesEnd.forEach((timeSlot) => { timeSlot.disabled = !this.canBookInTime(timeSlot); });
+    this.timeValuesStart.forEach((timeSlot) => timeSlot.disabled = !this.canBookInTime(timeSlot));
+    this.timeValuesEnd.forEach((timeSlot) => timeSlot.disabled = !this.canBookInTime(timeSlot));
   }
 
   private resetStartEndTime(): void {
