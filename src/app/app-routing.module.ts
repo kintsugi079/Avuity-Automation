@@ -303,7 +303,7 @@ const routes: Routes = [
   },
   {
     path: 'building-occupancy-dashboard',
-    loadChildren: () => import('./views/reports/building-occupancy-dashboard/building-occupancy-dashboard.module').then(m => m.BuildingOccupancyDashboardPageModule),
+    loadComponent: () => import('./views/reports/building-occupancy-dashboard/building-occupancy-dashboard.page').then(m => m.BuildingOccupancyDashboardPage),
     canActivate: [AuthGuard]
   },
   {

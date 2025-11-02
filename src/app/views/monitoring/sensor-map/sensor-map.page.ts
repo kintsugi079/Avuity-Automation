@@ -25,7 +25,12 @@ import { SensorMapBll } from './sensor-map.bll';
   selector: 'app-sensor-map',
   templateUrl: './sensor-map.page.html',
   styleUrls: ['./sensor-map.page.scss'],
-  providers: [SensorMapBll, OverlayService, MapService, MapBll]
+  providers: [
+    SensorMapBll,
+    OverlayService,
+    MapService,
+    MapBll
+  ]
 })
 export class SensorMapPage extends BasePage implements OnInit {
 
