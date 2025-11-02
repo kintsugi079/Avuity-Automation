@@ -47,10 +47,6 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
 
   @Input() endTime: string;
 
-  @Input() set timeZone(value: string) {
-    this.bll.timeZone = value;
-  }
-
   @Input() areaId: string;
 
   @Input() floorId: string;
@@ -652,7 +648,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
 
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     if (view == 'month') {
-      const dateString = this.moment(cellDate).tz(this.bll.timeZone).format('YYYY-MM-DD');
+      const dateString = this.moment(cellDate).format('YYYY-MM-DD');
       if (this.selection && this.selection.some(x => x == dateString)) {
         return 'cal-selected';
       }
