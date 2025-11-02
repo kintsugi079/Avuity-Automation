@@ -48,18 +48,18 @@
 
   <div class="flex mt-1">
     <div *ngIf="bll.bookingLimitDateCount">
-      <ion-chip class="bg-primary-background-light">
-        {{'Date-picker.floor-bookable-days' | translate}}:{{bll.bookingLimitDateCount}}
+      <ion-chip class="bg-primary-background-light cursor-default">
+        {{'Date-picker.floor-bookable-days' | translate}}: {{bll.bookingLimitDateCount}}
       </ion-chip>
     </div>
     <div *ngIf="bll.advanceBookingDateCount">
-      <ion-chip class="bg-primary-background-light">
-        {{'Date-picker.min-advance-days' | translate}}:{{bll.advanceBookingDateCount}}
+      <ion-chip class="bg-primary-background-light cursor-default">
+        {{'Date-picker.min-advance-days' | translate}}: {{bll.advanceBookingDateCount}}
       </ion-chip>
     </div>
     <div *ngIf="bll.weeklyLimit">
-      <ion-chip class="bg-primary-background-light">
-        {{'Date-picker.weekly-limit' | translate}}:{{bll.weeklyLimit}}
+      <ion-chip class="bg-primary-background-light cursor-default">
+        {{'Date-picker.weekly-limit' | translate}}: {{bll.weeklyLimit}}
       </ion-chip>
     </div>
   </div>
