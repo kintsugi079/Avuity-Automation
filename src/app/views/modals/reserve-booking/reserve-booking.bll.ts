@@ -106,9 +106,9 @@ export class ReserveBookingBll extends BaseBll {
     });
   }
 
-  async getMyBookings(): Promise<boolean> {
-    const start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).startOf('week').format('YYYY-MM-DDTHH:mm:ss');
-    const end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
+  async getMyBookings(month: number): Promise<boolean> {
+    const start = this.moment().set('month', month - 1).startOf('month').startOf('week').startOf('day').format('YYYY-MM-DDTHH:mm:ss');
+    const end = this.moment().set('month', month - 1).endOf('month').endOf('week').endOf('day').format('YYYY-MM-DDTHH:mm:ss');
     return new Promise((resolve, _reject) => {
       let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
       if (this.organizerId) {

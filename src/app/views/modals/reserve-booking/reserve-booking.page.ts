@@ -300,12 +300,15 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
   }
 
   private async onMonthChanged(event: any): Promise<void> {
-    this.selectedMonth = event.newMonth.months;
+    const month = event.newMonth.months;
+    this.selectedMonth = month;
     if (this.areaTimezone) {
-      await this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.selection, this.areaId, undefined, this.areaTimezone);
+      await this.bll.getMyBookings(month).then(async () => {
+        await this.bll.getDatesAvailability(this.floorId, month, this.selection, this.areaId, undefined, this.areaTimezone);
+        this.updateCalendar();
+      });
     }
     this.calendar.currentView = 'month';
-    // this.calendar.updateTodaysDate();
   }
 
   reserveSlot(): void {
@@ -324,9 +327,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
   }
 
   private updateCalendar(): void {
-    if (this.calendar) {
-      this.calendar.updateTodaysDate();
-    }
+    this.calendar.updateTodaysDate();
   }
 
   private getAreaDetails(): void {
@@ -352,7 +353,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
           this.areaSlots = slots;
         }), 'areaSlotsSub');
 
-        this.bll.getMyBookings().then(() => {
+        this.bll.getMyBookings(this.selectedMonth).then(() => {
           const start: string[] = [];
           const end: string[] = [];
           if (this.editAreaId) {

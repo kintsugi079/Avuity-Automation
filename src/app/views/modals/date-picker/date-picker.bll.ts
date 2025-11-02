@@ -150,8 +150,8 @@ export class DatePickerBll extends BaseBll {
   }
 
   private async getMyBookings(month: number): Promise<boolean> {
-    const start = this.moment().set('month', month - 1).startOf('month').format('YYYY-MM-DD');
-    const end = this.moment().set('month', month - 1).endOf('month').format('YYYY-MM-DD');
+    const start = this.moment().set('month', month - 1).startOf('month').startOf('week').startOf('day').format('YYYY-MM-DDTHH:mm:ss');
+    const end = this.moment().set('month', month - 1).endOf('month').endOf('week').endOf('day').format('YYYY-MM-DDTHH:mm:ss');
     return new Promise((resolve, _reject) => {
       let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
       if (this.organizerId) {

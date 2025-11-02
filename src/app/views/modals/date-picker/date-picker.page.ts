@@ -103,11 +103,11 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
       if (this.initialValue) {
         this.initialValue = false;
       }
-      this.calendar.updateTodaysDate();
+      this.updateCalendar();
     }));
 
     this.addSubscription(this.bll.daysConfig$.subscribe((_date: any) => {
-      this.calendar.updateTodaysDate();
+      this.updateCalendar();
     }));
   }
 
@@ -130,10 +130,15 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
   }
 
   private async onMonthChanged(event: any): Promise<void> {
-    this.selectedMonth = event.newMonth.months;
-    await this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.dateSelection, this.selectedType, event.preselected);
+    const month = event.newMonth.months;
+    this.selectedMonth = month;
+    await this.bll.getDatesAvailability(this.floorId, month, this.dateSelection, this.selectedType, event.preselected);
     this.calendar.currentView = 'month';
-    // this.calendar.updateTodaysDate();
+    this.updateCalendar();
+  }
+
+  private updateCalendar(): void {
+    this.calendar.updateTodaysDate();
   }
 
   onDateClick(date: any): void {
@@ -152,7 +157,7 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
     } else {
       this.selectedDate = date;
     }
-    this.calendar.updateTodaysDate();
+    this.updateCalendar();
   }
 
   onViewChanged(view: 'month' | 'year' | 'multi-year'): void {
