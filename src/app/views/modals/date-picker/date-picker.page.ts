@@ -182,7 +182,7 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
     const tz = this.bll.timeZone;
     const dateString = this.moment(cellDate).tz(tz).format('YYYY-MM-DD');
 
-    if (this.isMultiSelect && this.selectedDates.some(selected => this.moment(selected).tz(tz).format('YYYY-MM-DD') === dateString)) {
+    if (this.isMultiSelect && this.selectedDates.some(selected => this.moment(selected).tz(tz).format('YYYY-MM-DD') == dateString)) {
       return 'cal-selected';
     } else if (this.selectedDate && this.moment(this.selectedDate).tz(tz).format('YYYY-MM-DD') == dateString) {
       return this.bll.dateClass(cellDate, view) || 'cal-selected';

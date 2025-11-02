@@ -47,6 +47,10 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
 
   @Input() endTime: string;
 
+  @Input() set timeZone(value: string) {
+    this.bll.timeZone = value;
+  }
+
   @Input() areaId: string;
 
   @Input() floorId: string;
@@ -417,12 +421,12 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     }
     if (this.areaSlots) {
       Object.entries(this.areaSlots).forEach((datesBooked: any) => {
-        if (datesBooked[0] === this.moment(date).format('YYYY-MM-DD')) {
+        if (datesBooked[0] == this.moment(date).format('YYYY-MM-DD')) {
           datesBooked[1].forEach((timeSlot: any) => {
             // Convert the times to the area's timezone(APD-3838)
             const startTime = this._moment.tz(datesBooked[0] + 'T' + timeSlot.startTime, this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss')
             const endTime = this._moment.tz(datesBooked[0] + 'T' + timeSlot.endTime, this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss')
-            if (!timeSlot.UID || this.bookingUID !== timeSlot.UID) {
+            if (!timeSlot.UID || this.bookingUID != timeSlot.UID) {
               startRT.push(startTime);
               endRT.push(endTime);
             }
@@ -432,11 +436,11 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     }
 
     if (this.myBookings) {
-      this.myBookings.forEach((booking) => {
+      this.myBookings.forEach((booking: any) => {
         const startTime = this._moment.utc(booking.startDateTime).tz(this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss');
         const endTime = this._moment.utc(booking.endDateTime).tz(this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss');
 
-        if (!booking.UID || this.bookingUID !== booking.UID) {
+        if (!booking.UID || this.bookingUID != booking.UID) {
 
           const check0: boolean = !booking.organizer || (booking.organizer == this.organizer?.email);
           const check1: boolean = this.bll.wkstnTypes.includes((this.areaTypeName || '').toLowerCase());
@@ -456,15 +460,15 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
           const startDate = this.moment(startTime).format('YYYY-MM-DD'), endDate = this.moment(endTime).format('YYYY-MM-DD');
 
           //if start time and end time is on same date
-          if (startDate === date && endDate === date) {
+          if (startDate == date && endDate == date) {
             startRT.push(startTime);
             endRT.push(endTime);
           }  //if start time is on selected date and end time is not
-          else if (startDate === date && endDate !== date) {
+          else if (startDate == date && endDate != date) {
             startRT.push(startTime);
             endRT.push(this.moment().set('hour', 23).set('minute', 30).format('YYYY-MM-DDTHH:mm:ss'));
           } //if start time is not on selected date and end time is
-          else if (startDate !== date && endDate === date) {
+          else if (startDate != date && endDate == date) {
             startRT.push(this.moment().set('hour', 0).set('minute', 0).format('YYYY-MM-DDTHH:mm:ss'));
             endRT.push(endTime);
           }
@@ -475,8 +479,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     if (startRT.length > 0 && endRT.length > 0) {
       this.restrictedStart = startRT;
       this.restrictedEnd = endRT;
-      this.restrictedStart = this.restrictedStart.filter((item, index, self) => self.indexOf(item) === index);
-      this.restrictedEnd = this.restrictedEnd.filter((item, index, self) => self.indexOf(item) === index);
+      this.restrictedStart = this.restrictedStart.filter((item, index, self) => self.indexOf(item) == index);
+      this.restrictedEnd = this.restrictedEnd.filter((item, index, self) => self.indexOf(item) == index);
       //setting disable code
       if (this.selection.length > 0) {
         this.timeValuesStart.forEach((time) => {
@@ -548,7 +552,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     const sortedData = this.restrictedStart;
     let i = 0;
     while (i < sortedData.length) {
-      if (i !== sortedData.length - 1)
+      if (i != sortedData.length - 1)
         if (new Date(sortedData[i]).getHours() > new Date(sortedData[i + 1]).getHours()) {
           const temp = sortedData[i];
           sortedData[i] = sortedData[i + 1];
@@ -582,7 +586,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
 
   private canBookInTime(time: any): boolean {
     const date = this.selection.length > 0 ? this.selection[0] : undefined;
-    if (this.moment(date).format('YYYY-MM-DD') === this.moment().format('YYYY-MM-DD')) {
+    if (this.moment(date).format('YYYY-MM-DD') == this.moment().format('YYYY-MM-DD')) {
       return true;
     }
     if (date && time && this.areaTimezone) {
@@ -593,12 +597,11 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
   }
 
   private unselectDisabledDates(): void {
-    const opt = this.bll.calOptions?.daysConfig;
+    const opt = this.bll.calendarOptions?.daysConfig;
     if (opt) {
       this.selection = this.selection.filter(date => {
-        const dateConfig = opt.find((config: any) =>
-          this.moment(config.date).format('YYYY-MM-DD') === this.moment(date).format('YYYY-MM-DD')
-        );
+        const d = this.moment(date).format('YYYY-MM-DD');
+        const dateConfig = opt.find((config: any) => this.moment(config.date).format('YYYY-MM-DD') == d);
         return !dateConfig?.disable;
       });
     }
@@ -628,7 +631,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
           this.resetStartEndTime();
           this.getTimeRestrictions(d, start, end);
         }).catch((_) => {
-          const dates = this.selection.filter(date => date !== d);
+          const dates = this.selection.filter(date => date != d);
           this.selection = [...dates];
           this.bll.calendarError = false;
         });
@@ -649,7 +652,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
 
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     if (view == 'month') {
-      const dateString = this.moment(cellDate).format('YYYY-MM-DD');
+      const dateString = this.moment(cellDate).tz(this.bll.timeZone).format('YYYY-MM-DD');
       if (this.selection && this.selection.some(x => x == dateString)) {
         return 'cal-selected';
       }

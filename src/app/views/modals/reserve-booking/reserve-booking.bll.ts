@@ -39,7 +39,7 @@ export class ReserveBookingBll extends BaseBll {
 
   advanceBookingDateCount: number;
 
-  calOptions: any = {};
+  calendarOptions: any = {};
 
   selectedMonth: number = new Date().getMonth() + 1;
 
@@ -54,6 +54,8 @@ export class ReserveBookingBll extends BaseBll {
   weeklyLimit: number;
 
   preSelectedDate: any;
+
+  timeZone: string;
 
   private monthPickerFormat: string[] = [
     'Date-picker.months.jan',
@@ -497,7 +499,7 @@ export class ReserveBookingBll extends BaseBll {
     //#endregion Disable Dates based on Weekly Limit Check
 
     // Store days config for FullCalendar conversion
-    this.calOptions = {
+    this.calendarOptions = {
       daysConfig: _daysConfig,
       validRange: validRange,
       hiddenDays: this.disableWeekdays
@@ -588,7 +590,7 @@ export class ReserveBookingBll extends BaseBll {
     if (bookingCount >= this.weeklyLimit) {
       if (isPreSelected) {
         const index = selectedDates.findIndex((sd: string) => weekRange.find((wr: any) => wr.format('YYYY-MM-DD') == sd && !userBookedDates.includes(sd)));
-        if (index !== -1) {
+        if (index != -1) {
           selectedDates.splice(index, 1);
         }
       }
@@ -764,21 +766,23 @@ export class ReserveBookingBll extends BaseBll {
       return '';
     }
 
-    const dateString = this.moment(cellDate).format('YYYY-MM-DD');
+    const dateString = this.moment(cellDate).tz(this.timeZone).format('YYYY-MM-DD');
 
     // Find the day configuration for this date
-    const dayConfig = this.calOptions.daysConfig?.find((config: any) =>
-      this.moment(config.date).format('YYYY-MM-DD') == dateString
+    const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
+      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') == dateString
     );
 
     return dayConfig?.cssClass;
-  }
+  };
 
   filterDates = (date: Date | null): boolean => {
-    if (!date) return false;
+    if (!date) {
+      return false;
+    }
 
     // Check if date is today or later (basic filter)
-    const today = new Date();
+    const today = this.moment(this.moment(new Date()).tz(this.timeZone).format('YYYY-MM-DD'), 'YYYY-MM-DD').toDate();
     today.setHours(0, 0, 0, 0);
     if (date < today) {
       return false;
@@ -788,9 +792,9 @@ export class ReserveBookingBll extends BaseBll {
     }
 
     // Check daysConfig for specific date restrictions
-    const dateString = this.moment(date).format('YYYY-MM-DD');
-    const dayConfig = this.calOptions.daysConfig?.find((config: any) =>
-      this.moment(config.date).format('YYYY-MM-DD') == dateString
+    const dateString = this.moment(date).tz(this.timeZone).format('YYYY-MM-DD');
+    const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
+      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') == dateString
     );
     // If date has a configuration and is marked as disabled, filter it out
     if (dayConfig) {

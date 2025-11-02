@@ -1058,6 +1058,7 @@ export class MapBll extends BaseBll {
         selectedDate: this.date,
         startTime: this._startTime,
         endTime: this._endTime,
+        timeZone: this.timeZone,
         bookingUID: this.bookingUID,
         generalAdmissionId: this.generalAdmissionId,
         editAreaId: this.editAreaId,

@@ -223,7 +223,7 @@ export class DatePickerBll extends BaseBll {
 
     //#region Disable Dates based on Booking Limit and Advance Booking Days
     _daysConfig.forEach((dc, i) => {
-      if (dc.cssClass === 'cal-booked-highlight' || dc.cssClass === 'cal-full-highlight') {
+      if (dc.cssClass == 'cal-booked-highlight' || dc.cssClass == 'cal-full-highlight') {
         if (this.moment(dc.date).isBefore(this.moment(this.advanceBookingDate).subtract(1, 'day'))) {
           _daysConfig[i].disable = true;
         }
@@ -348,7 +348,7 @@ export class DatePickerBll extends BaseBll {
         }
         userBookedDates.forEach((bd: any) => {
           if (this.moment(bd).isSame(this.moment(wr))) {
-            if (date === this.moment(bd).format('YYYY-MM-DD')) {
+            if (date == this.moment(bd).format('YYYY-MM-DD')) {
               bookingCount--;
             }
           }
