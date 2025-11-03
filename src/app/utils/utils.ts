@@ -20,7 +20,7 @@ export function getOrganization(): string {
     if (index > 0) {
         return array[index - 1].split('//')[1];
     }
-    return 'ltest'; // Fallback organization name
+    return 'ltest3'; // Fallback organization name
 }
 
 export function getAbsoluteUrl(url: string): string {
