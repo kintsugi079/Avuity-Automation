@@ -47,10 +47,10 @@
     </div>
 
     <div class="flex mt-6">
-      <button mat-stroked-button (click)="clearAll()" style="margin-right: 8px;">
+      <button matButton="outlined" (click)="clearAll()" style="margin-right: 8px;">
         Clear all
       </button>
-      <button mat-flat-button [disabled]="!canSearch" (click)="onSearch()" color="primary">
+      <button matButton="filled" [disabled]="!canSearch" (click)="onSearch()" color="primary">
         <span>Search</span>
         <ion-spinner *ngIf="busy" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2" size="small">
         </ion-spinner>
@@ -88,7 +88,7 @@
         </multi-select>
       </div>
 
-      <button class="export-button" [disabled]="!canExport" mat-stroked-button [matMenuTriggerFor]="exportMenu">
+      <button class="export-button" [disabled]="!canExport" matButton="outlined" [matMenuTriggerFor]="exportMenu">
         <span class="mr-[16px]">Export</span>
         <div class="mat-select-arrow-wrapper" [class.disabled]="!canExport">
           <div class="mat-select-arrow"></div>

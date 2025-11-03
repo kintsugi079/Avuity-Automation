@@ -60,7 +60,7 @@
             <span *ngIf="floor.MapId" class="cursor-pointer hover:text-primary" (click)="viewMap(floor)">
               {{floor.mapName}}
             </span>
-            <button *ngIf="!floor.MapId" [disabled]="!canViewMap || !canCreateMap || !allowed" mat-flat-button
+            <button *ngIf="!floor.MapId" [disabled]="!canViewMap || !canCreateMap || !allowed" matButton="filled"
               color="primary" cdkFocusInitial (click)="addMap()">
               Add Map
             </button>
@@ -130,11 +130,11 @@
           class="flex w-1/2 text-gray-800 h-9 text-sm items-center justify-center border border-gray-300 outline-primary rounded-md gap-x-4 px-2"
           [matMenuTriggerFor]="menu" placeholder="Select Dates..." value="{{dateList}}" readonly />
 
-        <button [disabled]="selectedDates?.length < 1 || !allowed" mat-stroked-button color="basic"
+        <button [disabled]="selectedDates?.length < 1 || !allowed" matButton="outlined" color="basic"
           (click)="clearDateList()">
           Clear
         </button>
-        <button [disabled]="selectedDates?.length < 1 || !allowed" mat-flat-button color="primary"
+        <button [disabled]="selectedDates?.length < 1 || !allowed" matButton="filled" color="primary"
           (click)="addDate(floor.FloorId)">
           Add
         </button>
@@ -187,15 +187,15 @@
 </mat-dialog-content>
 
 <mat-dialog-actions align="end" *ngIf="!isLoading">
-  <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+  <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
     (click)="rebatteryFloor(floor.FloorId, floor.BuildingId)">
     Rebattery Floor
   </button>
-  <button [disabled]="isLoading || !allowed" mat-flat-button color="primary" cdkFocusInitial
+  <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
     (click)="resetSensorStatusCount(floor.FloorId)">
     Reset Sensor Status Counts
   </button>
-  <button [disabled]="isLoading" mat-stroked-button color="basic" mat-dialog-close>
+  <button [disabled]="isLoading" matButton="outlined" color="basic" mat-dialog-close>
     Cancel
   </button>
 </mat-dialog-actions>
