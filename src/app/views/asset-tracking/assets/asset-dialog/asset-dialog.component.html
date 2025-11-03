@@ -9,7 +9,7 @@
       <p class="text-gray-800 font-medium text-sm py-1">Asset ID</p>
       <div class="relative rounded-md shadow-sm">
         <input id="focusField" [disabled]="isViewOnly || isEditFlow" type="number" [(ngModel)]="id"
-          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 focus:border-primary focus:ring-primary sm:text-sm">
       </div>
       <mat-hint class="py-1" [class.invisible]="id">
         <span class="field-hint">* Required</span>
@@ -19,7 +19,7 @@
       <p class="text-gray-800 font-medium text-sm py-1">Asset Name</p>
       <div class="relative rounded-md shadow-sm">
         <input id="focusField" [disabled]="isViewOnly" type="text" [(ngModel)]="name"
-          class="block w-full h-8 rounded-md border-gray-300 pl-3 pr-12 focus:border-primary focus:ring-primary sm:text-sm">
+          class="block w-full h-8 rounded-md border-gray-300 pl-3 focus:border-primary focus:ring-primary sm:text-sm">
       </div>
       <mat-hint class="py-1" [class.invisible]="name">
         <span class="field-hint">* Required</span>
