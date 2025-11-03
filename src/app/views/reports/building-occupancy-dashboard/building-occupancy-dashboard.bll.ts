@@ -18,7 +18,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
 
   buildingData: any;
 
-  lastUpdateTime: string = this.moment().format('MM/DD/YY @ hh:mmA');
+  // lastUpdateTime: string = this.moment().format('MM/DD/YY @ hh:mmA');
 
   private allBuildings: any[];
 
@@ -240,7 +240,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
           this.utilizationGaugeData.data = [{ value: this.buildingData.buildingUtilization || 0, name: 'Utilization for day' }];
           this.bookingGaugeData.data = [{ value: this.buildingData.booked / this.buildingData.bookable * 100 || 0, name: 'Total Bookable Wkstn:  ' + this.buildingData.bookable }];
 
-          this.lastUpdateTime = this.moment().format('MM/DD/YY @ hh:mmA');
+          // this.lastUpdateTime = this.moment().format('MM/DD/YY @ hh:mmA');
         })
         //Building loop end
         this.setStackedBarOption();
