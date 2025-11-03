@@ -4,7 +4,7 @@
       class="h-4 w-4 p-2 border-gray-200 rounded-full border-2 text-primary " (click)="backToLogin()"></ion-icon>
   </div>
   <div class="flex flex-col gap-2 -translate-y-3">
-    <div class="flex flex-col ">
+    <div class="flex flex-col">
       <form [formGroup]="form" (submit)="onRegister()">
         <div class="flex flex-row gap-x-4">
           <div class="flex flex-col">
@@ -108,7 +108,7 @@
     </div>
     <div class="flex flex-col gap-y-4">
       <div class="flex flex-row items-center justify-center gap-1">
-        <label class="text-gray-800 text-base font-semibold ">{{'Auth.buttons.have-account'|translate}}</label>
+        <label class="text-gray-800 text-base font-semibold">{{'Auth.buttons.have-account'|translate}}</label>
         <a class="font-semibold text-primary" (click)=" backToLogin()">{{'Auth.buttons.sign-in'|translate}}</a>
       </div>
     </div>
@@ -116,7 +116,7 @@
   </div>
 </div>
 <div class="flex bg-white h-screen w-screen" *ngIf="!isMobileDevice">
-  <div class="flex-1 flex flex-row py-4 sm:px-6 ">
+  <div class="flex-1 flex flex-row py-4 sm:px-6">
     <div class="mx-auto w-5/6 h-fit">
       <h2 class="text-3xl font-bold text-black translate-y-4">
         Register Now
@@ -228,7 +228,7 @@
           </form>
         </div>
         <div class="flex flex-row items-center justify-center gap-x-1">
-          <label class="text-gray-800 text-sm font-semibold ">Already have an account?</label>
+          <label class="text-gray-800 text-sm font-semibold">Already have an account?</label>
           <label class="font-semibold text-primary" (click)=" backToLogin()">Sign In</label>
         </div>
         <div class="flex items-center justify-center gap-x-2">

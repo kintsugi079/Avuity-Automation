@@ -6,7 +6,7 @@
   <div *ngIf="!isLoading && neighborhood" class="flex flex-col w-full space-y-2">
     <section>
       <table class="w-full text-sm text-left rtl:text-right text-gray-500">
-        <tr class="odd:bg-white even:bg-gray-50 ">
+        <tr class="odd:bg-white even:bg-gray-50">
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             ID
           </th>
@@ -14,7 +14,7 @@
             {{neighborhood.id}}
           </td>
         </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
+        <tr class="odd:bg-white even:bg-gray-50">
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             Building
           </th>
@@ -22,7 +22,7 @@
             {{neighborhood?.buildingName}}
           </td>
         </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
+        <tr class="odd:bg-white even:bg-gray-50">
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             Neighborhood Name
           </th>
@@ -30,7 +30,7 @@
             {{neighborhood?.neighborhoodName}}
           </td>
         </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
+        <tr class="odd:bg-white even:bg-gray-50">
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             Directory Listing
           </th>
@@ -38,7 +38,7 @@
             {{neighborhood.directoryListing ? neighborhood.directoryListing : '(not set)'}}
           </td>
         </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
+        <tr class="odd:bg-white even:bg-gray-50">
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             Max Occupancy
           </th>
@@ -46,7 +46,7 @@
             {{neighborhood?.maxAllowableOccupancy}}
           </td>
         </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
+        <tr class="odd:bg-white even:bg-gray-50">
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             Headcount
           </th>
@@ -54,7 +54,7 @@
             {{neighborhood?.headcount || '(not set)'}}
           </td>
         </tr>
-        <tr class="odd:bg-white even:bg-gray-50 ">
+        <tr class="odd:bg-white even:bg-gray-50">
           <th scope="row" class="px-6 py-4 whitespace-nowrap border">
             Areas
           </th>

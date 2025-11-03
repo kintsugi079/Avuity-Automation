@@ -75,7 +75,7 @@
         </div>
 
         <div class="flex w-full col-span-1" *ngIf="bll.showLocationInfo && bll.locationDetail && bll.mapLocation">
-          <div class="bg-white shadow w-full border border-gray-200 ">
+          <div class="bg-white shadow w-full border border-gray-200">
             <div class="px-4 flex items-center justify-between">
               <h3 class="text-base font-medium leading-6 text-gray-900">{{bll.mapLocation?.locationName}}</h3>
               <button (click)="onLocationClose()" aria-label="close">
@@ -85,7 +85,7 @@
                 </svg>
               </button>
             </div>
-            <div class="border-t border-gray-200 p-4 ">
+            <div class="border-t border-gray-200 p-4">
               <div class="space-y-1 flex flex-col h-96 overflow-y-scroll">
                 <div
                   class="w-full rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">

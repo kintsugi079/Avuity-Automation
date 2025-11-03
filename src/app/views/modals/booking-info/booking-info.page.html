@@ -234,20 +234,20 @@
   <div class="flex items-center float-right gap-3 m-3 pb-2 mr-5">
     <div class="flex gap-x-2" *ngIf="!isCalendar || (isCalendar && myBooking?.myBooking)">
       <button *ngIf="!isScanSpace && !isBeforeCurrentDate" (click)="cancelBooking()" type="button"
-        class="inline-flex items-center px-6 py-2 border border-red-500 shadow-sm text-sm font-medium rounded-md text-red-500 bg-white hover:bg-gray-100 ">
+        class="inline-flex items-center px-6 py-2 border border-red-500 shadow-sm text-sm font-medium rounded-md text-red-500 bg-white hover:bg-gray-100">
         {{ 'Booking-info-popup.button.cancel-booking' | translate }}
       </button>
       <button *ngIf="checkIn && !isBeforeCurrentDate && allowedBooking" (click)="doCheckIn()" type="button"
-        class="inline-flex items-center px-6 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary ">
+        class="inline-flex items-center px-6 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary">
         {{ 'General.check-in' | translate }}
       </button>
     </div>
     <button *ngIf="isCalendar && !myBooking?.myBooking" (click)="navigateToMap(myBooking)" type="button"
-      class="inline-flex items-center px-6 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary ">
+      class="inline-flex items-center px-6 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary">
       {{ 'General.reserve-slot' | translate }}
     </button>
     <button *ngIf="isScanSpace" (click)="openReserveAreaModal()" type="button"
-      class="inline-flex items-center px-6 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary ">
+      class="inline-flex items-center px-6 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary">
       {{ 'Booking-info-popup.button.new-booking' | translate }}
     </button>
   </div>

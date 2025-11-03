@@ -68,7 +68,7 @@
     <ion-label class="text-black text-xs">{{areaDetails.areaTypeName}}</ion-label>
     <ion-label class="text-black text-xs">{{areaDetails.capacity}}</ion-label>
     <ng-container *ngIf="areaDetails.amenities?.length > 0">
-      <ion-label class="{{isMobileDevice ? 'w-48' : 'w-64'}} text-black text-xs ">
+      <ion-label class="{{isMobileDevice ? 'w-48' : 'w-64'}} text-black text-xs">
         <span *ngFor="let amenity of areaDetails.amenities; let i = index">
           {{amenity.Name}}<span *ngIf="i !== areaDetails.amenities?.length-1">, </span>
         </span>

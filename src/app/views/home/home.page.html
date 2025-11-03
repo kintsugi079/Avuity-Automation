@@ -181,10 +181,10 @@
   </ion-header>
 
   <!-- CONTENT -->
-  <ion-content class="-translate-y-20 ">
+  <ion-content class="-translate-y-20">
     <div *ngIf="!(isLoading$ | async)">
       <div class="bg-primary-background pb-80">
-        <div class="p-4 ">
+        <div class="p-4">
           <div class="mt-2" *ngFor="let date of (datesList$ | async)">
             <!--date-->
             <span class="text-sm text-gray-700 font-semibold">
@@ -640,7 +640,7 @@
                     </ion-chip>
                   </div>
                   <!-- <div class="mt-2 cursor-pointer " (click)="bookingInfo(g)">
-                  <span class="text-gray-600 font-normal text-sm ">
+                  <span class="text-gray-600 font-normal text-sm">
                     {{g.buildingName}}, {{g.floorName}}
                   </span>
                 </div> -->

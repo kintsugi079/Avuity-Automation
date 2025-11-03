@@ -146,9 +146,9 @@
                   </ion-button>
                   <ion-button style="--background-hover: transparent; --background-hover-opacity: 0;"
                     class="w-32 h-7 flex justify-center items-center m-2" (click)="followRequest('send', person.UserId)"
-                    *ngIf="dbll.peopleDetail?.followStatus === null || dbll.peopleDetail?.followStatus?.length === 0"
+                    *ngIf="dbll.peopleDetail?.followStatus == null || dbll.peopleDetail?.followStatus?.length === 0"
                     size="small" color="primary"><span
-                      class="text-white font-medium ">{{'Community.people.buttons.follow'|translate}}</span>
+                      class="text-white font-medium">{{'Community.people.buttons.follow'|translate}}</span>
                   </ion-button>
                 </diV>
               </div>
@@ -276,7 +276,7 @@
                         <div></div>
                       </div>
                       <div class="flex justify-between place-items-end">
-                        <div class="mt-2 gap-x-2 flex ">
+                        <div class="mt-2 gap-x-2 flex">
                           <ion-chip *ngIf="cb.AreaId !== null"
                             class="bg-primary-background-light rounded-md space-x-2 flex items-center">
                             <div class="primary-svg">

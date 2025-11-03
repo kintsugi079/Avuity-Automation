@@ -349,7 +349,7 @@
     <!-- Region: with booking (requires sensors) tables -->
     <div class="rounded-md bg-white shadow-xl m-4"
       [hidden]="!withBookingByFloorDataSource || !withBookingByAreaDataSource">
-      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-[0px] pl-[0px] ">
+      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
         <span class="m-2 pl-[18px]"> With Booking (*Requires Sensors) </span>
       </div>
       <div>
@@ -506,7 +506,7 @@
         <!--EndRegion: with booking - by floors tbl  -->
 
         <!--Region: with booking - by area tbl  -->
-        <div class="mx-4 ">
+        <div class="mx-4">
           <div class="flex px-2 py-3 cursor-pointer" (click)="displyBkngAreaTbl = !displyBkngAreaTbl">
             <div class="flex flex-row items-center w-full space-x-1">
               <!-- <div class="flex items-center"> -->
@@ -644,11 +644,10 @@
     <!-- Region: without booking (requires sensors) tables -->
     <div class="rounded-md bg-white shadow-xl m-4"
       [hidden]="!withoutBookingByFloorDataSource || !withoutBookingByAreaDataSource">
-      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-[0px] pl-[0px] ">
+      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
         <span class="m-2 pl-[18px]"> Without Booking (*Requires Sensors) </span>
       </div>
       <div>
-
 
         <!--Region: without booking - by floors tbl -->
         <div class="mx-4 border-b-2 border-[#EDEDED]">

@@ -14,8 +14,8 @@
 type="indeterminate"></ion-progress-bar>
 <ion-content>
     <div class="flex flex-col h-full w-full" *ngIf="!(isLoading$ | async)"> 
-        <div class="w-full ">
-            <div class="h-auto m-3 pb-2 border-2 border-gray-100 rounded-lg flex flex-col ">
+        <div class="w-full">
+            <div class="h-auto m-3 pb-2 border-2 border-gray-100 rounded-lg flex flex-col">
                 <form [formGroup]="groupForm" (submit)="onCreateGroupClicked()">
                     <div class="flex flex-col p-8">
                         <label class="text-sm text-gray-700 font-bold p-1">{{'Community.groups.group-name'|translate}}</label>
@@ -44,12 +44,12 @@ type="indeterminate"></ion-progress-bar>
                     </div>
                 </div>
                 <div class="p-1">
-                    <div class="mt-1 flow-root ">
+                    <div class="mt-1 flow-root">
                         <ion-progress-bar *ngIf="((isSearching$ | async))" type="indeterminate"></ion-progress-bar>
                         <ul *ngIf="!(isSearching$ | async)" role="list" class="-my-5 divide-y divide-gray-200 p-2 overflow-auto">
                             <li class="py-2" *ngFor="let person of (peopleList$|async)|keyvalue">
-                                <div class="flex items-center pl-2 space-x-4 ">
-                                    <ion-avatar *ngIf="person.value['picture']===null" 
+                                <div class="flex items-center pl-2 space-x-4">
+                                    <ion-avatar *ngIf="person.value['picture'] == null" 
                                         class="initials-avatar" slot="start">
                                         {{ person.value['firstName'][0] +person.value['lastName'][0] | uppercase }}
                                     </ion-avatar>
