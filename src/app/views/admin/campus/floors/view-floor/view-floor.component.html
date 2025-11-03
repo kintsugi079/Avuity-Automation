@@ -165,7 +165,7 @@
         <ng-container matColumnDef="star" stickyEnd>
           <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
           <td class="items-center justify-center" mat-cell *matCellDef="let row;">
-            <button [disabled]="!allowed" id="delete-{{row.FloorId}}" mat-icon-button color="warn"
+            <button [disabled]="!allowed" id="delete-{{row.FloorId}}" matIconButton color="warn"
               class="small-icon-button" (click)="deleteDate(row)">
               <mat-icon>delete</mat-icon>
             </button>

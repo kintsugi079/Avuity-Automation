@@ -11,9 +11,8 @@
 
   <!-- <div class="w-full h-full flex flex-col bg-[#ECECFB] p-4 pb-0"> -->
 
-  <div class="flex w-full sm:rounded-lg m-4 p-4 bg-white">
-
-    <div class="mat-selects w-full flex flex-wrap items-center justify-start gap-x-2">
+  <div class="flex sm:rounded-lg m-4 p-4 pb-8 bg-white">
+    <div class="w-full flex flex-wrap items-center justify-start gap-x-2">
 
       <div class="w-[18rem]">
         <single-select [(model)]="bll.building" [options]="bll.assets?.buildings"
@@ -22,27 +21,24 @@
         </single-select>
       </div>
 
-      <div class="w-[15rem]">
+      <div class="w-[16.5rem]">
         <p class="text-gray-800 font-medium text-sm py-1">Date</p>
         <div
           class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-
           <div class="flex flex-row h-5">
             <input readonly class="date-input" [matDatepicker]="startPicker" required [(ngModel)]="bll.startDate"
               [max]="bll.maxDate" (click)="startPicker.open()">
             <mat-datepicker-toggle class="flex items-center" matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
             <mat-datepicker [startAt]="bll.startDate" #startPicker></mat-datepicker>
           </div>
-
         </div>
       </div>
 
-      <div class="w-[12rem]">
+      <div>
         <p class="text-gray-800 font-medium text-sm py-1">Time</p>
-        <div class="custom-form-field flex items-center rounded-md  h-8 shadow-sm border-gray-300 bg-white">
-          <div class="custom-infix-form-field flex  rounded-md items-center h-8 border-2 border-gray-300">
-            <mat-select class="custom-mat-select" disableOptionCentering [(ngModel)]="bll.startTime"
-              (selectionChange)="changeTimeValues()">
+        <div class="custom-form-field flex items-center rounded-md h-8 shadow-sm border-gray-300 bg-white">
+          <div class="custom-infix-form-field flex rounded-md items-center h-8 border-2 border-gray-300">
+            <mat-select class="!w-40" [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
               <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
                 {{time.timeValue}}
               </mat-option>
@@ -51,8 +47,8 @@
         </div>
       </div>
 
-      <div>
-        <button size="large" (click)="onSearch()" style="margin-top: 25px;" [disabled]="!bll.building"
+      <div class="mt-6">
+        <button matRipple size="large" (click)="onSearch()" [disabled]="!bll.building"
           class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
           <span class="text-white text-xl font-medium">Search</span>
           <ion-spinner *ngIf="isLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
@@ -65,10 +61,9 @@
       </div>
 
     </div>
-
   </div>
 
-  <!-- <div class="text-sm self-end w-[15rem] mx-4">
+  <!-- <div *ngIf="false" class="text-sm self-end w-[15rem] mx-4">
     Last updated : {{bll.lastUpdateTime}}
   </div> -->
 
@@ -139,7 +134,7 @@
                   <div *ngIf="bll.buildingData"
                     class="border-2 border-solid border-[#909399bd] p-0 h-auto inline-block mb-0 w-full">
                     <div class="bg-[#CCC] p-2"></div>
-                    <div *ngFor="let floor of bll.floors" class="{{floor.occupancy<26? 'bg-[#0067A5]':(floor.occupancy>25 && floor.occupancy<51)? 'bg-[#13CE66]':(floor.occupancy>50 && floor.occupancy<76)? 'bg-[#FFD75D]':floor.occupancy>75? 'bg-[#FF4949]':'bg-[#1890FF]'}}
+                    <div *ngFor="let floor of bll.floors" class="{{floor.occupancy < 26? 'bg-[#0067A5]':(floor.occupancy>25 && floor.occupancy<51)? 'bg-[#13CE66]':(floor.occupancy>50 && floor.occupancy<76)? 'bg-[#FFD75D]':floor.occupancy>75? 'bg-[#FF4949]':'bg-[#1890FF]'}}
                       flex justify-between h-16 border-b-2 border-[#1b5586] hover:border-2 hover:border-green-300">
                       <div *ngFor="let i of [0,1,2,3,4]" class="flex self-center bg-white w-10 h-10 m-2">
                       </div>

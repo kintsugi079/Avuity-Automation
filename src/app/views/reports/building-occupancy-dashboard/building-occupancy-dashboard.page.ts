@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatNativeDateModule } from '@angular/material/core';
+import { MatNativeDateModule, MatRippleModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -25,6 +25,7 @@ import { BuildingOccupancyDashboardBll } from './building-occupancy-dashboard.bl
     MatDatepickerModule,
     MatNativeDateModule,
     MatInputModule,
+    MatRippleModule,
     MatSelectModule,
     // Material
     SingleSelectComponent
