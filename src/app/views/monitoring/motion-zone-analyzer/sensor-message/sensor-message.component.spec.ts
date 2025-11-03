@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { SensorMessageComponent } from './sensor-message.component';
 
 describe('SensorMessageComponent', () => {
@@ -9,7 +8,7 @@ describe('SensorMessageComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SensorMessageComponent ],
+      declarations: [SensorMessageComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 
