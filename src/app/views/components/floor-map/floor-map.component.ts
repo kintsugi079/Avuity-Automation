@@ -1,4 +1,6 @@
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
 import { getCenter } from 'ol/extent';
 import { defaults, DragRotateAndZoom as RotateAndZoom } from 'ol/interaction';
 import ImageLayer from 'ol/layer/Image';
@@ -9,8 +11,6 @@ import Static from 'ol/source/ImageStatic';
 import View from 'ol/View';
 import { ApiService } from '../../../services/api/api.service';
 import { addSensorMarkers, createFeatureLabelStyle, DEFAULT_COLOR_FEATURE, drawArea, LABEL_OVERLAY, makeVectorLayerSource, OVERLAY } from '../../../utils/map';
-import { CommonModule } from '@angular/common';
-import { IonicModule } from '@ionic/angular';
 
 @Component({
   standalone: true,

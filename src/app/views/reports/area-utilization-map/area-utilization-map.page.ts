@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import Vector from 'ol/layer/Vector';
-import { ToastService } from '../../../services/toast/toast.service';
 import { GREEN_COLOR_FEATURE, RED_COLOR_FEATURE } from '../../../utils/map';
 import { BaseReport } from '../base.report';
 import { AreaUtilizationMapBll } from './area-utilization-map.bll';
@@ -25,16 +24,12 @@ export class AreaUtilizationMapPage extends BaseReport implements OnInit {
 
   mapData: any;
 
-  constructor(
-    public bll: AreaUtilizationMapBll,
-    private toast: ToastService
-  ) {
+  constructor(public bll: AreaUtilizationMapBll) {
     super();
-
   }
 
   async ngOnInit(): Promise<void> {
-    this.addSubscription(this.bll.route.queryParams.subscribe(async (params) => {
+    this.addSubscription(this.bll.route.queryParams.subscribe((params) => {
       this.selectedFloor = params.floorId;
       this.areas = params.areas ? params.areas.split(',') : [];
       this.bll.getAllMapData(this.selectedFloor).then((mapData) => {
@@ -43,7 +38,7 @@ export class AreaUtilizationMapPage extends BaseReport implements OnInit {
       }).catch(error => {
         console.error('Error fetching map data:', error);
         this.isLoading = false;
-        this.toast.presentToast(error);
+        this.bll.toast.presentToast(error);
       });
 
     }));
