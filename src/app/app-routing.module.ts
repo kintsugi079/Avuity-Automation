@@ -97,12 +97,12 @@ const routes: Routes = [
   },
   {
     path: 'sensor-dashboard',
-    loadChildren: () => import('./views/reports/sensor-dashboard/sensor-dashboard.module').then(m => m.SensorDashboardPageModule),
+    loadComponent: () => import('./views/reports/sensor-dashboard/sensor-dashboard.page').then(m => m.SensorDashboardPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'area-details',
-    loadChildren: () => import('./views/reports/sensor-dashboard/area-details/area-details.module').then(m => m.AreaDetailsPageModule),
+    loadComponent: () => import('./views/reports/sensor-dashboard/area-details/area-details.page').then(m => m.AreaDetailsPage),
     canActivate: [AuthGuard]
   },
   {

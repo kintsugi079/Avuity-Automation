@@ -1,18 +1,28 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { environment } from '../../../../environments/environment';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { GoogleMapsModule } from '@angular/google-maps';
+import { IonicModule } from '@ionic/angular';
 import { Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { BaseReport } from '../base.report';
 import { SensorDashboardBll } from './sensor-dashboard.bll';
 
 @Component({
+  standalone: true,
   selector: 'app-sensor-dashboard',
   templateUrl: './sensor-dashboard.page.html',
   styleUrls: ['./sensor-dashboard.page.scss'],
-  providers: [ChartService, SensorDashboardBll],
-  standalone: false,
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    GoogleMapsModule
+  ],
+  providers: [ChartService, SensorDashboardBll]
 })
 export class SensorDashboardPage extends BaseReport implements OnInit {
 
