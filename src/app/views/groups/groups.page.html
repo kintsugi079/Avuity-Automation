@@ -37,7 +37,7 @@
                         {{ m.firstName[0] + m.lastName[0] | uppercase }}
                       </ion-avatar>
                       <ion-avatar *ngIf="m.picture!=null" slot="start">
-                        <img class=" h-10 w-10 self-center" [src]="baseUrl + m.picture" />
+                        <img class="h-10 w-10 self-center" [src]="baseUrl + m.picture" />
                       </ion-avatar>
                       <p class="ml-4 text-sm font-medium text-gray-900">{{m.firstName}}</p>
                     </div>

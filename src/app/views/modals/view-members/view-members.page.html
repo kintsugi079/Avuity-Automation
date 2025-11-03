@@ -13,7 +13,7 @@
 <ion-content>
     <div class="h-full overflow-y-scroll">
         <div *ngFor="let m of feedGroupMembers | keyvalue">
-            <div class=" px-4 py-3">
+            <div class="px-4 py-3">
                 <div class="bg-white shadow-md rounded-xl p-4  flex flex-row">
                     <div class="flex mt-2">
                         <ion-avatar class="flex justify-center items-center bg-gray-300 h-10 w-10 text-white pt-0.5"
@@ -31,7 +31,7 @@
                                 <strong>{{m.value['firstName']}} {{m.value['lastName']}}</strong>
                             </span>
                         </div>
-                        <div *ngIf="!m.value['AreaId']" class=" ml-2 text-gray-400 text-sm">
+                        <div *ngIf="!m.value['AreaId']" class="ml-2 text-gray-400 text-sm">
                             {{'General.general-admission' | translate}}
                         </div>
 
@@ -52,7 +52,7 @@
                                 <ion-icon class="text-primary" src="./../../../../assets/icon/svg/layers-outline.svg"
                                     size="small">
                                 </ion-icon>
-                                <label class=" text-primary text-xs">{{m.value['floorName']}}</label>
+                                <label class="text-primary text-xs">{{m.value['floorName']}}</label>
                             </ion-chip>
                             <ion-chip *ngIf="!m.value['AreaId']" class="bg-primary-background-light rounded-md">
                                 <ion-icon class="text-primary" src="./../../../../assets/icon/svg/business-outline.svg"

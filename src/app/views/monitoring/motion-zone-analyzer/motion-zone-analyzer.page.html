@@ -71,7 +71,7 @@
             <div style="width: 19rem;">
               <p class="text-gray-800 font-medium text-sm py-1">&nbsp;</p>
               <button (click)="onSearch()"
-                class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+                class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
                 size="large"
                 [disabled]="(isResponseLoading$|async) || !bll.location || !bll.selectedFloor || !bll.selectedBuilding">
                 <span class="text-white text-xl font-medium">Search</span>

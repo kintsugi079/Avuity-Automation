@@ -126,7 +126,7 @@
       <!-- FAVORITES -->
       <div class="pb-4" *ngIf="!(isLoading$ | async) && selectedSegment === 'favorites'">
         <div class="overflow-x-auto flex gap-x-2 p-4" *ngIf="(home$ | async).favorites.length > 0">
-          <div *ngFor="let f of favorites" class=" min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
+          <div *ngFor="let f of favorites" class="min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
 
             <div class="mt-2 grid">
               <div class="flex justify-between">
@@ -388,7 +388,7 @@
                           <div class="mt-2 gap-x-2"
                             *ngFor="let location of (groupId.value|keyvalue) | slice:0:1; let i=index">
                             <div class="flex flex-row justify-between">
-                              <div class=" w-3/5">
+                              <div class="w-3/5">
                                 <ion-chip class="bg-primary-background-light rounded-md">
                                   <ion-icon class="text-primary"
                                     src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>

@@ -1065,6 +1065,10 @@ ion-select::part(placeholder) {
   opacity: 0.35;
 }
 
+ion-select.bg-primary::part(icon) {
+  color: #fff;
+}
+
 :host(.select-label-placement-stacked) .native-wrapper,
 :host(.select-label-placement-floating) .native-wrapper {
   margin: -5px 0px 0px;

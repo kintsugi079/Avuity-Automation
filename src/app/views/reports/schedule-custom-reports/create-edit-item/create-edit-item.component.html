@@ -23,7 +23,7 @@
             <tr>
               <td colspan="4">
                 <div>
-                  <p class="text-gray-800 font-medium text-sm py-1">Report Name<ion-text color="danger">*</ion-text></p>
+                  <p class="text-gray-800 font-medium text-sm py-1">Report Name<ion-text color="danger"> *</ion-text></p>
                   <input formControlName="reportName" type="text" maxlength="45"
                     class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
                   <ion-text color="danger" *ngIf="basicForm.controls.reportName.invalid  &&
@@ -110,7 +110,7 @@
               <td colspan="2">
                 <div>
                   <p class="text-gray-800 font-medium text-sm py-1">Email report to (comma separated list)<ion-text
-                      color="danger">*</ion-text></p>
+                      color="danger"> *</ion-text></p>
                   <input formControlName="emails" type="text"
                     class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
                   <ion-text color="danger" *ngIf="basicForm.controls.reportName.invalid  &&
@@ -155,7 +155,7 @@
             <tr>
               <td colspan="2">
                 <div class="w-full">
-                  <ion-label class="text-sm text-black">Location<ion-text color="danger">*</ion-text></ion-label>
+                  <ion-label class="text-sm text-black">Location<ion-text color="danger"> *</ion-text></ion-label>
                   <mat-select formControlName="location" (selectionChange)="changeLocaiton()" disableRipple
                     placeholder="Select Location"
                     class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-sm">

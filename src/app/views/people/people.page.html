@@ -114,7 +114,7 @@
               </div>
 
               <div class="flex flex-row justify-between">
-                <div class=" ml-[10px] w-64 px-2 py-4">
+                <div class="ml-[10px] w-64 px-2 py-4">
                   <label class="text-gray-700 font-medium text-base">{{dbll.peopleDetail?.firstName}}
                     {{dbll.peopleDetail?.lastName}}
                   </label>
@@ -160,13 +160,13 @@
                   {{dbll.peopleDetail?.firstName}} {{'Home.notifications.messages.follow-request'|translate}}
                 </ion-label>
                 <div class="px-4 space-x-2">
-                  <button class="bg-primary text-white px-2 py-1 rounded-md "
+                  <button class="bg-primary text-white px-2 py-1 rounded-md"
                     (click)="bll.followRequest('accept', person.UserId)">
                     <span>
                       {{'Community.people.detail-popup.buttons.accept'|translate}}
                     </span>
                   </button>
-                  <button class="bg-[#f4f5f8] px-2 py-1 rounded-md "
+                  <button class="bg-[#f4f5f8] px-2 py-1 rounded-md"
                     (click)="bll.followRequest('reject', person.UserId)">
                     <span>
                       {{'Community.people.detail-popup.buttons.reject'|translate}}
@@ -174,7 +174,7 @@
                   </button>
                 </div>
               </div>
-              <ion-segment class="custom-segment w-fit my-2 " [(ngModel)]="selectedVal"
+              <ion-segment class="custom-segment w-fit my-2" [(ngModel)]="selectedVal"
                 (ionChange)="segmentChanged ($event)">
                 <ion-segment-button *ngIf="dbll.peopleDetail?.followStatus?.includes('following') else showLabel"
                   value="profile">
@@ -451,7 +451,7 @@
       </div>
       <div class="w-full" *ngIf="((bll.peopleListUpdated.length < 1) && !isLoading)">
         <!-- no data found container -->
-        <div class=" flex flex-row text-gray-400 h-80 w-full items-center justify-center">
+        <div class="flex flex-row text-gray-400 h-80 w-full items-center justify-center">
           <ion-icon class="text-gray-400 text-4xl"
             src="./../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
           <div>
