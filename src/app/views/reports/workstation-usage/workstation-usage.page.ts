@@ -11,12 +11,52 @@ import { download, ExportColumn } from '../../../utils/export';
 import { baseUrl } from '../../../utils/utils';
 import { BaseReport } from '../base.report';
 import { WorkstationUsageBll } from './workstation-usage.bll';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatRippleModule } from '@angular/material/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTableModule } from '@angular/material/table';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
+import { DirectivesModule } from '../../../directives/directives.module';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MatDateRangeModule } from '../../../views/shared/fields/material/date-range/date-range.module';
+import { MatMixMultiSelectComponent } from '../../../views/shared/fields/material/mix-multi-select/mix-multi-select.component';
+import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
+import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-workstation-usage',
   templateUrl: './workstation-usage.page.html',
   styleUrls: ['./workstation-usage.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatMenuModule,
+    MatRippleModule,
+    MatTableModule,
+    MatTabsModule,
+    MatTooltipModule,
+    MatDateRangeModule,
+    SingleSelectComponent,
+    MultiSelectComponent,
+    WeekdaysComponent,
+    MatSingleSelectComponent,
+    MatMixMultiSelectComponent,
+    NoDataFoundComponent,
+    DirectivesModule
+  ],
   providers: [HeatMapService, WorkstationUsageBll]
 })
 export class WorkstationUsagePage extends BaseReport implements OnInit {

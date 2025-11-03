@@ -146,7 +146,7 @@ const routes: Routes = [
   },
   {
     path: 'workstation-usage',
-    loadChildren: () => import('./views/reports/workstation-usage/workstation-usage.module').then(m => m.WorkstationUsagePageModule),
+    loadComponent: () => import('./views/reports/workstation-usage/workstation-usage.page').then(m => m.WorkstationUsagePage),
     canActivate: [AuthGuard]
   },
   {
