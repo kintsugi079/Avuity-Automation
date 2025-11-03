@@ -449,7 +449,7 @@ const routes: Routes = [
   },
   {
     path: 'webhooks',
-    loadChildren: () => import('./views/admin/system/webhooks/webhooks.module').then(m => m.WebhooksModule),
+    loadComponent: () => import('./views/admin/system/webhooks/webhooks.page').then(m => m.WebhooksPage),
     canActivate: [AuthGuard]
   },
   {

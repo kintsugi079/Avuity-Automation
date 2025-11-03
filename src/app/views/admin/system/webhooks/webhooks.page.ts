@@ -1,24 +1,50 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
-import { Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { debounceTime, take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
+import { DirectivesModule } from '../../../../directives/directives.module';
+import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
 import { copy } from '../../../../utils/copy';
 import { isNullOrEmpty, isUndefined } from '../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { WebhookDialogComponent } from './webhook-dialog/webhook-dialog.component';
 import { WebhooksBll } from './webhooks.bll';
 import { FilterParams, ReportFrequency, WebhookType, WebhookVM } from './webhooks.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-webhooks',
   templateUrl: './webhooks.page.html',
   styleUrls: ['./webhooks.page.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    // Material
+    MatButtonModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    // Material
+    PagerComponent,
+    NoDataFoundComponent,
+    DomSanitizerPipeModule,
+    HighlightPipeModule,
+    DirectivesModule
+  ],
   providers: [WebhooksBll]
 })
 export class WebhooksPage extends BasePage implements OnInit {

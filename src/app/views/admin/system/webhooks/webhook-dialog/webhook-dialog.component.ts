@@ -1,12 +1,20 @@
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ResizeSensor } from 'css-element-queries';
 import { finalize, take } from 'rxjs';
 import { Base } from '../../../../../commons/base';
 import { Time, fullTimeValues } from '../../../../../commons/time-picker';
 import { ApiService } from '../../../../../services/api/api.service';
 import { focusElement } from '../../../../../utils/utils';
+import { MatMultiSelectComponent } from '../../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { MatSingleSelectComponent } from '../../../../../views/shared/fields/material/single-select/single-select.component';
 import { WebhooksBll } from '../webhooks.bll';
 import { ReportFrequency, WebhookType, WebhookVM } from '../webhooks.model';
 import { WebhookDetailBll } from './webhook-detail.bll';
@@ -19,10 +27,24 @@ interface DialogData {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-webhook-dialog',
   templateUrl: './webhook-dialog.component.html',
   styleUrls: ['./webhook-dialog.component.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    // Material
+    DragDropModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatProgressBarModule,
+    // Material
+    MatSingleSelectComponent,
+    MatMultiSelectComponent
+  ],
   providers: [WebhookDetailBll]
 })
 export class WebhookDialogComponent extends Base implements OnInit {
@@ -138,14 +160,14 @@ export class WebhookDialogComponent extends Base implements OnInit {
   }
 
   private createForm(): void {
-    const a = { ...this.config, groupBy: this.config.groupBy || 'AREA' };
+    const a = this.config;
     this.form = this.formBuilder.group({
       locationId: [a.locationId, Validators.required],
       buildingId: [a.buildingId, Validators.required],
       floors: [a.floors, Validators.required],
       endpoint: [a.endpoint, Validators.required],
       type: [a.type],
-      groupBy: [a.groupBy, Validators.required],
+      groupBy: [a.groupBy || 'AREA', Validators.required],
       reportTime: [a.reportTime],
       frequency: [a.frequency],
       dayOfWeek: [a.dayOfWeek]

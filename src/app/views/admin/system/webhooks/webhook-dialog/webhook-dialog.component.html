@@ -7,7 +7,7 @@
   {{title}}
 </h1>
 
-<ion-progress-bar [class.invisible]="!isOperationRunning" type="indeterminate"></ion-progress-bar>
+<mat-progress-bar [class.invisible]="!isOperationRunning" mode="indeterminate"></mat-progress-bar>
 
 <div id="content" class="content">
   <form [formGroup]="form">
@@ -55,8 +55,8 @@
 
     <div class="flex flex-row" [class.space-x-4]="!singleColumn" [class.column]="singleColumn" *ngIf="!historical">
       <div class="field" [class.field-full]="singleColumn">
-        <mat-single-select required [model]="getControl('groupBy')" [options]="bll.groups"
-          label="Group By" placeholder="Select Group By" valueKey="value" labelKey="label" optionLabel hideVoidOption>
+        <mat-single-select required [model]="getControl('groupBy')" [options]="bll.groups" label="Group By"
+          placeholder="Select Group By" valueKey="value" labelKey="label" optionLabel hideVoidOption>
         </mat-single-select>
       </div>
     </div>
