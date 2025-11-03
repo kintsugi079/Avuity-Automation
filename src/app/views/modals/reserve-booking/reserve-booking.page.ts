@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { provideNativeDateAdapter } from '@angular/material/core';
-import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSelectModule } from '@angular/material/select';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
@@ -12,6 +12,8 @@ import { Organizer } from '../../../commons/organizer';
 import { AlertService } from '../../../services/alerts/alerts.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { ReserveBookingBll } from './reserve-booking.bll';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
+import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapter';
 
 interface Times {
   timeValue: string;
@@ -33,7 +35,9 @@ interface Times {
     TranslateModule
   ],
   providers: [
-    provideNativeDateAdapter(),
+    { provide: DateAdapter, useClass: LocalizedDateAdapter },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
+    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl },
     ReserveBookingBll
   ]
 })

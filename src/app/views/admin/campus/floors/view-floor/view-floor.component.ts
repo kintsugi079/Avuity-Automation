@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MatCalendar, MatCalendarCellClassFunction } from '@angular/material/datepicker';
+import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerIntl } from '@angular/material/datepicker';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { NavController } from '@ionic/angular';
@@ -8,6 +8,9 @@ import { BasePage } from '../../../../../commons/base.page';
 import { DeleteConfirmationComponent } from '../../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { Floor } from '../../model';
 import { ViewFloorBll } from './view-floor.bll';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapter';
 
 interface DialogData {
   floor: Floor;
@@ -18,7 +21,11 @@ interface DialogData {
   selector: 'app-view-floor',
   templateUrl: './view-floor.component.html',
   styleUrls: ['./view-floor.component.scss'],
-  providers: [ViewFloorBll]
+  providers: [
+    { provide: DateAdapter, useClass: LocalizedDateAdapter},
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
+    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl },
+    ViewFloorBll]
 })
 export class ViewFloorComponent extends BasePage implements OnInit {
 
