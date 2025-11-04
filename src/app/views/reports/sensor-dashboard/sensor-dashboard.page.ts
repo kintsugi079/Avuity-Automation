@@ -33,12 +33,12 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
   isUtilLoading$: Observable<boolean>;
   tempInF: boolean = true;
 
-  isLoadingutilizationChart: boolean = true;
-  isLoadingoccupancyTimeChart: boolean = true;
-  isLoadingaverageOccupancyChart: boolean = true;
-  isLoadingtemperatureChart: boolean = true;
-  isLoadingsoundChart: boolean = true;
-  isLoadingavgUtilizationChart: boolean = true;
+  isLoadingUtilizationChart: boolean = true;
+  isLoadingOccupancyTimeChart: boolean = true;
+  isLoadingAverageOccupancyChart: boolean = true;
+  isLoadingTemperatureChart: boolean = true;
+  isLoadingSoundChart: boolean = true;
+  isLoadingAvgUtilizationChart: boolean = true;
 
   tooltip_Building = 0;
   tooltip_Utilization = 0;
@@ -136,68 +136,68 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
   }
 
   private createUtilizationChart(): void {
-    this.isLoadingutilizationChart = true;
+    this.isLoadingUtilizationChart = true;
     this.addSubscription(this.bll.utilization$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('UtilizationChart', res);
-      this.isLoadingutilizationChart = false;
+      this.isLoadingUtilizationChart = false;
     }));
   }
 
   private createOccupancyTimeChart(): void {
-    this.isLoadingoccupancyTimeChart = true;
+    this.isLoadingOccupancyTimeChart = true;
     this.addSubscription(this.bll.occupancyTime$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('OccupancyTimeChart', res);
-      this.isLoadingoccupancyTimeChart = false;
+      this.isLoadingOccupancyTimeChart = false;
     }));
   }
 
   private createAverageOccupancyChart(): void {
-    this.isLoadingaverageOccupancyChart = true;
+    this.isLoadingAverageOccupancyChart = true;
     this.addSubscription(this.bll.avgOccupancy$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('AverageOccupancyChart', res);
-      this.isLoadingaverageOccupancyChart = false;
+      this.isLoadingAverageOccupancyChart = false;
     }));
   }
 
   private createTemperatureChart(): void {
-    this.isLoadingtemperatureChart = true;
+    this.isLoadingTemperatureChart = true;
     this.addSubscription(this.bll.temperature$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('TemperatureChart', res);
-      this.isLoadingtemperatureChart = false;
+      this.isLoadingTemperatureChart = false;
     }));
   }
 
   private createSoundChart(): void {
-    this.isLoadingsoundChart = true;
+    this.isLoadingSoundChart = true;
     this.addSubscription(this.bll.sound$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('SoundChart', res);
-      this.isLoadingsoundChart = false;
+      this.isLoadingSoundChart = false;
     }));
   }
 
   private createAvgUtilizationChart(): void {
-    this.isLoadingavgUtilizationChart = true;
+    this.isLoadingAvgUtilizationChart = true;
     this.addSubscription(this.bll.util$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('AvgUtilizationChart', res);
-      this.isLoadingavgUtilizationChart = false;
+      this.isLoadingAvgUtilizationChart = false;
     }));
   }
 
