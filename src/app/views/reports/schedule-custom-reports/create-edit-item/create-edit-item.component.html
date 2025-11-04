@@ -1,12 +1,14 @@
 <button matIconButton class="close-button" [mat-dialog-close]="true">
   <mat-icon class="close-icon">close</mat-icon>
 </button>
+
 <div class="w-full h-1 bg-white">
   <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </div>
-<h1 mat-dialog-title>{{data?.ReportId?'Update':'Create'}} Report</h1>
-<mat-dialog-content>
 
+<h1 mat-dialog-title>{{data?.ReportId?'Update':'Create'}} Report</h1>
+
+<mat-dialog-content>
 
   <mat-stepper #stepper [linear]="data?.ReportId?false:true" (selectionChange)="onStepChange($event)"
     style="width: 100%;height: 100%;">
@@ -55,12 +57,12 @@
                     <div
                       class="custom-infix-form-field flex w-full rounded-md items-center h-8 border-2 border-gray-300"
                       style="border-width: 1px;">
-                        <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                          formControlName="deliveryTime" (selectionChange)="changeTimeValues()">
-                          <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                            {{time.timeValue}}
-                          </mat-option>
-                        </mat-select>
+                      <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                        formControlName="deliveryTime" (selectionChange)="changeTimeValues()">
+                        <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                          {{time.timeValue}}
+                        </mat-option>
+                      </mat-select>
                     </div>
                   </div>
                   <ion-text color="danger" *ngIf="basicForm.controls.deliveryTime.invalid  &&
@@ -127,7 +129,7 @@
             </tr>
             <tr>
               <td colspan="4">
-                <div class="flex justify-end items-end h-full space-x-2">
+                <div class="flex justify-end items-end h-full space-x-2 mt-4">
                   <button matButton="outlined" color="basic" (click)="onCancel()">
                     Cancel
                   </button>
@@ -141,7 +143,6 @@
           </table>
         </form>
       </div>
-
 
     </mat-step>
 
@@ -285,7 +286,7 @@
             </tr>
             <tr>
               <td colspan="4">
-                <div class="flex justify-end items-end h-full space-x-2">
+                <div class="flex justify-end items-end h-full space-x-2 mt-4">
                   <button matButton="outlined" color="basic" matStepperPrevious>
                     Prev
                   </button>
@@ -299,10 +300,8 @@
           </table>
         </form>
 
-
       </div>
     </mat-step>
-
 
     <mat-step class="step-container items-center" color="primary">
       <ng-template matStepLabel>Fields Selection</ng-template>
@@ -343,7 +342,7 @@
           </tr>
           <tr>
             <td colspan="4">
-              <div class="flex justify-end items-end h-full space-x-2">
+              <div class="flex justify-end items-end h-full space-x-2 mt-4">
                 <button matButton="outlined" color="basic" matStepperPrevious>
                   Prev
                 </button>
@@ -399,7 +398,7 @@
 
           <tr>
             <td colspan="3">
-              <div class="flex justify-end items-end h-full space-x-2">
+              <div class="flex justify-end items-end h-full space-x-2 mt-4">
                 <button matButton="outlined" color="basic" matStepperPrevious>
                   Prev
                 </button>
@@ -451,9 +450,9 @@
                     <td><ion-label class="text-gray-600 text-md font-bold">Report Time: </ion-label>
                       {{basicForm.controls.deliveryTime.value}}</td>
                     <td><ion-label class="text-gray-600 text-md font-bold">Start Date: </ion-label>
-                      {{customReport.startDate | date:'MM-dd-YYYY'}}</td>
+                      {{customReport.startDate | date:'MM-dd-yyyy'}}</td>
                     <td><ion-label class="text-gray-600 text-md font-bold">End Date: </ion-label> <span
-                        *ngIf="customReport.endDate">{{customReport.endDate | date:'MM-dd-YYYY'}}</span> <span
+                        *ngIf="customReport.endDate">{{customReport.endDate | date:'MM-dd-yyyy'}}</span> <span
                         *ngIf="!customReport.endDate">No End Date</span></td>
                   </tr>
                   <tr>

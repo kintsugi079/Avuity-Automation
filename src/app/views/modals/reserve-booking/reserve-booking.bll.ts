@@ -6,6 +6,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
 import { BehaviorSubject, catchError, finalize, lastValueFrom, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
+import { Language } from '../../../commons/i18n.model';
 import { Organizer } from '../../../commons/organizer';
 import { SystemService } from '../../../services/system/system.service';
 import { RecentBooking, recentBookings$ } from './reserve-booking.shared';
@@ -46,15 +47,15 @@ export class ReserveBookingBll extends BaseBll {
 
   endTime: string = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('HH:mm');
 
-  disableWeeks = [0, 1, 2, 3, 4, 5, 6];
+  private disableWeekdays: number[] = [0, 1, 2, 3, 4, 5, 6];
 
-  Moment = extendMoment(this._moment as any);
+  private Moment = extendMoment(this._moment as any);
 
   weeklyLimit: number;
 
   preSelectedDate: any;
 
-  private monthPickerFormat = [
+  private monthPickerFormat: string[] = [
     'Date-picker.months.jan',
     'Date-picker.months.feb',
     'Date-picker.months.mar',
@@ -69,7 +70,7 @@ export class ReserveBookingBll extends BaseBll {
     'Date-picker.months.dec'
   ];
 
-  private allBookings: any[];
+  private myBookings: any[]; // My Bookings for around 30 days
 
   private bookingRestrictions: any;
 
@@ -98,14 +99,16 @@ export class ReserveBookingBll extends BaseBll {
   ) {
     super(injector);
     this.wkstnTypes = system.workstations;
-    this.storage.getLanguage().then((lang) => {
+    this.storage.getLanguage().then((lang: Language) => {
       if (lang) {
         this._moment.locale(lang.TranslationFile);
       }
     });
   }
 
-  async getMyBookings(start: any, end: any): Promise<boolean> {
+  async getMyBookings(): Promise<boolean> {
+    const start = this.moment().set('hour', 0).set('minute', 0).set('seconds', 0).startOf('week').format('YYYY-MM-DDTHH:mm:ss');
+    const end = this.moment().add(1, 'month').set('hour', 23).set('minute', 59).set('seconds', 59).format('YYYY-MM-DDTHH:mm:ss');
     return new Promise((resolve, _reject) => {
       let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
       if (this.organizerId) {
@@ -125,7 +128,7 @@ export class ReserveBookingBll extends BaseBll {
             if (this.isDestroyed) {
               return;
             }
-            this.allBookings = res.data;
+            this.myBookings = res?.data || [];
             resolve(true);
           }), 'myBookingsSub');
     });
@@ -133,10 +136,9 @@ export class ReserveBookingBll extends BaseBll {
 
   async getCalendar(date: any, areaId: string, areaTypeId: string): Promise<boolean> {
     return new Promise((resolve, reject) => {
-      const start = date + ' T00:00:00';
-      const end = date + ' T23:59:59';
-      const timezone = this.zoneName;
-      let url: string = `booking/get-calendar?start=${start}&end=${end}&timeZone=${timezone}&areaId=${areaId}`;
+      const start = date + 'T00:00:00';
+      const end = date + 'T23:59:59';
+      let url: string = `booking/get-calendar?start=${start}&end=${end}&timeZone=${this.zoneName}&areaId=${areaId}`;
       if (this.organizerId) {
         url += `&organizer=${this.organizerId}`;
       }
@@ -155,24 +157,24 @@ export class ReserveBookingBll extends BaseBll {
               if (this.isDestroyed) {
                 return;
               }
-              if (!this.allBookings) {
+              if (!this.myBookings) {
                 return;
               }
               if (!this.calDates) {
                 return;
               }
-              res.calendar.forEach(cal => {
-                this.allBookings.push({
+              res.calendar.forEach((cal: any) => {
+                this.myBookings.push({
                   startDateTime: cal.start.dateTime.replace('T', ' '),
                   endDateTime: cal.end.dateTime.replace('T', ' '),
                   timeZone: cal.start.timezone,
                   UID: cal.id,
-                  areId: areaId,
-                  areaTypeId: areaTypeId
+                  areaId,
+                  areaTypeId
                 });
               });
               this.calDates.push(date);
-              this.bookingsSubject.next(this.allBookings);
+              this.bookingsSubject.next(this.myBookings);
               resolve(true);
             },
             error: (err) => {
@@ -191,9 +193,9 @@ export class ReserveBookingBll extends BaseBll {
     });
   }
 
-  async getDatesAvailability(month: number, floorId: string, dates: string[], areaId: string, isPreSelected?: boolean, areaTimeZone?: string) {
+  async getDatesAvailability(floorId: string, month: number, dates: string[], areaId: string, isPreSelected?: boolean, areaTimeZone?: string) {
 
-    await this.translateMonths()
+    await this.translateMonths();
 
     this.calendarLoadingSubject.next(true);
 
@@ -222,13 +224,13 @@ export class ReserveBookingBll extends BaseBll {
             const currentMoment = this.moment(this.moment().tz(areaTimeZone).format('YYYY-MM-DD'));
             this.advanceBookingDate = currentMoment.toDate();
 
-            const advanceBookingDays: number = +res.building.advanceBookingdays;
-            const bookingDays: number = +res.building.bookingDays;
+            const advanceBookingDays: number = res.building.advanceBookingdays;
+            const bookingDays: number = res.building.bookingDays;
 
             if (advanceBookingDays > 0) {
               this.advanceBookingDate = this.moment(currentMoment).add(advanceBookingDays - 1, 'days').toDate();
               this.advanceBookingDateCount = advanceBookingDays;
-              dates = dates.filter((d) => { return this.moment(d).isAfter(this.moment(this.advanceBookingDate)) || d === this.moment(this.advanceBookingDate).format('YYYY-MM-DD') })
+              dates = dates.filter((d) => this.moment(d).isAfter(this.moment(this.advanceBookingDate)) || d == this.moment(this.advanceBookingDate).format('YYYY-MM-DD'));
             }
 
             if (bookingDays > 0) {
@@ -242,27 +244,27 @@ export class ReserveBookingBll extends BaseBll {
             }
 
             if (res.weekdaysAllowed) {
-              this.disableWeeks = [0, 1, 2, 3, 4, 5, 6];
+              this.disableWeekdays = [0, 1, 2, 3, 4, 5, 6];
               res.weekdaysAllowed.forEach((weekday: string) => {
                 if (weekday == 'Sun')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 0);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 0);
                 else if (weekday == 'Mon')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 1);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 1);
                 else if (weekday == 'Tue')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 2);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 2);
                 else if (weekday == 'Wed')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 3);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 3);
                 else if (weekday == 'Thu')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 4);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 4);
                 else if (weekday == 'Fri')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 5);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 5);
                 else if (weekday == 'Sat')
-                  this.disableWeeks = this.disableWeeks.filter(w => w != 6);
+                  this.disableWeekdays = this.disableWeekdays.filter(w => w != 6);
 
               })
-              dates = dates.filter((d: any) => !this.disableWeeks.includes(this.moment(d).day()));
+              dates = dates.filter((d: any) => !this.disableWeekdays.includes(this.moment(d).day()));
             } else {
-              this.disableWeeks = [];
+              this.disableWeekdays = [];
             }
             this.datesSubject.next(res);
             this.generateAndManageDatesConfig(month, dates, isPreSelected, areaTimeZone);
@@ -282,41 +284,34 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   checkIfValidDate(selectedDate: any): any {
+
     const res = this.bookingRestrictions;
-    let resolve = true;
+    let resolve: boolean = true;
 
     if (!res.weekdaysAllowed.includes(this.moment(selectedDate).format('ddd'))) {
-      resolve = false;
-      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
-      return this.checkIfValidDate(newDate)
-    }
-
-    if (res.datesBlocked?.length > 0
-      && res.datesBlocked.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
-    if (res.floorCapacity && res.floorDates?.length > 0
-      && res.floorDates.includes(this.moment(selectedDate).format('YYYY-MM-DD'))) {
+    const sd = this.moment(selectedDate).format('YYYY-MM-DD');
+    if (res.datesBlocked?.length > 0 && res.datesBlocked.includes(sd)) {
+      resolve = false;
+      const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
+      return this.checkIfValidDate(newDate);
+    }
+
+    if (res.floorCapacity && res.floorDates?.length > 0 && res.floorDates.includes(sd)) {
       resolve = false;
       const newDate = this.moment(selectedDate).add(1, 'days').format('YYYY-MM-DD');
       return this.checkIfValidDate(newDate);
     }
 
     if (this.weeklyLimit < 7) {
-      const startWeek = this.moment(selectedDate).startOf('week');
-      const endWeek = this.moment(selectedDate).endOf('week');
-      const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
-
-      const floorBookedDates = [];
-      res.userBookedDates.forEach((date: any) => {
-        if (this.allBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
-          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
-          floorBookedDates.push(date);
-        }
-      });
+      const weekRange = Array.from(this.Moment.range(
+        this.moment(selectedDate).startOf('week'),
+        this.moment(selectedDate).endOf('week')
+      ).by('day'));
 
       let bookedCount: number = 0;
       weekRange.forEach((wr) => {
@@ -342,7 +337,7 @@ export class ReserveBookingBll extends BaseBll {
 
   }
 
-  generateAndManageDatesConfig(month: number, selectedDates: any[], isPreSelected?: boolean, areaTimeZone?: string) {
+  generateAndManageDatesConfig(month: number, selectedDates: any[], isPreSelected?: boolean, areaTimeZone?: string): void {
 
     const brs = this.bookingRestrictions;
 
@@ -371,8 +366,8 @@ export class ReserveBookingBll extends BaseBll {
       this.areaBookedSlotsSubject.next(brs.areaBookedDates);
       let areaBookedDates = Object.keys(brs.areaBookedDates);
       areaBookedDates = areaBookedDates.filter((d) => !this.moment(d).startOf('day').isSame(this.moment(this.preSelectedDate).startOf('day')));
-      const disable = areaBookedDates.filter((d) => this.disableWeeks.includes(this.moment(d).day()));
-      const enable = areaBookedDates.filter((d) => !this.disableWeeks.includes(this.moment(d).day()));
+      const disable = areaBookedDates.filter((d) => this.disableWeekdays.includes(this.moment(d).day()));
+      const enable = areaBookedDates.filter((d) => !this.disableWeekdays.includes(this.moment(d).day()));
       this.addToDaysConfig(_daysConfig, disable, true, 'cal-full-highlight');
       this.addToDaysConfig(_daysConfig, enable, true, 'cal-full-highlight');
     }
@@ -381,24 +376,21 @@ export class ReserveBookingBll extends BaseBll {
     //#region Is Full Checks
     if (brs.floorCapacity && brs.floorDates?.length > 0) {
       selectedDates = selectedDates.filter((d: any) => !brs.floorDates.includes(d));
-      //this.selectedDates = selectedDates
-      //this.selectedDates.next(selectedDates)
       this.addToDaysConfig(_daysConfig, brs.floorDates, true, 'cal-full-highlight');
     }
     //#endregion Is Full Checks
 
     //#region Dates blocked
     if (brs.datesBlocked?.length > 0) {
-      selectedDates = selectedDates.filter((d: any) => !brs.datesBlocked.includes(d))
-      //this.selectedDates.next(selectedDates)
+      selectedDates = selectedDates.filter((d: any) => !brs.datesBlocked.includes(d));
       this.addToDaysConfig(_daysConfig, brs.datesBlocked, true);
     }
     //#endregion Dates Blocked
 
     //#region Booked Dates
     if (brs.userBookedDates) {
-      const disbaleBookedDates = brs.userBookedDates.filter((d: any) => this.disableWeeks.includes(this.moment(d).day()));
-      const enableBookedDates = brs.userBookedDates.filter((d: any) => !this.disableWeeks.includes(this.moment(d).day()));
+      const disbaleBookedDates = brs.userBookedDates.filter((d: any) => this.disableWeekdays.includes(this.moment(d).day()));
+      const enableBookedDates = brs.userBookedDates.filter((d: any) => !this.disableWeekdays.includes(this.moment(d).day()));
       this.addToDaysConfig(_daysConfig, disbaleBookedDates, true, 'cal-booked-highlight');
       this.addToDaysConfig(_daysConfig, enableBookedDates, false, 'cal-booked-highlight');
     }
@@ -407,37 +399,40 @@ export class ReserveBookingBll extends BaseBll {
     //#region Disable Dates based on Weekly Limit Check
     if (this.weeklyLimit < 7) {
 
-      //All weeks of month check
-      const start = this.moment().month(month - 1).startOf('month');
-      const end = this.moment().month(month - 1).endOf('month');
-      const _weeks = Array.from(this.Moment.range(start, end).by('week'));
+      // All weeks of month check
+      const _weeks = Array.from(this.Moment.range(
+        this.moment().month(month - 1).startOf('month'),
+        this.moment().month(month - 1).endOf('month')
+      ).by('week'));
+
       if (_weeks.length < 5) {
         _weeks.push(_weeks[_weeks.length - 1].clone().add(7, 'days'));
       }
 
-      const floorBookedDates: any[] = [];
+      const userBookedDates: string[] = [];
       brs.userBookedDates.forEach((date: any) => {
-        if (this.allBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
+        if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
           && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
-          floorBookedDates.push(date);
+          userBookedDates.push(date);
         }
       });
 
       _weeks.forEach(w => {
-        const startWeek = this.moment(w).startOf('week');
-        const endWeek = this.moment(w).endOf('week');
-        const weekRange = Array.from(this.Moment.range(startWeek, endWeek).by('day'));
+        const weekRange = Array.from(this.Moment.range(
+          this.moment(w).startOf('week'),
+          this.moment(w).endOf('week')
+        ).by('day'));
 
-        const totalSumw = this.generateCountForWeeklyLimit(weekRange, floorBookedDates, selectedDates, isPreSelected);
+        const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDates, isPreSelected);
         if (totalSumw >= this.weeklyLimit) {
-          const range = []
+          const range: any = [];
           weekRange.forEach((wr) => {
-            if (!floorBookedDates.includes(wr.format('YYYY-MM-DD')) && !selectedDates.includes(wr.format('YYYY-MM-DD'))) {
+            const wrd = wr.format('YYYY-MM-DD');
+            if (!userBookedDates.includes(wrd) && !selectedDates.includes(wrd)) {
               range.push(wr);
             }
-          })
+          });
           this.addToDaysConfig(_daysConfig, range, true, 'cal-limit-highlight', 'Limit');
-          //_daysConfig = this.disableBookedDates(_daysConfig, otherBookedDates, weekRange, selectedDates)
         }
       })
       //End All weeks of month check
@@ -445,22 +440,27 @@ export class ReserveBookingBll extends BaseBll {
 
     //APD-3803
     if (!this.editArea) { //APD-3855
-      this.allBookings.forEach(booking => {
+      this.myBookings.forEach(booking => {
         if (!booking.organizer || booking.organizer == this.organizer?.email) {
-          const startMoment = this._moment.utc(booking.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
-          const endMoment = this._moment.utc(booking.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
-          const d = startMoment.format('YYYY-MM-DD'), startTime = startMoment.format('HH:mm'), endTime = endMoment.format('HH:mm');
-
           const areaTypeName = (this.areaTypeName || '').toLowerCase();
           const bookingAreaTypeName = (booking.areaTypeName || '').toLowerCase();
           const check1: boolean = this.wkstnTypes.includes(areaTypeName);
           const check2: boolean = this.wkstnTypes.includes(bookingAreaTypeName);
 
           if ((check1 && check2) || areaTypeName == bookingAreaTypeName) {
-            const startComparison = this._moment(startTime, 'HH:mm').isSameOrAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(startTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
-              || this._moment(this.startTime, 'HH:mm').isSameOrAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.startTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
-            const endComparison = this._moment(endTime, 'HH:mm').isAfter(this._moment(this.startTime, 'HH:mm')) && this._moment(endTime, 'HH:mm').isBefore(this._moment(this.endTime, 'HH:mm'))
-              || this._moment(this.endTime, 'HH:mm').isAfter(this._moment(startTime, 'HH:mm')) && this._moment(this.endTime, 'HH:mm').isBefore(this._moment(endTime, 'HH:mm'));
+            const startMoment = this._moment.utc(booking.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
+            const endMoment = this._moment.utc(booking.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
+            const d = startMoment.format('YYYY-MM-DD');
+            const startTime = startMoment.format('HH:mm');
+            const endTime = endMoment.format('HH:mm');
+
+            const st1 = this._moment(startTime, 'HH:mm');
+            const et1 = this._moment(endTime, 'HH:mm');
+            const st2 = this._moment(this.startTime, 'HH:mm');
+            const et2 = this._moment(this.endTime, 'HH:mm');
+
+            const startComparison = st1.isSameOrAfter(st2) && st1.isBefore(et2) || st2.isSameOrAfter(st1) && st2.isBefore(et1);
+            const endComparison = et1.isAfter(st2) && et1.isBefore(et2) || et2.isAfter(st1) && et2.isBefore(et1);
             if (startComparison || endComparison) {
               this.addToDaysConfig(_daysConfig, [this._moment(d)], true, 'cal-full-highlight');
             }
@@ -471,8 +471,7 @@ export class ReserveBookingBll extends BaseBll {
 
     //#region Disable Dates based on Booking Limit and Advance Booking Days
     _daysConfig.forEach((dc, i) => {
-      if (dc.cssClass === 'cal-booked-highlight' || dc.cssClass === 'cal-full-highlight') {
-
+      if (dc.cssClass == 'cal-booked-highlight' || dc.cssClass == 'cal-full-highlight') {
         if (this.moment(dc.date).isBefore(this.moment(this.advanceBookingDate).subtract(1, 'day'))) {
           _daysConfig[i].disable = true;
         }
@@ -488,7 +487,6 @@ export class ReserveBookingBll extends BaseBll {
       if (this.moment(dc.date).isBefore(this.moment().subtract(1, 'day'))) {
         _daysConfig[i].disable = true;
       }
-
       if (this.moment(dc.date).isBefore(this.moment(this.advanceBookingDate))) {
         _daysConfig[i].disable = true;
       }
@@ -502,7 +500,7 @@ export class ReserveBookingBll extends BaseBll {
     this.calOptions = {
       daysConfig: _daysConfig,
       validRange: validRange,
-      hiddenDays: this.disableWeeks
+      hiddenDays: this.disableWeekdays
     };
     this.daysConfigSubject.next(_daysConfig);
   }
@@ -520,14 +518,14 @@ export class ReserveBookingBll extends BaseBll {
     const firstDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).startOf('week');
     const lastDayofStartWeek = this.moment(this.moment().month(month - 1).startOf('month')).endOf('week');
     const firstWeekRange = Array.from(this.Moment.range(firstDayofStartWeek, lastDayofStartWeek).by('day'));
-    return firstWeekRange.filter((d) => this.moment(d).get('month') === month - 2);
+    return firstWeekRange.filter((d) => this.moment(d).get('month') == month - 2);
   }
 
   private generateNextMonthDates(month: number): any[] {
     const firstDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).startOf('week');
     const lastDayofEndWeek = this.moment(this.moment().month(month - 1).endOf('month')).endOf('week');
     const lastWeekRange = Array.from(this.Moment.range(firstDayofEndWeek, lastDayofEndWeek).by('day'));
-    return lastWeekRange.filter((d) => this.moment(d).get('month') === month);
+    return lastWeekRange.filter((d) => this.moment(d).get('month') == month);
   }
 
   // Add configured dates to days config
@@ -536,13 +534,13 @@ export class ReserveBookingBll extends BaseBll {
       const prevConfig = daysConfig.find((x: any) => x.date.format('YYYY-MM-DD') == this.moment(d, 'YYYY-MM-DD').format('YYYY-MM-DD'));
       if (prevConfig) {
         prevConfig.subTitle = subTitle || '';
-        prevConfig.disable = this.disableWeeks.includes(this.moment(d).day()) ? true : disable;
+        prevConfig.disable = this.disableWeekdays.includes(this.moment(d).day()) ? true : disable;
         prevConfig.cssClass = cssClass;
       } else {
         daysConfig.push({
           date: this.moment(d, 'YYYY-MM-DD'),
           subTitle: subTitle || '',
-          disable: this.disableWeeks.includes(this.moment(d).day()) ? true : disable,
+          disable: this.disableWeekdays.includes(this.moment(d).day()) ? true : disable,
           cssClass
         });
       }
@@ -561,34 +559,37 @@ export class ReserveBookingBll extends BaseBll {
     return daysConfig;
   }
 
-  private generateCountForWeeklyLimit(weekRange: any[], userBookedDates: any[], selectedDates: any[], isPreSelected?: boolean): number {
+  private generateCountForWeeklyLimit(weekRange: any[], userBookedDates: string[], selectedDates: string[], isPreSelected?: boolean): number {
     let bookingCount: number = 0;
     let selectedCount: number = 0;
 
     weekRange.forEach(wr => {
-      if (selectedDates && selectedDates.length > 0) {
-        if (selectedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
+      const wrd = this.moment(wr).format('YYYY-MM-DD');
+      if (selectedDates?.length > 0) {
+        if (selectedDates.includes(wrd)) {
           selectedCount++;
         }
       }
-      if (userBookedDates.includes(this.moment(wr).format('YYYY-MM-DD'))) {
+
+      if (userBookedDates.includes(wrd)) {
         bookingCount++;
       }
 
-      userBookedDates.forEach(bd => {
-        if (this.moment(bd).startOf('day').isSame(this.moment(wr).startOf('day'))) {
-          if (selectedDates && selectedDates.length > 0) {
+      if (selectedDates?.length > 0) {
+        const wd = this.moment(wr).startOf('day');
+        userBookedDates.forEach(bd => {
+          if (this.moment(bd).startOf('day').isSame(wd)) {
             if (selectedDates.includes(this.moment(bd).format('YYYY-MM-DD'))) {
               selectedCount--;
             }
           }
-        }
-      });
+        });
+      }
     });
 
     if (bookingCount >= this.weeklyLimit) {
       if (isPreSelected) {
-        const index = selectedDates.findIndex((sd) => { return weekRange.find((wr) => { return wr.format('YYYY-MM-DD') === sd && !userBookedDates.includes(sd) }) })
+        const index = selectedDates.findIndex((sd: string) => weekRange.find((wr: any) => wr.format('YYYY-MM-DD') == sd && !userBookedDates.includes(sd)));
         if (index !== -1) {
           selectedDates.splice(index, 1);
         }
@@ -774,11 +775,7 @@ export class ReserveBookingBll extends BaseBll {
       this.moment(config.date).format('YYYY-MM-DD') == dateString
     );
 
-    if (dayConfig) {
-      return dayConfig.cssClass || '';
-    }
-
-    return '';
+    return dayConfig?.cssClass || '';
   }
 
   filterDates = (date: Date | null): boolean => {

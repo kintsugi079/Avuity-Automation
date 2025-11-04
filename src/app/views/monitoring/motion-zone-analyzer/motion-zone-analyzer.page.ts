@@ -268,13 +268,12 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit {
     this.showToolTip = false;
   }
 
-  mouseover(index) {
+  mouseover(_index) {
     this.showToolTip = true;
   }
 
-  async captureAreas($event, floorId: string = '', areaId: string = '') {
-
-    const loadingButton = $event.target; // Reference to the event target
+  async captureAreas(event: any, floorId: string = '', areaId: string = '') {
+    const loadingButton = event.target; // Reference to the event target
     let buttonText = loadingButton.innerText;
     loadingButton.innerText = 'In Progress...'; // Change button text to indicate progress
     loadingButton.disabled = true; // Disable the button to prevent multiple clicks

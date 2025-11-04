@@ -23,12 +23,9 @@
       <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
       <mat-select [(ngModel)]="category" disableRipple autoFocus [delay]="0"
         class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
-        <ng-container *ngFor="let option of areaCategories; last as last">
-          <mat-option [value]="option.id">
-            {{option.name}} - {{option.description}}
-          </mat-option>
-          <mat-divider *ngIf="!last"></mat-divider>
-        </ng-container>
+        <mat-option *ngFor="let option of areaCategories" [value]="option.id">
+          {{option.name}} - {{option.description}}
+        </mat-option>
       </mat-select>
       <mat-hint *ngIf="!category">
         <span class="field-hint">* Required</span>

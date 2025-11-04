@@ -1,5 +1,4 @@
 import { Injectable, Injector } from '@angular/core';
-import moment from 'moment';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../commons/base.bll';
 
@@ -28,7 +27,7 @@ export class SSOConfigBll extends BaseBll {
           }
           const data = res?.items || {};
           if (data.keyExpirationDate) {
-            data.keyExpirationDate = moment(data.keyExpirationDate).toDate();
+            data.keyExpirationDate = this.moment(data.keyExpirationDate).toDate();
           }
           this.ssoConfig = data;
         },

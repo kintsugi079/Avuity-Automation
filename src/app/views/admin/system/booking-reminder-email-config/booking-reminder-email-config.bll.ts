@@ -1,6 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
-import moment from 'moment-timezone';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../commons/base.bll';
 import { BookingReminder, Location } from './booking-reminder-email-config.model';
@@ -54,7 +53,7 @@ export class BookingReminderEmailConfigBll extends BaseBll {
           this.itemsArray.forEach(item => {
             let location = this.locationsArray.find(l => l.LocationId == item.LocationId);
             item.locationName = location.locationName;
-            item.notifyTime = moment.utc(item.notifyTime, 'HH:mm:ss').tz(location.ZoneName).format('hh:mm A');
+            item.notifyTime = this._moment.utc(item.notifyTime, 'HH:mm:ss').tz(location.ZoneName).format('hh:mm A');
           });
 
           this.data = res;
@@ -107,7 +106,7 @@ export class BookingReminderEmailConfigBll extends BaseBll {
     const formData = new FormData();
     formData.append('LocationId', data.LocationId.toString());
     let location = this.locationsArray.find(l => l.LocationId == data.LocationId.toString());
-    formData.append('notifyTime', moment.tz(data.notifyTime, 'hh:mm A', location.ZoneName).utc().format('HH:mm:ss'));
+    formData.append('notifyTime', this._moment.tz(data.notifyTime, 'hh:mm A', location.ZoneName).utc().format('HH:mm:ss'));
     formData.append('language', data.language);
     formData.append('note', data.note);
     let url: string;

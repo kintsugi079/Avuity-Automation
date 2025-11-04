@@ -1,16 +1,13 @@
-<ion-progress-bar *ngIf="(isLoading$ | async)  " type="indeterminate"></ion-progress-bar>
-
-
-<ion-header [hidden]="(isLoading$ | async)">
-  <!-- header -->
-  <div class="bg-white shadow p-4">
-    <ion-label class="text-black font-bold p-2">
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
       Booking Dashboard
     </ion-label>
   </div>
-  <!-- header -->
+  <ion-progress-bar *ngIf="(isLoading$ | async)" type="indeterminate"></ion-progress-bar>
 </ion-header>
-<ion-content [hidden]="(isLoading$ | async) ">
+
+<ion-content>
   <div class=" px-4 h-auto space-y-7 py-4 bg-primary-background">
     <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
     <div class="rounded-md bg-white p-4 shadow pb-10">
@@ -18,9 +15,9 @@
         <form class="flex flex-row w-full" [formGroup]="bookingDashboardForm">
           <div class="w-2/6 mr-5">
             <ion-label class="text-md text-black">Location<ion-text color="danger">*</ion-text></ion-label>
-            <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md" (ionChange)="onLocationChanged()"
-              formControlName="locationId" interface="popover" [interfaceOptions]="{size: 'cover'}"
-              placeholder="Select Location" label-placement="floating">
+            <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md"
+              (ionChange)="onLocationChanged()" formControlName="locationId" interface="popover"
+              [interfaceOptions]="{size: 'cover'}" placeholder="Select Location" label-placement="floating">
               <ion-select-option class="min-w-fit text-md" value="0">
                 All Locations
               </ion-select-option>
@@ -32,9 +29,9 @@
           </div>
           <div class="w-2/6">
             <ion-label class="text-md text-black">Building<ion-text color="danger">*</ion-text></ion-label>
-            <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md" (ionChange)="onBuildingChanged()"
-              formControlName="buildingId" interface="popover" [interfaceOptions]="{size: 'cover'}"
-              placeholder="Select Building" label-placement="floating">
+            <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md"
+              (ionChange)="onBuildingChanged()" formControlName="buildingId" interface="popover"
+              [interfaceOptions]="{size: 'cover'}" placeholder="Select Building" label-placement="floating">
               <ion-select-option class="min-w-fit text-md" value="0">
                 All Buildings
               </ion-select-option>
@@ -47,7 +44,7 @@
         </form>
         <div class="w-1/6  absolute top-0 right-0">
           <ion-label class="text-md text-black">Filter By:</ion-label>
-          <ion-select
+          <ion-select mode="md"
             class="w-full min-w-full py-1 pl-2 text-sm bg-primary text-white border-2 border-primary rounded-md"
             (ionChange)="onDateFilterChange(filter)" [(ngModel)]="filter" interface="popover"
             label-placement="floating">
@@ -97,20 +94,14 @@
                 class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">76-100%</ion-label>
             </div>
           </div>
-          <google-map
-            class="flex w-full h-96"
-            [center]="{lat: bll.centerLat, lng: bll.centerLong}"
-            [zoom]="bll.zoom"
-            [options]="mapOptions"
-            [mapId]="googleMapId || null">
-              <map-marker-clusterer
+          <google-map class="flex w-full h-96" [center]="{lat: bll.centerLat, lng: bll.centerLong}" [zoom]="bll.zoom"
+            [options]="mapOptions" [mapId]="googleMapId || null">
+            <map-marker-clusterer
               imagePath="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m"
               imageExtension="png">
-              <map-advanced-marker
-                *ngFor="let building of bll.mapBuildings"
+              <map-advanced-marker *ngFor="let building of bll.mapBuildings"
                 [position]="{lat: +building.latlng.split(',')[0], lng: +building.latlng.split(',')[1]}"
-                [content]="building.content"
-                (mapClick)="bll.clickBuilding(building)">
+                [content]="building.content" (mapClick)="bll.clickBuilding(building)">
               </map-advanced-marker>
             </map-marker-clusterer>
           </google-map>

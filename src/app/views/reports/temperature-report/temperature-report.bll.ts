@@ -6,8 +6,8 @@ import { BaseReportBll } from '../base.report.bll';
 @Injectable()
 export class TemperatureReportBll extends BaseReportBll {
 
-  coldTemp = 70
-  hotTemp = 75
+  coldTemp = 70;
+  hotTemp = 75;
 
   PastWeekAlertCount = 0;
 
@@ -70,11 +70,11 @@ export class TemperatureReportBll extends BaseReportBll {
     grid: { top: 20, left: 10, right: 120, bottom: 10, containLabel: true },
   };
 
-  private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private loadingSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
+  private responseLoadingSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private isDaytimeTempLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private isNighttimeTempLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private isTableLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false)
-  private isResponseLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private isScatterPlotChartsFetched: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   private tempAlertOptions = new Subject<any>();
@@ -214,7 +214,7 @@ export class TemperatureReportBll extends BaseReportBll {
   }
 
   async onSearch() {
-    this.isResponseLoading.next(true);
+
 
     this.selectedLocationObj = {
       locationId: this.location, locationName: this.locationName
@@ -242,13 +242,13 @@ export class TemperatureReportBll extends BaseReportBll {
         }
       }
     }
-    url += '&tempMin=' + tempMin + '&tempMax=' + tempMax + `&reportType=tempAlert`
-    url += '&areaCountByDate=1'
+    url += '&tempMin=' + tempMin + '&tempMax=' + tempMax + `&reportType=tempAlert`;
+    url += '&areaCountByDate=1';
 
+    this.responseLoadingSubject.next(true);
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => {
-        this.isLoading.next(false);
-        this.isResponseLoading.next(false);
+        this.responseLoadingSubject.next(false);
       }))
       .subscribe({
         next: (res: any) => {
@@ -341,8 +341,6 @@ export class TemperatureReportBll extends BaseReportBll {
           }
         },
         error: (error) => {
-          this.isLoading.next(false);
-          this.isResponseLoading.next(false);
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
@@ -354,8 +352,6 @@ export class TemperatureReportBll extends BaseReportBll {
         }
       }));
 
-    this.isLoading.next(false);
-    this.isResponseLoading.next(false);
     this.getAreaCounts().then(() => {
       this.getDayTimeTemperatureData();
       this.getNightTimeTemperatureDataAndTempTable();
@@ -599,8 +595,6 @@ export class TemperatureReportBll extends BaseReportBll {
           this.setDayTimeTempOptions(dayTimeTempChartData);
         },
         error: (error) => {
-          this.isLoading.next(false);
-          this.isResponseLoading.next(false);
           this.isDaytimeTempLoading.next(false);
           this.noDataDaytimeTemperature = true;
           switch (error.error?.statusCode) {
@@ -850,8 +844,6 @@ export class TemperatureReportBll extends BaseReportBll {
     };
 
     this.dtTempOptions.next(options);
-    this.isLoading.next(false);
-    this.isResponseLoading.next(false);
     this.isDaytimeTempLoading.next(false)
   }
 
@@ -978,8 +970,6 @@ export class TemperatureReportBll extends BaseReportBll {
           this.isScatterPlotChartsFetched.next(false)
         },
         error: (error) => {
-          this.isLoading.next(false);
-          this.isResponseLoading.next(false);
           this.isNighttimeTempLoading.next(false);
           this.noDataNighttimeTemperature = true;
           switch (error.error?.statusCode) {
@@ -1215,19 +1205,16 @@ export class TemperatureReportBll extends BaseReportBll {
     };
 
     this.ntTempOptions.next(options);
-    this.isLoading.next(false);
-    this.isResponseLoading.next(false);
     this.isNighttimeTempLoading.next(false)
-
   }
 
   async getSensorAssets() {
-    this.isLoading.next(true);
+    this.loadingSubject.next(true);
     return new Promise(async (resolve, reject) => {
       let url: string = `assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0&only_xovis_sensor=0`;
       this.addSubscription(this.api
         .get(url)
-        .pipe(take(1))
+        .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
         .subscribe({
           next: (res: any) => {
             if (this.isDestroyed) {
@@ -1301,11 +1288,11 @@ export class TemperatureReportBll extends BaseReportBll {
               });
             }
             this.assets = assets;
-            if (this.assets.floors)
-              resolve(true)
+            if (this.assets.floors) {
+              resolve(true);
+            }
           },
           error: (error) => {
-            this.isLoading.next(false);
             switch (error.error?.statusCode) {
               case 400:
                 this.toast.presentToast(error.error?.message);
@@ -1318,12 +1305,10 @@ export class TemperatureReportBll extends BaseReportBll {
           }
         }
         ));
-      this.isLoading.next(false);
     })
   }
 
   onLocationChanged() {
-    this.isLoading.next(true);
     if (this.allBuildings) {
       this.assets.buildings = this.allBuildings.filter((val) => {
         return val.locationId === this.location;
@@ -1343,12 +1328,9 @@ export class TemperatureReportBll extends BaseReportBll {
         }
       })
     });
-    this.isLoading.next(false);
   }
 
   onBuildingChanged() {
-    this.isLoading.next(true);
-
     if (this.allFloors) {
       this.selectedFloors = [];
       this.assets.floors = []
@@ -1361,14 +1343,13 @@ export class TemperatureReportBll extends BaseReportBll {
         })
       });
     }
-    this.isLoading.next(false);
   }
 
   getRecentAlerts(): void {
-    this.isLoading.next(true);
-    let url = `temperature-alert-report/get-recent-alerts`
+    this.loadingSubject.next(true);
+    const url: string = 'temperature-alert-report/get-recent-alerts';
     this.addSubscription(this.api.get(url)
-      .pipe(take(1))
+      .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
         next: (res: any) => {
           if (this.isDestroyed) {
@@ -1407,7 +1388,6 @@ export class TemperatureReportBll extends BaseReportBll {
           this.setTemperatureAlertOption();
         },
         error: (error) => {
-          this.isLoading.next(false);
           switch (error.error?.statusCode) {
             case 400:
               this.toast.presentToast(error.error?.message);
@@ -1418,7 +1398,6 @@ export class TemperatureReportBll extends BaseReportBll {
           }
         }
       }));
-    this.isLoading.next(false);
   }
 
   setTemperatureAlertOption(): void {
@@ -1605,7 +1584,7 @@ export class TemperatureReportBll extends BaseReportBll {
 
   //#region Observable Getters
   public get isLoading$(): Observable<boolean> {
-    return this.isLoading.asObservable();
+    return this.loadingSubject.asObservable();
   }
 
   public get isTableLoading$(): Observable<boolean> {
@@ -1621,7 +1600,7 @@ export class TemperatureReportBll extends BaseReportBll {
   }
 
   public get isResponseLoading$(): Observable<boolean> {
-    return this.isResponseLoading.asObservable();
+    return this.responseLoadingSubject.asObservable();
   }
 
   public get isScatterPlotChartsFetched$(): Observable<boolean> {

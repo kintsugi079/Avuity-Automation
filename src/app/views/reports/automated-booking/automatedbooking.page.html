@@ -1,27 +1,26 @@
+<ion-header>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Automated Booking Reports
+    </ion-label>
+  </div>
+  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+</ion-header>
+
 <ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-    <!--Header-->
-    <div>
-      <div class="flex items-center justify-start bg-white h-12 w-full">
-        <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Automated Booking Report</ion-label>
-      </div>
-    </div>
-    <!--Header-->
-
-    <!--Content-->
     <div class="w-full h-auto flex px-4 pt-4 rounded-sm">
       <div class="w-full bg-white flex justify-center items-center flex-row">
-        <ion-searchbar style="padding-top: 0px; padding-bottom: 0px; background-color: white;" debounce="1000"
-          (ionChange)="applyFilter($event)" #searchBar placeholder="Search">
+        <ion-searchbar class="py-0 bg-white" debounce="1000" (ionChange)="applyFilter($event)" #searchBar
+          placeholder="Search">
         </ion-searchbar>
-        <ion-button  (click)="CreateModal()" class="h-[20px] w-40 mr-4">
-          <ion-icon size="small" class="px-1 text-white font-medium" src="./../../../../assets/icon/svg/add-outline.svg"></ion-icon>
-          <span class="text-white text-center font-semibold text-sm">Create New</span>
-        </ion-button>
+        <button [disabled]="isLoading" matButton="filled" color="primary" class="mr-4" (click)="createModal()">
+          Create
+        </button>
       </div>
     </div>
     <div class="px-4 pt-4 example-container mat-elevation-z rounded-sm border border-gray-100">
-      <ion-progress-bar *ngIf="(isLoading)" type="indeterminate"></ion-progress-bar>
+
       <mat-table [dataSource]="dataSource" matSort>
 
         <!-- location Column -->
@@ -34,13 +33,13 @@
         <!-- Report Time Column -->
         <ng-container matColumnDef="reportTime">
           <mat-header-cell *matHeaderCellDef mat-sort-header> <span
-              class="text-gray-800 font-medium text-sm text-center">Report Time </span></mat-header-cell>
+              class="text-gray-800 font-medium text-sm text-center">Report Time</span></mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.reportTime}} </mat-cell>
         </ng-container>
         <!-- Report Frequency Column -->
         <ng-container matColumnDef="reportFrequency">
           <mat-header-cell *matHeaderCellDef mat-sort-header> <span
-              class="text-gray-800 font-medium text-sm text-center">Report Frequency </span></mat-header-cell>
+              class="text-gray-800 font-medium text-sm text-center">Report Frequency</span></mat-header-cell>
           <mat-cell *matCellDef="let row"> {{row.reportFrequency}} </mat-cell>
         </ng-container>
         <!-- Actions Column -->
@@ -49,11 +48,14 @@
             </span></mat-header-cell>
           <mat-cell *matCellDef="let row">
             <div class="gap-x-2 flex flex-row items-center justify-center">
-              <ion-icon (click)="openEditModal (row.id)" class="text-[#0165C3] cursor-pointer" src="./../../../../assets/icon/svg/settings-outline.svg">
+              <ion-icon (click)="openEditModal (row.id)" class="text-[#0165C3] cursor-pointer"
+                src="./../../../../assets/icon/svg/settings-outline.svg">
               </ion-icon>
-              <ion-icon (click)="deleteReport(row)" class="text-[#0165C3] cursor-pointer"  src="./../../../../assets/icon/svg/trash-outline.svg">
+              <ion-icon (click)="deleteReport(row)" class="text-[#0165C3] cursor-pointer"
+                src="./../../../../assets/icon/svg/trash-outline.svg">
               </ion-icon>
-              <ion-icon (click)="runReportNow(row.id)" class="text-[#0165C3] cursor-pointer"  src="./../../../../assets/icon/svg/sync-outline.svg">
+              <ion-icon (click)="runReportNow(row.id)" class="text-[#0165C3] cursor-pointer"
+                src="./../../../../assets/icon/svg/sync-outline.svg">
               </ion-icon>
             </div>
           </mat-cell>
@@ -64,7 +66,5 @@
 
       <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
     </div>
-    <!--Content-->
-
   </div>
 </ion-content>

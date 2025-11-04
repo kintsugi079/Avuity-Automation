@@ -1,8 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
@@ -10,15 +14,23 @@ import { CreateEditItemComponent } from './create-edit-item/create-edit-item.com
 import { CustomReport, ScheduleCustomReportsBll } from './schedule-custom-reports.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-schedule-custom-reports',
   templateUrl: './schedule-custom-reports.page.html',
-  styleUrls: ['./schedule-custom-reports.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatPaginatorModule,
+    MatStepperModule,
+    MatTableModule
+  ],
   providers: [ScheduleCustomReportsBll]
 })
 export class ScheduleCustomReportsPage extends BasePage implements OnInit {
 
   @ViewChild('paginator') paginator: MatPaginator;
+
   @ViewChild(MatSort) sort: MatSort;
 
   isLoading: boolean;
@@ -50,10 +62,10 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
     this.bll.getCustomReports();
   }
 
-  createEditItem(item?: CustomReport) {
+  createEditItem(item?: CustomReport): void {
     const dialogRef = this.dialog.open(CreateEditItemComponent, {
       data: item,
-      width: '60rem',
+      width: '90%',
       panelClass: 'resize-dialog'
     });
     dialogRef.afterClosed().subscribe((confirmed: boolean) => {
@@ -63,15 +75,14 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
     })
   }
 
-  applyFilter($event) {
-    let filterValue: string = $event.target.value;
-
+  applyFilter(event: any): void {
+    let filterValue: string = event.target.value;
     filterValue = filterValue.trim();
     filterValue = filterValue.toLowerCase();
     this.dataSource.filter = filterValue;
   }
 
-  deleteItem(item: CustomReport) {
+  deleteItem(item: CustomReport): void {
 
     const dialogId = 'delete-confirmation-dialog';
     let dialogRef = this.dialog.getDialogById(dialogId);
@@ -131,4 +142,5 @@ export class ScheduleCustomReportsPage extends BasePage implements OnInit {
         }
       }));
   }
+
 }

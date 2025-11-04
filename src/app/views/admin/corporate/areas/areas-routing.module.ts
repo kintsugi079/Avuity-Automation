@@ -9,7 +9,7 @@ const routes: Routes = [
   },
   {
     path: 'area-upload',
-    loadChildren: () => import('./area-upload/area-upload.module').then(m => m.AreaUploadPageModule)
+    loadComponent: () => import('./area-upload/area-upload.page').then(m => m.AreaUploadPage)
   }
 ];
 

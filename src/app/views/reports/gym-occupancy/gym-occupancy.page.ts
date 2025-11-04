@@ -1,6 +1,15 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { ResizeSensor, ResizeSensorCallback } from 'css-element-queries';
 import { fromEvent } from 'rxjs';
+import { BarChartComponent } from '../../../views/shared/charts/bar-chart/bar-chart.component';
+import { CalendarHeatmapComponent } from '../../../views/shared/charts/calendar-heatmap/calendar-heatmap.component';
 import { BaseReport } from '../base.report';
 import { GymOccupancyBll } from './gym-occupancy.bll';
 import { GymConfig } from './gym-occupancy.model';
@@ -12,10 +21,21 @@ const colors: any = {
 };
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-gym-occupancy',
   templateUrl: './gym-occupancy.page.html',
   styleUrls: ['./gym-occupancy.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatCardModule,
+    MatIconModule,
+    MatMenuModule,
+    MatTooltipModule,
+    BarChartComponent,
+    CalendarHeatmapComponent
+  ],
   providers: [GymOccupancyBll]
 })
 export class GymOccupancyPage extends BaseReport implements OnInit {

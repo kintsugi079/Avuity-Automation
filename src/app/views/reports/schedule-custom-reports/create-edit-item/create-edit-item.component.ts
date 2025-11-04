@@ -1,10 +1,21 @@
+import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { MatStepper } from '@angular/material/stepper';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { MatStepper, MatStepperModule } from '@angular/material/stepper';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { fullTimeValues } from '../../../../commons/time-picker';
+import { FilterPipeModule } from '../../../../pipes/filter/filter.pipe.module';
+import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
+import { NgxDualListboxModule } from '../../../components/ngx-dual-listbox';
 import { BaseReport } from '../../base.report';
 import { CustomReport, ScheduleCustomReportsBll } from '../schedule-custom-reports.bll';
 
@@ -21,12 +32,31 @@ const DATE_FORMATS = {
 };
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-create-edit-item',
   templateUrl: './create-edit-item.component.html',
   styleUrls: ['./create-edit-item.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    // Material
+    MatButtonModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatDialogModule,
+    MatIconModule,
+    MatSelectModule,
+    MatStepperModule,
+    MatTableModule,
+    // Material
+    FilterPipeModule,
+    MatMultiSelectComponent,
+    NgxDualListboxModule
+  ],
   providers: [
-    ScheduleCustomReportsBll,
     {
       provide: DateAdapter,
       useClass: MomentDateAdapter,
@@ -35,7 +65,8 @@ const DATE_FORMATS = {
     {
       provide: MAT_DATE_FORMATS,
       useValue: DATE_FORMATS
-    }
+    },
+    ScheduleCustomReportsBll
   ]
 })
 export class CreateEditItemComponent extends BaseReport implements OnInit {

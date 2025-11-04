@@ -38,13 +38,11 @@ body {
 body {
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
-  --mat-sys-primary: var(--primary);
 }
 
 :root {
   scrollbar-width: auto;
   scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
-  --ion-color-primary: var(--primary);
   .popover-content {
     width: 75%;
   }
@@ -201,11 +199,11 @@ button {
 
 .popover-content-web {
   --width: 35% !important;
-  --offset-y: -17%;
+  --offset-y: -22%;
   --offset-x: -10%;
 
   --height: auto;
-  --max-height: 50%;
+  --max-height: 60%;
 
   @supports (--max-height: -webkit-fill-available) {
     --max-height: -webkit-fill-available;
@@ -343,13 +341,22 @@ ion-menu {
   max-width: 280px !important;
 }
 
-ion-select {
-  opacity: 1 !important;
-  color: black;
-}
-
 ion-toolbar {
   --border-width: 0 0 0px !important;
+}
+
+.on-selected {
+  color: white !important;
+  background: var(--primary) !important;
+  border: var(--primary) 1px solid !important;
+  border-radius: 100% !important;
+
+  p {
+    color: white !important;
+    background: var(--primary) !important;
+    border: var(--primary) 1px solid !important;
+    border-radius: 100% !important;
+  }
 }
 
 .cal-hide-date {
@@ -359,18 +366,17 @@ ion-toolbar {
 }
 
 button.cal-selected {
-  background: var(--primary) !important;;
-  border: var(--primary) 1px solid !important;;
+  background: var(--primary) !important;
+  border: var(--primary) 1px solid !important;
   border-radius: 50%;
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
 }
 
-
 button.cal-full-highlight {
   background: #eb445a !important;
-  border: #eb445a 1px solid !important;;
+  border: #eb445a 1px solid !important;
   border-radius: 50%;
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
@@ -382,8 +388,6 @@ button.cal-limit-highlight {
     display: contents;
     color: rgba(0, 0, 0, 0.25) !important;
     font-weight: 600 !important;
-    //font-size: 1.2em;
-    //height: 35% !important;
   }
 
   .mat-calendar-body-cell-content::after {
@@ -414,20 +418,6 @@ button.cal-booked-highlight {
     .mat-calendar-body-cell-content {
       color: white !important;
     }
-  }
-}
-
-.on-selected {
-  color: white !important;
-  background: var(--primary) !important;
-  border: var(--primary) 1px solid !important;
-  border-radius: 100% !important;
-
-  p {
-    color: white !important;
-    background: var(--primary) !important;
-    border: var(--primary) 1px solid !important;
-    border-radius: 100% !important;
   }
 }
 
@@ -509,6 +499,14 @@ button.cal-booked-highlight {
   border: none !important;
 }
 
+.mat-step-icon {
+  background-color: var(--primary) !important;
+}
+
+.mat-step-icon .mat-icon {
+  --mat-icon-color: white;
+}
+
 .mat-primary mat-icon,
 mat-icon.mat-primary {
   --mat-icon-color: var(--primary);
@@ -553,6 +551,11 @@ mat-icon.mat-warn {
   --mat-button-filled-container-color: var(--error);
 }
 
+.mat-mdc-outlined-button:not(:disabled).mat-primary {
+  --mat-button-outlined-label-text-color: white;
+  background-color: var(--primary);
+}
+
 .mat-mdc-chip.mat-mdc-standard-chip {
   border-radius: 15px;
   border-color: var(--primary);
@@ -586,6 +589,18 @@ mat-icon.mat-warn {
 
 .mat-mdc-option.mat-mdc-option-active.mdc-list-item {
   background-color: #6362622b !important;
+}
+
+.mat-mdc-option .mat-pseudo-checkbox {
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--primary) !important;
+}
+
+.mat-mdc-option {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.mat-mdc-menu-item {
+  border-bottom: 1px solid #e0e0e0 !important;
 }
 
 ion-toggle {
@@ -630,14 +645,7 @@ ion-checkbox {
 }
 
 .time-select-panel {
-  margin-top: 24px !important;
-  mat-option {
-    padding-left: 5px !important;
-    padding-right: 2px !important;
-  }
-}
-.mat-mdc-option {
-  padding: 0 8px !important;
+  margin-top: 4px !important;
 }
 
 .label {
@@ -765,7 +773,7 @@ mat-error {
 }
 
 .field-ok {
-  color: var(--ion-color-success);
+  color: var(--success);
   font-weight: 600;
 }
 
@@ -843,9 +851,6 @@ div.color-picker.open {
   }
 }
 
-.mdc-button__label {
-}
-
 .mat-mdc-card-subtitle {
   display: flex;
   font-weight: 500;
@@ -862,7 +867,7 @@ div.color-picker.open {
 }
 
 .success-snackbar {
-  --mat-snack-bar-container-color: var(--ion-color-success);
+  --mat-snack-bar-container-color: var(--success);
 }
 
 .info-snackbar {
@@ -899,10 +904,6 @@ ul {
   li {
     margin: 10px 0;
   }
-}
-
-.mat-step-icon {
-  background-color: var(--primary) !important;
 }
 
 .map-control {
@@ -962,7 +963,7 @@ input {
 
 .mat-mdc-tab-group.mat-primary .mat-ink-bar,
 .mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
-  background: var(--ion-color-primary);
+  background: var(--primary);
 }
 
 .mdc-tab.mdc-tab--active {
@@ -996,7 +997,7 @@ ion-popover {
 
 .arrow-wrapper {
   transform: translateY(0%) !important;
-  height: 16px !important;
+  // height: 16px !important;
   cursor: pointer;
 
   .mat-mdc-select-arrow {
@@ -1013,9 +1014,15 @@ ion-popover {
   }
 }
 
-mat-chip-grid {
+// mat-chip-grid {
+//   .arrow-wrapper {
+//     margin-top: 0px;
+//   }
+// }
+
+mat-multi-select-grp {
   .arrow-wrapper {
-    margin-top: 0px;
+    height: auto !important;
   }
 }
 
@@ -1047,10 +1054,6 @@ ion-checkbox {
 
 ion-checkbox.checkbox-checked::part(container) {
   padding: 3px;
-}
-
-ion-select {
-  --ion-color-primary: transperent !important;
 }
 
 ion-select::part(container) {
@@ -1137,6 +1140,13 @@ ion-button {
   position: relative !important;
   height: 30px !important;
   width: 30px !important;
+}
+
+ion-input {
+  .native-input.sc-ion-input-ios {
+    padding-left: 5px !important;
+    padding-bottom: 5px !important;
+  }
 }
 
 mat-year-view .mat-calendar-body-cell {

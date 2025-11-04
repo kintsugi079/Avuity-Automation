@@ -104,6 +104,8 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
 
   lazyLoaded: boolean;
 
+  focused: boolean;
+
   private hasSelection: boolean;
 
   private ids: any[] = []; // all
@@ -248,8 +250,17 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
   }
 
   clearField(): void {
+    this.focused = true;
     this.model.setValue('');
     this.model.markAsDirty();
+  }
+
+  onFocus(): void {
+    this.focused = true;
+  }
+
+  onBlur(): void {
+    this.focused = false;
   }
 
 }

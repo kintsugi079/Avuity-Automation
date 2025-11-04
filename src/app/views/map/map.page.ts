@@ -261,6 +261,9 @@ export class MapPage extends BasePage {
         this.startTime = state.startTime;
         this.endTime = state.endTime;
       }
+      if (history.state.isGuest && history.state.organizer) {
+        this.bll.guest = { email: history.state.organizer };
+      }
       const month = this.moment(this.date).month() + 1;
       this.bll.getBookingRestrictions(this.floorId, month, this.date).then((date: any) => {
         if (this.isDestroyed) {
@@ -358,7 +361,6 @@ export class MapPage extends BasePage {
   private async createMap(timeZone?: string): Promise<void> {
     if (!timeZone) {
       console.warn('No timezone found');
-      // TODO: show floor selection popup for missing timeZone
     } else {
       this.bll.timeZone = timeZone;
       if (!this.fromCalendar) {
@@ -528,7 +530,7 @@ export class MapPage extends BasePage {
       cssClass: this.isMobileDevice ? '' : 'map-details-web',
       componentProps: {
         fromRestrictions,
-        fromNavigation: (!this.fromBookings && !this.fromFavorites && !this.fromEditBooking && !this.isFromCommunity && !this.isFromCommunityGA && !this.fromViewMap) ? true : false,
+        fromNavigation: (!this.fromBookings && !this.fromFavorites && !(this.fromEditBooking && !this.isGuestMode) && !this.isFromCommunity && !this.isFromCommunityGA && !this.fromViewMap) ? true : false,
         date: this.date,
         startTime: this.startTime,
         endTime: this.endTime,
@@ -539,8 +541,10 @@ export class MapPage extends BasePage {
       const data = res.data;
       if (data) {
         this.noFloorSelected = false;
+        this.bll.clearRecentBookings();
+        this.bll.clearAmenitiesFilter();
         this.clearNeighborhoodFilter();
-        this.date = data.date
+        this.date = data.date;
         this.floorId = data.floorId;
         this.bll.timeZone = data.timeZone;
         this.startTime = data.startTime;

@@ -1,6 +1,13 @@
 import { CommonModule, DatePipe } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
@@ -10,20 +17,25 @@ import { MultiSelectComponent } from '../../../../views/shared/fields/multi-sele
 import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { GatewaysPageRoutingModule } from './gateways-routing.module';
 import { GatewaysPage } from './gateways.page';
-import { MaterialModule } from './material.module';
 
 @NgModule({
   providers: [DatePipe],
-  declarations: [
-    GatewaysPage
-  ],
+  declarations: [GatewaysPage],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     IonicModule,
-    MaterialModule,
-    MultiSelectComponent,
+    // Material
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    // Material
     PagerComponent,
+    MultiSelectComponent,
     NoDataFoundComponent,
     DirectivesModule,
     DomSanitizerPipeModule,

@@ -2,7 +2,6 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import moment from 'moment-timezone';
 import { Observable } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { WayFinderBll } from './wayfinder.bll';
@@ -17,25 +16,22 @@ import { UserData } from './wayfinder.model';
 })
 export class WayfinderPage extends BasePage implements OnInit {
 
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
+
   selectedTab: string = 'configure-routes';
   displayedColumns = ['#', 'map', 'logo-image', 'bg-color', 'btn-color', 'font-color', 'search-field', 'reservable', 'capacity', 'amenities', 'area-types', 'actions'];
   dataSource: MatTableDataSource<UserData>;
   location;
   building;
   floor;
-  date = moment().format('YYYY-MM-DDTHH:mm:ss');
-  startTime = moment().set('hour', 8).set('minute', 0).set('seconds', 0).format("YYYY-MM-DDTHH:mm:ss");
-  endTime = moment().set('hour', 17).set('minute', 0).set('seconds', 0).format("YYYY-MM-DDTHH:mm:ss");
+  date = this.moment().format('YYYY-MM-DDTHH:mm:ss');
+  startTime = this.moment().set('hour', 8).set('minute', 0).set('seconds', 0).format("YYYY-MM-DDTHH:mm:ss");
+  endTime = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format("YYYY-MM-DDTHH:mm:ss");
   isLoading$: Observable<boolean>;
   wayFinders$: Observable<UserData[]>;
-  sub;
 
-  @ViewChild(MatPaginator) paginator: MatPaginator;
-  @ViewChild(MatSort) sort: MatSort;
-
-  constructor(
-    public bll: WayFinderBll
-  ) {
+  constructor(public bll: WayFinderBll) {
     super(bll);
   }
 
@@ -50,19 +46,9 @@ export class WayfinderPage extends BasePage implements OnInit {
     this.dataSource.filter = filterValue;
   }
 
-  ngOnDestroy(): void {
-    this.bll.allLocations = null
-    this.bll.allAssets = null
-    this.bll.allBuildings = null
-    this.bll.allFloors = null
-    this.bll.allowedFloors = null
-    this.bll.assets = null
-    this.bll.location = null
-    this.bll.building = null
-    this.bll.floor = null
-    this.bll.parentCoor = null
-    this.bll.buildingFloor = null
-    this.bll.resetVariables()
+  onDestroy(): void {
+    this.bll.resetVariables();
+    super.onDestroy();
   }
 
 }

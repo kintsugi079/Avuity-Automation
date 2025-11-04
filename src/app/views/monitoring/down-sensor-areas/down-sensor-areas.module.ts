@@ -1,6 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { IonicModule } from '@ionic/angular';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
@@ -8,7 +13,6 @@ import { SingleSelectComponent } from '../../../views/shared/fields/single-selec
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { DownSensorAreasRoutingModule } from './down-sensor-areas-routing.module';
 import { DownSensorAreasPage } from './down-sensor-areas.page';
-import { MaterialModule } from './material.module';
 
 @NgModule({
   declarations: [
@@ -19,8 +23,12 @@ import { MaterialModule } from './material.module';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatTableModule,
+    MatTooltipModule,
     PagerComponent,
-    MaterialModule,
     SingleSelectComponent,
     MultiSelectComponent,
     NoDataFoundComponent,

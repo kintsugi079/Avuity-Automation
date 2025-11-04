@@ -72,7 +72,7 @@ const routes: Routes = [
   },
   {
     path: 'calendar',
-    loadChildren: () => import('./views/calendar/calendar.module').then(m => m.CalendarPageModule),
+    loadComponent: () => import('./views/calendar/calendar.page').then(m => m.CalendarPage),
     canActivate: [AuthGuard]
   },
   {
@@ -156,22 +156,22 @@ const routes: Routes = [
   },
   {
     path: 'daily-area-usage',
-    loadChildren: () => import('./views/reports/daily-area-usage/dailyareausage.module').then(m => m.DailyAreaUsagePageModule),
+    loadComponent: () => import('./views/reports/daily-area-usage/dailyareausage.page').then(m => m.DailyAreaUsagePage),
     canActivate: [AuthGuard]
   },
   {
     path: 'future-booking',
-    loadChildren: () => import('./views/reports/future-booking/futurebooking.module').then(m => m.FutureBookingPageModule),
+    loadComponent: () => import('./views/reports/future-booking/futurebooking.page').then(m => m.FutureBookingPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'daily-booking',
-    loadChildren: () => import('./views/reports/daily-booking/dailybooking.module').then(m => m.DailyBookingePageModule),
+    loadComponent: () => import('./views/reports/daily-booking/dailybooking.page').then(m => m.DailyBookingPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'automated-booking',
-    loadChildren: () => import('./views/reports/automated-booking/automatedbooking.module').then(m => m.AutomatedBookingPageModule),
+    loadComponent: () => import('./views/reports/automated-booking/automatedbooking.page').then(m => m.AutomatedBookingPage),
     canActivate: [AuthGuard]
   },
   {
@@ -216,11 +216,11 @@ const routes: Routes = [
   {
     path: 'gym-occupancy',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/reports/gym-occupancy/gym-occupancy.module').then(m => m.GymOccupancyModule)
+    loadComponent: () => import('./views/reports/gym-occupancy/gym-occupancy.page').then(m => m.GymOccupancyPage)
   },
   {
     path: 'gym-occupancy-configs',
-    loadChildren: () => import('./views/admin/gym-config/gym-occupancy-configs.module').then(m => m.GymOccupancyConfigModule),
+    loadComponent: () => import('./views/admin/gym-config/gym-occupancy-configs.page').then(m => m.GymOccupancyConfigsPage),
     canActivate: [AuthGuard]
   },
   {
@@ -328,7 +328,7 @@ const routes: Routes = [
   },
   {
     path: 'user-bookings',
-    loadChildren: () => import('./views/reports/user-bookings/user-bookings.module').then(m => m.UserBookingsPageModule),
+    loadComponent: () => import('./views/reports/user-bookings/user-bookings.page').then(m => m.UserBookingsPage),
     canActivate: [AuthGuard]
   },
   {
@@ -354,9 +354,14 @@ const routes: Routes = [
     loadChildren: () => import('./views/monitoring/down-sensor-areas/down-sensor-areas.module').then(m => m.DownSensorAreasModule),
     canActivate: [AuthGuard]
   },
+  // {
+  //   path: 'occupancy-status',
+  //   loadChildren: () => import('./views/monitoring/occupancy-sensor-status/occupancy-sensor-status.module').then(m => m.OccupancySensorStatusModule),
+  //   canActivate: [AuthGuard]
+  // },
   {
     path: 'sensor-performance',
-    loadChildren: () => import('./views/reports/sensor-performance/sensor-performance.module').then(m => m.SensorPerformanceModule),
+    loadChildren: () => import('./views/monitoring/sensor-performance/sensor-performance.module').then(m => m.SensorPerformanceModule),
     canActivate: [AuthGuard]
   },
   {
@@ -511,7 +516,7 @@ const routes: Routes = [
   },
   {
     path: 'schedule-custom-reports',
-    loadChildren: () => import('./views/reports/schedule-custom-reports/schedule-custom-reports.module').then(m => m.ScheduleCustomReportsPageModule),
+    loadComponent: () => import('./views/reports/schedule-custom-reports/schedule-custom-reports.page').then(m => m.ScheduleCustomReportsPage),
     canActivate: [AuthGuard]
   },
   {

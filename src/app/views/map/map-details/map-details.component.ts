@@ -70,8 +70,6 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   isRestrictionsLoading: boolean;
 
-  isDatesLoading: boolean;
-
   assets: any;
 
   timeError: boolean;
@@ -153,6 +151,10 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     return history.state.date;
   }
 
+  get fromEditBooking(): boolean {
+    return history.state.fromEditBooking;
+  }
+
   constructor(
     private api: ApiService,
     private device: DeviceService,
@@ -193,7 +195,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
       }
 
       if (this.allowGuestBooking) {
-        const control = new FormControl();
+        const control = new FormControl({ value: false, disabled: this.fromEditBooking });
         this.form.addControl('isGuestBooking', control, { emitEvent: false });
         this.addSubscription(control.valueChanges
           .subscribe((value: boolean) => {
@@ -327,7 +329,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   onLocationChanged(): void {
     const loc = this.location;
-    if (this.allBuildings) {
+    if (this.allBuildings && this.assets) {
       this.assets.buildings = this.allBuildings.filter(x => x.locationId == loc);
     }
     this.timeZone = this.allLocations.find(x => x.locationId == loc)?.timeZone;
@@ -522,16 +524,19 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
   private applyBookingRestrictions(res: any): void {
 
-    if (res.building.advanceBookingDays > 0) {
-      const advanceBookingDate = this.moment().add(res.building.advanceBookingDays - 1, 'days').toDate();
+    const advanceBookingDays: number = res.building.advanceBookingdays;
+    const bookingDays: number = res.building.bookingDays;
+
+    if (advanceBookingDays > 0) {
+      const advanceBookingDate = this.moment().add(advanceBookingDays - 1, 'days').toDate();
       if (this.moment(this.date).isBefore(advanceBookingDate)) {
         this.date = null;
         return;
       }
     }
 
-    if (res.building.bookingDays > 0) {
-      const bookingLimitDate = this.moment().add(res.building.bookingDays - 1, 'days').toDate();
+    if (bookingDays > 0) {
+      const bookingLimitDate = this.moment().add(bookingDays - 1, 'days').toDate();
       if (this.moment(this.date).isAfter(bookingLimitDate)) {
         this.date = null;
         return;

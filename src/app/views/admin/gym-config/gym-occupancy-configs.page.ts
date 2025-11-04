@@ -1,15 +1,32 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { BasePage } from '../../../commons/base.page';
 import { copy } from '../../../utils/copy';
-import { ModalData } from './create-or-update-modal/create-or-update-modal.component';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { ModalPanelModule } from '../../modals/modal-panel/modal-panel.module';
+import { CreateOrUpdateModalComponent, ModalData } from './create-or-update-modal/create-or-update-modal.component';
 import { GymOccupancyConfigsBll } from './gym-occupancy-configs.bll';
 import { GymConfig } from './gym-occupancy-configs.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-gym-occupancy-configs',
   templateUrl: './gym-occupancy-configs.page.html',
   styleUrls: ['./gym-occupancy-configs.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatTableModule,
+    ModalPanelModule,
+    NoDataFoundComponent,
+    CreateOrUpdateModalComponent
+  ],
   providers: [GymOccupancyConfigsBll]
 })
 export class GymOccupancyConfigsPage extends BasePage implements OnInit {

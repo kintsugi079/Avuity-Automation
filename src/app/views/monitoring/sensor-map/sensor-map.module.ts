@@ -5,7 +5,6 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.module';
-import { FloorMapModule } from '../../../views/components/floor-map/floor-map.module';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { MatMultiSelectGrpComponent } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
 import { MatMultiSelectComponent } from '../../../views/shared/fields/material/multi-select/multi-select.component';
@@ -14,6 +13,7 @@ import { MatSearchSelectComponent } from '../../../views/shared/fields/material/
 import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
+import { FloorMapComponent } from '../../components/floor-map/floor-map.component';
 import { MaterialModule } from './material.module';
 import { SensorAreaDetailsComponent } from './sensor-map-area/sensor-area-details.component';
 import { SensorMapPageRoutingModule } from './sensor-map-routing.module';
@@ -41,7 +41,7 @@ import { SensorMapPage } from './sensor-map.page';
     DirectivesModule,
     DomSanitizerPipeModule,
     HighlightPipeModule,
-    FloorMapModule,
+    FloorMapComponent,
     SensorMapPageRoutingModule
   ],
   providers: [DatePipe]

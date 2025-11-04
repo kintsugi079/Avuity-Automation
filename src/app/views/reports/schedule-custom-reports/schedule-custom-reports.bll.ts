@@ -184,7 +184,7 @@ export class ScheduleCustomReportsBll extends BaseBll {
     this.getAreaCategories();
   }
 
-  merge(a, b, i = 0) {
+  private merge(a: any, b: any, i: number = 0): any[] {
     return a.slice(0, i).concat(b, a.slice(i));
   }
 

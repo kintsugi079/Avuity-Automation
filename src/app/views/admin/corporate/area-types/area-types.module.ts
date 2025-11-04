@@ -1,6 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../directives/directives.module';
 import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
@@ -10,7 +18,6 @@ import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { AreaTypeDialogComponent } from './area-type-dialog/area-type-dialog.component';
 import { AreaTypesRoutingModule } from './area-types-routing.module';
 import { AreaTypesPage } from './area-types.page';
-import { MaterialModule } from './material.module';
 
 @NgModule({
   declarations: [
@@ -22,8 +29,17 @@ import { MaterialModule } from './material.module';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
+    // Material
+    MatButtonModule,
+    MatDialogModule,
+    MatIconModule,
+    MatMenuModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    // Material
     PagerComponent,
-    MaterialModule,
     NoDataFoundComponent,
     SingleSelectComponent,
     MultiSelectComponent,

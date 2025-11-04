@@ -1,7 +1,6 @@
 import { Component, ElementRef } from '@angular/core';
-import moment from 'moment';
 import { take } from 'rxjs';
-import { Base } from '../../../../commons/base';
+import { BaseMoment } from '../../../../commons/base.moment';
 import { ApiService } from '../../../../services/api/api.service';
 import { ToastService } from '../../../../services/toast/toast.service';
 
@@ -11,15 +10,21 @@ import { ToastService } from '../../../../services/toast/toast.service';
   templateUrl: './down-gateways-modal.page.html',
   styleUrls: ['./down-gateways-modal.page.scss']
 })
-export class DownGatewaysModalPage extends Base {
+export class DownGatewaysModalPage extends BaseMoment {
 
-  isGateway = true;
+  isGateway: boolean = true;
 
   isLoading: boolean;
 
-  columns: string[] = ['gatewayId', 'networkName', 'location', 'gatwayType', 'lastLog'];
+  columns: string[] = [
+    'gatewayId',
+    'networkName',
+    'location',
+    'gatwayType',
+    'lastLog'
+  ];
 
-  downGatewaysTableData: [] = [];
+  downGatewaysTableData: any[] = [];
 
   constructor(
     private el: ElementRef,
@@ -78,7 +83,7 @@ export class DownGatewaysModalPage extends Base {
   }
 
   formatDate(value: string): string {
-    return moment(value).format('MM-DD-YYYY HH:mm:ss');
+    return this.moment(value).format('MM-DD-YYYY HH:mm:ss');
   }
 
 }

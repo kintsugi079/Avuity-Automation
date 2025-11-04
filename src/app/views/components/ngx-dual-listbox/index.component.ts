@@ -18,7 +18,7 @@ import { difference } from './set';
     *{
         box-sizing: border-box;
     }
-    .container-dualListBox{
+    .container-dualListBox {
         width:100%;
         -webkit-box-align: top;
         -moz-box-align: top;
@@ -26,47 +26,47 @@ import { difference } from './set';
         -webkit-align-items: top;
         align-items: top;
      }
-     .container-dualListBox > div{
+     .container-dualListBox > div {
         height: 100%;
         max-height: 100%;
      }
-     .container-items{
+     .container-items {
         width: 100%;
         border: 1px solid #ccc8c8;
         height: 50vh !important;
         overflow:auto;
      }
-     .container-items>div{
+     .container-items>div {
         width: 100%;
         border-bottom: 1px solid #CCC;
         padding: 10px;
      }   
-     .container-items>div:hover{
+     .container-items>div:hover {
        background: #EEEEEE;
      }
-     .container-buttons{
+     .container-buttons {
         align-items: center;
         width:20%;
         text-align:center;
      }
-     .container-buttons>div{
+     .container-buttons>div {
       display: inline-block;
      }
-     .btn-arrow{
+     .btn-arrow {
            border: 1px solid #afa7a7;
            background: #9c9797;
            color: white;
            padding: 3px;
            margin: 5px;
-           width:90px;
+           width: 90px;
            text-align: center;
            cursor: pointer;
      }
-     .list-title{
-      font-size: 13px;
-      font-weight: 600;
+     .list-title {
+      font-size: 14px;
+      font-weight: 500;
      }
-    .choosed{
+    .choosed {
            width: 100%;
            background: #91949c;
            color: white;
@@ -78,7 +78,7 @@ import { difference } from './set';
     <td style="width:40%">
       <div class="list-title">
         {{allTitle}}
-        <a class="text-[#0165C3] cursor-pointer" style="float:right;" *ngIf="availableItems.totalItems.length>0" (click)="toggleAvailable()">{{availableItems.isAllSelected()?'Unselect All':'Select All'}}</a>
+        <a class="text-[#0165C3] cursor-pointer" style="float:right;" *ngIf="availableItems.totalItems.length>0" (click)="toggleAvailable()">{{availableItems.isAllSelected()?'Deselect All':'Select All'}}</a>
       </div>
       <div class="container-items" [style.minHeight]="minHeight">
         <div *ngFor="let item of availableItems.totalItems" [ngClass]="{ choosed: availableItems.isSelected(item) }" (click)="availableItems.select(item)">
@@ -116,7 +116,7 @@ import { difference } from './set';
     </td>
     <td style="width:40%">
       <div class="list-title">{{selectedTitle}}
-      <a class="text-[#0165C3] cursor-pointer" style="float:right;" *ngIf="selectedItems.totalItems.length>0" (click)="toggleSelected()">{{selectedItems.isAllSelected()?'Unselect All':'Select All'}}</a>
+      <a class="text-[#0165C3] cursor-pointer" style="float:right;" *ngIf="selectedItems.totalItems.length>0" (click)="toggleSelected()">{{selectedItems.isAllSelected()?'Deselect All':'Select All'}}</a>
       </div>
       <div class="container-items" [style.minHeight]="minHeight">
         <div *ngFor="let item of selectedItems.totalItems" [ngClass]="{ choosed: selectedItems.isSelected(item) }"  (click)="selectedItems.select(item)">

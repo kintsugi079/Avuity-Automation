@@ -36,7 +36,7 @@ export class BatteryStatusPage extends BasePage implements OnInit {
     }
   }
 
-  merge(a, b, i = 0) {
+  private merge(a: any, b: any, i: number = 0): any[] {
     return a.slice(0, i).concat(b, a.slice(i));
   }
 

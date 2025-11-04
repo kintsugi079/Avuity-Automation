@@ -2,9 +2,15 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatRippleModule } from '@angular/material/core';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { PageEvent } from '@angular/material/paginator';
-import { MatSort, Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { IonicModule, NavController } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { Weekday } from '../../../commons/days';
@@ -30,7 +36,6 @@ import {
   AreaTypeUtilizationVM,
   AreaUtilizationVM
 } from './area-category-analysis.model';
-import { MaterialModule } from './material.module';
 
 @Component({
   standalone: true,
@@ -41,7 +46,14 @@ import { MaterialModule } from './material.module';
     CommonModule,
     FormsModule,
     IonicModule,
-    MaterialModule,
+    MatCheckboxModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatRippleModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
     MatTimeRangeComponent,
     MatDateRangeModule,
     WeekdaysComponent,
@@ -57,7 +69,7 @@ import { MaterialModule } from './material.module';
     trigger('detailExpand', [
       state('collapsed', style({ height: '0px', minHeight: '0' })),
       state('expanded', style({ height: '*' })),
-      transition('expanded <=> collapsed', animate('300ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+      transition('expanded <=> collapsed', animate('300ms cubic-bezier(0.4, 0.0, 0.2, 1)'))
     ])
   ]
 })

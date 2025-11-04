@@ -9,17 +9,9 @@
 
 <ion-content>
   <div class="content w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-    <!--Content-->
     <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
-      <!-- <div class="flex h-9 space-x-2">
-        <span>
-          Gym Occupancy Configurations
-        </span>
-      </div>
-      <mat-divider></mat-divider> -->
 
       <div class="flex w-full mt-3">
-        <!-- <span style="margin: auto 0;">Configurations:</span> -->
         <span class="flex-grow"></span>
         <button [disabled]="!canCreate" matButton="filled" color="primary" (click)="createConfig()">
           Create
@@ -110,7 +102,6 @@
         <no-data-found *ngIf="!isLoading && !dataSource?.length"></no-data-found>
       </section>
     </div>
-    <!--Content-->
   </div>
 </ion-content>
 

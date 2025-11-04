@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { uniqBy } from 'lodash';
-import moment from 'moment';
 import { BasePage } from '../../../../commons/base.page';
 import { FirmwareDeploymentBll } from './firmware-deployment.bll';
 
@@ -101,7 +100,7 @@ export class FirmwareDeploymentPage extends BasePage implements OnInit, OnDestro
 
 
   formatDate(value: string): string {
-    return moment(value).format('MM-DD-YYYY HH:mm:ss');
+    return this.moment(value).format('MM-DD-YYYY HH:mm:ss');
   }
 
   ngOnDestroy(): void {

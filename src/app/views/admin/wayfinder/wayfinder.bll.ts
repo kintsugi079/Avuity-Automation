@@ -89,8 +89,7 @@ export class WayFinderBll extends BaseBll {
   deletePoint;
   //delete variables
 
-  source
-
+  source;
 
   //#endregion Behavior Subjects
 
@@ -174,6 +173,7 @@ export class WayFinderBll extends BaseBll {
       this.isLoading.next(false)
     }
   }
+
   public updatePath(id, mapId: number, type: string, LatLng: string, attachedNodes?, areas?, floorAccess?) {
     this.lastClickedPoint.set('areas', areas)
     const formData = new FormData();
@@ -275,6 +275,7 @@ export class WayFinderBll extends BaseBll {
       this.isLoading.next(false)
     }
   }
+
   public updateAttachedNodes(id, mapId: number, nodes) {
     const formData = new FormData();
     formData.append('id', id);
@@ -307,6 +308,7 @@ export class WayFinderBll extends BaseBll {
       )
     })
   }
+
   updatePathPosition() {
     this.dragFeature = false
     this.disableButtons = false;
@@ -356,10 +358,9 @@ export class WayFinderBll extends BaseBll {
         this.disableButtons = false
         this.isLoading.next(false);
       });
-
     })
-
   }
+
   public updatePosition(id, mapId: number, latLng: string) {
     const formData = new FormData();
     formData.append('id', id);
@@ -388,9 +389,7 @@ export class WayFinderBll extends BaseBll {
         this.disableButtons = false
         this.isLoading.next(false);
       });
-
-    })
-
+    });
   }
 
   public getPath(mapId: number) {
@@ -411,6 +410,7 @@ export class WayFinderBll extends BaseBll {
       )
     })
   }
+
   drawPath(pathPoints) {
     let features = []
     pathPoints.forEach(point => {
@@ -424,8 +424,8 @@ export class WayFinderBll extends BaseBll {
       })
     });
     this.addLayer(features)
-
   }
+
   addLayer(features) {
     let s = new VectorSource({
       features: features,
@@ -435,8 +435,8 @@ export class WayFinderBll extends BaseBll {
       source: s,
     })
     this.map.getValue().addLayer(vectorLayer);
-
   }
+
   getIdByCoor(path, latlng, feature?) {
     latlng = latlng?.length !== 2 ? [latlng.split(',')[0], latlng.split(',')[1]] : latlng;
     return new Promise(async (resolve, reject) => {
@@ -448,6 +448,7 @@ export class WayFinderBll extends BaseBll {
       })
     })
   }
+
   createFeature(type, data) {
     if (type === 'Point') {
       let pointFeature = new Feature({
@@ -539,8 +540,8 @@ export class WayFinderBll extends BaseBll {
       lineFeature.setStyle(style)
       return lineFeature
     }
-
   }
+
   addLineString(points) {
     let lineFeature = new Feature({
       geometry: new LineString(points),
@@ -562,7 +563,6 @@ export class WayFinderBll extends BaseBll {
     })
     this.map.getValue().addLayer(vectorLineLayer);
   }
-
 
   drawFeature(type) {
     this.disableButtons = true;
@@ -664,6 +664,7 @@ export class WayFinderBll extends BaseBll {
 
     });
   }
+
   onSelectFloorAccess(evt) {
     let id = evt.detail.value.floorId
     let checked = evt.detail.checked
@@ -673,7 +674,6 @@ export class WayFinderBll extends BaseBll {
     } else
       this.accessFloors.push(id)
   }
-
 
   selectParent(type) {
     this.getPath(this.mapData.getValue().MapId).then((pathPoints: any) => {
@@ -686,7 +686,6 @@ export class WayFinderBll extends BaseBll {
       } else {
         this.alert.simpleAlert('', '', 'Create a attaching node first', 'ok');
       }
-
     })
   }
 
@@ -699,9 +698,7 @@ export class WayFinderBll extends BaseBll {
       } else {
         this.alert.simpleAlert('', '', 'No nodes exist on this floor', 'ok');
       }
-
-    })
-
+    });
   }
 
   selectDeletePath() {
@@ -713,10 +710,9 @@ export class WayFinderBll extends BaseBll {
       } else {
         this.alert.simpleAlert('', '', 'No nodes exist on this floor', 'ok');
       }
-
-    })
-
+    });
   }
+
   selectHighlightStyle(feature) {
     let styleSelect = new Style({
       text: new Text({
@@ -746,8 +742,7 @@ export class WayFinderBll extends BaseBll {
         styleSelect
       ];
     };
-    return styleClickSelect
-
+    return styleClickSelect;
   }
 
   assignedAreaHighlightStyle(feature) {
@@ -779,9 +774,9 @@ export class WayFinderBll extends BaseBll {
         styleSelect
       ];
     };
-    return styleClickSelect
-
+    return styleClickSelect;
   }
+
   unselectHighlightStyle(feature) {
     let styleUnSelect = new Style({
       text: new Text({
@@ -811,8 +806,7 @@ export class WayFinderBll extends BaseBll {
       ];
     };
     styleUnSelect.getText().setText(feature.get('name'));
-    return styleClickUnselect
-
+    return styleClickUnselect;
   }
 
   selectPath() {
@@ -826,6 +820,7 @@ export class WayFinderBll extends BaseBll {
       }
     })
   }
+
   selectAccessFloorPath() {
     this.getPath(this.mapData.getValue().MapId).then((pathPoints: any) => {
       if (pathPoints?.length > 0 && this.floorList.length > 0) {
@@ -839,6 +834,7 @@ export class WayFinderBll extends BaseBll {
       }
     })
   }
+
   selectAttachNodePath() {
     this.getPath(this.mapData.getValue().MapId).then((pathPoints: any) => {
       if (pathPoints?.length > 0) {
@@ -848,8 +844,7 @@ export class WayFinderBll extends BaseBll {
       } else {
         this.alert.simpleAlert('', '', 'Create a node first', 'ok');
       }
-    })
-
+    });
   }
 
   removeFeaturePoint(feature) {
@@ -865,12 +860,11 @@ export class WayFinderBll extends BaseBll {
           if (removeFeaturePoint) {
             src.removeFeature(removeFeaturePoint)
           }
-
         }
       }
-    })
-
+    });
   }
+
   removeLineFeatureOfPoint(feature) {
     let layers = this.map.getValue().getLayers().getArray()
     layers.forEach(layer => {
@@ -888,11 +882,11 @@ export class WayFinderBll extends BaseBll {
           removeFeatureLineStrings?.forEach((lineString) => {
             src.removeFeature(lineString)
           })
-
         }
       }
     })
   }
+
   removeSingleLineFeature(points) {
     let layers = this.map.getValue().getLayers().getArray()
     layers.forEach(layer => {
@@ -909,10 +903,9 @@ export class WayFinderBll extends BaseBll {
           removeFeatureLineStrings?.forEach((lineString) => {
             src.removeFeature(lineString)
           })
-
         }
       }
-    })
+    });
   }
 
   findFeatureByCoor(coor): any {
@@ -957,10 +950,11 @@ export class WayFinderBll extends BaseBll {
             featureLineStrings = featureLineStrings.concat(lines)
           }
         }
-      })
-      resolve(featureLineStrings)
+      });
+      resolve(featureLineStrings);
     })
   }
+
   async getMapData(floorId: string, mapContainer: string) {
     const protocol = location.protocol;
     this.isLoading.next(true);
@@ -983,8 +977,6 @@ export class WayFinderBll extends BaseBll {
 
       this.map.getValue().getViewport().addEventListener("click", (e) => {
         this.map.getValue().forEachFeatureAtPixel(this.map.getValue().getEventPixel(e), async (feature: Feature, _layer) => {
-
-
           if (feature.getGeometry().getType() === 'Point') {
             this.lastClickedPoint = feature;
             if (!this.disableButtons && feature.getProperties().type === 'entry') {
@@ -1808,8 +1800,7 @@ export class WayFinderBll extends BaseBll {
           })
         }
       }
-    })
-
+    });
   }
 
   refreshRoute() {
@@ -1817,15 +1808,16 @@ export class WayFinderBll extends BaseBll {
     this.getPath(this.mapData.getValue().MapId).then((path) => {
       this.drawPath(path);
     })
-    if (this.source)
+    if (this.source) {
       this.source.map.removeInteraction(this.source.draw);
+    }
   }
 
   cancelAction() {
     this.resetVariables(true)
   }
 
-  resetVariables(isCancel?: boolean) {
+  resetVariables(isCancel?: boolean): void {
     if (this.selectAreas) {
       this.selectedAreas = [];
       this.updatePathAreas(isCancel)
@@ -1871,7 +1863,6 @@ export class WayFinderBll extends BaseBll {
       this.source.map.removeInteraction(this.source.draw);
       this.source = null
     }
-
   }
 
   async popUpNodeInfo(event: Event, entryId?, type?) {
@@ -1893,23 +1884,20 @@ export class WayFinderBll extends BaseBll {
       return await popover.present();
     }
   }
-
-
   //#endregion Actions/Mutations
 
   //#region Observable Getters
-
   public get isLoading$(): Observable<boolean> {
     return this.isLoading.asObservable();
   }
+
   public get wayFinders$(): Observable<UserData[]> {
     return this.wayFinders.asObservable();
   }
+
   public get mapList$(): Observable<mapList[]> {
     return this.mapList.asObservable();
   }
   //#endregion Observable Getters
 
-
 }
-

@@ -3,7 +3,6 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSortModule } from '@angular/material/sort';
@@ -33,7 +32,6 @@ import { DownGatewaysPage } from './down-gateways.page';
     // Material
     MatButtonModule,
     MatCheckboxModule,
-    MatDividerModule,
     MatIconModule,
     MatMenuModule,
     MultiSelectComponent,

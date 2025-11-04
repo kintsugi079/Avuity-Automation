@@ -1,6 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatRippleModule } from '@angular/material/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTableModule } from '@angular/material/table';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../directives/directives.module';
 import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
@@ -11,7 +19,6 @@ import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/
 import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { WeekdaysComponent } from '../../../views/shared/fields/weekdays/weekdays.component';
 import { AreaDetailsComponent } from './area-details/area-details.component';
-import { MaterialModule } from './material.module';
 import { RoutingModule } from './workstation-usage-routing.module';
 import { WorkstationUsagePage } from './workstation-usage.page';
 
@@ -24,7 +31,14 @@ import { WorkstationUsagePage } from './workstation-usage.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    MaterialModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatMenuModule,
+    MatRippleModule,
+    MatTableModule,
+    MatTabsModule,
+    MatTooltipModule,
     MatDateRangeModule,
     SingleSelectComponent,
     MultiSelectComponent,

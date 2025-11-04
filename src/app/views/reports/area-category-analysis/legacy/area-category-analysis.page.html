@@ -100,7 +100,7 @@
           <div class="w-full flex items-center space-x-2">
 
             <div style="width: 18rem;">
-              <mat-date-range required [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
                 [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
               </mat-date-range>
             </div>
@@ -312,7 +312,7 @@
           </div>
           <!--Code Block for white tooltip ends-->
         </div>
-        <div class="flex justify-end relative right-[15px]">
+        <div class="flex items-center">
           <ion-icon *ngIf="!bool1" slot="end"
             src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
           <ion-icon *ngIf="bool1" slot="end" src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
@@ -430,7 +430,7 @@
           </div>
           <!--Code Block for white tooltip ends-->
         </div>
-        <div class="flex justify-end relative right-[15px]">
+        <div class="flex items-center">
           <ion-icon *ngIf="!bool2" slot="end"
             src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
           <ion-icon *ngIf="bool2" slot="end" src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>

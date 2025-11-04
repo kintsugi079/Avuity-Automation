@@ -1,8 +1,8 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { MatCalendar } from '@angular/material/datepicker';
 import { ModalController, NavController } from '@ionic/angular';
-import moment from 'moment-timezone';
 import { Observable } from 'rxjs';
+import { BaseMoment } from '../../../commons/base.moment';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 import { DetailBll } from './detail.bll';
@@ -13,7 +13,7 @@ import { DetailBll } from './detail.bll';
   templateUrl: './detail.page.html',
   styleUrls: ['./detail.page.scss']
 })
-export class DetailPage implements OnInit {
+export class DetailPage extends BaseMoment implements OnInit {
 
   @Input() UserId: any;
   @Input() bll: DetailBll;
@@ -40,15 +40,16 @@ export class DetailPage implements OnInit {
     private storage: StorageService,
     private modalController: ModalController
   ) {
+    super();
     this.isMobileDevice = this.device.isMobile();
   }
 
   ngOnInit(): void {
     this.isLoading$ = this.bll.isLoading$;
     this.bll.getPeopleDetail(this.UserId);
-    this.start = moment().format('YYYY-MM-DDTHH:mm:ss');
-    this.end = moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-    this.timeZone = moment.tz.guess();
+    this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
+    this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
+    this.timeZone = this.zoneName;
   }
 
   closeModal() {
@@ -66,7 +67,7 @@ export class DetailPage implements OnInit {
     }
   }
 
-onDateClick(date: Date): void {
+  onDateClick(date: Date): void {
     this.bll.onDateChange(date);
     if (this.calendar) {
       this.calendar.updateTodaysDate();
@@ -86,11 +87,11 @@ onDateClick(date: Date): void {
         {
           state: {
             floorId: booking.FloorId,
-            date: booking.AreaId ? moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
+            date: booking.AreaId ? this.moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
             userId: booking.UserId,
             groupId: groupId,
-            startTime: booking.AreaId ? moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.AreaId ? moment(booking.EndTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+            startTime: booking.AreaId ? this.moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+            endTime: booking.AreaId ? this.moment(booking.EndTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
             fromCommunity: booking.AreaId ? true : false,
             isFromCommunityGA: booking.AreaId ? false : true,
           }
@@ -100,11 +101,11 @@ onDateClick(date: Date): void {
         {
           state: {
             floorId: booking.FloorId,
-            date: booking.AreaId ? moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
+            date: booking.AreaId ? this.moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DD') : booking.date,
             userId: booking.UserId,
             groupId: groupId,
-            startTime: booking.AreaId ? moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
-            endTime: booking.AreaId ? moment(booking.EndTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+            startTime: booking.AreaId ? this.moment(booking.StartTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
+            endTime: booking.AreaId ? this.moment(booking.EndTimeTz).utc().tz(booking.timeZone).format('YYYY-MM-DDTHH:mm:ss') : null,
             fromCommunity: booking.AreaId ? true : false,
             isFromCommunityGA: booking.AreaId ? false : true
           }

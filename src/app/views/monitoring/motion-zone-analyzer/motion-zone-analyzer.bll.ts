@@ -269,7 +269,11 @@ export class MotionZoneAnalyzerBll extends BaseReportBll {
 
   async onLoadSensorConfig(areaId, sensorId, config){
     this.isLoading.next(true);
-    this.areas.find(i=>i.id==areaId).sensors.find(i=>i.SensorId==sensorId).config = config;
+    const area = this.areas?.find(i => i.id == areaId);
+    const sensor = area?.sensors?.find(i => i.SensorId == sensorId);
+    if (sensor) {
+      sensor.config = config;
+    }
     this.isLoading.next(false);
   }
 
