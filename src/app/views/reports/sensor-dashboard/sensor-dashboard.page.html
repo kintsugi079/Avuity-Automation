@@ -397,13 +397,13 @@
             </div>
           </div>
           <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
-            <div *ngIf="isLoadingtemperatureChart || (isTempLoading$|async)"
+            <div *ngIf="isLoadingTemperatureChart || (isTempLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div
                 class="border-t-transparent border-solid animate-spin  rounded-full border-primary border-4 h-10 w-10">
               </div>
             </div>
-            <div [hidden]="isLoadingtemperatureChart || (isTempLoading$|async)" style="text-align:center w-full">
+            <div [hidden]="isLoadingTemperatureChart || (isTempLoading$|async)" style="text-align:center w-full">
               <div *ngIf="bll.noDataTemperature" class="h-96 w-full flex justify-center items-center">
                 <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
               </div>
@@ -463,13 +463,13 @@
             </div>
           </div>
           <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
-            <div *ngIf="isLoadingsoundChart || (isSoundLoading$|async)"
+            <div *ngIf="isLoadingSoundChart || (isSoundLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div
                 class="border-t-transparent border-solid animate-spin  rounded-full border-primary border-4 h-10 w-10">
               </div>
             </div>
-            <div [hidden]="isLoadingsoundChart || (isSoundLoading$|async)" style="text-align:center w-full">
+            <div [hidden]="isLoadingSoundChart || (isSoundLoading$|async)" style="text-align:center w-full">
               <div *ngIf="bll.noDataSound" class="h-96 w-full flex justify-center items-center">
                 <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
               </div>
@@ -521,13 +521,13 @@
             </div>
           </div>
           <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
-            <div *ngIf="isLoadingavgUtilizationChart || (isUtilLoading$|async)"
+            <div *ngIf="isLoadingAvgUtilizationChart || (isUtilLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div
                 class="border-t-transparent border-solid animate-spin  rounded-full border-primary border-4 h-10 w-10">
               </div>
             </div>
-            <div [hidden]="isLoadingavgUtilizationChart || (isUtilLoading$|async)" style="text-align:center w-full">
+            <div [hidden]="isLoadingAvgUtilizationChart || (isUtilLoading$|async)" style="text-align:center w-full">
               <div *ngIf="bll.noDataUtil" class="h-96 w-full flex justify-center items-center">
                 <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
               </div>
