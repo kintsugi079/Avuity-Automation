@@ -39,3 +39,14 @@
     cursor: default;
   }
 }
+
+
+::ng-deep .mat-mdc-option {
+  .mat-pseudo-checkbox-minimal {
+    margin-left: 5px !important;
+    margin-right: 5px;
+  } 
+  .mat-pseudo-checkbox::after {
+    --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--primary);
+  }
+}
