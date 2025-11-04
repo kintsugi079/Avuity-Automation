@@ -420,7 +420,7 @@
                 </ng-template>
               </ion-popover>
             </div>
-            <div *ngIf="bll.areaTypes?.length>0" class="w-1/4">
+            <div *ngIf="bll.areaTypes?.length > 0" class="w-1/4">
               <p class="text-gray-800 font-medium text-sm py-1">Filter By Area Type</p>
               <ion-select mode="md" [(ngModel)]="bll.selectedAreaTypes" (ionChange)="bll.applyFilters()"
                 class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
@@ -428,13 +428,13 @@
                 [interfaceOptions]="{size: 'cover'}">
                 <ion-select-option *ngFor="let areaType of bll.areaTypes" value="{{ areaType.AreaTypeId }}"
                   class="text-xs">
-                  <span *ngIf="areaType.AreaTypeName.length>0">{{areaType.AreaTypeName}}</span>
+                  <span *ngIf="areaType.AreaTypeName.length > 0">{{areaType.AreaTypeName}}</span>
                   <span *ngIf="areaType.AreaTypeName.length<1">{{areaType.AreaTypeId}}</span>
                 </ion-select-option>
 
               </ion-select>
             </div>
-            <div *ngIf="bll.amenities?.length>0" class="w-1/4">
+            <div *ngIf="bll.amenities?.length > 0" class="w-1/4">
               <p class="text-gray-800 font-medium text-sm py-1">Filter By Amenities</p>
               <ion-select mode="md" [(ngModel)]="bll.selectedAmenities" (ionChange)="bll.applyFilters()"
                 class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
@@ -442,7 +442,7 @@
                 [interfaceOptions]="{size: 'cover'}">
                 <ion-select-option *ngFor="let amenity of bll.amenities" value="{{ amenity.AmenityId }}"
                   class="text-xs">
-                  <span *ngIf="amenity.Name.length>0">{{amenity.Name}}</span>
+                  <span *ngIf="amenity.Name.length > 0">{{amenity.Name}}</span>
                   <span *ngIf="amenity.Name.length<1">{{amenity.AmenityId}}</span>
                 </ion-select-option>
               </ion-select>

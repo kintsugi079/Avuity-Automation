@@ -55,7 +55,7 @@
 
             </div>
 
-            <div class="flex flex-row space-x-2" *ngIf="bll.allCategories?.length>1 && bll.allAreaTypes?.length>0">
+            <div class="flex flex-row space-x-2" *ngIf="bll.allCategories?.length>1 && bll.allAreaTypes?.length > 0">
               <div style="width: 19rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
                 <ion-select mode="md" (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"

@@ -530,7 +530,7 @@
           <div *ngIf="!(isLoading$ | async)">
             <!-- Upcoming Bookings -->
             <div *ngIf="selectedSegmentWeb === 'upcomingBookings' || selectedSegmentWeb === 'all'">
-              <div *ngIf="selectedSegmentWeb === 'all' && (home$ | async).data.length>0 "
+              <div *ngIf="selectedSegmentWeb === 'all' && (home$ | async).data.length > 0"
                 class="m-2 text-gray-700 text-xs font-semibold">
                 Upcoming Bookings
               </div>
@@ -601,7 +601,7 @@
             <!-- General Admissions -->
 
             <div *ngIf="(selectedSegmentWeb === 'generalAdmissions' || selectedSegmentWeb === 'all')">
-              <div *ngIf="selectedSegmentWeb === 'all' && (home$ | async).generalAdmissions.length>0"
+              <div *ngIf="selectedSegmentWeb === 'all' && (home$ | async).generalAdmissions.length > 0"
                 class="m-2 text-gray-700 text-xs font-semibold">
                 General Admissions
               </div>
@@ -825,7 +825,7 @@
         </div>
       </div>
     </div>
-    <div *ngIf="favorites.length>0">
+    <div *ngIf="favorites.length > 0">
       <div>
         <span class="ml-2 mb-1 text-sm font-semibold text-gray-700">Favorites</span>
       </div>

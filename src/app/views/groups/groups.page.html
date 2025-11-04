@@ -99,7 +99,7 @@
             <span class="text-gray-500 text-xs font-bold"> No members found.</span>
           </div>
 
-          <div class="w-full" *ngIf="group.members.length>0">
+          <div class="w-full" *ngIf="group.members.length > 0">
             <div class="flex flex-row mt-1 mb-3 ml-2 w-full">
               <div class="w-7" *ngFor="let member of group.members | slice:0:5; let i=index">
                 <ion-avatar *ngIf="$any(member).picture===null" class="initials-avatar" slot="start">
@@ -187,7 +187,7 @@
               translate}}</span>
           </div>
 
-          <div class="w-full" *ngIf="group.members.length>0">
+          <div class="w-full" *ngIf="group.members.length > 0">
             <div class="flex flex-row mt-1 mb-3 ml-2 w-full">
               <div class="w-7" *ngFor="let member of group.members | slice:0:5; let i=index">
                 <ion-avatar *ngIf="$any(member).picture===null" class="initials-avatar" slot="start">

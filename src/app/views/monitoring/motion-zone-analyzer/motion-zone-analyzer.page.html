@@ -89,7 +89,7 @@
 
     </div>
 
-    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.areas.length>0">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.areas.length > 0">
       <p class="text-gray-800 font-medium text-sm py-1">Filter Results By</p>
       <div style="width: 52.1rem;">
         <ion-segment [(ngModel)]="bll.filterOptions.filterBy" (ionChange)="bll.filterSensor()">
@@ -161,7 +161,7 @@
 
     </div>
 
-    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.areas.length>0">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.areas.length > 0">
 
       <mat-paginator #paginator *ngIf="bll.filteredAreas.length > 0" (page)="bll.handlePageEvent($event)" [pageSize]="bll.areaPaging.perPage"
         [pageSizeOptions]="[10, 25, 50, 100]" [pageIndex]="bll.areaPaging.currentPage"

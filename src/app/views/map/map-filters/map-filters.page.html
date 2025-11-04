@@ -21,7 +21,7 @@
     <!--Capacity-->
     <!--Neighborhood-->
     <div *ngIf="selectedFilter == 'neighborhood'" class="custom-segment w-full flex flex-wrap justify-center">
-      <div *ngIf="(bll.neighborhoods$ | async).length>0" class="flex overflow-auto">
+      <div *ngIf="(bll.neighborhoods$ | async).length > 0" class="flex overflow-auto">
         <div class="p-2 ml-1 border-gray-100 rounded-xl min-w-fit cursor-pointer" id="{{n.Id}}"
           *ngFor="let n of (bll.neighborhoods$ | async)" (click)="onNeighborhoodSelect(n)">
           <ion-label class="pb-1" [ngClass]="checkSelectedNeighborhood(n) ? 'text-white' : 'text-black'">
@@ -50,7 +50,7 @@
 
     <!--Amenities-->
     <div *ngIf="selectedFilter == 'amenities'" class="custom-segment w-full flex flex-wrap justify-center">
-      <div class="flex" *ngIf="(bll.amenities$ | async).length>0">
+      <div class="flex" *ngIf="(bll.amenities$ | async).length > 0">
         <div id="{{am.AmenityId}}" *ngFor="let am of (bll.amenities$ | async)" (click)="onAmenitySelect(am)"
           class="p-2 ml-1 border-gray-100 rounded-xl min-w-fit cursor-pointer">
           <ion-label [ngClass]="checkSelectedAmenities(am) ? 'text-white' : 'text-black'">{{am.Name}}</ion-label>

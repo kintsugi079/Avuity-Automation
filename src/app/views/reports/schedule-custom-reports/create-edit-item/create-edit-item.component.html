@@ -23,7 +23,8 @@
             <tr>
               <td colspan="4">
                 <div>
-                  <p class="text-gray-800 font-medium text-sm py-1">Report Name<ion-text color="danger"> *</ion-text></p>
+                  <p class="text-gray-800 font-medium text-sm py-1">Report Name<ion-text color="danger"> *</ion-text>
+                  </p>
                   <input formControlName="reportName" type="text" maxlength="45"
                     class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
                   <ion-text color="danger" *ngIf="basicForm.controls.reportName.invalid  &&
@@ -168,11 +169,11 @@
               <td colspan="2"></td>
             </tr>
 
-            <tr *ngIf="bll.locationTableData.length>0">
+            <tr *ngIf="bll.locationTableData.length > 0">
               <td colspan="2" class="text-sm">Selected Space</td>
               <td colspan="2" class="text-sm" style="text-align: right;"></td>
             </tr>
-            <tr *ngIf="bll.locationTableData.length>0 && customReport.groupBy=='NEIGHBORHOOD' && !validFloors">
+            <tr *ngIf="bll.locationTableData.length > 0 && customReport.groupBy == 'NEIGHBORHOOD' && !validFloors">
               <td colspan="4" class="text-sm">
                 <div class="flex items-center">
                   <mat-icon color="primary" class="icon-sm">info</mat-icon>
@@ -181,7 +182,7 @@
                 </div>
               </td>
             </tr>
-            <tr *ngIf="bll.locationTableData.length>0">
+            <tr *ngIf="bll.locationTableData.length > 0">
               <td colspan="4">
                 <div class="w-full" style="max-height: 300px;overflow: auto;border-top: 1px solid #ccc;">
 
@@ -231,7 +232,7 @@
               </td>
             </tr>
 
-            <tr *ngIf="bll.selectedFloors.length>0">
+            <tr *ngIf="bll.selectedFloors.length > 0">
               <td colspan="4">
                 <div class="w-full" style="margin-bottom: -10px;font-weight: 600;margin-top: 20px;">
                   <ion-label class="text-sm text-grey">Filter and Grouping Options</ion-label>
@@ -239,7 +240,7 @@
               </td>
             </tr>
 
-            <tr *ngIf="bll.selectedFloors.length>0">
+            <tr *ngIf="bll.selectedFloors.length > 0">
               <td colspan="2">
                 <div class="w-full">
                   <mat-multi-select [model]="getControl('AreaCategory')" [options]="bll.areaCategories"
@@ -257,7 +258,7 @@
               </td>
             </tr>
 
-            <tr *ngIf="bll.selectedFloors.length>0">
+            <tr *ngIf="bll.selectedFloors.length > 0">
               <td colspan="4">
                 <div class="w-full">
                   <mat-multi-select [model]="getControl('Neighborhood')" [options]="bll.neighborhoods"
@@ -267,7 +268,7 @@
               </td>
             </tr>
 
-            <tr *ngIf="bll.selectedFloors.length>0">
+            <tr *ngIf="bll.selectedFloors.length > 0">
               <td colspan="4">
                 <div class="w-full">
                   <ion-label class="text-sm text-black">Group Data By</ion-label>
@@ -327,7 +328,7 @@
           </tr>
           <tr>
             <td colspan="4" style="height: 460px;">
-              <div style="width: 100%;min-height: 460px;" *ngIf="bll.allFields.length>0">
+              <div style="width: 100%;min-height: 460px;" *ngIf="bll.allFields.length > 0">
                 <ngx-dual-listbox allTitle="All Fields" selectedTitle="Selected Field(s)" [items]="bll.allFields"
                   [(selectedItems)]="selectedFields">
                   <ng-template #templateItem let-item="data">

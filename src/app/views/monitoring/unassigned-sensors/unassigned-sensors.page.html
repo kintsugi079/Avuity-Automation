@@ -1,7 +1,4 @@
-<ion-progress-bar *ngIf="(bll.isLoading$|async) || (bll.isResponseLoading$|async)"
-  type="indeterminate"></ion-progress-bar>
 <ion-header>
-  <!--Header-->
   <div class="flex items-center justify-start bg-white h-12 w-full">
     <ion-label class="pl-8 pr-2 text-center text-lg font-bold text-gray-800">Unassigned Sensors</ion-label>
     <div class="relative md:mt-0" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
@@ -26,13 +23,14 @@
       </div>
     </div>
   </div>
-  <!--Header-->
+  <ion-progress-bar *ngIf="(bll.isLoading$|async) || (bll.isResponseLoading$|async)"
+    type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
   <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
 
-    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.sensorList.length>0">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.sensorList.length > 0">
       <p class="text-gray-800 font-medium text-sm py-1">Filter Results By</p>
 
       <div class="flex flex-row space-x-2" style="margin-top: 15px;">
@@ -103,12 +101,11 @@
 
     </div>
 
+    <div class="bg-white m-4 mt-0 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.sensorList.length > 0">
 
-    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]" *ngIf="bll.sensorList.length>0">
-
-      <mat-paginator #paginator *ngIf="bll.filteredSensors.length > 0" (page)="bll.handlePageEvent($event)" [pageSize]="bll.sensorPaging.perPage"
-        [pageSizeOptions]="[10, 25, 50, 100]" [pageIndex]="bll.sensorPaging.currentPage"
-        [length]="bll.sensorPaging.totalCount"></mat-paginator>
+      <mat-paginator #paginator *ngIf="bll.filteredSensors.length > 0" (page)="bll.handlePageEvent($event)"
+        [pageSize]="bll.sensorPaging.perPage" [pageSizeOptions]="[10, 25, 50, 100]"
+        [pageIndex]="bll.sensorPaging.currentPage" [length]="bll.sensorPaging.totalCount"></mat-paginator>
 
       <table *ngFor="let sensor of bll.getSensors()" class="table">
         <tr>
@@ -130,8 +127,8 @@
                 <td style="width:calc(50% - 120px);">
                   <h3 style="margin-left: 15px;">{{ bll.getImage(sensor.SensorId)}}</h3>
                   <div style="width:calc(100% - 20px);">
-                    <motion-zone-map [sensorId]="sensor.SensorId" [areaId]="sensor.AreaId" [areas]="[]" [viewOnly]="true"
-                      (onLoadSensorConfig)="onLoadSensorConfig($event)"></motion-zone-map>
+                    <motion-zone-map [sensorId]="sensor.SensorId" [areaId]="sensor.AreaId" [areas]="[]"
+                      [viewOnly]="true" (onLoadSensorConfig)="onLoadSensorConfig($event)"></motion-zone-map>
                   </div>
                 </td>
                 <td style="vertical-align: top;width:50%;margin-left: 15px;">
@@ -147,10 +144,10 @@
           </td>
         </tr>
       </table>
-      <mat-paginator *ngIf="bll.filteredSensors.length > 0" (page)="bll.handlePageEvent($event)" [pageSize]="bll.sensorPaging.perPage"
-        [pageSizeOptions]="[10, 25, 50, 100]" [pageIndex]="bll.sensorPaging.currentPage"
-        [length]="bll.sensorPaging.totalCount"></mat-paginator>
-      <no-data-found *ngIf="bll.filteredSensors.length === 0"></no-data-found>   
+      <mat-paginator *ngIf="bll.filteredSensors.length > 0" (page)="bll.handlePageEvent($event)"
+        [pageSize]="bll.sensorPaging.perPage" [pageSizeOptions]="[10, 25, 50, 100]"
+        [pageIndex]="bll.sensorPaging.currentPage" [length]="bll.sensorPaging.totalCount"></mat-paginator>
+      <no-data-found *ngIf="bll.filteredSensors.length === 0"></no-data-found>
     </div>
   </div>
 </ion-content>
