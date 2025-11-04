@@ -14,9 +14,9 @@
   <div class="px-4 h-auto space-y-7 py-4 bg-primary-background">
     <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
     <div class="rounded-md bg-white p-4 shadow pb-10">
-      <div class="relative flex flex-row">
+      <div class="relative flex flex-row pb-5">
         <form class="flex flex-row w-full" [formGroup]="sensorForm">
-          <div class="w-2/6 p-2">
+          <div class="w-2/6 mr-5">
             <ion-label class="text-md text-black">Location<ion-text color="danger">*</ion-text></ion-label>
             <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md"
               (ionChange)="onLocationChanged()" formControlName="locationId" interface="popover"
@@ -30,7 +30,7 @@
               </ion-select-option>
             </ion-select>
           </div>
-          <div class="w-2/6 p-2">
+          <div class="w-2/6">
             <ion-label class="text-md text-black">Building<ion-text color="danger">*</ion-text></ion-label>
             <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md"
               (ionChange)="onBuildingChanged()" formControlName="buildingId" interface="popover"
@@ -45,7 +45,7 @@
             </ion-select>
           </div>
         </form>
-        <div class="w-1/6 p-2 absolute top-0 right-0">
+        <div class="w-1/6 absolute top-0 right-0">
           <ion-label class="text-md text-black">Filter By:</ion-label>
           <ion-select mode="md"
             class="w-full min-w-full py-1 pl-2 text-sm bg-primary text-white border-2 border-primary rounded-md"
@@ -184,8 +184,8 @@
     </div>
     <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
 
-    <div class="rounded-xl bg-white shadow pb-10" [hidden]="(isLoading$|async)">
-      <div class="relative flex flex-row bg-gray-50 p-4 rounded-md">
+    <div class="rounded-xl bg-white shadow" [hidden]="(isLoading$|async)">
+      <div class="relative flex flex-row p-2 rounded-md">
         <div class="w-2/6 p-2">
           <ion-label class="text-md text-black">Area Category<ion-text color="danger">*</ion-text></ion-label>
           <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md"
@@ -213,7 +213,7 @@
         </div>
       </div>
       <div class="px-4 py-4 ">
-        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
           <ion-label class="text-md text-black">Utilization Over Time </ion-label>
           <!--Code Block for white tooltip starts-->
           <div class="relative md:mt-0" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)">
@@ -240,7 +240,7 @@
           <!--Code Block for white tooltip ends-->
 
         </div>
-        <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+        <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
           <div style="text-align:center w-full">
             <div *ngIf="bll.noDataUtilization" class="h-96 w-full flex justify-center items-center">
               <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
@@ -256,7 +256,7 @@
         </div>
         <div class="flex space-x-2 w-full pt-2">
           <div class="w-1/2 py-2">
-            <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+            <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
               <ion-label class="text-md text-black">Occupancy / Capacity Over Time</ion-label>
               <!--Code Block for white tooltip starts-->
               <div class="relative md:mt-0" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)">
@@ -283,7 +283,7 @@
               </div>
               <!--Code Block for white tooltip ends-->
             </div>
-            <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+            <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
               <div style="text-align:center w-full">
                 <div *ngIf="bll.noDataOccupancy" class="h-96 w-full flex justify-center items-center">
                   <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
@@ -299,7 +299,7 @@
             </div>
           </div>
           <div class="w-1/2 py-2">
-            <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+            <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
               <ion-label class="text-md text-black">Avg. People vs. Avg. Occupancy </ion-label>
               <!--Code Block for white tooltip starts-->
               <div class="relative md:mt-0" (mouseover)="mouseover(3)" (mouseleave)="mouseleave(3)">
@@ -327,7 +327,7 @@
               <!--Code Block for white tooltip ends-->
 
             </div>
-            <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+            <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
               <div style="text-align:center w-full">
                 <div *ngIf="bll.noDataOccupancy" class="h-96 w-full flex justify-center items-center">
                   <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
@@ -344,7 +344,7 @@
           </div>
         </div>
         <div class="py-2">
-          <div class="flex flex-row justify-between border-2 border-b-0 border-[#EDEDED] rounded-md px-2">
+          <div class="flex flex-row justify-between border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2">
             <div class="flex flex-row items-center space-x-1 ">
               <ion-label class="text-md text-black">Temperature</ion-label>
               <!--Code Block for white tooltip starts-->
@@ -394,7 +394,7 @@
                 &gt;= {{tempInF?'87°F':'30°C'}}</ion-label>
             </div>
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
             <div *ngIf="isLoadingtemperatureChart || (isTempLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div
@@ -412,7 +412,7 @@
           </div>
         </div>
         <div class="py-2">
-          <div class="flex flex-row justify-between border-2 border-b-0 border-[#EDEDED] rounded-md px-2">
+          <div class="flex flex-row justify-between border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2">
             <div class="flex flex-row items-center space-x-1 ">
               <ion-label class="text-md text-black">Sound</ion-label>
               <!--Code Block for white tooltip starts-->
@@ -460,7 +460,7 @@
                 class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">&gt;=80dB</ion-label>
             </div>
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
             <div *ngIf="isLoadingsoundChart || (isSoundLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div
@@ -478,7 +478,7 @@
           </div>
         </div>
         <div class="py-2">
-          <div class="flex flex-row justify-between border-2 border-b-0 border-[#EDEDED] rounded-md px-2">
+          <div class="flex flex-row justify-between border-2 border-b-0 graph-header rounded-md px-2">
             <div class="flex flex-row items-center space-x-1 ">
               <ion-label class="text-md text-black">Utilization</ion-label>
 
@@ -518,7 +518,7 @@
                 class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">76-100%</ion-label>
             </div>
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
             <div *ngIf="isLoadingavgUtilizationChart || (isUtilLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div

@@ -13,7 +13,7 @@
     <div class="rounded-md bg-white p-4 shadow pb-10">
       <div class="relative flex flex-row">
         <form class="flex flex-row w-full" [formGroup]="bookingDashboardForm">
-          <div class="w-2/6 p-2">
+          <div class="w-2/6 mr-5">
             <ion-label class="text-md text-black">Location<ion-text color="danger">*</ion-text></ion-label>
             <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md"
               (ionChange)="onLocationChanged()" formControlName="locationId" interface="popover"
@@ -27,7 +27,7 @@
               </ion-select-option>
             </ion-select>
           </div>
-          <div class="w-2/6 p-2">
+          <div class="w-2/6">
             <ion-label class="text-md text-black">Building<ion-text color="danger">*</ion-text></ion-label>
             <ion-select mode="md" class="min-w-fit py-1 pl-2 text-md border-2 rounded-md"
               (ionChange)="onBuildingChanged()" formControlName="buildingId" interface="popover"
@@ -42,7 +42,7 @@
             </ion-select>
           </div>
         </form>
-        <div class="w-1/6 p-2 absolute top-0 right-0">
+        <div class="w-1/6  absolute top-0 right-0">
           <ion-label class="text-md text-black">Filter By:</ion-label>
           <ion-select mode="md"
             class="w-full min-w-full py-1 pl-2 text-sm bg-primary text-white border-2 border-primary rounded-md"
@@ -161,7 +161,7 @@
         </div>
       </div>
       <div class="py-2">
-        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
           <div class="flex flex-row space-x-1 items-center">
             <ion-label class="text-md text-black">Booking Utilization by Workstation</ion-label>
             <!--Code Block for white tooltip starts-->
@@ -185,7 +185,7 @@
           </div>
           <!--Code Block for white tooltip ends-->
         </div>
-        <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+        <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
           <div style="text-align:center w-full">
             <div class="resize_chart">
               <div id="UtilizationbyWSChart" class="w-full h-full"></div>
@@ -194,7 +194,7 @@
         </div>
       </div>
       <div class="py-2">
-        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
           <div class="flex flex-row space-x-1 items-center">
             <ion-label class="text-md text-black">Booking Utilization by Time</ion-label>
             <!--Code Block for white tooltip starts-->
@@ -219,7 +219,7 @@
           </div>
           <!--Code Block for white tooltip ends-->
         </div>
-        <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+        <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
           <div style="text-align:center w-full">
             <div class="resize_chart">
               <div id="UtilizationbyTimeChart" class="w-full h-full"></div>
@@ -229,7 +229,7 @@
       </div>
       <div class="flex flex-row space-x-2">
         <div class="w-full py-2">
-          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
             <div class="flex flex-row space-x-1 items-center">
               <ion-label class="text-md text-black">Most Booked Floors</ion-label>
               <!--Code Block for white tooltip starts-->
@@ -253,7 +253,7 @@
             </div>
             <!--Code Block for white tooltip ends-->
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
             <div style="text-align:center w-full">
               <div class="resize_chart">
                 <div id="MostBookedChart" class="w-full h-full"></div>
@@ -262,7 +262,7 @@
           </div>
         </div>
         <div class="w-full py-2">
-          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
             <div class="flex flex-row space-x-1 items-center">
               <ion-label class="text-md text-black">Least Booked Floors</ion-label>
               <!--Code Block for white tooltip starts-->
@@ -286,7 +286,7 @@
             </div>
             <!--Code Block for white tooltip ends-->
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
             <div style="text-align:center w-full">
               <div class="resize_chart">
                 <div id="LeastBookedChart" class="w-full h-full"></div>
@@ -297,7 +297,7 @@
       </div>
       <div class="flex flex-row space-x-2">
         <div class="w-full py-2">
-          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
             <div class="flex flex-row space-x-1 items-center">
               <ion-label class="text-md text-black">Busiest Day of the Week</ion-label>
               <!--Code Block for white tooltip starts-->
@@ -322,7 +322,7 @@
             </div>
             <!--Code Block for white tooltip ends-->
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
             <div style="text-align:center w-full">
               <div class="resize_chart resize_pie_chart">
                 <div id="BusiestDayChart" class="w-full h-full"></div>
@@ -331,7 +331,7 @@
           </div>
         </div>
         <div class="w-full py-2">
-          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+          <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
             <div class="flex flex-row space-x-1 items-center">
               <ion-label class="text-md text-black">Days Booked in Advance</ion-label>
               <!--Code Block for white tooltip starts-->
@@ -357,7 +357,7 @@
             </div>
             <!--Code Block for white tooltip ends-->
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
             <div style="text-align:center w-full">
               <div class="resize_chart resize_pie_chart">
                 <div id="DaysBookedChart" class="w-full h-full"></div>
@@ -367,7 +367,7 @@
         </div>
       </div>
       <div class="py-2">
-        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
+        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
           <div class="flex flex-row space-x-1 items-center">
             <ion-label class="text-md text-black">Amenities</ion-label>
             <!--Code Block for white tooltip starts-->
@@ -391,7 +391,7 @@
           </div>
           <!--Code Block for white tooltip ends-->
         </div>
-        <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
+        <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
           <div style="text-align:center w-full">
             <div class="resize_chart resize_amenities_chart">
               <div id="AmenitiesChart" class="w-full h-full"></div>

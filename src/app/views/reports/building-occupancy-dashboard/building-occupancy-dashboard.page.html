@@ -42,7 +42,7 @@
         <div class="w-[12rem]">
           <p class="text-gray-800 font-medium text-sm py-1">Time</p>
           <div class="custom-form-field flex items-center rounded-md  h-8 shadow-sm border-gray-300 bg-white">
-            <div class="custom-infix-form-field flex  rounded-md items-center h-8 border-2 border-gray-300">
+            <div class="custom-infix-form-field flex  rounded-md items-center h-8 border-2 border-gray-300 w-[140px]">
               <mat-select class="custom-mat-select" disableOptionCentering [(ngModel)]="bll.startTime"
                 (selectionChange)="changeTimeValues()">
                 <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
