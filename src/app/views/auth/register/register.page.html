@@ -1,4 +1,4 @@
-<div class="bg-white h-full px-5" *ngIf="isMobileDevice">
+<div *ngIf="isMobileDevice" class="bg-white h-full px-5">
   <div class="pt-16">
     <ion-icon src="./../../../../assets/icon/svg/chevron-back-outline.svg"
       class="h-4 w-4 p-2 border-gray-200 rounded-full border-2 text-primary " (click)="backToLogin()"></ion-icon>
@@ -115,7 +115,8 @@
 
   </div>
 </div>
-<div class="flex bg-white h-screen w-screen" *ngIf="!isMobileDevice">
+
+<div *ngIf="!isMobileDevice" class="flex bg-white h-screen w-screen">
   <div class="flex-1 flex flex-row py-4 sm:px-6">
     <div class="mx-auto w-5/6 h-fit">
       <h2 class="text-3xl font-bold text-black translate-y-4">

@@ -70,9 +70,7 @@ export class LoginBll extends BaseBll {
                       }
 
                       this.nav.navigateRoot('tabs/wayfinder-route', {
-                        state: {
-                          entryId: +entryId
-                        }
+                        state: { entryId: +entryId }
                       });
                     }
                   } else {
@@ -92,10 +90,8 @@ export class LoginBll extends BaseBll {
                 this.errorSubject.next(true);
                 if (error.error?.message.includes('reset')) {
                   this.nav.navigateRoot('password-reset');
-                  this.toast.presentToast(error.error?.message);
-                } else {
-                  this.toast.presentToast(error.error?.message);
                 }
+                this.toast.presentToast(error.error?.message, 6000);
                 break;
               case HttpStatusCode.TooManyRequests:
                 this.errorSubject.next(true);
