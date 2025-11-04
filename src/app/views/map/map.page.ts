@@ -359,9 +359,7 @@ export class MapPage extends BasePage {
   }
 
   private async createMap(timeZone?: string): Promise<void> {
-    if (!timeZone) {
-      console.warn('No timezone found');
-    } else {
+    if (timeZone) {
       this.bll.timeZone = timeZone;
       if (!this.fromCalendar) {
         this.date = this.moment(this.moment(this.date).tz(timeZone).format('YYYY-MM-DD')).toDate();
