@@ -15,7 +15,7 @@
   <div class="px-4 h-auto space-y-7 py-4 bg-primary-background">
     <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
     <div class="rounded-md bg-white p-4 shadow pb-10">
-      <div class="relative flex flex-row pb-5">
+      <div class="relative flex flex-row">
         <form class="flex flex-row w-full" [formGroup]="sensorForm">
           <div class="w-2/6 p-2">
             <ion-label class="text-md text-black">Location<ion-text color="danger"> *</ion-text></ion-label>
@@ -46,21 +46,19 @@
             </ion-select>
           </div>
         </form>
-        <<<<<<< HEAD <div class="w-1/6 p-2 absolute top-0 right-0">
-          =======
-          <div class="w-1/6 absolute top-0 right-0">
-            >>>>>>> origin/avuity-dev
-            <ion-label class="text-md text-black">Filter By:</ion-label>
-            <ion-select mode="md" class="w-full h-8 text-sm bg-primary text-white border-2 border-primary rounded-md"
-              (ionChange)="onDateFilterChange(filter)" [(ngModel)]="filter" interface="popover"
-              label-placement="floating">
-              <ion-select-option class="min-w-fit text-md" value="last-7-days">Last 7 Days</ion-select-option>
-              <ion-select-option class="min-w-fit text-md" value="last-week">Last Week</ion-select-option>
-              <ion-select-option class="min-w-fit text-md" value="this-month">This Month</ion-select-option>
-              <ion-select-option class="min-w-fit text-md" value="last-month">Last Month</ion-select-option>
-              <ion-select-option class="min-w-fit text-md" value="last-3-months">Last 3 Months</ion-select-option>
-            </ion-select>
-          </div>
+
+        <div class="w-1/6 p-2 absolute top-0 right-0">
+          <ion-label class="text-md text-black">Filter By:</ion-label>
+          <ion-select mode="md" class="w-full h-8 text-sm bg-primary text-white border-2 border-primary rounded-md"
+            (ionChange)="onDateFilterChange(filter)" [(ngModel)]="filter" interface="popover"
+            label-placement="floating">
+            <ion-select-option class="min-w-fit text-md" value="last-7-days">Last 7 Days</ion-select-option>
+            <ion-select-option class="min-w-fit text-md" value="last-week">Last Week</ion-select-option>
+            <ion-select-option class="min-w-fit text-md" value="this-month">This Month</ion-select-option>
+            <ion-select-option class="min-w-fit text-md" value="last-month">Last Month</ion-select-option>
+            <ion-select-option class="min-w-fit text-md" value="last-3-months">Last 3 Months</ion-select-option>
+          </ion-select>
+        </div>
       </div>
 
       <div class="grid grid-cols-3 gap-4">
@@ -124,8 +122,9 @@
                 </svg>
               </button>
             </div>
+
             <div class="border-t border-gray-200 p-4">
-              <div class="space-y-1 flex flex-col h-96 overflow-y-scroll">
+              <div class="space-y-1 flex flex-col h-96 overflow-y-auto">
                 <div
                   class="w-full rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
                   <div class="w-1/3">
@@ -188,8 +187,8 @@
     </div>
     <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
 
-    <div class="rounded-xl bg-white shadow" [hidden]="(isLoading$|async)">
-      <div class="relative flex flex-row p-2 rounded-md">
+    <div class="rounded-xl bg-white shadow pb-10" [hidden]="(isLoading$|async)">
+      <div class="relative flex flex-row bg-gray-50 p-4 rounded-md">
         <div class="w-2/6 p-2">
           <ion-label class="text-md text-black">Area Category<ion-text color="danger"> *</ion-text></ion-label>
           <ion-select mode="md" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
@@ -243,7 +242,7 @@
           <!--Code Block for white tooltip ends-->
 
         </div>
-        <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
+        <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
           <div style="text-align:center w-full">
             <div *ngIf="bll.noDataUtilization" class="h-96 w-full flex justify-center items-center">
               <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
@@ -259,8 +258,7 @@
         </div>
         <div class="flex space-x-2 w-full pt-2">
           <div class="w-1/2 py-2">
-            <div
-              class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
+            <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
               <ion-label class="text-md text-black">Occupancy / Capacity Over Time</ion-label>
               <!--Code Block for white tooltip starts-->
               <div class="relative md:mt-0" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)">
@@ -287,7 +285,7 @@
               </div>
               <!--Code Block for white tooltip ends-->
             </div>
-            <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
+            <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
               <div style="text-align:center w-full">
                 <div *ngIf="bll.noDataOccupancy" class="h-96 w-full flex justify-center items-center">
                   <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
@@ -303,8 +301,7 @@
             </div>
           </div>
           <div class="w-1/2 py-2">
-            <div
-              class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-2 py-3">
+            <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] rounded-md px-2 py-3">
               <ion-label class="text-md text-black">Avg. People vs. Avg. Occupancy </ion-label>
               <!--Code Block for white tooltip starts-->
               <div class="relative md:mt-0" (mouseover)="mouseover(3)" (mouseleave)="mouseleave(3)">
@@ -332,7 +329,7 @@
               <!--Code Block for white tooltip ends-->
 
             </div>
-            <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
+            <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
               <div style="text-align:center w-full">
                 <div *ngIf="bll.noDataOccupancy" class="h-96 w-full flex justify-center items-center">
                   <label class="label-info" style="font-size: 34px;opacity: 0.4;font-weight: 500;">No Data</label>
@@ -399,7 +396,7 @@
                 &gt;= {{tempInF?'87°F':'30°C'}}</ion-label>
             </div>
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
             <div *ngIf="isLoadingtemperatureChart || (isTempLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div
@@ -465,7 +462,7 @@
                 class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">&gt;=80dB</ion-label>
             </div>
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
             <div *ngIf="isLoadingsoundChart || (isSoundLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div
@@ -523,7 +520,7 @@
                 class="text-sm border-2 text-[#FF6569] border-[#FF6569] bg-[#FEE3E3] rounded-md px-3 py-1">76-100%</ion-label>
             </div>
           </div>
-          <div class="border-2 border-[#EDEDED] rounded-md graph-body" style="width:100%;">
+          <div class="border-2 border-[#EDEDED] rounded-md" style="width:100%;">
             <div *ngIf="isLoadingavgUtilizationChart || (isUtilLoading$|async)"
               class="h-96 w-full flex justify-center items-center">
               <div
