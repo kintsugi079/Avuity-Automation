@@ -9,387 +9,385 @@
 
 <ion-content>
 
-  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-    <!--Content-->
-    <div id="filters">
-      <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED] relative">
-        <div class="w-full flex flex-col">
-          <div class="w-full flex items-center gap-x-1">
-            <form class="flex items-center justify-evenly gap-x-1 w-full" [formGroup]="formGroup" novalidate>
-              <div class="w-1/3">
-                <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" formControlName="locationId"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  placeholder="Select Location" label-placement="floating">
-                  <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
-                    {{location.locationName}}
-                  </ion-select-option>
-                </ion-select>
-              </div>
-              <div class="w-1/3">
-                <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select mode="md" [attr.disabled]="!bll.selectedLocation" [interfaceOptions]="{size: 'cover'}"
-                  formControlName="buildingId" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
-                  placeholder="Select Building" interface="popover" label-placement="floating">
-                  <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{building.buildingId}}">
-                    {{building.buildingName}}
-                  </ion-select-option>
-                </ion-select>
-              </div>
-              <div class="w-1/3" (click)="bll.warnMaxFloors()">
-                <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-                <ion-select mode="md" [attr.disabled]="bll.floorsData.length >= 4 || !bll.selectedBuilding"
-                  formControlName="floorId" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
-                  [multiple]="true" interface="popover" [interfaceOptions]="{size: 'cover'}" placeholder="Select Floors"
-                  label-placement="floating">
-                  <ion-select-option *ngFor="let floor of bll.assets?.floors" [value]="floor">
-                    {{floor.floorName}}
-                  </ion-select-option>
-                </ion-select>
-              </div>
-            </form>
-          </div>
-          <div class="mt-2 flex flex-wrap items-center" *ngIf="bll.floorsData.length > 0">
-            <ion-label class="px-2">
-              <span class="text-sm font-bold text-primary">
-                Selected Floors
-              </span>
-            </ion-label>
-            <div *ngFor="let floor of bll.floorsData; let i = index">
-              <ion-chip [disabled]="bll.floorsToggle"
-                class="disabled:cursor-not-allowed bg-primary-background-light rounded-md">
-                <ion-label class="text-primary text-sm" (click)="bll.showFloorPlan(i)">
-                  {{floor.floorName}}
-                </ion-label>
-                <svg (click)="bll.removeSelectedFloor(floor);stopEvent($event)" xmlns="http://www.w3.org/2000/svg"
-                  fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                  class="w-6 h-6 text-primary pl-2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </ion-chip>
-            </div>
-          </div>
-          <div *ngIf="(bll.floorsData.length >= 1 && bll.selectedBuilding)"
-            class="w-full flex items-center gap-x-1 mt-2">
-
+  <!-- <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll"> -->
+  <!--Content-->
+  <div id="filters">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED] relative">
+      <div class="w-full flex flex-col">
+        <div class="w-full flex items-center gap-x-1">
+          <form class="flex items-center justify-evenly gap-x-1 w-full" [formGroup]="formGroup" novalidate>
             <div class="w-1/3">
-              <multi-select [options]="bll.allNeighborhoods" [model]="bll.neighborhoodIds" label="Neighborhoods"
-                [placeholder]="bll.allNeighborhoods?.length > 0 ? 'Select Neighborhoods' : 'No Neighborhoods'"
-                allSelectedText="All Neighborhoods" labelKey="name" valueKey="NeighborhoodId"
-                (change)="bll.onNeighborhoodsChange()">
-              </multi-select>
-            </div>
-
-            <div class="w-1/3">
-              <p class="text-gray-800 font-medium text-sm py-1">Area Categories</p>
-              <ion-select mode="md" [selectedText]="bll.selectedCategory" [(ngModel)]="bll.selectedCategory"
-                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
-                [interfaceOptions]="{size: 'cover'}" interface="popover" label-placement="floating">
-                <ion-select-option *ngFor="let area of bll.allCategories" value="{{area.categoryName}}">
-                  {{area.categoryName}}
+              <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+              <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" formControlName="locationId"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                placeholder="Select Location" label-placement="floating">
+                <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
+                  {{location.locationName}}
                 </ion-select-option>
               </ion-select>
             </div>
+            <div class="w-1/3">
+              <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+              <ion-select mode="md" [attr.disabled]="!bll.selectedLocation" [interfaceOptions]="{size: 'cover'}"
+                formControlName="buildingId" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
+                placeholder="Select Building" interface="popover" label-placement="floating">
+                <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{building.buildingId}}">
+                  {{building.buildingName}}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            <div class="w-1/3" (click)="bll.warnMaxFloors()">
+              <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
+              <ion-select mode="md" [attr.disabled]="bll.floorsData.length >= 4 || !bll.selectedBuilding"
+                formControlName="floorId" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
+                [multiple]="true" interface="popover" [interfaceOptions]="{size: 'cover'}" placeholder="Select Floors"
+                label-placement="floating">
+                <ion-select-option *ngFor="let floor of bll.assets?.floors" [value]="floor">
+                  {{floor.floorName}}
+                </ion-select-option>
+              </ion-select>
+            </div>
+          </form>
+        </div>
+        <div class="mt-2 flex flex-wrap items-center" *ngIf="bll.floorsData.length > 0">
+          <ion-label class="px-2">
+            <span class="text-sm font-bold text-primary">
+              Selected Floors
+            </span>
+          </ion-label>
+          <div *ngFor="let floor of bll.floorsData; let i = index">
+            <ion-chip [disabled]="bll.floorsToggle"
+              class="disabled:cursor-not-allowed bg-primary-background-light rounded-md">
+              <ion-label class="text-primary text-sm" (click)="bll.showFloorPlan(i)">
+                {{floor.floorName}}
+              </ion-label>
+              <svg (click)="bll.removeSelectedFloor(floor);stopEvent($event)" xmlns="http://www.w3.org/2000/svg"
+                fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                class="w-6 h-6 text-primary pl-2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </ion-chip>
           </div>
         </div>
-        <div class="w-full flex flex-col">
-          <div class="w-full flex flex-wrap items-center gap-x-1 mt-2">
-            <div class="w-1/4">
-              <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
-                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
-              </mat-date-range>
-            </div>
+        <div *ngIf="(bll.floorsData.length >= 1 && bll.selectedBuilding)" class="w-full flex items-center gap-x-1 mt-2">
 
-            <div class="w-1/4">
-              <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-              <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
-                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                    [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
-                </div>
-                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                    [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
-                </div>
-              </div>
-              <ion-text color="danger" *ngIf="bll.timeError">
-                <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                    color="danger" size="small"></ion-icon>
-                  <span>End Time must be greater than Start Time</span>
-                </div>
-              </ion-text>
-            </div>
-
-            <div class="w-2/5 field">
-              <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
-              <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
-                <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
-                  [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
-                  [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
-                  class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
-                  <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
-                </button>
-              </div>
-            </div>
+          <div class="w-1/3">
+            <multi-select [options]="bll.allNeighborhoods" [model]="bll.neighborhoodIds" label="Neighborhoods"
+              [placeholder]="bll.allNeighborhoods?.length > 0 ? 'Select Neighborhoods' : 'No Neighborhoods'"
+              allSelectedText="All Neighborhoods" labelKey="name" valueKey="NeighborhoodId"
+              (change)="bll.onNeighborhoodsChange()">
+            </multi-select>
           </div>
-          <div class="mt-6">
-            <button id="searchButton" size="large" (click)="onSearch()"
-              class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
-              [disabled]="!canSearch">
-              <span class="text-white text-xl font-medium">Search</span>
-              <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate"
-                class="text-white w-5 h-5 ml-2" size="small">
-              </ion-spinner>
-              <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
-                src="./../../../../assets/icon/svg/search-outline.svg">
-              </ion-icon>
-            </button>
+
+          <div class="w-1/3">
+            <p class="text-gray-800 font-medium text-sm py-1">Area Categories</p>
+            <ion-select mode="md" [selectedText]="bll.selectedCategory" [(ngModel)]="bll.selectedCategory"
+              class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
+              [interfaceOptions]="{size: 'cover'}" interface="popover" label-placement="floating">
+              <ion-select-option *ngFor="let area of bll.allCategories" value="{{area.categoryName}}">
+                {{area.categoryName}}
+              </ion-select-option>
+            </ion-select>
           </div>
         </div>
       </div>
-    </div>
-    <div id="heatMap" class="w-full h-full" [hidden]="!bll.loadMap">
-      <div class="w-full px-4 flex items-start -top-4 justify-start">
-        <div
-          class="w-full h-full flex flex-col p-8 rounded-md shadow-lg bg-white items-start border-2 border-[#EDEDED]">
-          <div class="w-full mb-4">
-            <div class="flex-grow items-start opacity-50">
-              <ion-icon name="alert-circle-outline" size="default" style="margin-bottom: -2px;"></ion-icon>
-              <span class="text-sm"> Area updates to neighborhoods, area categories, or area types can affect data
-                calculations depending on the date selection.</span>
+      <div class="w-full flex flex-col">
+        <div class="w-full flex flex-wrap items-center gap-x-1 mt-2">
+          <div class="w-1/4">
+            <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+            </mat-date-range>
+          </div>
+
+          <div class="w-1/4">
+            <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
+            <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                  [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
+              </div>
+              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                  [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
+              </div>
             </div>
-            <div class="relative md:mt-0 w-full cursor-pointer" (mouseover)="mouseover()" (mouseleave)="mouseleave()">
-              <div class="right-0 -top-6 absolute">
-                <svg id="Date-popover" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                  xmlns="http://www.w3.org/2000/svg">
-                  <g clip-path="url(#clip0_2840_5431)">
-                    <path
-                      d="M11 7H13V9H11V7ZM11 11H13V17H11V11ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
-                      fill="#0165C3" />
-                  </g>
-                  <defs>
-                    <clipPath id="clip0_2840_5431">
-                      <rect width="24" height="24" fill="white" />
-                    </clipPath>
-                  </defs>
-                </svg>
+            <ion-text color="danger" *ngIf="bll.timeError">
+              <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
+                <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
+                  color="danger" size="small"></ion-icon>
+                <span>End Time must be greater than Start Time</span>
               </div>
+            </ion-text>
+          </div>
 
-              <!--Code Block for white tooltip starts-->
-              <div *ngIf="tooltipHeatmap == 1" (mouseover)="mouseover()" (mouseleave)="mouseleave()"
-                (focus)="mouseover()" role="tooltip"
-                class="z-10 transition duration-1000 ease-in-out w-[30em] -top-6 absolute right-6 h-fit flex flex-col shadow-xl bg-gray-50 p-4 rounded">
-                <p class="text-base font-bold text-gray-800 pb-1">Data Calculation Info<br></p>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-11">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mt-0.5" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="1">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12
-                        8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-2 w-full">
-                        <strong>Time Used:</strong> Average of percent of time occupied by at least 1 person in each 15
-                        minute interval for above date/time range.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-11">
-                      <svg class="h-4 w-4 mt-0.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                          d="M6 1V3H5C3.89 3 3 3.89 3 5V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H11.1C12.36 22.24 14.09 23 16 23C19.87 23 23 19.87 23 16C23 14.09 22.24 12.36 21 11.1V5C21 4.46957 20.7893 3.96086 20.4142 3.58579C20.0391 3.21071 19.5304 3 19 3H18V1H16V3H8V1M5 5H19V7H5M5 9H19V9.67C18.09 9.24 17.07 9 16 9C12.13 9 9 12.13 9 16C9 17.07 9.24 18.09 9.67 19H5M16 11.15C18.68 11.15 20.85 13.32 20.85 16C20.85 18.68 18.68 20.85 16 20.85C13.32 20.85 11.15 18.68 11.15 16C11.15 13.32 13.32 11.15 16 11.15ZM15 13V16.69L18.19 18.53L18.94 17.23L16.5 15.82V13H15Z"
-                          fill="black" />
-                      </svg>
-
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-2 w-full">
-                        <strong>Avg. Hours/Day:</strong> Average hours used per day for the above date/time range based
-                        on time occupied by at least 1 person in 15 minute intervals.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-10">
-                      <svg class="h-4 w-4 mt-0.5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                          d="M19.672 13.3333C20.96 13.3333 22.0053 14.3787 22.0053 15.6667V20H22V20.3333C22 20.5986 21.8946 20.8529 21.7071 21.0404C21.5196 21.228 21.2652 21.3333 21 21.3333C20.7348 21.3333 20.4804 21.228 20.2929 21.0404C20.1054 20.8529 20 20.5986 20 20.3333V17.3333H20.0053V15.6667C20.0053 15.5783 19.9702 15.4935 19.9077 15.431C19.8452 15.3685 19.7604 15.3333 19.672 15.3333H12.336C12.2476 15.3333 12.1628 15.3685 12.1003 15.431C12.0378 15.4935 12.0027 15.5783 12.0027 15.6667V20H12V20.3333C12 20.5986 11.8946 20.8529 11.7071 21.0404C11.5196 21.228 11.2652 21.3333 11 21.3333C10.7348 21.3333 10.4804 21.228 10.2929 21.0404C10.1054 20.8529 10 20.5986 10 20.3333V17.3333H10.0027V15.6667C10.0027 14.3787 11.0467 13.3333 12.336 13.3333H19.672ZM27.3333 15.6667V20.3333C27.3333 20.5986 27.4387 20.8529 27.6262 21.0404C27.8138 21.228 28.0681 21.3333 28.3333 21.3333C28.5985 21.3333 28.8529 21.228 29.0404 21.0404C29.228 20.8529 29.3333 20.5986 29.3333 20.3333V15.6667C29.3333 15.0478 29.0875 14.4543 28.6499 14.0168C28.2123 13.5792 27.6188 13.3333 27 13.3333H22.5C22.9573 13.8867 23.256 14.576 23.324 15.3333H27C27.0884 15.3333 27.1732 15.3685 27.2357 15.431C27.2982 15.4935 27.3333 15.5783 27.3333 15.6667ZM2.66666 20.3333C2.66666 20.5986 2.77202 20.8529 2.95956 21.0404C3.14709 21.228 3.40145 21.3333 3.66666 21.3333C3.93188 21.3333 4.18623 21.228 4.37377 21.0404C4.56131 20.8529 4.66666 20.5986 4.66666 20.3333V15.6667C4.66666 15.5783 4.70178 15.4935 4.7643 15.431C4.82681 15.3685 4.91159 15.3333 5 15.3333H8.684C8.75032 14.5987 9.0376 13.9015 9.508 13.3333H5C4.38116 13.3333 3.78767 13.5792 3.35008 14.0168C2.9125 14.4543 2.66666 15.0478 2.66666 15.6667V20.3333ZM16 4C17.0609 4 18.0783 4.42143 18.8284 5.17157C19.5786 5.92172 20 6.93913 20 8C20 9.06087 19.5786 10.0783 18.8284 10.8284C18.0783 11.5786 17.0609 12 16 12C14.9391 12 13.9217 11.5786 13.1716 10.8284C12.4214 10.0783 12 9.06087 12 8C12 6.93913 12.4214 5.92172 13.1716 5.17157C13.9217 4.42143 14.9391 4 16 4ZM16 6C15.4696 6 14.9609 6.21071 14.5858 6.58579C14.2107 6.96086 14 7.46957 14 8C14 8.53043 14.2107 9.03914 14.5858 9.41421C14.9609 9.78929 15.4696 10 16 10C16.5304 10 17.0391 9.78929 17.4142 9.41421C17.7893 9.03914 18 8.53043 18 8C18 7.46957 17.7893 6.96086 17.4142 6.58579C17.0391 6.21071 16.5304 6 16 6ZM24.6667 5.33333C25.5507 5.33333 26.3986 5.68452 27.0237 6.30964C27.6488 6.93477 28 7.78261 28 8.66667C28 9.55072 27.6488 10.3986 27.0237 11.0237C26.3986 11.6488 25.5507 12 24.6667 12C23.7826 12 22.9348 11.6488 22.3096 11.0237C21.6845 10.3986 21.3333 9.55072 21.3333 8.66667C21.3333 7.78261 21.6845 6.93477 22.3096 6.30964C22.9348 5.68452 23.7826 5.33333 24.6667 5.33333ZM24.6667 7.33333C24.313 7.33333 23.9739 7.47381 23.7239 7.72386C23.4738 7.97391 23.3333 8.31305 23.3333 8.66667C23.3333 9.02029 23.4738 9.35943 23.7239 9.60948C23.9739 9.85952 24.313 10 24.6667 10C25.0203 10 25.3594 9.85952 25.6095 9.60948C25.8595 9.35943 26 9.02029 26 8.66667C26 8.31305 25.8595 7.97391 25.6095 7.72386C25.3594 7.47381 25.0203 7.33333 24.6667 7.33333ZM7.33333 5.33333C8.21739 5.33333 9.06523 5.68452 9.69035 6.30964C10.3155 6.93477 10.6667 7.78261 10.6667 8.66667C10.6667 9.55072 10.3155 10.3986 9.69035 11.0237C9.06523 11.6488 8.21739 12 7.33333 12C6.44928 12 5.60143 11.6488 4.97631 11.0237C4.35119 10.3986 4 9.55072 4 8.66667C4 7.78261 4.35119 6.93477 4.97631 6.30964C5.60143 5.68452 6.44928 5.33333 7.33333 5.33333ZM7.33333 7.33333C6.97971 7.33333 6.64057 7.47381 6.39052 7.72386C6.14047 7.97391 6 8.31305 6 8.66667C6 9.02029 6.14047 9.35943 6.39052 9.60948C6.64057 9.85952 6.97971 10 7.33333 10C7.68695 10 8.02609 9.85952 8.27614 9.60948C8.52619 9.35943 8.66666 9.02029 8.66666 8.66667C8.66666 8.31305 8.52619 7.97391 8.27614 7.72386C8.02609 7.47381 7.68695 7.33333 7.33333 7.33333ZM3.66666 22.6667C3.40145 22.6667 3.14709 22.772 2.95956 22.9596C2.77202 23.1471 2.66666 23.4015 2.66666 23.6667V24.3333C2.66666 25.6594 3.19345 26.9312 4.13113 27.8689C5.06881 28.8066 6.34058 29.3333 7.66666 29.3333H24.3333C25.6594 29.3333 26.9312 28.8066 27.8689 27.8689C28.8065 26.9312 29.3333 25.6594 29.3333 24.3333V23.6667C29.3333 23.4015 29.228 23.1471 29.0404 22.9596C28.8529 22.772 28.5985 22.6667 28.3333 22.6667H3.66666ZM7.66666 27.3333C6.92875 27.3333 6.21672 27.0613 5.66672 26.5694C5.11672 26.0774 4.76732 25.4 4.68533 24.6667H27.3147C27.2327 25.4 26.8833 26.0774 26.3333 26.5694C25.7833 27.0613 25.0712 27.3333 24.3333 27.3333H7.66666Z"
-                          fill="black" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-2 w-full">
-                        <strong>Avg. People/peak:</strong> Average People in area and max number of people detected in
-                        the area for above date/time range.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-6">
-                      <svg class="h-4 w-4 mt-0.5" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                          d="M8.76845 16.5369C13.0588 16.5369 16.5369 13.0588 16.5369 8.76845C16.5369 4.47806 13.0588 1 8.76845 1C4.47805 1 1 4.47806 1 8.76845C1 13.0588 4.47805 16.5369 8.76845 16.5369Z"
-                          stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <path
-                          d="M27.0462 16.5369C31.3366 16.5369 34.8147 13.0588 34.8147 8.76845C34.8147 4.47806 31.3366 1 27.0462 1C22.7558 1 19.2778 4.47806 19.2778 8.76845C19.2778 13.0588 22.7558 16.5369 27.0462 16.5369Z"
-                          stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        <path
-                          d="M17.9073 25C22.1977 25 25.6758 21.5219 25.6758 17.2315C25.6758 12.9412 22.1977 9.4631 17.9073 9.4631C13.6169 9.4631 10.1389 12.9412 10.1389 17.2315C10.1389 21.5219 13.6169 25 17.9073 25Z"
-                          stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-2 w-full">
-                        <strong>Capacity:</strong> Capacity of area.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-6">
-                      <svg class="h-4 w-4 mt-0.5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                          d="M25 10.5C25 9.57174 24.6313 8.6815 23.9749 8.02513C23.3185 7.36875 22.4283 7 21.5 7C20.5717 7 19.6815 7.36875 19.0251 8.02513C18.3687 8.6815 18 9.57174 18 10.5C18 11.4283 18.3687 12.3185 19.0251 12.9749C19.6815 13.6313 20.5717 14 21.5 14C22.4283 14 23.3185 13.6313 23.9749 12.9749C24.6313 12.3185 25 11.4283 25 10.5ZM21.5 5C22.9587 5 24.3576 5.57946 25.3891 6.61091C26.4205 7.64236 27 9.04131 27 10.5C27 11.9587 26.4205 13.3576 25.3891 14.3891C24.3576 15.4205 22.9587 16 21.5 16C20.0413 16 18.6424 15.4205 17.6109 14.3891C16.5795 13.3576 16 11.9587 16 10.5C16 9.04131 16.5795 7.64236 17.6109 6.61091C18.6424 5.57946 20.0413 5 21.5 5ZM11 12C11 11.4696 10.7893 10.9609 10.4142 10.5858C10.0391 10.2107 9.53043 10 9 10C8.46957 10 7.96086 10.2107 7.58579 10.5858C7.21071 10.9609 7 11.4696 7 12C7 12.5304 7.21071 13.0391 7.58579 13.4142C7.96086 13.7893 8.46957 14 9 14C9.53043 14 10.0391 13.7893 10.4142 13.4142C10.7893 13.0391 11 12.5304 11 12ZM9 8C10.0609 8 11.0783 8.42143 11.8284 9.17157C12.5786 9.92172 13 10.9391 13 12C13 13.0609 12.5786 14.0783 11.8284 14.8284C11.0783 15.5786 10.0609 16 9 16C7.93913 16 6.92172 15.5786 6.17157 14.8284C5.42143 14.0783 5 13.0609 5 12C5 10.9391 5.42143 9.92172 6.17157 9.17157C6.92172 8.42143 7.93913 8 9 8ZM30 21C30 20.2044 29.6839 19.4413 29.1213 18.8787C28.5587 18.3161 27.7956 18 27 18H16C15.2044 18 14.4413 18.3161 13.8787 18.8787C13.3161 19.4413 13 20.2044 13 21V21.226C13.002 21.3193 13.0086 21.4124 13.02 21.505C13.04 21.678 13.077 21.913 13.15 22.191C13.3421 22.9244 13.6821 23.6107 14.149 24.208C15.319 25.71 17.52 27 21.5 27C25.48 27 27.68 25.71 28.851 24.208C29.3183 23.6108 29.6586 22.9244 29.851 22.191C29.9274 21.8968 29.9763 21.5962 29.997 21.293C29.998 21.2707 29.9986 21.2483 29.999 21.226V21.203L30 21.195V21ZM28 21.178V21.19C27.9861 21.3581 27.9577 21.5248 27.915 21.688C27.825 22.036 27.642 22.506 27.274 22.979C26.569 23.883 25.02 25 21.5 25C17.98 25 16.43 23.883 15.726 22.98C15.427 22.5973 15.2092 22.1577 15.086 21.688C15.043 21.5248 15.0142 21.3582 15 21.19L14.999 21.178V21C14.999 20.7348 15.1044 20.4804 15.2919 20.2929C15.4794 20.1054 15.7338 20 15.999 20H27C27.2652 20 27.5196 20.1054 27.7071 20.2929C27.8946 20.4804 28 20.7348 28 21V21.178ZM12.523 24.492C11.593 24.808 10.436 25 9 25C5.799 25 3.98 24.047 2.987 22.875C2.504 22.305 2.257 21.727 2.132 21.283C2.06462 21.045 2.02141 20.8007 2.003 20.554L2.002 20.518L2.001 20.496V20.458C2.00087 20.1352 2.06436 19.8155 2.18784 19.5172C2.31132 19.2189 2.49236 18.9479 2.72064 18.7196C2.94891 18.4914 3.21993 18.3103 3.51821 18.1868C3.81649 18.0634 4.13617 17.9999 4.459 18H12.648C12.148 18.559 11.785 19.243 11.613 20H4.459C4.209 20 4.007 20.199 4.001 20.446C4.01083 20.5455 4.02957 20.6439 4.057 20.74C4.119 20.96 4.247 21.268 4.514 21.583C5.02 22.182 6.201 23 9 23C10.165 23 11.049 22.858 11.721 22.65C11.8989 23.2992 12.169 23.9195 12.523 24.492Z"
-                          fill="black" />
-                      </svg>
-
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-2 w-full">
-                        <strong>Average Occupancy:</strong> Average occupancy for above date/time range.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-6">
-                      <svg class="h-4 w-4 mt-0.5" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-                        <g data-name="volume, sound, audio, speaker, loud, music, loudspeaker"
-                          id="volume_sound_audio_speaker_loud_music_loudspeaker">
-                          <path
-                            d="M18.47,6.12a1,1,0,0,0-1,0L8.7,12H3a1,1,0,0,0-1,1v6a1,1,0,0,0,1,1H8.7l8.75,5.83A1,1,0,0,0,19,25V7A1,1,0,0,0,18.47,6.12ZM4,14H8v4H4Zm13,9.13-7-4.67V13.54l7-4.67Z" />
-                          <path
-                            d="M22.6,11.2a1,1,0,0,0-1.2,1.6,4,4,0,0,1,0,6.4,1,1,0,0,0-.2,1.4,1,1,0,0,0,.8.4,1,1,0,0,0,.6-.2,6,6,0,0,0,0-9.6Z" />
-                          <path
-                            d="M27.75,9.34a1,1,0,1,0-1.5,1.32c2.35,2.65,2.35,8,0,10.68a1,1,0,0,0,.09,1.41,1,1,0,0,0,1.41-.09C30.74,19.3,30.74,12.7,27.75,9.34Z" />
-                        </g>
-                      </svg>
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-2 w-full">
-                        <strong>Sound:</strong> Average sound level for above date/time range.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-6">
-                      <svg class="h-4 w-4 mt-0.5" version="1.1" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                        <g id="layer1">
-                          <path
-                            d="M 10 0.029296875 L 9.4941406 0.048828125 L 8.9941406 0.11328125 L 8.4980469 0.21875 L 8.015625 0.36523438 L 7.5449219 0.55273438 L 7.0917969 0.78125 L 6.6601562 1.0429688 L 6.2519531 1.3417969 L 5.8710938 1.6738281 L 5.5175781 2.0371094 L 5.1992188 2.4296875 L 4.9140625 2.8457031 L 4.6621094 3.2832031 L 4.4511719 3.7421875 L 4.2792969 4.21875 L 4.1484375 4.7050781 L 4.0566406 5.203125 L 4.0078125 5.7070312 L 4.0039062 6.2109375 L 4.0410156 6.7148438 L 4.1191406 7.2128906 L 4.2441406 7.7050781 L 4.40625 8.1835938 L 4.6074219 8.6445312 L 4.8476562 9.0917969 L 5.125 9.5136719 L 5.4726562 10.029297 L 5.7871094 10.564453 L 6.0664062 11.121094 L 6.3105469 11.691406 L 6.5195312 12.275391 L 6.6933594 12.875 L 6.8261719 13.480469 L 6.921875 14.09375 L 6.9804688 14.712891 L 7 15.333984 L 7 18.003906 L 7.0195312 18.287109 L 7.0800781 18.564453 L 7.1796875 18.832031 L 7.3183594 19.082031 L 7.4882812 19.310547 L 7.6914062 19.513672 L 7.9179688 19.683594 L 8.1699219 19.820312 L 8.4375 19.919922 L 8.7148438 19.980469 L 9 20 L 11 20 L 11.285156 19.980469 L 11.5625 19.919922 L 11.830078 19.820312 L 12.082031 19.683594 L 12.310547 19.513672 L 12.511719 19.310547 L 12.681641 19.082031 L 12.820312 18.832031 L 12.919922 18.564453 L 12.980469 18.287109 L 13 18.003906 L 13 15.333984 L 13.019531 14.712891 L 13.078125 14.09375 L 13.173828 13.480469 L 13.306641 12.875 L 13.480469 12.275391 L 13.689453 11.691406 L 13.933594 11.121094 L 14.212891 10.564453 L 14.527344 10.029297 L 14.875 9.5136719 L 15.152344 9.0917969 L 15.392578 8.6445312 L 15.59375 8.1835938 L 15.757812 7.7050781 L 15.880859 7.2128906 L 15.958984 6.7148438 L 15.996094 6.2109375 L 15.992188 5.7070312 L 15.943359 5.203125 L 15.853516 4.7050781 L 15.722656 4.21875 L 15.548828 3.7421875 L 15.337891 3.2832031 L 15.087891 2.8457031 L 14.800781 2.4296875 L 14.482422 2.0371094 L 14.128906 1.6738281 L 13.748047 1.3417969 L 13.339844 1.0429688 L 12.908203 0.78125 L 12.455078 0.55273438 L 11.986328 0.36523438 L 11.501953 0.21875 L 11.005859 0.11328125 L 10.505859 0.048828125 L 10 0.029296875 z M 10 1.0273438 L 10.457031 1.0488281 L 10.908203 1.1113281 L 11.353516 1.2148438 L 11.787109 1.3574219 L 12.205078 1.5390625 L 12.607422 1.7597656 L 12.984375 2.0136719 L 13.337891 2.3027344 L 13.664062 2.6230469 L 13.958984 2.9707031 L 14.222656 3.34375 L 14.449219 3.7402344 L 14.638672 4.15625 L 14.789062 4.5859375 L 14.898438 5.0273438 L 14.970703 5.4785156 L 15 5.9335938 L 14.986328 6.390625 L 14.931641 6.8417969 L 14.835938 7.2871094 L 14.699219 7.7246094 L 14.525391 8.1445312 L 14.3125 8.5488281 L 14.0625 8.9296875 L 13.699219 9.4707031 L 13.365234 10.03125 L 13.068359 10.609375 L 12.806641 11.205078 L 12.578125 11.814453 L 12.388672 12.439453 L 12.236328 13.070312 L 12.121094 13.710938 L 12.044922 14.357422 L 12.005859 15.007812 L 7.9941406 15.007812 L 7.9550781 14.357422 L 7.8789062 13.710938 L 7.7636719 13.070312 L 7.6113281 12.439453 L 7.421875 11.814453 L 7.1933594 11.205078 L 6.9316406 10.609375 L 6.6347656 10.03125 L 6.3007812 9.4707031 L 5.9375 8.9296875 L 5.6894531 8.5488281 L 5.4746094 8.1445312 L 5.3007812 7.7246094 L 5.1640625 7.2871094 L 5.0703125 6.8417969 L 5.015625 6.390625 L 5.0019531 5.9335938 L 5.03125 5.4785156 L 5.1015625 5.0273438 L 5.2109375 4.5859375 L 5.3613281 4.15625 L 5.5507812 3.7402344 L 5.7792969 3.34375 L 6.0410156 2.9707031 L 6.3359375 2.6230469 L 6.6621094 2.3027344 L 7.015625 2.0136719 L 7.3945312 1.7597656 L 7.7949219 1.5390625 L 8.2128906 1.3574219 L 8.6464844 1.2148438 L 9.0917969 1.1113281 L 9.5449219 1.0488281 L 10 1.0273438 z M 8 16.005859 L 12 16.005859 L 12 18.003906 L 11.982422 18.197266 L 11.921875 18.384766 L 11.830078 18.556641 L 11.707031 18.708984 L 11.554688 18.832031 L 11.382812 18.923828 L 11.193359 18.980469 L 11 19 L 9 19 L 8.8066406 18.980469 L 8.6171875 18.923828 L 8.4453125 18.832031 L 8.2929688 18.708984 L 8.1699219 18.556641 L 8.078125 18.384766 L 8.0175781 18.197266 L 8 18.003906 L 8 16.005859 z "
-                            style="fill:#222222; fill-opacity:1; stroke:none; stroke-width:0px;" />
-                        </g>
-                      </svg>
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-2 w-full">
-                        <strong>Light:</strong> Average light level for above date/time range.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-6 mt-0.5">
-                      <ion-icon src="./../../../../assets/icon/svg/thermometer.svg"></ion-icon>
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-2 w-full">
-                        <strong>Temperature:</strong> Average temperature for above date/time range.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex flex-row items-start justify-start py-1">
-                  <div class="flex flex-row items-start">
-                    <div class="flex w-5 -ml-0.5">
-                      <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512">
-                        <title>Water</title>
-                        <path
-                          d="M400 320c0 88.37-55.63 144-144 144s-144-55.63-144-144c0-94.83 103.23-222.85 134.89-259.88a12 12 0 0118.23 0C296.77 97.15 400 225.17 400 320z"
-                          fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32" />
-                        <path d="M344 328a72 72 0 01-72 72" fill="none" stroke="currentColor" stroke-linecap="round"
-                          stroke-linejoin="round" stroke-width="32" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p class="text-sm text-gray-800 px-[14px] w-full">
-                        <strong>Humidity:</strong> Average humidity level for above date/time range.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!--Code Block for white tooltip ends-->
+          <div class="w-2/5 field">
+            <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+            <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
+              <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+                [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+                class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+                <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
+              </button>
             </div>
           </div>
-          <div id="mapHeader" class="w-full flex flex-col">
-            <div class="w-full flex items-center gap-x-1">
-              <div class="w-1/4">
-                <p class="text-gray-800 font-medium text-sm py-1">Highlight By</p>
-                <div [(ngModel)]="selectedHighlight" id="highlight-by" ngDefaultControl name="highlight-by"
-                  class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
-                  <div class="flex items-center">
-                    <img class="mx-4 w-[14px] h-[14px]" src="../../../assets/icon/svg/{{selectedIcon}}.svg" alt="">
-                    <span class="text-[12px] text-black">{{selectedHighlight}}</span>
+        </div>
+        <div class="mt-6">
+          <button id="searchButton" size="large" (click)="onSearch()"
+            class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+            [disabled]="!canSearch">
+            <span class="text-white text-xl font-medium">Search</span>
+            <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+              size="small">
+            </ion-spinner>
+            <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
+              src="./../../../../assets/icon/svg/search-outline.svg">
+            </ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="heatMap" class="w-full mb-4" [hidden]="!bll.loadMap">
+    <div class="w-full px-4 flex items-start -top-4 justify-start">
+      <div class="w-full h-full flex flex-col p-8 rounded-md shadow-lg bg-white items-start border-2 border-[#EDEDED]">
+        <div class="w-full mb-4">
+          <div class="flex-grow items-start opacity-50">
+            <ion-icon name="alert-circle-outline" size="default" style="margin-bottom: -2px;"></ion-icon>
+            <span class="text-sm"> Area updates to neighborhoods, area categories, or area types can affect data
+              calculations depending on the date selection.</span>
+          </div>
+          <div class="relative md:mt-0 w-full cursor-pointer" (mouseover)="mouseover()" (mouseleave)="mouseleave()">
+            <div class="right-0 -top-6 absolute">
+              <svg id="Date-popover" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_2840_5431)">
+                  <path
+                    d="M11 7H13V9H11V7ZM11 11H13V17H11V11ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
+                    fill="#0165C3" />
+                </g>
+                <defs>
+                  <clipPath id="clip0_2840_5431">
+                    <rect width="24" height="24" fill="white" />
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+
+            <!--Code Block for white tooltip starts-->
+            <div *ngIf="tooltipHeatmap == 1" (mouseover)="mouseover()" (mouseleave)="mouseleave()" (focus)="mouseover()"
+              role="tooltip"
+              class="z-10 transition duration-1000 ease-in-out w-[30em] -top-6 absolute right-6 h-fit flex flex-col shadow-xl bg-gray-50 p-4 rounded">
+              <p class="text-base font-bold text-gray-800 pb-1">Data Calculation Info<br></p>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-11">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mt-0.5" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="1">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12
+                        8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
                   </div>
-                  <div class="flex items-center">
-                    <ion-icon src="./../../../../assets/icon/svg/caret-down-outline.svg"
-                      class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
+                  <div>
+                    <p class="text-sm text-gray-800 px-2 w-full">
+                      <strong>Time Used:</strong> Average of percent of time occupied by at least 1 person in each 15
+                      minute interval for above date/time range.
+                    </p>
                   </div>
                 </div>
-                <ion-popover trigger="highlight-by" triggerAction="click" [dismissOnSelect]="true">
-                  <ng-template>
-                    <ion-list>
-                      <ion-item (click)="highlightChange(h)" *ngFor="let h of bll.highlightByList">
-                        <div class="flex items-center justify-start w-full group cursor-pointer">
-                          <img class="w-[18px] h-[18px]" src="../../../assets/icon/svg/{{h.icon}}.svg" alt="">
-                          <span
-                            class="ml-2 text-sm text-gray-600 group-hover:font-semibold group-hover:text-gray-700">{{h.value}}</span>
-                        </div>
-                      </ion-item>
-                    </ion-list>
-                  </ng-template>
-                </ion-popover>
               </div>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-11">
+                    <svg class="h-4 w-4 mt-0.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M6 1V3H5C3.89 3 3 3.89 3 5V19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H11.1C12.36 22.24 14.09 23 16 23C19.87 23 23 19.87 23 16C23 14.09 22.24 12.36 21 11.1V5C21 4.46957 20.7893 3.96086 20.4142 3.58579C20.0391 3.21071 19.5304 3 19 3H18V1H16V3H8V1M5 5H19V7H5M5 9H19V9.67C18.09 9.24 17.07 9 16 9C12.13 9 9 12.13 9 16C9 17.07 9.24 18.09 9.67 19H5M16 11.15C18.68 11.15 20.85 13.32 20.85 16C20.85 18.68 18.68 20.85 16 20.85C13.32 20.85 11.15 18.68 11.15 16C11.15 13.32 13.32 11.15 16 11.15ZM15 13V16.69L18.19 18.53L18.94 17.23L16.5 15.82V13H15Z"
+                        fill="black" />
+                    </svg>
 
-              <!-- </ion-select> -->
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-800 px-2 w-full">
+                      <strong>Avg. Hours/Day:</strong> Average hours used per day for the above date/time range based
+                      on time occupied by at least 1 person in 15 minute intervals.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-10">
+                    <svg class="h-4 w-4 mt-0.5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M19.672 13.3333C20.96 13.3333 22.0053 14.3787 22.0053 15.6667V20H22V20.3333C22 20.5986 21.8946 20.8529 21.7071 21.0404C21.5196 21.228 21.2652 21.3333 21 21.3333C20.7348 21.3333 20.4804 21.228 20.2929 21.0404C20.1054 20.8529 20 20.5986 20 20.3333V17.3333H20.0053V15.6667C20.0053 15.5783 19.9702 15.4935 19.9077 15.431C19.8452 15.3685 19.7604 15.3333 19.672 15.3333H12.336C12.2476 15.3333 12.1628 15.3685 12.1003 15.431C12.0378 15.4935 12.0027 15.5783 12.0027 15.6667V20H12V20.3333C12 20.5986 11.8946 20.8529 11.7071 21.0404C11.5196 21.228 11.2652 21.3333 11 21.3333C10.7348 21.3333 10.4804 21.228 10.2929 21.0404C10.1054 20.8529 10 20.5986 10 20.3333V17.3333H10.0027V15.6667C10.0027 14.3787 11.0467 13.3333 12.336 13.3333H19.672ZM27.3333 15.6667V20.3333C27.3333 20.5986 27.4387 20.8529 27.6262 21.0404C27.8138 21.228 28.0681 21.3333 28.3333 21.3333C28.5985 21.3333 28.8529 21.228 29.0404 21.0404C29.228 20.8529 29.3333 20.5986 29.3333 20.3333V15.6667C29.3333 15.0478 29.0875 14.4543 28.6499 14.0168C28.2123 13.5792 27.6188 13.3333 27 13.3333H22.5C22.9573 13.8867 23.256 14.576 23.324 15.3333H27C27.0884 15.3333 27.1732 15.3685 27.2357 15.431C27.2982 15.4935 27.3333 15.5783 27.3333 15.6667ZM2.66666 20.3333C2.66666 20.5986 2.77202 20.8529 2.95956 21.0404C3.14709 21.228 3.40145 21.3333 3.66666 21.3333C3.93188 21.3333 4.18623 21.228 4.37377 21.0404C4.56131 20.8529 4.66666 20.5986 4.66666 20.3333V15.6667C4.66666 15.5783 4.70178 15.4935 4.7643 15.431C4.82681 15.3685 4.91159 15.3333 5 15.3333H8.684C8.75032 14.5987 9.0376 13.9015 9.508 13.3333H5C4.38116 13.3333 3.78767 13.5792 3.35008 14.0168C2.9125 14.4543 2.66666 15.0478 2.66666 15.6667V20.3333ZM16 4C17.0609 4 18.0783 4.42143 18.8284 5.17157C19.5786 5.92172 20 6.93913 20 8C20 9.06087 19.5786 10.0783 18.8284 10.8284C18.0783 11.5786 17.0609 12 16 12C14.9391 12 13.9217 11.5786 13.1716 10.8284C12.4214 10.0783 12 9.06087 12 8C12 6.93913 12.4214 5.92172 13.1716 5.17157C13.9217 4.42143 14.9391 4 16 4ZM16 6C15.4696 6 14.9609 6.21071 14.5858 6.58579C14.2107 6.96086 14 7.46957 14 8C14 8.53043 14.2107 9.03914 14.5858 9.41421C14.9609 9.78929 15.4696 10 16 10C16.5304 10 17.0391 9.78929 17.4142 9.41421C17.7893 9.03914 18 8.53043 18 8C18 7.46957 17.7893 6.96086 17.4142 6.58579C17.0391 6.21071 16.5304 6 16 6ZM24.6667 5.33333C25.5507 5.33333 26.3986 5.68452 27.0237 6.30964C27.6488 6.93477 28 7.78261 28 8.66667C28 9.55072 27.6488 10.3986 27.0237 11.0237C26.3986 11.6488 25.5507 12 24.6667 12C23.7826 12 22.9348 11.6488 22.3096 11.0237C21.6845 10.3986 21.3333 9.55072 21.3333 8.66667C21.3333 7.78261 21.6845 6.93477 22.3096 6.30964C22.9348 5.68452 23.7826 5.33333 24.6667 5.33333ZM24.6667 7.33333C24.313 7.33333 23.9739 7.47381 23.7239 7.72386C23.4738 7.97391 23.3333 8.31305 23.3333 8.66667C23.3333 9.02029 23.4738 9.35943 23.7239 9.60948C23.9739 9.85952 24.313 10 24.6667 10C25.0203 10 25.3594 9.85952 25.6095 9.60948C25.8595 9.35943 26 9.02029 26 8.66667C26 8.31305 25.8595 7.97391 25.6095 7.72386C25.3594 7.47381 25.0203 7.33333 24.6667 7.33333ZM7.33333 5.33333C8.21739 5.33333 9.06523 5.68452 9.69035 6.30964C10.3155 6.93477 10.6667 7.78261 10.6667 8.66667C10.6667 9.55072 10.3155 10.3986 9.69035 11.0237C9.06523 11.6488 8.21739 12 7.33333 12C6.44928 12 5.60143 11.6488 4.97631 11.0237C4.35119 10.3986 4 9.55072 4 8.66667C4 7.78261 4.35119 6.93477 4.97631 6.30964C5.60143 5.68452 6.44928 5.33333 7.33333 5.33333ZM7.33333 7.33333C6.97971 7.33333 6.64057 7.47381 6.39052 7.72386C6.14047 7.97391 6 8.31305 6 8.66667C6 9.02029 6.14047 9.35943 6.39052 9.60948C6.64057 9.85952 6.97971 10 7.33333 10C7.68695 10 8.02609 9.85952 8.27614 9.60948C8.52619 9.35943 8.66666 9.02029 8.66666 8.66667C8.66666 8.31305 8.52619 7.97391 8.27614 7.72386C8.02609 7.47381 7.68695 7.33333 7.33333 7.33333ZM3.66666 22.6667C3.40145 22.6667 3.14709 22.772 2.95956 22.9596C2.77202 23.1471 2.66666 23.4015 2.66666 23.6667V24.3333C2.66666 25.6594 3.19345 26.9312 4.13113 27.8689C5.06881 28.8066 6.34058 29.3333 7.66666 29.3333H24.3333C25.6594 29.3333 26.9312 28.8066 27.8689 27.8689C28.8065 26.9312 29.3333 25.6594 29.3333 24.3333V23.6667C29.3333 23.4015 29.228 23.1471 29.0404 22.9596C28.8529 22.772 28.5985 22.6667 28.3333 22.6667H3.66666ZM7.66666 27.3333C6.92875 27.3333 6.21672 27.0613 5.66672 26.5694C5.11672 26.0774 4.76732 25.4 4.68533 24.6667H27.3147C27.2327 25.4 26.8833 26.0774 26.3333 26.5694C25.7833 27.0613 25.0712 27.3333 24.3333 27.3333H7.66666Z"
+                        fill="black" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-800 px-2 w-full">
+                      <strong>Avg. People/peak:</strong> Average People in area and max number of people detected in
+                      the area for above date/time range.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-6">
+                    <svg class="h-4 w-4 mt-0.5" viewBox="0 0 36 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M8.76845 16.5369C13.0588 16.5369 16.5369 13.0588 16.5369 8.76845C16.5369 4.47806 13.0588 1 8.76845 1C4.47805 1 1 4.47806 1 8.76845C1 13.0588 4.47805 16.5369 8.76845 16.5369Z"
+                        stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M27.0462 16.5369C31.3366 16.5369 34.8147 13.0588 34.8147 8.76845C34.8147 4.47806 31.3366 1 27.0462 1C22.7558 1 19.2778 4.47806 19.2778 8.76845C19.2778 13.0588 22.7558 16.5369 27.0462 16.5369Z"
+                        stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M17.9073 25C22.1977 25 25.6758 21.5219 25.6758 17.2315C25.6758 12.9412 22.1977 9.4631 17.9073 9.4631C13.6169 9.4631 10.1389 12.9412 10.1389 17.2315C10.1389 21.5219 13.6169 25 17.9073 25Z"
+                        stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-800 px-2 w-full">
+                      <strong>Capacity:</strong> Capacity of area.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-6">
+                    <svg class="h-4 w-4 mt-0.5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M25 10.5C25 9.57174 24.6313 8.6815 23.9749 8.02513C23.3185 7.36875 22.4283 7 21.5 7C20.5717 7 19.6815 7.36875 19.0251 8.02513C18.3687 8.6815 18 9.57174 18 10.5C18 11.4283 18.3687 12.3185 19.0251 12.9749C19.6815 13.6313 20.5717 14 21.5 14C22.4283 14 23.3185 13.6313 23.9749 12.9749C24.6313 12.3185 25 11.4283 25 10.5ZM21.5 5C22.9587 5 24.3576 5.57946 25.3891 6.61091C26.4205 7.64236 27 9.04131 27 10.5C27 11.9587 26.4205 13.3576 25.3891 14.3891C24.3576 15.4205 22.9587 16 21.5 16C20.0413 16 18.6424 15.4205 17.6109 14.3891C16.5795 13.3576 16 11.9587 16 10.5C16 9.04131 16.5795 7.64236 17.6109 6.61091C18.6424 5.57946 20.0413 5 21.5 5ZM11 12C11 11.4696 10.7893 10.9609 10.4142 10.5858C10.0391 10.2107 9.53043 10 9 10C8.46957 10 7.96086 10.2107 7.58579 10.5858C7.21071 10.9609 7 11.4696 7 12C7 12.5304 7.21071 13.0391 7.58579 13.4142C7.96086 13.7893 8.46957 14 9 14C9.53043 14 10.0391 13.7893 10.4142 13.4142C10.7893 13.0391 11 12.5304 11 12ZM9 8C10.0609 8 11.0783 8.42143 11.8284 9.17157C12.5786 9.92172 13 10.9391 13 12C13 13.0609 12.5786 14.0783 11.8284 14.8284C11.0783 15.5786 10.0609 16 9 16C7.93913 16 6.92172 15.5786 6.17157 14.8284C5.42143 14.0783 5 13.0609 5 12C5 10.9391 5.42143 9.92172 6.17157 9.17157C6.92172 8.42143 7.93913 8 9 8ZM30 21C30 20.2044 29.6839 19.4413 29.1213 18.8787C28.5587 18.3161 27.7956 18 27 18H16C15.2044 18 14.4413 18.3161 13.8787 18.8787C13.3161 19.4413 13 20.2044 13 21V21.226C13.002 21.3193 13.0086 21.4124 13.02 21.505C13.04 21.678 13.077 21.913 13.15 22.191C13.3421 22.9244 13.6821 23.6107 14.149 24.208C15.319 25.71 17.52 27 21.5 27C25.48 27 27.68 25.71 28.851 24.208C29.3183 23.6108 29.6586 22.9244 29.851 22.191C29.9274 21.8968 29.9763 21.5962 29.997 21.293C29.998 21.2707 29.9986 21.2483 29.999 21.226V21.203L30 21.195V21ZM28 21.178V21.19C27.9861 21.3581 27.9577 21.5248 27.915 21.688C27.825 22.036 27.642 22.506 27.274 22.979C26.569 23.883 25.02 25 21.5 25C17.98 25 16.43 23.883 15.726 22.98C15.427 22.5973 15.2092 22.1577 15.086 21.688C15.043 21.5248 15.0142 21.3582 15 21.19L14.999 21.178V21C14.999 20.7348 15.1044 20.4804 15.2919 20.2929C15.4794 20.1054 15.7338 20 15.999 20H27C27.2652 20 27.5196 20.1054 27.7071 20.2929C27.8946 20.4804 28 20.7348 28 21V21.178ZM12.523 24.492C11.593 24.808 10.436 25 9 25C5.799 25 3.98 24.047 2.987 22.875C2.504 22.305 2.257 21.727 2.132 21.283C2.06462 21.045 2.02141 20.8007 2.003 20.554L2.002 20.518L2.001 20.496V20.458C2.00087 20.1352 2.06436 19.8155 2.18784 19.5172C2.31132 19.2189 2.49236 18.9479 2.72064 18.7196C2.94891 18.4914 3.21993 18.3103 3.51821 18.1868C3.81649 18.0634 4.13617 17.9999 4.459 18H12.648C12.148 18.559 11.785 19.243 11.613 20H4.459C4.209 20 4.007 20.199 4.001 20.446C4.01083 20.5455 4.02957 20.6439 4.057 20.74C4.119 20.96 4.247 21.268 4.514 21.583C5.02 22.182 6.201 23 9 23C10.165 23 11.049 22.858 11.721 22.65C11.8989 23.2992 12.169 23.9195 12.523 24.492Z"
+                        fill="black" />
+                    </svg>
 
-              <div class="w-1/4">
-                <p class="text-gray-800 font-medium text-sm py-1">Label By</p>
-                <!-- <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="selectedLabel" (ionChange)="labelChange()"
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-800 px-2 w-full">
+                      <strong>Average Occupancy:</strong> Average occupancy for above date/time range.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-6">
+                    <svg class="h-4 w-4 mt-0.5" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                      <g data-name="volume, sound, audio, speaker, loud, music, loudspeaker"
+                        id="volume_sound_audio_speaker_loud_music_loudspeaker">
+                        <path
+                          d="M18.47,6.12a1,1,0,0,0-1,0L8.7,12H3a1,1,0,0,0-1,1v6a1,1,0,0,0,1,1H8.7l8.75,5.83A1,1,0,0,0,19,25V7A1,1,0,0,0,18.47,6.12ZM4,14H8v4H4Zm13,9.13-7-4.67V13.54l7-4.67Z" />
+                        <path
+                          d="M22.6,11.2a1,1,0,0,0-1.2,1.6,4,4,0,0,1,0,6.4,1,1,0,0,0-.2,1.4,1,1,0,0,0,.8.4,1,1,0,0,0,.6-.2,6,6,0,0,0,0-9.6Z" />
+                        <path
+                          d="M27.75,9.34a1,1,0,1,0-1.5,1.32c2.35,2.65,2.35,8,0,10.68a1,1,0,0,0,.09,1.41,1,1,0,0,0,1.41-.09C30.74,19.3,30.74,12.7,27.75,9.34Z" />
+                      </g>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-800 px-2 w-full">
+                      <strong>Sound:</strong> Average sound level for above date/time range.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-6">
+                    <svg class="h-4 w-4 mt-0.5" version="1.1" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                      <g id="layer1">
+                        <path
+                          d="M 10 0.029296875 L 9.4941406 0.048828125 L 8.9941406 0.11328125 L 8.4980469 0.21875 L 8.015625 0.36523438 L 7.5449219 0.55273438 L 7.0917969 0.78125 L 6.6601562 1.0429688 L 6.2519531 1.3417969 L 5.8710938 1.6738281 L 5.5175781 2.0371094 L 5.1992188 2.4296875 L 4.9140625 2.8457031 L 4.6621094 3.2832031 L 4.4511719 3.7421875 L 4.2792969 4.21875 L 4.1484375 4.7050781 L 4.0566406 5.203125 L 4.0078125 5.7070312 L 4.0039062 6.2109375 L 4.0410156 6.7148438 L 4.1191406 7.2128906 L 4.2441406 7.7050781 L 4.40625 8.1835938 L 4.6074219 8.6445312 L 4.8476562 9.0917969 L 5.125 9.5136719 L 5.4726562 10.029297 L 5.7871094 10.564453 L 6.0664062 11.121094 L 6.3105469 11.691406 L 6.5195312 12.275391 L 6.6933594 12.875 L 6.8261719 13.480469 L 6.921875 14.09375 L 6.9804688 14.712891 L 7 15.333984 L 7 18.003906 L 7.0195312 18.287109 L 7.0800781 18.564453 L 7.1796875 18.832031 L 7.3183594 19.082031 L 7.4882812 19.310547 L 7.6914062 19.513672 L 7.9179688 19.683594 L 8.1699219 19.820312 L 8.4375 19.919922 L 8.7148438 19.980469 L 9 20 L 11 20 L 11.285156 19.980469 L 11.5625 19.919922 L 11.830078 19.820312 L 12.082031 19.683594 L 12.310547 19.513672 L 12.511719 19.310547 L 12.681641 19.082031 L 12.820312 18.832031 L 12.919922 18.564453 L 12.980469 18.287109 L 13 18.003906 L 13 15.333984 L 13.019531 14.712891 L 13.078125 14.09375 L 13.173828 13.480469 L 13.306641 12.875 L 13.480469 12.275391 L 13.689453 11.691406 L 13.933594 11.121094 L 14.212891 10.564453 L 14.527344 10.029297 L 14.875 9.5136719 L 15.152344 9.0917969 L 15.392578 8.6445312 L 15.59375 8.1835938 L 15.757812 7.7050781 L 15.880859 7.2128906 L 15.958984 6.7148438 L 15.996094 6.2109375 L 15.992188 5.7070312 L 15.943359 5.203125 L 15.853516 4.7050781 L 15.722656 4.21875 L 15.548828 3.7421875 L 15.337891 3.2832031 L 15.087891 2.8457031 L 14.800781 2.4296875 L 14.482422 2.0371094 L 14.128906 1.6738281 L 13.748047 1.3417969 L 13.339844 1.0429688 L 12.908203 0.78125 L 12.455078 0.55273438 L 11.986328 0.36523438 L 11.501953 0.21875 L 11.005859 0.11328125 L 10.505859 0.048828125 L 10 0.029296875 z M 10 1.0273438 L 10.457031 1.0488281 L 10.908203 1.1113281 L 11.353516 1.2148438 L 11.787109 1.3574219 L 12.205078 1.5390625 L 12.607422 1.7597656 L 12.984375 2.0136719 L 13.337891 2.3027344 L 13.664062 2.6230469 L 13.958984 2.9707031 L 14.222656 3.34375 L 14.449219 3.7402344 L 14.638672 4.15625 L 14.789062 4.5859375 L 14.898438 5.0273438 L 14.970703 5.4785156 L 15 5.9335938 L 14.986328 6.390625 L 14.931641 6.8417969 L 14.835938 7.2871094 L 14.699219 7.7246094 L 14.525391 8.1445312 L 14.3125 8.5488281 L 14.0625 8.9296875 L 13.699219 9.4707031 L 13.365234 10.03125 L 13.068359 10.609375 L 12.806641 11.205078 L 12.578125 11.814453 L 12.388672 12.439453 L 12.236328 13.070312 L 12.121094 13.710938 L 12.044922 14.357422 L 12.005859 15.007812 L 7.9941406 15.007812 L 7.9550781 14.357422 L 7.8789062 13.710938 L 7.7636719 13.070312 L 7.6113281 12.439453 L 7.421875 11.814453 L 7.1933594 11.205078 L 6.9316406 10.609375 L 6.6347656 10.03125 L 6.3007812 9.4707031 L 5.9375 8.9296875 L 5.6894531 8.5488281 L 5.4746094 8.1445312 L 5.3007812 7.7246094 L 5.1640625 7.2871094 L 5.0703125 6.8417969 L 5.015625 6.390625 L 5.0019531 5.9335938 L 5.03125 5.4785156 L 5.1015625 5.0273438 L 5.2109375 4.5859375 L 5.3613281 4.15625 L 5.5507812 3.7402344 L 5.7792969 3.34375 L 6.0410156 2.9707031 L 6.3359375 2.6230469 L 6.6621094 2.3027344 L 7.015625 2.0136719 L 7.3945312 1.7597656 L 7.7949219 1.5390625 L 8.2128906 1.3574219 L 8.6464844 1.2148438 L 9.0917969 1.1113281 L 9.5449219 1.0488281 L 10 1.0273438 z M 8 16.005859 L 12 16.005859 L 12 18.003906 L 11.982422 18.197266 L 11.921875 18.384766 L 11.830078 18.556641 L 11.707031 18.708984 L 11.554688 18.832031 L 11.382812 18.923828 L 11.193359 18.980469 L 11 19 L 9 19 L 8.8066406 18.980469 L 8.6171875 18.923828 L 8.4453125 18.832031 L 8.2929688 18.708984 L 8.1699219 18.556641 L 8.078125 18.384766 L 8.0175781 18.197266 L 8 18.003906 L 8 16.005859 z "
+                          style="fill:#222222; fill-opacity:1; stroke:none; stroke-width:0px;" />
+                      </g>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-800 px-2 w-full">
+                      <strong>Light:</strong> Average light level for above date/time range.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-6 mt-0.5">
+                    <ion-icon src="./../../../../assets/icon/svg/thermometer.svg"></ion-icon>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-800 px-2 w-full">
+                      <strong>Temperature:</strong> Average temperature for above date/time range.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-row items-start justify-start py-1">
+                <div class="flex flex-row items-start">
+                  <div class="flex w-5 -ml-0.5">
+                    <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512">
+                      <title>Water</title>
+                      <path
+                        d="M400 320c0 88.37-55.63 144-144 144s-144-55.63-144-144c0-94.83 103.23-222.85 134.89-259.88a12 12 0 0118.23 0C296.77 97.15 400 225.17 400 320z"
+                        fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32" />
+                      <path d="M344 328a72 72 0 01-72 72" fill="none" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="32" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-800 px-[14px] w-full">
+                      <strong>Humidity:</strong> Average humidity level for above date/time range.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--Code Block for white tooltip ends-->
+          </div>
+        </div>
+        <div id="mapHeader" class="w-full flex flex-col">
+          <div class="w-full flex items-center gap-x-1">
+            <div class="w-1/4">
+              <p class="text-gray-800 font-medium text-sm py-1">Highlight By</p>
+              <div [(ngModel)]="selectedHighlight" id="highlight-by" ngDefaultControl name="highlight-by"
+                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
+                <div class="flex items-center">
+                  <img class="mx-4 w-[14px] h-[14px]" src="../../../assets/icon/svg/{{selectedIcon}}.svg" alt="">
+                  <span class="text-[12px] text-black">{{selectedHighlight}}</span>
+                </div>
+                <div class="flex items-center">
+                  <ion-icon src="./../../../../assets/icon/svg/caret-down-outline.svg"
+                    class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
+                </div>
+              </div>
+              <ion-popover trigger="highlight-by" triggerAction="click" [dismissOnSelect]="true">
+                <ng-template>
+                  <ion-list>
+                    <ion-item (click)="highlightChange(h)" *ngFor="let h of bll.highlightByList">
+                      <div class="flex items-center justify-start w-full group cursor-pointer">
+                        <img class="w-[18px] h-[18px]" src="../../../assets/icon/svg/{{h.icon}}.svg" alt="">
+                        <span
+                          class="ml-2 text-sm text-gray-600 group-hover:font-semibold group-hover:text-gray-700">{{h.value}}</span>
+                      </div>
+                    </ion-item>
+                  </ion-list>
+                </ng-template>
+              </ion-popover>
+            </div>
+
+            <!-- </ion-select> -->
+
+            <div class="w-1/4">
+              <p class="text-gray-800 font-medium text-sm py-1">Label By</p>
+              <!-- <ion-select mode="md" [interfaceOptions]="{size: 'cover'}" [(ngModel)]="selectedLabel" (ionChange)="labelChange()"
                   class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs" interface="popover" label-placement="floating">
                   <ion-select-option *ngFor="let l of labelByList" value={{l.value}} class="text-xs">
                     <div class="flex flex-row justify-start items-center">
@@ -398,156 +396,170 @@
                     </div>
                   </ion-select-option>
                 </ion-select> -->
-                <div [(ngModel)]="selectedLabel" id="label-by" ngDefaultControl name="label-by"
-                  class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
-                  <div class="flex items-center">
-                    <img class="mx-4 w-[14px] h-[14px]" src="../../../assets/icon/svg/{{selectedLabelIcon}}.svg" alt="">
-                    <span class="text-[12px] text-black">{{selectedLabel}}</span>
-                  </div>
-                  <div class="flex items-center">
-                    <ion-icon src="./../../../../assets/icon/svg/caret-down-outline.svg"
-                      class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
-                  </div>
+              <div [(ngModel)]="selectedLabel" id="label-by" ngDefaultControl name="label-by"
+                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
+                <div class="flex items-center">
+                  <img class="mx-4 w-[14px] h-[14px]" src="../../../assets/icon/svg/{{selectedLabelIcon}}.svg" alt="">
+                  <span class="text-[12px] text-black">{{selectedLabel}}</span>
                 </div>
-                <ion-popover trigger="label-by" triggerAction="click" [dismissOnSelect]="true">
-                  <ng-template>
-                    <ion-list>
-                      <ion-item (click)="labelChange(l)" *ngFor="let l of labelByList">
-                        <div class="flex items-center justify-start w-full group cursor-pointer">
-                          <img class="w-[18px] h-[18px]" src="../../../assets/icon/svg/{{l.icon}}.svg" alt="">
-                          <span
-                            class="ml-2 text-sm text-gray-600 group-hover:font-semibold group-hover:text-gray-700">{{l.value}}</span>
-                        </div>
-                      </ion-item>
-                    </ion-list>
-                  </ng-template>
-                </ion-popover>
+                <div class="flex items-center">
+                  <ion-icon src="./../../../../assets/icon/svg/caret-down-outline.svg"
+                    class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
+                </div>
               </div>
-              <div *ngIf="bll.areaTypes?.length>0" class="w-1/4">
-                <p class="text-gray-800 font-medium text-sm py-1">Filter By Area Type</p>
-                <ion-select mode="md" [(ngModel)]="bll.selectedAreaTypes" (ionChange)="bll.applyFilters()"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
-                  placeholder="Select Area Type" [multiple]="true" interface="popover" label-placement="floating"
-                  [interfaceOptions]="{size: 'cover'}">
-                  <ion-select-option *ngFor="let areaType of bll.areaTypes" value="{{ areaType.AreaTypeId }}"
-                    class="text-xs">
-                    <span *ngIf="areaType.AreaTypeName.length>0">{{areaType.AreaTypeName}}</span>
-                    <span *ngIf="areaType.AreaTypeName.length<1">{{areaType.AreaTypeId}}</span>
-                  </ion-select-option>
-
-                </ion-select>
-              </div>
-              <div *ngIf="bll.amenities?.length>0" class="w-1/4">
-                <p class="text-gray-800 font-medium text-sm py-1">Filter By Amenities</p>
-                <ion-select mode="md" [(ngModel)]="bll.selectedAmenities" (ionChange)="bll.applyFilters()"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
-                  placeholder="Select Amenities" [multiple]="true" interface="popover" label-placement="floating"
-                  [interfaceOptions]="{size: 'cover'}">
-                  <ion-select-option *ngFor="let amenity of bll.amenities" value="{{ amenity.AmenityId }}"
-                    class="text-xs">
-                    <span *ngIf="amenity.Name.length>0">{{amenity.Name}}</span>
-                    <span *ngIf="amenity.Name.length<1">{{amenity.AmenityId}}</span>
-                  </ion-select-option>
-                </ion-select>
-              </div>
-            </div>
-            <div class="w-full h-10 p-3 mt-2 flex items-center bg-[#F4F4FD]">
-              <div class="flex flex-row gap-x-2 px-2 w-full justify-between">
-                <div class="flex flex-row gap-x-4 justify-start w-full">
-                  <ng-container class="flex" *ngFor="let h of bll.highlightByList">
-                    <ng-container *ngIf="selectedHighlight === h.value" class="flex">
-                      <div class="flex items-center flex-start w-48">
-                        <!-- <ion-icon class="h-4 w-4 text-gray-700 items-center" name={{h.icon}}></ion-icon> -->
-                        <img class="w-[18px] h-[18px]" src="../../../assets/icon/svg/{{h.icon}}.svg" alt="">
-                        <p class="ml-1 text-sm text-gray-700 font-normal items-center">{{h.value}} ({{h.unit}})</p>
+              <ion-popover trigger="label-by" triggerAction="click" [dismissOnSelect]="true">
+                <ng-template>
+                  <ion-list>
+                    <ion-item (click)="labelChange(l)" *ngFor="let l of labelByList">
+                      <div class="flex items-center justify-start w-full group cursor-pointer">
+                        <img class="w-[18px] h-[18px]" src="../../../assets/icon/svg/{{l.icon}}.svg" alt="">
+                        <span
+                          class="ml-2 text-sm text-gray-600 group-hover:font-semibold group-hover:text-gray-700">{{l.value}}</span>
                       </div>
+                    </ion-item>
+                  </ion-list>
+                </ng-template>
+              </ion-popover>
+            </div>
+            <div *ngIf="bll.areaTypes?.length>0" class="w-1/4">
+              <p class="text-gray-800 font-medium text-sm py-1">Filter By Area Type</p>
+              <ion-select mode="md" [(ngModel)]="bll.selectedAreaTypes" (ionChange)="bll.applyFilters()"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
+                placeholder="Select Area Type" [multiple]="true" interface="popover" label-placement="floating"
+                [interfaceOptions]="{size: 'cover'}">
+                <ion-select-option *ngFor="let areaType of bll.areaTypes" value="{{ areaType.AreaTypeId }}"
+                  class="text-xs">
+                  <span *ngIf="areaType.AreaTypeName.length>0">{{areaType.AreaTypeName}}</span>
+                  <span *ngIf="areaType.AreaTypeName.length<1">{{areaType.AreaTypeId}}</span>
+                </ion-select-option>
+
+              </ion-select>
+            </div>
+            <div *ngIf="bll.amenities?.length>0" class="w-1/4">
+              <p class="text-gray-800 font-medium text-sm py-1">Filter By Amenities</p>
+              <ion-select mode="md" [(ngModel)]="bll.selectedAmenities" (ionChange)="bll.applyFilters()"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
+                placeholder="Select Amenities" [multiple]="true" interface="popover" label-placement="floating"
+                [interfaceOptions]="{size: 'cover'}">
+                <ion-select-option *ngFor="let amenity of bll.amenities" value="{{ amenity.AmenityId }}"
+                  class="text-xs">
+                  <span *ngIf="amenity.Name.length>0">{{amenity.Name}}</span>
+                  <span *ngIf="amenity.Name.length<1">{{amenity.AmenityId}}</span>
+                </ion-select-option>
+              </ion-select>
+            </div>
+          </div>
+          <div class="w-full h-10 p-3 mt-2 flex items-center bg-[#F4F4FD]">
+            <div class="flex flex-row gap-x-2 px-2 w-full justify-between">
+              <div class="flex flex-row gap-x-4 justify-start w-full">
+                <ng-container class="flex" *ngFor="let h of bll.highlightByList">
+                  <ng-container *ngIf="selectedHighlight === h.value" class="flex">
+                    <div class="flex items-center flex-start w-48">
+                      <!-- <ion-icon class="h-4 w-4 text-gray-700 items-center" name={{h.icon}}></ion-icon> -->
+                      <img class="w-[18px] h-[18px]" src="../../../assets/icon/svg/{{h.icon}}.svg" alt="">
+                      <p class="ml-1 text-sm text-gray-700 font-normal items-center">{{h.value}} ({{h.unit}})</p>
+                    </div>
+                  </ng-container>
+                </ng-container>
+
+                <ng-container *ngFor="let h of bll.highlightByList">
+                  <div class="{{selectedHighlight === 'Light'? 'flex w-96 gap-x-1' : 'flex w-60 gap-x-1'}}"
+                    *ngIf="selectedHighlight === h.value && !h.colors">
+                    <button
+                      *ngIf="selectedHighlight === h.value && (selectedHighlight === 'Time Used' || selectedHighlight === 'Average Occupancy') "
+                      class="p-1 bg-[#E3FFFF] min-w-[25%] rounded-md h-7 border-2 border-[#85EFEF]">
+                      <span class="text-[#5acbcb] font-medium">0</span>
+                    </button>
+                    <button *ngIf="selectedHighlight === h.value"
+                      class="p-1 bg-[#BFE0FF] rounded-md min-w-[25%] h-7 border-2 border-[#1890FF]">
+                      <span class="text-[#1890FF] font-medium">{{h.range[0]}}</span>
+                    </button>
+                    <button *ngIf="selectedHighlight === h.value"
+                      class="p-1 bg-[#ABFFD1] rounded-md min-w-[25%] h-7 border-2 border-[#13CE66]">
+                      <span class="text-[#13CE66] font-medium">{{h.range[1]}}</span>
+                    </button>
+                    <button *ngIf="selectedHighlight === h.value"
+                      class="p-1 bg-[#FEE7A1] rounded-md min-w-[25%] h-7 border-2 border-[#FFD75D]">
+                      <span class="text-[#d8b13e] font-medium">{{h.range[2]}}</span>
+                    </button>
+                    <button *ngIf="selectedHighlight === h.value"
+                      class="p-1 bg-[#FEE3E3] rounded-md min-w-[25%] h-7 border-2 border-[#FF4949]">
+                      <span class="text-[#FF4949] font-medium">{{h.range[3]}}</span>
+                    </button>
+                  </div>
+                  <div class="{{selectedHighlight === 'Light'? 'flex w-96 gap-x-1' : 'flex w-60 gap-x-1'}}"
+                    *ngIf="selectedHighlight === h.value && h.colors">
+                    <ng-container *ngFor="let range of h.range; let i = index;">
+                      <button *ngIf="selectedHighlight === h.value" [style.background]="h.colors[i]"
+                        [style.border-color]="makeHexColorDarker(h.colors[i])"
+                        class="p-1 rounded-md min-w-[25%] h-7 border-2">
+                        <span [style.color]="makeHexColorDarker(h.colors[i])" class="font-medium">{{range}}</span>
+                      </button>
                     </ng-container>
-                  </ng-container>
-
-                  <ng-container *ngFor="let h of bll.highlightByList">
-                    <div class="{{selectedHighlight === 'Light'? 'flex w-96 gap-x-1' : 'flex w-60 gap-x-1'}}"
-                      *ngIf="selectedHighlight === h.value && !h.colors">
-                      <button
-                        *ngIf="selectedHighlight === h.value && (selectedHighlight === 'Time Used' || selectedHighlight === 'Average Occupancy') "
-                        class="p-1 bg-[#E3FFFF] min-w-[25%] rounded-md h-7 border-2 border-[#85EFEF]">
-                        <span class="text-[#5acbcb] font-medium">0</span>
-                      </button>
-                      <button *ngIf="selectedHighlight === h.value"
-                        class="p-1 bg-[#BFE0FF] rounded-md min-w-[25%] h-7 border-2 border-[#1890FF]">
-                        <span class="text-[#1890FF] font-medium">{{h.range[0]}}</span>
-                      </button>
-                      <button *ngIf="selectedHighlight === h.value"
-                        class="p-1 bg-[#ABFFD1] rounded-md min-w-[25%] h-7 border-2 border-[#13CE66]">
-                        <span class="text-[#13CE66] font-medium">{{h.range[1]}}</span>
-                      </button>
-                      <button *ngIf="selectedHighlight === h.value"
-                        class="p-1 bg-[#FEE7A1] rounded-md min-w-[25%] h-7 border-2 border-[#FFD75D]">
-                        <span class="text-[#d8b13e] font-medium">{{h.range[2]}}</span>
-                      </button>
-                      <button *ngIf="selectedHighlight === h.value"
-                        class="p-1 bg-[#FEE3E3] rounded-md min-w-[25%] h-7 border-2 border-[#FF4949]">
-                        <span class="text-[#FF4949] font-medium">{{h.range[3]}}</span>
-                      </button>
-                    </div>
-                    <div class="{{selectedHighlight === 'Light'? 'flex w-96 gap-x-1' : 'flex w-60 gap-x-1'}}"
-                      *ngIf="selectedHighlight === h.value && h.colors">
-                      <ng-container *ngFor="let range of h.range; let i = index;">
-                        <button *ngIf="selectedHighlight === h.value" [style.background]="h.colors[i]"
-                          [style.border-color]="makeHexColorDarker(h.colors[i])"
-                          class="p-1 rounded-md min-w-[25%] h-7 border-2">
-                          <span [style.color]="makeHexColorDarker(h.colors[i])" class="font-medium">{{range}}</span>
-                        </button>
-                      </ng-container>
-                    </div>
-                  </ng-container>
-                </div>
-
-                <button matButton [disabled]="isOperationRunning" (click)="exportToPdf()" aria-label="export"
-                  class="disabled:contrast-50">
-                  <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
-                </button>
+                  </div>
+                </ng-container>
               </div>
+
+              <button matButton [disabled]="isOperationRunning" (click)="exportToPdf()" aria-label="export"
+                class="disabled:contrast-50">
+                <ng-container *ngTemplateOutlet="pdfIcon"></ng-container>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="container{{i}}" class="w-full h-full bg-white mb-[15px]"
+          *ngFor="let floor of bll.floors; let i = index">
+
+          <div class="flex bg-gray-300 h-7 w-full border-white border-r rounded-t-sm items-center justify-between">
+            <p class="text-sm px-2 text-gray-700 font-normal">
+              {{floor.buildingName}} > {{floor.floorName}}
+            </p>
+            <div class="flex flex-row items-center">
+              <button [disabled]="isOperationRunning || isDownloadingPng" (click)="exportFloorPlan(i)"
+                class="flex items-center h-5 px-1 mx-2 disabled:contrast-50" aria-label="export"
+                matTooltip="Export floor plan (png)" matTooltipPosition="above">
+                <ng-container *ngTemplateOutlet="pngIcon"></ng-container>
+              </button>
+              <button (click)="toggleFullscreen(i)" class="flex items-center h-5 px-1 mx-2 border-white border rounded"
+                aria-label="maximize">
+                <ion-icon class="text-red-500 font-bold"
+                  src="./../../../../assets/icon/svg/scan-outline.svg"></ion-icon>
+              </button>
+              <button (click)="deleteFloorData(i)" class="flex items-center h-5 px-1 mx-2 border-white border rounded"
+                aria-label="close">
+                <ion-icon class="text-red-500 font-bold" size="small"
+                  src="./../../../../assets/icon/svg/close-outline.svg"></ion-icon>
+              </button>
             </div>
           </div>
 
-          <div id="container{{i}}" class="w-full h-full bg-white mb-[15px]"
-            *ngFor="let floor of bll.floors; let i = index">
+          <div [hidden]="!bll.isPopoverOpen || !bll.selectedArea" class="relative z-50" aria-labelledby="modal-title"
+            role="dialog" aria-modal="true" (click)="bll.isPopoverOpen = false">
+            <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity"></div>
 
-            <div class="flex bg-gray-300 h-7 w-full border-white border-r rounded-t-sm items-center justify-between">
-              <p class="text-sm px-2 text-gray-700 font-normal">
-                {{floor.buildingName}} > {{floor.floorName}}
-              </p>
-              <div class="flex flex-row items-center">
-                <button [disabled]="isOperationRunning || isDownloadingPng" (click)="exportFloorPlan(i)"
-                  class="flex items-center h-5 px-1 mx-2 disabled:contrast-50" aria-label="export"
-                  matTooltip="Export floor plan (png)" matTooltipPosition="above">
-                  <ng-container *ngTemplateOutlet="pngIcon"></ng-container>
-                </button>
-                <button (click)="toggleFullscreen(i)"
-                  class="flex items-center h-5 px-1 mx-2 border-white border rounded" aria-label="maximize">
-                  <ion-icon class="text-red-500 font-bold"
-                    src="./../../../../assets/icon/svg/scan-outline.svg"></ion-icon>
-                </button>
-                <button (click)="deleteFloorData(i)" class="flex items-center h-5 px-1 mx-2 border-white border rounded"
-                  aria-label="close">
-                  <ion-icon class="text-red-500 font-bold" size="small"
-                    src="./../../../../assets/icon/svg/close-outline.svg"></ion-icon>
-                </button>
-              </div>
-            </div>
-
-            <div [hidden]="!bll.isPopoverOpen || !bll.selectedArea" class="relative z-50" aria-labelledby="modal-title"
-              role="dialog" aria-modal="true" (click)="bll.isPopoverOpen = false">
-              <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity"></div>
-
-              <div id="area-detail" class="fixed inset-0 z-50 overflow-y-auto">
-                <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-                  <div *ngIf="bll.selectedArea"
-                    class="relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-xs">
-                    <div class="p-1 shadow-lg bg-gray-50">
-                      <div class="text-lg py-1 px-[10px] font-semibold">
-                        {{bll.selectedArea.areaName}}
+            <div id="area-detail" class="fixed inset-0 z-50 overflow-y-auto">
+              <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <div *ngIf="bll.selectedArea"
+                  class="relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-xs">
+                  <div class="p-1 shadow-lg bg-gray-50">
+                    <div class="text-lg py-1 px-[10px] font-semibold">
+                      {{bll.selectedArea.areaName}}
+                    </div>
+                    <div class="relative w-full">
+                      <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t border-gray-300"></div>
                       </div>
+                      <div class="relative hidden justify-center">
+                        <span class="bg-white text-sm text-gray-500">-</span>
+                      </div>
+                    </div>
+                    <table class="flex flex-col w-full" *ngIf="bll.selectedArea">
+                      <tr class="flex justify-between items-center py-1 px-[10px]">
+                        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt="">
+                        </td>
+                        <td class="text-xs">{{bll.selectedArea.time}}%</td>
+                      </tr>
                       <div class="relative w-full">
                         <div class="absolute inset-0 flex items-center" aria-hidden="true">
                           <div class="w-full border-t border-gray-300"></div>
@@ -556,308 +568,293 @@
                           <span class="bg-white text-sm text-gray-500">-</span>
                         </div>
                       </div>
-                      <table class="flex flex-col w-full" *ngIf="bll.selectedArea">
-                        <tr class="flex justify-between items-center py-1 px-[10px]">
-                          <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt="">
-                          </td>
-                          <td class="text-xs">{{bll.selectedArea.time}}%</td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                      <tr class="flex justify-between items-center p-1 px-[10px]">
+                        <td class="flex flex-row text-xs">
+                          <img class="w-4 h-4" src="../../../assets/icon/svg/average-hours.svg" alt="">
+                          <span class="px-2">Avg. Hours / Day</span>
+                        </td>
+                        <td class="text-xs">{{bll.selectedArea.avgHrs}}</td>
+                      </tr>
+                      <div class="relative w-full">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                          <div class="w-full border-t border-gray-300"></div>
                         </div>
-                        <tr class="flex justify-between items-center p-1 px-[10px]">
-                          <td class="flex flex-row text-xs">
-                            <img class="w-4 h-4" src="../../../assets/icon/svg/average-hours.svg" alt="">
-                            <span class="px-2">Avg. Hours / Day</span>
-                          </td>
-                          <td class="text-xs">{{bll.selectedArea.avgHrs}}</td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                        <div class="relative hidden justify-center">
+                          <span class="bg-white text-sm text-gray-500">-</span>
                         </div>
-                        <tr class="flex justify-between items-center py-1 px-[10px]">
-                          <td class="flex flex-row text-xs">
-                            <img class="w-4 h-4" src="../../../assets/icon/svg/average-people.svg" alt="">
-                            <span class="px-2">Avg. People / Peak</span>
-                          </td>
-                          <td class="text-xs">{{bll.selectedArea.avgCapacity}} /
-                            {{bll.selectedArea.peakOccupancy}}
-                          </td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                      </div>
+                      <tr class="flex justify-between items-center py-1 px-[10px]">
+                        <td class="flex flex-row text-xs">
+                          <img class="w-4 h-4" src="../../../assets/icon/svg/average-people.svg" alt="">
+                          <span class="px-2">Avg. People / Peak</span>
+                        </td>
+                        <td class="text-xs">{{bll.selectedArea.avgCapacity}} /
+                          {{bll.selectedArea.peakOccupancy}}
+                        </td>
+                      </tr>
+                      <div class="relative w-full">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                          <div class="w-full border-t border-gray-300"></div>
                         </div>
-                        <tr class="flex justify-between items-center py-1 px-[10px]">
-                          <td class="flex flex-row text-xs">
-                            <img class="w-4 h-4" src="../../../assets/icon/svg/capacity.svg" alt="">
-                            <span class="px-2">Capacity</span>
-                          </td>
-                          <td class="text-xs">{{bll.selectedArea.capacity}}</td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                        <div class="relative hidden justify-center">
+                          <span class="bg-white text-sm text-gray-500">-</span>
                         </div>
-                        <tr class="flex justify-between items-center py-1 px-[10px]">
-                          <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/average-occupancy.svg"
-                              alt=""></td>
-                          <td class="text-xs">{{bll.selectedArea.avgOccupancy}}%</td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                      </div>
+                      <tr class="flex justify-between items-center py-1 px-[10px]">
+                        <td class="flex flex-row text-xs">
+                          <img class="w-4 h-4" src="../../../assets/icon/svg/capacity.svg" alt="">
+                          <span class="px-2">Capacity</span>
+                        </td>
+                        <td class="text-xs">{{bll.selectedArea.capacity}}</td>
+                      </tr>
+                      <div class="relative w-full">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                          <div class="w-full border-t border-gray-300"></div>
                         </div>
-                        <tr class="flex justify-between items-center py-1 px-[10px]">
-                          <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/sound.svg" alt="">
-                          </td>
-                          <td class="text-xs">{{bll.selectedArea.sound}} dB</td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                        <div class="relative hidden justify-center">
+                          <span class="bg-white text-sm text-gray-500">-</span>
                         </div>
-                        <tr class="flex justify-between items-center py-1 px-[10px]">
-                          <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/light.svg" alt="">
-                          </td>
-                          <td class="text-xs">{{bll.selectedArea.light}} lux</td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                      </div>
+                      <tr class="flex justify-between items-center py-1 px-[10px]">
+                        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/average-occupancy.svg"
+                            alt=""></td>
+                        <td class="text-xs">{{bll.selectedArea.avgOccupancy}}%</td>
+                      </tr>
+                      <div class="relative w-full">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                          <div class="w-full border-t border-gray-300"></div>
                         </div>
-                        <tr class="flex justify-between items-center py-1 px-[10px]">
-                          <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/temperature.svg"
-                              alt="">
-                          </td>
-                          <td class="text-xs">{{bll.selectedArea.temp}} {{tempInF?'°F':'°C'}}</td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                        <div class="relative hidden justify-center">
+                          <span class="bg-white text-sm text-gray-500">-</span>
                         </div>
-                        <tr class="flex justify-between items-center py-1 px-[10px]">
-                          <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/humidity.svg" alt="">
-                          </td>
-                          <td class="text-xs">{{bll.selectedArea.humidity}} %</td>
-                        </tr>
-                        <div class="relative w-full">
-                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                            <div class="w-full border-t border-gray-300"></div>
-                          </div>
-                          <div class="relative hidden justify-center">
-                            <span class="bg-white text-sm text-gray-500">-</span>
-                          </div>
+                      </div>
+                      <tr class="flex justify-between items-center py-1 px-[10px]">
+                        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/sound.svg" alt="">
+                        </td>
+                        <td class="text-xs">{{bll.selectedArea.sound}} dB</td>
+                      </tr>
+                      <div class="relative w-full">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                          <div class="w-full border-t border-gray-300"></div>
                         </div>
-                      </table>
-                    </div>
+                        <div class="relative hidden justify-center">
+                          <span class="bg-white text-sm text-gray-500">-</span>
+                        </div>
+                      </div>
+                      <tr class="flex justify-between items-center py-1 px-[10px]">
+                        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/light.svg" alt="">
+                        </td>
+                        <td class="text-xs">{{bll.selectedArea.light}} lux</td>
+                      </tr>
+                      <div class="relative w-full">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                          <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative hidden justify-center">
+                          <span class="bg-white text-sm text-gray-500">-</span>
+                        </div>
+                      </div>
+                      <tr class="flex justify-between items-center py-1 px-[10px]">
+                        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/temperature.svg" alt="">
+                        </td>
+                        <td class="text-xs">{{bll.selectedArea.temp}} {{tempInF?'°F':'°C'}}</td>
+                      </tr>
+                      <div class="relative w-full">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                          <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative hidden justify-center">
+                          <span class="bg-white text-sm text-gray-500">-</span>
+                        </div>
+                      </div>
+                      <tr class="flex justify-between items-center py-1 px-[10px]">
+                        <td class="text-xs"><img class="w-4 h-4" src="../../../assets/icon/svg/humidity.svg" alt="">
+                        </td>
+                        <td class="text-xs">{{bll.selectedArea.humidity}} %</td>
+                      </tr>
+                      <div class="relative w-full">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                          <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative hidden justify-center">
+                          <span class="bg-white text-sm text-gray-500">-</span>
+                        </div>
+                      </div>
+                    </table>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div class="w-full h-full border-2 border-gray-200 shadow-sm summary-table py-0.5"
-              [class.h-full]="fullscreen">
+          <div class="w-full h-full border-2 border-gray-200 shadow-sm summary-table py-0.5"
+            [class.h-full]="fullscreen">
 
-              <ion-progress-bar *ngIf="isDownloadingPng" type="indeterminate"></ion-progress-bar>
+            <ion-progress-bar *ngIf="isDownloadingPng" type="indeterminate"></ion-progress-bar>
 
-              <div class="w-full h-full flex flex-grow items-center justify-center font-semibold text-lg text-slate-700"
-                *ngIf="fullscreen && isDownloadingPng">
-                Downloading...
-              </div>
+            <div class="w-full h-full flex flex-grow items-center justify-center font-semibold text-lg text-slate-700"
+              *ngIf="fullscreen && isDownloadingPng">
+              Downloading...
+            </div>
 
-              <div id="map{{i}}" class="w-full" [class.invisible]="isDownloadingPng"
-                [ngStyle]="{'height': fullscreen ? fullHeight : '500px'}"></div>
+            <div id="map{{i}}" class="w-full" [class.invisible]="isDownloadingPng"
+              [ngStyle]="{'height': fullscreen ? fullHeight : '500px'}"></div>
 
-              <div *ngIf="bll.tableData && bll.tableData[floor.floorId]" class="w-full" [class.gone]="fullscreen"
-                style="display: inline-block; text-align: center;">
-                <div
-                  style="display: flex; flex-direction: row; justify-content: center; flex-wrap: wrap; column-gap: 15px">
-                  <div style="border: 1px solid #e5e7eb; margin-top: 15px;">
-                    <mat-table [dataSource]="bll.tableData[floor.floorId]">
+            <div *ngIf="bll.tableData && bll.tableData[floor.floorId]" class="w-full" [class.gone]="fullscreen"
+              style="display: inline-block; text-align: center;">
+              <div
+                style="display: flex; flex-direction: row; justify-content: center; flex-wrap: wrap; column-gap: 15px">
+                <div style="border: 1px solid #e5e7eb; margin-top: 15px;">
+                  <mat-table [dataSource]="bll.tableData[floor.floorId]">
 
-                      <ng-container matColumnDef="AreaCategory">
-                        <mat-header-cell *matHeaderCellDef> Area Category</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"> {{ row['categoryName'] }}
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="AreaCategory">
+                      <mat-header-cell *matHeaderCellDef> Area Category</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"> {{ row['categoryName'] }}
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="sunAvg">
-                        <mat-header-cell *matHeaderCellDef>Sun</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"
-                          [ngStyle]="{'background': bll.getSystemColor(row['sunAvg'])}"> {{ row['sunAvg'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="sunAvg">
+                      <mat-header-cell *matHeaderCellDef>Sun</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"
+                        [ngStyle]="{'background': bll.getSystemColor(row['sunAvg'])}"> {{ row['sunAvg'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="monAvg">
-                        <mat-header-cell *matHeaderCellDef>Mon</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"
-                          [ngStyle]="{'background': bll.getSystemColor(row['monAvg'])}"> {{ row['monAvg'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="monAvg">
+                      <mat-header-cell *matHeaderCellDef>Mon</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"
+                        [ngStyle]="{'background': bll.getSystemColor(row['monAvg'])}"> {{ row['monAvg'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="tueAvg">
-                        <mat-header-cell *matHeaderCellDef>Tue</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"
-                          [ngStyle]="{'background': bll.getSystemColor(row['tueAvg'])}"> {{ row['tueAvg'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="tueAvg">
+                      <mat-header-cell *matHeaderCellDef>Tue</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"
+                        [ngStyle]="{'background': bll.getSystemColor(row['tueAvg'])}"> {{ row['tueAvg'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="wedAvg">
-                        <mat-header-cell *matHeaderCellDef>Wed</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"
-                          [ngStyle]="{'background': bll.getSystemColor(row['wedAvg'])}"> {{ row['wedAvg'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="wedAvg">
+                      <mat-header-cell *matHeaderCellDef>Wed</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"
+                        [ngStyle]="{'background': bll.getSystemColor(row['wedAvg'])}"> {{ row['wedAvg'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="thuAvg">
-                        <mat-header-cell *matHeaderCellDef>Thu</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"
-                          [ngStyle]="{'background': bll.getSystemColor(row['thuAvg'])}"> {{ row['thuAvg'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="thuAvg">
+                      <mat-header-cell *matHeaderCellDef>Thu</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"
+                        [ngStyle]="{'background': bll.getSystemColor(row['thuAvg'])}"> {{ row['thuAvg'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="friAvg">
-                        <mat-header-cell *matHeaderCellDef>Fri</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"
-                          [ngStyle]="{'background': bll.getSystemColor(row['friAvg'])}"> {{ row['friAvg'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="friAvg">
+                      <mat-header-cell *matHeaderCellDef>Fri</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"
+                        [ngStyle]="{'background': bll.getSystemColor(row['friAvg'])}"> {{ row['friAvg'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="satAvg">
-                        <mat-header-cell *matHeaderCellDef>Sat</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"
-                          [ngStyle]="{'background': bll.getSystemColor(row['satAvg'])}"> {{ row['satAvg'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="satAvg">
+                      <mat-header-cell *matHeaderCellDef>Sat</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"
+                        [ngStyle]="{'background': bll.getSystemColor(row['satAvg'])}"> {{ row['satAvg'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="header-row-first-group">
-                        <mat-header-cell *matHeaderCellDef [ngStyle]="{'text-align' : 'center'}" colSpan="7">Avg.
-                          Time Used %</mat-header-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="header-row-first-group">
+                      <mat-header-cell *matHeaderCellDef [ngStyle]="{'text-align' : 'center'}" colSpan="7">Avg.
+                        Time Used %</mat-header-cell>
+                    </ng-container>
 
-                      <mat-header-row *matHeaderRowDef="['header-row-first-group']"></mat-header-row>
-                      <mat-header-row class="bg-gray-100 border-t-2"
-                        *matHeaderRowDef="bll.tableDataColumns"></mat-header-row>
-                      <mat-row *matRowDef="let row; columns: bll.tableDataColumns;"> </mat-row>
-                    </mat-table>
-                  </div>
+                    <mat-header-row *matHeaderRowDef="['header-row-first-group']"></mat-header-row>
+                    <mat-header-row class="bg-gray-100 border-t-2"
+                      *matHeaderRowDef="bll.tableDataColumns"></mat-header-row>
+                    <mat-row *matRowDef="let row; columns: bll.tableDataColumns;"> </mat-row>
+                  </mat-table>
+                </div>
 
-                  <div style="border: 1px solid #e5e7eb; margin-top: 15px;">
+                <div style="border: 1px solid #e5e7eb; margin-top: 15px;">
 
-                    <mat-table [dataSource]="bll.tableData[floor.floorId]">
+                  <mat-table [dataSource]="bll.tableData[floor.floorId]">
 
-                      <ng-container matColumnDef="AreaCategory">
-                        <mat-header-cell *matHeaderCellDef>Area Category</mat-header-cell>
-                        <mat-cell class="mat-table-cell" *matCellDef="let row"> {{ row['categoryName'] }}
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="AreaCategory">
+                      <mat-header-cell *matHeaderCellDef>Area Category</mat-header-cell>
+                      <mat-cell class="mat-table-cell" *matCellDef="let row"> {{ row['categoryName'] }}
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="sunPeak">
-                        <mat-header-cell *matHeaderCellDef> Sun</mat-header-cell>
-                        <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['sunPeak'])}">
-                          {{ row['sunPeak'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="sunPeak">
+                      <mat-header-cell *matHeaderCellDef> Sun</mat-header-cell>
+                      <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['sunPeak'])}">
+                        {{ row['sunPeak'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="monPeak">
-                        <mat-header-cell *matHeaderCellDef>Mon</mat-header-cell>
-                        <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['monPeak'])}">
-                          {{ row['monPeak'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="monPeak">
+                      <mat-header-cell *matHeaderCellDef>Mon</mat-header-cell>
+                      <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['monPeak'])}">
+                        {{ row['monPeak'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="tuePeak">
-                        <mat-header-cell *matHeaderCellDef>Tue</mat-header-cell>
-                        <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['tuePeak'])}">
-                          {{ row['tuePeak'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="tuePeak">
+                      <mat-header-cell *matHeaderCellDef>Tue</mat-header-cell>
+                      <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['tuePeak'])}">
+                        {{ row['tuePeak'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="wedPeak">
-                        <mat-header-cell *matHeaderCellDef>Wed</mat-header-cell>
-                        <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['wedPeak'])}">
-                          {{ row['wedPeak'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="wedPeak">
+                      <mat-header-cell *matHeaderCellDef>Wed</mat-header-cell>
+                      <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['wedPeak'])}">
+                        {{ row['wedPeak'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="thuPeak">
-                        <mat-header-cell *matHeaderCellDef>Thu</mat-header-cell>
-                        <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['thuPeak'])}">
-                          {{ row['thuPeak'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="thuPeak">
+                      <mat-header-cell *matHeaderCellDef>Thu</mat-header-cell>
+                      <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['thuPeak'])}">
+                        {{ row['thuPeak'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="friPeak">
-                        <mat-header-cell *matHeaderCellDef>Fri</mat-header-cell>
-                        <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['friPeak'])}">
-                          {{ row['friPeak'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="friPeak">
+                      <mat-header-cell *matHeaderCellDef>Fri</mat-header-cell>
+                      <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['friPeak'])}">
+                        {{ row['friPeak'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="satPeak">
-                        <mat-header-cell *matHeaderCellDef>Sat</mat-header-cell>
-                        <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['satPeak'])}">
-                          {{ row['satPeak'] }}%
-                        </mat-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="satPeak">
+                      <mat-header-cell *matHeaderCellDef>Sat</mat-header-cell>
+                      <mat-cell *matCellDef="let row" [ngStyle]="{'background': bll.getSystemColor(row['satPeak'])}">
+                        {{ row['satPeak'] }}%
+                      </mat-cell>
+                    </ng-container>
 
-                      <ng-container matColumnDef="header-row-first-group">
-                        <mat-header-cell *matHeaderCellDef [ngStyle]="{'text-align' : 'center'}" colSpan="7">Peak
-                          Time Used %</mat-header-cell>
-                      </ng-container>
+                    <ng-container matColumnDef="header-row-first-group">
+                      <mat-header-cell *matHeaderCellDef [ngStyle]="{'text-align' : 'center'}" colSpan="7">Peak
+                        Time Used %</mat-header-cell>
+                    </ng-container>
 
-                      <mat-header-row *matHeaderRowDef="['header-row-first-group']"></mat-header-row>
-                      <mat-header-row class="bg-gray-100 border-t-2"
-                        *matHeaderRowDef="bll.tableDataColumnsPeak"></mat-header-row>
-                      <mat-row *matRowDef="let row; columns: bll.tableDataColumnsPeak;"> </mat-row>
-                    </mat-table>
-                  </div>
+                    <mat-header-row *matHeaderRowDef="['header-row-first-group']"></mat-header-row>
+                    <mat-header-row class="bg-gray-100 border-t-2"
+                      *matHeaderRowDef="bll.tableDataColumnsPeak"></mat-header-row>
+                    <mat-row *matRowDef="let row; columns: bll.tableDataColumnsPeak;"> </mat-row>
+                  </mat-table>
                 </div>
               </div>
-
             </div>
 
           </div>
+
         </div>
       </div>
     </div>
-    <!--Content-->
   </div>
+  <!--Content-->
+  <!-- </div> -->
 </ion-content>
 
 <ng-template #pdfIcon>
