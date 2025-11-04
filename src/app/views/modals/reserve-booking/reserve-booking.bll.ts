@@ -772,7 +772,6 @@ export class ReserveBookingBll extends BaseBll {
     const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
       this.moment(config.date).format('YYYY-MM-DD') == dateString
     );
-
     return dayConfig?.cssClass;
   };
 

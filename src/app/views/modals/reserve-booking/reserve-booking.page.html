@@ -10,7 +10,7 @@
       </svg>
     </button>
   </div>
-  <ion-progress-bar class="fixed" *ngIf="isLoading || isCalendarLoading" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -146,7 +146,7 @@
     <!--Code Block for white tooltip ends-->
   </div>
 
-  <mat-calendar [dateClass]="dateClass" [dateFilter]="bll.filterDates" (selectedChange)="onDateSelected($event)"
+  <mat-calendar [dateClass]="dateClass" [dateFilter]="filterDates" (selectedChange)="onDateSelected($event)"
     (viewChanged)="onViewChanged($event)">
   </mat-calendar>
 

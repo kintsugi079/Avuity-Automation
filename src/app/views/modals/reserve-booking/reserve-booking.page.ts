@@ -220,6 +220,10 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     return this.areaDetails?.timezone;
   }
 
+  get isOperationRunning(): boolean {
+    return this.isLoading || this.isCalendarLoading;
+  }
+
   constructor(
     private alert: AlertService,
     private device: DeviceService,
@@ -656,6 +660,13 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     }
     return '';
   };
+
+  filterDates = (date: Date | null): boolean => {
+    if (this.isOperationRunning) {
+      return false;
+    }
+    return this.bll.filterDates(date);
+  }
 
   closeModal(): void {
     this.addSubscription(this.bll.isLoading$.subscribe((res: boolean) => {

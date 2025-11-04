@@ -51,11 +51,9 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
     this.bll.guest = value;
   }
 
-  isLoading: boolean;
+  isLoading: boolean = true;
 
   isMobileDevice: boolean;
-
-  private selectedMonth: number = new Date().getMonth() + 1;
 
   private previousMonth: number = 0;
 
@@ -131,7 +129,6 @@ export class DatePickerPage extends BasePage implements OnInit, AfterViewInit, D
 
   private async onMonthChanged(event: any): Promise<void> {
     const month = event.newMonth.months;
-    this.selectedMonth = month;
     await this.bll.getDatesAvailability(this.floorId, month, this.dateSelection, this.selectedType, event.preselected);
     this.calendar.currentView = 'month';
     this.updateCalendar();

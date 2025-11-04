@@ -369,6 +369,7 @@ button.cal-selected {
   background: var(--primary) !important;
   border: var(--primary) 1px solid !important;
   border-radius: 50%;
+  
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
@@ -378,6 +379,7 @@ button.cal-full-highlight {
   background: #eb445a !important;
   border: #eb445a 1px solid !important;
   border-radius: 50%;
+
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }

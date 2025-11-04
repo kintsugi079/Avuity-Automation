@@ -402,7 +402,6 @@ export class DatePickerBll extends BaseBll {
     const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
       this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') == dateString
     );
-
     return dayConfig?.cssClass;
   };
 
