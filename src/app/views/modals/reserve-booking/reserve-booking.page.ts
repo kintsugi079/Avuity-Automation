@@ -188,13 +188,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
 
   private selectedMonth: number;
 
-  private areaTypeId: string;
-
-  private areaTypeName: string;
-
   private selection: any[];
-
-  private areaTimezone: string;
 
   private myBookings: any[];
 
@@ -216,6 +210,14 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
 
   get hasSelection(): boolean {
     return this.selection?.length > 0;
+  }
+
+  get areaTypeId(): string {
+    return this.areaDetails?.areaTypeId;
+  }
+
+  get areaTimezone(): string {
+    return this.areaDetails?.timezone;
   }
 
   constructor(
@@ -304,7 +306,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     this.selectedMonth = month;
     if (this.areaTimezone) {
       await this.bll.getMyBookings(month).then(async () => {
-        await this.bll.getDatesAvailability(this.floorId, month, this.selection, this.areaId, undefined, this.areaTimezone);
+        await this.bll.getDatesAvailability(this.floorId, month, this.selection, this.areaId);
         this.updateCalendar();
       });
     }
@@ -334,10 +336,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     this.bll.getAreaDetails(this.areaId, false, this.source).then((areaDetails: any) => {
       this.areaDetails = areaDetails;
       this.floorId = areaDetails.FloorId;
-      this.areaTypeId = areaDetails.areaTypeId;
-      this.areaTypeName = areaDetails.areaTypeName;
       this.bll.areaTypeName = areaDetails.areaTypeName;
-      this.areaTimezone = areaDetails.timezone;
+      this.bll.timeZone = areaDetails.timezone;
 
       if (!areaDetails.o365_name) {
         this.disableBooking = true;
@@ -359,7 +359,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
           if (this.editAreaId) {
             this.bll.getAreaDetails(this.editAreaId, true, this.source).then((data: any) => {
               this.editAreaDetails = data;
-              this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.selection, this.areaId, true, this.areaTimezone).then(() => {
+              this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.selection, this.areaId, true).then(() => {
                 this.unselectDisabledDates();
                 if (this.selection?.length > 0) {
                   this.bll.getCalendar(this.selection[0], this.areaId, this.areaTypeId).then(() => {
@@ -376,7 +376,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
               });
             })
           } else {
-            this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.selection, this.areaId, true, this.areaTimezone).then(() => {
+            this.bll.getDatesAvailability(this.floorId, this.selectedMonth, this.selection, this.areaId, true).then(() => {
               this.bookingStartTime = areaDetails.bookingStartTime;
               this.bookingEndTime = areaDetails.bookingEndTime;
               if (!this.startTime) {
@@ -439,7 +439,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
         if (!booking.UID || this.bookingUID != booking.UID) {
 
           const check0: boolean = !booking.organizer || (booking.organizer == this.organizer?.email);
-          const check1: boolean = this.bll.wkstnTypes.includes((this.areaTypeName || '').toLowerCase());
+          const check1: boolean = this.bll.wkstnTypes.includes((this.bll.areaTypeName || '').toLowerCase());
           const check2: boolean = this.bll.wkstnTypes.includes((booking.areaTypeName || '').toLowerCase());
 
           // If selected area type is wotkstation and  booked area type is not workstation 

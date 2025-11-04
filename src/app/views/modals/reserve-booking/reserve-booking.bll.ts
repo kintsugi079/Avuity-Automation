@@ -47,6 +47,8 @@ export class ReserveBookingBll extends BaseBll {
 
   endTime: string = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('HH:mm');
 
+  timeZone: string;
+
   private disableWeekdays: number[] = [0, 1, 2, 3, 4, 5, 6];
 
   private Moment = extendMoment(this._moment as any);
@@ -193,7 +195,7 @@ export class ReserveBookingBll extends BaseBll {
     });
   }
 
-  async getDatesAvailability(floorId: string, month: number, dates: string[], areaId: string, isPreSelected?: boolean, areaTimeZone?: string) {
+  async getDatesAvailability(floorId: string, month: number, dates: string[], areaId: string, isPreSelected?: boolean): Promise<boolean> {
 
     await this.translateMonths();
 
@@ -221,7 +223,7 @@ export class ReserveBookingBll extends BaseBll {
               return;
             }
             this.bookingRestrictions = { ...res };
-            const currentMoment = this.moment(this.moment().tz(areaTimeZone).format('YYYY-MM-DD'));
+            const currentMoment = this.moment(this.moment().tz(this.timeZone).format('YYYY-MM-DD'));
             this.advanceBookingDate = currentMoment.toDate();
 
             const advanceBookingDays: number = res.building.advanceBookingdays;
@@ -234,7 +236,7 @@ export class ReserveBookingBll extends BaseBll {
             }
 
             if (bookingDays > 0) {
-              this.bookingLimitDate = this.moment().add(bookingDays - 1, 'days').toDate();
+              this.bookingLimitDate = this.moment(currentMoment).add(bookingDays - 1, 'days').toDate();
               this.bookingLimitDateCount = bookingDays;
             }
 
@@ -267,7 +269,7 @@ export class ReserveBookingBll extends BaseBll {
               this.disableWeekdays = [];
             }
             this.datesSubject.next(res);
-            this.generateAndManageDatesConfig(month, dates, isPreSelected, areaTimeZone);
+            this.generateAndManageDatesConfig(month, dates, isPreSelected);
             resolve(true);
           }, (error) => {
             reject()
@@ -338,7 +340,7 @@ export class ReserveBookingBll extends BaseBll {
 
   }
 
-  generateAndManageDatesConfig(month: number, selectedDates: any[], isPreSelected?: boolean, areaTimeZone?: string): void {
+  generateAndManageDatesConfig(month: number, selectedDates: any[], isPreSelected?: boolean): void {
 
     const brs = this.bookingRestrictions;
 
@@ -355,8 +357,8 @@ export class ReserveBookingBll extends BaseBll {
     _daysConfig = this.disableDates(_daysConfig, disableDatesList, brs.userBookedDates);
     //#endregion Disable Dates
 
-    if (areaTimeZone) {
-      const currentDate = this.moment(this.moment().tz(areaTimeZone).format('YYYY-MM-DD'));
+    if (this.timeZone) {
+      const currentDate = this.moment(this.moment().tz(this.timeZone).format('YYYY-MM-DD'));
       if (this.moment().isBefore(currentDate)) {
         this.addToDaysConfig(_daysConfig, [this.moment().format('YYYY-MM-DD')], true, 'cal-limit-highlight');
       }
@@ -654,7 +656,6 @@ export class ReserveBookingBll extends BaseBll {
       const recentBooking: RecentBooking = { areaId, date };
       recentBookings.push(recentBooking);
     });
-    formData.append('timeZone', this.zoneName);
     if (this.guest) {
       formData.append('isGuest', '1');
       formData.append('organizer', this.guest.email);
