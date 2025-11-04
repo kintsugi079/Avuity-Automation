@@ -131,7 +131,7 @@
                 <td style="width:calc(50% - 120px);">
                   <h3 style="margin-left: 15px;">{{ bll.getImage(sensor.SensorId)}}</h3>
                   <div style="width:calc(100% - 20px);">
-                    <motion-zone-map [sensorId]="sensor.SensorId" [areaId]="sensor.AreaId" [viewOnly]="true"
+                    <motion-zone-map [sensorId]="sensor.SensorId" [areaId]="sensor.AreaId" [areas]="[]" [viewOnly]="true"
                       (onLoadSensorConfig)="onLoadSensorConfig($event)"></motion-zone-map>
                   </div>
                 </td>
