@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { GoogleMapsModule } from '@angular/google-maps';
 import { IonicModule } from '@ionic/angular';
 import { Observable } from 'rxjs';
-import { environment } from '../../../../environments/environment';
+import { environment as env } from '../../../../environments/environment';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { BaseReport } from '../base.report';
@@ -59,7 +59,7 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
   areaCategorySelected = '0'
   areaTypesSelected = '0'
   mapOptions: google.maps.MapOptions;
-  googleMapId: string = environment.googleMapsMapId;
+  googleMapId: string = env.googleMapsMapId;
 
   constructor(
     private device: DeviceService,
