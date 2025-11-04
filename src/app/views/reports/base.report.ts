@@ -10,8 +10,6 @@ interface ResizeOpts {
 
 export abstract class BaseReport extends BasePage {
 
-    datePickerError: boolean = false; // date picker
-
     readonly ranges: any = {
         'Last Week': [
             this.dayjs().subtract(1, 'weeks').startOf('week'),
@@ -39,31 +37,6 @@ export abstract class BaseReport extends BasePage {
             return;
         }
         this.chart.asyncInitChart(id, option, event, opts);
-    }
-
-    afterBlurDatePicker(event: any): void {
-        const dates = event.target.value.split(' to '); // MHK NOTE: improvement needed
-        if (dates && dates.length == 2) {
-            this.datePickerError = false;
-            const startDate = this.moment(dates[0], 'MM-DD-YYYY');
-            const endDate = this.moment(dates[1], 'MM-DD-YYYY');
-            if (!startDate.isValid() || !endDate.isValid()) {
-                this.datePickerError = true;
-                return;
-            }
-            if (endDate.isBefore(startDate)) {
-                this.datePickerError = true;
-                return;
-            }
-            if (endDate.isAfter(this.moment())) {
-                this.datePickerError = true;
-                return;
-            }
-            if (this.bll && this.bll.dateRange) {
-                this.bll.dateRange.from = startDate.toISOString();
-                this.bll.dateRange.to = endDate.toISOString();
-            }
-        }
     }
 
 }

@@ -110,7 +110,7 @@
             </div>
           </div>
           <div class="mt-6">
-            <button [disabled]="!canSearch || datePickerError" (click)="onSearch()"
+            <button [disabled]="!canSearch" (click)="onSearch()"
               class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
               <span class="text-white text-xl font-medium">Search</span>
               <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate"

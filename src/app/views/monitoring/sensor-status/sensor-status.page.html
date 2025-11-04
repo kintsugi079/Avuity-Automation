@@ -193,7 +193,7 @@
         <div>
           <button (click)="bll.onSearch()" style="margin-top: 30px;"
             class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
-            size="large" [disabled]="(bll.isNotesLoading$|async) || datePickerError">
+            size="large" [disabled]="(bll.isNotesLoading$|async) || bll.dateError">
             <span class="text-white text-xl font-medium">Search</span>
             <ion-spinner *ngIf="(bll.isNotesLoading$|async)" name="crescent" type="indeterminate"
               class="text-white w-5 h-5 ml-2" size="small">
