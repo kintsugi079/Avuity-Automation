@@ -1,3 +1,7 @@
+ion-content {
+  --background: #ececfb;
+}
+
 ion-popover {
   --width: 320px;
 }
@@ -27,7 +31,6 @@ mat-table {
 }
 
 /// time picker ///
-
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
@@ -60,15 +63,10 @@ mat-table {
   transform: translateY(0%) !important;
 }
 
-// ::ng-deep .custom-mat-select .mat-mdc-select-trigger {
-//   bottom: 4px !important;
-// }
-
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-flex {
   background-color: white !important;
   padding: 0% !important;
   border-bottom: white transparent !important;
   height: 0px !important;
 }
-
 /// time picker ///

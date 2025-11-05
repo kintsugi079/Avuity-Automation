@@ -1,7 +1,11 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { Observable } from 'rxjs';
@@ -9,14 +13,26 @@ import * as XLSX from 'xlsx';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { BaseReport } from '../base.report';
 import { BookingAnalysisBll } from './booking-analysis.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-booking-analysis',
   templateUrl: './booking-analysis.page.html',
   styleUrls: ['./booking-analysis.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatPaginatorModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    ReactiveFormsModule,
+    MatDateRangeModule
+  ],
   providers: [ChartService, BookingAnalysisBll]
 })
 export class BookingAnalysisPage extends BaseReport implements OnInit {

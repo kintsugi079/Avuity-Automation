@@ -1,8 +1,8 @@
 import { Injectable, Injector } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { BehaviorSubject, Observable, Subject, take } from 'rxjs';
-import { BaseReportBll } from '../base.report.bll';
 import { MapService } from '../../../services/map/map.service';
+import { BaseReportBll } from '../base.report.bll';
 
 @Injectable()
 export class BookingDashboardBll extends BaseReportBll {
@@ -1269,6 +1269,6 @@ export class BookingDashboardBll extends BaseReportBll {
   }
   //#endregion Observable Getters
 
-  
+
 
 }

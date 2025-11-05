@@ -96,82 +96,16 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'sensor-dashboard',
-    loadComponent: () => import('./views/reports/sensor-dashboard/sensor-dashboard.page').then(m => m.SensorDashboardPage),
-    canActivate: [AuthGuard]
+    path: 'refresh',
+    loadComponent: () => import('./views/refresh/refresh.page').then(m => m.RefreshPage)
   },
   {
-    path: 'area-details',
-    loadComponent: () => import('./views/reports/sensor-dashboard/area-details/area-details.page').then(m => m.AreaDetailsPage),
-    canActivate: [AuthGuard]
+    path: 'update-app',
+    loadComponent: () => import('./views/placeholder/update-app/update-app.page').then(m => m.UpdateAppPage)
   },
   {
-    path: 'booking-dashboard',
-    loadChildren: () => import('./views/reports/booking-dashboard/booking-dashboard.module').then(m => m.BookingDashboardPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'area-performance',
-    loadComponent: () => import('./views/reports/area-performance/area-performance.page').then(m => m.AreaPerformancePage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'area-occupancy-full',
-    loadComponent: () => import('./views/reports/area-occupancy-full/area-occupancy-full.page').then(m => m.AreaOccupancyFullPage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'area-occupancy',
-    loadComponent: () => import('./views/reports/area-occupancy/area-occupancy.page').then(m => m.AreaOccupancyPage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'temperature-report',
-    loadComponent: () => import('./views/reports/temperature-report/temperature-report.page').then(m => m.TemperatureReportPage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'executive-dashboard',
-    loadComponent: () => import('./views/reports/executive-dashboard/executive-dashboard.page').then(m => m.ExecutiveDashboardPage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'heat-map',
-    loadChildren: () => import('./views/reports/heat-map/heatmap.module').then(m => m.HeatMapPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'active-passive-heat-map',
-    redirectTo: 'workstation-usage'
-  },
-  {
-    path: 'workstation-usage',
-    loadComponent: () => import('./views/reports/workstation-usage/workstation-usage.page').then(m => m.WorkstationUsagePage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'booking-heat-map',
-    loadChildren: () => import('./views/reports/booking-heat-map/booking-heatmap.module').then(m => m.BookingHeatMapPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'daily-area-usage',
-    loadComponent: () => import('./views/reports/daily-area-usage/dailyareausage.page').then(m => m.DailyAreaUsagePage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'future-booking',
-    loadComponent: () => import('./views/reports/future-booking/futurebooking.page').then(m => m.FutureBookingPage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'daily-booking',
-    loadComponent: () => import('./views/reports/daily-booking/dailybooking.page').then(m => m.DailyBookingPage),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'automated-booking',
-    loadComponent: () => import('./views/reports/automated-booking/automatedbooking.page').then(m => m.AutomatedBookingPage),
+    path: 'tablet-settings',
+    loadComponent: () => import('./views/tablet-settings/tablet-settings.page').then(m => m.TabletSettingsPage),
     canActivate: [AuthGuard]
   },
   {
@@ -276,7 +210,86 @@ const routes: Routes = [
     data: { noMenu: true, noAuth: true },
     loadChildren: () => import('./views/wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule)
   },
-  //#region Reports
+  // Reports start
+  {
+    path: 'sensor-dashboard',
+    loadComponent: () => import('./views/reports/sensor-dashboard/sensor-dashboard.page').then(m => m.SensorDashboardPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'area-details',
+    loadComponent: () => import('./views/reports/sensor-dashboard/area-details/area-details.page').then(m => m.AreaDetailsPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'booking-dashboard',
+    loadComponent: () => import('./views/reports/booking-dashboard/booking-dashboard.page').then(m => m.BookingDashboardPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'area-performance',
+    loadComponent: () => import('./views/reports/area-performance/area-performance.page').then(m => m.AreaPerformancePage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'area-occupancy-full',
+    loadComponent: () => import('./views/reports/area-occupancy-full/area-occupancy-full.page').then(m => m.AreaOccupancyFullPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'area-occupancy',
+    loadComponent: () => import('./views/reports/area-occupancy/area-occupancy.page').then(m => m.AreaOccupancyPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'temperature-report',
+    loadComponent: () => import('./views/reports/temperature-report/temperature-report.page').then(m => m.TemperatureReportPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'executive-dashboard',
+    loadComponent: () => import('./views/reports/executive-dashboard/executive-dashboard.page').then(m => m.ExecutiveDashboardPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'heat-map',
+    loadComponent: () => import('./views/reports/heat-map/heatmap.page').then(m => m.HeatMapPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'active-passive-heat-map',
+    redirectTo: 'workstation-usage'
+  },
+  {
+    path: 'workstation-usage',
+    loadComponent: () => import('./views/reports/workstation-usage/workstation-usage.page').then(m => m.WorkstationUsagePage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'booking-heat-map',
+    loadComponent: () => import('./views/reports/booking-heat-map/booking-heatmap.page').then(m => m.BookingHeatMapPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'daily-area-usage',
+    loadComponent: () => import('./views/reports/daily-area-usage/dailyareausage.page').then(m => m.DailyAreaUsagePage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'future-booking',
+    loadComponent: () => import('./views/reports/future-booking/futurebooking.page').then(m => m.FutureBookingPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'daily-booking',
+    loadComponent: () => import('./views/reports/daily-booking/dailybooking.page').then(m => m.DailyBookingPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'automated-booking',
+    loadComponent: () => import('./views/reports/automated-booking/automatedbooking.page').then(m => m.AutomatedBookingPage),
+    canActivate: [AuthGuard]
+  },
   {
     path: 'area-category-analysis-legacy',
     loadComponent: () => import('./views/reports/area-category-analysis/legacy/area-category-analysis.page').then(m => m.AreaCategoryAnalysisPage),
@@ -293,12 +306,12 @@ const routes: Routes = [
   },
   {
     path: 'booking-analysis',
-    loadChildren: () => import('./views/reports/booking-analysis/booking-analysis.module').then(m => m.BookingAnalysisPageModule),
+    loadComponent: () => import('./views/reports/booking-analysis/booking-analysis.page').then(m => m.BookingAnalysisPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'real-time-dashboard',
-    loadChildren: () => import('./views/reports/real-time-dashboard/real-time-dashboard.module').then(m => m.RealTimeDashboardPageModule),
+    loadComponent: () => import('./views/reports/real-time-dashboard/real-time-dashboard.page').then(m => m.RealTimeDashboardPage),
     canActivate: [AuthGuard]
   },
   {
@@ -332,19 +345,6 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'refresh',
-    loadComponent: () => import('./views/refresh/refresh.page').then(m => m.RefreshPage)
-  },
-  {
-    path: 'update-app',
-    loadComponent: () => import('./views/placeholder/update-app/update-app.page').then(m => m.UpdateAppPage)
-  },
-  {
-    path: 'tablet-settings',
-    loadComponent: () => import('./views/tablet-settings/tablet-settings.page').then(m => m.TabletSettingsPage),
-    canActivate: [AuthGuard]
-  },
-  {
     path: 'motion-zone-report',
     loadChildren: () => import('./views/monitoring/motion-zone-report/motion-zone-report.module').then(m => m.MotionZoneReportPageModule),
     canActivate: [AuthGuard]
@@ -374,6 +374,37 @@ const routes: Routes = [
     loadChildren: () => import('./views/monitoring/sensor-status/sensor-status.module').then(m => m.SensorStatusPageModule),
     canActivate: [AuthGuard]
   },
+  {
+    path: 'schedule-custom-reports',
+    loadComponent: () => import('./views/reports/schedule-custom-reports/schedule-custom-reports.page').then(m => m.ScheduleCustomReportsPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'real-time-dashboard-v2',
+    loadComponent: () => import('./views/reports/real-time-dashboard-v2/real-time-dashboard-v2.page').then(m => m.RealTimeDashboardV2Page),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'location-performance',
+    loadComponent: () => import('./views/reports/location-performance/location-performance.page').then(m => m.LocationPerformancePage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'motion-zone-analyzer',
+    loadChildren: () => import('./views/monitoring/motion-zone-analyzer/motion-zone-analyzer.module').then(m => m.MotionZoneAnalyzerPageModule),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'area-utilization-map',
+    data: { noMenu: true, noAuth: true },
+    loadComponent: () => import('./views/reports/area-utilization-map/area-utilization-map.page').then(m => m.AreaUtilizationMapPage)
+  },
+  {
+    path: 'current-occupancy-map',
+    data: { noMenu: true, noAuth: true },
+    loadComponent: () => import('./views/current-occupancy-map/current-occupancy-map.page').then(m => m.CurrentOccupancyMapPage)
+  },
+  // Reports end
   {
     path: 'business-divisions',
     loadChildren: () => import('./views/admin/corporate/business-divisions/business-divisions.module').then(m => m.BusinessDivisionsPageModule),
@@ -421,11 +452,6 @@ const routes: Routes = [
   {
     path: 'brand-info',
     loadChildren: () => import('./views/admin/system/brand-info/brand-info.module').then(m => m.BrandInfoPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'location-performance',
-    loadChildren: () => import('./views/reports/location-performance/location-performance.module').then(m => m.LocationPerformancePageModule),
     canActivate: [AuthGuard]
   },
   {
@@ -486,11 +512,6 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'real-time-dashboard-v2',
-    loadComponent: () => import('./views/reports/real-time-dashboard-v2/real-time-dashboard-v2.page').then(m => m.RealTimeDashboardV2Page),
-    canActivate: [AuthGuard]
-  },
-  {
     path: 'networks',
     loadChildren: () => import('./views/admin/technology/networks/network.module').then(m => m.NetworkPageModule),
     canActivate: [AuthGuard]
@@ -513,11 +534,6 @@ const routes: Routes = [
   {
     path: 'gateway',
     redirectTo: 'gateways'
-  },
-  {
-    path: 'schedule-custom-reports',
-    loadComponent: () => import('./views/reports/schedule-custom-reports/schedule-custom-reports.page').then(m => m.ScheduleCustomReportsPage),
-    canActivate: [AuthGuard]
   },
   {
     path: 'sensor-map',
@@ -543,21 +559,6 @@ const routes: Routes = [
     path: 'api-docs',
     data: { noMenu: true, noAuth: true },
     loadComponent: () => import('./views/api-docs/api-docs.page').then(m => m.ApiDocsPage)
-  },
-  {
-    path: 'motion-zone-analyzer',
-    loadChildren: () => import('./views/monitoring/motion-zone-analyzer/motion-zone-analyzer.module').then(m => m.MotionZoneAnalyzerPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'area-utilization-map',
-    data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/reports/area-utilization-map/area-utilization-map.module').then(m => m.AreaUtilizationMapPageModule)
-  },
-  {
-    path: 'current-occupancy-map',
-    data: { noMenu: true, noAuth: true },
-    loadComponent: () => import('./views/current-occupancy-map/current-occupancy-map.page').then(m => m.CurrentOccupancyMapPage)
   }
   //#endregion
 ];

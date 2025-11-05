@@ -95,9 +95,11 @@ export interface amenities {
 export interface items {
   items: data[];
 }
+
 export interface data {
   floorData: occupancyData[];
 }
+
 export interface occupancyData {
   AreaCategoryId: number;
   AreaId: number;
@@ -116,5 +118,3 @@ export interface occupancyData {
   peakOccupancy: number;
   temp: string;
 }
-
-
