@@ -55,7 +55,7 @@
 
             </div>
 
-            <div class="flex flex-row space-x-2" *ngIf="bll.allCategories?.length>1 && bll.allAreaTypes?.length>0">
+            <div class="flex flex-row space-x-2" *ngIf="bll.allCategories?.length>1 && bll.allAreaTypes?.length > 0">
               <div style="width: 19rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
                 <ion-select mode="md" (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"
@@ -147,7 +147,7 @@
 
       <!-- Region: Building Stack Plan -->
 
-      <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_avg_occupancy_chart">
+      <div class="rounded-md bg-white shadow-lg m-4 mb-0" [hidden]="!show_avg_occupancy_chart">
         <div class="flex flex-row items-center justify-between border-b-2 border-[#EDEDED]  pr-2 pl-8 py-3">
           <div class="flex flex-row items-center space-x-1">
             <ion-label class="text-md text-black">Building Stack Plan</ion-label>
@@ -257,8 +257,8 @@
           <div class="flex w-full flex-row">
             <div class="w-[30%] text-center">
               <div class="flex w-full flex-col p-2">
-                <div class="flex flex-col text-gray-500 m-2 pt-2 items-start ">
-                  <span class="font-bold text-lg ">
+                <div class="flex flex-col text-gray-500 m-2 pt-2 items-start">
+                  <span class="font-bold text-lg">
                     Floors
                   </span>
                   <span class="flex font-normal text-justify text-md mt-2">
@@ -268,8 +268,8 @@
             </div>
             <div class="w-[70%] text-center">
               <div class="flex w-full flex-col p-2">
-                <div class="flex flex-col text-gray-500 m-2 pt-2 items-start ">
-                  <span class="font-bold text-lg ">
+                <div class="flex flex-col text-gray-500 m-2 pt-2 items-start">
+                  <span class="font-bold text-lg">
                     Avg. People and Total Area Capacity Per Floor
                   </span>
                 </div>

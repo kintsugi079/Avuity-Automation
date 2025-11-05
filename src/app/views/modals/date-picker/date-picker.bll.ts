@@ -88,6 +88,7 @@ export class DatePickerBll extends BaseBll {
           error: (error: any) => {
             const code = error.status;
             switch (code) {
+              case HttpStatusCode.NotFound:
               case HttpStatusCode.BadRequest:
                 this.toast.presentToast(error.error?.message);
                 break;
@@ -150,8 +151,8 @@ export class DatePickerBll extends BaseBll {
   }
 
   private async getMyBookings(month: number): Promise<boolean> {
-    const start = this.moment().set('month', month - 1).startOf('month').format('YYYY-MM-DD');
-    const end = this.moment().set('month', month - 1).endOf('month').format('YYYY-MM-DD');
+    const start = this.moment().set('month', month - 1).startOf('month').startOf('week').startOf('day').format('YYYY-MM-DDTHH:mm:ss');
+    const end = this.moment().set('month', month - 1).endOf('month').endOf('week').endOf('day').format('YYYY-MM-DDTHH:mm:ss');
     return new Promise((resolve, _reject) => {
       let url: string = `booking/my-bookings?start=${start}&end=${end}&timeZone=${this.zoneName}`;
       if (this.organizerId) {
@@ -174,7 +175,7 @@ export class DatePickerBll extends BaseBll {
     });
   }
 
-  generateAndManageDatesConfig(res: any, month: number, selectedDate: any, type: string, isPreSelected?: boolean): void {
+  private generateAndManageDatesConfig(res: any, month: number, selectedDate: any, type: string, isPreSelected?: boolean): void {
     const _daysConfig: any[] = [];
 
     const currentDate = this.moment(this.moment().tz(this.timeZone).format('YYYY-MM-DD'));
@@ -184,7 +185,7 @@ export class DatePickerBll extends BaseBll {
 
     //#region Taken checks
     if (res.areaBookedDates?.length > 0) {
-      if (type === 'multi') {
+      if (type == 'multi') {
         selectedDate = selectedDate.filter((d: any) => !res.areaBookedDates.includes(d));
         this.selectedDateSubject.next(selectedDate);
       }
@@ -194,8 +195,8 @@ export class DatePickerBll extends BaseBll {
 
     //#region Is Full Checks
     if (res.floorCapacity && res.floorDates?.length > 0) {
-      if (type === 'multi') {
-        selectedDate = selectedDate.filter((d) => { if (!res.floorDates.includes(d)) return true })
+      if (type == 'multi') {
+        selectedDate = selectedDate.filter((d: any) => { if (!res.floorDates.includes(d)) return true })
         this.selectedDateSubject.next(selectedDate);
       }
       this.addToDaysConfig(_daysConfig, res.floorDates, true, 'cal-full-highlight');
@@ -223,7 +224,7 @@ export class DatePickerBll extends BaseBll {
 
     //#region Disable Dates based on Booking Limit and Advance Booking Days
     _daysConfig.forEach((dc, i) => {
-      if (dc.cssClass === 'cal-booked-highlight' || dc.cssClass === 'cal-full-highlight') {
+      if (dc.cssClass == 'cal-booked-highlight' || dc.cssClass == 'cal-full-highlight') {
         if (this.moment(dc.date).isBefore(this.moment(this.advanceBookingDate).subtract(1, 'day'))) {
           _daysConfig[i].disable = true;
         }
@@ -255,13 +256,6 @@ export class DatePickerBll extends BaseBll {
           userBookedDates.push(date);
         }
       });
-
-      // const otherBookedDates: string[] = [];
-      // res.userBookedDates.forEach((date: any) => {
-      //   if (this.myBookings.find((x: any) => this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
-      //     otherBookedDates.push(date);
-      //   }
-      // });
 
       // All weeks of month check
       _weeks.forEach(w => {
@@ -327,18 +321,16 @@ export class DatePickerBll extends BaseBll {
   // Add configured dates to days config
   private addToDaysConfig(daysConfig: any[], dates: any[], disable: boolean, cssClass: string, subTitle?: string) {
     dates.forEach((d: any) => {
-      const prevConfig = daysConfig.find(x => x.date.format('YYYY-MM-DD') == this.moment(d, 'YYYY-MM-DD').format('YYYY-MM-DD'));
-      if (prevConfig) {
-        prevConfig.subTitle = subTitle ? subTitle : '';
-        prevConfig.disable = this.disableWeekdays.includes(this.moment(d).day()) ? true : disable;
-        prevConfig.cssClass = cssClass;
+      const date = this.moment(d, 'YYYY-MM-DD');
+      subTitle = subTitle || '';
+      disable = this.disableWeekdays.includes(this.moment(d).day()) ? true : disable;
+      const conf = daysConfig.find(x => x.date.format('YYYY-MM-DD') == date.format('YYYY-MM-DD'));
+      if (conf) {
+        conf.subTitle = subTitle;
+        conf.disable = disable;
+        conf.cssClass = cssClass;
       } else {
-        daysConfig.push({
-          date: this.moment(d, 'YYYY-MM-DD'),
-          subTitle: subTitle ? subTitle : '',
-          disable: this.disableWeekdays.includes(this.moment(d).day()) ? true : disable,
-          cssClass
-        });
+        daysConfig.push({ date, subTitle, disable, cssClass });
       }
     });
   }
@@ -357,7 +349,7 @@ export class DatePickerBll extends BaseBll {
         }
         userBookedDates.forEach((bd: any) => {
           if (this.moment(bd).isSame(this.moment(wr))) {
-            if (date === this.moment(bd).format('YYYY-MM-DD')) {
+            if (date == this.moment(bd).format('YYYY-MM-DD')) {
               bookingCount--;
             }
           }
@@ -389,7 +381,7 @@ export class DatePickerBll extends BaseBll {
     if (bookingCount >= this.weeklyLimit && type == 'multi') {
       if (isPreSelected) {
         const index = date.findIndex((sd: any) => weekRange.find((wr: any) => wr.format('YYYY-MM-DD') == sd))
-        if (index !== -1) {
+        if (index != -1) {
           date.splice(index, 1);
           this.selectedDateSubject.next(date);
         }
@@ -401,21 +393,22 @@ export class DatePickerBll extends BaseBll {
   // Date class function for mat-calendar
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     // Only apply classes in month view
-    if (view !== 'month') {
+    if (view != 'month') {
       return '';
     }
     const dateString = this.moment(cellDate).tz(this.timeZone).format('YYYY-MM-DD');
 
     // Find the day configuration for this date
     const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
-      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') == dateString
     );
-
-    return dayConfig?.cssClass || '';
+    return dayConfig?.cssClass;
   };
 
   filterDates = (date: Date | null): boolean => {
-    if (!date) return false;
+    if (!date) {
+      return false;
+    }
 
     // Check if date is today or later (basic filter)
     const today = this.moment(this.moment(new Date()).tz(this.timeZone).format('YYYY-MM-DD'), 'YYYY-MM-DD').toDate();
@@ -430,7 +423,7 @@ export class DatePickerBll extends BaseBll {
     // Check daysConfig for specific date restrictions
     const dateString = this.moment(date).tz(this.timeZone).format('YYYY-MM-DD');
     const dayConfig = this.calendarOptions.daysConfig?.find((config: any) =>
-      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).tz(this.timeZone).format('YYYY-MM-DD') == dateString
     );
     // If date has a configuration and is marked as disabled, filter it out
     if (dayConfig) {

@@ -210,7 +210,7 @@
 
         <div class="mt-6">
           <button (click)="onSearch()"
-            class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+            class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
             size="large" [disabled]="(isLoading$|async) 
               || (isResponseLoading$|async) 
               || (isDaytimeTempLoading$|async) 
@@ -235,9 +235,7 @@
   </div>
   <!-- EndRegion:  Temperature Report -->
 
-
   <!-- Region: Temperature calender - canvas -->
-
   <div class="rounded-md bg-white shadow-lg m-4 mb-0" [class.invisible]="!temp_calendar_chart">
     <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-2 pl-8 py-3">
       <ion-label class="text-md text-black">Temperature Calendar</ion-label>
@@ -306,7 +304,7 @@
           <span class="text-sm font-normal text-gray-800 pb-1">
             <ul class="px-5 py-3">
               <li class="py-1">
-                Daytime temperatures are plotted from 7am - 7pm. The selected day’s temperature information will be
+                Daytime temperatures are plotted from 7am - 7pm. The selected day's temperature information will be
                 grouped and plotted by every 15 min. slot from 7am to 7pm.
               </li>
               <li class="py-1">The cold and hot thresholds selected in the filter will be indicated on the graph by
@@ -374,7 +372,7 @@
       <ion-label class="text-md text-black"> Nighttime Temperature </ion-label>
       <!--Code Block for white tooltip starts-->
       <div class="relative md:mt-0 flex grow" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_nt_temp')"
-        (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_nt_temp')">
+        (mouseleave)="manageTooltip('hoverOut', 'tooltip_nt_temp')">
         <div class="mr-2 cursor-pointer">
           <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
             stroke="currentColor" class="w-5 h-5 text-primary">
@@ -389,7 +387,7 @@
           <span class="text-sm font-normal text-gray-800 pb-1">
             <ul class="px-5 py-3">
               <li class="py-1">
-                Nighttime temperatures are plotted from 7pm - 7am. The selected day’s temperature information will be
+                Nighttime temperatures are plotted from 7pm - 7am. The selected day's temperature information will be
                 grouped and plotted by every 15 min. slot from 7pm to 7am.</li>
               <li class="py-1">The cold and hot thresholds selected in the filter will be indicated on the graph by
                 the green
@@ -446,8 +444,8 @@
 
   <!--Region: temperature - table  -->
 
-  <div [hidden]="!show_temp_tbl" class="pl-8 m-4 mb-0 shadow-xl border-b-2 border-[#EDEDED] bg-white">
-    <div class="flex  px-2 py-3 ">
+  <div [hidden]="!show_temp_tbl" class="pl-8 m-4 shadow-xl border-b-2 border-[#EDEDED] bg-white">
+    <div class="flex  px-2 py-3">
       <div class="flex flex-row items-center w-full space-x-1">
         <ion-label class="text-md text-black">Temperature</ion-label>
         <!--Code Block for white tooltip starts-->
@@ -534,7 +532,7 @@
 
               <table mat-table [dataSource]="element.children" multiTemplateDataRows style="width: 100%;">
                 <ng-container matColumnDef="{{innerColumn}}"
-                  *ngFor="let innerColumn of innerDisplayedColumns; index as building ">
+                  *ngFor="let innerColumn of innerDisplayedColumns; index as building">
                   <td mat-cell *matCellDef="let children" class="cursor-pointer" style="padding-left: 12px;">
                     <div class="flex flex-row justify-start space-x-1">
                       <div [hidden]="building!==0" class="pl-3">

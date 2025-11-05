@@ -1,14 +1,61 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { BaseReport } from '../base.report';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatNativeDateModule, MatRippleModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { IonicModule } from '@ionic/angular';
 import { ChartService } from '../../../services/chart/chart.service';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
+import { BaseReport } from '../base.report';
 import { BuildingOccupancyDashboardBll } from './building-occupancy-dashboard.bll';
 
+const DATE_FORMATS = {
+  parse: {
+    dateInput: 'YYYY-MM-DD HH:mm:ss'
+  },
+  display: {
+    dateInput: 'MM/DD/YYYY',
+    monthYearLabel: 'MMM YYYY',
+    dateA11yLabel: 'YYYY-MM-DD HH:mm:ss',
+    monthYearA11yLabel: 'MMMM YYYY'
+  }
+};
+
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-building-occupancy-dashboard',
   templateUrl: './building-occupancy-dashboard.page.html',
   styleUrls: ['./building-occupancy-dashboard.page.scss'],
-  providers: [ChartService, BuildingOccupancyDashboardBll]
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    // Material
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatInputModule,
+    MatRippleModule,
+    MatSelectModule,
+    // Material
+    SingleSelectComponent
+  ],
+  providers: [
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE]
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: DATE_FORMATS
+    },
+    ChartService,
+    BuildingOccupancyDashboardBll
+  ]
 })
 export class BuildingOccupancyDashboardPage extends BaseReport implements OnInit {
 
@@ -31,7 +78,7 @@ export class BuildingOccupancyDashboardPage extends BaseReport implements OnInit
 
   ngOnInit(): void {
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
-    this.bll.getSensorAssets();
+    this.bll.loadSensorAssets();
     this.subscribeData();
   }
 
@@ -122,6 +169,5 @@ export class BuildingOccupancyDashboardPage extends BaseReport implements OnInit
       case 2: this.tooltip_booking = 1; break;
     }
   }
-
 
 }

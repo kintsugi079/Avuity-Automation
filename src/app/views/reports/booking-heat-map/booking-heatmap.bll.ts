@@ -79,7 +79,7 @@ export class BookingHeatMapBll extends BaseReportBll {
   }
 
   get canSearch(): boolean {
-    return this.floorsData.length > 0 && this.weekdays.length > 0 && !this.timeError;
+    return this.floorsData.length > 0 && this.weekdays.length > 0 && !this.dateError && !this.timeError;
   }
 
   constructor(

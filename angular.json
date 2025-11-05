@@ -76,7 +76,7 @@
             "styles": [
               "node_modules/ol/ol.css",
               "node_modules/ol-ext/dist/ol-ext.css",
-              "src/theme/variables.scss"
+              "src/theme/variables.scss",
               "src/global.scss"
             ],
             "scripts": [

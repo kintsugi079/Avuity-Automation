@@ -326,10 +326,10 @@ button {
 }
 
 ion-chip {
-  font-size: x-small !important;
+  font-size: 13px !important;
 
   ion-icon {
-    font-size: small !important;
+    font-size: 16px !important;
   }
 }
 
@@ -369,6 +369,7 @@ button.cal-selected {
   background: var(--primary) !important;
   border: var(--primary) 1px solid !important;
   border-radius: 50%;
+
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
@@ -378,6 +379,7 @@ button.cal-full-highlight {
   background: #eb445a !important;
   border: #eb445a 1px solid !important;
   border-radius: 50%;
+
   .mat-calendar-body-cell-content {
     color: #ffffff !important;
   }
@@ -1036,6 +1038,7 @@ svg.checkbox-icon {
 
 .date-input {
   border-width: 0;
+  cursor: pointer;
 }
 
 ion-skeleton-text {
@@ -1062,6 +1065,10 @@ ion-select::part(container) {
 
 ion-select::part(placeholder) {
   opacity: 0.35;
+}
+
+ion-select.bg-primary::part(icon) {
+  color: #fff;
 }
 
 :host(.select-label-placement-stacked) .native-wrapper,
@@ -1158,13 +1165,12 @@ mat-year-view .mat-calendar-body-cell {
   --width: 110px !important;
 }
 
-
-.graph-header{
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+.graph-header {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
-.graph-body{
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
+.graph-body {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }

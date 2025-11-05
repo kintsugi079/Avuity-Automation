@@ -4,10 +4,10 @@ import Feature from 'ol/Feature';
 import { Circle as CircleObj } from 'ol/geom';
 import { Observable, Subject, take } from 'rxjs';
 import { AssetsService } from '../../../services/assets/assets.service';
+import { MapService } from '../../../services/map/map.service';
 import { copy } from '../../../utils/copy';
 import { baseUrl, fahrenheitToCelsius } from '../../../utils/utils';
 import { BaseReportBll } from '../base.report.bll';
-import { MapService } from '../../../services/map/map.service';
 
 @Injectable()
 export class SensorDashboardBll extends BaseReportBll {
@@ -218,7 +218,7 @@ export class SensorDashboardBll extends BaseReportBll {
     this.sensorForm = form;
   }
 
-  setUnitOfTemp(tempInF:boolean): void {
+  setUnitOfTemp(tempInF: boolean): void {
     this.tempInF = tempInF;
   }
 
@@ -234,7 +234,7 @@ export class SensorDashboardBll extends BaseReportBll {
     this.centerLat = +this.mapBuilding.latlng.split(',')[0];
     this.centerLong = +this.mapBuilding.latlng.split(',')[1]
     this.reportTotalAreaCount = parseInt(building.sensor_area_count)
-     
+
     let url = `/reports/building-details?buildingId=${this.building}`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1))
@@ -439,7 +439,7 @@ export class SensorDashboardBll extends BaseReportBll {
             this.allFloorIds.push(a.floorId);
           }
         }
-  
+
         this.allFloorIds = [...new Set(this.allFloorIds)]
         this.allBuildingIds = [...new Set(this.allBuildingIds)]
       }
@@ -471,7 +471,7 @@ export class SensorDashboardBll extends BaseReportBll {
 
   public async getAreaTypes() {
     let url = `assets/area-types-v2?`;
-    if (this.allFloorIds.length>0) {
+    if (this.allFloorIds.length > 0) {
       for (let i of this.allFloorIds) {
         url += 'floorIds[]=' + i + '&'
       }
@@ -504,7 +504,7 @@ export class SensorDashboardBll extends BaseReportBll {
 
   public async getAreaCategories() {
     let url = `assets/area-categories-v2?`;
-    if (this.allFloorIds.length>0) {
+    if (this.allFloorIds.length > 0) {
       for (let i of this.allFloorIds) {
         url += 'floorIds[]=' + i + '&'
       }
@@ -1389,10 +1389,10 @@ export class SensorDashboardBll extends BaseReportBll {
       this.centerLong = -73.975242
       this.zoom = 3;
       this.mapBuildings = this.allMapBuildings
-     
+
       for (let a of this.allAssets) {
-          this.allBuildingIds.push(a.buildingId);
-          this.allFloorIds.push(a.floorId);
+        this.allBuildingIds.push(a.buildingId);
+        this.allFloorIds.push(a.floorId);
       }
 
       this.reportTotalAreaCount = 0
@@ -1475,9 +1475,9 @@ export class SensorDashboardBll extends BaseReportBll {
       }
       this.allFloorIds = []
       this.allBuildingIds = []
-     
+
       for (let a of this.allAssets) {
-        if (this.location==0 || a.locationId == this.location) {
+        if (this.location == 0 || a.locationId == this.location) {
           this.allBuildingIds.push(a.buildingId);
           this.allFloorIds.push(a.floorId);
         }
@@ -1544,7 +1544,7 @@ export class SensorDashboardBll extends BaseReportBll {
             this.selectedBuildingName = b.buildingName
           }
         });
-      
+
         for (let a of this.allAssets) {
           if (a.buildingId == building) {
             this.allFloorIds.push(a.floorId);
@@ -1678,6 +1678,6 @@ export class SensorDashboardBll extends BaseReportBll {
   }
   //#endregion Observable Getters
 
-  
+
   //#endregion Observable Getters
 }

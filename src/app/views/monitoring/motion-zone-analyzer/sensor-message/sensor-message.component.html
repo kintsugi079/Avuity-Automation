@@ -23,16 +23,16 @@
       </tr>
       <tr *ngIf="isLoading" class="flex justify-center items-center px-[10px]">
         <td class="text-xs text-center w-1/3">
-          <ion-skeleton-text [animated]="isLoading" class="w-full  h-5"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="isLoading" class="w-full h-5"></ion-skeleton-text>
         </td>
         <td class="text-xs text-center w-1/3">
-          <ion-skeleton-text [animated]="isLoading" class="w-full  h-5"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="isLoading" class="w-full h-5"></ion-skeleton-text>
         </td>
         <td class="text-xs text-center w-1/3">
-          <ion-skeleton-text [animated]="isLoading" class="w-full  h-5"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="isLoading" class="w-full h-5"></ion-skeleton-text>
         </td>
       </tr>
-      <tr *ngIf="!isLoading && sensorMessages.length === 0" class="flex justify-center items-center px-[10px]">
+      <tr *ngIf="!isLoading && sensorMessages.length == 0" class="flex justify-center items-center px-[10px]">
         <td colspan="4" class="text-xs text-center">
           No data available
         </td>

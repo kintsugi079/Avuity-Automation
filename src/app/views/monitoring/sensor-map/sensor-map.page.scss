@@ -1,7 +1,11 @@
-.mat-mdc-dialog-content {
-  display: flex !important;
-  overflow-x: hidden;
+ion-content {
+  --background: #ececfb;
 }
+
+// .mat-mdc-dialog-content {
+//   display: flex !important;
+//   overflow-x: hidden;
+// }
 
 mat-select {
   display: flex;

@@ -1,8 +1,11 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { ActivatedRoute } from '@angular/router';
+import { IonicModule } from '@ionic/angular';
 import { chain, meanBy } from 'lodash';
 import { take } from 'rxjs';
 import * as XLSX from 'xlsx';
@@ -12,14 +15,18 @@ import { DeviceService } from '../../../../services/device/device.service';
 import { StorageService } from '../../../../services/storage/storage.service';
 import { ToastService } from '../../../../services/toast/toast.service';
 import { fahrenheitToCelsius } from '../../../../utils/utils';
-import { AreaDetailsBll } from './area-details.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-area-details',
   templateUrl: './area-details.page.html',
   styleUrls: ['./area-details.page.scss'],
-  providers: [AreaDetailsBll]
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatTableModule
+  ]
 })
 export class AreaDetailsPage extends BaseMoment implements OnInit {
 
@@ -75,7 +82,7 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
         this.params = params
         if (params.reportType != 'tempAlert') {
           this.getRange(params.interval)
-          this.getLocations(this.moment(params.startDate).format('YYYY-MM-DD'), this.moment(params.endDate).format('YYYY-MM-DD')).then(() => {
+          this.getLocations().then(() => {
             this.getBuildings(params.startDate, params.endDate).then(() => {
               this.getAreaTypes().then(() => {
                 this.getAreaCategories().then(() => {
@@ -339,7 +346,7 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
     }
   }
 
-  public async getLocations(start, end) {
+  public async getLocations() {
     //this.isLoading.next(true);
     return new Promise(async (resolve, reject) => {
 
@@ -357,10 +364,10 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
                 locationName: obj.locationName,
                 floorId: obj.floorId,
                 floorName: obj.floorName
-              }
+              };
             });
             if (this.allLocations) {
-              resolve(true)
+              resolve(true);
             }
 
           },
@@ -368,13 +375,13 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
             switch (error.error?.statusCode) {
               case 400:
                 this.toast.presentToast(error.error?.message);
-                this.isLoading = false
-                reject(error)
+                this.isLoading = false;
+                reject(error);
                 break;
               default:
                 this.toast.presentToast('Errors.issue-connecting-to-server');
-                this.isLoading = false
-                reject(error)
+                this.isLoading = false;
+                reject(error);
                 break;
             }
           }
@@ -413,13 +420,13 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
               });
             });
 
-            let filtered_locations = []
+            let filtered_locations = [];
             for (let [key1, l] of Object.entries(this.allLocations)) {
               for (let [key2, b] of Object.entries(this.buildings)) {
-                this.allBuildingIds.push(b['buildingId'])
+                this.allBuildingIds.push(b['buildingId']);
                 if (b['locationId'] === l['locationId']) {
-                  this.allFloorIds.push(l['floorId'])
-                  filtered_locations.push(l)
+                  this.allFloorIds.push(l['floorId']);
+                  filtered_locations.push(l);
                 }
               }
             }
@@ -432,15 +439,15 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
               });
             });
 
-            this.allFloorIds = [...new Set(this.allFloorIds)]
+            this.allFloorIds = [...new Set(this.allFloorIds)];
 
-            this.allBuildingIds = [...new Set(this.allBuildingIds)]
+            this.allBuildingIds = [...new Set(this.allBuildingIds)];
             assets.locations = this.locations;
             assets.buildings = this.buildings;
 
-            this.assets = assets
+            this.assets = assets;
             if (this.buildings && this.locations) {
-              resolve(true)
+              resolve(true);
             }
 
           },
@@ -448,13 +455,13 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
             switch (error.error?.statusCode) {
               case 400:
                 this.toast.presentToast(error.error?.message);
-                this.isLoading = false
-                reject(error)
+                this.isLoading = false;
+                reject(error);
                 break;
               default:
                 this.toast.presentToast('Errors.issue-connecting-to-server');
-                this.isLoading = false
-                reject(error)
+                this.isLoading = false;
+                reject(error);
                 break;
             }
           }
@@ -464,13 +471,12 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
 
   public async getAreaTypes() {
     return new Promise(async (resolve, reject) => {
-
       let url = `assets/area-types-v2?`;
       if (this.allFloorIds) {
         for (let i of this.allFloorIds) {
-          url += 'floorIds[]=' + i + '&'
+          url += 'floorIds[]=' + i + '&';
         }
-        url += 'with_line_counter_sensor=0'
+        url += 'with_line_counter_sensor=0';
       }
       this.addSubscription(this.api.get(url)
         .pipe(take(1))
@@ -480,22 +486,22 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
               return;
             }
             this.areaTypes = res.data.map((obj) => { return { AreaTypeId: obj.AreaTypeId, AreaTypeName: obj.AreaTypeName } })
-            this.allAreaTypes = this.areaTypes
+            this.allAreaTypes = this.areaTypes;
             if (this.areaTypes) {
-              resolve(true)
+              resolve(true);
             }
           },
           error: (error) => {
             switch (error.error?.statusCode) {
               case 400:
                 this.toast.presentToast(error.error?.message);
-                this.isLoading = false
-                reject(error)
+                this.isLoading = false;
+                reject(error);
                 break;
               default:
                 this.toast.presentToast('Errors.issue-connecting-to-server');
-                this.isLoading = false
-                reject(error)
+                this.isLoading = false;
+                reject(error);
                 break;
             }
           }
@@ -505,7 +511,6 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
 
   public async getAreaCategories() {
     return new Promise(async (resolve, reject) => {
-
       let url = `assets/area-categories-v2?`;
       if (this.allFloorIds) {
         for (let i of this.allFloorIds) {
@@ -522,7 +527,7 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
             }
             this.areaCategories = res.items.map((obj) => { return { AreaCategoryId: obj.AreaCategoryId, categoryName: obj.categoryName, AreaTypes: obj.areaTypes } })
             if (this.areaCategories) {
-              resolve(true)
+              resolve(true);
             }
           },
           error: (error) => {
@@ -544,7 +549,7 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
   }
 
   public async getTempBuildings() {
-    return new Promise(async (resolve, reject) => {
+    return new Promise(async (resolve, _reject) => {
       let url: string = `assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0&only_xovis_sensor=0`;
       this.addSubscription(this.api.get(url)
         .pipe(take(1))
@@ -570,9 +575,10 @@ export class AreaDetailsPage extends BaseMoment implements OnInit {
             });
 
             if (this.buildings && this.locations) {
-              resolve(true)
+              resolve(true);
             }
           }));
     })
   }
+
 }

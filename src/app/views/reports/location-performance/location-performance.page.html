@@ -75,7 +75,7 @@
         </div>
 
         <div class="flex w-full col-span-1" *ngIf="bll.showLocationInfo && bll.locationDetail && bll.mapLocation">
-          <div class=" bg-white shadow w-full border border-gray-200 ">
+          <div class="bg-white shadow w-full border border-gray-200">
             <div class="px-4 flex items-center justify-between">
               <h3 class="text-base font-medium leading-6 text-gray-900">{{bll.mapLocation?.locationName}}</h3>
               <button (click)="onLocationClose()" aria-label="close">
@@ -85,7 +85,7 @@
                 </svg>
               </button>
             </div>
-            <div class="border-t border-gray-200 p-4 ">
+            <div class="border-t border-gray-200 p-4">
               <div class="space-y-1 flex flex-col h-96 overflow-y-scroll">
                 <div
                   class="w-full rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">
@@ -158,8 +158,8 @@
 
         <div class="mt-6">
           <button (click)="onSearch()"
-            class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
-            size="large" [disabled]="isLoading || bll.weekdays?.length == 0 ||  !bll.location || datePickerError">
+            class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+            size="large" [disabled]="isLoading || bll.weekdays?.length == 0 ||  !bll.location || bll.dateError">
             <span class="text-white text-xl font-medium">Search</span>
             <ion-spinner *ngIf="isLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
               size="small">

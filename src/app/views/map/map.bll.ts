@@ -209,6 +209,7 @@ export class MapBll extends BaseBll {
               reject();
               switch (error.error?.statusCode) {
                 case HttpStatusCode.NotFound:
+                case HttpStatusCode.BadRequest:
                   this.toast.presentToast(error.error?.message);
                   break;
                 default:
@@ -788,9 +789,6 @@ export class MapBll extends BaseBll {
   private saveFloorDetails(data: Floor): boolean {
     if (!data) {
       return true;
-    }
-    if (!this.timeZone) {
-      console.warn('No timezone found');
     }
     this.timeZone = data.timezone || this.timeZone;
     const location = {

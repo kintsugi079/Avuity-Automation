@@ -97,12 +97,12 @@ const routes: Routes = [
   },
   {
     path: 'sensor-dashboard',
-    loadChildren: () => import('./views/reports/sensor-dashboard/sensor-dashboard.module').then(m => m.SensorDashboardPageModule),
+    loadComponent: () => import('./views/reports/sensor-dashboard/sensor-dashboard.page').then(m => m.SensorDashboardPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'area-details',
-    loadChildren: () => import('./views/reports/sensor-dashboard/area-details/area-details.module').then(m => m.AreaDetailsPageModule),
+    loadComponent: () => import('./views/reports/sensor-dashboard/area-details/area-details.page').then(m => m.AreaDetailsPage),
     canActivate: [AuthGuard]
   },
   {
@@ -146,7 +146,7 @@ const routes: Routes = [
   },
   {
     path: 'workstation-usage',
-    loadChildren: () => import('./views/reports/workstation-usage/workstation-usage.module').then(m => m.WorkstationUsagePageModule),
+    loadComponent: () => import('./views/reports/workstation-usage/workstation-usage.page').then(m => m.WorkstationUsagePage),
     canActivate: [AuthGuard]
   },
   {
@@ -303,7 +303,7 @@ const routes: Routes = [
   },
   {
     path: 'building-occupancy-dashboard',
-    loadChildren: () => import('./views/reports/building-occupancy-dashboard/building-occupancy-dashboard.module').then(m => m.BuildingOccupancyDashboardPageModule),
+    loadComponent: () => import('./views/reports/building-occupancy-dashboard/building-occupancy-dashboard.page').then(m => m.BuildingOccupancyDashboardPage),
     canActivate: [AuthGuard]
   },
   {
@@ -449,7 +449,7 @@ const routes: Routes = [
   },
   {
     path: 'webhooks',
-    loadChildren: () => import('./views/admin/system/webhooks/webhooks.module').then(m => m.WebhooksModule),
+    loadComponent: () => import('./views/admin/system/webhooks/webhooks.page').then(m => m.WebhooksPage),
     canActivate: [AuthGuard]
   },
   {

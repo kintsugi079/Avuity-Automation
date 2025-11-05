@@ -9,278 +9,268 @@
 
 <ion-content>
 
-  <div class="w-full h-full flex flex-col bg-[#ECECFB] p-4 pb-0">
+  <!-- <div class="w-full h-full flex flex-col bg-[#ECECFB] p-4 pb-0"> -->
 
-    <div class="flex w-full sm:rounded-lg p-4 bg-white">
+  <div class="flex sm:rounded-lg m-4 p-4 pb-8 bg-white">
+    <div class="w-full flex flex-wrap items-center justify-start gap-x-2">
 
-      <div class="mat-selects w-full flex flex-wrap items-center justify-start gap-x-2">
-
-        <div class="w-[18rem]">
-          <single-select [(model)]="bll.building" [options]="bll.assets?.buildings"
-            [placeholder]="bll.assets?.buildings?.length ? 'Select Building' : 'No Buildings'" label="Building"
-            labelKey="buildingName" valueKey="buildingId">
-          </single-select>
-        </div>
-
-
-        <div class="w-[15rem]">
-          <p class="text-gray-800 font-medium text-sm py-1">Date</p>
-          <div
-            class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
-
-            <div class="flex flex-row h-5">
-              <input readonly class="date-input" [matDatepicker]="startPicker" required [(ngModel)]="bll.startDate"
-                [max]="bll.maxDate" (click)="startPicker.open()">
-              <mat-datepicker-toggle class="flex items-center" matIconSuffix
-                [for]="startPicker"></mat-datepicker-toggle>
-              <mat-datepicker [startAt]="bll.startDate" #startPicker></mat-datepicker>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="w-[12rem]">
-          <p class="text-gray-800 font-medium text-sm py-1">Time</p>
-          <div class="custom-form-field flex items-center rounded-md  h-8 shadow-sm border-gray-300 bg-white">
-            <div class="custom-infix-form-field flex  rounded-md items-center h-8 border-2 border-gray-300 w-[140px]">
-              <mat-select class="custom-mat-select" disableOptionCentering [(ngModel)]="bll.startTime"
-                (selectionChange)="changeTimeValues()">
-                <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                  {{time.timeValue}}
-                </mat-option>
-              </mat-select>
-            </div>
-          </div>
-        </div>
-
-
-        <div>
-          <button size="large" (click)="onSearch()" style="margin-top: 25px;" [disabled]="!bll.building"
-            class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
-            <span class="text-white text-xl font-medium">Search</span>
-            <ion-spinner *ngIf="isLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
-              size="small">
-            </ion-spinner>
-            <ion-icon *ngIf="!isLoading" class="text-white ml-2" size="small"
-              src="./../../../../assets/icon/svg/search-outline.svg">
-            </ion-icon>
-          </button>
-        </div>
-
-
+      <div class="w-[18rem]">
+        <single-select [(model)]="bll.building" [options]="bll.assets?.buildings"
+          [placeholder]="bll.assets?.buildings?.length ? 'Select Building' : 'No Buildings'" label="Building"
+          labelKey="buildingName" valueKey="buildingId">
+        </single-select>
       </div>
 
-    </div>
-
-    <div *ngIf="false" class="text-sm self-end w-[15rem]">
-      Last updated : {{bll.lastUpdateTime}}
-    </div>
-
-    <div [hidden]="!bll.building || !showChart">
-      <!-- Building Occupancy Data by Floor -->
-      <div class="mb-0  w-full sm:rounded-lg bg-white" style="margin-top: 20px;">
-        <div class="py-1 pl-4 border-b border-gray-200">
-          <div class="flex">
-            <h6 class="text-md font-medium leading-6 text-gray-900">Building Occupancy Data by Floor</h6>
-            <!--Code Block for white tooltip starts-->
-            <div class="p-2 mt-1 self-center relative" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
-              <div class="cursor-pointer">
-                <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                  stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                </svg>
-              </div>
-              <div *ngIf="tooltip_by_floor == 1" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)"
-                (focus)="mouseover(0)" role="tooltip"
-                class="z-10 h-fit absolute -mt-8 w-96 p-4 transition duration-300 ease-in-out -left-2 ml-8 shadow-lg bg-white rounded">
-                <h6 class="text-gray-700">Building Occupancy Data by Floor</h6>
-                <table class="text-sm text-gray-600">
-                  <tr>
-                    <td>
-                      This report displays data for one building at a time and shows sensor and booking data.
-                      <br /><br />
-                      The building graphic is displaying the occupancy of each floor, where the occupancy percentage
-                      equals the current count of occupants on the floor as detected by the sensors divided by the
-                      capacity of the floor.
-                      <br /><br />
-                      The bar graph next to the building graphic is displaying the current workstation booking
-                      information per floor. One bar shows the count of currently booked workstations, while the other
-                      bar shows the count of total bookable workstations on the floor.
-                    </td>
-                  </tr>
-                </table>
-
-              </div>
-            </div>
-            <!--Code Block for white tooltip ends-->
-          </div>
-          <div class="flex gap-1">
-            <button class="p-1 bg-[#BFE0FF] w-24 rounded-md h-7 border-2 border-[#0067A5]">
-              <span class="text-[#0067A5] font-medium">0 - 25%</span>
-            </button>
-            <button class="p-1 bg-[#ABFFD1] rounded-md w-24 h-7 border-2 border-[#13CE66]">
-              <span class="text-[#13CE66] font-medium">26 - 50%</span>
-            </button>
-            <button class="p-1 bg-[#FEE7A1] rounded-md w-24 h-7 border-2 border-[#FFD75D]">
-              <span class="text-[#d8b13e] font-medium">51 - 75%</span>
-            </button>
-            <button class="p-1 bg-[#FEE3E3] rounded-md w-24 h-7 border-2 border-[#FF4949]">
-              <span class="text-[#FF4949] font-medium">76 - 100%</span>
-            </button>
-          </div>
-          <div class="flex p-2">
-            <div class="w-2/5">
-              <div class="w-24 mb-4 text-[0.8rem] -ml-2">Occupancy(%)</div>
-              <div>
-                <div class="flex flex-row w-full">
-                  <div *ngIf="bll.buildingData" class="w-20">
-                    <div class="flex h-[58px] m-2 pt-2 items-center text-sm" *ngFor="let floor of bll.floors">
-                      {{floor.occupancy + '%'}}
-                    </div>
-                  </div>
-                  <div class="w-full">
-                    <div *ngIf="bll.buildingData"
-                      class="border-2 border-solid border-[#909399bd] p-0 h-auto inline-block mb-0 w-full">
-                      <div class="bg-[#CCC] p-2"></div>
-                      <div *ngFor="let floor of bll.floors" class="{{floor.occupancy<26? 'bg-[#0067A5]':(floor.occupancy>25 && floor.occupancy<51)? 'bg-[#13CE66]':(floor.occupancy>50 && floor.occupancy<76)? 'bg-[#FFD75D]':floor.occupancy>75? 'bg-[#FF4949]':'bg-[#1890FF]'}}
-                      flex justify-between h-16 border-b-2 border-[#1b5586] hover:border-2 hover:border-green-300">
-                        <div *ngFor="let i of [0,1,2,3,4]" class="flex self-center bg-white w-10 h-10 m-2">
-                        </div>
-                      </div>
-                    </div>
-                    <div class="w-full h-2 bg-black"></div>
-                  </div>
-                </div>
-              </div>
-              <div *ngIf="bll.buildingData" class="mt-1 text-center">
-                Total Occupants: {{bll.buildingData.occupants}}
-              </div>
-            </div>
-
-            <div [hidden]="!showChart || !bll.buildingData" class="w-3/5 h-full">
-              <div class="h-7"></div>
-              <div id="stacked-bar-chart-container"></div>
-              <div *ngIf="bll.buildingData" class="text-center">
-                Total Bookable Areas: {{bll.buildingData.bookable}}
-              </div>
-            </div>
+      <div class="w-[16.5rem]">
+        <p class="text-gray-800 font-medium text-sm py-1">Date (MM/DD/YYYY)</p>
+        <div
+          class="custom-form-field flex items-center border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white">
+          <div class="flex flex-row h-5">
+            <input readonly class="date-input" [matDatepicker]="startPicker" required [(ngModel)]="bll.startDate"
+              [max]="bll.maxDate" (click)="startPicker.open()">
+            <mat-datepicker-toggle class="flex items-center" matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker [startAt]="bll.startDate" #startPicker></mat-datepicker>
           </div>
         </div>
       </div>
-      <!-- Building Occupancy Data by Floor -->
 
-      <!-- Sensor Data -->
-      <div class="mb-0  w-full sm:rounded-lg bg-white" style="margin-top: 20px;">
-        <div class="px-4 py-1 sm:px-6 border-b border-gray-200">
-          <div class="flex">
-            <h6 class="text-md font-medium leading-6 text-gray-900">Sensor Data</h6>
-            <!--Code Block for white tooltip starts-->
-            <div class="p-2 mt-1 self-center relative" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)">
-              <div class="cursor-pointer">
-                <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                  stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                </svg>
-              </div>
-              <div *ngIf="tooltip_sensor == 1" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)"
-                (focus)="mouseover(1)" role="tooltip"
-                class="z-10 h-fit absolute -mt-8 w-96 p-4 transition duration-300 ease-in-out -left-2 ml-8 shadow-lg bg-white rounded">
-                <h6 class="text-gray-700">Sensor Data</h6>
-                <table class="text-sm text-gray-600">
-                  <tr>
-                    <td>
-                      The bar graph is showing data for areas with a sensor in the currently selected
-                      building, date and time. Each bar in the graph shows the count of areas that currently meet that
-                      condition:
-                      <br /><br />
-                      <strong>Over Capacity</strong> - count of areas where the current count of occupants exceeds the
-                      capacity of that area
-                      <br />
-                      <strong>At Capacity</strong> - count of areas where the current count of occupants equals the
-                      capacity of that area
-                      <br />
-                      <strong>Occupied</strong> - count of areas where an occupant is detected
-                      <br />
-                      <strong>Not Occupied</strong> - count of areas there no occupant is detected
-                      <br /><br />
-                      The gauge to the right is showing the utilization for the current day - which is the percentage of
-                      time for the current day, for the selected building, that was occupied by at least one person.
-                    </td>
-                  </tr>
-                </table>
-
-              </div>
-            </div>
-            <!--Code Block for white tooltip ends-->
-          </div>
-          <div class="flex justify-between">
-            <div class="w-4/5">
-              <div id="sensor-data-bar-container" style="height:250px;width:100%"></div>
-            </div>
-            <div class="w-2/5">
-              <div id="utilization-gauge-container" style="height:250px;width:300px"></div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-      <!-- Sensor Data -->
-
-      <!-- Booking Data -->
-      <div class="mb-0  w-full sm:rounded-lg bg-white" style="margin-top: 20px;">
-        <div class="px-4 py-1 sm:px-6 border-b border-gray-200">
-          <div class="flex">
-            <h6 class="text-md font-medium leading-6 text-gray-900">Booking Data</h6>
-            <!--Code Block for white tooltip starts-->
-            <div class="p-2 mt-1 self-center relative" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)">
-              <div class="cursor-pointer">
-                <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                  stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                </svg>
-              </div>
-              <div *ngIf="tooltip_booking == 1" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)"
-                (focus)="mouseover(2)" role="tooltip"
-                class="z-10 h-fit absolute -mt-8 w-96 p-4 transition duration-300 ease-in-out -left-2 ml-8 shadow-lg bg-white rounded">
-                <h6 class="text-gray-700">Booking Data</h6>
-                <table class="text-sm text-gray-600">
-                  <tr>
-                    <td>
-                      The bar graph is showing data for bookable workstations in the currently selected
-                      building, date and time. One bar is showing the count of check-ins so far, for the current day.
-                      The other bar is
-                      showing the count of areas that are booked right now that are not currently occupied.
-                      <br /><br />
-                      The gauge to the right is showing the percentage of workstations booked out of the total bookable
-                      workstations in the currently selected building, date and time.
-                    </td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-            <!--Code Block for white tooltip ends-->
-
-          </div>
-          <div class="flex justify-between">
-            <div class="w-4/5">
-              <div id="booking-data-bar-container" style="height:250px;width:100%"></div>
-            </div>
-            <div class="w-2/5">
-              <div id="booking-gauge-container" style="height:250px;width:300px"></div>
-            </div>
-          </div>
-          <div class="px-4 py-2 sm:px-6">
-
+      <div>
+        <p class="text-gray-800 font-medium text-sm py-1">Time</p>
+        <div class="custom-form-field flex items-center rounded-md h-8 shadow-sm border-gray-300 bg-white">
+          <div class="custom-infix-form-field flex rounded-md items-center h-8 border-2 border-gray-300">
+            <mat-select class="!w-40" [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+              <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                {{time.timeValue}}
+              </mat-option>
+            </mat-select>
           </div>
         </div>
-        <!-- Booking Data -->
-
       </div>
+
+      <div class="mt-6">
+        <button matRipple size="large" (click)="onSearch()" [disabled]="!bll.building"
+          class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
+          <span class="text-white text-xl font-medium">Search</span>
+          <ion-spinner *ngIf="isLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+            size="small">
+          </ion-spinner>
+          <ion-icon *ngIf="!isLoading" class="text-white ml-2" size="small"
+            src="./../../../../assets/icon/svg/search-outline.svg">
+          </ion-icon>
+        </button>
+      </div>
+
     </div>
   </div>
+
+  <!-- <div *ngIf="false" class="text-sm self-end w-[15rem] mx-4">
+    Last updated : {{bll.lastUpdateTime}}
+  </div> -->
+
+  <div [hidden]="!bll.building || !showChart" class="mx-4 mb-4">
+    <!-- Building Occupancy Data by Floor -->
+    <div class="mb-0  w-full sm:rounded-lg bg-white" style="margin-top: 20px;">
+      <div class="py-1 pl-4 border-b border-gray-200">
+        <div class="flex">
+          <h6 class="text-md font-medium leading-6 text-gray-900">Building Occupancy Data by Floor</h6>
+          <!--Code Block for white tooltip starts-->
+          <div class="p-2 mt-1 self-center relative" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
+            <div class="cursor-pointer">
+              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+            </div>
+            <div *ngIf="tooltip_by_floor == 1" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)"
+              (focus)="mouseover(0)" role="tooltip"
+              class="z-10 h-fit absolute -mt-8 w-96 p-4 transition duration-300 ease-in-out -left-2 ml-8 shadow-lg bg-white rounded">
+              <h6 class="text-gray-700">Building Occupancy Data by Floor</h6>
+              <table class="text-sm text-gray-600">
+                <tr>
+                  <td>
+                    This report displays data for one building at a time and shows sensor and booking data.
+                    <br /><br />
+                    The building graphic is displaying the occupancy of each floor, where the occupancy percentage
+                    equals the current count of occupants on the floor as detected by the sensors divided by the
+                    capacity of the floor.
+                    <br /><br />
+                    The bar graph next to the building graphic is displaying the current workstation booking
+                    information per floor. One bar shows the count of currently booked workstations, while the other
+                    bar shows the count of total bookable workstations on the floor.
+                  </td>
+                </tr>
+              </table>
+
+            </div>
+          </div>
+          <!--Code Block for white tooltip ends-->
+        </div>
+        <div class="flex gap-1">
+          <button class="p-1 bg-[#BFE0FF] w-24 rounded-md h-7 border-2 border-[#0067A5]">
+            <span class="text-[#0067A5] font-medium">0 - 25%</span>
+          </button>
+          <button class="p-1 bg-[#ABFFD1] rounded-md w-24 h-7 border-2 border-[#13CE66]">
+            <span class="text-[#13CE66] font-medium">26 - 50%</span>
+          </button>
+          <button class="p-1 bg-[#FEE7A1] rounded-md w-24 h-7 border-2 border-[#FFD75D]">
+            <span class="text-[#d8b13e] font-medium">51 - 75%</span>
+          </button>
+          <button class="p-1 bg-[#FEE3E3] rounded-md w-24 h-7 border-2 border-[#FF4949]">
+            <span class="text-[#FF4949] font-medium">76 - 100%</span>
+          </button>
+        </div>
+        <div class="flex p-2">
+          <div class="w-2/5">
+            <div class="w-24 mb-4 text-[0.8rem] -ml-2">Occupancy(%)</div>
+            <div>
+              <div class="flex flex-row w-full">
+                <div *ngIf="bll.buildingData" class="w-20">
+                  <div class="flex h-[58px] m-2 pt-2 items-center text-sm" *ngFor="let floor of bll.floors">
+                    {{floor.occupancy + '%'}}
+                  </div>
+                </div>
+                <div class="w-full">
+                  <div *ngIf="bll.buildingData"
+                    class="border-2 border-solid border-[#909399bd] p-0 h-auto inline-block mb-0 w-full">
+                    <div class="bg-[#CCC] p-2"></div>
+                    <div *ngFor="let floor of bll.floors" class="{{floor.occupancy < 26? 'bg-[#0067A5]':(floor.occupancy>25 && floor.occupancy<51)? 'bg-[#13CE66]':(floor.occupancy>50 && floor.occupancy<76)? 'bg-[#FFD75D]':floor.occupancy>75? 'bg-[#FF4949]':'bg-[#1890FF]'}}
+                      flex justify-between h-16 border-b-2 border-[#1b5586] hover:border-2 hover:border-green-300">
+                      <div *ngFor="let i of [0,1,2,3,4]" class="flex self-center bg-white w-10 h-10 m-2">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="w-full h-2 bg-black"></div>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="bll.buildingData" class="mt-1 text-center">
+              Total Occupants: {{bll.buildingData.occupants}}
+            </div>
+          </div>
+
+          <div [hidden]="!showChart || !bll.buildingData" class="w-3/5 h-full">
+            <div class="h-7"></div>
+            <div id="stacked-bar-chart-container"></div>
+            <div *ngIf="bll.buildingData" class="text-center">
+              Total Bookable Areas: {{bll.buildingData.bookable}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Building Occupancy Data by Floor -->
+
+    <!-- Sensor Data -->
+    <div class="mb-0  w-full sm:rounded-lg bg-white" style="margin-top: 20px;">
+      <div class="px-4 py-1 sm:px-6 border-b border-gray-200">
+        <div class="flex">
+          <h6 class="text-md font-medium leading-6 text-gray-900">Sensor Data</h6>
+          <!--Code Block for white tooltip starts-->
+          <div class="p-2 mt-1 self-center relative" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)">
+            <div class="cursor-pointer">
+              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+            </div>
+            <div *ngIf="tooltip_sensor == 1" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)"
+              (focus)="mouseover(1)" role="tooltip"
+              class="z-10 h-fit absolute -mt-8 w-96 p-4 transition duration-300 ease-in-out -left-2 ml-8 shadow-lg bg-white rounded">
+              <h6 class="text-gray-700">Sensor Data</h6>
+              <table class="text-sm text-gray-600">
+                <tr>
+                  <td>
+                    The bar graph is showing data for areas with a sensor in the currently selected
+                    building, date and time. Each bar in the graph shows the count of areas that currently meet that
+                    condition:
+                    <br /><br />
+                    <strong>Over Capacity</strong> - count of areas where the current count of occupants exceeds the
+                    capacity of that area
+                    <br />
+                    <strong>At Capacity</strong> - count of areas where the current count of occupants equals the
+                    capacity of that area
+                    <br />
+                    <strong>Occupied</strong> - count of areas where an occupant is detected
+                    <br />
+                    <strong>Not Occupied</strong> - count of areas there no occupant is detected
+                    <br /><br />
+                    The gauge to the right is showing the utilization for the current day - which is the percentage of
+                    time for the current day, for the selected building, that was occupied by at least one person.
+                  </td>
+                </tr>
+              </table>
+
+            </div>
+          </div>
+          <!--Code Block for white tooltip ends-->
+        </div>
+        <div class="flex justify-between">
+          <div class="w-4/5">
+            <div id="sensor-data-bar-container" style="height:250px;width:100%"></div>
+          </div>
+          <div class="w-2/5">
+            <div id="utilization-gauge-container" style="height:250px;width:300px"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+    <!-- Sensor Data -->
+
+    <!-- Booking Data -->
+    <div class="mb-0  w-full sm:rounded-lg bg-white" style="margin-top: 20px;">
+      <div class="px-4 py-1 sm:px-6 border-b border-gray-200">
+        <div class="flex">
+          <h6 class="text-md font-medium leading-6 text-gray-900">Booking Data</h6>
+          <!--Code Block for white tooltip starts-->
+          <div class="p-2 mt-1 self-center relative" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)">
+            <div class="cursor-pointer">
+              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+            </div>
+            <div *ngIf="tooltip_booking == 1" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)"
+              (focus)="mouseover(2)" role="tooltip"
+              class="z-10 h-fit absolute -mt-8 w-96 p-4 transition duration-300 ease-in-out -left-2 ml-8 shadow-lg bg-white rounded">
+              <h6 class="text-gray-700">Booking Data</h6>
+              <table class="text-sm text-gray-600">
+                <tr>
+                  <td>
+                    The bar graph is showing data for bookable workstations in the currently selected
+                    building, date and time. One bar is showing the count of check-ins so far, for the current day.
+                    The other bar is
+                    showing the count of areas that are booked right now that are not currently occupied.
+                    <br /><br />
+                    The gauge to the right is showing the percentage of workstations booked out of the total bookable
+                    workstations in the currently selected building, date and time.
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <!--Code Block for white tooltip ends-->
+
+        </div>
+        <div class="flex justify-between">
+          <div class="w-4/5">
+            <div id="booking-data-bar-container" style="height:250px; width:100%"></div>
+          </div>
+          <div class="w-2/5">
+            <div id="booking-gauge-container" style="height:250px; width:300px"></div>
+          </div>
+        </div>
+        <div class="px-4 py-2 sm:px-6">
+        </div>
+      </div>
+      <!-- Booking Data -->
+
+    </div>
+  </div>
+  <!-- </div> -->
 
 </ion-content>

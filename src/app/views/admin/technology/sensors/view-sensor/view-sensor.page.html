@@ -45,7 +45,7 @@
 
         <section>
           <table class="w-full text-sm text-left rtl:text-right text-gray-500">
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Sensor ID
               </th>
@@ -53,7 +53,7 @@
                 {{sensor?.SensorId}}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Up Time
               </th>
@@ -61,7 +61,7 @@
                 {{ sensor?.updatedTs || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Sensor Name
               </th>
@@ -69,7 +69,7 @@
                 {{ sensor?.sensorName || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 IP Address
               </th>
@@ -77,7 +77,7 @@
                 {{ sensor?.ip || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Network Name
               </th>
@@ -85,7 +85,7 @@
                 {{ sensor?.networkName || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Area Name
               </th>
@@ -93,7 +93,7 @@
                 {{ sensor?.areaName || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Sensor Type Name
               </th>
@@ -101,7 +101,7 @@
                 {{ sensor?.sensorTypeName || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 VuAI Sensor Type
               </th>
@@ -109,7 +109,7 @@
                 {{ sensor?.vuaiSensor?.VuAiSensorTypeName || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Sensor Code
               </th>
@@ -117,7 +117,7 @@
                 {{ sensor?.sensorCode || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Mapped?
               </th>
@@ -125,7 +125,7 @@
                 {{ sensor?.isMapped === '1' ? 'Yes' : 'No' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Sensor Status
               </th>
@@ -133,7 +133,7 @@
                 {{ sensor?.sensorStatusMessages || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Last Logged Message
               </th>
@@ -141,7 +141,7 @@
                 {{ sensor?.lastLogTs +' ('+ sensor?.lastLogTsDiff+')' || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Signal Level
               </th>
@@ -153,7 +153,7 @@
                 </ng-template>
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Battery Level
               </th>
@@ -165,7 +165,7 @@
                 </button>
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Rssi Tolerance
               </th>
@@ -173,7 +173,7 @@
                 {{ sensor?.rssiTolerance || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 In Count
               </th>
@@ -181,7 +181,7 @@
                 {{ sensor?.inCnt || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Out Count
               </th>
@@ -189,7 +189,7 @@
                 {{ sensor?.outCnt || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Last Logged Device/room Temperature
               </th>
@@ -197,7 +197,7 @@
                 {{ sensor?.baseDbs || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Last Logged Audio Level
               </th>
@@ -205,7 +205,7 @@
                 {{ sensor?.dbs || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Last Msg ID
               </th>
@@ -213,7 +213,7 @@
                 {{ sensor?.lastMsgId || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Parsing Data?
               </th>
@@ -221,7 +221,7 @@
                 {{ sensor?.isParsing === '1' ? 'Yes' : 'No' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Monitored?
               </th>
@@ -229,7 +229,7 @@
                 {{ sensor?.isMonitored === '1' ? 'Yes' : 'No' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Firmware Version
               </th>
@@ -237,7 +237,7 @@
                 {{ sensor?.firmware || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Storage
               </th>
@@ -246,7 +246,7 @@
                 sensor?.sensorConfiguration?.storage }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Assets
               </th>

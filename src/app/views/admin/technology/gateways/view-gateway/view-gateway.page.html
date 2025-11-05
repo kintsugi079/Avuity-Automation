@@ -42,7 +42,7 @@
 
         <section>
           <table class="w-full text-sm text-left rtl:text-right text-gray-500">
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Network
               </th>
@@ -50,7 +50,7 @@
                 {{gateway?.networkName}}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Gateway Code
               </th>
@@ -58,7 +58,7 @@
                 {{gateway?.gatewayCode}}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Gateway Name
               </th>
@@ -66,7 +66,7 @@
                 {{gateway?.gatewayName}}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 MAC Address
               </th>
@@ -74,7 +74,7 @@
                 {{gateway?.gatewayType === 'vuai'? gateway?.vuaiGateway.mac_address:gateway?.gatewayMAC}}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Is Mapped
               </th>
@@ -82,7 +82,7 @@
                 {{ gateway?.isMapped === '1' ? 'Yes' : 'No' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 "
+            <tr class="odd:bg-white even:bg-gray-50"
               *ngIf="gateway?.gatewayType==='pir' || gateway?.gatewayType==='mspir'">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Signal
@@ -95,7 +95,7 @@
                 </ng-template>
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 "
+            <tr class="odd:bg-white even:bg-gray-50"
               *ngIf="gateway?.gatewayType==='pir' || gateway?.gatewayType==='mspir'">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Power
@@ -153,7 +153,7 @@
                 {{ gateway?.vuaiGateway.status || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Last Check-in
               </th>
@@ -169,7 +169,7 @@
                 {{ gateway?.vuaiGateway.firmware || '(not set)' }}
               </td>
             </tr>
-            <tr class="odd:bg-white even:bg-gray-50 ">
+            <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Switch and Port
               </th>

@@ -1,8 +1,9 @@
 
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Subject, take } from 'rxjs';
 import { BaseReportBll } from '../base.report.bll';
-import { sensorAssets } from './building-occupancy-dashboard.model';
+import { SensorAssets } from './building-occupancy-dashboard.model';
 
 @Injectable()
 export class BuildingOccupancyDashboardBll extends BaseReportBll {
@@ -17,7 +18,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
 
   buildingData: any;
 
-  lastUpdateTime: string = this.moment().format('MM/DD/YY @ hh:mmA');
+  // lastUpdateTime: string = this.moment().format('MM/DD/YY @ hh:mmA');
 
   private allBuildings: any[];
 
@@ -58,22 +59,22 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
   };
 
   private loadingSubject = new Subject<boolean>();
-  public isLoading$ = this.loadingSubject.asObservable();
+  isLoading$ = this.loadingSubject.asObservable();
 
   private stackedBarOptions = new Subject<any>();
-  public stackedBarOptions$ = this.stackedBarOptions.asObservable();
+  stackedBarOptions$ = this.stackedBarOptions.asObservable();
 
   private sensorDataOptions = new Subject<any>();
-  public sensorDataOptions$ = this.sensorDataOptions.asObservable();
+  sensorDataOptions$ = this.sensorDataOptions.asObservable();
 
   private utilizationGaugeOptions = new Subject<any>();
-  public utilizationGaugeOptions$ = this.utilizationGaugeOptions.asObservable();
+  utilizationGaugeOptions$ = this.utilizationGaugeOptions.asObservable();
 
   private bookingDataOptions = new Subject<any>();
-  public bookingDataOptions$ = this.bookingDataOptions.asObservable();
+  bookingDataOptions$ = this.bookingDataOptions.asObservable();
 
   private bookingGaugeOptions = new Subject<any>();
-  public bookingGaugeOptions$ = this.bookingGaugeOptions.asObservable();
+  bookingGaugeOptions$ = this.bookingGaugeOptions.asObservable();
 
   get floors(): any[] {
     return this.buildingData?.floorData;
@@ -83,13 +84,18 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
     super(injector);
   }
 
-  public getSensorAssets(): void {
+  onBuildingChanged(): void {
+    this.assets.floors = this.building ? this.allFloors.filter((x: any) => x.buildingId == this.building) : [];
+    this.loadRealTimeData();
+  }
+
+  loadSensorAssets(): void {
     this.loadingSubject.next(true)
     let url: string = `assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0&only_xovis_sensor=0`;
     this.addSubscription(this.api.get(url)
       .pipe(take(1))
       .subscribe({
-        next: (res: sensorAssets) => {
+        next: (res: SensorAssets) => {
           if (this.isDestroyed) {
             return;
           }
@@ -141,7 +147,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
         },
         error: (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               this.loadingSubject.next(false);
               break;
@@ -168,7 +174,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
         this.stackedBarData.dataSeriesOne = [];
         this.stackedBarData.dataSeriesTwo = [];
         //Building loop
-        buildings.forEach((buliding) => {
+        buildings.forEach((buliding: any) => {
 
           this.buildingData = buliding;
           this.buildingData.bookable = 0;
@@ -234,7 +240,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
           this.utilizationGaugeData.data = [{ value: this.buildingData.buildingUtilization || 0, name: 'Utilization for day' }];
           this.bookingGaugeData.data = [{ value: this.buildingData.booked / this.buildingData.bookable * 100 || 0, name: 'Total Bookable Wkstn:  ' + this.buildingData.bookable }];
 
-          this.lastUpdateTime = this.moment().format('MM/DD/YY @ hh:mmA');
+          // this.lastUpdateTime = this.moment().format('MM/DD/YY @ hh:mmA');
         })
         //Building loop end
         this.setStackedBarOption();
@@ -253,9 +259,9 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: "rgb(0 0 0 / 57%)",
+        backgroundColor: 'rgb(0 0 0 / 57%)',
         textStyle: {
-          color: "#fff"
+          color: '#fff'
         },
         formatter: null,
         padding: [5, 10]
@@ -270,14 +276,14 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
       xAxis: [{
         type: 'value',
         name: 'Total Areas: ' + this.buildingData.totalSensorArea,
-        nameLocation: "middle",
+        nameLocation: 'middle',
         nameGap: 25,
         axisTick: {
           alignWithLabel: true
         },
         axisLabel: {
           show: true,
-          color: "#0e86c2",
+          color: '#0e86c2',
         },
       }],
       yAxis: [{
@@ -289,18 +295,18 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
         triggerEvent: false,
         axisLabel: {
           show: true,
-          formatter: (value, _index) => {
+          formatter: (value: any, _index: number) => {
             return value.split('\n').join('\n');
           },
-          color: "#0e86c2",
+          color: '#0e86c2'
         },
-        data: ['Over Capacity', 'At Capacity', 'Occupied', 'Not Occupied'],
+        data: ['Over Capacity', 'At Capacity', 'Occupied', 'Not Occupied']
       }],
       series: [{
-        name: "Areas",
+        name: 'Areas',
         type: 'bar',
         stack: 'vistors',
-        barWidth: "50%",
+        barWidth: '50%',
         data: this.sensorDataBar.values,
         label: {
           show: true,
@@ -321,9 +327,9 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
         axisPointer: {
           type: 'line'
         },
-        backgroundColor: "rgb(0 0 0 / 57%)",
+        backgroundColor: 'rgb(0 0 0 / 57%)',
         textStyle: {
-          color: "#fff"
+          color: '#fff'
         },
         formatter: (series) => {
           let pBooked = parseFloat((series[0].data.item.booked / series[0].data.item.bookable * 100).toFixed(1));
@@ -332,7 +338,6 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
             '<strong>% Booked:</strong> ' + (pBooked || 0) + '%';
         },
         padding: [5, 10]
-
       },
       legend:
       {
@@ -340,7 +345,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
         right: 0,
         show: true,
         selectedMode: false,
-        data: ["Booked", "Total Bookable"]
+        data: ['Booked', 'Total Bookable']
       },
       color: this.stackedBarData.color,
       grid: {
@@ -352,12 +357,12 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
       },
       xAxis: {
         type: 'value',
-        nameLocation: "middle",
+        nameLocation: 'middle',
         nameTextStyle: {
           padding: [10, 0, 0, 0]
         },
         axisLabel: {
-          color: "#0e86c2"
+          color: '#0e86c2'
         }
 
       },
@@ -372,16 +377,16 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
             const floors = this.floors;
             const floor = floors && floors[id];
             return (
-              "Floor: " + floor?.floorName + "\nOccupants: " + floor?.occupants + "\nCapacity: " + floor?.capacity
+              'Floor: ' + floor?.floorName + '\nOccupants: ' + floor?.occupants + '\nCapacity: ' + floor?.capacity
             );
           },
-          color: "#0e86c2"
+          color: '#0e86c2'
         },
         axisTick: {
-          show: true,
+          show: true
         },
         splitLine: {
-          show: false,
+          show: false
         }
       }
       ],
@@ -445,7 +450,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
             fontSize: 16,
             offsetCenter: [0, '50%'],
             formatter: (value: any) => {
-              return '{value|' + parseFloat(value.toFixed(1)) + '%}\n{unit|' + "Time Used" + '}';
+              return '{value|' + parseFloat(value.toFixed(1)) + '%}\n{unit|' + 'Time Used' + '}';
             },
             rich: {
               value: {
@@ -475,9 +480,9 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
           type: 'line'
         },
         formatter: null,
-        backgroundColor: "rgb(0 0 0 / 57%)",
+        backgroundColor: 'rgb(0 0 0 / 57%)',
         textStyle: {
-          color: "#fff"
+          color: '#fff'
         },
         padding: [5, 10]
       },
@@ -491,15 +496,15 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
       xAxis: [{
         type: 'value',
         name: 'Areas Booked Right Now: ' + (this.buildingData.booked),
-        nameLocation: "middle",
+        nameLocation: 'middle',
         nameGap: 25,
         axisTick: {
           alignWithLabel: true
         },
         axisLabel: {
           show: true,
-          color: "#0e86c2",
-        },
+          color: '#0e86c2'
+        }
       }],
       yAxis: [{
         type: 'category',
@@ -513,15 +518,15 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
           formatter: (value: any, _index: number) => {
             return value.split('\n').join('\n');
           },
-          color: "#0e86c2",
+          color: '#0e86c2'
         },
         data: ['Booked and Checked in', 'Booked and Not Checked In', 'Available'],
       }],
       series: [{
-        name: "Areas",
+        name: 'Areas',
         type: 'bar',
         stack: 'vistors',
-        barWidth: "50%",
+        barWidth: '50%',
         data: this.bookingDataBar.values,
         label: {
           show: true,
@@ -562,7 +567,7 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
             fontSize: 16,
             offsetCenter: [0, '50%'],
             formatter: (value: any) => {
-              return '{value|' + parseFloat(value.toFixed(1)) + '%}\n{unit|' + "Booked" + '}';
+              return '{value|' + parseFloat(value.toFixed(1)) + '%}\n{unit|' + 'Booked' + '}';
             },
             rich: {
               value: {
@@ -582,11 +587,6 @@ export class BuildingOccupancyDashboardBll extends BaseReportBll {
       ]
     }
     this.bookingGaugeOptions.next(option);
-  }
-
-  onBuildingChanged(): void {
-    this.assets.floors = this.building ? this.allFloors.filter((x: any) => x.buildingId == this.building) : [];
-    this.loadRealTimeData();
   }
 
 }

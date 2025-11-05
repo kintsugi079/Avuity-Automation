@@ -69,7 +69,7 @@
                 </ion-select>
               </div>
             </div>
-            <div class=" flex flex-row space-x-2">
+            <div class="flex flex-row space-x-2">
               <div *ngIf="(bll.showArea)" style="width: 18rem;">
                 <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
                 <ion-select mode="md" (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategories"
@@ -152,7 +152,7 @@
           </div>
           <div class="mt-6">
             <button (click)="onSearch()"
-              class=" flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+              class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
               size="large"
               [disabled]="isResponseLoading || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors.length == 0 || !bll.allowedCategories || !bll.selectedCapacity || bll.dateError">
               <span class="text-white text-xl font-medium">Search</span>
@@ -398,7 +398,7 @@
     <!--Region: show all areas - table  -->
 
     <div class="px-5 m-4 shadow-xl border-b-2 border-[#EDEDED] bg-white" [hidden]="!showAreaTable">
-      <div (click)="bool2 = !bool2" class="flex  px-2 py-3 ">
+      <div (click)="bool2 = !bool2" class="flex  px-2 py-3">
         <div class="flex flex-row items-center w-full space-x-1">
           <ion-label class="text-md text-black">Show All Areas</ion-label>
           <!--Code Block for white tooltip starts-->

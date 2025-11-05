@@ -134,12 +134,11 @@ export class ViewFloorComponent extends BasePage implements OnInit {
   }
 
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
-    if (view === 'month') {
-      const dateStr = this.moment(cellDate).format('YYYY-MM-DD');
+    if (view == 'month') {
+      const dateString = this.moment(cellDate).format('YYYY-MM-DD');
       const isSelected = this.selectedDates.some(date =>
-        this.moment(date).format('YYYY-MM-DD') === dateStr
+        this.moment(date).format('YYYY-MM-DD') == dateString
       );
-
       if (isSelected) {
         return 'selected-date';
       }
@@ -151,21 +150,28 @@ export class ViewFloorComponent extends BasePage implements OnInit {
     if (!date) return false;
 
     // Check if date is in disabled dates
-    const dateStr = this.moment(date).format('YYYY-MM-DD');
+    const dateString = this.moment(date).format('YYYY-MM-DD');
     const isDisabled = this.disabledDates.some(disabledDate =>
-      this.moment(disabledDate).format('YYYY-MM-DD') === dateStr
+      this.moment(disabledDate).format('YYYY-MM-DD') == dateString
     );
 
-    if (isDisabled) return false;
+    if (isDisabled) {
+      return false;
+    }
 
     // Check min date
     if (this.minDate) {
       this.minDate.setHours(0, 0, 0, 0);
     }
-    if (this.minDate && date < this.minDate) return false;
+
+    if (this.minDate && date < this.minDate) {
+      return false;
+    }
 
     // Check max date
-    if (this.maxDate && date > this.maxDate) return false;
+    if (this.maxDate && date > this.maxDate) {
+      return false;
+    }
 
     return true;
   }

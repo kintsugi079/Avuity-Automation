@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { BuildingOccupancyDashboardPage } from './building-occupancy-dashboard.page';
 
 describe('BuildingOccupancyDashboardPage', () => {
@@ -9,7 +8,7 @@ describe('BuildingOccupancyDashboardPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ BuildingOccupancyDashboardPage ],
+      declarations: [BuildingOccupancyDashboardPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

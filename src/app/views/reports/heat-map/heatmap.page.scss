@@ -1,11 +1,15 @@
+ion-content {
+  --background: #ececfb;
+}
+
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
   // width: fit-content !important;
 }
 
-::ng-deep.sc-ion-buttons-ios-h,
-::ng-deep.sc-ion-buttons-md-h {
+::ng-deep .sc-ion-buttons-ios-h,
+::ng-deep .sc-ion-buttons-md-h {
   color: white;
 }
 
@@ -36,10 +40,6 @@
 ::ng-deep .mat-mdc-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
   transform: translateY(0%) !important;
 }
-
-// ::ng-deep .custom-mat-select .mat-mdc-select-trigger {
-//   bottom: 6.5px !important;
-// }
 
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-flex {
   background-color: white !important;
@@ -107,7 +107,8 @@
     width: 100%;
   }
 
-  .mdc-data-table__cell, .mdc-data-table__header-cell {
+  .mdc-data-table__cell,
+  .mdc-data-table__header-cell {
     padding: 5px 0;
     text-align: center;
     align-items: center;

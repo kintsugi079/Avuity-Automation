@@ -198,25 +198,22 @@ export class DetailBll extends BaseBll {
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
 
     // Only apply classes in month view
-    if (view !== 'month') {
+    if (view != 'month') {
       return '';
     }
+
     const dateString = this.moment(cellDate).format('YYYY-MM-DD');
 
-    if (this.date === dateString) {
+    if (this.date == dateString) {
       return 'cal-selected';
     }
 
     // Find the day configuration for this date
     const dayConfig = this._daysConfig?.find(config =>
-      this.moment(config.date).format('YYYY-MM-DD') === dateString
+      this.moment(config.date).format('YYYY-MM-DD') == dateString
     );
 
-    if (dayConfig) {
-      return dayConfig.cssClass || '';
-    }
-
-    return '';
+    return dayConfig?.cssClass;
   };
 
   filterDates = (date: Date | null): boolean => {

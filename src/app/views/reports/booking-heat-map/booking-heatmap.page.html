@@ -110,7 +110,7 @@
             </div>
           </div>
           <div class="mt-6">
-            <button [disabled]="!canSearch || datePickerError" (click)="onSearch()"
+            <button [disabled]="!canSearch" (click)="onSearch()"
               class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
               <span class="text-white text-xl font-medium">Search</span>
               <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate"
@@ -124,7 +124,7 @@
         </div>
       </div>
     </div>
-    <div id="heatMap" class="w-full h-full" [hidden]="!bll.loadMap">
+    <div id="heatMap" class="w-full h-full mb-4" [hidden]="!bll.loadMap">
       <div class="w-full h-[52em] px-4 flex items-start -top-4 justify-start">
         <div
           class="w-full h-full flex flex-col p-8 rounded-md shadow-lg bg-white items-start border-2 border-[#EDEDED]">
@@ -239,7 +239,7 @@
             <div class="w-1/4">
               <p class="text-gray-800 font-medium text-sm py-1">Highlight By</p>
               <div [(ngModel)]="selectedHighlight" id="highlight-by" ngDefaultControl name="highlight-by"
-                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm ">
+                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
                 <div class="flex items-center">
                   <ion-icon *ngIf="selectedHighlight === 'Days Booked'" class="mx-4"
                     src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
@@ -271,7 +271,7 @@
             <div class="w-1/4">
               <p class="text-gray-800 font-medium text-sm py-1">Label By</p>
               <div [(ngModel)]="selectedLabel" id="label-by" ngDefaultControl name="label-by"
-                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm ">
+                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
                 <div class="flex items-center">
                   <ion-icon *ngIf="selectedLabel === 'Days Booked'" class="mx-4"
                     src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
@@ -317,7 +317,7 @@
                   <ng-container *ngIf="selectedHighlight === h.value" class="flex">
                     <div class="flex items-center flex-start w-36">
                       <ion-icon class="h-4 w-4 text-gray-700 items-center" src={{h.icon}}></ion-icon>
-                      <p class=" ml-1 text-sm text-gray-700 font-normal items-center">{{h.value}}({{h.unit}})</p>
+                      <p class="ml-1 text-sm text-gray-700 font-normal items-center">{{h.value}}({{h.unit}})</p>
                     </div>
                   </ng-container>
                 </ng-container>

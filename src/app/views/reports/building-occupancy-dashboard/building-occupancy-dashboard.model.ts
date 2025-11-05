@@ -1,12 +1,12 @@
-export interface sensorAssets {
+export interface SensorAssets {
   allowedFloors: string;
-  data: sensorData[];
+  data: SensorData[];
   include_all_locations: string;
   message: string;
   statusCode: number;
 }
 
-export interface sensorData {
+interface SensorData {
   advanceBookingDays: string;
   bookingLength: string;
   buildingId: string;
@@ -16,10 +16,10 @@ export interface sensorData {
   floorName: string;
   locationId: string;
   locationName: string;
-  neighborhoods: neighborData[];
+  neighborhoods: NeighborData[];
 }
 
-export interface neighborData {
+interface NeighborData {
   FloorId: string;
   id: string;
   name: string;

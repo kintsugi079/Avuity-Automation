@@ -119,7 +119,7 @@
               <button (click)="onSearch()"
                 class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
                 size="large"
-                [disabled]="(isResponseLoading$|async) || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors.length == 0 || !bll.selectedBuilding || bll.timeError || datePickerError">
+                [disabled]="(isResponseLoading$|async) || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors?.length == 0 || !bll.selectedBuilding || bll.timeError || bll.dateError">
                 <span class="text-white text-xl font-medium">Search</span>
                 <ion-spinner *ngIf="(isResponseLoading$|async)" name="crescent" type="indeterminate"
                   class="text-white w-5 h-5 ml-2" size="small">
@@ -192,8 +192,9 @@
 
       <!-- Region: Bookings by Workstation - canvas -->
       <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bookings_by_workstation_chart">
-        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
-          <ion-label class=" text-md text-black">Bookings by Workstation</ion-label>
+        <div
+          class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+          <ion-label class="text-md text-black">Bookings by Workstation</ion-label>
           <!--Code Block for white tooltip starts-->
           <div class="relative md:mt-0 tooltip-container"
             (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_workstation_chart')"
@@ -246,7 +247,8 @@
     <div id="charts">
       <!-- Region: Bookings by Hours - canvas -->
       <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bkng_by_hours_chart">
-        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+        <div
+          class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
           <ion-label class="text-md text-black">Bookings by Hours</ion-label>
           <!--Code Block for white tooltip starts-->
           <div class="relative md:mt-0 tooltip-container"
@@ -296,7 +298,8 @@
 
       <!-- Region: Bookings in Advance - canvas -->
       <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bkng_in_advance_chart">
-        <div class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+        <div
+          class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
           <ion-label class="text-md text-black">Days Booked in Advance</ion-label>
           <!-- Code Block for white tooltip starts -->
           <div class="relative md:mt-0 tooltip-container"
@@ -349,13 +352,13 @@
     <!-- Region: with booking (requires sensors) tables -->
     <div class="rounded-md bg-white shadow-xl m-4"
       [hidden]="!withBookingByFloorDataSource || !withBookingByAreaDataSource">
-      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-[0px] pl-[0px] ">
+      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
         <span class="m-2 pl-[18px]"> With Booking (*Requires Sensors) </span>
       </div>
       <div>
 
         <!--Region: with booking - by floors tbl-->
-        <div class=" mx-4 border-b-2 border-[#EDEDED]">
+        <div class="mx-4 border-b-2 border-[#EDEDED]">
           <div class="flex px-2 py-3 cursor-pointer" (click)="displyBkngFloorTbl = !displyBkngFloorTbl">
             <div class="flex flex-row items-center w-full space-x-1">
               <ion-label class="text-md text-black">Show By Floor</ion-label>
@@ -506,7 +509,7 @@
         <!--EndRegion: with booking - by floors tbl  -->
 
         <!--Region: with booking - by area tbl  -->
-        <div class=" mx-4 ">
+        <div class="mx-4">
           <div class="flex px-2 py-3 cursor-pointer" (click)="displyBkngAreaTbl = !displyBkngAreaTbl">
             <div class="flex flex-row items-center w-full space-x-1">
               <!-- <div class="flex items-center"> -->
@@ -644,14 +647,13 @@
     <!-- Region: without booking (requires sensors) tables -->
     <div class="rounded-md bg-white shadow-xl m-4"
       [hidden]="!withoutBookingByFloorDataSource || !withoutBookingByAreaDataSource">
-      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-[0px] pl-[0px] ">
+      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
         <span class="m-2 pl-[18px]"> Without Booking (*Requires Sensors) </span>
       </div>
       <div>
 
-
         <!--Region: without booking - by floors tbl -->
-        <div class=" mx-4 border-b-2 border-[#EDEDED]">
+        <div class="mx-4 border-b-2 border-[#EDEDED]">
           <div class="flex px-2 py-3 cursor-pointer" (click)="displyWoBkngFloorTbl = !displyWoBkngFloorTbl">
             <div class="flex flex-row items-center w-full space-x-1">
               <ion-label class="text-md text-black">Show By Floor</ion-label>

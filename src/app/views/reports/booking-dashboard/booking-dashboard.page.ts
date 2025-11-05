@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { environment } from '../../../../environments/environment';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Observable } from 'rxjs';
+import { environment as env } from '../../../../environments/environment';
 import { ChartEvent } from '../../../commons/events/chart.event';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
@@ -44,7 +44,7 @@ export class BookingDashboardPage extends BaseReport implements OnInit {
   tooltip_Amenities = 0;
   styles: google.maps.MapTypeStyle[];
   mapOptions: google.maps.MapOptions;
-  googleMapId: string = environment.googleMapsMapId;
+  googleMapId: string = env.googleMapsMapId;
 
   constructor(
     private device: DeviceService,

@@ -1,18 +1,28 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { environment } from '../../../../environments/environment';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { GoogleMapsModule } from '@angular/google-maps';
+import { IonicModule } from '@ionic/angular';
 import { Observable } from 'rxjs';
+import { environment as env } from '../../../../environments/environment';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { BaseReport } from '../base.report';
 import { SensorDashboardBll } from './sensor-dashboard.bll';
 
 @Component({
+  standalone: true,
   selector: 'app-sensor-dashboard',
   templateUrl: './sensor-dashboard.page.html',
   styleUrls: ['./sensor-dashboard.page.scss'],
-  providers: [ChartService, SensorDashboardBll],
-  standalone: false,
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    GoogleMapsModule
+  ],
+  providers: [ChartService, SensorDashboardBll]
 })
 export class SensorDashboardPage extends BaseReport implements OnInit {
 
@@ -23,12 +33,12 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
   isUtilLoading$: Observable<boolean>;
   tempInF: boolean = true;
 
-  isLoadingutilizationChart: boolean = true;
-  isLoadingoccupancyTimeChart: boolean = true;
-  isLoadingaverageOccupancyChart: boolean = true;
-  isLoadingtemperatureChart: boolean = true;
-  isLoadingsoundChart: boolean = true;
-  isLoadingavgUtilizationChart: boolean = true;
+  isLoadingUtilizationChart: boolean = true;
+  isLoadingOccupancyTimeChart: boolean = true;
+  isLoadingAverageOccupancyChart: boolean = true;
+  isLoadingTemperatureChart: boolean = true;
+  isLoadingSoundChart: boolean = true;
+  isLoadingAvgUtilizationChart: boolean = true;
 
   tooltip_Building = 0;
   tooltip_Utilization = 0;
@@ -49,7 +59,7 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
   areaCategorySelected = '0'
   areaTypesSelected = '0'
   mapOptions: google.maps.MapOptions;
-  googleMapId: string = environment.googleMapsMapId;
+  googleMapId: string = env.googleMapsMapId;
 
   constructor(
     private device: DeviceService,
@@ -126,68 +136,68 @@ export class SensorDashboardPage extends BaseReport implements OnInit {
   }
 
   private createUtilizationChart(): void {
-    this.isLoadingutilizationChart = true;
+    this.isLoadingUtilizationChart = true;
     this.addSubscription(this.bll.utilization$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('UtilizationChart', res);
-      this.isLoadingutilizationChart = false;
+      this.isLoadingUtilizationChart = false;
     }));
   }
 
   private createOccupancyTimeChart(): void {
-    this.isLoadingoccupancyTimeChart = true;
+    this.isLoadingOccupancyTimeChart = true;
     this.addSubscription(this.bll.occupancyTime$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('OccupancyTimeChart', res);
-      this.isLoadingoccupancyTimeChart = false;
+      this.isLoadingOccupancyTimeChart = false;
     }));
   }
 
   private createAverageOccupancyChart(): void {
-    this.isLoadingaverageOccupancyChart = true;
+    this.isLoadingAverageOccupancyChart = true;
     this.addSubscription(this.bll.avgOccupancy$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('AverageOccupancyChart', res);
-      this.isLoadingaverageOccupancyChart = false;
+      this.isLoadingAverageOccupancyChart = false;
     }));
   }
 
   private createTemperatureChart(): void {
-    this.isLoadingtemperatureChart = true;
+    this.isLoadingTemperatureChart = true;
     this.addSubscription(this.bll.temperature$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('TemperatureChart', res);
-      this.isLoadingtemperatureChart = false;
+      this.isLoadingTemperatureChart = false;
     }));
   }
 
   private createSoundChart(): void {
-    this.isLoadingsoundChart = true;
+    this.isLoadingSoundChart = true;
     this.addSubscription(this.bll.sound$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('SoundChart', res);
-      this.isLoadingsoundChart = false;
+      this.isLoadingSoundChart = false;
     }));
   }
 
   private createAvgUtilizationChart(): void {
-    this.isLoadingavgUtilizationChart = true;
+    this.isLoadingAvgUtilizationChart = true;
     this.addSubscription(this.bll.util$.subscribe((res) => {
       if (this.isDestroyed || !res) {
         return;
       }
       this.initChart('AvgUtilizationChart', res);
-      this.isLoadingavgUtilizationChart = false;
+      this.isLoadingAvgUtilizationChart = false;
     }));
   }
 

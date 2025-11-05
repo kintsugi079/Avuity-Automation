@@ -9,7 +9,7 @@
         <label class="block text-lg font-semibold text-gray-800 pt-3">{{'General.username'| translate}}</label>
         <div class="mt-2 border-gray-100 border-2 rounded-md">
           <input formControlName="username" type="email"
-            class=" p-2 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-700"
+            class="p-2 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-700"
             placeholder="{{'Auth.form.enter-username'|translate}}">
         </div>
         <ion-text color="danger"
@@ -21,7 +21,7 @@
         <label class="block text-lg font-semibold text-gray-800 pt-3">{{'Auth.form.password'|translate}}</label>
         <div class="mt-2 border-gray-100 border-2 rounded-md">
           <input formControlName="password" type="password"
-            class=" p-2 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-700"
+            class="p-2 block w-full border-0 border-b border-transparent bg-gray-50 focus:border-primary focus:ring-0 text-gray-700"
             placeholder="{{'Auth.form.enter-password'|translate}}">
         </div>
         <div class="flex flex-row justify-between">
@@ -31,7 +31,7 @@
               <span class="text-sm">{{'Auth.form.password-required'|translate}}</span>
             </ion-text>
           </div>
-          <div class=" justify-end">
+          <div class="justify-end">
             <label class="text-primary text-sm font-semibold"
               (click)="resetPassword()">{{'Auth.buttons.forgot-password'|translate}}</label>
           </div>
@@ -72,7 +72,7 @@
           <form [formGroup]="form" method="POST" class="space-y-6" (submit)="onLoginClicked()">
             <div class="space-y-4">
               <div>
-                <label for="user-name" class=" block text-base font-medium text-gray-700 mt-20"> Username </label>
+                <label for="user-name" class="block text-base font-medium text-gray-700 mt-20"> Username </label>
                 <input formControlName="username" placeholder="Enter your Username" type="text" required
                   class="h-10 appearance-none block w-full px-3 py-1 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary focus:border-primary text-base text-gray-700">
                 <ion-text color="danger"

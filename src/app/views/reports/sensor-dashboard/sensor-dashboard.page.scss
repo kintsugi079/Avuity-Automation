@@ -29,11 +29,8 @@ li {
 .resize_chart {
     height: 500px;
 }
+
 ::ng-deep .map-container {
     width: 100% !important;
     height: 400px !important;
 }
-
- ion-select.bg-primary::part(icon) {
-   color: #fff;
- }

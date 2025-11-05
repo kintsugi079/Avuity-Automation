@@ -74,7 +74,7 @@ export class HeatMapPage extends BaseReport implements OnInit {
   }
 
   get canSearch(): boolean {
-    return !this.isOperationRunning && this.bll.canSearch && !this.datePickerError;
+    return !this.isOperationRunning && this.bll.canSearch;
   }
 
   get fullHeight(): string {
