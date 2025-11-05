@@ -4,7 +4,7 @@
       Booking Report Anonymous
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -108,7 +108,7 @@
 
   </div>
   <div [hidden]="!showTable" class="px-4 example-container mat-elevation-z rounded-sm border border-gray-100">
-    <mat-table [dataSource]="dataSource" matSort>
+    <mat-table [dataSource]="dataSource">
 
       <!-- Start Date Column -->
       <ng-container matColumnDef="StartDate">

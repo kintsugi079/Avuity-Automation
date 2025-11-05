@@ -10,7 +10,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
-import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
 import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
@@ -74,8 +73,6 @@ const DATE_FORMATS = {
 export class BookingReportPage extends BaseReport implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
-
-  @ViewChild(MatSort) sort: MatSort;
 
   startDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 
@@ -174,7 +171,6 @@ export class BookingReportPage extends BaseReport implements OnInit {
       this.dataSource = new MatTableDataSource(list);
       this.showTable = true;
       this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
     });
   }
 

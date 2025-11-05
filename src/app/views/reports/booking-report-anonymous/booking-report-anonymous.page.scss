@@ -4,12 +4,20 @@ ion-content {
 
 .mat-mdc-table {
   width: 100%;
+  height: 450px;
+  overflow: auto;
 
   &.resizing {
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
     cursor: col-resize;
+  }
+
+  .mat-mdc-header-cell {
+    font-weight: bold;
+    font-size: 14px;
+    color: gray;
   }
 
   .mat-mdc-cell {
