@@ -1,22 +1,5 @@
-::ng-deep .mat-calendar-body-cell {
-  border-color: white !important;
-}
-
-::ng-deep .custom-form-field .mat-mdc-form-field-wrapper {
-  padding-bottom: 0px !important;
-}
-
-::ng-deep .custom-class .mat-datepicker-toggle {
-  margin-left: auto;
-}
-
-::ng-deep .mat-mdc-paginator-page-size-select {
-  padding-bottom: 14px !important;
-}
-
-::ng-deep .mat-mdc-paginator-page-size {
-  display: flex !important;
-  align-items: center !important;
+ion-content {
+  --background: #ececfb;
 }
 
 .mat-mdc-table {

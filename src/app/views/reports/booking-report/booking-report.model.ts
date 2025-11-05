@@ -1,17 +1,3 @@
-export interface Data {
-  locationId: string;
-  locationName: string;
-  buildingId: string;
-  buildingName: string;
-  floorId: string;
-  floorName: string;
-  floorCapacity: string;
-  floorLevel: string;
-  neighborhoods: string;
-  advanceBookingDays: string;
-  bookingLength: string;
-}
-
 export interface BookingReport {
   items: BookingReports[];
   message: string;
@@ -47,8 +33,8 @@ export interface BookngData {
   Neighborhood: string;
   Area: string;
   AreaType: string;
-  Amenities: string;
-  User: string;
-  DelegatedBy: string;
+  Amenities?: string;
+  User?: string;
+  DelegatedBy?: string;
   CheckIn: string;
 }

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -13,15 +13,14 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { IonicModule, PopoverController } from '@ionic/angular';
-import { finalize, take } from 'rxjs';
+import { IonicModule } from '@ionic/angular';
 import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
 import { exportAs, ExportColumn } from '../../../utils/export';
-import { SearchSelectComponent } from '../../../views/shared/fields/search-select/search-select.component';
+import { MatSearchSelectComponent } from '../../shared/fields/material/search-select/search-select.component';
 import { MultiSelectComponent } from '../../shared/fields/multi-select/multi-select.component';
 import { BaseReport } from '../base.report';
 import { BookingReportBll } from '../booking-report/booking-report.bll';
-import { bookingReport, BookngData } from './booking-report-anonymous.model';
+import { BookngData } from './booking-report-anonymous.model';
 
 const DATE_FORMATS = {
   parse: {
@@ -58,6 +57,7 @@ const DATE_FORMATS = {
     MatTableModule,
     // Material
     MultiSelectComponent,
+    MatSearchSelectComponent,
     FilterPipeModule
   ],
   providers: [
@@ -83,13 +83,7 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
 
   endDate = new Date(new Date().getTime());
 
-  isLoading: boolean;
-
   showTable: boolean;
-
-  selectedLocation: any;
-
-  selectedBuilding: any;
 
   form: FormGroup;
 
@@ -135,7 +129,11 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
   }
 
   get isOperationRunning(): boolean {
-    return this.bll.isLoading || this.isLoading;
+    return this.bll.isLoading || this.bll.busy;
+  }
+
+  get canSearch(): boolean {
+    return !this.isOperationRunning && !!this.bll.building;
   }
 
   get canExport(): boolean {
@@ -144,8 +142,7 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
 
   constructor(
     public bll: BookingReportBll,
-    private formBuilder: FormBuilder,
-    private popoverController: PopoverController
+    private formBuilder: FormBuilder
   ) {
     super();
     this.createForm();
@@ -153,105 +150,35 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
 
   ngOnInit(): void {
     this.headers = this.exportColumns.map(x => x.key);
-    this.bll.loadLocationList();
+    this.bll.loadAssets();
   }
 
   private createForm(): void {
     this.form = this.formBuilder.group({
-      locationName: [],
-      buildingName: []
-    })
-  };
-
-  private getAreaUsageData(startDate, endDate, locationId, buidlingId?) {
-    this.isLoading = true;
-    let url: string = `report-booking?startDate=${startDate}&endDate=${endDate}&LocationId=${locationId}&anonymous=1`;
-    if (buidlingId) {
-      url += `&BuildingId=${buidlingId}`;
-    }
-    this.addSubscription(this.bll.api.get(url)
-      .pipe(take(1), finalize(() => this.isLoading = false))
-      .subscribe({
-        next: (res: bookingReport) => {
-          if (this.isDestroyed) {
-            return;
-          }
-          const list = (res?.items || []).map((x: any) => {
-            return {
-              StartDate: x.StartTs,
-              EndDate: x.EndTs,
-              Location: x.locationName,
-              Building: x.buildingName,
-              Floor: x.floorName,
-              Neighborhood: x.neighborhoodName,
-              Area: x.areaName,
-              AreaType: x.areaTypeName,
-              CheckIn: x.checkIn
-            }
-          })
-          this.dataSource = new MatTableDataSource(list);
-          this.showTable = true;
-          this.dataSource.paginator = this.paginator;
-          this.dataSource.sort = this.sort;
-        },
-        error: this.bll.errorFn
-      }));
-  }
-
-  dateChanged(): void {
-    // Do nothing
+      locationId: [],
+      buildingId: []
+    });
+    this.bll.setForm(this.form);
   }
 
   applyFilter(event: any): void {
-    const filterValue = event.target.value.trim().toLowerCase();
-    this.dataSource.filter = filterValue;
+    const filter = event.target.value.trim().toLowerCase();
+    this.dataSource.filter = filter;
   }
 
-  async openSelectPopUp(event: any, isLocation: boolean) {
-    if (isLocation || (this.selectedLocation && this.selectedLocation !== '')) {
-      let itemsList: any[];
-      if (isLocation) {
-        itemsList = this.bll.locationList.map((location) => {
-          return { id: location.locationId, name: location.locationName };
-        });
-      } else {
-        itemsList = this.bll.buildingList.map((building) => {
-          return { id: building.buildingId, name: building.buildingName };
-        });
-      }
-
-      const popover = await this.popoverController.create({
-        component: SearchSelectComponent,
-        event,
-        cssClass: 'select-search-popover',
-        componentProps: {
-          items: itemsList
-        }
-      });
-
-      await popover.present();
-
-      const data: any = await popover.onDidDismiss();
-      if (data.data) {
-        if (isLocation) {
-          this.selectedLocation = data.data
-          this.locationName.setValue(data.data.name)
-          this.bll.buildingList = this.bll.assets.filter((building) => { return (building.locationId === data.data.id) });
-          this.bll.buildingList = [...new Map(this.bll.buildingList.map(item => [item['buildingName'], item])).values()];
-          this.buildingName.setValue('');
-          this.selectedBuilding = null
-        } else {
-          this.selectedBuilding = data.data
-          this.buildingName.setValue(data.data.name)
-        }
-      }
-    }
+  getControl(key: string): FormControl {
+    return this.form.controls[key] as FormControl;
   }
 
-  onSearchButtonClick(): void {
-    const startDt = this.moment(this.startDate).format('YYYY-MM-DD');
-    const endDt = this.moment(this.endDate).format('YYYY-MM-DD');
-    this.getAreaUsageData(startDt, endDt, this.selectedLocation?.id, this.selectedBuilding?.id);
+  onSearch(): void {
+    const startDate = this.moment(this.startDate).format('YYYY-MM-DD');
+    const endDate = this.moment(this.endDate).format('YYYY-MM-DD');
+    this.bll.loadAreaUsageData(startDate, endDate, true, (list: BookngData[]) => {
+      this.dataSource = new MatTableDataSource(list);
+      this.showTable = true;
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    });
   }
 
   onExport(format: string): void {

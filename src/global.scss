@@ -497,10 +497,6 @@ button.cal-booked-highlight {
   align-items: center !important;
 }
 
-.mat-calendar-body-cell {
-  border: none !important;
-}
-
 .mat-step-icon {
   background-color: var(--primary) !important;
 }
@@ -948,7 +944,7 @@ fieldset {
 
 input {
   --tw-ring-shadow: unset !important;
-  line-height: 1rem !important;
+  // line-height: 1rem !important;
 }
 
 .menu-as-tooltip {
@@ -1144,6 +1140,8 @@ ion-button {
 }
 
 .mat-calendar-body-cell {
+  // border: none !important;
+  border-color: white !important;
   position: relative !important;
   height: 30px !important;
   width: 30px !important;
