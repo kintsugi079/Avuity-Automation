@@ -1,12 +1,20 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { debounceTime } from 'rxjs';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { BaseReport } from '../../reports/base.report';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
+import { MaterialModule } from './material.module';
 import { OccupancySensorStatusBll } from './occupancy-sensor-status.bll';
 import {
   FilterParams,
@@ -17,10 +25,22 @@ import {
 } from './occupancy-sensor-status.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-occupancy-sensor-status',
   templateUrl: './occupancy-sensor-status.page.html',
   styleUrls: ['./occupancy-sensor-status.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MaterialModule,
+    PagerComponent,
+    SingleSelectComponent,
+    MultiSelectComponent,
+    NoDataFoundComponent,
+    MatDateRangeModule
+  ],
   providers: [OccupancySensorStatusBll]
 })
 export class OccupancySensorStatusPage extends BaseReport implements OnInit {

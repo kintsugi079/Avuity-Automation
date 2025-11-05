@@ -356,7 +356,7 @@ const routes: Routes = [
   },
   // {
   //   path: 'occupancy-status',
-  //   loadChildren: () => import('./views/monitoring/occupancy-sensor-status/occupancy-sensor-status.module').then(m => m.OccupancySensorStatusModule),
+  //   loadComponent: () => import('./views/monitoring/occupancy-sensor-status/occupancy-sensor-status.page').then(m => m.OccupancySensorStatus),
   //   canActivate: [AuthGuard]
   // },
   {
