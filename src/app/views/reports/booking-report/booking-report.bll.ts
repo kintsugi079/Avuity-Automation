@@ -32,8 +32,8 @@ export class BookingReportBll extends BaseBll {
   }
 
   loadLocationList(): void {
-    const url: string = 'assets/get-assets-with-sensors?include_all_locations=0&with_line_counter_sensor=0&only_xovis_sensor=0';
     this.isLoading = true;
+    const url: string = 'assets/get-assets-with-sensors?include_all_locations=0&with_line_counter_sensor=0&only_xovis_sensor=0';
     this.addSubscription(
       this.api.get(url)
         .pipe(take(1), finalize(() => this.isLoading = false))
@@ -50,7 +50,9 @@ export class BookingReportBll extends BaseBll {
               this.assets = data;
               this.buildingList = [...new Map(this.assets.map(item => [item['buildingName'], item])).values()]
               this.locationList = [...new Map(this.assets.map(item => [item['locationName'], item])).values()]
-            } catch (e) { console.error(e); }
+            } catch (e) {
+              console.error(e);
+            }
           },
           error: this.errorFn
         }), 'loadLocationsSub');

@@ -318,12 +318,12 @@ const routes: Routes = [
   },
   {
     path: 'booking-report',
-    loadChildren: () => import('./views/reports/booking-report/bookingreport.module').then(m => m.BookingReportPageModule),
+    loadComponent: () => import('./views/reports/booking-report/booking-report.page').then(m => m.BookingReportPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'booking-report-anonymous',
-    loadChildren: () => import('./views/reports/booking-report-anonymous/bookingreportanonymous.module').then(m => m.BookingReportAnonymousPageModule),
+    loadComponent: () => import('./views/reports/booking-report-anonymous/booking-report-anonymous.page').then(m => m.BookingReportAnonymousPage),
     canActivate: [AuthGuard]
   },
   {

@@ -3,6 +3,7 @@ export interface bookingReport {
   message: string;
   statusCode: number;
 }
+
 export interface bookingReports {
   buildingName: string;
   floorName: string;
@@ -14,6 +15,7 @@ export interface bookingReports {
   zoneName: string;
   UID: string;
   organizer: string;
+  name: string;
   locationName: string;
   neighborhoodName: string;
   checkIn: string;
@@ -31,5 +33,8 @@ export interface BookngData {
   Neighborhood: string;
   Area: string;
   AreaType: string;
+  Amenities: string;
+  User: string;
+  DelegatedBy: string;
   CheckIn: string;
 }

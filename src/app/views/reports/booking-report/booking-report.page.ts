@@ -1,29 +1,51 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MatOption } from '@angular/material/core';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSelect } from '@angular/material/select';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatNativeDateModule, MatOption } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatInputModule } from '@angular/material/input';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelect, MatSelectModule } from '@angular/material/select';
 import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { PopoverController } from '@ionic/angular';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule, PopoverController } from '@ionic/angular';
 import { pick } from 'lodash';
 import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
 import * as XLSX from 'xlsx';
+import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
 import { DeviceService } from '../../../services/device/device.service';
 import { SearchSelectComponent } from '../../../views/shared/fields/search-select/search-select.component';
 import { BaseReport } from '../base.report';
-import { BookingReportBll } from './bookingreport.bll';
-import { bookingReport, BookngData } from './bookingreport.model';
-
+import { BookingReportBll } from './booking-report.bll';
+import { bookingReport, BookngData } from './booking-report.model';
 
 @Component({
-  selector: 'app-bookingreport',
-  templateUrl: './bookingreport.page.html',
-  styleUrls: ['./bookingreport.page.scss'],
-  providers: [BookingReportBll],
-  standalone: false
+  standalone: true,
+  selector: 'app-booking-report',
+  templateUrl: './booking-report.page.html',
+  styleUrls: ['./booking-report.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    // Material
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatExpansionModule,
+    MatInputModule,
+    MatPaginatorModule,
+    MatSelectModule,
+    MatTableModule,
+    // Material
+    FilterPipeModule
+  ],
+  providers: [BookingReportBll]
 })
-export class BookingReportPage extends BaseReport implements OnInit, AfterViewInit {
+export class BookingReportPage extends BaseReport implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
@@ -61,10 +83,10 @@ export class BookingReportPage extends BaseReport implements OnInit, AfterViewIn
   }
 
   constructor(
+    public bll: BookingReportBll,
     private device: DeviceService,
     private formBuilder: FormBuilder,
-    private popoverController: PopoverController,
-    public bll: BookingReportBll
+    private popoverController: PopoverController
   ) {
     super(bll);
     this.isMobileDevice = this.device.isMobile();
@@ -72,9 +94,6 @@ export class BookingReportPage extends BaseReport implements OnInit, AfterViewIn
 
   ngOnInit(): void {
     this.createForm();
-  }
-
-  ngAfterViewInit(): void {
     this.bll.loadLocationList();
   }
 
@@ -200,9 +219,9 @@ export class BookingReportPage extends BaseReport implements OnInit, AfterViewIn
     this.getAreaUsageData(startDt, endDt, this.selectedLocation?.id, this.selectedBuilding?.id);
   }
 
-  async openSelectPopUp(event, isLocation) {
+  async openSelectPopUp(event: any, isLocation: boolean) {
     if (isLocation || (this.selectedLocation && this.selectedLocation !== '')) {
-      let itemsList
+      let itemsList: any[];
       if (isLocation) {
         itemsList = this.bll.locationList.map((location) => {
           return { id: location.locationId, name: location.locationName }

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { BookingReportBll } from './bookingreport.bll';
+import { BookingReportBll } from './booking-report.bll';
 
 describe('BookingReportBll', () => {
   let service: BookingReportBll;
