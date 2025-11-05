@@ -649,6 +649,10 @@ export class HeatMapBll extends BaseReportBll {
 
   private drawMap(res: any, index: number): void {
 
+    const hoursPerDay = this.moment(this.endTime, 'hh:mm a').diff(this.moment(this.startTime, 'hh:mm a'), 'minutes') / 60;
+    const dayCount = this.params.dayCount || 0;
+    const totalHoursSelection = hoursPerDay * dayCount;
+
     if (this.neighborhoodIds.length > 0) {
       const fn = (x: any) => this.params.neighborhoodIds.includes(x.neighborhoodId);
       res.areas = res.areas.filter(fn);
@@ -701,9 +705,10 @@ export class HeatMapBll extends BaseReportBll {
                 const avgCapacity = area[1].avgOccupancy
                   ? parseFloat(area[1].avgOccupancy.toFixed(1)) : 0;
                 const capacity = area[1].capacity || 0;
-                const hrsUsed = area[1].hrsUsed;
-                const avgHrs = parseFloat((hrsUsed / this.params.dayCount).toFixed(2));
-
+                // Simplified Avg. Hours/Day formula:
+                // (Time Used % * total hours in selection) / # of days
+                const timeUsedPercent = area[1].avgUtilization || 0;
+                const avgHrs = dayCount ? parseFloat(((((timeUsedPercent) / 100) * totalHoursSelection) / dayCount).toFixed(2)) : 0;
                 const ar = res.areas.filter((a: any) => {
                   return a.AreaId == area[1].AreaId;
                 });
@@ -1002,6 +1007,10 @@ export class HeatMapBll extends BaseReportBll {
   }
 
   onLabelChange(label: string): void {
+    const hoursPerDay = this.moment(this.endTime, 'hh:mm a').diff(this.moment(this.startTime, 'hh:mm a'), 'minutes') / 60;
+    const dayCount = this.params.dayCount || 0;
+    const totalHoursSelection = hoursPerDay * dayCount;
+    
     this.labelSelected = label;
     const mapItems = Object.entries(this.heatMapItems);
     const len = this.count;
@@ -1020,15 +1029,14 @@ export class HeatMapBll extends BaseReportBll {
                 di.data.label = '0';
               }
             }
+
             Object.entries(floor[1]).forEach((a: any) => {
               const avgCapacity = a[1].avgOccupancy
                 ? parseFloat(a[1].avgOccupancy.toFixed(1))
                 : 0;
               const capacity = a[1].capacity || 0;
-              let avgHrs = a[1].hrsUsed;
-              if (this.params.dayCount) {
-                avgHrs = parseFloat((avgHrs / this.params.dayCount).toFixed(2));
-              }
+              const timeUsedPercent = a[1].avgUtilization || 0;
+              const avgHrs = dayCount ? parseFloat(((((timeUsedPercent) / 100) * totalHoursSelection) / dayCount).toFixed(2)) : 0;
               if (di.data.AreaId.toString() == a[0]) {
                 if (label === TIME_USED)
                   di.data.label =
