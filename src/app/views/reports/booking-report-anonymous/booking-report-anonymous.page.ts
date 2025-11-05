@@ -1,25 +1,39 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatNativeDateModule, MatOption } from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatNativeDateModule } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
-import { MatSelect, MatSelectModule } from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule, PopoverController } from '@ionic/angular';
-import { pick } from 'lodash';
-import { BehaviorSubject, Observable, take } from 'rxjs';
-import * as XLSX from 'xlsx';
+import { finalize, take } from 'rxjs';
 import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
-import { DeviceService } from '../../../services/device/device.service';
+import { exportAs, ExportColumn } from '../../../utils/export';
 import { SearchSelectComponent } from '../../../views/shared/fields/search-select/search-select.component';
+import { MultiSelectComponent } from '../../shared/fields/multi-select/multi-select.component';
 import { BaseReport } from '../base.report';
 import { BookingReportBll } from '../booking-report/booking-report.bll';
-import { BookngData, bookingReport } from './booking-report-anonymous.model';
+import { bookingReport, BookngData } from './booking-report-anonymous.model';
+
+const DATE_FORMATS = {
+  parse: {
+    dateInput: 'YYYY-MM-DD HH:mm:ss'
+  },
+  display: {
+    dateInput: 'MM/DD/YYYY',
+    monthYearLabel: 'MMM YYYY',
+    dateA11yLabel: 'YYYY-MM-DD HH:mm:ss',
+    monthYearA11yLabel: 'MMMM YYYY'
+  }
+};
 
 @Component({
   standalone: true,
@@ -32,85 +46,122 @@ import { BookngData, bookingReport } from './booking-report-anonymous.model';
     ReactiveFormsModule,
     IonicModule,
     // Material
+    MatButtonModule,
     MatCheckboxModule,
     MatDatepickerModule,
     MatNativeDateModule,
     MatExpansionModule,
     MatInputModule,
+    MatMenuModule,
     MatPaginatorModule,
     MatSelectModule,
     MatTableModule,
     // Material
+    MultiSelectComponent,
     FilterPipeModule
   ],
-  providers: [BookingReportBll]
+  providers: [
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE]
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: DATE_FORMATS
+    },
+    BookingReportBll
+  ]
 })
 export class BookingReportAnonymousPage extends BaseReport implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
+
   @ViewChild(MatSort) sort: MatSort;
-  @ViewChild('select') select: MatSelect;
 
-  tableHeaders = new FormControl();
   startDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
   endDate = new Date(new Date().getTime());
-  isLoading: boolean = false;
-  showTable: boolean = false;
-  selectedLocation;
-  selectedBuilding;
 
-  bookingAnonymousForm: FormGroup;
+  isLoading: boolean;
 
-  allSelected;
-  headers = [];
-  isDownloading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  showTable: boolean;
 
-  displayedColumns = ['StartDate', 'EndDate', 'Location', 'Building', 'Floor', 'Neighborhood', 'Area', 'AreaType', 'CheckIn'];
+  selectedLocation: any;
+
+  selectedBuilding: any;
+
+  form: FormGroup;
+
+  headers: string[];
+
+  readonly displayedColumns: string[] = [
+    'StartDate',
+    'EndDate',
+    'Location',
+    'Building',
+    'Floor',
+    'Neighborhood',
+    'Area',
+    'AreaType',
+    'CheckIn'
+  ];
+
+  readonly exportColumns: ExportColumn[] = [
+    { name: 'Start Date', key: 'StartDate' },
+    { name: 'End Date', key: 'EndDate' },
+    { name: 'Location', key: 'Location' },
+    { name: 'Building', key: 'Building' },
+    { name: 'Floor', key: 'Floor' },
+    { name: 'Neighborhood', key: 'Neighborhood' },
+    { name: 'Area', key: 'Area' },
+    { name: 'Area Type', key: 'AreaType' },
+    { name: 'Check In', key: 'CheckIn' }
+  ];
+
   dataSource: MatTableDataSource<BookngData>;
 
-  panelOpenState = false;
-  isMobileDevice: boolean;
-  dailyReportList: BookngData[] = [];
-  singleReportData: BookngData;
-  dailyUsageReport$: Observable<bookingReport>;
+  panelOpenState: boolean = false;
 
   get locationName() {
-    return this.bookingAnonymousForm.get('locationName');
+    return this.form.get('locationName');
   }
   get buildingName() {
-    return this.bookingAnonymousForm.get('buildingName');
+    return this.form.get('buildingName');
+  }
+
+  get tableData(): BookngData[] {
+    return this.dataSource?.filteredData;
+  }
+
+  get isOperationRunning(): boolean {
+    return this.bll.isLoading || this.isLoading;
+  }
+
+  get canExport(): boolean {
+    return !this.isOperationRunning && !!this.headers?.length && !!this.dataSource;
   }
 
   constructor(
     public bll: BookingReportBll,
-    private device: DeviceService,
     private formBuilder: FormBuilder,
     private popoverController: PopoverController
   ) {
     super();
-    this.isMobileDevice = this.device.isMobile();
+    this.createForm();
   }
 
   ngOnInit(): void {
-    this.createForm();
+    this.headers = this.exportColumns.map(x => x.key);
     this.bll.loadLocationList();
   }
 
   private createForm(): void {
-    this.bookingAnonymousForm = this.formBuilder.group({
-      locationName: [{ value: '', disabled: false }],
-      buildingName: [{ value: '', disabled: false }],
+    this.form = this.formBuilder.group({
+      locationName: [],
+      buildingName: []
     })
   };
-
-  markSelected(): void {
-    this.headers = [];
-    this.select.options.forEach((item: MatOption) => {
-      item.select()
-      this.headers.push(item.value);
-    });
-    this.allSelected = true;
-  }
 
   private getAreaUsageData(startDate, endDate, locationId, buidlingId?) {
     this.isLoading = true;
@@ -119,45 +170,31 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
       url += `&BuildingId=${buidlingId}`;
     }
     this.addSubscription(this.bll.api.get(url)
-      .pipe(take(1))
+      .pipe(take(1), finalize(() => this.isLoading = false))
       .subscribe({
         next: (res: bookingReport) => {
           if (this.isDestroyed) {
             return;
           }
-          this.isLoading = false;
-          this.dailyReportList = []
-          this.dailyReportList = res.items.map((item) => {
+          const list = (res?.items || []).map((x: any) => {
             return {
-              StartDate: item.StartTs,
-              EndDate: item.EndTs,
-              Location: item.locationName,
-              Building: item.buildingName,
-              Floor: item.floorName,
-              Neighborhood: item.neighborhoodName,
-              Area: item.areaName,
-              AreaType: item.areaTypeName,
-              CheckIn: item.checkIn
+              StartDate: x.StartTs,
+              EndDate: x.EndTs,
+              Location: x.locationName,
+              Building: x.buildingName,
+              Floor: x.floorName,
+              Neighborhood: x.neighborhoodName,
+              Area: x.areaName,
+              AreaType: x.areaTypeName,
+              CheckIn: x.checkIn
             }
           })
-          this.dataSource = new MatTableDataSource(this.dailyReportList);
+          this.dataSource = new MatTableDataSource(list);
           this.showTable = true;
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
-          this.markSelected();
         },
-        error: (error) => {
-          switch (error.error?.statusCode) {
-            case 400:
-              this.bll.toast.presentToast(error.error?.message);
-              this.isLoading = false;
-              break;
-            default:
-              this.bll.toast.presentToast('Errors.issue-connecting-to-server');
-              this.isLoading = false;
-              break;
-          }
-        }
+        error: this.bll.errorFn
       }));
   }
 
@@ -165,49 +202,8 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
     // Do nothing
   }
 
-  onValueChange(val: string): void {
-    if (val == 'excel') {
-      this.exportExcel();
-    } else {
-      this.exportCsv(this.headers);
-    }
-  }
-
-  toggleAllSelection(): void {
-    this.headers = [];
-    if (this.allSelected) {
-      this.select.options.forEach((item: MatOption) => {
-        item.select();
-        this.headers.push(item.value);
-      });
-    } else {
-      this.select.options.forEach((item: MatOption) => item.deselect());
-    }
-  }
-
-  optionClick(): void {
-    let newStatus = true;
-    this.select.options.forEach((item: MatOption) => {
-      if (!item.selected) {
-        newStatus = false;
-        if (this.headers.includes(item.value)) {
-          let elemIndex = this.headers.findIndex(val => val === item.value);
-          this.headers.splice(elemIndex, 1);
-        }
-      } else {
-        this.headers.push(item.value);
-      }
-    });
-    this.headers = this.headers.filter((item, index, self) => self.indexOf(item) === index);
-    this.headers.sort((a, b) => this.displayedColumns.indexOf(a) - this.displayedColumns.indexOf(b));
-    this.allSelected = newStatus;
-  }
-
   applyFilter(event: any): void {
-    let filterValue: string = event.target.value;
-
-    filterValue = filterValue.trim();
-    filterValue = filterValue.toLowerCase();
+    const filterValue = event.target.value.trim().toLowerCase();
     this.dataSource.filter = filterValue;
   }
 
@@ -216,11 +212,11 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
       let itemsList: any[];
       if (isLocation) {
         itemsList = this.bll.locationList.map((location) => {
-          return { id: location.locationId, name: location.locationName }
+          return { id: location.locationId, name: location.locationName };
         });
       } else {
         itemsList = this.bll.buildingList.map((building) => {
-          return { id: building.buildingId, name: building.buildingName }
+          return { id: building.buildingId, name: building.buildingName };
         });
       }
 
@@ -235,7 +231,7 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
 
       await popover.present();
 
-      let data: any = await popover.onDidDismiss();
+      const data: any = await popover.onDidDismiss();
       if (data.data) {
         if (isLocation) {
           this.selectedLocation = data.data
@@ -253,58 +249,13 @@ export class BookingReportAnonymousPage extends BaseReport implements OnInit {
   }
 
   onSearchButtonClick(): void {
-    let startDt = this.moment(this.startDate).format('YYYY-MM-DD');
-    let endDt = this.moment(this.endDate).format('YYYY-MM-DD');
+    const startDt = this.moment(this.startDate).format('YYYY-MM-DD');
+    const endDt = this.moment(this.endDate).format('YYYY-MM-DD');
     this.getAreaUsageData(startDt, endDt, this.selectedLocation?.id, this.selectedBuilding?.id);
   }
 
-  exportExcel(): void {
-    this.isDownloading.next(true)
-    let selectiveData = [];
-    if (this.dataSource.filteredData.length > 0)
-      selectiveData = this.dataSource.filteredData.map((obj) => { return pick(obj, this.headers) });
-    else selectiveData.push(['No Records Found']);
-    const workSheet = XLSX.utils.json_to_sheet(selectiveData, { header: [] });
-    const workBook: XLSX.WorkBook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workBook, workSheet, 'SheetName');
-    var wscols = [];
-    this.headers.forEach(() => {
-      wscols.push({ wch: 20 })
-    })
-    workSheet['!cols'] = wscols;
-    XLSX.writeFile(workBook, 'Booking-Report-Anonymous.xlsx');
-    this.isDownloading.next(false);
-  }
-
-  exportCsv(rows, fileTitle?): void {
-    this.isDownloading.next(true);
-    let selectiveData = [];
-    if (this.dataSource.filteredData.length > 0)
-      selectiveData = this.dataSource.filteredData.map((obj) => { return pick(obj, rows) });
-    else selectiveData.push(['No Records Found']);
-    const csv = this.convertToCSV(selectiveData); // support Chinese
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    link.setAttribute('href', url);
-    link.setAttribute('download', fileTitle || 'Booking-Report-Anonymous.csv');
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
-  convertToCSV(objArray): any {
-    const replacer = (_key, value) => (value === null ? '' : value); // specify how you want to handle null values here
-    const header = Object.keys(objArray[0]);
-    const csv = objArray.map((row) =>
-      header
-        .map((fieldName) => JSON.stringify(row[fieldName], replacer))
-        .join(',')
-    );
-    csv.unshift(header.join(','));
-    const csvArray = csv.join('\r\n');
-    return csvArray;
+  onExport(format: string): void {
+    exportAs(format, this.tableData, this.headers, 'Booking-Report-Anonymous');
   }
 
 }

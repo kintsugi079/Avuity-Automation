@@ -1,20 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { finalize, take } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
-
-interface data {
-  locationId: string;
-  locationName: string;
-  buildingId: string;
-  buildingName: string;
-  floorId: string;
-  floorName: string;
-  floorCapacity: string;
-  floorLevel: string;
-  neighborhoods: string;
-  advanceBookingDays: string;
-  bookingLength: string;
-}
+import { Data } from './booking-report.model';
 
 @Injectable()
 export class BookingReportBll extends BaseBll {
@@ -42,17 +29,13 @@ export class BookingReportBll extends BaseBll {
             if (this.isDestroyed) {
               return;
             }
-            try {
-              let data: data[] = [];
-              for (let [_i, b] of res.data.entries()) {
-                data.push(b);
-              }
-              this.assets = data;
-              this.buildingList = [...new Map(this.assets.map(item => [item['buildingName'], item])).values()]
-              this.locationList = [...new Map(this.assets.map(item => [item['locationName'], item])).values()]
-            } catch (e) {
-              console.error(e);
+            const data: Data[] = [];
+            for (const [_i, b] of res.data.entries()) {
+              data.push(b);
             }
+            this.assets = data;
+            this.buildingList = [...new Map(this.assets.map((x: any) => [x['buildingName'], x])).values()];
+            this.locationList = [...new Map(this.assets.map((x: any) => [x['locationName'], x])).values()];
           },
           error: this.errorFn
         }), 'loadLocationsSub');

@@ -2,16 +2,6 @@
   border-color: white !important;
 }
 
-::ng-deep .mat-mdc-form-field-underline {
-  display: none !important;
-}
-
-::ng-deep .mat-selects .mat-mdc-form-field-appearance-fill .mat-mdc-form-field-infix {
-  padding: 0px !important;
-  border-top: none !important;
-  height: 20px !important;
-}
-
 ::ng-deep .custom-form-field .mat-mdc-form-field-wrapper {
   padding-bottom: 0px !important;
 }
@@ -27,35 +17,6 @@
 ::ng-deep .mat-mdc-paginator-page-size {
   display: flex !important;
   align-items: center !important;
-}
-
-.form-field {
-  width: 100%;
-}
-
-.mat-input {
-  margin-left: 20px;
-  text-align: left;
-  font-size: initial;
-  font-weight: 500;
-  font-family: inherit;
-}
-
-::ng-deep mat-select {
-  display: flex !important;
-}
-
-.select-all {
-  margin: 5px -2px;
-}
-
-::ng-deep .mat-select-custom .mat-mdc-select-value {
-  margin-left: 10px !important;
-}
-
-.additional-selection {
-  opacity: 0.75;
-  font-size: 0.85em;
 }
 
 .mat-mdc-table {

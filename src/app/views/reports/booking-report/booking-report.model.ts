@@ -1,10 +1,24 @@
-export interface bookingReport {
-  items: bookingReports[];
+export interface Data {
+  locationId: string;
+  locationName: string;
+  buildingId: string;
+  buildingName: string;
+  floorId: string;
+  floorName: string;
+  floorCapacity: string;
+  floorLevel: string;
+  neighborhoods: string;
+  advanceBookingDays: string;
+  bookingLength: string;
+}
+
+export interface BookingReport {
+  items: BookingReports[];
   message: string;
   statusCode: number;
 }
 
-export interface bookingReports {
+export interface BookingReports {
   buildingName: string;
   floorName: string;
   areaName: string;
