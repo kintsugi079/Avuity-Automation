@@ -20,6 +20,7 @@ import { UsageData, frequencyData, futureBookingReport } from './future-booking.
   standalone: true,
   selector: 'app-future-booking',
   templateUrl: './future-booking.page.html',
+  styleUrls: ['./future-booking.page.scss'],
   imports: [
     CommonModule,
     FormsModule,

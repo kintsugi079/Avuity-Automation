@@ -20,6 +20,7 @@ import { UsageData, dailyBookingReport } from './daily-booking.model';
   standalone: true,
   selector: 'app-daily-booking',
   templateUrl: './daily-booking.page.html',
+  styleUrls: ['./daily-booking.page.scss'],
   imports: [
     CommonModule,
     FormsModule,

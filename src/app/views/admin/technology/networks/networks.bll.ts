@@ -3,10 +3,10 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../commons/base.bll';
 import { CreateEditNetworkComponent } from './create-edit-network/create-edit-network.component';
-import { Network, NetworksResponse, QueryParams } from './network.model';
+import { Network, NetworksResponse, QueryParams } from './networks.model';
 
 @Injectable()
-export class NetworkBll extends BaseBll {
+export class NetworksBll extends BaseBll {
 
   private loadingSubject = new Subject<boolean>();
 

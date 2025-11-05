@@ -5,16 +5,16 @@ import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
 import { HighlightPipeModule } from '../../../../pipes/highlight/highlight.pipe.module';
-import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
-import { MatMultiSelectComponent } from '../../../../views/shared/fields/material/multi-select/multi-select.component';
-import { MatSearchSelectComponent } from '../../../../views/shared/fields/material/search-select/search-select.component';
-import { MatSingleSelectComponent } from '../../../../views/shared/fields/material/single-select/single-select.component';
-import { MultiSelectComponent } from '../../../../views/shared/fields/multi-select/multi-select.component';
-import { PagerComponent } from '../../../../views/shared/pager/pager.component';
+import { NoDataFoundComponent } from '../../../shared/fallback/no-data-found/no-data-found.component';
+import { MatMultiSelectComponent } from '../../../shared/fields/material/multi-select/multi-select.component';
+import { MatSearchSelectComponent } from '../../../shared/fields/material/search-select/search-select.component';
+import { MatSingleSelectComponent } from '../../../shared/fields/material/single-select/single-select.component';
+import { MultiSelectComponent } from '../../../shared/fields/multi-select/multi-select.component';
+import { PagerComponent } from '../../../shared/pager/pager.component';
 import { CreateEditNetworkComponent } from './create-edit-network/create-edit-network.component';
 import { MaterialModule } from './material.module';
-import { NetworkPageRoutingModule } from './network-routing.module';
-import { NetworkPage } from './network.page';
+import { NetworkPageRoutingModule as NetworksPageRoutingModule } from './networks-routing.module';
+import { NetworksPage } from './networks.page';
 import { ViewNetworkComponent } from './view-network/view-network.component';
 
 @NgModule({
@@ -33,12 +33,12 @@ import { ViewNetworkComponent } from './view-network/view-network.component';
     DirectivesModule,
     DomSanitizerPipeModule,
     HighlightPipeModule,
-    NetworkPageRoutingModule
+    NetworksPageRoutingModule
   ],
   declarations: [
-    NetworkPage,
+    NetworksPage,
     ViewNetworkComponent,
     CreateEditNetworkComponent
   ]
 })
-export class NetworkPageModule { }
+export class NetworksPageModule { }

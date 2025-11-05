@@ -10,18 +10,18 @@ import { SortColumn } from '../../../../utils/export';
 import { isNullOrEmpty } from '../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { CreateEditNetworkComponent } from './create-edit-network/create-edit-network.component';
-import { NetworkBll } from './network.bll';
-import { FilterParams, Network, NetworksResponse, QueryParams } from './network.model';
+import { NetworksBll } from './networks.bll';
+import { FilterParams, Network, NetworksResponse, QueryParams } from './networks.model';
 import { ViewNetworkComponent } from './view-network/view-network.component';
 
 @Component({
   standalone: false,
-  selector: 'app-network',
-  templateUrl: './network.page.html',
-  styleUrls: ['./network.page.scss'],
-  providers: [NetworkBll]
+  selector: 'app-networks',
+  templateUrl: './networks.page.html',
+  styleUrls: ['./networks.page.scss'],
+  providers: [NetworksBll]
 })
-export class NetworkPage extends BasePage implements OnInit {
+export class NetworksPage extends BasePage implements OnInit {
 
   isLoading: boolean = true;
 
@@ -70,7 +70,7 @@ export class NetworkPage extends BasePage implements OnInit {
   floorFilter = new FormControl();
 
   constructor(
-    public bll: NetworkBll,
+    public bll: NetworksBll,
     private dialog: MatDialog
   ) {
     super(bll);

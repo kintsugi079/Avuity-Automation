@@ -513,7 +513,7 @@ const routes: Routes = [
   },
   {
     path: 'networks',
-    loadChildren: () => import('./views/admin/technology/networks/network.module').then(m => m.NetworkPageModule),
+    loadChildren: () => import('./views/admin/technology/networks/networks.module').then(m => m.NetworksPageModule),
     canActivate: [AuthGuard]
   },
   {

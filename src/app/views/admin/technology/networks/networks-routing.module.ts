@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { NetworkPage } from './network.page';
+import { NetworksPage } from './networks.page';
 
 const routes: Routes = [
   {
     path: '',
-    component: NetworkPage
+    component: NetworksPage
   }
 ];
 
