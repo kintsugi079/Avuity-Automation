@@ -13,13 +13,13 @@ import { UsageBookingService } from '../../../services/usage-booking/usage-booki
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { CreateEditPage } from '../../modals/create-edit-report/create-edit.page';
 import { BaseReport } from '../base.report';
-import { DailyBookingBll } from './dailybooking.bll';
-import { UsageData, dailyBookingReport } from './dailybooking.model';
+import { DailyBookingBll } from './daily-booking.bll';
+import { UsageData, dailyBookingReport } from './daily-booking.model';
 
 @Component({
   standalone: true,
-  selector: 'app-dailybooking',
-  templateUrl: './dailybooking.page.html',
+  selector: 'app-daily-booking',
+  templateUrl: './daily-booking.page.html',
   imports: [
     CommonModule,
     FormsModule,

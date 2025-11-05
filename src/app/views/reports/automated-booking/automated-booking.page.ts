@@ -13,13 +13,13 @@ import { UsageBookingService } from '../../../services/usage-booking/usage-booki
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { CreateEditFAPage } from '../../modals/create-edit-future-automated/create-edit-future-automated.page';
 import { BaseReport } from '../base.report';
-import { AutomatedBookingBll } from './automatedbooking.bll';
-import { UsageData, automatedBookingReport, frequencyData } from './automatedbooking.model';
+import { AutomatedBookingBll } from './automated-booking.bll';
+import { UsageData, automatedBookingReport, frequencyData } from './automated-booking.model';
 
 @Component({
   standalone: true,
-  selector: 'app-automatedbooking',
-  templateUrl: './automatedbooking.page.html',
+  selector: 'app-automated-booking',
+  templateUrl: './automated-booking.page.html',
   imports: [
     CommonModule,
     FormsModule,
@@ -64,9 +64,6 @@ export class AutomatedBookingPage extends BaseReport implements OnInit {
 
   ngOnInit(): void {
     this.getAreaUsageData();
-  }
-
-  ngAfterViewInit() {
     this.usageBooking.getLocationList();
   }
 

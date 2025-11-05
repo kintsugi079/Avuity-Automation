@@ -4,60 +4,59 @@ import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
-import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule, ModalController } from '@ionic/angular';
-import { Observable, take } from 'rxjs';
+import { take } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
-import { CreateEditPage } from '../../modals/create-edit-report/create-edit.page';
+import { CreateEditFAPage } from '../../modals/create-edit-future-automated/create-edit-future-automated.page';
 import { BaseReport } from '../base.report';
-import { DailyAreaUsageBll } from './dailyareausage.bll';
-import { DailyUsageReport, UsageData } from './dailyareausage.model';
+import { FutureBookingBll } from './future-booking.bll';
+import { UsageData, frequencyData, futureBookingReport } from './future-booking.model';
 
 @Component({
   standalone: true,
-  selector: 'app-dailyareausage',
-  templateUrl: './dailyareausage.page.html',
+  selector: 'app-future-booking',
+  templateUrl: './future-booking.page.html',
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
     MatButtonModule,
+    MatDialogModule,
     MatPaginatorModule,
-    MatSortModule,
-    MatTableModule,
-    MatDialogModule
+    MatTableModule
   ],
-  providers: [DailyAreaUsageBll]
+  providers: [FutureBookingBll]
 })
-export class DailyAreaUsagePage extends BaseReport implements OnInit {
+export class FutureBookingPage extends BaseReport implements OnInit {
 
+  displayedColumns = ['location', 'reportTime', 'reportFrequency', 'actions'];
+  dataSource: MatTableDataSource<UsageData>;
   @ViewChild(MatPaginator) paginator: MatPaginator;
-
   @ViewChild(MatSort) sort: MatSort;
 
-  displayedColumns: string[] = ['location', 'reportTime', 'actions'];
-
-  dataSource: MatTableDataSource<UsageData>;
+  days: frequencyData[] = [
+    { name: 'Monday', value: 'mon' },
+    { name: 'Tuesday', value: 'tue' },
+    { name: 'Wednesday', value: 'wed' },
+    { name: 'Thursday', value: 'thu' },
+    { name: 'Friday', value: 'fri' }
+  ];
 
   isMobileDevice: boolean;
-
   dailyReportList: UsageData[] = [];
-
   singleReportData: UsageData;
-
   isLoading: boolean;
 
-  dailyUsageReport$: Observable<DailyUsageReport>;
-
   constructor(
-    private dialog: MatDialog,
     private device: DeviceService,
-    public bll: DailyAreaUsageBll,
     private modalController: ModalController,
-    private usageBooking: UsageBookingService
+    public bll: FutureBookingBll,
+    private usageBooking: UsageBookingService,
+    private dialog: MatDialog
   ) {
     super(bll);
     this.isMobileDevice = this.device.isMobile();
@@ -65,27 +64,42 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
 
   ngOnInit(): void {
     this.getAreaUsageData();
+  }
+
+  ngAfterViewInit() {
     this.usageBooking.getLocationList();
   }
 
-  public getAreaUsageData(): void {
+  public getAreaUsageData() {
     this.isLoading = true;
-    let url: string = `usage-and-booking/daily-reports`;
+    let url: string = `usage-and-booking/future-reports`;
     this.addSubscription(this.bll.api.get(url)
       .pipe(take(1))
       .subscribe({
-        next: (res: DailyUsageReport) => {
+        next: (res: futureBookingReport) => {
           if (this.isDestroyed) {
             return;
           }
           this.isLoading = false;
           this.dailyReportList = []
-          this.dailyReportList = res.items.map((item) => { return { id: item.id, location: item.locationName, LocationId: item.LocationId, reportTime: item.reportTime } })
+          this.dailyReportList = res.items.map((item) => {
+            return {
+              id: item.id, location: item.locationName, LocationId: item.LocationId,
+              reportTime: item.reportTime, reportFrequency: item.frequency, dayOfWeek: item.dayOfWeek
+            }
+          });
+          this.dailyReportList.forEach((data, index) => {
+            this.days.forEach(day => {
+              if (data.dayOfWeek === day.value) {
+                this.dailyReportList[index].reportFrequency = 'Every ' + day.name;
+              }
+            })
+          })
           this.dataSource = new MatTableDataSource(this.dailyReportList);
           this.dataSource.paginator = this.paginator;
           this.dataSource.sort = this.sort;
         },
-        error: (error) => {
+        error: (error: any) => {
           switch (error.error?.statusCode) {
             case 400:
               this.bll.toast.presentToast(error.error?.message);
@@ -102,6 +116,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
 
   applyFilter(event: any): void {
     let filterValue: string = event.target.value;
+
     filterValue = filterValue.trim();
     filterValue = filterValue.toLowerCase();
     this.dataSource.filter = filterValue;
@@ -112,16 +127,17 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
     canDismiss: true
   }) {
     const modal = await this.modalController.create({
-      component: CreateEditPage,
+      component: CreateEditFAPage,
       ...opts,
       componentProps: {
         actionType: 'Create',
-        reportType: 'daily',
+        reportType: 'future',
+        days: this.days
       }
     });
     modal.present();
 
-    modal.onDidDismiss().then((res) => {
+    modal.onDidDismiss().then((res: any) => {
       if (res.data.reportCreated == true) {
         this.bll.toast.presentToast('Report Created Successfully', 3000, 'success')
         this.getAreaUsageData();
@@ -132,7 +148,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
   }
 
   async openEditModal(id) {
-    let url: string = `usage-and-booking/daily-reports?id=${id}`;
+    let url: string = `usage-and-booking/future-reports?id=${id}`;
     this.isLoading = true;
     this.addSubscription(this.bll.api.get(url)
       .pipe(take(1))
@@ -142,7 +158,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
             return;
           }
           this.isLoading = false;
-          this.singleReportData = res.items.map((item) => { return { id: item.id, location: item.locationName, LocationId: item.LocationId, reportTime: item.reportTime, booking: item.booking, emails: item.emails } })
+          this.singleReportData = res.items.map((item) => { return { id: item.id, location: item.locationName, LocationId: item.LocationId, reportTime: item.reportTime, booking: item.booking, emails: item.emails, reportFrequency: item.frequency, dayOfWeek: item.dayOfWeek } })
           this.editModal(id);
         },
         error: (error) => {
@@ -162,22 +178,23 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
 
   async editModal(id: any, opts = {
     cssClass: 'create-edit-popup',
-    canDismiss: true,
+    canDismiss: true
   }) {
     const modal = await this.modalController.create({
-      component: CreateEditPage,
+      component: CreateEditFAPage,
       ...opts,
       componentProps: {
         actionType: 'Update',
-        reportType: 'daily',
+        reportType: 'future',
         loading: this.isLoading,
         reportData: this.singleReportData,
-        id
+        id,
+        days: this.days
       }
     });
     modal.present();
 
-    modal.onDidDismiss().then((res) => {
+    modal.onDidDismiss().then((res: any) => {
       if (res.data.reportCreated == true) {
         this.bll.toast.presentToast('Report Updated Successfully', 3000, 'success')
         this.getAreaUsageData();
@@ -188,14 +205,13 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
   }
 
   async deleteReport(item: UsageData) {
-    this.stopEvent(event);
     const dialogId = 'delete-confirmation-dialog';
     let dialogRef = this.dialog.getDialogById(dialogId);
     if (dialogRef) {
       return;
     }
     const data: any = {
-      title: 'Delete Daily Area Usage Report',
+      title: 'Delete Future Booking Report',
       question: `Are you sure you want to delete report <strong>${item.location}<strong>?`,
       message: 'Once it is deleted it can not be restored.',
       positiveButtonText: 'Delete',
@@ -215,7 +231,7 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
         this.isLoading = true;
         const formData = new FormData();
         formData.append('id', item.id.toString());
-        let url: string = `usage-and-booking/delete-daily-report`;
+        let url: string = 'usage-and-booking/delete-future-report';
         this.addSubscription(this.bll.api.post(url, formData)
           .pipe(take(1))
           .subscribe({
@@ -241,15 +257,13 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
             }
           }));
       });
-
-
   }
 
-  async runReportNow(id) {
+  async runReportNow(id: any) {
     this.isLoading = true;
     const formData = new FormData();
     formData.append('id', id);
-    let url: string = `usage-and-booking/run-daily-report-now?id=${id}`;
+    let url: string = `usage-and-booking/run-future-report-now?id=${id}`;
     this.addSubscription(this.bll.api.post(url, formData)
       .pipe(take(1))
       .subscribe({
@@ -275,4 +289,5 @@ export class DailyAreaUsagePage extends BaseReport implements OnInit {
         }
       }));
   }
+
 }

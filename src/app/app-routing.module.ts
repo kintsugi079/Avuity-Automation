@@ -272,22 +272,22 @@ const routes: Routes = [
   },
   {
     path: 'daily-area-usage',
-    loadComponent: () => import('./views/reports/daily-area-usage/dailyareausage.page').then(m => m.DailyAreaUsagePage),
+    loadComponent: () => import('./views/reports/daily-area-usage/daily-area-usage.page').then(m => m.DailyAreaUsagePage),
     canActivate: [AuthGuard]
   },
   {
     path: 'future-booking',
-    loadComponent: () => import('./views/reports/future-booking/futurebooking.page').then(m => m.FutureBookingPage),
+    loadComponent: () => import('./views/reports/future-booking/future-booking.page').then(m => m.FutureBookingPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'daily-booking',
-    loadComponent: () => import('./views/reports/daily-booking/dailybooking.page').then(m => m.DailyBookingPage),
+    loadComponent: () => import('./views/reports/daily-booking/daily-booking.page').then(m => m.DailyBookingPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'automated-booking',
-    loadComponent: () => import('./views/reports/automated-booking/automatedbooking.page').then(m => m.AutomatedBookingPage),
+    loadComponent: () => import('./views/reports/automated-booking/automated-booking.page').then(m => m.AutomatedBookingPage),
     canActivate: [AuthGuard]
   },
   {
