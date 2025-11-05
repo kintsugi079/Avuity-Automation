@@ -1056,7 +1056,8 @@ ion-checkbox.checkbox-checked::part(container) {
 }
 
 ion-select::part(container) {
-  margin: -5px 0px 0px;
+  margin-top: -5px;
+  margin-left: 6px;
 }
 
 ion-select::part(placeholder) {
@@ -1067,12 +1068,12 @@ ion-select.bg-primary::part(icon) {
   color: #fff;
 }
 
-:host(.select-label-placement-stacked) .native-wrapper,
-:host(.select-label-placement-floating) .native-wrapper {
-  margin: -5px 0px 0px;
-  flex-grow: 1;
-  width: 100%;
-}
+// :host(.select-label-placement-stacked) .native-wrapper,
+// :host(.select-label-placement-floating) .native-wrapper {
+//   margin: -5px 0px 0px;
+//   flex-grow: 1;
+//   width: 100%;
+// }
 
 .searchbar-input.sc-ion-searchbar-md {
   line-height: 30px !important;
