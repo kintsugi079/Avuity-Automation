@@ -97,7 +97,6 @@ export class WayfinderRoutePage extends BasePage {
   }
 
   ionViewDidLeave(): void {
-    console.log('ionViewDidLeave');
     this.bll.clearData();
     this.bll.removeMap();
     if (!this.isMobileDevice) {
