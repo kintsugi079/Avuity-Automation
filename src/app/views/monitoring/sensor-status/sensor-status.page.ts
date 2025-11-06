@@ -45,7 +45,7 @@ export class SensorStatusPage extends BaseReport implements OnInit {
   }
 
   ngOnInit(): void {
-    this.bll.getSensorStatus();
+    this.bll.loadSensorStatus();
   }
 
   private merge(a: any, b: any, i: number = 0): any[] {

@@ -321,7 +321,7 @@ const routes: Routes = [
   },
   {
     path: 'current-occupancy',
-    loadChildren: () => import('./views/reports/current-occupancy/current-occupancy.module').then(m => m.CurrentOccupancyPageModule),
+    loadComponent: () => import('./views/reports/current-occupancy/current-occupancy.page').then(m => m.CurrentOccupancyPage),
     canActivate: [AuthGuard]
   },
   {

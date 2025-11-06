@@ -1,13 +1,24 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { IonicModule, PopoverController } from '@ionic/angular';
 import { celsiusToFahrenheit, isNumeric } from '../../../../utils/utils';
 import { layer } from '../current-occupancy.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-area-detail',
   templateUrl: './area-detail.component.html',
-  styleUrls: ['./area-detail.component.scss']
+  styleUrls: ['./area-detail.component.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule
+  ]
 })
 export class AreaDetailComponent {
 
