@@ -123,7 +123,7 @@
         </svg>
       </button>
     </div>
-    <div *ngIf="!isLoading" (click)="popupMapDetails()"
+    <div [class.invisible]="isLoading" (click)="popupMapDetails()"
       class="{{isMobileDevice ? 'bg-transparent z-1 w-full' : 'bg-transparent z-1 fixed w-2/5 left-2 bottom-1'}}">
 
       <ion-card class="h-fit items-center p-2 !cursor-pointer min-w-[260px]">

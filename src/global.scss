@@ -190,18 +190,18 @@ button {
 }
 
 .popover-content-mobile {
-  --width: 95% !important;
-  --min-height: auto;
-  --max-height: 522px;
-  --offset-x: 3.75%;
-  --offset-y: -22%;
+  --min-width: 97.5% !important;
+  --height: 522px;
+  --max-height: 542px;
+  --offset-x: 0.5%;
+  --offset-y: -6%;
 }
 
 .popover-content-web {
-  --min-width: 540px;
   --offset-y: -22%;
   --offset-x: -10%;
 
+  --width: 540px;
   --height: auto;
   --max-height: 60%;
 
@@ -327,6 +327,12 @@ button {
 
 ion-chip {
   font-size: small !important;
+}
+
+@media only screen and (max-width: 450px) {
+  ion-chip {
+    font-size: 11px !important;
+  }
 }
 
 ion-menu {
@@ -573,6 +579,7 @@ mat-icon.mat-warn {
 .mat-mdc-chip-remove {
   border-width: 0px !important;
 }
+
 .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before {
   border-color: transparent !important;
 }
