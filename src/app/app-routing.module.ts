@@ -148,11 +148,6 @@ const routes: Routes = [
     redirectTo: 'availability-dashboard-configs'
   },
   {
-    path: 'gym-occupancy',
-    data: { noMenu: true, noAuth: true },
-    loadComponent: () => import('./views/reports/gym-occupancy/gym-occupancy.page').then(m => m.GymOccupancyPage)
-  },
-  {
     path: 'gym-occupancy-configs',
     loadComponent: () => import('./views/admin/gym-config/gym-occupancy-configs.page').then(m => m.GymOccupancyConfigsPage),
     canActivate: [AuthGuard]
@@ -211,6 +206,11 @@ const routes: Routes = [
     loadChildren: () => import('./views/wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule)
   },
   // Reports start
+  {
+    path: 'gym-occupancy',
+    data: { noMenu: true, noAuth: true },
+    loadComponent: () => import('./views/reports/gym-occupancy/gym-occupancy.page').then(m => m.GymOccupancyPage)
+  },
   {
     path: 'sensor-dashboard',
     loadComponent: () => import('./views/reports/sensor-dashboard/sensor-dashboard.page').then(m => m.SensorDashboardPage),
