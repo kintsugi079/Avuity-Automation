@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { MotionZoneEditComponent } from './motion-zone-edit.component';
 
 describe('MotionZoneEditComponent', () => {
@@ -9,7 +8,7 @@ describe('MotionZoneEditComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ MotionZoneEditComponent ],
+      declarations: [MotionZoneEditComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

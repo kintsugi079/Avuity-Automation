@@ -1,6 +1,21 @@
-import { DatePipe } from '@angular/common';
+import { ClipboardModule } from '@angular/cdk/clipboard';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { CommonModule, DatePipe } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { MapBrowserEvent } from 'ol';
@@ -11,6 +26,11 @@ import VectorLayer from 'ol/layer/Vector';
 import { Subscription, fromEvent } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { Point } from '../../../commons/position';
+import { DirectivesModule } from '../../../directives/directives.module';
+import { DomSanitizerPipeModule } from '../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.module';
+import { MatMultiSelectGrpComponent } from '../../../views/shared/fields/material/multi-select-grp/multi-select-grp.component';
+import { MatSearchSelectComponent } from '../../../views/shared/fields/material/search-select/search-select.component';
 import { OptionGroup } from '../../../views/shared/models/options';
 import { getContext } from '../../admin/campus/maps/view-map/map';
 import { MapBll } from '../../admin/campus/maps/view-map/map.bll';
@@ -21,11 +41,39 @@ import { MapService } from './map.service';
 import { SensorMapBll } from './sensor-map.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-sensor-map',
   templateUrl: './sensor-map.page.html',
   styleUrls: ['./sensor-map.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    // Material
+    ClipboardModule,
+    DragDropModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatMenuModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    MatTabsModule,
+    MatTooltipModule,
+    // Material
+    MatSearchSelectComponent,
+    MatMultiSelectGrpComponent,
+    DirectivesModule,
+    DomSanitizerPipeModule,
+    HighlightPipeModule
+  ],
   providers: [
+    DatePipe,
     SensorMapBll,
     OverlayService,
     MapService,

@@ -1,17 +1,24 @@
 import { SelectionModel } from '@angular/cdk/collections';
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { Params } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { IonicModule, NavController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
+import { DirectivesModule } from '../../../directives/directives.module';
+import { DomSanitizerPipeModule } from '../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.module';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { DownSensorBll } from './down-sensor.bll';
 import { DownSensorsBll } from './down-sensors.bll';
 import {
@@ -21,12 +28,25 @@ import {
   FilterParams,
   QueryParams
 } from './down-sensors.model';
+import { MaterialModule } from './material.module';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-down-sensors',
   templateUrl: './down-sensors.page.html',
   styleUrls: ['./down-sensors.page.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MaterialModule,
+    PagerComponent,
+    MultiSelectComponent,
+    NoDataFoundComponent,
+    DirectivesModule,
+    DomSanitizerPipeModule,
+    HighlightPipeModule
+  ],
   providers: [DownSensorsBll, DownSensorBll]
 })
 export class DownSensorPage extends BasePage implements OnInit {

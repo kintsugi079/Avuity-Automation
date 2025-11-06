@@ -1,7 +1,8 @@
 <ion-header>
   <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
-    <label *ngIf="sensorId" class="text-gray-700 font-semibold pt-1">MotionZone {{ (motionZoneId ? 'Update' : 'Save')
-      }}</label>
+    <label *ngIf="sensorId" class="text-gray-700 font-semibold pt-1">
+      MotionZone {{(motionZoneId ? 'Update' : 'Save')}}
+    </label>
 
     <button (click)="closeModal()">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"

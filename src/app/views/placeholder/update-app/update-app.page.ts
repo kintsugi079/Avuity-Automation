@@ -17,7 +17,7 @@ import { environment as env } from '../../../../environments/environment';
     FormsModule,
     IonicModule,
     TranslateModule
-  ],
+  ]
 })
 export class UpdateAppPage {
 

@@ -345,36 +345,6 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'motion-zone-report',
-    loadChildren: () => import('./views/monitoring/motion-zone-report/motion-zone-report.module').then(m => m.MotionZoneReportPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'down-sensor-areas',
-    loadChildren: () => import('./views/monitoring/down-sensor-areas/down-sensor-areas.module').then(m => m.DownSensorAreasModule),
-    canActivate: [AuthGuard]
-  },
-  // {
-  //   path: 'occupancy-status',
-  //   loadComponent: () => import('./views/monitoring/occupancy-sensor-status/occupancy-sensor-status.page').then(m => m.OccupancySensorStatus),
-  //   canActivate: [AuthGuard]
-  // },
-  {
-    path: 'sensor-performance',
-    loadChildren: () => import('./views/monitoring/sensor-performance/sensor-performance.module').then(m => m.SensorPerformanceModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'unassigned-sensors',
-    loadChildren: () => import('./views/monitoring/unassigned-sensors/unassigned-sensors.module').then(m => m.UnassignedSensorsPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'sensor-status',
-    loadChildren: () => import('./views/monitoring/sensor-status/sensor-status.module').then(m => m.SensorStatusPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
     path: 'schedule-custom-reports',
     loadComponent: () => import('./views/reports/schedule-custom-reports/schedule-custom-reports.page').then(m => m.ScheduleCustomReportsPage),
     canActivate: [AuthGuard]
@@ -390,11 +360,6 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'motion-zone-analyzer',
-    loadChildren: () => import('./views/monitoring/motion-zone-analyzer/motion-zone-analyzer.module').then(m => m.MotionZoneAnalyzerPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
     path: 'area-utilization-map',
     data: { noMenu: true, noAuth: true },
     loadComponent: () => import('./views/reports/area-utilization-map/area-utilization-map.page').then(m => m.AreaUtilizationMapPage)
@@ -405,15 +370,72 @@ const routes: Routes = [
     loadComponent: () => import('./views/current-occupancy-map/current-occupancy-map.page').then(m => m.CurrentOccupancyMapPage)
   },
   // Reports end
+  // Monitoring start
   {
-    path: 'business-divisions',
-    loadChildren: () => import('./views/admin/corporate/business-divisions/business-divisions.module').then(m => m.BusinessDivisionsPageModule),
+    path: 'motion-zone-analyzer',
+    loadComponent: () => import('./views/monitoring/motion-zone-analyzer/motion-zone-analyzer.page').then(m => m.MotionZoneAnalyzerPage),
     canActivate: [AuthGuard]
   },
   {
-    path: 'business-division',
-    redirectTo: 'business-divisions'
+    path: 'motion-zone-report',
+    loadComponent: () => import('./views/monitoring/motion-zone-report/motion-zone-report.page').then(m => m.MotionZoneReportPage),
+    canActivate: [AuthGuard]
   },
+  {
+    path: 'down-sensor-areas',
+    loadComponent: () => import('./views/monitoring/down-sensor-areas/down-sensor-areas.page').then(m => m.DownSensorAreasPage),
+    canActivate: [AuthGuard]
+  },
+  // {
+  //   path: 'occupancy-status',
+  //   loadComponent: () => import('./views/monitoring/occupancy-sensor-status/occupancy-sensor-status.page').then(m => m.OccupancySensorStatusPage),
+  //   canActivate: [AuthGuard]
+  // },
+  {
+    path: 'sensor-performance',
+    loadComponent: () => import('./views/monitoring/sensor-performance/sensor-performance.page').then(m => m.SensorPerformancePage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'unassigned-sensors',
+    loadComponent: () => import('./views/monitoring/unassigned-sensors/unassigned-sensors.page').then(m => m.UnassignedSensorsPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'sensor-status',
+    loadComponent: () => import('./views/monitoring/sensor-status/sensor-status.page').then(m => m.SensorStatusPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'gateway-status',
+    loadComponent: () => import('./views/monitoring/gateway-status/gateway-status.page').then(m => m.GatewayStatusPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'sensor-map',
+    loadComponent: () => import('./views/monitoring/sensor-map/sensor-map.page').then(m => m.SensorMapPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'down-sensors',
+    loadComponent: () => import('./views/monitoring/down-sensors/down-sensors.page').then(m => m.DownSensorPage),
+    canActivate: [AuthGuard]
+  },
+  {
+    path: 'down-gateways',
+    loadComponent: () => import('./views/monitoring/down-gateways/down-gateways.page').then(m => m.DownGatewaysPage),
+    canActivate: [AuthGuard]
+  },
+  // Monitoring end
+  {
+    path: 'business-divisions',
+    loadChildren: () => import('./views/admin/corporate/business-divisions/business-divisions.page').then(m => m.BusinessDivisionsPage),
+    canActivate: [AuthGuard]
+  },
+  // {
+  //   path: 'business-division',
+  //   redirectTo: 'business-divisions'
+  // },
   {
     path: 'locations',
     loadChildren: () => import('./views/admin/campus/locations/locations.module').then(m => m.LocationsPageModule),
@@ -464,10 +486,10 @@ const routes: Routes = [
     loadChildren: () => import('./views/admin/system/user-roles/user-roles.module').then(m => m.UserRolesModule),
     canActivate: [AuthGuard]
   },
-  {
-    path: 'user-types',
-    redirectTo: 'user-roles'
-  },
+  // {
+  //   path: 'user-types',
+  //   redirectTo: 'user-roles'
+  // },
   {
     path: 'sso-config',
     loadChildren: () => import('./views/admin/system/sso-config/sso-config.module').then(m => m.SSOConfigPageModule),
@@ -483,10 +505,10 @@ const routes: Routes = [
     loadChildren: () => import('./views/admin/system/booking-restrictions/booking-restrictions.module').then(m => m.BookingRestrictionsModule),
     canActivate: [AuthGuard]
   },
-  {
-    path: 'user-groups',
-    redirectTo: 'booking-restrictions'
-  },
+  // {
+  //   path: 'user-groups',
+  //   redirectTo: 'booking-restrictions'
+  // },
   {
     path: 'system-params',
     loadChildren: () => import('./views/admin/system/system-params/system-params.module').then(m => m.SystemParamsModule),
@@ -507,23 +529,8 @@ const routes: Routes = [
     canActivate: [AuthGuard]
   },
   {
-    path: 'gateway-status',
-    loadChildren: () => import('./views/monitoring/gateway-status/gateway-status.module').then(m => m.GatewayStatusPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
     path: 'networks',
     loadChildren: () => import('./views/admin/technology/networks/networks.module').then(m => m.NetworksPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'down-sensors',
-    loadChildren: () => import('./views/monitoring/down-sensors/down-sensors.module').then(m => m.DownSensorPageModule),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: 'down-gateways',
-    loadChildren: () => import('./views/monitoring/down-gateways/down-gateways.module').then(m => m.DownGatewaysPageModule),
     canActivate: [AuthGuard]
   },
   {
@@ -531,15 +538,10 @@ const routes: Routes = [
     loadChildren: () => import('./views/admin/technology/gateways/gateways.module').then(m => m.GatewaysPageModule),
     canActivate: [AuthGuard]
   },
-  {
-    path: 'gateway',
-    redirectTo: 'gateways'
-  },
-  {
-    path: 'sensor-map',
-    loadChildren: () => import('./views/monitoring/sensor-map/sensor-map.module').then(m => m.SensorMapPageModule),
-    canActivate: [AuthGuard]
-  },
+  // {
+  //   path: 'gateway',
+  //   redirectTo: 'gateways'
+  // },
   {
     path: 'sensors',
     loadChildren: () => import('./views/admin/technology/sensors/sensors.module').then(m => m.SensorsPageModule),

@@ -1,20 +1,44 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { PageEvent } from '@angular/material/paginator';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { debounceTime } from 'rxjs';
 import { ExportColumn, exportAs } from '../../../utils/export';
 import { isNullOrEmpty } from '../../../utils/utils';
-import { PagerComponent } from '../../shared/pager/pager.component';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { BaseReport } from '../../reports/base.report';
+import { PagerComponent } from '../../shared/pager/pager.component';
 import { DownSensorAreasBll } from './down-sensor-areas.bll';
 import { DownSensorArea, DownSensorAreaVM, FilterParams } from './down-sensor-areas.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-down-sensor-areas',
   templateUrl: './down-sensor-areas.page.html',
   styleUrls: ['./down-sensor-areas.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatTableModule,
+    MatTooltipModule,
+    PagerComponent,
+    SingleSelectComponent,
+    MultiSelectComponent,
+    NoDataFoundComponent
+  ],
   providers: [DownSensorAreasBll]
 })
 export class DownSensorAreasPage extends BaseReport implements OnInit {

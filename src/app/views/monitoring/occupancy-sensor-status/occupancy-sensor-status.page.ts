@@ -1,9 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { PageEvent } from '@angular/material/paginator';
-import { Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { IonicModule } from '@ionic/angular';
 import { debounceTime } from 'rxjs';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
@@ -14,7 +18,6 @@ import { SingleSelectComponent } from '../../../views/shared/fields/single-selec
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { BaseReport } from '../../reports/base.report';
 import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
-import { MaterialModule } from './material.module';
 import { OccupancySensorStatusBll } from './occupancy-sensor-status.bll';
 import {
   FilterParams,
@@ -34,7 +37,12 @@ import {
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    MaterialModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
     PagerComponent,
     SingleSelectComponent,
     MultiSelectComponent,

@@ -1,13 +1,25 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { PageEvent } from '@angular/material/paginator';
-import { Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { debounceTime } from 'rxjs';
 import { ToastService } from '../../../services/toast/toast.service';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MatTimeRangeComponent } from '../../../views/shared/fields/material/time-range/time-range.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { BaseReport } from '../../reports/base.report';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { SensorPerformanceBll } from './sensor-performance.bll';
 import {
   FilterParams,
@@ -18,10 +30,28 @@ import {
 } from './sensor-performance.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-sensor-performance',
   templateUrl: './sensor-performance.page.html',
   styleUrls: ['./sensor-performance.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    PagerComponent,
+    SingleSelectComponent,
+    MultiSelectComponent,
+    NoDataFoundComponent,
+    MatTimeRangeComponent,
+    MatDateRangeModule
+  ],
   providers: [SensorPerformanceBll]
 })
 export class SensorPerformancePage extends BaseReport implements OnInit {
