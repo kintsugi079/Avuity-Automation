@@ -24,23 +24,30 @@ export class SelectDestinationComponent implements OnInit {
   selectedPreference = 'elevator';
   searchTerm = '';
   selectedOption: any;
-  allFloors
-  area
-  floor
-  selectedFloorText
-  areaFloorName
-  isMobileDevice: boolean
-  searchText
+  allFloors;
+  area;
+  floor;
+  selectedFloorText;
+  areaFloorName;
+  isMobileDevice: boolean;
+  searchText;
   form!: FormGroup;
 
   constructor(
-    private modalController: ModalController,
-    private formBuilder: FormBuilder,
+    private device: DeviceService,
     public bll: WayFinderRouteBll,
-    private device: DeviceService
+    private formBuilder: FormBuilder,
+    private modalController: ModalController
   ) {
     this.isMobileDevice = this.device.isMobile();
-    this.createForm()
+    this.createForm();
+  }
+
+  ngOnInit(): void {
+    this.areas$ = this.bll.allAreas$;
+    this.isLoading$ = this.bll.isLoading$;
+    this.isAreaLoading$ = this.bll.isAreaLoading$;
+    this.bll.getAreas(this.buildingId);
   }
 
   private createForm(): void {
@@ -49,31 +56,25 @@ export class SelectDestinationComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    this.areas$ = this.bll.allAreas$
-    this.isLoading$ = this.bll.isLoading$
-    this.isAreaLoading$ = this.bll.isAreaLoading$
-    this.bll.getAreas(this.buildingId)
-  }
-
   onAreaChanged(area) {
-    this.area = area
-    this.areaFloorName = area.floorName
-    if (this.floorId != area.FloorId)
-      this.showPreference = true
-    else
-      this.showPreference = false
+    this.area = area;
+    this.areaFloorName = area.floorName;
+    if (this.floorId != area.FloorId) {
+      this.showPreference = true;
+    } else {
+      this.showPreference = false;
+    }
   }
 
   closeModal(sendData) {
     if (sendData) {
       if (this.showPreference) {
-        this.modalController.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, preference: this.selectedPreference, floorId: this.floorId })
+        this.modalController.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, preference: this.selectedPreference, floorId: this.floorId });
       } else {
-        this.modalController.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, floorId: this.floorId })
+        this.modalController.dismiss({ areaId: this.area.AreaId, areaName: this.area.areaName, floorId: this.floorId });
       }
     } else {
-      this.modalController.dismiss()
+      this.modalController.dismiss();
     }
   }
 
