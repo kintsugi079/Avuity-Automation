@@ -198,10 +198,10 @@ button {
 }
 
 .popover-content-web {
-  --min-width: 540px;
   --offset-y: -22%;
   --offset-x: -10%;
 
+  --width: 540px;
   --height: auto;
   --max-height: 60%;
 
