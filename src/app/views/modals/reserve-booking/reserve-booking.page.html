@@ -175,7 +175,7 @@
     <div class="flex flex-col">
       <div class="grid grid-cols-2 justify-items-center">
         <ion-item id="click-trigger-start" lines="none">
-          <div class="custom-form-field-reserve items-center">
+          <div class="custom-form-field-reserve">
             <mat-label>{{'General.start-time' | translate}}</mat-label>
             <div class="flex justify-between items-center w-full h-full">
               <mat-select class="mat-selects" [(ngModel)]="startTime" (selectionChange)="timeChange()"
@@ -190,7 +190,6 @@
                 <ion-icon src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
               </div>
             </div>
-
           </div>
           <div *ngIf="isMobileDevice" class="flex items-center justify-center w-8 h-full p-1">
             <ion-icon src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>

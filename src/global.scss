@@ -198,7 +198,7 @@ button {
 }
 
 .popover-content-web {
-  --width: 35% !important;
+  --min-width: 540px;
   --offset-y: -22%;
   --offset-x: -10%;
 
@@ -326,11 +326,7 @@ button {
 }
 
 ion-chip {
-  font-size: 13px !important;
-
-  ion-icon {
-    font-size: 16px !important;
-  }
+  font-size: small !important;
 }
 
 ion-menu {
