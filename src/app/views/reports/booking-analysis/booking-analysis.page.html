@@ -14,9 +14,9 @@
 </ion-header>
 
 <ion-content>
-  <!-- <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll"> -->
+  <!-- <div class="w-full h-full flex bg-[#ececfb] flex-col overflow-scroll"> -->
   <div id="filter-chart1">
-    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#ededed]">
       <div class="w-full flex flex-col">
         <div class="w-full flex flex-col gap-x-1 gap-y-2">
           <div class="flex flex-row gap-x-1">
@@ -193,7 +193,7 @@
     <!-- Region: Bookings by Workstation - canvas -->
     <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bookings_by_workstation_chart">
       <div
-        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#ededed] graph-header rounded-md px-6 py-3">
         <ion-label class="text-md text-black">Bookings by Workstation</ion-label>
         <!--Code Block for white tooltip starts-->
         <div class="relative md:mt-0 tooltip-container"
@@ -229,7 +229,7 @@
         <!--Code Block for white tooltip ends-->
 
       </div>
-      <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
+      <div class="border-2 border-[#ededed] rounded-md px-2 py-1 graph-body" style="width:100%;">
         <div style="text-align:center w-full">
           <div style="text-align:center;width:100%;">
             <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
@@ -248,7 +248,7 @@
     <!-- Region: Bookings by Hours - canvas -->
     <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bkng_by_hours_chart">
       <div
-        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#ededed] graph-header rounded-md px-6 py-3">
         <ion-label class="text-md text-black">Bookings by Hours</ion-label>
         <!--Code Block for white tooltip starts-->
         <div class="relative md:mt-0 tooltip-container"
@@ -281,7 +281,7 @@
         <!--Code Block for white tooltip ends-->
 
       </div>
-      <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
+      <div class="border-2 border-[#ededed] rounded-md px-2 py-1 graph-body" style="width:100%;">
         <div style="text-align:center w-full">
           <div style="text-align:center;width:100%;">
             <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
@@ -299,7 +299,7 @@
     <!-- Region: Bookings in Advance - canvas -->
     <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bkng_in_advance_chart">
       <div
-        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#ededed] graph-header rounded-md px-6 py-3">
         <ion-label class="text-md text-black">Days Booked in Advance</ion-label>
         <!-- Code Block for white tooltip starts -->
         <div class="relative md:mt-0 tooltip-container"
@@ -333,7 +333,7 @@
         <!-- Code Block for white tooltip ends -->
 
       </div>
-      <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
+      <div class="border-2 border-[#ededed] rounded-md px-2 py-1 graph-body" style="width:100%;">
         <div style="text-align:center w-full">
           <div style="text-align:center;width:100%;">
             <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
@@ -351,13 +351,13 @@
   <!-- Region: with booking (requires sensors) tables -->
   <div class="rounded-md bg-white shadow-xl m-4"
     [hidden]="!withBookingByFloorDataSource || !withBookingByAreaDataSource">
-    <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
+    <div class="border-b-2 border-[#ededed] my-[10px] p-[10px] mx-0 pl-0">
       <span class="m-2 pl-[18px]"> With Booking (*Requires Sensors) </span>
     </div>
     <div>
 
       <!--Region: with booking - by floors tbl-->
-      <div class="mx-4 border-b-2 border-[#EDEDED]">
+      <div class="mx-4 border-b-2 border-[#ededed]">
         <div class="flex px-2 py-3 cursor-pointer" (click)="displyBkngFloorTbl = !displyBkngFloorTbl">
           <div class="flex flex-row items-center w-full space-x-1">
             <ion-label class="text-md text-black">Show By Floor</ion-label>
@@ -646,13 +646,13 @@
   <!-- Region: without booking (requires sensors) tables -->
   <div class="rounded-md bg-white shadow-xl m-4"
     [hidden]="!withoutBookingByFloorDataSource || !withoutBookingByAreaDataSource">
-    <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
+    <div class="border-b-2 border-[#ededed] my-[10px] p-[10px] mx-0 pl-0">
       <span class="m-2 pl-[18px]"> Without Booking (*Requires Sensors) </span>
     </div>
     <div>
 
       <!--Region: without booking - by floors tbl -->
-      <div class="mx-4 border-b-2 border-[#EDEDED]">
+      <div class="mx-4 border-b-2 border-[#ededed]">
         <div class="flex px-2 py-3 cursor-pointer" (click)="displyWoBkngFloorTbl = !displyWoBkngFloorTbl">
           <div class="flex flex-row items-center w-full space-x-1">
             <ion-label class="text-md text-black">Show By Floor</ion-label>

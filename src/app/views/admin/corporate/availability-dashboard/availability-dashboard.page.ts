@@ -1,14 +1,26 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { fromEvent } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { AvailabilityDashboardBll } from './availability-dashboard.bll';
 import { Group } from './availability-dashboard.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-availability-dashboard',
   templateUrl: './availability-dashboard.page.html',
   styleUrls: ['./availability-dashboard.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatProgressSpinnerModule,
+    MatTableModule,
+    NoDataFoundComponent
+  ],
   providers: [AvailabilityDashboardBll],
   host: {
     '[style.--diameter]': 'diameterPx',

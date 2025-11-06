@@ -9,14 +9,14 @@
 
 <ion-content>
 
-  <div *ngIf="bll.notFound" class="bg-red-400 m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+  <div *ngIf="bll.notFound" class="bg-red-400 m-4 p-4 rounded-md border-2 border-[#ededed]">
     <ion-label class="text-center text-lg text-white single-line">
       Sensor not found for SensorId <strong>{{sensorId}}</strong>
     </ion-label>
   </div>
 
-  <div *ngIf="!bll.notFound && !isLoading" class="content w-full flex flex-col bg-[#ECECFB]">
-    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+  <div *ngIf="!bll.notFound && !isLoading" class="content w-full flex flex-col bg-[#ececfb]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#ededed]">
       <div class="flex flex-col w-full space-y-2">
         <div class="flex space-x-2 items-center pb-4 justify-between">
           <!-- Left-aligned buttons -->

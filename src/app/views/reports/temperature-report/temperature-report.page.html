@@ -14,11 +14,11 @@
 </ion-header>
 
 <ion-content>
-  <!-- <div class="w-full h-full flex flex-col bg-[#ECECFB] xoverflow-scroll"> -->
+  <!-- <div class="w-full h-full flex flex-col bg-[#ececfb] xoverflow-scroll"> -->
 
   <!-- Region: Temperature Alerts -->
   <div class="rounded-md bg-white shadow-lg m-4 mb-0">
-    <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-2 pl-8 py-3">
+    <div class="flex flex-row items-center space-x-1 border-b-2 border-[#ededed] pr-2 pl-8 py-3">
       <ion-label class="text-md text-black">Temperature Alerts</ion-label>
       <!--Code Block for white tooltip starts-->
       <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_alerts')"
@@ -88,7 +88,7 @@
 
   <!-- Region: Temperature Report -->
   <div class="rounded-md bg-white shadow-lg m-4 mb-0">
-    <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-2 pl-8 py-3">
+    <div class="flex flex-row items-center space-x-1 border-b-2 border-[#ededed] pr-2 pl-8 py-3">
       <ion-label class="text-md text-black">Temperature Report</ion-label>
       <!--Code Block for white tooltip starts-->
       <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_report')"
@@ -237,7 +237,7 @@
 
   <!-- Region: Temperature calender - canvas -->
   <div class="rounded-md bg-white shadow-lg m-4 mb-0" [class.invisible]="!temp_calendar_chart">
-    <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-2 pl-8 py-3">
+    <div class="flex flex-row items-center space-x-1 border-b-2 border-[#ededed] pr-2 pl-8 py-3">
       <ion-label class="text-md text-black">Temperature Calendar</ion-label>
       <!--Code Block for white tooltip starts-->
       <div class="relative md:mt-0" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_temp_calendar')"
@@ -285,7 +285,7 @@
   <!-- Region: Daytime Temperature - canvas -->
 
   <div class="rounded-md bg-white shadow-lg m-4 mb-0" [hidden]="!dt_temp_chart">
-    <div class="flex flex-row items-center border-b-2 border-[#EDEDED] pr-[1.5rem] pl-8 py-3">
+    <div class="flex flex-row items-center border-b-2 border-[#ededed] pr-[1.5rem] pl-8 py-3">
       <ion-label class="text-md text-black">Daytime Temperature</ion-label>
       <!--Code Block for white tooltip starts-->
       <div class="relative md:mt-0 flex grow" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_dt_temp')"
@@ -368,7 +368,7 @@
   <!-- Region: Nightime Temperature - canvas -->
 
   <div class="rounded-md bg-white shadow-lg m-4 mb-0" [hidden]="!nt_temp_chart">
-    <div class="flex flex-row items-center border-b-2 border-[#EDEDED] pr-[1.5rem] pl-8 py-3">
+    <div class="flex flex-row items-center border-b-2 border-[#ededed] pr-[1.5rem] pl-8 py-3">
       <ion-label class="text-md text-black"> Nighttime Temperature </ion-label>
       <!--Code Block for white tooltip starts-->
       <div class="relative md:mt-0 flex grow" (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_nt_temp')"
@@ -444,7 +444,7 @@
 
   <!--Region: temperature - table  -->
 
-  <div [hidden]="!show_temp_tbl" class="pl-8 m-4 shadow-xl border-b-2 border-[#EDEDED] bg-white">
+  <div [hidden]="!show_temp_tbl" class="pl-8 m-4 shadow-xl border-b-2 border-[#ededed] bg-white">
     <div class="flex  px-2 py-3">
       <div class="flex flex-row items-center w-full space-x-1">
         <ion-label class="text-md text-black">Temperature</ion-label>

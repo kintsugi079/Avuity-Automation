@@ -31,7 +31,7 @@
 <ion-content>
   <div id="content" class="w-full h-full overflow-scroll">
 
-    <div *ngIf="canView == false" class="h-16 bg-orange-400 m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+    <div *ngIf="canView == false" class="h-16 bg-orange-400 m-4 p-4 rounded-md border-2 border-[#ededed]">
       <ion-label class="px-8 text-center text-lg text-white single-line">
         You are not allowed to view this page
       </ion-label>
@@ -100,7 +100,7 @@
       </div>
 
       <div class="w-full bg-white map-container" [class.h-full]="fullscreen">
-        <div id="map-wrapper" class="relative w-full h-full bg-white my-4 p-2 border-2 border-[#EDEDED]">
+        <div id="map-wrapper" class="relative w-full h-full bg-white my-4 p-2 border-2 border-[#ededed]">
           <ion-progress-bar *ngIf="fullscreen && isOperationRunning" type="indeterminate"></ion-progress-bar>
           <div class="absolute top-0 right-0 z-10 p-2">
             <button *ngIf="!isLoading" matIconButton (click)="toggleFullscreen()"

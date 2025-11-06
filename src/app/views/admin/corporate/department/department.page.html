@@ -8,170 +8,165 @@
       <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
     </div>
   </div>
-  <!--Header-->
 </ion-header>
-<mat-divider></mat-divider>
-
 
 <ion-content>
-
-  <div class="w-full h-full flex flex-col overflow-scroll bg-[#ECECFB]">
-    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
-      <div class="flex h-9 space-x-2 my-1 w-full justify-end">
-        <button matButton="filled" color="primary" (click)="createEditItem()">
-          Create Department
-        </button>
-      </div>
-
-      <no-data-found *ngIf="!isLoading && !bll.dataSource?.length"></no-data-found>
-
-      <section class="mt-6">
-
-        <table class="w-full" mat-table matSort [dataSource]="dataSource" multiTemplateDataRows
-          (matSortChange)="onSortChange($event)">
-
-          <ng-container matColumnDef="header-id">
-            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
-            </th>
-          </ng-container>
-
-          <ng-container matColumnDef="header-capacity">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-            </th>
-          </ng-container>
-
-          <ng-container matColumnDef="header-sqft">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-            </th>
-          </ng-container>
-
-          <ng-container matColumnDef="header-business-division">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-            </th>
-          </ng-container>
-
-          <ng-container matColumnDef="header-actions">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
-            </th>
-          </ng-container>
-
-          <ng-container matColumnDef="search-name">
-            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
-              <input type="search"
-                class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
-                [(ngModel)]="search.name" (input)="onSearch()">
-            </th>
-          </ng-container>
-
-          <ng-container matColumnDef="search-desc">
-            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
-              <input type="search"
-                class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
-                [(ngModel)]="search.desc" (input)="onSearch()">
-            </th>
-          </ng-container>
-
-          <ng-container matColumnDef="id" sticky>
-            <th mat-header-cell *matHeaderCellDef> # </th>
-            <td mat-cell *matCellDef="let element; let i = dataIndex">
-              {{ paginator.pageIndex*paginator.pageSize + (i + 1) }} </td>
-          </ng-container>
-
-          <ng-container matColumnDef="name">
-            <th mat-header-cell mat-sort-header *matHeaderCellDef>
-              <span class="cursor-pointer hover:text-primary">
-                Department Name
-              </span>
-            </th>
-            <td mat-cell *matCellDef="let item">
-              {{item.departmentName}}
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="desc">
-            <th mat-header-cell mat-sort-header *matHeaderCellDef>
-              <span class="cursor-pointer hover:text-primary">
-                Department Desc
-              </span>
-            </th>
-            <td mat-cell *matCellDef="let item">
-              {{item.departmentDesc}}
-            </td>
-          </ng-container>
-
-
-          <ng-container matColumnDef="capacity">
-            <th mat-header-cell *matHeaderCellDef>
-              <span>
-                Capacity
-              </span>
-            </th>
-            <td mat-cell *matCellDef="let item">
-              {{item.capacity}}
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="sqft">
-            <th mat-header-cell *matHeaderCellDef>
-              <span>
-                Sqft
-              </span>
-            </th>
-            <td mat-cell *matCellDef="let item">
-              {{item.sqft}}
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="business-division">
-            <th mat-header-cell *matHeaderCellDef>
-              <span>
-                Business Division
-              </span>
-            </th>
-            <td mat-cell *matCellDef="let item">
-              {{getDivisionName(item.BusinessDivisionId)}}
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="actions" stickyEnd>
-            <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
-            <td class="items-center justify-center" mat-cell *matCellDef="let element;">
-              <button matIconButton color="primary" class="small-icon-button" (click)="viewItem(element)">
-                <mat-icon>visibility</mat-icon>
-              </button>
-              <button matIconButton color="primary" class="small-icon-button" (click)="createEditItem(element)">
-                <mat-icon>edit</mat-icon>
-              </button>
-              <button id="delete-{{element.DepartmentId}}" matIconButton color="warn" class="small-icon-button"
-                (click)="deleteItem(element)">
-                <mat-icon>delete</mat-icon>
-              </button>
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="noRecords">
-            <td mat-footer-cell *matFooterCellDef>
-              No results found
-            </td>
-          </ng-container>
-
-          <tr mat-header-row
-            *matHeaderRowDef="['id', 'name', 'desc', 'capacity', 'sqft', 'business-division', 'actions']; sticky: true">
-          </tr>
-          <tr mat-header-row
-            *matHeaderRowDef="['header-id', 'search-name', 'search-desc', 'header-capacity', 'header-sqft', 'header-business-division', 'header-actions']; sticky: true"
-            class="second-row"></tr>
-          <tr mat-row
-            *matRowDef="let element; columns: ['id', 'name', 'desc', 'capacity', 'sqft', 'business-division', 'actions'];"
-            [class.example-element-row]="element.children?.length" [class.example-expanded-row]="element?.expanded">
-          </tr>
-
-          <tr mat-footer-row *matFooterRowDef="!filterData?.length ? ['noRecords'] : []" colspan="2"
-            [ngClass]="(!filterData?.length && !isLoading) ? '' : 'hidden'"></tr>
-        </table>
-        <mat-paginator #paginator [pageSizeOptions]="[10,20,50,100]" showFirstLastButtons></mat-paginator>
-      </section>
+  <!-- <div class="w-full h-full flex flex-col bg-[#ececfb] overflow-scroll"> -->
+  <div class="bg-white m-4 p-4 rounded-md border-2 border-[#ededed]">
+    <div class="flex h-9 space-x-2 my-1 w-full justify-end">
+      <button matButton="filled" color="primary" (click)="createEditItem()">
+        Create Department
+      </button>
     </div>
-  </div>
 
+    <no-data-found *ngIf="!isLoading && !bll.dataSource?.length"></no-data-found>
+
+    <section class="mt-6">
+
+      <table class="w-full" mat-table matSort [dataSource]="dataSource" multiTemplateDataRows
+        (matSortChange)="onSortChange($event)">
+
+        <ng-container matColumnDef="header-id">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="1">
+          </th>
+        </ng-container>
+
+        <ng-container matColumnDef="header-capacity">
+          <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          </th>
+        </ng-container>
+
+        <ng-container matColumnDef="header-sqft">
+          <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          </th>
+        </ng-container>
+
+        <ng-container matColumnDef="header-business-division">
+          <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          </th>
+        </ng-container>
+
+        <ng-container matColumnDef="header-actions">
+          <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          </th>
+        </ng-container>
+
+        <ng-container matColumnDef="search-name">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
+            <input type="search"
+              class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
+              [(ngModel)]="search.name" (input)="onSearch()">
+          </th>
+        </ng-container>
+
+        <ng-container matColumnDef="search-desc">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
+            <input type="search"
+              class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
+              [(ngModel)]="search.desc" (input)="onSearch()">
+          </th>
+        </ng-container>
+
+        <ng-container matColumnDef="id" sticky>
+          <th mat-header-cell *matHeaderCellDef> # </th>
+          <td mat-cell *matCellDef="let element; let i = dataIndex">
+            {{ paginator.pageIndex*paginator.pageSize + (i + 1) }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell mat-sort-header *matHeaderCellDef>
+            <span class="cursor-pointer hover:text-primary">
+              Department Name
+            </span>
+          </th>
+          <td mat-cell *matCellDef="let item">
+            {{item.departmentName}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="desc">
+          <th mat-header-cell mat-sort-header *matHeaderCellDef>
+            <span class="cursor-pointer hover:text-primary">
+              Department Desc
+            </span>
+          </th>
+          <td mat-cell *matCellDef="let item">
+            {{item.departmentDesc}}
+          </td>
+        </ng-container>
+
+
+        <ng-container matColumnDef="capacity">
+          <th mat-header-cell *matHeaderCellDef>
+            <span>
+              Capacity
+            </span>
+          </th>
+          <td mat-cell *matCellDef="let item">
+            {{item.capacity}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="sqft">
+          <th mat-header-cell *matHeaderCellDef>
+            <span>
+              Sqft
+            </span>
+          </th>
+          <td mat-cell *matCellDef="let item">
+            {{item.sqft}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="business-division">
+          <th mat-header-cell *matHeaderCellDef>
+            <span>
+              Business Division
+            </span>
+          </th>
+          <td mat-cell *matCellDef="let item">
+            {{getDivisionName(item.BusinessDivisionId)}}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions" stickyEnd>
+          <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+          <td class="items-center justify-center" mat-cell *matCellDef="let element;">
+            <button matIconButton color="primary" class="small-icon-button" (click)="viewItem(element)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button matIconButton color="primary" class="small-icon-button" (click)="createEditItem(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button id="delete-{{element.DepartmentId}}" matIconButton color="warn" class="small-icon-button"
+              (click)="deleteItem(element)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="noRecords">
+          <td mat-footer-cell *matFooterCellDef>
+            No results found
+          </td>
+        </ng-container>
+
+        <tr mat-header-row
+          *matHeaderRowDef="['id', 'name', 'desc', 'capacity', 'sqft', 'business-division', 'actions']; sticky: true">
+        </tr>
+        <tr mat-header-row
+          *matHeaderRowDef="['header-id', 'search-name', 'search-desc', 'header-capacity', 'header-sqft', 'header-business-division', 'header-actions']; sticky: true"
+          class="second-row"></tr>
+        <tr mat-row
+          *matRowDef="let element; columns: ['id', 'name', 'desc', 'capacity', 'sqft', 'business-division', 'actions'];"
+          [class.example-element-row]="element.children?.length" [class.example-expanded-row]="element?.expanded">
+        </tr>
+
+        <tr mat-footer-row *matFooterRowDef="!filterData?.length ? ['noRecords'] : []" colspan="2"
+          [ngClass]="(!filterData?.length && !isLoading) ? '' : 'hidden'"></tr>
+      </table>
+      <mat-paginator #paginator [pageSizeOptions]="[10,20,50,100]" showFirstLastButtons></mat-paginator>
+    </section>
+  </div>
+  <!-- </div> -->
 </ion-content>

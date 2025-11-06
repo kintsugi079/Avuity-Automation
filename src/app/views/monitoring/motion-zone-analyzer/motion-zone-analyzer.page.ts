@@ -288,8 +288,7 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit {
     return await popover.present();
   }
 
-
-  mouseleave(index) {
+  mouseleave(_index) {
     this.showToolTip = false;
   }
 
@@ -321,7 +320,7 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit {
     }
   }
 
-  openSensorEdit(event, sensor) {
+  openSensorEdit(_event, sensor) {
     let url = `/#/sensors/edit-sensor/${sensor.SensorId}`;
     window.open(url, '_blank');
   }

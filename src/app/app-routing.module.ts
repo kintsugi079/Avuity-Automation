@@ -136,7 +136,7 @@ const routes: Routes = [
   {
     path: 'availability-dashboard',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/admin/corporate/availability-dashboard/availability-dashboard.module').then(m => m.AvailabilityDashboardModule)
+    loadComponent: () => import('./views/admin/corporate/availability-dashboard/availability-dashboard.page').then(m => m.AvailabilityDashboardPage)
   },
   {
     path: 'availability-dashboard-configs',
@@ -429,7 +429,7 @@ const routes: Routes = [
   // Monitoring end
   {
     path: 'business-divisions',
-    loadChildren: () => import('./views/admin/corporate/business-divisions/business-divisions.page').then(m => m.BusinessDivisionsPage),
+    loadComponent: () => import('./views/admin/corporate/business-divisions/business-divisions.page').then(m => m.BusinessDivisionsPage),
     canActivate: [AuthGuard]
   },
   // {
@@ -473,7 +473,7 @@ const routes: Routes = [
   },
   {
     path: 'brand-info',
-    loadChildren: () => import('./views/admin/system/brand-info/brand-info.module').then(m => m.BrandInfoPageModule),
+    loadComponent: () => import('./views/admin/system/brand-info/brand-info.page').then(m => m.BrandInfoPage),
     canActivate: [AuthGuard]
   },
   {
@@ -492,7 +492,7 @@ const routes: Routes = [
   // },
   {
     path: 'sso-config',
-    loadChildren: () => import('./views/admin/system/sso-config/sso-config.module').then(m => m.SSOConfigPageModule),
+    loadComponent: () => import('./views/admin/system/sso-config/sso-config.page').then(m => m.SSOConfigPage),
     canActivate: [AuthGuard]
   },
   {
@@ -525,7 +525,7 @@ const routes: Routes = [
   },
   {
     path: 'booking-reminder-email-config',
-    loadChildren: () => import('./views/admin/system/booking-reminder-email-config/booking-reminder-email-config.module').then(m => m.BookingReminderEmailConfigPageModule),
+    loadComponent: () => import('./views/admin/system/booking-reminder-email-config/booking-reminder-email-config.page').then(m => m.BookingReminderEmailConfigPage),
     canActivate: [AuthGuard]
   },
   {

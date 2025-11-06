@@ -1,20 +1,15 @@
 <ion-header>
-  <!--Header-->
-  <div>
-    <div class="flex items-center justify-start bg-white h-12 w-full">
-      <ion-label class="px-8 text-center text-lg font-bold text-gray-800">Booking Reminder Emails</ion-label>
-    </div>
-    <div class="w-full h-1 bg-white">
-      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
-    </div>
+  <div class="flex items-center justify-start bg-white h-12 w-full">
+    <ion-label class="px-8 text-center text-lg font-bold text-gray-800">
+      Booking Reminder Emails
+    </ion-label>
   </div>
-  <!--Header-->
+  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
-<mat-divider></mat-divider>
 
 <ion-content>
-  <div class="w-full h-full flex flex-col overflow-scroll bg-[#ECECFB]">
-    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+  <div class="w-full h-full flex flex-col overflow-scroll bg-[#ececfb]">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#ededed]">
       <div class="flex h-9 space-x-2 my-1 w-full justify-end">
         <button matButton="filled" color="primary" (click)="createEditItem()">
           Create Booking Reminder Email

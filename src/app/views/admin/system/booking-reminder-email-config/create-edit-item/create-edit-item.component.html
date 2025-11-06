@@ -1,6 +1,6 @@
 <h1 mat-dialog-title>{{data?.id ? 'Update' : 'Create'}} Booking Reminder Email</h1>
 
-<ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+<mat-progress-bar *ngIf="isLoading" mode="indeterminate"></mat-progress-bar>
 
 <mat-dialog-content>
   <form [hidden]="isLoading" [formGroup]="form" class="flex flex-col w-full space-y-2">
@@ -49,7 +49,6 @@
         <span class="text-xs">Language is Required</span>
       </ion-text>
     </div>
-
 
     <div>
       <p class="text-gray-800 font-medium text-sm py-1">Note</p>
