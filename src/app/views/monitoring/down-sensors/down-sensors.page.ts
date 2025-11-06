@@ -1,11 +1,20 @@
+import { ClipboardModule } from '@angular/cdk/clipboard';
 import { SelectionModel } from '@angular/cdk/collections';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { PageEvent } from '@angular/material/paginator';
-import { Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Params } from '@angular/router';
 import { IonicModule, NavController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
@@ -28,7 +37,6 @@ import {
   FilterParams,
   QueryParams
 } from './down-sensors.model';
-import { MaterialModule } from './material.module';
 
 @Component({
   standalone: true,
@@ -39,7 +47,20 @@ import { MaterialModule } from './material.module';
     CommonModule,
     ReactiveFormsModule,
     IonicModule,
-    MaterialModule,
+    // Material
+    ClipboardModule,
+    DragDropModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatDialogModule,
+    MatIconModule,
+    MatMenuModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    // Material
     PagerComponent,
     MultiSelectComponent,
     NoDataFoundComponent,
