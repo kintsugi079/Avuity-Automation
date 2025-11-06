@@ -1,14 +1,16 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, DoCheck, Input, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { provideNativeDateAdapter } from '@angular/material/core';
-import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { MatCalendar, MatCalendarCellClassFunction, MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
 import { IonicModule, PopoverController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
 import { DatePickerBll } from './date-picker.bll';
+import { LocalizedDateAdapter } from '../../../services/i18n/localized-date-adapter';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
 
 @Component({
   standalone: true,
@@ -23,7 +25,9 @@ import { DatePickerBll } from './date-picker.bll';
     MatDatepickerModule
   ],
   providers: [
-    provideNativeDateAdapter(),
+    { provide: DateAdapter, useClass: LocalizedDateAdapter },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
+    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl },
     DatePickerBll
   ]
 })

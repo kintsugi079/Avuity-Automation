@@ -1,17 +1,25 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { MatCalendar } from '@angular/material/datepicker';
+import { MatCalendar, MatDatepickerIntl } from '@angular/material/datepicker';
 import { ModalController, NavController } from '@ionic/angular';
 import { Observable } from 'rxjs';
 import { BaseMoment } from '../../../commons/base.moment';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 import { DetailBll } from './detail.bll';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapter';
 
 @Component({
   standalone: false,
   selector: 'app-people-detail',
   templateUrl: './detail.page.html',
-  styleUrls: ['./detail.page.scss']
+  styleUrls: ['./detail.page.scss'],
+  providers: [
+    { provide: DateAdapter, useClass: LocalizedDateAdapter },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
+    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl }
+  ]
 })
 export class DetailPage extends BaseMoment implements OnInit {
 
@@ -111,5 +119,4 @@ export class DetailPage extends BaseMoment implements OnInit {
           }
         });
   }
-
 }

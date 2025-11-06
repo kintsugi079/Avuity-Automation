@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { BehaviorSubject } from 'rxjs';
 import { Language } from '../../commons/i18n.model';
 import { StorageService } from '../storage/storage.service';
 
@@ -10,11 +11,19 @@ export class I18nService {
 
   languages: Language[] = [];
 
+  // Central locale stream for date/intl consumers
+  private localeSubject = new BehaviorSubject<string>('en-US');
+  public locale$ = this.localeSubject.asObservable();
+
   constructor(
     private storage: StorageService,
     private translate: TranslateService
   ) {
     this.loadLanguages();
+  }
+
+  getLocale(): string {
+    return this.translate.currentLang || this.localeSubject.value || 'en-US';
   }
 
   private loadLanguages(): void {
@@ -39,7 +48,11 @@ export class I18nService {
   }
 
   changeLanguage(lang: Language): void {
-    this.setFallbackLang(lang.TranslationFile);
+    const code = lang?.TranslationFile || 'en-US';
+    this.setFallbackLang(code);
+    // Actively switch translation language and emit locale for consumers
+    this.translate.use(code);
+    this.localeSubject.next(code);
     this.storage.setLanguage(lang);
   }
 
