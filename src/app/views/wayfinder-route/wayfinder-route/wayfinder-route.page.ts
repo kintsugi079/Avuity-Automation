@@ -80,13 +80,13 @@ export class WayfinderRoutePage extends BasePage {
     } else {
       this.bll.storage.getOrganization().then((org) => {
         if (org) {
-          if (entryId && entryId !== -1) {
+          if (hasEntryId) {
             this.bll.getBuildingFloor(entryId);
           }
         } else {
           const orgz: string = getOrganization();
           this.bll.storage.setOrganization(orgz).then(() => {
-            if (entryId && entryId !== -1) {
+            if (hasEntryId) {
               this.bll.getBuildingFloor(entryId);
             }
           });
@@ -114,8 +114,9 @@ export class WayfinderRoutePage extends BasePage {
         this.bll.getOccupancyLayers().then(() => {
           if (this.bll.destinationAreaId) {
             this.bll.drawShortestRoute({ data: { areaId: this.bll.destinationAreaId, areaName: this.bll.destinationAreaName, floorId: this.bll.floorId } })
-          } else
+          } else {
             this.bll.getEntryPoint(entryId);
+          }
         })
       }, 60 * 1000);
     }
