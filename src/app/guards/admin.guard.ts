@@ -15,7 +15,7 @@ export const AdminGuard: CanActivateFn = (
     return new Promise(async (resolve, _reject) => {
         const url = state.url;
         const host = location.hostname;
-        const hosts = ['localhost', '127.0.0.1', 'sqa.', 'devsqa.', 'eusqa.', 'pdev.', 'pepdev2.', 'ltest.', 'ldev.', 'ltest3.'];
+        const hosts = ['localhost', '127.0.0.1', 'sqa.', 'devsqa.', 'eusqa.', 'pdev.', 'pepdev2.', 'ltest.', 'ldev.', 'ltest3.', 'lstage.'];
         if (hosts.every(x => !host.startsWith(x))) {
             toast.presentToast('Command center is not available.', 2000, 'warn');
             if (url.startsWith('/admin') && router.url == '/') {
