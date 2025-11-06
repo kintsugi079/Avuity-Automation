@@ -25,12 +25,12 @@ export class WayfinderRoutePage extends BasePage {
   areas$: Observable<area[]>;
   isAreaLoading$: Observable<boolean>;
 
-  isMobileDevice
-  entryId
+  isMobileDevice: boolean;
+  entryId: any;
   private _organization: string;
   isDrawerOpen = false
   interval
-  currentDateTime
+  currentDateTime;
   form!: FormGroup;
 
   constructor(
@@ -46,7 +46,7 @@ export class WayfinderRoutePage extends BasePage {
         this.isMobileDevice = true;
       }
     });
-    this.createForm()
+    this.createForm();
   }
 
   private createForm(): void {
@@ -99,7 +99,7 @@ export class WayfinderRoutePage extends BasePage {
           if (this.bll.destinationAreaId) {
             this.bll.drawShortestRoute({ data: { areaId: this.bll.destinationAreaId, areaName: this.bll.destinationAreaName, floorId: this.bll.floorId } })
           } else
-            this.bll.getEntryPoint(this.entryId)
+            this.bll.getEntryPoint(this.entryId);
         })
       }, 60 * 1000);
     }

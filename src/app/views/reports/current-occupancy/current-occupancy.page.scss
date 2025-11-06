@@ -30,10 +30,12 @@ ion-button {
 
 .ddl-highlight {
     display: flex;
-    margin-left: 10px;
+    margin: 0 12px;
+    width: 264px;
 }
 
 ::ng-deep .ddl-highlight > p {
+    margin-top: 2px;
     margin-right: 10px;
     font-size: 13px;
 }
