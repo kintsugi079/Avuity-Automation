@@ -675,11 +675,11 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
             }
           }
         ));
-    })
+    });
   }
 
-
   onLocationChanged(): void {
+    console.log('onLocationChanged');
     if (this.allBuildings) {
       this.showArea = false;
       this.assets.buildings = this.allBuildings.filter(
@@ -692,10 +692,12 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
       this.assets.buildings.forEach((x: any) => {
         this.selectedBuildings.push(x.buildingId);
       });
+      this.onBuildingsChanged();
     }
   }
 
   onBuildingsChanged(): void {
+    console.log('onBuildingsChanged', this.selectedBuildings);
     if (this.selectedBuildings.length > 0) {
       this.showArea = false;
       this.selectedFloors = [];
@@ -716,7 +718,8 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
   }
 
   onFloorsSelected(): void {
-    if (this.selectedFloors.length == 0) {
+    console.log('onFloorsSelected', this.selectedBuildings);
+    if (!this.selectedFloors.length) {
       this.showArea = false;
     }
     this.loadingSubject.next(true);
@@ -880,7 +883,7 @@ export class AreaCategoryAnalysisBll extends BaseReportBll {
     }
   }
 
-  resetFields() {
+  resetFields(): void {
     this.location = null;
     this.selectedBuildings = [];
     this.selectedFloors = [];
