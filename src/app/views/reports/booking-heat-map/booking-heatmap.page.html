@@ -238,8 +238,8 @@
           <div class="w-full flex items-center gap-x-1">
             <div class="w-1/4">
               <p class="text-gray-800 font-medium text-sm py-1">Highlight By</p>
-              <div [(ngModel)]="selectedHighlight" id="highlight-by" ngDefaultControl name="highlight-by"
-                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
+              <div [(ngModel)]="selectedHighlight" id="booking-highlight-by" ngDefaultControl name="booking-highlight-by"
+                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm cursor-pointer">
                 <div class="flex items-center">
                   <ion-icon *ngIf="selectedHighlight === 'Days Booked'" class="mx-4"
                     src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
@@ -252,7 +252,7 @@
                     class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
                 </div>
               </div>
-              <ion-popover trigger="highlight-by" triggerAction="click" [dismissOnSelect]="true">
+              <ion-popover trigger="booking-highlight-by" triggerAction="click" [dismissOnSelect]="true">
                 <ng-template>
                   <ion-list>
                     <ion-item (click)="highlightChange(h)" *ngFor="let h of highlightByList">
@@ -270,8 +270,8 @@
             </div>
             <div class="w-1/4">
               <p class="text-gray-800 font-medium text-sm py-1">Label By</p>
-              <div [(ngModel)]="selectedLabel" id="label-by" ngDefaultControl name="label-by"
-                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
+              <div [(ngModel)]="selectedLabel" id="booking-label-by" ngDefaultControl name="booking-label-by"
+                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm cursor-pointer">
                 <div class="flex items-center">
                   <ion-icon *ngIf="selectedLabel === 'Days Booked'" class="mx-4"
                     src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
@@ -284,7 +284,7 @@
                     class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
                 </div>
               </div>
-              <ion-popover trigger="label-by" triggerAction="click" [dismissOnSelect]="true">
+              <ion-popover trigger="booking-label-by" triggerAction="click" [dismissOnSelect]="true">
                 <ng-template>
                   <ion-list>
                     <ion-item *ngFor="let l of labelByList" (click)="labelChange(l)">
@@ -323,7 +323,7 @@
                 </ng-container>
 
                 <ng-container *ngFor="let h of highlightByList">
-                  <div class="legends flex w-96 gap-x-1" *ngIf="selectedHighlight === h.value">
+                  <div class="legends items-center flex w-96 gap-x-1" *ngIf="selectedHighlight === h.value">
                     <button *ngIf="selectedHighlight === h.value"
                       class="p-1 bg-[#E3FFFF] rounded-md min-w-[20%] h-7 border-2 border-[#85EFEF]">
                       <span class="text-[#5acbcb] font-medium">{{h.range[0]}}</span>
