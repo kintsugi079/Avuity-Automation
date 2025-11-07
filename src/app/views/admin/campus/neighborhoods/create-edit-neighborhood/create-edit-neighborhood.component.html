@@ -46,6 +46,18 @@
           </ion-text>
         </div>
         <div class="w-full">
+          <p class="text-gray-800 font-medium text-sm py-1">Headcount</p>
+          <div class="relative rounded-md shadow-sm">
+          <input formControlName="headcount" type="number" step="1" min="0"
+            class="block w-full h-8 rounded-md border-gray-300 px-3 focus:border-primary focus:ring-primary sm:text-sm">
+          </div>
+          <ion-text color="danger"
+            *ngIf="neighborhoodForm.controls.headcount.invalid  &&
+              (neighborhoodForm.controls.headcount.touched || neighborhoodForm.controls.headcount.dirty)">
+            <span class="text-xs">Headcount must be a positive integer</span>
+          </ion-text>
+        </div>
+        <div class="w-full">
           <p class="text-gray-800 font-medium text-sm py-1">Directory Listing</p>
           <div class="relative rounded-md shadow-sm">
             <input formControlName="directoryListing" type="text"
