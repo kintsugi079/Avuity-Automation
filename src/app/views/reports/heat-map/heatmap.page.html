@@ -357,7 +357,7 @@
             <div class="w-1/4">
               <p class="text-gray-800 font-medium text-sm py-1">Highlight By</p>
               <div [(ngModel)]="selectedHighlight" id="highlight-by" ngDefaultControl name="highlight-by"
-                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
+                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm cursor-pointer">
                 <div class="flex items-center">
                   <img class="mx-4 w-[14px] h-[14px]" src="../../../assets/icon/svg/{{selectedIcon}}.svg" alt="">
                   <span class="text-[12px] text-black">{{selectedHighlight}}</span>
@@ -396,7 +396,7 @@
                   </ion-select-option>
                 </ion-select> -->
               <div [(ngModel)]="selectedLabel" id="label-by" ngDefaultControl name="label-by"
-                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm">
+                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm cursor-pointer">
                 <div class="flex items-center">
                   <img class="mx-4 w-[14px] h-[14px]" src="../../../assets/icon/svg/{{selectedLabelIcon}}.svg" alt="">
                   <span class="text-[12px] text-black">{{selectedLabel}}</span>
@@ -486,7 +486,7 @@
                       <span class="text-[#FF4949] font-medium">{{h.range[3]}}</span>
                     </button>
                   </div>
-                  <div class="{{selectedHighlight === 'Light'? 'flex w-96 gap-x-1' : 'flex w-60 gap-x-1'}}"
+                  <div class="{{selectedHighlight === 'Light'? 'flex items-center w-96 gap-x-1' : 'flex items-center w-60 gap-x-1'}}"
                     *ngIf="selectedHighlight === h.value && h.colors">
                     <ng-container *ngFor="let range of h.range; let i = index;">
                       <button *ngIf="selectedHighlight === h.value" [style.background]="h.colors[i]"
