@@ -462,7 +462,7 @@
                 </ng-container>
 
                 <ng-container *ngFor="let h of bll.highlightByList">
-                  <div class="{{selectedHighlight === 'Light'? 'flex w-96 gap-x-1' : 'flex w-60 gap-x-1'}}"
+                  <div class="{{selectedHighlight === 'Light'? 'flex items-center w-96 gap-x-1' : 'flex items-center w-60 gap-x-1'}}"
                     *ngIf="selectedHighlight === h.value && !h.colors">
                     <button
                       *ngIf="selectedHighlight === h.value && (selectedHighlight === 'Time Used' || selectedHighlight === 'Average Occupancy') "
