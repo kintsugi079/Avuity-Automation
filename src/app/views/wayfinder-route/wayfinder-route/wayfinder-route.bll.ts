@@ -116,7 +116,6 @@ export class WayFinderRouteBll extends BaseBll {
 
   }
 
-
   public getPath(mapId: number, type?: string) {
     this.isLoading.next(true);
     return new Promise(async (resolve, reject) => {
@@ -131,7 +130,6 @@ export class WayFinderRouteBll extends BaseBll {
       })
     })
   }
-
 
   private handleNoRoutes(entry, destination) {
     this.getPath(this.mapData.getValue().MapId).then((paths: any) => {
@@ -790,7 +788,6 @@ export class WayFinderRouteBll extends BaseBll {
   }
 
   // Get all areas based on selected floor 
-
 
   public getBuildingFloor(entryId: number) {
     this.isLoading.next(true);

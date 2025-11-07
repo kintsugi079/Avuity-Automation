@@ -1,6 +1,8 @@
 import { Component, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
+import { MatDrawer } from '@angular/material/sidenav';
 import { MatTabGroup } from '@angular/material/tabs';
+import { ActivatedRoute } from '@angular/router';
 import { Platform } from '@ionic/angular';
 import { Observable } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
@@ -26,8 +28,6 @@ export class WayfinderRoutePage extends BasePage {
   isAreaLoading$: Observable<boolean>;
 
   isMobileDevice
-  entryId
-  private _organization: string;
   isDrawerOpen = false
   interval
   currentDateTime
@@ -36,6 +36,7 @@ export class WayfinderRoutePage extends BasePage {
   constructor(
     private platform: Platform,
     public bll: WayFinderRouteBll,
+    private route: ActivatedRoute,
     private formBuilder: FormBuilder
   ) {
     super(bll);
@@ -63,34 +64,48 @@ export class WayfinderRoutePage extends BasePage {
     this.building$ = this.bll.building$;
     this.floor$ = this.bll.floor$;
     this.bll.clearData();
-    this.entryId = +this.bll.route.snapshot.paramMap.get('entry');
-    if (!this.entryId) {
-      this.entryId = history.state.entryId;
+
+    let entryId = +this.route.snapshot.paramMap.get('entry');
+    if (!entryId) {
+      entryId = history.state.entryId;
     }
-    this._organization = this.bll.route.snapshot.paramMap.get('organization');
-    if (this._organization) {
-      this.bll.storage.setOrganization(this._organization).then(() => {
-        if (this.entryId && this.entryId !== -1) {
-          this.bll.getBuildingFloor(this.entryId)
+    const hasEntryId = entryId && entryId != -1;
+    const organization = this.route.snapshot.paramMap.get('organization');
+    if (organization) {
+      this.bll.storage.setOrganization(organization).then(() => {
+        if (hasEntryId) {
+          this.bll.getBuildingFloor(entryId);
         }
       })
     } else {
       this.bll.storage.getOrganization().then((org) => {
         if (org) {
-          if (this.entryId && this.entryId !== -1) {
-            this.bll.getBuildingFloor(this.entryId);
+          if (hasEntryId) {
+            this.bll.getBuildingFloor(entryId);
           }
         } else {
-          const orgz = getOrganization();
+          const orgz: string = getOrganization();
           this.bll.storage.setOrganization(orgz).then(() => {
-            if (this.entryId && this.entryId !== -1) {
-              this.bll.getBuildingFloor(this.entryId);
+            if (hasEntryId) {
+              this.bll.getBuildingFloor(entryId);
             }
           });
         }
       })
     }
+    this.setupRefresh(entryId);
+  }
 
+  ionViewDidLeave(): void {
+    this.bll.clearData();
+    this.bll.removeMap();
+    if (!this.isMobileDevice) {
+      clearInterval(this.interval);
+      delete this.interval;
+    }
+  }
+
+  private setupRefresh(entryId: any): void {
     this.currentDateTime = this.moment().format('MMM DD, YYYY, h:mm A');
     if (!this.isMobileDevice) {
       this.interval = setInterval(() => {
@@ -98,51 +113,45 @@ export class WayfinderRoutePage extends BasePage {
         this.bll.getOccupancyLayers().then(() => {
           if (this.bll.destinationAreaId) {
             this.bll.drawShortestRoute({ data: { areaId: this.bll.destinationAreaId, areaName: this.bll.destinationAreaName, floorId: this.bll.floorId } })
-          } else
-            this.bll.getEntryPoint(this.entryId)
+          } else {
+            this.bll.getEntryPoint(entryId);
+          }
         })
       }, 60 * 1000);
     }
   }
 
-  toggleMatDrawer(drawer) {
-    if (!this.isDrawerOpen) { drawer.toggle(); };
+  toggleMatDrawer(drawer: MatDrawer): void {
+    if (!this.isDrawerOpen) {
+      drawer.toggle();
+    };
     this.search.setFocus();
     this.isDrawerOpen = true;
   }
 
-  closeDrawer(drawer) {
+  closeDrawer(drawer: MatDrawer) {
     this.isDrawerOpen = false;
     drawer.close();
   }
 
+  // toggleFilterDrawer(drawerLeft) {
+  //   if (!this.isDrawerOpen) { drawerLeft.toggle(); };
+  //   this.isDrawerOpen = true;
+  // }
 
-  toggleFilterDrawer(drawerLeft) {
-    if (!this.isDrawerOpen) { drawerLeft.toggle(); };
-    this.isDrawerOpen = true;
-  }
-
-  closeFilterDrawer(drawerLeft) {
-    this.isDrawerOpen = false;
-    drawerLeft.close();
-  }
+  // closeFilterDrawer(drawerLeft) {
+  //   this.isDrawerOpen = false;
+  //   drawerLeft.close();
+  // }
 
   selectArea(area, drawer) {
     this.bll.changeDestination({ data: { areaName: area.areaName, areaId: area.AreaId.toString() } })
-    this.closeDrawer(drawer)
-  }
-
-  ionViewDidLeave() {
-    this.bll.clearData()
-    this.bll.removeMap()
-    if (!this.isMobileDevice)
-      clearInterval(this.interval);
+    this.closeDrawer(drawer);
   }
 
   getQRCode(): string {
     const url = `https://chart.scrippter.com/chart?chs=100x100&cht=qr&chl=${encodeURIComponent(location.href)}`;
     return url;
   }
-
 
 }
