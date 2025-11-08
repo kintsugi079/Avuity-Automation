@@ -1,18 +1,18 @@
 import { AfterViewInit, Component, DoCheck, ElementRef, ViewChild } from '@angular/core';
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { MatCalendar, MatDatepickerIntl } from '@angular/material/datepicker';
 import { MatTabGroup } from '@angular/material/tabs';
 import { ModalController, NavController } from '@ionic/angular';
 import { BasePage } from '../../commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
+import { LocalizedDateAdapter } from '../../services/i18n/localized-date-adapter';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from '../../services/i18n/mat-datepicker-intl.service';
 import { GroupsPage } from '../groups/groups.page';
 import { CreateGroupPage } from '../modals/create-group/create-group.page';
 import { DetailChangeService } from './people-details/detail-change.service';
 import { DetailBll } from './people-details/detail.bll';
 import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
-import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
-import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
-import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapter';
 
 @Component({
   standalone: false,
@@ -21,7 +21,7 @@ import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapt
   styleUrls: ['./people.page.scss'],
   providers: [
     { provide: DateAdapter, useClass: LocalizedDateAdapter },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
     { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl }, DetailBll, PeopleBll]
 })
 export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
