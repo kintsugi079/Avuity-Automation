@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { IonicModule } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
@@ -18,6 +19,7 @@ import { WayfinderRoutePage } from './wayfinder-route.page';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
+    MatButtonModule,
     MatSidenavModule,
     FilterPipeModule,
     MatSingleSelectComponent,
