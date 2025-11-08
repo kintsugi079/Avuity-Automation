@@ -127,7 +127,7 @@
 
       <!-- FAVORITES -->
       <div class="pb-4" *ngIf="!isLoading && selectedSegment == 'favorites'">
-        <div class="overflow-x-auto flex gap-x-2 p-4" *ngIf="homeData?.favorites?.length > 0">
+        <div class="overflow-x-auto flex gap-x-2 p-4" *ngIf="bookingData?.favorites?.length > 0">
           <div *ngFor="let fav of favorites" class="min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
 
             <div class="mt-2 grid">
@@ -165,7 +165,7 @@
           </div>
         </div>
 
-        <div class="flex p-4" *ngIf="homeData?.favorites?.length < 1">
+        <div class="flex p-4" *ngIf="bookingData?.favorites?.length < 1">
           <div class="h-24 rounded-xl bg-white py-2 px-4 shadow-lg">
             <div class="flex flex-col items-center justify-center h-full">
               <span class="text-gray-500 text-xs font-bold">
@@ -517,7 +517,7 @@
         </div>
         <!-- no data found container -->
         <div class="text-gray-400 text-center items-center translate-y-32"
-          *ngIf="!isLoading && (homeData?.generalAdmissions?.length < 1 && selectedSegmentWeb == 'generalAdmissions') || (homeData?.data?.length < 1 && selectedSegmentWeb == 'upcomingBookings') || (homeData?.data?.length < 1 && homeData?.generalAdmissions?.length < 1 && selectedSegmentWeb == 'all' )">
+          *ngIf="!isLoading && (bookingData?.generalAdmissions?.length < 1 && selectedSegmentWeb == 'generalAdmissions') || (bookingData?.data?.length < 1 && selectedSegmentWeb == 'upcomingBookings') || (bookingData?.data?.length < 1 && bookingData?.generalAdmissions?.length < 1 && selectedSegmentWeb == 'all' )">
           <ion-icon class="text-gray-400 text-3xl"
             src="./../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
           <div>
@@ -531,11 +531,11 @@
           <div *ngIf="!isLoading">
             <!-- Upcoming Bookings -->
             <div *ngIf="selectedSegmentWeb == 'upcomingBookings' || selectedSegmentWeb == 'all'">
-              <div *ngIf="selectedSegmentWeb == 'all' && homeData?.data?.length > 0"
+              <div *ngIf="selectedSegmentWeb == 'all' && bookingData?.data?.length > 0"
                 class="m-2 text-gray-700 text-xs font-semibold">
                 Upcoming Bookings
               </div>
-              <div *ngFor="let b of homeData?.data"
+              <div *ngFor="let b of bookingData?.data"
                 class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
                 <div class="flex justify-between">
                   <div class="mt-2 flex items-center gap-x-2">
@@ -602,11 +602,11 @@
             <!-- General Admissions -->
 
             <div *ngIf="(selectedSegmentWeb == 'generalAdmissions' || selectedSegmentWeb == 'all')">
-              <div *ngIf="selectedSegmentWeb == 'all' && homeData?.generalAdmissions?.length > 0"
+              <div *ngIf="selectedSegmentWeb == 'all' && bookingData?.generalAdmissions?.length > 0"
                 class="m-2 text-gray-700 text-xs font-semibold">
                 General Admissions
               </div>
-              <div *ngFor="let g of homeData?.generalAdmissions"
+              <div *ngFor="let g of bookingData?.generalAdmissions"
                 class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
                 <div class="flex justify-between">
                   <div class="mt-2 flex items-center gap-x-2">

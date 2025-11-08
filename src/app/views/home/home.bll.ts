@@ -4,7 +4,7 @@ import { BehaviorSubject, catchError, finalize, take, throwError } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
 import { AlertService } from '../../services/alerts/alerts.service';
 import { DeviceService } from '../../services/device/device.service';
-import { Booking, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission, BookingData, RemoveFavorite } from './home.model';
+import { Booking, BookingData, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission, RemoveFavorite } from './home.model';
 
 @Injectable()
 export class HomeBll extends BaseBll {
@@ -17,8 +17,8 @@ export class HomeBll extends BaseBll {
   private favoritesLoadingSubject = new BehaviorSubject<boolean>(false);
   isFavoritesLoading$ = this.favoritesLoadingSubject.asObservable();
 
-  private homeDataSubject = new BehaviorSubject<BookingData>(null);
-  homeData$ = this.homeDataSubject.asObservable();
+  private bookingDataSubject = new BehaviorSubject<BookingData>(null);
+  bookingData$ = this.bookingDataSubject.asObservable();
 
   private favoritesSubject = new BehaviorSubject<Favorite[]>([]);
   favorites$ = this.favoritesSubject.asObservable();
@@ -81,7 +81,7 @@ export class HomeBll extends BaseBll {
             booking.endDateTime = this._moment.utc(booking.endDateTime).tz(tz).format('YYYY-MM-DDTHH:mm:ss');
           });
           //convert utc timezone to local timezone
-          this.homeDataSubject.next(res);
+          this.bookingDataSubject.next(res);
 
           let dates: string[] = [];
           const recentBookings = [];
@@ -230,7 +230,7 @@ export class HomeBll extends BaseBll {
   }
 
   private resetHomeData(): void {
-    this.homeDataSubject.next(null);
+    this.bookingDataSubject.next(null);
     this.favoritesSubject.next([]);
     this.recentBookingsSubject.next([]);
     this.allBookingsSubject.next([]);

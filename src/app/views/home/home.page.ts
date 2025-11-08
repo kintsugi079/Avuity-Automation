@@ -15,7 +15,7 @@ import { ReserveBookingPage } from '../modals/reserve-booking/reserve-booking.pa
 import { ViewMembersPageModule } from '../modals/view-members/view-members.module';
 import { ViewMembersPage } from '../modals/view-members/view-members.page';
 import { HomeBll } from './home.bll';
-import { Booking, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission, HomeData } from './home.model';
+import { Booking, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission, BookingData } from './home.model';
 
 @Component({
   standalone: true,
@@ -40,7 +40,7 @@ export class HomePage extends BasePage implements OnInit {
 
   isFavoritesLoading: boolean;
 
-  homeData: HomeData;
+  bookingData: BookingData;
 
   uniqueFeed: Map<string, Map<string, Feed[]>>;
 
@@ -105,11 +105,11 @@ export class HomePage extends BasePage implements OnInit {
     console.log('ngOnInit');
 
     this.addSubscription(this.bll.dates$.subscribe(x => this.dates = x));
-    this.addSubscription(this.bll.homeData$.subscribe(x => this.homeData = x));
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
     this.addSubscription(this.bll.favorites$.subscribe(x => this.favorites = x));
     this.addSubscription(this.bll.uniqueFeed$.subscribe(x => this.uniqueFeed = x));
     this.addSubscription(this.bll.allBookings$.subscribe(x => this.allBookings = x));
+    this.addSubscription(this.bll.bookingData$.subscribe(x => this.bookingData = x));
     this.addSubscription(this.bll.communityFeed$.subscribe(x => this.communityFeed = x));
     this.addSubscription(this.bll.recentBookings$.subscribe(x => this.recentBookings = x));
     this.addSubscription(this.bll.communityGroups$.subscribe(x => this.communityGroups = x));
