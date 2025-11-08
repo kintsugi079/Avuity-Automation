@@ -160,7 +160,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
           });
         }
         else if (data.url.includes('MQR-')) {
-          let locationId: string = data.url.split('MQR-')[1];
+          const locationId: string = data.url.split('MQR-')[1];
           this.zone.run(() => {
             this.nav.navigateRoot('tabs/home/' + locationId);
           });

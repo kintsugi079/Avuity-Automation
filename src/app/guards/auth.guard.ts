@@ -7,6 +7,7 @@ import { StorageService } from '../services/storage/storage.service';
 
 const COMMON_PAGES: string[] = [
     'editor',
+    'home',
     'calendar',
     'map',
     'profile',
@@ -18,80 +19,90 @@ const COMMON_PAGES: string[] = [
     'area-category-analysis-legacy'
 ];
 
+// This have two responsibilities, one is AuthGuard and another MenuGuard
+// TODO: Split AuthGuard and MenuGuard. MenuGuard not needed for TabsRoute
 export const AuthGuard: CanActivateFn = (
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
 ) => {
     const router = inject(Router);
     const menu = inject(MenuService);
+    const device = inject(DeviceService);
     const storage = inject(StorageService);
     return new Promise(async (resolve, _reject) => {
 
         const href = window.location.href;
         if (href.includes('wayfinder-route')) {
             resolve(true);
-        } else {
-            const user: any = await storage.getUser();
+            return;
+        }
 
-            storage.emitUser(user);
+        const user: any = await storage.getUser();
+        storage.emitUser(user);
 
-            if (user) {
+        if (user) {
 
-                if (route.data && route.data['noAuth']) {
-                    resolve(false);
-                    return;
-                }
+            if (route.data && route.data['noAuth']) {
+                resolve(false);
+                return;
+            }
 
-                const nextUrl = route.url.toString();
+            if (device.isMobile()) {
+                resolve(true);
+                return;
+            }
 
-                if (menu.authPages.length == 0 /*|| nextUrl == 'home'*/) {
-                    menu.updateMenu();
-                }
+            const nextUrl = route.url.toString();
 
-                if (COMMON_PAGES.find(path => nextUrl.includes(path))) {
-                    resolve(true);
-                } else {
-                    const checkValidPages = () => {
-                        let canAccess: boolean = false;
-                        const authPages = menu.authPages;
-                        if (authPages?.length > 0) {
-                            authPages.forEach((p1: PageView) => {
-                                if (nextUrl == p1.id) {
+            if (menu.authPages.length == 0 || (nextUrl == 'home' && router.url.startsWith('/admin'))) {
+                menu.updateMenu();
+            }
+
+            if (COMMON_PAGES.find(path => nextUrl.includes(path))) {
+                resolve(true);
+                return;
+            }
+
+            const checkValidPages = () => {
+                let canAccess: boolean = false;
+                const authPages = menu.authPages;
+                if (authPages?.length > 0) {
+                    authPages.forEach((p1: PageView) => {
+                        if (nextUrl == p1.id) {
+                            canAccess = true;
+                            return;
+                        }
+                        p1.pages?.forEach((p2: PageView) => {
+                            if (nextUrl == p2.id) {
+                                canAccess = true;
+                                return;
+                            }
+                            p2.pages?.forEach((p3: PageView) => {
+                                if (nextUrl == p3.id) {
                                     canAccess = true;
                                     return;
                                 }
-                                p1.pages?.forEach((p2: PageView) => {
-                                    if (nextUrl == p2.id) {
-                                        canAccess = true;
-                                        return;
-                                    }
-                                    p2.pages?.forEach((p3: PageView) => {
-                                        if (nextUrl == p3.id) {
-                                            canAccess = true;
-                                            return;
-                                        }
-                                    });
-                                });
                             });
-                            clearInterval(checkInterval);
-                            if (canAccess == false) {
-                                router.navigate(['/home']);
-                            }
-                            resolve(canAccess);
-                        }
-                    };
-
-                    const checkInterval = setInterval(checkValidPages, 500);
+                        });
+                    });
+                    clearInterval(checkInterval);
+                    if (canAccess == false) {
+                        router.navigate(['/home']);
+                    }
+                    resolve(canAccess);
                 }
+            };
 
-            } else {
-                router.navigate(['/organization'], {
-                    queryParams: { redirect: state.url },
-                    replaceUrl: true
-                });
-                resolve(false);
-            }
+            const checkInterval = setInterval(checkValidPages, 500);
+
+            return;
         }
+
+        router.navigate(['/organization'], {
+            queryParams: { redirect: state.url },
+            replaceUrl: true
+        });
+        resolve(false);
     });
 }
 
@@ -105,7 +116,7 @@ export const HomeGuard: CanActivateFn = (
     return new Promise(async (resolve, _reject) => {
         if (device.isMobile()) {
             router.navigate(['/tabs/home'], { replaceUrl: true });
-            resolve(false);
+            resolve(true);
             return;
         }
         const user: any = await storage.getUser();
@@ -149,6 +160,7 @@ export const AuthRedirectionGuard: CanActivateFn = (
             return;
         }
         const url = state.url;
+        // Legacy support for '/auth' route
         if (url == '/auth' || url == '/') {
             router.navigate(['/organization'], { replaceUrl: true });
             resolve(false);

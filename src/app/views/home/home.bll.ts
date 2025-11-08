@@ -11,7 +11,7 @@ export class HomeBll extends BaseBll {
 
   isMobileDevice: boolean;
 
-  private loadingSubject = new BehaviorSubject<boolean>(false);
+  private loadingSubject = new BehaviorSubject<boolean>(true);
   isLoading$ = this.loadingSubject.asObservable();
 
   private favoritesLoadingSubject = new BehaviorSubject<boolean>(false);

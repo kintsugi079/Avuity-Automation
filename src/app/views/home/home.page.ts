@@ -1,8 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
-import { ActivatedRoute } from '@angular/router';
 import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
 import { IonicModule, ModalController, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
@@ -15,7 +14,7 @@ import { ReserveBookingPage } from '../modals/reserve-booking/reserve-booking.pa
 import { ViewMembersPageModule } from '../modals/view-members/view-members.module';
 import { ViewMembersPage } from '../modals/view-members/view-members.page';
 import { HomeBll } from './home.bll';
-import { Booking, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission, BookingData } from './home.model';
+import { Booking, BookingData, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission } from './home.model';
 
 @Component({
   standalone: true,
@@ -36,7 +35,7 @@ export class HomePage extends BasePage implements OnInit {
 
   isMobileDevice: boolean;
 
-  isLoading: boolean;
+  isLoading: boolean = true;
 
   isFavoritesLoading: boolean;
 
@@ -70,8 +69,6 @@ export class HomePage extends BasePage implements OnInit {
 
   userName: string;
 
-  entryId: any; // WayFinder Variable
-
   isScanSpace: boolean = true;
 
   isGeneralAdmission: boolean = true;
@@ -79,6 +76,12 @@ export class HomePage extends BasePage implements OnInit {
   selectedSegment: string = 'bookings';
 
   selectedSegmentWeb: string = 'all';
+
+  dmts: DayMonthTranslateService;
+
+  private qr: BarcodeScanner;
+
+  private mapBll: MapBll;
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
@@ -90,19 +93,20 @@ export class HomePage extends BasePage implements OnInit {
 
   constructor(
     public bll: HomeBll,
-    private mapBll: MapBll,
     private nav: NavController,
-    private qr: BarcodeScanner,
-    private route: ActivatedRoute,
-    public dmts: DayMonthTranslateService,
     private modalController: ModalController
   ) {
     super(bll);
     this.isMobileDevice = bll.isMobileDevice;
+    if (this.isMobileDevice) {
+      this.qr = inject(BarcodeScanner);
+      this.dmts = inject(DayMonthTranslateService);
+    } else {
+      this.mapBll = inject(MapBll);
+    }
   }
 
   ngOnInit(): void {
-    console.log('ngOnInit');
 
     this.addSubscription(this.bll.dates$.subscribe(x => this.dates = x));
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
@@ -118,15 +122,14 @@ export class HomePage extends BasePage implements OnInit {
 
     if (this.isMobileDevice) {
       this.subscribeAreaDetails();
+    } else {
+      this.addSubscription(this.mapBll.pageRefresh$.subscribe(() => {
+        if (this.isDestroyed) {
+          return;
+        }
+        this.updateHome();
+      }), 'pageRefreshSub');
     }
-
-    this.addSubscription(this.mapBll.pageRefresh$.subscribe(() => {
-      if (this.isDestroyed) {
-        return;
-      }
-      this.updateHome();
-      //this.ionViewWillEnter();
-    }), 'pageRefreshSub');
 
     this.bll.storage.getAccessRole().then((access: any) => {
       if (!access.BOOKING?.includes('generalBuidlingCheckIn')) {
@@ -136,7 +139,6 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   ionViewWillEnter(): void {
-    console.log('ionViewWillEnter');
     super.ionViewWillEnter();
     this.updateHome();
   }
@@ -157,7 +159,7 @@ export class HomePage extends BasePage implements OnInit {
     });
 
     if (this.isMobileDevice) {
-      const locationId = +this.route.snapshot.paramMap.get('location');
+      const locationId = +this.bll.route.snapshot.paramMap.get('location');
       if (locationId && locationId != -1) {
         this.openMasterCheckIn(locationId);
       }
@@ -247,25 +249,24 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   scan(): void {
-    this.qr.scan({
-      disableSuccessBeep: true,
-    }).then(barcodeData => {
-      if (barcodeData.format == 'QR_CODE')
-        if (barcodeData.text)
+    this.qr.scan({ disableSuccessBeep: true }).then(barcodeData => {
+      if (barcodeData.format == 'QR_CODE') {
+        let entryId: any;
+        if (barcodeData.text) {
           if (barcodeData.text.search('MQR-') != -1) {
             const locationId = +barcodeData.text.split('MQR-')[1];
             this.openMasterCheckIn(locationId);
           } else if (barcodeData.text.search('WF-') != -1) {
-            this.entryId = +barcodeData.text.split('WF-')[1];
-            this.navigateToWayFinder(this.entryId);
+            entryId = +barcodeData.text.split('WF-')[1];
+            this.navigateToWayFinder(entryId);
           } else if (barcodeData.text.search('wayfinder-route') != -1) {
             const url: string = barcodeData.text.split('wayfinder-route/')[1];
             if (url.includes('/')) {
-              this.entryId = url.split('/')[0]
+              entryId = url.split('/')[0]
             } else {
-              this.entryId = url
+              entryId = url;
             }
-            this.navigateToWayFinder(this.entryId);
+            this.navigateToWayFinder(entryId);
           } else if (!isNaN(+barcodeData.text)) {
             this.areaId = +barcodeData.text;
             this.checkIfValidAreaId();
@@ -273,10 +274,11 @@ export class HomePage extends BasePage implements OnInit {
             this.areaId = null;
             this.bll.toast.presentToast('Scan-QR.messages.QR-validation-check');
           }
-        else {
+        } else {
           this.areaId = null;
           this.bll.toast.presentToast('Scan-QR.messages.QR-code-check');
         }
+      }
     }).catch(() => {
       this.areaId = null;
       this.bll.toast.presentToast('Scan-QR.messages.initiating-QR-error');
@@ -304,7 +306,6 @@ export class HomePage extends BasePage implements OnInit {
     modal.onDidDismiss().then((data) => {
       if (data.data?.isChanged) {
         this.updateHome();
-        // this.ionViewWillEnter();
       }
     });
     await modal.present();
@@ -327,7 +328,6 @@ export class HomePage extends BasePage implements OnInit {
     modal.onDidDismiss().then((data) => {
       if (data?.data) {
         this.updateHome();
-        // this.ionViewWillEnter();
       } else {
         this.areaId = null;
       }
@@ -377,7 +377,6 @@ export class HomePage extends BasePage implements OnInit {
   async removeFavorite(areaId: string): Promise<void> {
     await this.bll.removeFavorite(areaId).then(() => {
       this.updateHome();
-      // this.ionViewWillEnter();
     });
   }
 
@@ -463,7 +462,6 @@ export class HomePage extends BasePage implements OnInit {
     modal.onDidDismiss().then((data: any) => {
       if (data.data?.isChanged) {
         this.updateHome();
-        // this.ionViewWillEnter();
       }
     });
     await modal.present();
@@ -486,7 +484,6 @@ export class HomePage extends BasePage implements OnInit {
     modal.onDidDismiss().then((data) => {
       if (!data.data) {
         this.updateHome();
-        // this.ionViewWillEnter();
       }
     });
     await modal.present();
