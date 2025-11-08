@@ -6,14 +6,14 @@
   <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </div>
 
-<h1 mat-dialog-title>{{data?.ReportId?'Update':'Create'}} Report</h1>
+<h1 mat-dialog-title>{{data?.ReportId ? 'Edit' : 'Create' }} Report</h1>
 
 <mat-dialog-content>
 
-  <mat-stepper #stepper [linear]="data?.ReportId?false:true" (selectionChange)="onStepChange($event)"
-    style="width: 100%;height: 100%;">
+  <mat-stepper #stepper [linear]="data?.ReportId ? false : true" (selectionChange)="onStepChange($event)"
+    class="size-full">
 
-    <mat-step class="step-container items-center" color="primary" style="height: 100%;">
+    <mat-step class="items-center w-full" color="primary">
       <ng-template matStepLabel>Schedule Info</ng-template>
 
       <div class="flex flex-row flex-grow items-center">
