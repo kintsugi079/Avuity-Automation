@@ -343,6 +343,7 @@ export class AreaOccupancyFullBll extends BaseReportBll {
       avgOccData: [],
       areaDataSeries: [],
       legend: {
+        top: 'top',
         data: ['In Count'],
         selected: { 'In Count': true }
       },
@@ -371,6 +372,7 @@ export class AreaOccupancyFullBll extends BaseReportBll {
     occupancy.interval = this.params.interval;
     occupancy.endTime = this.params.endTime;
     occupancy.legend = {
+      top: 'top',
       data: ['In Count'],
       selected: { 'In Count': true }
     };

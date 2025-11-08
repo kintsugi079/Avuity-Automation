@@ -210,6 +210,7 @@ export class AreaOccupancyBll extends BaseReportBll {
       barChartData: [],
       areaDataSeries: [],
       legend: {
+        top: 'top',
         data: ['Traffic Flow'],
         selected: { 'Traffic Flow': true }
       },
@@ -242,6 +243,7 @@ export class AreaOccupancyBll extends BaseReportBll {
     occupancy.interval = this.params.interval;
     occupancy.endTime = this.params.endTime;
     occupancy.legend = {
+      top: 'top',
       data: ['Traffic Flow'],
       selected: { 'Traffic Flow': true }
     };
