@@ -2,13 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { ActivatedRoute } from '@angular/router';
 import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
 import { IonicModule, ModalController, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
-import { AlertService } from '../../services/alerts/alerts.service';
-import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
 import { MapBll } from '../map/map.bll';
 import { AlertPage } from '../modals/alert/alert.page';
@@ -17,7 +15,7 @@ import { ReserveBookingPage } from '../modals/reserve-booking/reserve-booking.pa
 import { ViewMembersPageModule } from '../modals/view-members/view-members.module';
 import { ViewMembersPage } from '../modals/view-members/view-members.page';
 import { HomeBll } from './home.bll';
-import { Booking, CommunityFeed, Favorite, Feed, GeneralAdmission, Group, Home } from './home.model';
+import { Booking, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission, HomeData } from './home.model';
 
 @Component({
   standalone: true,
@@ -37,117 +35,148 @@ import { Booking, CommunityFeed, Favorite, Feed, GeneralAdmission, Group, Home }
 export class HomePage extends BasePage implements OnInit {
 
   isMobileDevice: boolean;
-  selectedSegment: string = 'bookings';
-  userName$: Observable<string>;
+
+  isLoading: boolean;
+
+  isFavoritesLoading: boolean;
+
+  homeData: HomeData;
+
+  uniqueFeed: Map<string, Map<string, Feed[]>>;
+
+  communityFeed: CommunityFeed;
+
+  communityGroups: CommunityGroup[] = [];
+
+  generalAdmissions: GeneralAdmission[] = [];
+
+  favorites: Favorite[] = [];
+
+  allBookings: Booking[] = [];
+
+  recentBookings: Booking[] = [];
+
+  dates: string[] = [];
+
   start: string;
-  end: string;
-  selectedSegmentWeb: string = 'all';
-
-  isLoading$: Observable<boolean>;
-  isFavoritesLoading$: Observable<boolean>;
-  home$: Observable<Home>;
-
-  favorites: Favorite[];
-  recentBookings: Booking[];
-
-  allBookings$: Observable<Booking[]>;
-  generalAdmissions$: Observable<GeneralAdmission[]>;
-  communityFeed$: Observable<CommunityFeed>;
-  communityGroups$: Observable<Group[]>;
-  areaDetails$: Observable<any>;
-  uniqueFeed$: Observable<Map<string, Map<string, Feed[]>>>;
-  datesList$: Observable<string[]>;
 
   location: any;
+
   building: any;
+
   floor: any;
 
   areaId: number = null;
-  locationId: number;
-  UID: any;
 
-  // WayFinder Variables
-  entryId: any;
+  userName: string;
+
+  entryId: any; // WayFinder Variable
 
   isScanSpace: boolean = true;
 
   isGeneralAdmission: boolean = true;
+
+  selectedSegment: string = 'bookings';
+
+  selectedSegmentWeb: string = 'all';
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
   }
 
   get alertCount(): string {
-    return this.alert.alertCount;
+    return this.bll.alert.alertCount;
   }
 
   constructor(
-    public dmts: DayMonthTranslateService,
-    private modalController: ModalController,
-    private device: DeviceService,
-    private alert: AlertService,
-    private qr: BarcodeScanner,
-    private nav: NavController,
+    public bll: HomeBll,
     private mapBll: MapBll,
-    public bll: HomeBll
+    private nav: NavController,
+    private qr: BarcodeScanner,
+    private route: ActivatedRoute,
+    public dmts: DayMonthTranslateService,
+    private modalController: ModalController
   ) {
     super(bll);
-    this.isMobileDevice = this.device.isMobile();
+    this.isMobileDevice = bll.isMobileDevice;
   }
 
   ngOnInit(): void {
-    this.initHome();
+    console.log('ngOnInit');
+
+    this.addSubscription(this.bll.dates$.subscribe(x => this.dates = x));
+    this.addSubscription(this.bll.homeData$.subscribe(x => this.homeData = x));
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.favorites$.subscribe(x => this.favorites = x));
+    this.addSubscription(this.bll.uniqueFeed$.subscribe(x => this.uniqueFeed = x));
+    this.addSubscription(this.bll.allBookings$.subscribe(x => this.allBookings = x));
+    this.addSubscription(this.bll.communityFeed$.subscribe(x => this.communityFeed = x));
+    this.addSubscription(this.bll.recentBookings$.subscribe(x => this.recentBookings = x));
+    this.addSubscription(this.bll.communityGroups$.subscribe(x => this.communityGroups = x));
+    this.addSubscription(this.bll.generalAdmissions$.subscribe(x => this.generalAdmissions = x));
+    this.addSubscription(this.bll.isFavoritesLoading$.subscribe(x => this.isFavoritesLoading = x));
+
     if (this.isMobileDevice) {
-      this.areaDetails$ = this.bll.areaDetails$;
       this.subscribeAreaDetails();
     }
+
     this.addSubscription(this.mapBll.pageRefresh$.subscribe(() => {
       if (this.isDestroyed) {
         return;
       }
-      this.initHome();
-      this.ionViewWillEnter();
+      this.updateHome();
+      //this.ionViewWillEnter();
     }), 'pageRefreshSub');
+
+    this.bll.storage.getAccessRole().then((access: any) => {
+      if (!access.BOOKING?.includes('generalBuidlingCheckIn')) {
+        this.isGeneralAdmission = false;
+      }
+    });
   }
 
-  async ionViewWillEnter(): Promise<void> {
+  ionViewWillEnter(): void {
+    console.log('ionViewWillEnter');
     super.ionViewWillEnter();
-    if (this.isMobileDevice) {
-      this.locationId = +this.bll.route.snapshot.paramMap.get('location');
-      if (this.locationId && this.locationId !== -1) {
-        this.openMasterCheckIn(this.locationId);
-      }
-      this.isLoading$ = this.bll.isLoading$;
-      this.isFavoritesLoading$ = this.bll.isFavoritesLoading$;
-      this.home$ = this.bll.home$;
+    this.updateHome();
+  }
 
-      this.addSubscription(this.bll.favorites$.subscribe(x => this.favorites = x));
-      this.addSubscription(this.bll.recentBookings$.subscribe(x => this.recentBookings = x));
+  private async updateHome(): Promise<void> {
 
-      this.allBookings$ = this.bll.allBookings$;
-      this.generalAdmissions$ = this.bll.generalAdmissions$;
-      this.communityFeed$ = this.bll.communityFeed$;
-      this.communityGroups$ = this.bll.communityGroups$;
-      this.uniqueFeed$ = this.bll.uniqueFeed$;
-      this.datesList$ = this.bll.dates$;
-      this.userName$ = this.bll.userName$;
-      this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
-      this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-      this.bll.getHomeData(this.start, this.end);
-    }
     const user = await this.bll.storage.getUser();
-    user && this.alert.getAlertCount();
+    this.userName = user?.firstName || '';
+
+    const start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
+    const end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
+    this.start = start;
+
+    this.bll.getHomeData(start, end).then(() => {
+      if (!this.isMobileDevice) {
+        this.getMap();
+      }
+    });
+
+    if (this.isMobileDevice) {
+      const locationId = +this.route.snapshot.paramMap.get('location');
+      if (locationId && locationId != -1) {
+        this.openMasterCheckIn(locationId);
+      }
+    }
+
+    if (user) {
+      this.bll.alert.getAlertCount();
+    }
   }
 
   private subscribeAreaDetails(): void {
-    this.addSubscription(this.areaDetails$.subscribe((data: any) => {
+    this.addSubscription(this.bll.areaDetails$.subscribe((data: any) => {
       if (this.isDestroyed) {
         return;
       }
       const a = data?.data;
       if (a) {
         // check if valid area id
-        this.UID = a.UID;
+        // this.UID = a.UID;
         const o365Name = a.o365_name;
         if (!o365Name) {
           this.areaId = null;
@@ -217,17 +246,17 @@ export class HomePage extends BasePage implements OnInit {
     }), 'areaDetailsSub');
   }
 
-  scan() {
+  scan(): void {
     this.qr.scan({
       disableSuccessBeep: true,
     }).then(barcodeData => {
-      if (barcodeData.format === 'QR_CODE')
+      if (barcodeData.format == 'QR_CODE')
         if (barcodeData.text)
           if (barcodeData.text.search('MQR-') != -1) {
-            this.locationId = +barcodeData.text.split("MQR-")[1];
-            this.openMasterCheckIn(this.locationId);
+            const locationId = +barcodeData.text.split('MQR-')[1];
+            this.openMasterCheckIn(locationId);
           } else if (barcodeData.text.search('WF-') != -1) {
-            this.entryId = +barcodeData.text.split("WF-")[1];
+            this.entryId = +barcodeData.text.split('WF-')[1];
             this.navigateToWayFinder(this.entryId);
           } else if (barcodeData.text.search('wayfinder-route') != -1) {
             const url: string = barcodeData.text.split('wayfinder-route/')[1];
@@ -239,16 +268,14 @@ export class HomePage extends BasePage implements OnInit {
             this.navigateToWayFinder(this.entryId);
           } else if (!isNaN(+barcodeData.text)) {
             this.areaId = +barcodeData.text;
-            this.checkIfValidAreaID();
+            this.checkIfValidAreaId();
           } else {
             this.areaId = null;
             this.bll.toast.presentToast('Scan-QR.messages.QR-validation-check');
-            // this.scan();
           }
         else {
           this.areaId = null;
           this.bll.toast.presentToast('Scan-QR.messages.QR-code-check');
-          // this.scan();
         }
     }).catch(() => {
       this.areaId = null;
@@ -257,7 +284,7 @@ export class HomePage extends BasePage implements OnInit {
   }
 
   // redirect to wayfinder route
-  navigateToWayFinder(entryId) {
+  navigateToWayFinder(entryId: any): void {
     this.nav.navigateForward('tabs/wayfinder-route', {
       state: {
         entryId: +entryId
@@ -276,15 +303,15 @@ export class HomePage extends BasePage implements OnInit {
     });
     modal.onDidDismiss().then((data) => {
       if (data.data?.isChanged) {
-        this.ionViewWillEnter();
-        this.initHome();
+        this.updateHome();
+        // this.ionViewWillEnter();
       }
     });
     await modal.present();
   }
 
-  async checkIfValidAreaID() {
-    this.bll.getAreaDetails(this.areaId);
+  private checkIfValidAreaId(): void {
+    this.bll.loadAreaDetails(this.areaId);
   }
 
   async openReserveAreaModal(): Promise<any> {
@@ -298,9 +325,9 @@ export class HomePage extends BasePage implements OnInit {
       }
     });
     modal.onDidDismiss().then((data) => {
-      if (data.data) {
-        this.initHome();
-        this.ionViewWillEnter();
+      if (data?.data) {
+        this.updateHome();
+        // this.ionViewWillEnter();
       } else {
         this.areaId = null;
       }
@@ -308,41 +335,8 @@ export class HomePage extends BasePage implements OnInit {
     return await modal.present();
   }
 
-  async openMasterCheckIn(locationID) {
-    this.bll.masterCheckIn(locationID);
-  }
-
-  private initHome(): void {
-    this.bll.getUserName();
-
-    this.bll.storage.getAccessRole().then((access: any) => {
-      if (!access.BOOKING?.includes('generalBuidlingCheckIn')) {
-        this.isGeneralAdmission = false;
-      }
-    })
-
-    if (!this.isMobileDevice) {
-      this.isLoading$ = this.bll.isLoading$;
-      this.isFavoritesLoading$ = this.bll.isFavoritesLoading$;
-      this.home$ = this.bll.home$;
-
-      this.addSubscription(this.bll.favorites$.subscribe(x => this.favorites = x));
-      this.addSubscription(this.bll.recentBookings$.subscribe(x => this.recentBookings = x));
-
-      this.allBookings$ = this.bll.allBookings$;
-      this.generalAdmissions$ = this.bll.generalAdmissions$;
-      this.communityFeed$ = this.bll.communityFeed$;
-      this.communityGroups$ = this.bll.communityGroups$;
-      this.uniqueFeed$ = this.bll.uniqueFeed$;
-      this.datesList$ = this.bll.dates$;
-      this.userName$ = this.bll.userName$;
-
-      this.start = this.moment().format('YYYY-MM-DDTHH:mm:ss');
-      this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
-      this.bll.getHomeData(this.start, this.end).then(() => {
-        this.getMap();
-      });
-    }
+  private openMasterCheckIn(locationId: any): void {
+    this.bll.masterCheckIn(locationId);
   }
 
   private getMap(): void {
@@ -380,10 +374,10 @@ export class HomePage extends BasePage implements OnInit {
     this.mapBll.refreshMap();
   }
 
-  async removeFavorite(areaId: string) {
+  async removeFavorite(areaId: string): Promise<void> {
     await this.bll.removeFavorite(areaId).then(() => {
-      this.ionViewWillEnter();
-      this.initHome();
+      this.updateHome();
+      // this.ionViewWillEnter();
     });
   }
 
@@ -419,7 +413,7 @@ export class HomePage extends BasePage implements OnInit {
     });
   }
 
-  navigateToMapfromViewMap(booking: any): void {
+  navigateToMapFromViewMap(booking: any): void {
     const route = this.isMobileDevice ? 'tabs/map' : 'map';
     this.nav.navigateForward(route, {
       state: {
@@ -468,8 +462,8 @@ export class HomePage extends BasePage implements OnInit {
     });
     modal.onDidDismiss().then((data: any) => {
       if (data.data?.isChanged) {
-        this.ionViewWillEnter();
-        this.initHome();
+        this.updateHome();
+        // this.ionViewWillEnter();
       }
     });
     await modal.present();
@@ -491,15 +485,15 @@ export class HomePage extends BasePage implements OnInit {
     });
     modal.onDidDismiss().then((data) => {
       if (!data.data) {
-        this.ionViewWillEnter();
-        this.initHome();
+        this.updateHome();
+        // this.ionViewWillEnter();
       }
     });
     await modal.present();
   }
 
   async openAlerts(): Promise<any> {
-    this.alert.refreshAlertCount();
+    this.bll.alert.resetAlertCount();
     const modal = await this.modalController.create({
       component: AlertPage
     });

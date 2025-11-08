@@ -44,7 +44,7 @@ export const AuthGuard: CanActivateFn = (
 
                 const nextUrl = route.url.toString();
 
-                if (menu.authPages.length == 0 || nextUrl == 'home') {
+                if (menu.authPages.length == 0 /*|| nextUrl == 'home'*/) {
                     menu.updateMenu();
                 }
 

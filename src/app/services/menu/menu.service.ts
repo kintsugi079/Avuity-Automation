@@ -43,6 +43,10 @@ export class MenuService extends Base {
           const noMenu = this.has('noMenu');
           this.enable(!noMenu);
         } else if (event instanceof NavigationEnd) {
+          if (this.has('noAuth')) {
+            this._authPages.length = 0;
+            return;
+          }
           this.updateSelection();
         }
       }));

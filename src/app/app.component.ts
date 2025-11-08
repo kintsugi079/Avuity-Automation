@@ -217,7 +217,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
   }
 
   async openAlerts(event: any) {
-    this.alert.refreshAlertCount();
+    this.alert.resetAlertCount();
     const popover = await this.popoverController.create({
       event,
       component: AlertPage,

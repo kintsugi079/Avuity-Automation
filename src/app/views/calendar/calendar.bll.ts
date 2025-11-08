@@ -8,7 +8,7 @@ import { ModalController } from '@ionic/angular';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
 import { Language } from '../../commons/i18n.model';
-import { Home } from '../home/home.model';
+import { BookingData } from '../home/home.model';
 import { BookingInfoPage } from '../modals/booking-info/booking-info.page';
 import { BookingPopupPage } from '../modals/booking-popup/bookingpopup.page';
 import { BookingDetails, BuildingDetails, CommunityDetails, Data } from './calendar.model';
@@ -44,7 +44,7 @@ export class CalendarBll extends BaseBll {
   isGeneralAdmission: boolean = true;
 
   private bookingDetails: BehaviorSubject<BookingDetails[]> = new BehaviorSubject<BookingDetails[]>(null);
-  private myBookings: BehaviorSubject<Home> = new BehaviorSubject<Home>(null);
+  private myBookings: BehaviorSubject<BookingData> = new BehaviorSubject<BookingData>(null);
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private buildingDetails: BehaviorSubject<BuildingDetails> = new BehaviorSubject<BuildingDetails>(null);
   private data: BehaviorSubject<Data[]> = new BehaviorSubject<Data[]>([]);
@@ -359,7 +359,7 @@ export class CalendarBll extends BaseBll {
     if (!BuildingId && !LocationId) url = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}`;
     else if (BuildingId) url = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}&BuildingId=${BuildingId}`;
     else if (LocationId) url = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}&LocationId=${LocationId}`;
-    this.addSubscription(this.api.get(url).pipe(take(1)).subscribe((res: Home) => {
+    this.addSubscription(this.api.get(url).pipe(take(1)).subscribe((res: BookingData) => {
       this.myBookings.next(res);
       this.bookingList = [];
       for (let [_i, b] of res.data.entries()) {
@@ -494,7 +494,7 @@ export class CalendarBll extends BaseBll {
     return this.isCalendarInit.asObservable();
   }
 
-  public get myBookings$(): Observable<Home> {
+  public get myBookings$(): Observable<BookingData> {
     return this.myBookings.asObservable();
   }
 
