@@ -134,7 +134,7 @@ export class BookingDashboardBll extends BaseReportBll {
         address: obj.address, area_count: obj.area_count, avgOccupancy: obj.avgOccupancy, avgWkstnBooked: obj.avgWkstnBooked, bookable_area_count: obj.bookable_area_count,
         bookable_wkstn_count: obj.bookable_wkstn_count, booked_wkstn_count: obj.booked_wkstn_count, latlng: obj.latlng, sensor_area_count: obj.sensor_area_count
       }
-    })
+    });
 
     this.allMapBuildings = res.items;
     this.allMapBuildings.forEach((building) => {
@@ -192,8 +192,8 @@ export class BookingDashboardBll extends BaseReportBll {
     });
 
     let filtered_locations = []
-    for (let [key1, l] of Object.entries(this.allLocations)) {
-      for (let [key2, b] of Object.entries(this.buildings)) {
+    for (let [_key1, l] of Object.entries(this.allLocations)) {
+      for (let [_key2, b] of Object.entries(this.buildings)) {
         this.allBuildingIds.push(b['buildingId'])
         if (b['locationId'] === l['locationId']) {
           this.allFloorIds.push(l['floorId'])
@@ -221,8 +221,8 @@ export class BookingDashboardBll extends BaseReportBll {
         this.buildings = this.assets.buildings.filter((val) => val.locationId === this.location);
         this.allFloorIds = []
         this.allBuildingIds = []
-        for (let [key1, l] of Object.entries(this.allLocations)) {
-          for (let [key2, b] of Object.entries(this.buildings)) {
+        for (let [_key1, l] of Object.entries(this.allLocations)) {
+          for (let [_key2, b] of Object.entries(this.buildings)) {
             this.allBuildingIds.push(b['buildingId'])
             if (b['buildingName'] === l['buildingName']) {
               this.allFloorIds.push(l['floorId'])
@@ -235,8 +235,8 @@ export class BookingDashboardBll extends BaseReportBll {
       if (this.building != 0) {
         this.allFloorIds = []
         this.allBuildingIds = []
-        for (let [key1, l] of Object.entries(this.allLocations)) {
-          for (let [key2, b] of Object.entries(this.buildings)) {
+        for (let [_key1, l] of Object.entries(this.allLocations)) {
+          for (let [_key2, b] of Object.entries(this.buildings)) {
             if (b['buildingId'] === this.building) {
               this.allBuildingIds.push(b['buildingId'])
               if (b['buildingName'] === l['buildingName']) {
@@ -309,8 +309,8 @@ export class BookingDashboardBll extends BaseReportBll {
           utilizationByHour.seriesOneData = [];
 
           let totalBookableTime = 0;
-          for (let [buildingId, buildingVal] of Object.entries(data.areaCount)) {//Building Loop
-            for (let [floorId, areaCount] of Object.entries(buildingVal)) {// Floor Loop
+          for (let [_buildingId, buildingVal] of Object.entries(data.areaCount)) {//Building Loop
+            for (let [_floorId, areaCount] of Object.entries(buildingVal)) {// Floor Loop
               totalBookableTime += parseInt(areaCount) * 9 * 60;
             }
           }
@@ -320,7 +320,7 @@ export class BookingDashboardBll extends BaseReportBll {
 
             let totalBookedAreaCount = 0, totalBookedTime = 0;
 
-            for (let [buildingId, buildingVal] of Object.entries(dateVal)) {//Building Loop
+            for (let [_buildingId, buildingVal] of Object.entries(dateVal)) {//Building Loop
               for (let [floorId, floorVal] of Object.entries(buildingVal)) {// Floor Loop
                 let floorData = floorBookingTime.find(e => e.floorId == floorId);
                 if (!floorData) {
@@ -331,7 +331,7 @@ export class BookingDashboardBll extends BaseReportBll {
                   };
                   floorBookingTime.push(floorData);
                 }
-                for (let [areaTypeId, areaTypeVal] of Object.entries(floorVal)) {//Area Type Loop
+                for (let [_areaTypeId, areaTypeVal] of Object.entries(floorVal)) {//Area Type Loop
                   totalBookedAreaCount += parseInt(areaTypeVal.area_count);
                   //totalBookableTime+=parseInt(areaTypeVal.area_count)*9*60;  
                   totalBookedTime += parseInt(areaTypeVal.time_count);
@@ -472,7 +472,7 @@ export class BookingDashboardBll extends BaseReportBll {
           rotate: 60,
           showMinLabel: true,
           showMaxLabel: true,
-          formatter: (value) => {
+          formatter: (value: any) => {
             let label = this.moment(value).format('MMM,DD');
             return label;
           }
@@ -514,9 +514,10 @@ export class BookingDashboardBll extends BaseReportBll {
         backgroundColor: "rgb(0 0 0 / 57%)",
         textStyle: {
           color: "#fff"
-        },
+        }
       },
       legend: {
+        top: 'top',
         data: utilizationByWorkStation.legend
       },
       series: [{
@@ -623,6 +624,7 @@ export class BookingDashboardBll extends BaseReportBll {
         },
       },
       legend: {
+        top: 'top',
         data: utilizationByHour.legend
       },
       series: [{
