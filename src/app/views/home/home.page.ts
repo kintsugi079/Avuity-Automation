@@ -12,7 +12,6 @@ import { MapBll } from '../map/map.bll';
 import { AlertPage } from '../modals/alert/alert.page';
 import { BookingInfoPage } from '../modals/booking-info/booking-info.page';
 import { ReserveBookingPage } from '../modals/reserve-booking/reserve-booking.page';
-import { ViewMembersPageModule } from '../modals/view-members/view-members.module';
 import { ViewMembersPage } from '../modals/view-members/view-members.page';
 import { HomeBll } from './home.bll';
 import { Booking, BookingData, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission } from './home.model';
@@ -37,8 +36,7 @@ export const mapBllFactory = (injector: Injector) => {
     FormsModule,
     IonicModule,
     MatIconModule,
-    TranslateModule,
-    ViewMembersPageModule
+    TranslateModule
   ],
   providers: [
     {
