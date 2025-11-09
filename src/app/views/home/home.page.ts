@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, Injector, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
 import { IonicModule, ModalController, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
+import { DeviceService } from 'src/app/services/device/device.service';
 import { BasePage } from '../../commons/base.page';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
 import { MapBll } from '../map/map.bll';
@@ -15,6 +16,16 @@ import { ViewMembersPageModule } from '../modals/view-members/view-members.modul
 import { ViewMembersPage } from '../modals/view-members/view-members.page';
 import { HomeBll } from './home.bll';
 import { Booking, BookingData, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission } from './home.model';
+
+export const barcodeScannerFactory = () => {
+  const device = inject(DeviceService);
+  return device.isMobile() ? new BarcodeScanner() : null;
+};
+
+export const mapBllFactory = (injector: Injector) => {
+  const device = inject(DeviceService);
+  return device.isMobile() ? null : new MapBll(injector);
+};
 
 @Component({
   standalone: true,
@@ -29,7 +40,18 @@ import { Booking, BookingData, CommunityFeed, CommunityGroup, Favorite, Feed, Ge
     TranslateModule,
     ViewMembersPageModule
   ],
-  providers: [BarcodeScanner, MapBll, HomeBll]
+  providers: [
+    {
+      provide: BarcodeScanner,
+      useFactory: barcodeScannerFactory
+    },
+    {
+      provide: MapBll,
+      useFactory: mapBllFactory,
+      deps: [Injector]
+    },
+    HomeBll
+  ]
 })
 export class HomePage extends BasePage implements OnInit {
 
@@ -94,10 +116,11 @@ export class HomePage extends BasePage implements OnInit {
   constructor(
     public bll: HomeBll,
     private nav: NavController,
+    private device: DeviceService,
     private modalController: ModalController
   ) {
     super(bll);
-    this.isMobileDevice = bll.isMobileDevice;
+    this.isMobileDevice = this.device.isMobile();
     if (this.isMobileDevice) {
       this.qr = inject(BarcodeScanner);
       this.dmts = inject(DayMonthTranslateService);
@@ -341,29 +364,28 @@ export class HomePage extends BasePage implements OnInit {
 
   private getMap(): void {
     this.bll.storage.getMapFound().then((mapFound: any) => {
-      if (mapFound) {
-        this.bll.storage.getBuildingFloor().then((res: any) => {
-          if (res) {
-            this.location = res.location;
-            this.building = res.building;
-            this.floor = res.floor;
-            const floorId = this.floor.floorId;
-            const month = this.moment(this.start).month() + 1;
-            this.mapBll.getBookingRestrictions(floorId, month, this.start).then((date: any) => {
-              if (this.isDestroyed) {
-                return;
-              }
-              if (date) {
-                this.start = date;
-              }
-              if (this.mapBll) {
-                const date = this.moment(this.start).format('YYYY-MM-DD');
-                this.mapBll.getMapData(floorId, date, null, null, 'home-map-container');
-              }
-            });
-          }
-        });
+      if (!mapFound) {
+        return;
       }
+      this.bll.storage.getBuildingFloor().then((res: any) => {
+        if (res && this.mapBll) {
+          this.location = res.location;
+          this.building = res.building;
+          this.floor = res.floor;
+          const floorId = this.floor.floorId;
+          const month = this.moment(this.start).month() + 1;
+          this.mapBll.getBookingRestrictions(floorId, month, this.start).then((date: any) => {
+            if (this.isDestroyed) {
+              return;
+            }
+            if (date) {
+              this.start = date;
+            }
+            const startDate = this.moment(this.start).format('YYYY-MM-DD');
+            this.mapBll.getMapData(floorId, startDate, null, null, 'home-map-container');
+          });
+        }
+      });
     });
   }
 

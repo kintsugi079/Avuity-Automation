@@ -3,13 +3,10 @@ import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, catchError, finalize, take, throwError } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
 import { AlertService } from '../../services/alerts/alerts.service';
-import { DeviceService } from '../../services/device/device.service';
 import { Booking, BookingData, CommunityFeed, CommunityGroup, Favorite, Feed, GeneralAdmission, RemoveFavorite } from './home.model';
 
 @Injectable()
 export class HomeBll extends BaseBll {
-
-  isMobileDevice: boolean;
 
   private loadingSubject = new BehaviorSubject<boolean>(true);
   isLoading$ = this.loadingSubject.asObservable();
@@ -49,11 +46,9 @@ export class HomeBll extends BaseBll {
 
   constructor(
     injector: Injector,
-    public alert: AlertService,
-    private device: DeviceService
+    public alert: AlertService
   ) {
     super(injector);
-    this.isMobileDevice = this.device.isMobile();
   }
 
   async getHomeData(start: string, end: string): Promise<void> {
@@ -242,9 +237,7 @@ export class HomeBll extends BaseBll {
   }
 
   protected onDestroy(): void {
-    if (this.isMobileDevice) {
-      this.areaDetailsSubject.next(null);
-    }
+    this.areaDetailsSubject.next(null);
     super.onDestroy();
   }
 
