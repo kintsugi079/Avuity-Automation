@@ -48,7 +48,9 @@ import { PeopleBll } from './people.bll';
     {
       provide: MatDatepickerIntl,
       useClass: CustomMatDatepickerIntl
-    }
+    },
+    DetailBll,
+    PeopleBll
   ]
 })
 export class PeoplePage extends BasePage implements AfterViewInit {

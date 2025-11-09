@@ -20,7 +20,6 @@ const COMMON_PAGES: string[] = [
 ];
 
 // This have two responsibilities, one is AuthGuard and another MenuGuard
-// TODO: Split AuthGuard and MenuGuard. MenuGuard not needed for TabsRoute
 export const AuthGuard: CanActivateFn = (
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
@@ -116,7 +115,7 @@ export const HomeGuard: CanActivateFn = (
     return new Promise(async (resolve, _reject) => {
         if (device.isMobile()) {
             router.navigate(['/tabs/home'], { replaceUrl: true });
-            resolve(true);
+            resolve(false);
             return;
         }
         const user: any = await storage.getUser();
