@@ -427,6 +427,7 @@ export class ReserveBookingBll extends BaseBll {
         ).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDates, isPreSelected);
+        console.log(totalSumw, this.weeklyLimit, userBookedDates)
         if (totalSumw >= this.weeklyLimit) {
           const range: any = [];
           weekRange.forEach((wr) => {
