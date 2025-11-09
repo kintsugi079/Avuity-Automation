@@ -1,24 +1,44 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { MatCalendar, MatDatepickerIntl } from '@angular/material/datepicker';
-import { ModalController, NavController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { DateAdapter, MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
+import { MatCalendar, MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
+import { IonicModule, ModalController, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
+import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapter';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
 import { BaseMoment } from '../../../commons/base.moment';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 import { DetailBll } from './detail.bll';
-import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
-import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
-import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapter';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-people-detail',
   templateUrl: './detail.page.html',
   styleUrls: ['./detail.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    TranslateModule
+  ],
   providers: [
-    { provide: DateAdapter, useClass: LocalizedDateAdapter },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
-    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl }
+    {
+      provide: DateAdapter,
+      useClass: LocalizedDateAdapter
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: DATE_FORMATS
+    },
+    {
+      provide: MatDatepickerIntl,
+      useClass: CustomMatDatepickerIntl
+    }
   ]
 })
 export class DetailPage extends BaseMoment implements OnInit {

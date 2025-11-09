@@ -34,7 +34,7 @@ const routes: Routes = [
       },
       {
         path: 'people',
-        loadChildren: () => import('../people/people.module').then(m => m.PeoplePageModule),
+        loadComponent: () => import('../people/people.page').then(m => m.PeoplePage),
         canActivate: [AuthGuard]
       },
       {

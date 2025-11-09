@@ -1,16 +1,16 @@
-export class Groups{
-    data: group
+export class Groups {
+    data: Group
     message: string
     statusCode: number
 }
 
-export class group{
+export class Group {
     GroupId: number
     GroupName: string
-    members:[]
+    members: []
 }
 
-export class user{
+export class User {
     UserId: number
     email: string
     firstName: string

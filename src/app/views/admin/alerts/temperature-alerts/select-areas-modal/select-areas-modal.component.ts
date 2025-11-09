@@ -55,7 +55,7 @@ export class SelectAreasModalComponent extends Base implements OnInit {
   }
 
   get overlay(): any {
-    return this.tooltip as any;
+    return this.tooltip;
   }
 
   get isTooltipVisible(): boolean {

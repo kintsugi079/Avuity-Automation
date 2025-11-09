@@ -288,9 +288,9 @@ export class UserBookingsPage extends BaseReport implements OnInit {
   toggleGuestBookings(): void {
     this.showGuestBookingsOnly = !this.showGuestBookingsOnly;
     if (this.showGuestBookingsOnly) {
-      (this.filters as any).isGuest = 1;
+      this.filters.isGuest = 1;
     } else {
-      delete (this.filters as any).isGuest;
+      delete this.filters.isGuest;
     }
     this.loadUserBookings(true);
   }

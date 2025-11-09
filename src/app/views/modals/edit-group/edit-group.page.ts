@@ -1,17 +1,27 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { ModalController } from '@ionic/angular';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { IonicModule, ModalController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable, take } from 'rxjs';
 import { DeviceService } from '../../../services/device/device.service';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { EditGroupBll } from './edit-group.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-edit-group',
   templateUrl: './edit-group.page.html',
   styleUrls: ['./edit-group.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatDialogModule,
+    TranslateModule
+  ],
   providers: [EditGroupBll]
 })
 export class EditGroupPage implements OnInit {

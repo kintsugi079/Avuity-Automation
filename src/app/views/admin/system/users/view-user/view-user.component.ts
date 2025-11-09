@@ -81,7 +81,7 @@ export class ViewUserComponent extends BaseMoment implements OnInit {
   }
 
   get isInternal(): boolean {
-    return (this.user as any)?.utype === 'internal';
+    return (this.user as any)?.utype == 'internal';
   }
 
   constructor(

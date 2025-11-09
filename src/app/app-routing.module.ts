@@ -63,7 +63,7 @@ const routes: Routes = [
   },
   {
     path: 'groups',
-    loadChildren: () => import('./views/groups/groups.module').then(m => m.GroupsPageModule),
+    loadComponent: () => import('./views/groups/groups.page').then(m => m.GroupsPage),
     canActivate: [AuthGuard]
   },
   {
@@ -77,7 +77,7 @@ const routes: Routes = [
   },
   {
     path: 'people',
-    loadChildren: () => import('./views/people/people.module').then(m => m.PeoplePageModule),
+    loadComponent: () => import('./views/people/people.page').then(m => m.PeoplePage),
     canActivate: [AuthGuard]
   },
   {

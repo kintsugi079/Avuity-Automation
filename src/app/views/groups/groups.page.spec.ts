@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { GroupsPage } from './groups.page';
 
 describe('GroupsPage', () => {
@@ -9,7 +8,7 @@ describe('GroupsPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ GroupsPage ],
+      declarations: [GroupsPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

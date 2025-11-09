@@ -1,13 +1,18 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-view-group-members',
   templateUrl: './view-group-members.page.html',
   styleUrls: ['./view-group-members.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule
+  ]
 })
 export class ViewGroupMembersPage {
 
