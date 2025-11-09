@@ -415,7 +415,7 @@ export class ReserveBookingBll extends BaseBll {
       const userBookedDates: string[] = [];
       brs.userBookedDates.forEach((date: any) => {
         if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
-          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').format('YYYY-MM-DD') == date)) {
+          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
           userBookedDates.push(date);
         }
       });
@@ -427,6 +427,7 @@ export class ReserveBookingBll extends BaseBll {
         ).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDates, isPreSelected);
+        console.log(totalSumw, this.weeklyLimit, userBookedDates)
         if (totalSumw >= this.weeklyLimit) {
           const range: any = [];
           weekRange.forEach((wr) => {

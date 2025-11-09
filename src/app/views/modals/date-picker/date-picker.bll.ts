@@ -6,6 +6,7 @@ import { catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
 import { Language } from '../../../commons/i18n.model';
 import { Organizer } from '../../../commons/organizer';
+import { co } from 'node_modules/@fullcalendar/core/internal-common';
 
 @Injectable()
 export class DatePickerBll extends BaseBll {
@@ -252,7 +253,7 @@ export class DatePickerBll extends BaseBll {
       const userBookedDates: string[] = [];
       res.userBookedDates.forEach((date: any) => {
         if (this.myBookings.find((x: any) => (!x.organizer || x.organizer == this.organizer?.email)
-          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').format('YYYY-MM-DD') == date)) {
+          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
           userBookedDates.push(date);
         }
       });
@@ -265,6 +266,7 @@ export class DatePickerBll extends BaseBll {
         ).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDate, type, isPreSelected);
+        console.log(totalSumw, this.weeklyLimit, userBookedDates)
         if (totalSumw >= this.weeklyLimit) {
           const range: any[] = [];
           weekRange.forEach((wr: any) => {
