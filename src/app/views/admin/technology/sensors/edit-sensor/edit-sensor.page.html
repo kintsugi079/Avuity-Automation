@@ -8,7 +8,7 @@
 </ion-header>
 
 <ion-content *ngIf="bll.notFound">
-  <div class="bg-red-400 m-4 p-4 rounded-md border-2 border-[#ededed]">
+  <div class="bg-red-400 m-4 p-4 rounded-md border-2 border-[#EDEDED]">
     <ion-label class="text-center text-lg text-white single-line">
       Sensor not found for SensorId <strong>{{sensorId}}</strong>
     </ion-label>
@@ -16,8 +16,8 @@
 </ion-content>
 
 <ion-content *ngIf="sensor?.sensorTypeName === 'MONNIT_PIR'">
-  <div class="content w-full flex flex-col bg-[#ececfb]">
-    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#ededed]">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
       <section>
         <div class="field">
           <p class="text-gray-800 font-medium text-sm py-1">Network</p>
@@ -143,8 +143,8 @@
 </ion-content>
 
 <ion-content *ngIf="sensor?.sensorTypeName === 'OCCUPANCY_SENSOR'">
-  <div class="content w-full flex flex-col bg-[#ececfb]">
-    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#ededed]">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
       <mat-tab-group mat-stretch-tabs class="mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
         [selectedIndex]="selectedIndex">
         <mat-tab label="Sensor Configuration"></mat-tab>
@@ -462,8 +462,8 @@
 </ion-content>
 
 <ion-content *ngIf="sensor?.sensorTypeName === 'VUAI_SENSOR'">
-  <div class="content w-full flex flex-col bg-[#ececfb]">
-    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#ededed]">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
       <mat-tab-group mat-stretch-tabs class="mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
         [selectedIndex]="selectedIndex">
         <mat-tab label="VuAI Sensor Configuration"></mat-tab>
@@ -835,8 +835,8 @@
 </ion-content>
 
 <ion-content *ngIf="sensor?.sensorTypeName === 'XOVIS_SENSOR'">
-  <div class="content w-full flex flex-col bg-[#ececfb]">
-    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#ededed]">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
       <mat-tab-group mat-stretch-tabs class="mat-elevation-z2" (selectedTabChange)="onTabChanged($event);"
         [selectedIndex]="selectedIndex">
         <mat-tab label="Sensor Configuration"></mat-tab>
@@ -1141,8 +1141,8 @@
 </ion-content>
 
 <ion-content *ngIf="sensor?.sensorTypeName === 'MS_PIR'">
-  <div class="content w-full flex flex-col bg-[#ececfb]">
-    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#ededed]">
+  <div class="content w-full flex flex-col bg-[#ECECFB]">
+    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
       <section>
         <div class="field">
           <p class="text-gray-800 font-medium text-sm py-1">Network</p>

@@ -16,11 +16,11 @@
 </ion-header>
 
 <ion-content>
-  <div id="dataToExport" class="w-full h-full flex bg-[#ececfb] flex-col overflow-scroll">
+  <div id="dataToExport" class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
     <!--Content-->
     <div id="filter-chart">
       <!-- Filters -->
-      <div class="bg-white m-4 p-4 rounded-md border-2 border-[#ededed]">
+      <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
         <div class="w-full h-full flex px-2">
           <div class="w-full flex flex-col gap-y-4">
             <div class="flex flex-row space-x-2">
@@ -170,7 +170,7 @@
       <div [hidden]="!showAreaCategoryAnalysisChart">
         <div class="rounded-md bg-white shadow-lg mx-4">
 
-          <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#ededed]  pr-[2rem] pl-8 py-3">
+          <div class="flex flex-row justify-between space-x-1 border-b-2 border-[#EDEDED]  pr-[2rem] pl-8 py-3">
             <div class="flex items-center space-x-1">
               <ion-label class="text-md text-black">Area Category</ion-label>
               <!--Code Block for white tooltip starts-->
@@ -275,7 +275,7 @@
     <!-- EndRegion: area category - canvas -->
 
     <!--Region: show by area type - table  -->
-    <div [hidden]="!showAreaTypeTable" class="px-5 m-4 shadow-xl border-b-2 border-[#ededed] bg-white">
+    <div [hidden]="!showAreaTypeTable" class="px-5 m-4 shadow-xl border-b-2 border-[#EDEDED] bg-white">
       <div class="flex  px-2 py-3" (click)="bool1 = !bool1">
         <div class="flex flex-row items-center w-full space-x-1">
           <ion-label class="text-md text-black">Show By Area Type</ion-label>
@@ -397,7 +397,7 @@
 
     <!--Region: show all areas - table  -->
 
-    <div class="px-5 m-4 shadow-xl border-b-2 border-[#ededed] bg-white" [hidden]="!showAreaTable">
+    <div class="px-5 m-4 shadow-xl border-b-2 border-[#EDEDED] bg-white" [hidden]="!showAreaTable">
       <div (click)="bool2 = !bool2" class="flex  px-2 py-3">
         <div class="flex flex-row items-center w-full space-x-1">
           <ion-label class="text-md text-black">Show All Areas</ion-label>
