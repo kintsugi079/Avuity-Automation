@@ -1,8 +1,8 @@
 <ion-header>
   <div class="rounded-lg bg-gray-100 py-2 pl-7 pr-2 flex items-center justify-between">
-    <label class="text-gray-700 font-semibold pt-1">{{ 'General.bookings' | translate }}</label>
+    <label class="text-gray-700 font-semibold pt-1">{{'General.bookings' | translate}}</label>
     <button (click)="closeModal()">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
+      <svg xmlns="http://www.w3.org/2000/svg" class="size-6 text-gray-700" fill="none" viewBox="0 0 24 24"
         stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
@@ -19,7 +19,7 @@
       *ngIf="cb.AreaId !== null ? (cb.StartTs | date: 'yyyy-MM-dd') === (dateString) : (cb.date | date: 'yyyy-MM-dd') === (dateString)">
       <div class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
         <div *ngIf="(cb.AreaId === null)">
-          <span class="text-gray-700 font-normal text-sm">{{ 'General.general-admission' | translate}}</span>
+          <span class="text-gray-700 font-normal text-sm">{{'General.general-admission' | translate}}</span>
         </div>
         <div class="flex justify-between">
           <div class="mt-2 flex items-center gap-x-1">
@@ -124,8 +124,10 @@
             <span class="text-gray-600 font-semibold">
               {{b.areaName}}
             </span>
-            <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in"
-              [class.icon-32]="!isMobileDevice">check_circle</mat-icon>
+            <!-- <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in" [class.icon-32]="!isMobileDevice">check_circle</mat-icon> -->
+            <ng-container *ngIf="b.checkinStatus == 'true'">
+              <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
+            </ng-container>
           </div>
           <span class="text-gray-600 font-normal text-sm">
             {{b.floorName}} {{b.buildingName}}
@@ -229,3 +231,20 @@
     </div>
   </div>
 </ion-content>
+
+<ng-template #checkedInTag>
+  <ng-container *ngIf="isMobileDevice; else elseBlock">
+    <div
+      class="flex flex-row items-center gap-x-1 px-1.5 py-0.5 border-[1px] border-primary rounded-md shadow-sm text-primary cursor-default">
+      <mat-icon class="icon-22">check_circle</mat-icon>
+      <span class="text-xs">Checked In</span>
+    </div>
+  </ng-container>
+  <ng-template #elseBlock>
+    <div
+      class="flex flex-row items-center gap-x-2 px-2 py-1 border border-primary rounded-md shadow-sm text-primary cursor-default">
+      <mat-icon class="icon-28">check_circle</mat-icon>
+      <span class="text-base">Checked In</span>
+    </div>
+  </ng-template>
+</ng-template>

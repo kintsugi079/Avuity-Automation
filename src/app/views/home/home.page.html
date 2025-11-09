@@ -81,7 +81,10 @@
             <div class="mt-4 flex flex-col">
               <div class="flex flex-row items-center justify-between">
                 <span class="text-gray-700">{{b.areaName}}</span>
-                <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon>
+                <!-- <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon> -->
+                <ng-container *ngIf="b.checkinStatus == 'true'">
+                  <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
+                </ng-container>
               </div>
               <div class="flex gap-2">
                 <span class="text-sm text-gray-500">
@@ -203,7 +206,10 @@
                     <span class="text-gray-700 font-normal px-2">
                       <strong>{{booking.areaName}}</strong>
                     </span>
-                    <mat-icon *ngIf="booking.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon>
+                    <!-- <mat-icon *ngIf="booking.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon> -->
+                    <ng-container *ngIf="booking.checkinStatus == 'true'">
+                      <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
+                    </ng-container>
                   </div>
 
                   <div class="flex">
@@ -242,7 +248,10 @@
                       <span class="text-gray-700 font-normal px-2">
                         <strong>{{g.floorName}}</strong>
                       </span>
-                      <mat-icon *ngIf="g.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon>
+                      <!-- <mat-icon *ngIf="g.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon> -->
+                      <ng-container *ngIf="g.checkinStatus == 'true'">
+                        <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
+                      </ng-container>
                     </div>
                     <div class="mt-2 gap-x-2">
                       <div class="flex items-center justify-between">
@@ -556,7 +565,11 @@
                     <span class="text-gray-600 font-semibold">
                       {{b.areaName}}
                     </span>
-                    <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in icon-32">check_circle</mat-icon>
+                    <!-- <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in icon-32">check_circle</mat-icon> -->
+                    <ng-container *ngIf="b.checkinStatus == 'true'">
+                      <ng-container *ngTemplateOutlet="checkedInTag">
+                      </ng-container>
+                    </ng-container>
                   </div>
                   <div class="cursor-pointer -ml-1">
                     <ion-chip class="bg-primary-background-light rounded-md">
@@ -625,7 +638,10 @@
                   <span class="text-gray-600 font-semibold">
                     {{g.floorName}}
                   </span>
-                  <mat-icon *ngIf="g.checkinStatus == 'true'" class="checked-in icon-32">check_circle</mat-icon>
+                  <!-- <mat-icon *ngIf="g.checkinStatus == 'true'" class="checked-in icon-32">check_circle</mat-icon> -->
+                  <ng-container *ngIf="g.checkinStatus == 'true'">
+                    <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
+                  </ng-container>
                 </div>
                 <div class="flex flex-row justify-between items-center -ml-1">
                   <div>
@@ -878,3 +894,20 @@
     </div>
   </div>
 </ng-container>
+
+<ng-template #checkedInTag>
+  <ng-container *ngIf="isMobileDevice; else elseBlock">
+    <div
+      class="flex flex-row items-center gap-x-1 px-1.5 py-0.5 border-[1px] border-primary rounded-md shadow-sm text-primary cursor-default">
+      <mat-icon class="icon-22">check_circle</mat-icon>
+      <span class="text-xs">Checked In</span>
+    </div>
+  </ng-container>
+  <ng-template #elseBlock>
+    <div
+      class="flex flex-row items-center gap-x-2 px-2 py-1 border border-primary rounded-md shadow-sm text-primary cursor-default">
+      <mat-icon class="icon-28">check_circle</mat-icon>
+      <span class="text-base">Checked In</span>
+    </div>
+  </ng-template>
+</ng-template>

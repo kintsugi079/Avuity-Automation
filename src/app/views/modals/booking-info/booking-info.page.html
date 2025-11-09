@@ -50,7 +50,7 @@
             </ion-spinner>
           </div>
         </div>
-        <div *ngIf="!isLoading" class="flex items-center">
+        <div *ngIf="!isLoading" class="flex items-center gap-x-2">
           <ng-container
             *ngIf="allowedBooking && !isBeforeCurrentDate && !isCheckedIn && ((myBooking?.genAd == true || !myBooking?.areaId) && isGeneralAdmission != false) && !isScanSpace">
             <svg *ngIf="(!isCalendar || myBooking?.myBooking)" (click)="editBooking()"
@@ -70,7 +70,10 @@
             </svg>
           </ng-container>
 
-          <mat-icon *ngIf="showCheckinInfo" class="checked-in icon-32 mr-1">check_circle</mat-icon>
+          <!-- <mat-icon *ngIf="showCheckinInfo" class="checked-in icon-32 mr-1">check_circle</mat-icon> -->
+          <ng-container *ngIf="showCheckinInfo">
+            <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
+          </ng-container>
 
           <ion-icon *ngIf="isFavorite === 0" src="./../../../../assets/icon/svg/heart-outline.svg" class="text-primary"
             size="medium" (click)="addFavorite()">
@@ -252,3 +255,20 @@
     </button>
   </div>
 </ion-footer>
+
+<ng-template #checkedInTag>
+  <ng-container *ngIf="isMobileDevice; else elseBlock">
+    <div
+      class="flex flex-row items-center gap-x-1 px-1.5 py-0.5 border-[1px] border-primary rounded-md shadow-sm text-primary cursor-default">
+      <mat-icon class="icon-22">check_circle</mat-icon>
+      <span class="text-xs">Checked In</span>
+    </div>
+  </ng-container>
+  <ng-template #elseBlock>
+    <div
+      class="flex flex-row items-center gap-x-2 px-2 py-1 border border-primary rounded-md shadow-sm text-primary cursor-default">
+      <mat-icon class="icon-28">check_circle</mat-icon>
+      <span class="text-base">Checked In</span>
+    </div>
+  </ng-template>
+</ng-template>

@@ -1174,3 +1174,21 @@ mat-year-view .mat-calendar-body-cell {
   border-top-left-radius: 0;
   border-top-right-radius: 0;
 }
+
+.primary-svg path {
+  fill: var(--primary);
+}
+
+.icon-28 {
+  width: 28px !important;
+  height: 28px !important;
+  line-height: 28px !important;
+  font-size: 28px !important;
+}
+
+.icon-22 {
+  width: 22px !important;
+  height: 22px !important;
+  line-height: 22px !important;
+  font-size: 22px !important;
+}
