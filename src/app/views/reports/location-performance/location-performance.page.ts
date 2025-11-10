@@ -32,9 +32,11 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
   loadCount: number = 0;
   locationChartReady: boolean = false;
   buildingChartReady: boolean = false;
-  styles: any[];
   locationForm: FormGroup;
   visibleLocations: any = [];
+
+  styles: google.maps.MapTypeStyle[];
+  mapOptions: google.maps.MapOptions;
   googleMapId: string = env.googleMapsMapId;
 
   get legends(): RangeParamValue[] {
@@ -72,6 +74,9 @@ export class LocationPerformancePage extends BaseReport implements OnInit {
         stylers: [{ visibility: "off" }]
       }
     ];
+
+    const hasMapId = !!this.googleMapId;
+    this.mapOptions = hasMapId ? {} : { styles: this.styles };
 
     this.addSubscription(this.bll.route.queryParams.subscribe(params => {
       if (!params || !Object.keys(params).length) {
