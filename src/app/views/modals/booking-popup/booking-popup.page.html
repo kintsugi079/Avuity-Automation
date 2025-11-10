@@ -124,7 +124,6 @@
             <span class="text-gray-600 font-semibold">
               {{b.areaName}}
             </span>
-            <!-- <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in" [class.icon-32]="!isMobileDevice">check_circle</mat-icon> -->
             <ng-container *ngIf="b.checkinStatus == 'true'">
               <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
             </ng-container>

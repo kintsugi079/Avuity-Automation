@@ -81,7 +81,6 @@
             <div class="mt-4 flex flex-col">
               <div class="flex flex-row items-center justify-between">
                 <span class="text-gray-700">{{b.areaName}}</span>
-                <!-- <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon> -->
                 <ng-container *ngIf="b.checkinStatus == 'true'">
                   <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
                 </ng-container>
@@ -206,7 +205,6 @@
                     <span class="text-gray-700 font-normal px-2">
                       <strong>{{booking.areaName}}</strong>
                     </span>
-                    <!-- <mat-icon *ngIf="booking.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon> -->
                     <ng-container *ngIf="booking.checkinStatus == 'true'">
                       <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
                     </ng-container>
@@ -248,7 +246,6 @@
                       <span class="text-gray-700 font-normal px-2">
                         <strong>{{g.floorName}}</strong>
                       </span>
-                      <!-- <mat-icon *ngIf="g.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon> -->
                       <ng-container *ngIf="g.checkinStatus == 'true'">
                         <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
                       </ng-container>
@@ -256,9 +253,6 @@
                     <div class="mt-2 gap-x-2">
                       <div class="flex items-center justify-between">
                         <div class="grid pl-2">
-                          <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
-                                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                        </svg> -->
                           <span class="text-xs text-gray-700 pb-1">
                             {{'General.general-admission'|translate}}
                           </span>
@@ -565,7 +559,6 @@
                     <span class="text-gray-600 font-semibold">
                       {{b.areaName}}
                     </span>
-                    <!-- <mat-icon *ngIf="b.checkinStatus == 'true'" class="checked-in icon-32">check_circle</mat-icon> -->
                     <ng-container *ngIf="b.checkinStatus == 'true'">
                       <ng-container *ngTemplateOutlet="checkedInTag">
                       </ng-container>
@@ -638,7 +631,6 @@
                   <span class="text-gray-600 font-semibold">
                     {{g.floorName}}
                   </span>
-                  <!-- <mat-icon *ngIf="g.checkinStatus == 'true'" class="checked-in icon-32">check_circle</mat-icon> -->
                   <ng-container *ngIf="g.checkinStatus == 'true'">
                     <ng-container *ngTemplateOutlet="checkedInTag"></ng-container>
                   </ng-container>
