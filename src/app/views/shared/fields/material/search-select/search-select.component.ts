@@ -133,14 +133,14 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
 
   ngAfterViewInit(): void {
     if (this.model) {
-      const val = this.value;
-      if (!this.skipEmitInitial && val) {
+      const value = this.value;
+      if (!this.skipEmitInitial && value) {
         const to = setTimeout(() => {
           if (this.isDestroyed) {
             return;
           }
           clearTimeout(to);
-          this.change$.emit(val);
+          this.change$.emit(value);
         });
       }
       this.addSubscription(this.model.valueChanges.subscribe(value => {
@@ -150,14 +150,14 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
           this.change$.emit(null);
         }
       }));
-      if (this.requireSelection) {
-        this.addSubscription(this.trigger.panelClosingActions.subscribe(e => {
-          if (!e?.source) {
-            this.model.setValue('');
-            this.trigger.closePanel();
-          }
-        }));
-      }
+      // if (this.requireSelection) {
+      //   this.addSubscription(this.trigger.panelClosingActions.subscribe(e => {
+      //     if (!e?.source) {
+      //       this.model.setValue('');
+      //       this.trigger.closePanel();
+      //     }
+      //   }));
+      // }
     }
     this.addSubscription(this.auto.opened.subscribe(() => {
       const options = this.auto.options;

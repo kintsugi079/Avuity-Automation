@@ -61,7 +61,7 @@
           </ion-label>
           <mat-search-select placeholder="{{'General.select-organizer' | translate}}" [options]="organizers"
             [model]="getControl('organizer')" valueKey="UserId" labelKey="username" [styles]="fieldStyles"
-            (modelChange)="onOrganizerChanged($event)" optionLabel skipEmitInitial lazyLoaded>
+            (modelChange)="onOrganizerChanged($event)" optionLabel skipEmitInitial lazyLoaded requireSelection>
           </mat-search-select>
         </div>
       </ion-item>
@@ -74,7 +74,7 @@
         </ion-label>
         <mat-search-select placeholder="{{'General.select-location' | translate}}" [options]="assets?.locations"
           [model]="getControl('location')" valueKey="locationId" labelKey="locationName"
-          (modelChange)="onLocationChanged()" [styles]="fieldStyles" optionLabel skipEmitInitial>
+          (modelChange)="onLocationChanged()" [styles]="fieldStyles" optionLabel skipEmitInitial requireSelection>
         </mat-search-select>
       </div>
     </ion-item>
@@ -86,7 +86,7 @@
         </ion-label>
         <mat-single-select [disabled]="!location" [options]="assets?.buildings" [model]="getControl('building')"
           placeholder="{{'General.select-building' | translate}}" labelKey="buildingName" valueKey="buildingId"
-          (modelChange)="onBuildingChanged()" [styles]="fieldStyles" optionLabel hideVoidOption>
+          (modelChange)="onBuildingChanged()" [styles]="fieldStyles" optionLabel hideVoidOption requireSelection>
         </mat-single-select>
       </div>
     </ion-item>
@@ -98,7 +98,7 @@
         </ion-label>
         <mat-search-select [disabled]="!building" [options]="assets?.floors" [model]="getControl('floor')"
           placeholder="{{'General.select-floor' | translate}}" labelKey="floorName" valueKey="floorId"
-          (modelChange)="onFloorChanged()" [styles]="fieldStyles" optionLabel skipEmitInitial>
+          (modelChange)="onFloorChanged()" [styles]="fieldStyles" optionLabel skipEmitInitial requireSelection>
         </mat-search-select>
       </div>
     </ion-item>
@@ -115,7 +115,7 @@
     </ion-label>
     <button
       class="text-primary inline-flex items-center rounded border border-primary ring-1 ring-primary mr-0.5 bg-white px-2 py-1 text-xs font-medium shadow-sm disabled:ring-gray-300 disabled:text-gray-300"
-      [disabled]="!floor" (click)="popupDatePicker($event)">
+      [disabled]="form.invalid" (click)="popupDatePicker($event)">
       {{'General.choose-dates' | translate}}
     </button>
   </ion-item>

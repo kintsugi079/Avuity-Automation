@@ -140,7 +140,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
   }
 
   get valid(): boolean {
-    return this.form.valid && !this.timeError && !!this.date
+    return this.form.valid && !this.timeError && !!this.date;
   }
 
   private get organizerId(): string | null {
@@ -647,8 +647,8 @@ export class MapDetailsComponent extends BasePage implements OnInit {
     }
   }
 
-  async popupDatePicker(e: Event): Promise<any> {
-    const opts = this.isMobileDevice ? {} : { event: e };
+  async popupDatePicker(event: Event): Promise<any> {
+    const opts = this.isMobileDevice ? {} : { event };
     const popover = await this.popoverController.create({
       component: DatePickerPage,
       cssClass: this.isMobileDevice ? 'popover-content-mobile' : 'popover-content-web',
@@ -666,12 +666,12 @@ export class MapDetailsComponent extends BasePage implements OnInit {
 
     await popover.present();
 
-    const datePickerData = await popover.onDidDismiss();
-    if (datePickerData.data) {
+    const data = await popover.onDidDismiss();
+    if (data.data) {
       delete this.fromRestrictions;
       const loc = this.location;
       this.timeZone = this.allLocations.find(l => l.locationId == loc)?.timeZone;
-      this.date = this.moment(datePickerData.data).format('YYYY-MM-DD');
+      this.date = this.moment(data.data).format('YYYY-MM-DD');
       this.resetStartEndTime(
         this.buildingSelected?.bookingStartTime || '08:00 AM',
         this.buildingSelected?.bookingEndTime || '05:00 PM'

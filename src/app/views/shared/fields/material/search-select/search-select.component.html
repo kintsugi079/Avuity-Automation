@@ -14,8 +14,8 @@
     <div class="mat-mdc-select-arrow"></div>
   </div>
 </div>
-<mat-autocomplete #auto="matAutocomplete" [autoActiveFirstOption]="activateFirst" [displayWith]="displayFn.bind(this)"
-  (optionSelected)="selected($event)">
+<mat-autocomplete #auto="matAutocomplete" [requireSelection]="requireSelection" [autoActiveFirstOption]="activateFirst"
+  [displayWith]="displayFn.bind(this)" (optionSelected)="selected($event)">
   <mat-option *ngFor="let option of filteredOptions" [value]="getValue(option)" [disabled]="isOptionDisabled(option)"
     [class.highlight]="getValue(option) == value">
     <ng-container *ngIf="isOptionDisabled(option); else elseBlock">
