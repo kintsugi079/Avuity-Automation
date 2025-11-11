@@ -17,7 +17,7 @@ import { ApiService } from '../../../services/api/api.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { DayMonthTranslateService } from '../../../services/i18n/day-month-translate.service';
 import { StorageService } from '../../../services/storage/storage.service';
-import { equalsIgnoreCase, focusElement } from '../../../utils/utils';
+import { equalsIgnoreCase, focusElement, isPositiveNonZero } from '../../../utils/utils';
 import { DatePickerPage } from '../../../views/modals/date-picker/date-picker.page';
 import { MatSearchSelectComponent } from '../../shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../shared/fields/material/single-select/single-select.component';
@@ -140,7 +140,11 @@ export class MapDetailsComponent extends BasePage implements OnInit {
   }
 
   get valid(): boolean {
-    return this.form.valid && !this.timeError && !!this.date;
+    return this.isValidForm && !this.timeError && !!this.date;
+  }
+
+  get isValidForm(): boolean {
+    return this.form.valid && isPositiveNonZero(this.floor);
   }
 
   private get organizerId(): string | null {

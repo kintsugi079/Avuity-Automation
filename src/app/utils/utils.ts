@@ -118,6 +118,10 @@ export function toFixed(value: number): any {
     return value ? parseFloat(`${value}`).toFixed(2) : value;
 }
 
+export function isPositiveNonZero(num: any): boolean {
+    return isFinite(num) && num > 0;
+}
+
 export function stopEvent(event: any): void {
     if (!event) {
         return;

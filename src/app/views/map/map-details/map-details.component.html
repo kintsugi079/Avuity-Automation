@@ -115,7 +115,7 @@
     </ion-label>
     <button
       class="text-primary inline-flex items-center rounded border border-primary ring-1 ring-primary mr-0.5 bg-white px-2 py-1 text-xs font-medium shadow-sm disabled:ring-gray-300 disabled:text-gray-300"
-      [disabled]="form.invalid" (click)="popupDatePicker($event)">
+      [disabled]="isOperationRunning || !isValidForm" (click)="popupDatePicker($event)">
       {{'General.choose-dates' | translate}}
     </button>
   </ion-item>
