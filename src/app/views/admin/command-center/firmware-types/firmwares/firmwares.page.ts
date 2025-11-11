@@ -1,9 +1,15 @@
 import { SelectionChange } from '@angular/cdk/collections';
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSort, Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { take } from 'rxjs';
+import { NoDataFoundComponent } from 'src/app/views/shared/fallback/no-data-found/no-data-found.component';
 import { BasePage } from '../../../../../commons/base.page';
 import { copy } from '../../../../../utils/copy';
 import { EditFirmwareDialogComponent } from '../edit-firmware-dialog/edit-firmware-dialog.component';
@@ -11,10 +17,20 @@ import { FirmwareTypesBll } from '../firmware-types.bll';
 import { DeviceType, Firmware, FirmwareType } from '../firmware-types.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'firmwares',
   templateUrl: './firmwares.page.html',
-  styleUrls: ['./firmwares.page.scss']
+  styleUrls: ['./firmwares.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    NoDataFoundComponent
+  ]
 })
 export class FirmwaresPage extends BasePage implements OnInit {
 

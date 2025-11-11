@@ -1,10 +1,17 @@
+import { CommonModule } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import { Component, ElementRef, Input, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatRadioModule } from '@angular/material/radio';
 import { finalize, take } from 'rxjs';
 import { Base } from '../../../../../commons/base';
+import { DirectivesModule } from '../../../../../directives/directives.module';
 import { ApiService } from '../../../../../services/api/api.service';
 import { ToastService } from '../../../../../services/toast/toast.service';
 import { isNullOrWhitespace } from '../../../../../utils/utils';
+import { SingleSelectComponent } from '../../../../../views/shared/fields/single-select/single-select.component';
 import { FirmwareTypesBll } from '../firmware-types.bll';
 import { Client, DeviceType, FirmwareType } from '../firmware-types.model';
 
@@ -15,10 +22,19 @@ export interface ModalData {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-edit-firmware-type-modal',
   templateUrl: './edit-firmware-type-modal.component.html',
-  styleUrls: ['./edit-firmware-type-modal.component.scss']
+  styleUrls: ['./edit-firmware-type-modal.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatButtonModule,
+    MatProgressBarModule,
+    MatRadioModule,
+    SingleSelectComponent,
+    DirectivesModule
+  ]
 })
 export class EditFirmwareTypeModalComponent extends Base implements OnInit {
 

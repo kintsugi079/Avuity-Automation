@@ -1,19 +1,39 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSort, Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
+import { DirectivesModule } from '../../../../directives/directives.module';
 import { copy } from '../../../../utils/copy';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { EditNetworkTypeDialogComponent } from './edit-network-type-dialog/edit-network-type-dialog.component';
 import { NetworkTypesBll } from './network-types.bll';
 import { NetworkType } from './network-types.model';
 
 @Component({
-   standalone: false,
+  standalone: true,
   selector: 'app-network-types',
   templateUrl: './network-types.page.html',
   styleUrls: ['./network-types.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    DirectivesModule,
+    NoDataFoundComponent
+  ],
   providers: [NetworkTypesBll]
 })
 export class NetworkTypesPage extends BasePage implements OnInit {

@@ -572,27 +572,27 @@ const commandCenterRoutes: Route = {
   children: [
     {
       path: 'client-dashboard',
-      loadChildren: () => import('./views/admin/command-center/client-dashboard/client-dashboard.module').then(m => m.ClientDashboardPageModule)
+      loadComponent: () => import('./views/admin/command-center/client-dashboard/client-dashboard.page').then(m => m.ClientDashboardPage)
     },
     {
       path: 'battery-status',
-      loadChildren: () => import('./views/admin/command-center/battery-status/battery-status.module').then(m => m.BatteryStatusPageModule),
+      loadComponent: () => import('./views/admin/command-center/battery-status/battery-status.page').then(m => m.BatteryStatusPage),
     },
     {
       path: 'battery-types',
-      loadChildren: () => import('./views/admin/command-center/battery-types/battery-types.module').then(m => m.BatteryTypesModule),
+      loadComponent: () => import('./views/admin/command-center/battery-types/battery-types.page').then(m => m.BatteryTypesPage),
     },
     {
       path: 'firmware-management',
-      loadChildren: () => import('./views/admin/command-center/firmware-types/firmware-types.module').then(m => m.FirmwareTypesModule),
+      loadComponent: () => import('./views/admin/command-center/firmware-types/firmware-types.page').then(m => m.FirmwareTypesPage),
     },
     {
       path: 'firmware-deployment',
-      loadChildren: () => import('./views/admin/command-center/firmware-deployment/firmware-deployment.module').then(m => m.FirmwareDeploymentPageModule),
+      loadComponent: () => import('./views/admin/command-center/firmware-deployment/firmware-deployment.page').then(m => m.FirmwareDeploymentPage),
     },
     {
       path: 'network-types',
-      loadChildren: () => import('./views/admin/command-center/network-types/network-types.module').then(m => m.NetworkTypesModule),
+      loadComponent: () => import('./views/admin/command-center/network-types/network-types.page').then(m => m.NetworkTypesPage),
     },
     {
       path: '**',
