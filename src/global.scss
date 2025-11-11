@@ -720,10 +720,19 @@ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
 $small-icon-size: 18px;
 $small-icon-button-size: 26px;
 
+.small-icon {
+  width: $small-icon-size !important;
+  height: $small-icon-size !important;
+  line-height: $small-icon-size !important;
+}
+
 .small-icon-button {
   width: $small-icon-button-size !important;
   height: $small-icon-button-size !important;
   line-height: $small-icon-button-size !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
 
   .mat-icon {
     width: $small-icon-size !important;
@@ -745,12 +754,6 @@ $small-icon-button-size: 26px;
 
 .small-icon-button:not(.mat-button-disabled):hover {
   opacity: 0.8;
-}
-
-.small-icon {
-  width: $small-icon-size !important;
-  height: $small-icon-size !important;
-  line-height: $small-icon-size !important;
 }
 
 .disabled {
