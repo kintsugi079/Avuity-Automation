@@ -150,14 +150,14 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
           this.change$.emit(null);
         }
       }));
-      // if (this.requireSelection) {
-      //   this.addSubscription(this.trigger.panelClosingActions.subscribe(e => {
-      //     if (!e?.source) {
-      //       this.model.setValue('');
-      //       this.trigger.closePanel();
-      //     }
-      //   }));
-      // }
+      if (this.requireSelection) {
+        this.addSubscription(this.trigger.panelClosingActions.subscribe(e => {
+          if (!e?.source) {
+            this.model.setValue('');
+            this.trigger.closePanel();
+          }
+        }));
+      }
     }
     this.addSubscription(this.auto.opened.subscribe(() => {
       const options = this.auto.options;
