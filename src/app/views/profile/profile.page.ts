@@ -4,6 +4,7 @@ import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, 
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Device } from '@capacitor/device';
@@ -31,8 +32,9 @@ import { FloorDetails, User } from './profile.model';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    MatFormFieldModule,
     MatCheckboxModule,
+    MatFormFieldModule,
+    MatIconModule,
     TranslateModule
   ],
   providers: [ProfileBll]
@@ -198,7 +200,13 @@ export class ProfilePage extends BasePage implements OnInit {
     }
     control.setValue(value);
     control.markAsDirty();
-    this.i18n.changeLanguage(lang);
+    const to = setTimeout(() => {
+      clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
+      this.i18n.changeLanguage(lang);
+    }, 200);
   }
 
   resetAccessToken(): void {

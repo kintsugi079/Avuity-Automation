@@ -181,19 +181,19 @@
               {{'Profile.form.language' | translate}}
             </label>
             <div class="mt-1 focus-within:border-gray-700">
-              <input id="popover" type="text" formControlName="language"
+              <input readonly id="lang-popover" type="text" formControlName="language"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
             </div>
-            <ion-popover trigger="popover" [dismissOnSelect]="true" side="bottom">
+            <ion-popover trigger="lang-popover" [dismissOnSelect]="true" side="bottom">
               <ng-template>
-                <ion-content>
-                  <ion-list *ngFor="let language of languages">
-                    <ion-item class="flex" [button]="true" [detail]="false" (click)="onLanguageSelection(language)">
-                      <ion-avatar class="mt-1 fis fi-{{language.FlagCode}} size-8"></ion-avatar>
-                      <ion-label class="ml-2">{{language.LanguageName}}</ion-label>
-                    </ion-item>
-                  </ion-list>
-                </ion-content>
+                <ion-list *ngFor="let l of languages">
+                  <ion-item [button]="true" [detail]="false" (click)="onLanguageSelection(l)">
+                    <ion-avatar class="mt-1 fis fi-{{l.FlagCode}} size-7"></ion-avatar>
+                    <ion-label class="ml-2">{{l.LanguageName}}</ion-label>
+                    <mat-icon *ngIf="l.LanguageName == userForm.get('language').value" color="primary"
+                      class="small-icon">check</mat-icon>
+                  </ion-item>
+                </ion-list>
               </ng-template>
             </ion-popover>
           </div>

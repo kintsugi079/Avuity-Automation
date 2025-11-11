@@ -94,7 +94,7 @@
         <button mat-menu-item (click)="onEmergencyPersonnel(p)">
           <div class="flex flex-row w-full items-center justify-between min-w-[135px]">
             <span>{{last ? 'Both' : p.type}}</span>
-            <mat-icon *ngIf="isSelected(p)" class="float-right small-icon">check</mat-icon>
+            <mat-icon *ngIf="isSelected(p)" color="primary" class="float-right">check</mat-icon>
           </div>
         </button>
       </ng-container>
