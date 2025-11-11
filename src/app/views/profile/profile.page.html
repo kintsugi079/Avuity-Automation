@@ -188,7 +188,7 @@
               <ng-template>
                 <ion-content>
                   <ion-list *ngFor="let language of languages">
-                    <ion-item class="flex" [button]="true" [detail]="false" (click)="changeLanguage(language)">
+                    <ion-item class="flex" [button]="true" [detail]="false" (click)="onLanguageSelection(language)">
                       <ion-avatar class="mt-1 fis fi-{{language.FlagCode}} h-8 w-8"></ion-avatar>
                       <ion-label class="ml-1">{{language.LanguageName}}</ion-label>
                     </ion-item>

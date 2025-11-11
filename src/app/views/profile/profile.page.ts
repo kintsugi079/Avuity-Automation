@@ -190,8 +190,14 @@ export class ProfilePage extends BasePage implements OnInit {
     });
   }
 
-  changeLanguage(lang: any): void {
-    this.userForm.get('language').setValue(lang.LanguageName);
+  onLanguageSelection(lang: any): void {
+    const value = lang.LanguageName;
+    const control = this.userForm.get('language');
+    if (control.value == value) {
+      return;
+    }
+    control.setValue(value);
+    control.markAsDirty();
     this.i18n.changeLanguage(lang);
   }
 
@@ -306,8 +312,6 @@ export class ProfilePage extends BasePage implements OnInit {
         this.userForm.get('unitOfTempInF').enable();
       }
 
-      this.userForm.get('language').enable();
-
       this.userForm.get('userName').setValue(user.username);
       this.userForm.get('firstName').setValue(user.firstName);
       this.userForm.get('lastName').setValue(user.lastName);
@@ -317,6 +321,8 @@ export class ProfilePage extends BasePage implements OnInit {
       this.userForm.get('companyName').setValue(user.company);
       const unitOfTempInF = isUndefined(user.unitOfTempInF) ? '0' : `${user.unitOfTempInF}`;
       this.userForm.get('unitOfTempInF').setValue(unitOfTempInF);
+
+      this.userForm.get('language').enable(); // used in mobile only
 
       const autoAccept = this.autoAccept;
       autoAccept.enable();
