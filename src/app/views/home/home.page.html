@@ -888,18 +888,10 @@
 </ng-container>
 
 <ng-template #checkedInTag>
-  <ng-container *ngIf="isMobileDevice; else elseBlock">
-    <div
-      class="flex flex-row items-center gap-x-1 px-1.5 py-0.5 border-[1px] border-primary rounded-md shadow-sm text-primary cursor-default">
-      <mat-icon class="icon-22">check_circle</mat-icon>
-      <span class="text-xs">Checked In</span>
-    </div>
-  </ng-container>
-  <ng-template #elseBlock>
-    <div
-      class="flex flex-row items-center gap-x-2 px-2 py-1 border border-primary rounded-md shadow-sm text-primary cursor-default">
-      <mat-icon class="icon-28">check_circle</mat-icon>
-      <span class="text-base">Checked In</span>
-    </div>
-  </ng-template>
+  <div class="flex flex-row items-center gap-x-1 text-primary">
+    <mat-icon class="icon-28" [class.icon-22]="isMobileDevice">check_circle</mat-icon>
+    <ion-label class="text-sm" [class.text-xs]="isMobileDevice">
+      {{'General.checked-in' | translate}}
+    </ion-label>
+  </div>
 </ng-template>
