@@ -4,16 +4,16 @@
 
 .card {
   margin-top: 24px;
+}
 
-  .mat-mdc-card-header {
-    height: 60px;
-    padding-top: 12.5px;
-  }
+.card .mat-mdc-card-header {
+  height: 60px;
+  padding-top: 12.5px;
+}
 
-  .mat-mdc-card-header .mat-mdc-card-title {
-    height: 35px;
-    margin-bottom: 0;
-  }
+.card .mat-mdc-card-header .mat-mdc-card-title {
+  height: 35px;
+  margin-bottom: 0;
 }
 
 .mat-mdc-card {
@@ -22,7 +22,7 @@
 
 .mat-mdc-card-header {
   width: 100%;
-  padding: 16px 4px 0 4px;
+  padding: 16px;
 }
 
 .mat-mdc-card-title {
@@ -36,10 +36,6 @@
 .skeleton {
   width: 150px;
   height: 10px;
-}
-
-span {
-  white-space: nowrap !important;
 }
 
 .occupancy-map {
@@ -80,7 +76,7 @@ mat-icon {
   }
 
   .mat-mdc-card-title {
-    font-size: 16px;
+    font-size: 14px;
   }
 
   .occupancy-map {
