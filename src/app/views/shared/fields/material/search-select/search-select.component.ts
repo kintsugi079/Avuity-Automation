@@ -144,7 +144,7 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
         });
       }
       this.addSubscription(this.model.valueChanges.subscribe(value => {
-        const isSelection = this.options && this.options.find(x => this.getValue(x) === value);
+        const isSelection = this.options?.length && this.options.find(x => this.getValue(x) == value);
         if (isSelection) {
           return;
         }
