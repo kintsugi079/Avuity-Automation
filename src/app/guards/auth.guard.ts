@@ -46,7 +46,9 @@ export const AuthGuard: CanActivateFn = (
                 return;
             }
 
+            // To avoid updateMenu for mobile apps
             if (device.isMobile()) {
+                await menu.loadAccessRoles();
                 resolve(true);
                 return;
             }
@@ -54,7 +56,7 @@ export const AuthGuard: CanActivateFn = (
             const nextUrl = route.url.toString();
 
             if (menu.authPages.length == 0 || (nextUrl == 'home' && router.url.startsWith('/admin'))) {
-                menu.updateMenu();
+                menu.update();
             }
 
             if (COMMON_PAGES.find(path => nextUrl.includes(path))) {

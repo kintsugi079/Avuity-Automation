@@ -30,18 +30,14 @@ import { MapBll } from '../map.bll';
   styleUrls: ['./map-details.component.scss'],
   imports: [
     CommonModule,
-    IonicModule,
     FormsModule,
     ReactiveFormsModule,
-
-    // Material
+    IonicModule,
     ScrollingModule,
     MatButtonModule,
     MatCheckboxModule,
     MatIconModule,
     MatSelectModule,
-    // Material
-
     DirectivesModule,
     MatSearchSelectComponent,
     MatSingleSelectComponent,
