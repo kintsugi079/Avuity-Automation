@@ -1,14 +1,24 @@
+import { CommonModule } from '@angular/common';
 import { Component, ElementRef } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BaseMoment } from '../../../../commons/base.moment';
 import { ApiService } from '../../../../services/api/api.service';
 import { ToastService } from '../../../../services/toast/toast.service';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'down-gateways-modal',
   templateUrl: './down-gateways-modal.page.html',
-  styleUrls: ['./down-gateways-modal.page.scss']
+  styleUrls: ['./down-gateways-modal.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatTableModule
+  ]
 })
 export class DownGatewaysModalPage extends BaseMoment {
 

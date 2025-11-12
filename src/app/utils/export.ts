@@ -7,8 +7,8 @@ export interface SortColumn {
 }
 
 export interface ExportColumn {
-    name: string;
-    key: string;
+    name: string; // display text
+    key: string; // data picker key
 }
 
 export function exportAs(format: string, data: any[], columns: ExportColumn[] | string[], fileName: string): void {

@@ -1,17 +1,47 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { GoogleMapsModule } from '@angular/google-maps';
+import { MatButtonModule } from '@angular/material/button';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatGridListModule } from '@angular/material/grid-list';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { IonicModule } from '@ionic/angular';
 import { environment as env } from '../../../../environments/environment';
 import { ChartService } from '../../../services/chart/chart.service';
 import { RangeParamValue } from '../../../services/system/system.service';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
+import { MatTimeRangeComponent } from '../../shared/fields/material/time-range/time-range.component';
+import { WeekdaysComponent } from '../../shared/fields/weekdays/weekdays.component';
 import { BaseReport } from '../base.report';
 import { LocationPerformanceBll } from './location-performance.bll';
 import { AreaCount } from './location-performance.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-location-performance',
   templateUrl: './location-performance.page.html',
   styleUrls: ['./location-performance.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    GoogleMapsModule,
+    // Material
+    MatButtonModule,
+    MatButtonToggleModule,
+    MatChipsModule,
+    MatIconModule,
+    MatGridListModule,
+    MatSelectModule,
+    // Material
+    MatTimeRangeComponent,
+    MatDateRangeModule,
+    WeekdaysComponent
+  ],
   providers: [ChartService, LocationPerformanceBll]
 })
 export class LocationPerformancePage extends BaseReport implements OnInit {

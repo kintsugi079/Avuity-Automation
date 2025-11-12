@@ -1,12 +1,23 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { NavParams, PopoverController } from '@ionic/angular';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { IonicModule, NavParams, PopoverController } from '@ionic/angular';
 import { ApiService } from '../../../../services/api/api.service';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-sensor-message',
   templateUrl: './sensor-message.component.html',
-  styleUrls: ['./sensor-message.component.scss']
+  styleUrls: ['./sensor-message.component.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule
+  ]
 })
 export class SensorMessageComponent implements OnInit {
 

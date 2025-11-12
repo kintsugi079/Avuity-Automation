@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { FirmwareDeploymentPage } from './firmware-deployment.page';
 
 describe('FirmwareDeploymentPage', () => {
@@ -9,7 +8,7 @@ describe('FirmwareDeploymentPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ FirmwareDeploymentPage ],
+      declarations: [FirmwareDeploymentPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

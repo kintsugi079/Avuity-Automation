@@ -8,504 +8,502 @@
 </ion-header>
 
 <ion-content>
-  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
+  <!-- <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll"> -->
 
-    <div id="filter-chart1">
+  <div id="filter-chart1">
 
-      <!-- Filters -->
-      <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED] relative">
+    <!-- Filters -->
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED] relative">
 
-        <div class="w-full flex flex-col">
-          <div class="flex flex-row space-x-2">
-            <form style="width: 40.5rem;" class="flex items-center justify-between gap-x-2" [formGroup]="form"
-              novalidate>
-
-              <div style="width: 20rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select mode="md" (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
-                  [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  label-placement="floating">
-                  <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
-                    {{location.locationName}}</ion-select-option>
-                </ion-select>
-                <ion-select-option *ngIf="bll.assets?.locations.length==0" disabled>
-                  No Data
-                </ion-select-option>
-              </div>
-
-              <div style="width: 20rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select mode="md" (ionChange)="bll.onBuildingsChanged($event)" formControlName="buildingId"
-                  [attr.disabled]="!bll.location" [interfaceOptions]="{size: 'cover'}" placeholder="Select Building"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  label-placement="floating">
-                  <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
-                    {{building.buildingName}}
-                  </ion-select-option>
-                  <ion-select-option *ngIf="bll.assets?.buildings.length==0" disabled>
-                    No Data
-                  </ion-select-option>
-                </ion-select>
-              </div>
-            </form>
+      <div class="w-full flex flex-col">
+        <div class="flex flex-row space-x-2">
+          <form style="width: 40.5rem;" class="flex items-center justify-between gap-x-2" [formGroup]="form" novalidate>
 
             <div style="width: 20rem;">
-              <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-              <ion-select mode="md" (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloor"
-                [disabled]="!bll.building" placeholder="Select Floors"
+              <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+              <ion-select mode="md" (ionChange)="bll.onLocationChanged($event)" formControlName="locationId"
+                [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
                 class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                [interfaceOptions]="{size: 'cover'}" label-placement="floating">
-                <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
-                  {{floor.floorName}}
+                label-placement="floating">
+                <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
+                  {{location.locationName}}</ion-select-option>
+              </ion-select>
+              <ion-select-option *ngIf="bll.assets?.locations.length==0" disabled>
+                No Data
+              </ion-select-option>
+            </div>
+
+            <div style="width: 20rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+              <ion-select mode="md" (ionChange)="bll.onBuildingsChanged($event)" formControlName="buildingId"
+                [attr.disabled]="!bll.location" [interfaceOptions]="{size: 'cover'}" placeholder="Select Building"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                label-placement="floating">
+                <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
+                  {{building.buildingName}}
                 </ion-select-option>
-                <ion-select-option *ngIf="bll.assets?.floors.length==0" disabled>
+                <ion-select-option *ngIf="bll.assets?.buildings.length==0" disabled>
+                  No Data
+                </ion-select-option>
+              </ion-select>
+            </div>
+          </form>
+
+          <div style="width: 20rem;">
+            <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
+            <ion-select mode="md" (ionChange)="bll.onFloorsSelected()" [(ngModel)]="bll.selectedFloor"
+              [disabled]="!bll.building" placeholder="Select Floors"
+              class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+              [interfaceOptions]="{size: 'cover'}" label-placement="floating">
+              <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
+                {{floor.floorName}}
+              </ion-select-option>
+              <ion-select-option *ngIf="bll.assets?.floors.length==0" disabled>
+                No Data
+              </ion-select-option>
+            </ion-select>
+          </div>
+
+          <div class="w-1/6 flex justify-end">
+            <button (click)="downloadAsPdf()"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="27"
+                viewBox="0 0 48 27" fill="none">
+                <path d="M1 24.0421V14.9614" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M11.9629 1H22.0057" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M22.0039 1C22.7323 1 23.3292 1.59927 23.3292 2.32284" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M23.3301 2.32275V20.7447" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M23.3292 20.7446C23.3292 21.4694 22.7299 22.0674 22.0039 22.0674" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M22.0052 22.0674H7.55664" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M7.55721 22.0674C6.83486 22.0674 6.23438 21.4705 6.23438 20.7446" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6.23438 20.7448V6.29972L11.963 1" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12.2324 1V5.76875" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12.2316 5.76904C12.2316 6.15766 11.9088 6.47919 11.5215 6.47919" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M11.5232 6.47876H6.23438" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M30.6831 17.0419C31.0984 17.3879 31.3068 17.9238 31.3068 18.6425C31.3068 19.3647 31.0924 19.8946 30.6698 20.2307C30.2458 20.5646 29.5966 20.7351 28.7209 20.7351H27.6624V22.483H26.6562V16.5205H28.7039C29.6087 16.5206 30.2677 16.696 30.6831 17.0419ZM29.9717 19.5049C30.1727 19.2893 30.2725 18.9762 30.2725 18.5633C30.2725 18.1503 30.1458 17.8581 29.89 17.6875C29.6317 17.517 29.2335 17.4317 28.6842 17.4317H27.6622V19.8215H28.8316C29.3883 19.8215 29.7682 19.7143 29.9717 19.5049Z"
+                  fill="#0165C3" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M37.0031 17.3027C37.5781 17.8192 37.8643 18.5452 37.8643 19.4733C37.8643 20.3979 37.5854 21.1323 37.0299 21.6732C36.4721 22.214 35.6195 22.4832 34.4695 22.4832H32.4902V16.5208H34.5377C35.6073 16.5208 36.4295 16.7789 37.0031 17.3027ZM36.8498 19.4977C36.8498 18.1335 36.0665 17.4489 34.5037 17.4489H33.4976V21.5368H34.6145C35.3356 21.5368 35.8898 21.365 36.2747 21.0227C36.6585 20.6767 36.8498 20.1701 36.8498 19.4977Z"
+                  fill="#0165C3" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M40.1663 17.4587V19.0969H42.8119V20.0263H40.1663V22.4831H39.1602V16.5208H43.1359L43.1274 17.4587H40.1663Z"
+                  fill="#0165C3" />
+                <path d="M26.7051 13.0151H44.4546" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M44.4531 13.0151C45.53 13.0151 46.3996 13.8873 46.3996 14.9616" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46.3984 14.9614V24.0421" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46.3996 24.042C46.3996 25.1162 45.53 25.986 44.4531 25.986" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M44.4537 25.9858H2.94727" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M2.94642 25.986C1.87217 25.986 1 25.1163 1 24.042" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M1 14.9613C1 13.8871 1.87217 13.0149 2.94642 13.0149" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.957 7.12451V18.9081" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.957 18.9078L18.6866 15.1768" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.9574 18.9079L10.877 14.825" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="w-full flex">
+        <div class="w-full flex flex-col">
+
+          <div class="flex flex-row gap-x-2 mt-4 pb-3">
+            <div [hidden]="!(bll.showArea)" style="width: 20rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
+              <ion-select mode="md" (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"
+                [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.selectedFloor" placeholder="Select Area Category"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                label-placement="floating">
+                <ion-select-option *ngFor="let area of bll.allCategories" value="{{ area.AreaCategoryId }}">
+                  {{ area.categoryName }}
+                </ion-select-option>
+                <ion-select-option *ngIf="bll.allCategories.length==0" disabled>
                   No Data
                 </ion-select-option>
               </ion-select>
             </div>
 
-            <div class="w-1/6 flex justify-end">
-              <button (click)="downloadAsPdf()"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="27"
-                  viewBox="0 0 48 27" fill="none">
-                  <path d="M1 24.0421V14.9614" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M11.9629 1H22.0057" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M22.0039 1C22.7323 1 23.3292 1.59927 23.3292 2.32284" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M23.3301 2.32275V20.7447" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M23.3292 20.7446C23.3292 21.4694 22.7299 22.0674 22.0039 22.0674" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M22.0052 22.0674H7.55664" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M7.55721 22.0674C6.83486 22.0674 6.23438 21.4705 6.23438 20.7446" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M6.23438 20.7448V6.29972L11.963 1" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12.2324 1V5.76875" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12.2316 5.76904C12.2316 6.15766 11.9088 6.47919 11.5215 6.47919" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M11.5232 6.47876H6.23438" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M30.6831 17.0419C31.0984 17.3879 31.3068 17.9238 31.3068 18.6425C31.3068 19.3647 31.0924 19.8946 30.6698 20.2307C30.2458 20.5646 29.5966 20.7351 28.7209 20.7351H27.6624V22.483H26.6562V16.5205H28.7039C29.6087 16.5206 30.2677 16.696 30.6831 17.0419ZM29.9717 19.5049C30.1727 19.2893 30.2725 18.9762 30.2725 18.5633C30.2725 18.1503 30.1458 17.8581 29.89 17.6875C29.6317 17.517 29.2335 17.4317 28.6842 17.4317H27.6622V19.8215H28.8316C29.3883 19.8215 29.7682 19.7143 29.9717 19.5049Z"
-                    fill="#0165C3" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M37.0031 17.3027C37.5781 17.8192 37.8643 18.5452 37.8643 19.4733C37.8643 20.3979 37.5854 21.1323 37.0299 21.6732C36.4721 22.214 35.6195 22.4832 34.4695 22.4832H32.4902V16.5208H34.5377C35.6073 16.5208 36.4295 16.7789 37.0031 17.3027ZM36.8498 19.4977C36.8498 18.1335 36.0665 17.4489 34.5037 17.4489H33.4976V21.5368H34.6145C35.3356 21.5368 35.8898 21.365 36.2747 21.0227C36.6585 20.6767 36.8498 20.1701 36.8498 19.4977Z"
-                    fill="#0165C3" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M40.1663 17.4587V19.0969H42.8119V20.0263H40.1663V22.4831H39.1602V16.5208H43.1359L43.1274 17.4587H40.1663Z"
-                    fill="#0165C3" />
-                  <path d="M26.7051 13.0151H44.4546" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M44.4531 13.0151C45.53 13.0151 46.3996 13.8873 46.3996 14.9616" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M46.3984 14.9614V24.0421" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M46.3996 24.042C46.3996 25.1162 45.53 25.986 44.4531 25.986" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M44.4537 25.9858H2.94727" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M2.94642 25.986C1.87217 25.986 1 25.1163 1 24.042" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M1 14.9613C1 13.8871 1.87217 13.0149 2.94642 13.0149" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.957 7.12451V18.9081" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.957 18.9078L18.6866 15.1768" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.9574 18.9079L10.877 14.825" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
+            <div *ngIf="(bll.showArea)" style="width: 20rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Areas</p>
+              <ion-select mode="md" [disabled]="bll.selectedAreas.length >= 10" (ionChange)="bll.onAreaSelected()"
+                [(ngModel)]="bll.selectedArea" [interfaceOptions]="{size: 'cover'}" [multiple]="true"
+                placeholder="Select Areas" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
+                interface="popover" label-placement="floating">
+                <ion-select-option *ngFor="let area of bll.areaList" value="{{ area.id }}">
+                  {{ area.name }}
+                </ion-select-option>
+                <ion-select-option *ngIf="bll.areaList.length==0" disabled>
+                  No Data
+                </ion-select-option>
+              </ion-select>
+            </div>
+
+            <div *ngIf="(bll.showArea)" style="width: 20rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
+              <ion-select mode="md" (ionChange)="setTableData()" [(ngModel)]="interval"
+                [interfaceOptions]="{size: 'cover'}" placeholder="Select Interval"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                label-placement="floating">
+                <ion-select-option value="hour">Hour</ion-select-option>
+                <ion-select-option value="day">Day</ion-select-option>
+                <ion-select-option value="week">Week</ion-select-option>
+                <ion-select-option value="month">Month</ion-select-option>
+              </ion-select>
+            </div>
+          </div>
+
+          <div class="w-full flex flex-wrap items-center gap-x-2 gap-y-4">
+
+            <div style="width: 20rem;">
+              <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+              </mat-date-range>
+            </div>
+
+            <div style="width: 20rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
+              <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                    [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
+                </div>
+                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                    [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                      {{time.timeValue}}
+                    </mat-option>
+                  </mat-select>
+                </div>
+              </div>
+              <ion-text color="danger" *ngIf="bll.timeError">
+                <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
+                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
+                    color="danger" size="small"></ion-icon>
+                  <span>End Time must be greater than Start Time</span>
+                </div>
+              </ion-text>
+            </div>
+
+            <div style="width: 20rem;" class="field">
+              <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+              <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
+                <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+                  [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                  [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+                  class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+                  <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap" *ngIf="bll.selectedAreas.length > 0">
+            <div *ngFor="let area of bll.selectedAreas">
+              <ion-chip class="bg-primary-background-light rounded-md">
+                <ion-label class="text-primary text-sm">
+                  {{area.buildingName}} > {{area.floorName}} > {{area.areaName}}
+                </ion-label>
+                <svg (click)="bll.removeSelectedArea(area)" xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary pl-2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
-              </button>
+              </ion-chip>
             </div>
           </div>
 
-        </div>
-
-        <div class="w-full flex">
-          <div class="w-full flex flex-col">
-
-            <div class="flex flex-row gap-x-2 mt-4 pb-3">
-              <div [hidden]="!(bll.showArea)" style="width: 20rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Area Category</p>
-                <ion-select mode="md" (ionChange)="bll.onAreaCategorySelected()" [(ngModel)]="bll.selectedCategory"
-                  [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.selectedFloor"
-                  placeholder="Select Area Category"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  label-placement="floating">
-                  <ion-select-option *ngFor="let area of bll.allCategories" value="{{ area.AreaCategoryId }}">
-                    {{ area.categoryName }}
-                  </ion-select-option>
-                  <ion-select-option *ngIf="bll.allCategories.length==0" disabled>
-                    No Data
-                  </ion-select-option>
-                </ion-select>
-              </div>
-
-              <div *ngIf="(bll.showArea)" style="width: 20rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Areas</p>
-                <ion-select mode="md" [disabled]="bll.selectedAreas.length >= 10" (ionChange)="bll.onAreaSelected()"
-                  [(ngModel)]="bll.selectedArea" [interfaceOptions]="{size: 'cover'}" [multiple]="true"
-                  placeholder="Select Areas" class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white"
-                  interface="popover" label-placement="floating">
-                  <ion-select-option *ngFor="let area of bll.areaList" value="{{ area.id }}">
-                    {{ area.name }}
-                  </ion-select-option>
-                  <ion-select-option *ngIf="bll.areaList.length==0" disabled>
-                    No Data
-                  </ion-select-option>
-                </ion-select>
-              </div>
-
-              <div *ngIf="(bll.showArea)" style="width: 20rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
-                <ion-select mode="md" (ionChange)="setTableData()" [(ngModel)]="interval"
-                  [interfaceOptions]="{size: 'cover'}" placeholder="Select Interval"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  label-placement="floating">
-                  <ion-select-option value="hour">Hour</ion-select-option>
-                  <ion-select-option value="day">Day</ion-select-option>
-                  <ion-select-option value="week">Week</ion-select-option>
-                  <ion-select-option value="month">Month</ion-select-option>
-                </ion-select>
-              </div>
-            </div>
-
-            <div class="w-full flex flex-wrap items-center gap-x-2 gap-y-4">
-
-              <div style="width: 20rem;">
-                <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
-                  [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
-                </mat-date-range>
-              </div>
-
-              <div style="width: 20rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-                <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
-                  <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                      [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                      <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
-                  </div>
-                  <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                    <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                      [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                      <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                        {{time.timeValue}}
-                      </mat-option>
-                    </mat-select>
-                  </div>
-                </div>
-                <ion-text color="danger" *ngIf="bll.timeError">
-                  <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                    <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                      color="danger" size="small"></ion-icon>
-                    <span>End Time must be greater than Start Time</span>
-                  </div>
-                </ion-text>
-              </div>
-
-              <div style="width: 20rem;" class="field">
-                <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
-                <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
-                  <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
-                    [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
-                    [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
-                    class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
-                    <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-6 flex flex-wrap" *ngIf="bll.selectedAreas.length > 0">
-              <div *ngFor="let area of bll.selectedAreas">
-                <ion-chip class="bg-primary-background-light rounded-md">
-                  <ion-label class="text-primary text-sm">
-                    {{area.buildingName}} > {{area.floorName}} > {{area.areaName}}
-                  </ion-label>
-                  <svg (click)="bll.removeSelectedArea(area)" xmlns="http://www.w3.org/2000/svg" fill="none"
-                    viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary pl-2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </ion-chip>
-              </div>
-            </div>
-
-            <div class="mt-6">
-              <button (click)="onSearch()"
-                class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
-                size="large"
-                [disabled]="isChartsLoading || bll.selectedAreas?.length == 0 || bll.weekdays?.length == 0 || bll.timeError || bll.dateError">
-                <span class="text-white text-xl font-medium">Search</span>
-                <ion-spinner *ngIf="isChartsLoading" name="crescent" type="indeterminate"
-                  class="text-white w-5 h-5 ml-2" size="small">
-                </ion-spinner>
-                <ion-icon *ngIf="!isChartsLoading" class="text-white ml-2" size="small"
-                  src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-      <!-- Filters -->
-
-      <div class="rounded-md bg-white shadow-lg mx-4 mt-4 border-2 border-[#EDEDED]" [hidden]="!showtimeUsedChart">
-        <div class="flex flex-row items-center space-x-1 rounded-md px-2 py-3">
-          <ion-label class="text-md text-black px-2">Time Used</ion-label>
-          <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
-            <div class="mr-2 cursor-pointer">
-              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-              </svg>
-            </div>
-            <div *ngIf="tooltip_Time == 1" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)" role="tooltip"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Time used<br></p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                Average of the total percent of time occupied by at least 1 person in 15 min. intervals for the above
-                selected date/time range.
-              </p>
-            </div>
-          </div>
-          <!--Code Block for white tooltip ends-->
-
-        </div>
-
-        <div class="rounded-md p-2" style="width:100%;">
-          <div style="text-align:center w-full">
-            <div style="text-align:center;width:100%;">
-              <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
-                select data displayed in line graph</label>
-            </div>
-            <div class="resize_chart">
-              <div id="TimeChart" class="w-full h-full"></div>
-            </div>
+          <div class="mt-6">
+            <button (click)="onSearch()"
+              class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+              size="large"
+              [disabled]="isChartsLoading || bll.selectedAreas?.length == 0 || bll.weekdays?.length == 0 || bll.timeError || bll.dateError">
+              <span class="text-white text-xl font-medium">Search</span>
+              <ion-spinner *ngIf="isChartsLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+                size="small">
+              </ion-spinner>
+              <ion-icon *ngIf="!isChartsLoading" class="text-white ml-2" size="small"
+                src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
+            </button>
           </div>
         </div>
       </div>
 
     </div>
+    <!-- Filters -->
 
-    <div id="charts">
-      <div id="chart2" class="rounded-md bg-white shadow-lg m-4 border-2 border-[#EDEDED]"
-        [hidden]="!showaverageOccupancyChart">
-        <div class="flex flex-row items-center space-x-1 rounded-md px-2 py-3">
-          <ion-label class="text-md text-black px-2">Avg. Occupancy</ion-label>
-          <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)">
-            <div class="mr-2 cursor-pointer">
-              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-              </svg>
-            </div>
-            <div *ngIf="tooltip_Occupancy == 1" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)" role="tooltip"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Avg. Occupancy<br></p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                Percentage of the average people per 15 min. interval divided by the sum of the capacities of the unique
-                Areas for the above selected date/time range.
-              </p>
-            </div>
+    <div class="rounded-md bg-white shadow-lg mx-4 mt-4 border-2 border-[#EDEDED]" [hidden]="!showtimeUsedChart">
+      <div class="flex flex-row items-center space-x-1 rounded-md px-2 py-3">
+        <ion-label class="text-md text-black px-2">Time Used</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
           </div>
-          <!--Code Block for white tooltip ends-->
-
-        </div>
-
-        <div class="rounded-md" style="width:100%;align-items:center;">
-          <div style="text-align:center;width:100%;">
-            <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
-              select data displayed in line graph
-            </label>
-          </div>
-          <div class="resize_chart">
-            <div id="AvgOccupancyChart" class="w-full h-full"></div>
+          <div *ngIf="tooltip_Time == 1" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Time used<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Average of the total percent of time occupied by at least 1 person in 15 min. intervals for the above
+              selected date/time range.
+            </p>
           </div>
         </div>
+        <!--Code Block for white tooltip ends-->
+
       </div>
 
-      <div id="chart3" class="rounded-md bg-white shadow-lg mx-4 border-2 border-[#EDEDED]"
-        [hidden]="!showavgPeopleChart">
-        <div class="flex flex-row items-center space-x-1 rounded-md px-2 py-3">
-          <ion-label class="text-md text-black px-2">Avg. People</ion-label>
-          <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)">
-            <div class="mr-2 cursor-pointer">
-              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-              </svg>
-            </div>
-            <div *ngIf="tooltip_People == 1" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)" role="tooltip"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Avg. People<br></p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                Average count of people in the space per 15 min. interval for the above selected date/time range.
-              </p>
-            </div>
-          </div>
-          <!--Code Block for white tooltip ends-->
-        </div>
-
-        <div class="rounded-md" style="width:100%;align-items:center;">
+      <div class="rounded-md p-2" style="width:100%;">
+        <div style="text-align:center w-full">
           <div style="text-align:center;width:100%;">
             <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
               select data displayed in line graph</label>
           </div>
           <div class="resize_chart">
-            <div id="PeopleChart" class="w-full h-full"></div>
+            <div id="TimeChart" class="w-full h-full"></div>
           </div>
-
         </div>
       </div>
-    </div>
-
-    <!-- </div> -->
-
-    <div class="px-4 pt-4 example-container mat-elevation-z rounded-sm border border-gray-100" [hidden]="!showTable">
-      <div
-        class="flex flex-row items-center justify-between border-2 border-b-0 border-white rounded-t-md px-2 py-3 bg-white">
-        <div class="flex flex-row items-center space-x-1">
-          <ion-label class="text-md text-black px-2">Show By Area</ion-label>
-          <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0" (mouseover)="mouseover(3)" (mouseleave)="mouseleave(3)">
-            <div class="mr-2 cursor-pointer">
-              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-              </svg>
-            </div>
-            <div *ngIf="tooltip_Area == 1" (mouseover)="mouseover(3)" (mouseleave)="mouseleave(3)" role="tooltip"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Show By Area<br></p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                Displays the detailed data from the line graphs above by interval and Area and is available for
-                export.<br>
-                <br><strong>Time Used:</strong> Average of the total percent of time occupied by at least 1 person in 15
-                min. intervals for the given Area for the above selected date/time range.<br>
-                <br><strong>Avg. Occupancy:</strong> Percentage of the Avg. People per 15 min. interval divided by the
-                Capacity for the given Area Type for the above selected date/time range.<br>
-                <br><strong>Avg. People:</strong> Average count of people in the space per 15 min. interval for the
-                given Area for the above selected date/time range.<br>
-                <br><strong>Capacity: </strong> Capacity for the Area.<br>
-                <br><strong>Amenities: </strong> List of amenities for Area where applicable.
-              </p>
-            </div>
-          </div>
-          <!--Code Block for white tooltip ends-->
-
-        </div>
-        <div>
-          <button (click)="exportExcel()">
-            <img src="/assets/logos/exportTable.png" />
-          </button>
-        </div>
-      </div>
-      <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
-
-      <mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)" matSortStart="desc">
-
-        <!-- Interval Column -->
-        <ng-container matColumnDef="interval">
-          <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-              class="text-gray-800 font-medium text-sm text-center"> Interval </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center">
-            {{intervalBreakDowns(row.start)}}
-          </mat-cell>
-        </ng-container>
-
-        <!-- BuildingName Column -->
-        <ng-container matColumnDef="buildingName">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Building Name
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.buildingName}} </mat-cell>
-        </ng-container>
-
-        <!-- FloorName Column -->
-        <ng-container matColumnDef="floor">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Floor Name
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.floor}} </mat-cell>
-        </ng-container>
-
-        <!-- AreaName Column -->
-        <ng-container matColumnDef="areaName">
-          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
-              class="text-gray-800 font-medium text-sm text-center"> Area Name </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.areaName}} </mat-cell>
-        </ng-container>
-
-        <!-- AreaType Column -->
-        <ng-container matColumnDef="areaType">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Area Type
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.areaType}} </mat-cell>
-        </ng-container>
-
-        <!-- TimeUsed Column -->
-        <ng-container matColumnDef="timeUsed">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Time Used(%)
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.timeUsed}} </mat-cell>
-        </ng-container>
-
-        <!-- AvgOccupancy Column -->
-        <ng-container matColumnDef="avgOccupancy">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center">Avg.
-              Occupancy(%) </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.avgOccupancy}} </mat-cell>
-        </ng-container>
-
-        <!-- AvgPeople Column -->
-        <ng-container matColumnDef="avgPeople">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center">Avg. People
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.avgPeople}} </mat-cell>
-        </ng-container>
-
-        <!-- MaxPeople Column -->
-        <ng-container matColumnDef="maxPeople">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center">Max. People
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.maxPeople}} </mat-cell>
-        </ng-container>
-
-        <!-- Capacity Column -->
-        <ng-container matColumnDef="capacity">
-          <mat-header-cell *matHeaderCellDef> <span
-              class="text-gray-800 font-medium text-sm text-center">Capacity</span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.capacity}} </mat-cell>
-        </ng-container>
-
-        <!-- Amenities Column -->
-        <ng-container matColumnDef="amenities">
-          <mat-header-cell *matHeaderCellDef> <span
-              class="text-gray-800 font-medium text-sm text-center">Amenities</span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row.amenities}} </mat-cell>
-        </ng-container>
-
-        <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="displayedColumns"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns;"> </mat-row>
-      </mat-table>
-
-      <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
     </div>
 
   </div>
+
+  <div id="charts">
+    <div id="chart2" class="rounded-md bg-white shadow-lg m-4 border-2 border-[#EDEDED]"
+      [hidden]="!showaverageOccupancyChart">
+      <div class="flex flex-row items-center space-x-1 rounded-md px-2 py-3">
+        <ion-label class="text-md text-black px-2">Avg. Occupancy</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip_Occupancy == 1" (mouseover)="mouseover(1)" (mouseleave)="mouseleave(1)" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Avg. Occupancy<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Percentage of the average people per 15 min. interval divided by the sum of the capacities of the unique
+              Areas for the above selected date/time range.
+            </p>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
+
+      </div>
+
+      <div class="rounded-md" style="width:100%;align-items:center;">
+        <div style="text-align:center;width:100%;">
+          <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
+            select data displayed in line graph
+          </label>
+        </div>
+        <div class="resize_chart">
+          <div id="AvgOccupancyChart" class="w-full h-full"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="chart3" class="rounded-md bg-white shadow-lg mx-4 border-2 border-[#EDEDED]"
+      [hidden]="!showavgPeopleChart">
+      <div class="flex flex-row items-center space-x-1 rounded-md px-2 py-3">
+        <ion-label class="text-md text-black px-2">Avg. People</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip_People == 1" (mouseover)="mouseover(2)" (mouseleave)="mouseleave(2)" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Avg. People<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Average count of people in the space per 15 min. interval for the above selected date/time range.
+            </p>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
+      </div>
+
+      <div class="rounded-md" style="width:100%;align-items:center;">
+        <div style="text-align:center;width:100%;">
+          <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
+            select data displayed in line graph</label>
+        </div>
+        <div class="resize_chart">
+          <div id="PeopleChart" class="w-full h-full"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- </div> -->
+
+  <div class="px-4 pt-4 example-container mat-elevation-z rounded-sm border border-gray-100" [hidden]="!showTable">
+    <div
+      class="flex flex-row items-center justify-between border-2 border-b-0 border-white rounded-t-md px-2 py-3 bg-white">
+      <div class="flex flex-row items-center space-x-1">
+        <ion-label class="text-md text-black px-2">Show By Area</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseover)="mouseover(3)" (mouseleave)="mouseleave(3)">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip_Area == 1" (mouseover)="mouseover(3)" (mouseleave)="mouseleave(3)" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Show By Area<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Displays the detailed data from the line graphs above by interval and Area and is available for
+              export.<br>
+              <br><strong>Time Used:</strong> Average of the total percent of time occupied by at least 1 person in 15
+              min. intervals for the given Area for the above selected date/time range.<br>
+              <br><strong>Avg. Occupancy:</strong> Percentage of the Avg. People per 15 min. interval divided by the
+              Capacity for the given Area Type for the above selected date/time range.<br>
+              <br><strong>Avg. People:</strong> Average count of people in the space per 15 min. interval for the
+              given Area for the above selected date/time range.<br>
+              <br><strong>Capacity: </strong> Capacity for the Area.<br>
+              <br><strong>Amenities: </strong> List of amenities for Area where applicable.
+            </p>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
+
+      </div>
+      <div>
+        <button (click)="exportExcel()">
+          <img src="/assets/logos/exportTable.png" />
+        </button>
+      </div>
+    </div>
+    <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+
+    <mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)" matSortStart="desc">
+
+      <!-- Interval Column -->
+      <ng-container matColumnDef="interval">
+        <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+            class="text-gray-800 font-medium text-sm text-center"> Interval </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center">
+          {{intervalBreakDowns(row.start)}}
+        </mat-cell>
+      </ng-container>
+
+      <!-- BuildingName Column -->
+      <ng-container matColumnDef="buildingName">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Building Name
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.buildingName}} </mat-cell>
+      </ng-container>
+
+      <!-- FloorName Column -->
+      <ng-container matColumnDef="floor">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Floor Name
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.floor}} </mat-cell>
+      </ng-container>
+
+      <!-- AreaName Column -->
+      <ng-container matColumnDef="areaName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header> <span class="text-gray-800 font-medium text-sm text-center">
+            Area Name </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.areaName}} </mat-cell>
+      </ng-container>
+
+      <!-- AreaType Column -->
+      <ng-container matColumnDef="areaType">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Area Type
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.areaType}} </mat-cell>
+      </ng-container>
+
+      <!-- TimeUsed Column -->
+      <ng-container matColumnDef="timeUsed">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Time Used(%)
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.timeUsed}} </mat-cell>
+      </ng-container>
+
+      <!-- AvgOccupancy Column -->
+      <ng-container matColumnDef="avgOccupancy">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center">Avg.
+            Occupancy(%) </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.avgOccupancy}} </mat-cell>
+      </ng-container>
+
+      <!-- AvgPeople Column -->
+      <ng-container matColumnDef="avgPeople">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center">Avg. People
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.avgPeople}} </mat-cell>
+      </ng-container>
+
+      <!-- MaxPeople Column -->
+      <ng-container matColumnDef="maxPeople">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center">Max. People
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.maxPeople}} </mat-cell>
+      </ng-container>
+
+      <!-- Capacity Column -->
+      <ng-container matColumnDef="capacity">
+        <mat-header-cell *matHeaderCellDef> <span
+            class="text-gray-800 font-medium text-sm text-center">Capacity</span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.capacity}} </mat-cell>
+      </ng-container>
+
+      <!-- Amenities Column -->
+      <ng-container matColumnDef="amenities">
+        <mat-header-cell *matHeaderCellDef> <span
+            class="text-gray-800 font-medium text-sm text-center">Amenities</span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row.amenities}} </mat-cell>
+      </ng-container>
+
+      <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"> </mat-row>
+    </mat-table>
+
+    <mat-paginator [pageSize]="10" [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+  </div>
+
+  <!-- </div> -->
 
 </ion-content>

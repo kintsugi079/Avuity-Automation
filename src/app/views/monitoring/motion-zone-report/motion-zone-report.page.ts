@@ -1,19 +1,38 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { IonicModule, PopoverController } from '@ionic/angular';
 import * as ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
+import { FloorMapComponent } from '../../components/floor-map/floor-map.component';
+import { MotionZoneMapComponent } from '../../components/motion-zone-map/motion-zone-map.component';
 import { BaseReport } from '../../reports/base.report';
+import { NoDataFoundComponent } from '../../shared/fallback/no-data-found/no-data-found.component';
 import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
 import { MotionZoneReportBll } from './motion-zone-report.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-motion-zone-report',
   templateUrl: './motion-zone-report.page.html',
   styleUrls: ['./motion-zone-report.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatFormFieldModule,
+    MatButtonModule,
+    MatPaginatorModule,
+    FloorMapComponent,
+    MotionZoneMapComponent,
+    NoDataFoundComponent
+  ],
   providers: [ChartService, MotionZoneReportBll]
 })
 export class MotionZoneReportPage extends BaseReport implements OnInit {

@@ -1,19 +1,44 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule, PopoverController } from '@ionic/angular';
 import { BehaviorSubject, lastValueFrom, Observable, take } from 'rxjs';
 import { ChartService } from '../../../services/chart/chart.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { toBoolean } from '../../../utils/utils';
+import { FloorMapComponent } from '../../components/floor-map/floor-map.component';
+import { MotionZoneMapComponent } from '../../components/motion-zone-map/motion-zone-map.component';
 import { BaseReport } from '../../reports/base.report';
+import { NoDataFoundComponent } from '../../shared/fallback/no-data-found/no-data-found.component';
 import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
 import { MotionZoneAnalyzerBll } from './motion-zone-analyzer.bll';
 import { SensorMessageComponent } from './sensor-message/sensor-message.component';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-motion-zone-analyzer',
   templateUrl: './motion-zone-analyzer.page.html',
   styleUrls: ['./motion-zone-analyzer.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatPaginatorModule,
+    MatTooltipModule,
+    FloorMapComponent,
+    MotionZoneMapComponent,
+    NoDataFoundComponent
+  ],
   providers: [ChartService, MotionZoneAnalyzerBll]
 })
 export class MotionZoneAnalyzerPage extends BaseReport implements OnInit {
@@ -263,8 +288,7 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit {
     return await popover.present();
   }
 
-
-  mouseleave(index) {
+  mouseleave(_index) {
     this.showToolTip = false;
   }
 
@@ -296,7 +320,7 @@ export class MotionZoneAnalyzerPage extends BaseReport implements OnInit {
     }
   }
 
-  openSensorEdit(event, sensor) {
+  openSensorEdit(_event, sensor) {
     let url = `/#/sensors/edit-sensor/${sensor.SensorId}`;
     window.open(url, '_blank');
   }

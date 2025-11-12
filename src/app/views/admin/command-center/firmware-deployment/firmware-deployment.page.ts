@@ -1,13 +1,31 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { uniqBy } from 'lodash';
 import { BasePage } from '../../../../commons/base.page';
 import { FirmwareDeploymentBll } from './firmware-deployment.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-firmware-deployment',
   templateUrl: './firmware-deployment.page.html',
   styleUrls: ['./firmware-deployment.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    MatStepperModule,
+    MatTableModule
+  ],
   providers: [FirmwareDeploymentBll]
 })
 export class FirmwareDeploymentPage extends BasePage implements OnInit, OnDestroy {

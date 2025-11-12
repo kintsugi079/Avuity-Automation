@@ -181,31 +181,31 @@
               {{'Profile.form.language' | translate}}
             </label>
             <div class="mt-1 focus-within:border-gray-700">
-              <input id="popover" type="text" formControlName="language"
+              <input readonly id="lang-popover" type="text" formControlName="language"
                 class="disabled:contrast-75 disabled:text-gray-800 py-1 px-3 block w-full border-0 border-b border-transparent  bg-primary-background focus:border-primary focus:ring-0 text-gray-900">
             </div>
-            <ion-popover trigger="popover" [dismissOnSelect]="true" side="bottom">
+            <ion-popover trigger="lang-popover" [dismissOnSelect]="true" side="bottom">
               <ng-template>
-                <ion-content>
-                  <ion-list *ngFor="let language of languages">
-                    <ion-item class="flex" [button]="true" [detail]="false" (click)="changeLanguage(language)">
-                      <ion-avatar class="mt-1 fis fi-{{language.FlagCode}} h-8 w-8"></ion-avatar>
-                      <ion-label class="ml-1">{{language.LanguageName}}</ion-label>
-                    </ion-item>
-                  </ion-list>
-                </ion-content>
+                <ion-list *ngFor="let l of languages">
+                  <ion-item [button]="true" [detail]="false" (click)="onLanguageSelection(l)">
+                    <ion-avatar class="mt-1 fis fi-{{l.FlagCode}} size-7"></ion-avatar>
+                    <ion-label class="ml-2">{{l.LanguageName}}</ion-label>
+                    <mat-icon *ngIf="l.LanguageName == userForm.get('language').value" color="primary"
+                      class="small-icon">check</mat-icon>
+                  </ion-item>
+                </ion-list>
               </ng-template>
             </ion-popover>
           </div>
 
-        </form>
+          <div class="mt-4 flex flex-row items-center gap-x-2">
+            <ion-toggle formControlName="autoAccept"></ion-toggle>
+            <label class="block text-sm font-semibold text-gray-700">
+              {{'Profile.form.auto-accept' | translate}}
+            </label>
+          </div>
 
-        <div class="mt-4 flex flex-row items-center gap-x-2">
-          <ion-toggle [(ngModel)]="autoAccept"></ion-toggle>
-          <label class="block text-sm font-semibold text-gray-700">
-            {{'Profile.form.auto-accept' | translate}}
-          </label>
-        </div>
+        </form>
 
         <div class="flex mt-6 float-right">
           <button class="text-primary bg-primary-background-light flex items-center text-sm px-2 py-1 font-medium"
@@ -239,9 +239,9 @@
         (click)="resetPassword()">
         {{'Profile.buttons.reset-password' | translate}}
       </button>
-      <button type="button" [disabled]="userForm.pristine || userForm.invalid"
+      <button type="button" [disabled]="isLoading || userForm.pristine || userForm.invalid"
         class="inline-flex items-center justify-center border border-primary text-xs font-medium py-1.5 rounded-md shadow-sm text-white bg-primary disabled:contrast-50 disabled:cursor-not-allowed"
-        (click)="updateProfileDetails()">
+        (click)="updateProfile()">
         {{'Profile.buttons.update-changes' | translate}}
       </button>
     </div>
@@ -395,9 +395,9 @@
                 </div>
               </div>
               <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
-                <button type="submit" [disabled]="userForm.pristine || userForm.invalid"
+                <button type="submit" [disabled]="isLoading || userForm.pristine || userForm.invalid"
                   class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
-                  (click)="updateProfileDetails()">
+                  (click)="updateProfile()">
                   Save
                 </button>
               </div>
@@ -444,10 +444,9 @@
                         style="text-decoration: underline;color: #134D97;">API Doc</a>
                     </div>
 
-                    <div class="col-span-6 sm:col-span-3" *ngIf="autoAccept != null">
+                    <div class="col-span-6 sm:col-span-3">
                       <label class="block text-sm font-medium text-gray-700">Auto Accept Follow Request</label>
-                      <ion-select mode="md" (ionChange)="onAutoAcceptChange($event)" [value]="autoAccept"
-                        interface="popover" label-placement="floating"
+                      <ion-select mode="md" formControlName="autoAccept" interface="popover" label-placement="floating"
                         class="disabled:contrast-75 bg-primary-background text-gray-700">
                         <ion-select-option [value]="1">Yes</ion-select-option>
                         <ion-select-option [value]="0">No</ion-select-option>
@@ -460,9 +459,9 @@
                   <button *ngIf="isInternal" type="button" [disabled]="isLoading"
                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
                     (click)="resetPassword()">Reset Password</button>
-                  <button type="submit" [disabled]="accountForm.pristine || accountForm.invalid"
+                  <button type="submit" [disabled]="isLoading || accountForm.pristine || accountForm.invalid"
                     class="inline-flex justify-center py-2 px-4 ml-3 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
-                    (click)="updateAccountDetails()">Save</button>
+                    (click)="updateAccountForm()">Save</button>
                 </div>
               </div>
             </form>
@@ -504,7 +503,8 @@
                     class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none">
                     Open Editor
                   </a>
-                  <button type="submit" [disabled]="dashboardConfigForm.pristine"
+                  <button type="submit"
+                    [disabled]="isLoading || dashboardConfigForm.pristine || dashboardConfigForm.invalid"
                     class="inline-flex justify-center py-2 px-4 ml-3 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-primary focus:outline-none disabled:contrast-50 disabled:cursor-not-allowed"
                     (click)="saveDashboardConfig()">
                     Save

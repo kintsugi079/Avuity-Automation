@@ -10,435 +10,444 @@
 </ion-header>
 
 <ion-content>
+  <!-- <div id="report-heat-map-div" class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll"> -->
+  <div id="filters">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED] relative">
+      <div class="w-full flex flex-col">
+        <div class="flex flex-row space-x-2">
 
-  <div id="report-heat-map-div" class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-    <!--Content-->
-    <div id="filters">
-      <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED] relative">
-        <div class="w-full flex flex-col">
-          <div class="flex flex-row space-x-2">
-
-            <div class="w-1/3">
-              <single-select [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
-                placeholder="Select Location" labelKey="locationName" valueKey="locationId"
-                (modelChange)="bll.onLocationChanged()">
-              </single-select>
-            </div>
-
-            <div class="w-1/3">
-              <single-select [disabled]="!bll.location" [options]="bll.assets?.buildings" [(model)]="bll.building"
-                label="Building" placeholder="Select Building" labelKey="buildingName" valueKey="buildingId"
-                (modelChange)="bll.onBuildingChanged()">
-              </single-select>
-            </div>
-
-            <div class="w-1/3" (click)="bll.showMessage()">
-              <multi-select [disabled]="bll.floorsData.length >= 4 || !bll.building" [options]="bll.assets?.floors"
-                [placeholder]="bll.assets?.floors?.length > 0 ? 'Select Floors' : 'No Floors'"
-                [model]="bll.selectedFloors" label="Floors" valueKey="floorId" labelKey="floorName"
-                (change)="bll.onFloorsSelected()" [showSelectAllOption]="false">
-              </multi-select>
-            </div>
+          <div class="w-1/3">
+            <single-select [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
+              placeholder="Select Location" labelKey="locationName" valueKey="locationId"
+              (modelChange)="bll.onLocationChanged()">
+            </single-select>
           </div>
 
-          <div class="mt-2 flex flex-wrap items-center" *ngIf="bll.floorsData.length > 0">
-            <ion-label class="px-2">
-              <span class="text-sm font-bold text-primary">
-                Selected Floors
-              </span>
-            </ion-label>
-            <div *ngFor="let floor of bll.floorsData">
-              <ion-chip [disabled]="bll.floorsToggle"
-                class="disabled:cursor-not-allowed bg-primary-background-light rounded-md">
-                <ion-label class="text-primary text-sm">
-                  {{floor.floorName}}
-                </ion-label>
-                <svg (click)="bll.removeSelectedFloor(floor)" xmlns="http://www.w3.org/2000/svg" fill="none"
-                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary pl-2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </ion-chip>
-            </div>
+          <div class="w-1/3">
+            <single-select [disabled]="!bll.location" [options]="bll.assets?.buildings" [(model)]="bll.building"
+              label="Building" placeholder="Select Building" labelKey="buildingName" valueKey="buildingId"
+              (modelChange)="bll.onBuildingChanged()">
+            </single-select>
+          </div>
+
+          <div class="w-1/3" (click)="bll.showMessage()">
+            <multi-select [disabled]="bll.floorsData.length >= 4 || !bll.building" [options]="bll.assets?.floors"
+              [placeholder]="bll.assets?.floors?.length > 0 ? 'Select Floors' : 'No Floors'"
+              [model]="bll.selectedFloors" label="Floors" valueKey="floorId" labelKey="floorName"
+              (change)="bll.onFloorsSelected()" [showSelectAllOption]="false">
+            </multi-select>
           </div>
         </div>
-        <div class="w-full flex flex-col mt-2">
-          <div class="w-full flex items-center gap-x-1">
-            <div style="width: 20rem;">
-              <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
-                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
-              </mat-date-range>
-            </div>
-            <div style="width: 20rem;">
-              <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-              <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
-                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.startTime"
-                    (selectionChange)="changeTimeValues()" label-placement="floating">
-                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
-                </div>
-                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.endTime"
-                    (selectionChange)="changeTimeValues()" label-placement="floating">
-                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
-                </div>
-              </div>
-              <ion-text color="danger" *ngIf="bll.timeError">
-                <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                    color="danger" size="small">
-                  </ion-icon>
-                  <span>End Time must be greater than Start Time</span>
-                </div>
-              </ion-text>
-            </div>
-            <div style="width: 20rem;" class="field">
-              <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
-              <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
-                <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
-                  [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
-                  [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
-                  class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
-                  <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="mt-6">
-            <button [disabled]="!canSearch" (click)="onSearch()"
-              class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
-              <span class="text-white text-xl font-medium">Search</span>
-              <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate"
-                class="text-white w-5 h-5 ml-2" size="small">
-              </ion-spinner>
-              <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
-                src="./../../../../assets/icon/svg/search-outline.svg">
-              </ion-icon>
-            </button>
+
+        <div class="mt-2 flex flex-wrap items-center" *ngIf="bll.floorsData.length > 0">
+          <ion-label class="px-2">
+            <span class="text-sm font-bold text-primary">
+              Selected Floors
+            </span>
+          </ion-label>
+          <div *ngFor="let floor of bll.floorsData">
+            <ion-chip [disabled]="bll.floorsToggle"
+              class="disabled:cursor-not-allowed bg-primary-background-light rounded-md">
+              <ion-label class="text-primary text-sm">
+                {{floor.floorName}}
+              </ion-label>
+              <svg (click)="bll.removeSelectedFloor(floor)" xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-primary pl-2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </ion-chip>
           </div>
         </div>
       </div>
-    </div>
-    <div id="heatMap" class="w-full h-full mb-4" [hidden]="!bll.loadMap">
-      <div class="w-full h-[52em] px-4 flex items-start -top-4 justify-start">
-        <div
-          class="w-full h-full flex flex-col p-8 rounded-md shadow-lg bg-white items-start border-2 border-[#EDEDED]">
-          <div class="relative md:mt-0 w-full cursor-pointer" (mouseover)="mouseover()" (mouseleave)="mouseleave()">
-            <div class="right-0 -top-6 absolute">
-              <svg id="Date-popover" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                xmlns="http://www.w3.org/2000/svg">
-                <g clip-path="url(#clip0_2840_5431)">
-                  <path
-                    d="M11 7H13V9H11V7ZM11 11H13V17H11V11ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
-                    fill="#0165C3" />
-                </g>
-                <defs>
-                  <clipPath id="clip0_2840_5431">
-                    <rect width="24" height="24" fill="white" />
-                  </clipPath>
-                </defs>
-              </svg>
-            </div>
-            <!--Code Block for white tooltip starts-->
-
-            <div *ngIf="tooltip_heatmap == 1" (mouseover)="mouseover()" (mouseleave)="mouseleave()" role="tooltip"
-              class="z-10 transition duration-1000 ease-in-out w-[30em] -top-6 absolute right-6 h-[25em] flex flex-col shadow-xl bg-gray-50 p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Data Calculation Info<br></p>
-              <div class="flex flex-row items-start justify-start py-1">
-                <div class="flex flex-row items-start">
-                  <div class="flex w-9"> </div>
-                  <div>
-                    <p class="text-sm text-gray-800 w-full">
-                      This report is displaying only booking data - specifically data for bookable workstations range.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-row items-start justify-start py-1">
-                <div class="flex flex-row items-start">
-                  <div class="flex w-12"> </div>
-                  <div>
-                    <p class="text-sm text-gray-800 px-2 w-full">
-                      <strong>Number of Days Booked - </strong>An area is considered booked for the day if any amount
-                      of time is booked during that day based on the date/time range and weekdays selected in the
-                      filter.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-row items-start justify-start py-1">
-                <div class="flex flex-row items-start">
-                  <div class="flex w-9"> </div>
-                  <div>
-                    <p class="text-sm text-gray-800 w-full">
-                      <strong>Total Days - </strong>Count of days booked within the date/time range and weekdays
-                      selected in the filter.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-row items-start justify-start py-1">
-                <div class="flex flex-row items-start">
-                  <div class="flex w-[22px] mt-0.5">
-                    <ion-icon src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
-                  </div>
-                  <div>
-                    <p class="text-sm text-gray-800 px-1.5 w-full">
-                      <strong>Days Booked - </strong>Percentage of Number of Days Booked divided by the Total Days.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-row items-start justify-start py-1">
-                <div class="flex flex-row items-start">
-                  <div class="flex w-[34px]"> </div>
-                  <div>
-                    <p class="text-sm text-gray-800 px-2 w-full">
-                      <strong>Number of Hours Booked - </strong>Count of actual hours booked based on the date/time
-                      range and weekdays selected in the filter.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-row items-start justify-start py-1">
-                <div class="flex flex-row items-start">
-                  <div class="flex w-6"> </div>
-                  <div>
-                    <p class="text-sm text-gray-800 px-2 w-full">
-                      <strong>Total Hours - </strong>Total hours included in the date/time range and weekdays selected
-                      in the filter.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-row items-start justify-start py-1">
-                <div class="flex flex-row items-start">
-                  <div class="flex w-6">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mt-0.5" fill="none" viewBox="0 0 24 24"
-                      stroke="currentColor" stroke-width="1">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12
-                      8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p class="text-sm text-gray-800 px-2 w-full">
-                      <strong>Hours Booked - </strong>Percentage of Number of Hours Booked divided by the Total Hours.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!--Code Block for white tooltip ends-->
+      <div class="w-full flex flex-col mt-2">
+        <div class="w-full flex items-center gap-x-1">
+          <div style="width: 20rem;">
+            <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+            </mat-date-range>
           </div>
-          <div class="w-full flex items-center gap-x-1">
-            <div class="w-1/4">
-              <p class="text-gray-800 font-medium text-sm py-1">Highlight By</p>
-              <div [(ngModel)]="selectedHighlight" id="booking-highlight-by" ngDefaultControl name="booking-highlight-by"
-                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm cursor-pointer">
-                <div class="flex items-center">
-                  <ion-icon *ngIf="selectedHighlight === 'Days Booked'" class="mx-4"
-                    src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
-                  <ion-icon *ngIf="selectedHighlight !== 'Days Booked'" class="mx-4"
-                    src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
-                  <span class="text-[12px] text-black">{{selectedHighlight}}</span>
-                </div>
-                <div class="flex items-center">
-                  <ion-icon src="./../../../../assets/icon/svg/caret-down-outline.svg"
-                    class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
-                </div>
+          <div style="width: 20rem;">
+            <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
+            <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.startTime"
+                  (selectionChange)="changeTimeValues()" label-placement="floating">
+                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
               </div>
-              <ion-popover trigger="booking-highlight-by" triggerAction="click" [dismissOnSelect]="true">
-                <ng-template>
-                  <ion-list>
-                    <ion-item (click)="highlightChange(h)" *ngFor="let h of highlightByList">
-                      <div class="flex items-center justify-start w-full group cursor-pointer">
-                        <ion-icon class="text-black h-4 w-4" src={{h.icon}}></ion-icon>
-                        <span
-                          class="ml-2 text-sm text-gray-600 group-hover:font-semibold group-hover:text-gray-700">{{h.value}}</span>
-                      </div>
-                    </ion-item>
-                  </ion-list>
-                </ng-template>
-              </ion-popover>
-
-
-            </div>
-            <div class="w-1/4">
-              <p class="text-gray-800 font-medium text-sm py-1">Label By</p>
-              <div [(ngModel)]="selectedLabel" id="booking-label-by" ngDefaultControl name="booking-label-by"
-                class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm cursor-pointer">
-                <div class="flex items-center">
-                  <ion-icon *ngIf="selectedLabel === 'Days Booked'" class="mx-4"
-                    src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
-                  <ion-icon *ngIf="selectedLabel !== 'Days Booked'" class="mx-4"
-                    src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
-                  <span class="text-[12px] text-black">{{selectedLabel}}</span>
-                </div>
-                <div class="flex items-center">
-                  <ion-icon src="./../../../../assets/icon/svg/caret-down-outline.svg"
-                    class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
-                </div>
+              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                <mat-select class="custom-mat-select" panelClass="time-select-panel" [(ngModel)]="bll.endTime"
+                  (selectionChange)="changeTimeValues()" label-placement="floating">
+                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
               </div>
-              <ion-popover trigger="booking-label-by" triggerAction="click" [dismissOnSelect]="true">
-                <ng-template>
-                  <ion-list>
-                    <ion-item *ngFor="let l of labelByList" (click)="labelChange(l)">
-                      <div class="flex items-center justify-start w-full group cursor-pointer">
-                        <ion-icon class="text-black h-4 w-4" src={{l.icon}}></ion-icon>
-                        <span
-                          class="ml-2 text-sm text-gray-600 group-hover:font-semibold group-hover:text-gray-700">{{l.value}}</span>
-                      </div>
-                    </ion-item>
-                  </ion-list>
-                </ng-template>
-              </ion-popover>
             </div>
-            <div *ngIf="bll.amenities.length" class="w-1/4">
-              <p class="text-gray-800 font-medium text-sm py-1">Filter By Amenities</p>
-              <ion-select mode="md" [(ngModel)]="bll.selectedAmenities" (ionChange)="bll.applyAmenitiesFilters()"
-                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
-                placeholder="Select Amenities" [multiple]="true" interface="popover" label-placement="floating"
-                [interfaceOptions]="{size: 'cover'}">
-                <ion-select-option *ngFor="let amenity of bll.amenities" value="{{amenity.AmenityId}}" class="text-xs">
-                  {{amenity.Name}}
-                </ion-select-option>
-              </ion-select>
-            </div>
+            <ion-text color="danger" *ngIf="bll.timeError">
+              <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
+                <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
+                  color="danger" size="small">
+                </ion-icon>
+                <span>End Time must be greater than Start Time</span>
+              </div>
+            </ion-text>
           </div>
-          <div class="w-full h-10 p-3 mt-2 flex items-center bg-[#F4F4FD]">
-            <div class="flex flex-row gap-x-2 pl-2 w-full justify-between">
-              <div class="flex flex-row gap-x-4 justify-start w-full">
-                <ng-container class="flex" *ngFor="let h of highlightByList">
-                  <ng-container *ngIf="selectedHighlight === h.value" class="flex">
-                    <div class="flex items-center flex-start w-36">
-                      <ion-icon class="h-4 w-4 text-gray-700 items-center" src={{h.icon}}></ion-icon>
-                      <p class="ml-1 text-sm text-gray-700 font-normal items-center">{{h.value}}({{h.unit}})</p>
-                    </div>
-                  </ng-container>
-                </ng-container>
-
-                <ng-container *ngFor="let h of highlightByList">
-                  <div class="legends items-center flex w-96 gap-x-1" *ngIf="selectedHighlight === h.value">
-                    <button *ngIf="selectedHighlight === h.value"
-                      class="p-1 bg-[#E3FFFF] rounded-md min-w-[20%] h-7 border-2 border-[#85EFEF]">
-                      <span class="text-[#5acbcb] font-medium">{{h.range[0]}}</span>
-                    </button>
-                    <button *ngIf="selectedHighlight === h.value"
-                      class="p-1 bg-[#BFE0FF] rounded-md min-w-[20%] h-7 border-2 border-[#1890FF]">
-                      <span class="text-[#1890FF] font-medium">{{h.range[1]}}</span>
-                    </button>
-                    <button *ngIf="selectedHighlight === h.value"
-                      class="p-1 bg-[#ABFFD1] rounded-md min-w-[20%] h-7 border-2 border-[#13CE66]">
-                      <span class="text-[#13CE66] font-medium">{{h.range[2]}}</span>
-                    </button>
-                    <button *ngIf="selectedHighlight === h.value"
-                      class="p-1 bg-[#FEE7A1] rounded-md min-w-[20%] h-7 border-2 border-[#FFD75D]">
-                      <span class="text-[#d8b13e] font-medium">{{h.range[3]}}</span>
-                    </button>
-                    <button *ngIf="selectedHighlight === h.value"
-                      class="p-1 bg-[#FEE3E3] rounded-md min-w-[20%] h-7 border-2 border-[#FF4949]">
-                      <span class="text-[#FF4949] font-medium">{{h.range[4]}}</span>
-                    </button>
-                  </div>
-                </ng-container>
-              </div>
-
-              <button matButton [disabled]="isOperationRunning" (click)="exportToPdf()" aria-label="export"
-                class="disabled:contrast-50">
-                <svg width="48" height="27" viewBox="0 0 48 27" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 24.0421V14.9614" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M11.9629 1H22.0057" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M22.0039 1C22.7323 1 23.3292 1.59927 23.3292 2.32284" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M23.3301 2.32275V20.7447" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M23.3292 20.7446C23.3292 21.4694 22.7299 22.0674 22.0039 22.0674" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M22.0052 22.0674H7.55664" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M7.55721 22.0674C6.83486 22.0674 6.23438 21.4705 6.23438 20.7446" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M6.23438 20.7448V6.29972L11.963 1" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12.2324 1V5.76875" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12.2316 5.7688C12.2316 6.15742 11.9088 6.47895 11.5215 6.47895" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M11.5232 6.47876H6.23438" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M30.6831 17.0419C31.0984 17.3879 31.3068 17.9238 31.3068 18.6425C31.3068 19.3647 31.0924 19.8946 30.6698 20.2307C30.2458 20.5646 29.5966 20.7351 28.7209 20.7351H27.6624V22.483H26.6562V16.5205H28.7039C29.6087 16.5206 30.2677 16.696 30.6831 17.0419ZM29.9717 19.5049C30.1727 19.2893 30.2725 18.9762 30.2725 18.5633C30.2725 18.1503 30.1458 17.8581 29.89 17.6875C29.6317 17.517 29.2335 17.4317 28.6842 17.4317H27.6622V19.8215H28.8316C29.3883 19.8215 29.7682 19.7143 29.9717 19.5049Z"
-                    fill="#0165C3" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M37.0031 17.3027C37.5781 17.8192 37.8643 18.5452 37.8643 19.4733C37.8643 20.3979 37.5854 21.1323 37.0299 21.6732C36.4721 22.214 35.6195 22.4832 34.4695 22.4832H32.4902V16.5208H34.5377C35.6073 16.5208 36.4295 16.7789 37.0031 17.3027ZM36.8498 19.4977C36.8498 18.1335 36.0665 17.4489 34.5037 17.4489H33.4976V21.5368H34.6145C35.3356 21.5368 35.8898 21.365 36.2747 21.0227C36.6585 20.6767 36.8498 20.1701 36.8498 19.4977Z"
-                    fill="#0165C3" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M40.1663 17.4587V19.0969H42.8119V20.0263H40.1663V22.4831H39.1602V16.5208H43.1359L43.1274 17.4587H40.1663Z"
-                    fill="#0165C3" />
-                  <path d="M26.7051 13.0149H44.4546" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M44.4531 13.0149C45.53 13.0149 46.3996 13.8871 46.3996 14.9613" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M46.3984 14.9614V24.0421" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M46.3996 24.042C46.3996 25.1162 45.53 25.986 44.4531 25.986" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M44.4537 25.9858H2.94727" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M2.94642 25.986C1.87217 25.986 1 25.1163 1 24.042" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M1 14.9613C1 13.8871 1.87217 13.0149 2.94642 13.0149" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.957 7.12451V18.9081" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.957 18.9078L18.6866 15.1768" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.9574 18.9079L10.877 14.825" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+          <div style="width: 20rem;" class="field">
+            <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+            <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
+              <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+                [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+                class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+                <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
               </button>
             </div>
           </div>
-          <div class="w-full h-full flex flex-wrap py-0.5">
-            <div id="map-pdf" class="w-full h-full flex flex-wrap">
-              <div class="{{bll.floors.length <= 2 ? 'w-1/2 flex-grow h-full' : 'w-1/2 flex-grow h-80 py-3'}}"
-                *ngFor="let floor of bll.floors; let i = index" id="container{{i}}" crossorigin="anonymous">
-                <div
-                  class="flex bg-gray-300 h-7 w-full border-white border-r rounded-t-sm items-center justify-between">
-                  <p class="text-sm px-2 text-gray-700 font-normal">{{floor?.buildingName}} > {{floor?.floorName}}
-                  </p>
-                  <div class="flex flex-row items-center">
-                    <button (click)="toggleFullScreen(i)"
-                      class="flex items-center h-5 px-1 mx-2 border-white border rounded" aria-label="maximize">
-                      <ion-icon class="text-red-500 font-bold"
-                        src="./../../../../assets/icon/svg/scan-outline.svg"></ion-icon>
-                    </button>
-                    <button (click)="toggleMap(i, floor?.floorId)"
-                      class="flex items-center h-5 px-1 mx-2 border-white border rounded" aria-label="close">
-                      <ion-icon class="text-red-500 font-bold" size="small"
-                        src="./../../../../assets/icon/svg/close-outline.svg"></ion-icon>
-                    </button>
-                  </div>
-                </div>
-                <div [hidden]="!bll.isPopoverOpen || !bll.selectedArea" class="relative z-50"
-                  aria-labelledby="modal-title" role="dialog" aria-modal="true" (click)="bll.isPopoverOpen = false">
-                  <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity"></div>
+        </div>
+        <div class="mt-6">
+          <button [disabled]="!canSearch" (click)="onSearch()"
+            class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
+            <span class="text-white text-xl font-medium">Search</span>
+            <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+              size="small">
+            </ion-spinner>
+            <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
+              src="./../../../../assets/icon/svg/search-outline.svg">
+            </ion-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="heatMap" class="w-full h-full mb-4" [hidden]="!bll.loadMap">
+    <div class="w-full h-[52em] px-4 flex items-start -top-4 justify-start">
+      <div class="w-full h-full flex flex-col p-8 rounded-md shadow-lg bg-white items-start border-2 border-[#EDEDED]">
+        <div class="relative md:mt-0 w-full cursor-pointer" (mouseover)="mouseover()" (mouseleave)="mouseleave()">
+          <div class="right-0 -top-6 absolute">
+            <svg id="Date-popover" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <g clip-path="url(#clip0_2840_5431)">
+                <path
+                  d="M11 7H13V9H11V7ZM11 11H13V17H11V11ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"
+                  fill="#0165C3" />
+              </g>
+              <defs>
+                <clipPath id="clip0_2840_5431">
+                  <rect width="24" height="24" fill="white" />
+                </clipPath>
+              </defs>
+            </svg>
+          </div>
+          <!--Code Block for white tooltip starts-->
 
-                  <div id="area-detail" class="fixed inset-0 z-50 overflow-y-auto">
-                    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-                      <div *ngIf="bll.selectedArea"
-                        class="relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-xs">
-                        <div class="p-1 shadow-lg bg-gray-50">
-                          <div class="text-lg py-1 px-[10px] font-semibold">
-                            {{bll.selectedArea.areaName}}
+          <div *ngIf="tooltip_heatmap == 1" (mouseover)="mouseover()" (mouseleave)="mouseleave()" role="tooltip"
+            class="z-10 transition duration-1000 ease-in-out w-[30em] -top-6 absolute right-6 h-[25em] flex flex-col shadow-xl bg-gray-50 p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Data Calculation Info<br></p>
+            <div class="flex flex-row items-start justify-start py-1">
+              <div class="flex flex-row items-start">
+                <div class="flex w-9"> </div>
+                <div>
+                  <p class="text-sm text-gray-800 w-full">
+                    This report is displaying only booking data - specifically data for bookable workstations range.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-row items-start justify-start py-1">
+              <div class="flex flex-row items-start">
+                <div class="flex w-12"> </div>
+                <div>
+                  <p class="text-sm text-gray-800 px-2 w-full">
+                    <strong>Number of Days Booked - </strong>An area is considered booked for the day if any amount
+                    of time is booked during that day based on the date/time range and weekdays selected in the
+                    filter.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-row items-start justify-start py-1">
+              <div class="flex flex-row items-start">
+                <div class="flex w-9"> </div>
+                <div>
+                  <p class="text-sm text-gray-800 w-full">
+                    <strong>Total Days - </strong>Count of days booked within the date/time range and weekdays
+                    selected in the filter.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-row items-start justify-start py-1">
+              <div class="flex flex-row items-start">
+                <div class="flex w-[22px] mt-0.5">
+                  <ion-icon src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-800 px-1.5 w-full">
+                    <strong>Days Booked - </strong>Percentage of Number of Days Booked divided by the Total Days.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-row items-start justify-start py-1">
+              <div class="flex flex-row items-start">
+                <div class="flex w-[34px]"> </div>
+                <div>
+                  <p class="text-sm text-gray-800 px-2 w-full">
+                    <strong>Number of Hours Booked - </strong>Count of actual hours booked based on the date/time
+                    range and weekdays selected in the filter.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-row items-start justify-start py-1">
+              <div class="flex flex-row items-start">
+                <div class="flex w-6"> </div>
+                <div>
+                  <p class="text-sm text-gray-800 px-2 w-full">
+                    <strong>Total Hours - </strong>Total hours included in the date/time range and weekdays selected
+                    in the filter.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-row items-start justify-start py-1">
+              <div class="flex flex-row items-start">
+                <div class="flex w-6">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mt-0.5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="1">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12
+                      8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-800 px-2 w-full">
+                    <strong>Hours Booked - </strong>Percentage of Number of Hours Booked divided by the Total Hours.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--Code Block for white tooltip ends-->
+        </div>
+        <div class="w-full flex items-center gap-x-1">
+          <div class="w-1/4">
+            <p class="text-gray-800 font-medium text-sm py-1">Highlight By</p>
+            <div [(ngModel)]="selectedHighlight" id="booking-highlight-by" ngDefaultControl name="booking-highlight-by"
+              class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm cursor-pointer">
+              <div class="flex items-center">
+                <ion-icon *ngIf="selectedHighlight === 'Days Booked'" class="mx-4"
+                  src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
+                <ion-icon *ngIf="selectedHighlight !== 'Days Booked'" class="mx-4"
+                  src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
+                <span class="text-[12px] text-black">{{selectedHighlight}}</span>
+              </div>
+              <div class="flex items-center">
+                <ion-icon src="./../../../../assets/icon/svg/caret-down-outline.svg"
+                  class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
+              </div>
+            </div>
+            <ion-popover trigger="booking-highlight-by" triggerAction="click" [dismissOnSelect]="true">
+              <ng-template>
+                <ion-list>
+                  <ion-item (click)="highlightChange(h)" *ngFor="let h of highlightByList">
+                    <div class="flex items-center justify-start w-full group cursor-pointer">
+                      <ion-icon class="text-black h-4 w-4" src={{h.icon}}></ion-icon>
+                      <span
+                        class="ml-2 text-sm text-gray-600 group-hover:font-semibold group-hover:text-gray-700">{{h.value}}</span>
+                    </div>
+                  </ion-item>
+                </ion-list>
+              </ng-template>
+            </ion-popover>
+
+
+          </div>
+          <div class="w-1/4">
+            <p class="text-gray-800 font-medium text-sm py-1">Label By</p>
+            <div [(ngModel)]="selectedLabel" id="booking-label-by" ngDefaultControl name="booking-label-by"
+              class="h-8 flex items-center justify-between w-full max-w-lg rounded-md border-2 border-gray-300 shadow-sm sm:text-sm cursor-pointer">
+              <div class="flex items-center">
+                <ion-icon *ngIf="selectedLabel === 'Days Booked'" class="mx-4"
+                  src="./../../../../assets/icon/svg/calendar-clear-outline.svg"></ion-icon>
+                <ion-icon *ngIf="selectedLabel !== 'Days Booked'" class="mx-4"
+                  src="./../../../../assets/icon/svg/time-outline.svg"></ion-icon>
+                <span class="text-[12px] text-black">{{selectedLabel}}</span>
+              </div>
+              <div class="flex items-center">
+                <ion-icon src="./../../../../assets/icon/svg/caret-down-outline.svg"
+                  class="px-2 w-3 h-3 text-[#ABABAB]"></ion-icon>
+              </div>
+            </div>
+            <ion-popover trigger="booking-label-by" triggerAction="click" [dismissOnSelect]="true">
+              <ng-template>
+                <ion-list>
+                  <ion-item *ngFor="let l of labelByList" (click)="labelChange(l)">
+                    <div class="flex items-center justify-start w-full group cursor-pointer">
+                      <ion-icon class="text-black h-4 w-4" src={{l.icon}}></ion-icon>
+                      <span
+                        class="ml-2 text-sm text-gray-600 group-hover:font-semibold group-hover:text-gray-700">{{l.value}}</span>
+                    </div>
+                  </ion-item>
+                </ion-list>
+              </ng-template>
+            </ion-popover>
+          </div>
+          <div *ngIf="bll.amenities.length" class="w-1/4">
+            <p class="text-gray-800 font-medium text-sm py-1">Filter By Amenities</p>
+            <ion-select mode="md" [(ngModel)]="bll.selectedAmenities" (ionChange)="bll.applyAmenitiesFilters()"
+              class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white text-xs"
+              placeholder="Select Amenities" [multiple]="true" interface="popover" label-placement="floating"
+              [interfaceOptions]="{size: 'cover'}">
+              <ion-select-option *ngFor="let amenity of bll.amenities" value="{{amenity.AmenityId}}" class="text-xs">
+                {{amenity.Name}}
+              </ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+        <div class="w-full h-10 p-3 mt-2 flex items-center bg-[#F4F4FD]">
+          <div class="flex flex-row gap-x-2 pl-2 w-full justify-between">
+            <div class="flex flex-row gap-x-4 justify-start w-full">
+              <ng-container class="flex" *ngFor="let h of highlightByList">
+                <ng-container *ngIf="selectedHighlight === h.value" class="flex">
+                  <div class="flex items-center flex-start w-36">
+                    <ion-icon class="h-4 w-4 text-gray-700 items-center" src={{h.icon}}></ion-icon>
+                    <p class="ml-1 text-sm text-gray-700 font-normal items-center">{{h.value}}({{h.unit}})</p>
+                  </div>
+                </ng-container>
+              </ng-container>
+
+              <ng-container *ngFor="let h of highlightByList">
+                <div class="legends flex items-center w-96 gap-x-1" *ngIf="selectedHighlight === h.value">
+                  <button *ngIf="selectedHighlight === h.value"
+                    class="p-1 bg-[#E3FFFF] rounded-md min-w-[20%] h-7 border-2 border-[#85EFEF]">
+                    <span class="text-[#5acbcb] font-medium">{{h.range[0]}}</span>
+                  </button>
+                  <button *ngIf="selectedHighlight === h.value"
+                    class="p-1 bg-[#BFE0FF] rounded-md min-w-[20%] h-7 border-2 border-[#1890FF]">
+                    <span class="text-[#1890FF] font-medium">{{h.range[1]}}</span>
+                  </button>
+                  <button *ngIf="selectedHighlight === h.value"
+                    class="p-1 bg-[#ABFFD1] rounded-md min-w-[20%] h-7 border-2 border-[#13CE66]">
+                    <span class="text-[#13CE66] font-medium">{{h.range[2]}}</span>
+                  </button>
+                  <button *ngIf="selectedHighlight === h.value"
+                    class="p-1 bg-[#FEE7A1] rounded-md min-w-[20%] h-7 border-2 border-[#FFD75D]">
+                    <span class="text-[#d8b13e] font-medium">{{h.range[3]}}</span>
+                  </button>
+                  <button *ngIf="selectedHighlight === h.value"
+                    class="p-1 bg-[#FEE3E3] rounded-md min-w-[20%] h-7 border-2 border-[#FF4949]">
+                    <span class="text-[#FF4949] font-medium">{{h.range[4]}}</span>
+                  </button>
+                </div>
+              </ng-container>
+            </div>
+
+            <button matButton [disabled]="isOperationRunning" (click)="exportToPdf()" aria-label="export"
+              class="disabled:contrast-50">
+              <svg width="48" height="27" viewBox="0 0 48 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 24.0421V14.9614" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M11.9629 1H22.0057" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M22.0039 1C22.7323 1 23.3292 1.59927 23.3292 2.32284" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M23.3301 2.32275V20.7447" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M23.3292 20.7446C23.3292 21.4694 22.7299 22.0674 22.0039 22.0674" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M22.0052 22.0674H7.55664" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M7.55721 22.0674C6.83486 22.0674 6.23438 21.4705 6.23438 20.7446" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6.23438 20.7448V6.29972L11.963 1" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12.2324 1V5.76875" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12.2316 5.7688C12.2316 6.15742 11.9088 6.47895 11.5215 6.47895" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M11.5232 6.47876H6.23438" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M30.6831 17.0419C31.0984 17.3879 31.3068 17.9238 31.3068 18.6425C31.3068 19.3647 31.0924 19.8946 30.6698 20.2307C30.2458 20.5646 29.5966 20.7351 28.7209 20.7351H27.6624V22.483H26.6562V16.5205H28.7039C29.6087 16.5206 30.2677 16.696 30.6831 17.0419ZM29.9717 19.5049C30.1727 19.2893 30.2725 18.9762 30.2725 18.5633C30.2725 18.1503 30.1458 17.8581 29.89 17.6875C29.6317 17.517 29.2335 17.4317 28.6842 17.4317H27.6622V19.8215H28.8316C29.3883 19.8215 29.7682 19.7143 29.9717 19.5049Z"
+                  fill="#0165C3" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M37.0031 17.3027C37.5781 17.8192 37.8643 18.5452 37.8643 19.4733C37.8643 20.3979 37.5854 21.1323 37.0299 21.6732C36.4721 22.214 35.6195 22.4832 34.4695 22.4832H32.4902V16.5208H34.5377C35.6073 16.5208 36.4295 16.7789 37.0031 17.3027ZM36.8498 19.4977C36.8498 18.1335 36.0665 17.4489 34.5037 17.4489H33.4976V21.5368H34.6145C35.3356 21.5368 35.8898 21.365 36.2747 21.0227C36.6585 20.6767 36.8498 20.1701 36.8498 19.4977Z"
+                  fill="#0165C3" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M40.1663 17.4587V19.0969H42.8119V20.0263H40.1663V22.4831H39.1602V16.5208H43.1359L43.1274 17.4587H40.1663Z"
+                  fill="#0165C3" />
+                <path d="M26.7051 13.0149H44.4546" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M44.4531 13.0149C45.53 13.0149 46.3996 13.8871 46.3996 14.9613" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46.3984 14.9614V24.0421" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46.3996 24.042C46.3996 25.1162 45.53 25.986 44.4531 25.986" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M44.4537 25.9858H2.94727" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M2.94642 25.986C1.87217 25.986 1 25.1163 1 24.042" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M1 14.9613C1 13.8871 1.87217 13.0149 2.94642 13.0149" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.957 7.12451V18.9081" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.957 18.9078L18.6866 15.1768" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.9574 18.9079L10.877 14.825" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-full flex flex-wrap py-0.5">
+          <div id="map-pdf" class="w-full h-full flex flex-wrap">
+            <div class="{{bll.floors.length <= 2 ? 'w-1/2 flex-grow h-full' : 'w-1/2 flex-grow h-80 py-3'}}"
+              *ngFor="let floor of bll.floors; let i = index" id="container{{i}}" crossorigin="anonymous">
+              <div class="flex bg-gray-300 h-7 w-full border-white border-r rounded-t-sm items-center justify-between">
+                <p class="text-sm px-2 text-gray-700 font-normal">{{floor?.buildingName}} > {{floor?.floorName}}
+                </p>
+                <div class="flex flex-row items-center">
+                  <button (click)="toggleFullScreen(i)"
+                    class="flex items-center h-5 px-1 mx-2 border-white border rounded" aria-label="maximize">
+                    <ion-icon class="text-red-500 font-bold"
+                      src="./../../../../assets/icon/svg/scan-outline.svg"></ion-icon>
+                  </button>
+                  <button (click)="toggleMap(i, floor?.floorId)"
+                    class="flex items-center h-5 px-1 mx-2 border-white border rounded" aria-label="close">
+                    <ion-icon class="text-red-500 font-bold" size="small"
+                      src="./../../../../assets/icon/svg/close-outline.svg"></ion-icon>
+                  </button>
+                </div>
+              </div>
+              <div [hidden]="!bll.isPopoverOpen || !bll.selectedArea" class="relative z-50"
+                aria-labelledby="modal-title" role="dialog" aria-modal="true" (click)="bll.isPopoverOpen = false">
+                <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity"></div>
+
+                <div id="area-detail" class="fixed inset-0 z-50 overflow-y-auto">
+                  <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                    <div *ngIf="bll.selectedArea"
+                      class="relative transform overflow-hidden rounded-lg text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-xs">
+                      <div class="p-1 shadow-lg bg-gray-50">
+                        <div class="text-lg py-1 px-[10px] font-semibold">
+                          {{bll.selectedArea.areaName}}
+                        </div>
+                        <div class="relative w-full">
+                          <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                            <div class="w-full border-t border-gray-300"></div>
                           </div>
+                          <div class="relative hidden justify-center">
+                            <span class="bg-white text-sm text-gray-500">-</span>
+                          </div>
+                        </div>
+                        <table class="flex flex-col w-full" *ngIf="bll.selectedArea">
+                          <tr class="flex justify-start items-center p-2">
+                            <td class="text-xs w-5/6"><span>Number of Days Booked </span></td>
+                            <td class="text-xs w-1/6">{{bll.selectedArea.totalBookedDays}}</td>
+                          </tr>
                           <div class="relative w-full">
                             <div class="absolute inset-0 flex items-center" aria-hidden="true">
                               <div class="w-full border-t border-gray-300"></div>
@@ -447,104 +456,90 @@
                               <span class="bg-white text-sm text-gray-500">-</span>
                             </div>
                           </div>
-                          <table class="flex flex-col w-full" *ngIf="bll.selectedArea">
-                            <tr class="flex justify-start items-center p-2">
-                              <td class="text-xs w-5/6"><span>Number of Days Booked </span></td>
-                              <td class="text-xs w-1/6">{{bll.selectedArea.totalBookedDays}}</td>
-                            </tr>
-                            <div class="relative w-full">
-                              <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                                <div class="w-full border-t border-gray-300"></div>
-                              </div>
-                              <div class="relative hidden justify-center">
-                                <span class="bg-white text-sm text-gray-500">-</span>
-                              </div>
+                          <tr class="flex justify-start items-center p-2">
+                            <td class="text-xs w-5/6">
+                              <span>Total Days</span>
+                            </td>
+                            <td class="text-xs w-1/6">{{bll.selectedArea.totalDays}}</td>
+                          </tr>
+                          <div class="relative w-full">
+                            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                              <div class="w-full border-t border-gray-300"></div>
                             </div>
-                            <tr class="flex justify-start items-center p-2">
-                              <td class="text-xs w-5/6">
-                                <span>Total Days</span>
-                              </td>
-                              <td class="text-xs w-1/6">{{bll.selectedArea.totalDays}}</td>
-                            </tr>
-                            <div class="relative w-full">
-                              <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                                <div class="w-full border-t border-gray-300"></div>
-                              </div>
-                              <div class="relative hidden justify-center">
-                                <span class="bg-white text-sm text-gray-500">-</span>
-                              </div>
+                            <div class="relative hidden justify-center">
+                              <span class="bg-white text-sm text-gray-500">-</span>
                             </div>
-                            <tr class="flex justify-start items-center p-2">
-                              <td class="flex flex-row text-xs w-5/6">
-                                <img class="w-4 h-4" src="../../../assets/icon/svg/calendar.svg" alt="">
-                                <span class="px-2">Days Booked</span>
-                              </td>
-                              <td class="text-xs w-1/6">{{bll.selectedArea.daysBooked}}%</td>
-                            </tr>
-                            <div class="relative w-full">
-                              <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                                <div class="w-full border-t border-gray-300"></div>
-                              </div>
-                              <div class="relative hidden justify-center">
-                                <span class="bg-white text-sm text-gray-500">-</span>
-                              </div>
+                          </div>
+                          <tr class="flex justify-start items-center p-2">
+                            <td class="flex flex-row text-xs w-5/6">
+                              <img class="w-4 h-4" src="../../../assets/icon/svg/calendar.svg" alt="">
+                              <span class="px-2">Days Booked</span>
+                            </td>
+                            <td class="text-xs w-1/6">{{bll.selectedArea.daysBooked}}%</td>
+                          </tr>
+                          <div class="relative w-full">
+                            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                              <div class="w-full border-t border-gray-300"></div>
                             </div>
-                            <tr class="flex justify-start items-center p-2">
-                              <td class="text-xs w-5/6">
-                                <span>Number of Hours Booked</span>
-                              </td>
-                              <td class="text-xs w-1/6">{{bll.selectedArea.totalBookedTime}}</td>
-                            </tr>
-                            <div class="relative w-full">
-                              <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                                <div class="w-full border-t border-gray-300"></div>
-                              </div>
-                              <div class="relative hidden justify-center">
-                                <span class="bg-white text-sm text-gray-500">-</span>
-                              </div>
+                            <div class="relative hidden justify-center">
+                              <span class="bg-white text-sm text-gray-500">-</span>
                             </div>
-                            <tr class="flex justify-start items-center p-2">
-                              <td class="text-xs w-5/6">
-                                <span>Total Hours</span>
-                              </td>
-                              <td class="text-xs w-1/6">{{bll.selectedArea.totalTime}}</td>
-                            </tr>
-                            <div class="relative w-full">
-                              <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                                <div class="w-full border-t border-gray-300"></div>
-                              </div>
-                              <div class="relative hidden justify-center">
-                                <span class="bg-white text-sm text-gray-500">-</span>
-                              </div>
+                          </div>
+                          <tr class="flex justify-start items-center p-2">
+                            <td class="text-xs w-5/6">
+                              <span>Number of Hours Booked</span>
+                            </td>
+                            <td class="text-xs w-1/6">{{bll.selectedArea.totalBookedTime}}</td>
+                          </tr>
+                          <div class="relative w-full">
+                            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                              <div class="w-full border-t border-gray-300"></div>
                             </div>
-                            <tr class="flex justify-start items-center p-2">
-                              <td class="flex flex-row text-xs w-5/6">
-                                <img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt="">
-                                <span class="px-2">Hours Booked</span>
-                              </td>
-                              <td class="text-xs w-1/6">{{bll.selectedArea.hoursBooked}}%</td>
-                            </tr>
-                            <div class="relative w-full">
-                              <div class="absolute inset-0 flex items-center" aria-hidden="true">
-                                <div class="w-full border-t border-gray-300"></div>
-                              </div>
-                              <div class="relative hidden justify-center">
-                                <span class="bg-white text-sm text-gray-500">-</span>
-                              </div>
+                            <div class="relative hidden justify-center">
+                              <span class="bg-white text-sm text-gray-500">-</span>
                             </div>
-                          </table>
-                        </div>
+                          </div>
+                          <tr class="flex justify-start items-center p-2">
+                            <td class="text-xs w-5/6">
+                              <span>Total Hours</span>
+                            </td>
+                            <td class="text-xs w-1/6">{{bll.selectedArea.totalTime}}</td>
+                          </tr>
+                          <div class="relative w-full">
+                            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                              <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative hidden justify-center">
+                              <span class="bg-white text-sm text-gray-500">-</span>
+                            </div>
+                          </div>
+                          <tr class="flex justify-start items-center p-2">
+                            <td class="flex flex-row text-xs w-5/6">
+                              <img class="w-4 h-4" src="../../../assets/icon/svg/clock.svg" alt="">
+                              <span class="px-2">Hours Booked</span>
+                            </td>
+                            <td class="text-xs w-1/6">{{bll.selectedArea.hoursBooked}}%</td>
+                          </tr>
+                          <div class="relative w-full">
+                            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                              <div class="w-full border-t border-gray-300"></div>
+                            </div>
+                            <div class="relative hidden justify-center">
+                              <span class="bg-white text-sm text-gray-500">-</span>
+                            </div>
+                          </div>
+                        </table>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="border-2 border-gray-200 shadow-sm h-full" id="heatmap-container{{i}}"></div>
               </div>
+              <div class="border-2 border-gray-200 shadow-sm h-full" id="heatmap-container{{i}}"></div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <!--Content-->
   </div>
+  <!-- </div> -->
 </ion-content>

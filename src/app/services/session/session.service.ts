@@ -59,7 +59,7 @@ export class SessionService extends Destroyer {
 
   async close(): Promise<void> {
     this.stopTimer();
-    const user = await this.storage.getUser();
+    const user: any = await this.storage.getUser();
     await this.logout(user?.utype);
   }
 
@@ -94,7 +94,7 @@ export class SessionService extends Destroyer {
       return;
     }
     return new Promise(async (resolve, _reject) => {
-      const user = await this.storage.getUser();
+      const user: any = await this.storage.getUser();
       if (!user) {
         this.clear(utype);
         resolve(false);
@@ -203,7 +203,7 @@ export class SessionService extends Destroyer {
         if (!isTimedOut) {
           return;
         }
-        const user = await this.storage.getUser();
+        const user: any = await this.storage.getUser();
         if (!user?.disableSessionLogout && sessionStorage.getItem('currentTabNo') == localStorage.getItem('lastActiveTabNo')) {
           this.checkedLogout();
         }
@@ -239,7 +239,7 @@ export class SessionService extends Destroyer {
       if (document.hidden) {
         return;
       }
-      const user = await this.storage.getUser();
+      const user: any = await this.storage.getUser();
       if (user) {
         return;
       }

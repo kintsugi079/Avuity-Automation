@@ -27,10 +27,10 @@ export class WayfinderRoutePage extends BasePage {
   areas$: Observable<area[]>;
   isAreaLoading$: Observable<boolean>;
 
-  isMobileDevice
-  isDrawerOpen = false
-  interval
-  currentDateTime
+  isMobileDevice: boolean;
+  isDrawerOpen = false;
+  interval;
+  currentDateTime;
   form!: FormGroup;
 
   constructor(
@@ -47,7 +47,7 @@ export class WayfinderRoutePage extends BasePage {
         this.isMobileDevice = true;
       }
     });
-    this.createForm()
+    this.createForm();
   }
 
   private createForm(): void {
@@ -69,7 +69,7 @@ export class WayfinderRoutePage extends BasePage {
     if (!entryId) {
       entryId = history.state.entryId;
     }
-    const hasEntryId = entryId && entryId != -1;
+    const hasEntryId: boolean = entryId && entryId != -1;
     const organization = this.route.snapshot.paramMap.get('organization');
     if (organization) {
       this.bll.storage.setOrganization(organization).then(() => {

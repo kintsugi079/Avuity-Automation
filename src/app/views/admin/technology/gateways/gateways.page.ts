@@ -223,7 +223,7 @@ export class GatewaysPage extends BasePage implements OnInit {
   }
 
   get canExport(): boolean {
-    return !this.isOperationRunning && this.headers?.length && !!this.dataSource;
+    return !this.isOperationRunning && !!this.headers?.length && !!this.dataSource;
   }
 
   get enableTabletSettings(): boolean {

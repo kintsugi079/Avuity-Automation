@@ -1,17 +1,40 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatSort, Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { BasePage } from '../../../../commons/base.page';
 import { copy } from '../../../../utils/copy';
-import { ModalData } from './edit-firmware-type-modal/edit-firmware-type-modal.component';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { ModalPanelModule } from '../../../modals/modal-panel/modal-panel.module';
+import { EditFirmwareTypeModalComponent, ModalData } from './edit-firmware-type-modal/edit-firmware-type-modal.component';
 import { FirmwareTypesBll } from './firmware-types.bll';
 import { DeviceType, FirmwareType, LoadOptions } from './firmware-types.model';
+import { FirmwaresPage } from './firmwares/firmwares.page';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-firmware-types',
   templateUrl: './firmware-types.page.html',
   styleUrls: ['./firmware-types.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    FirmwaresPage,
+    EditFirmwareTypeModalComponent,
+    NoDataFoundComponent,
+    ModalPanelModule
+  ],
   providers: [FirmwareTypesBll]
 })
 export class FirmwareTypesPage extends BasePage implements OnInit {

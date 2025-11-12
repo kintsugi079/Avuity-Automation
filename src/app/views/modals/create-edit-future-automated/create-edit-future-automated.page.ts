@@ -13,7 +13,7 @@ import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
 import { UsageBookingService } from '../../../services/usage-booking/usage-booking.service';
 import { validateEmail } from '../../../utils/forms';
-import { frequencyData } from '../../reports/future-booking/futurebooking.model';
+import { frequencyData } from '../../reports/future-booking/future-booking.model';
 
 @Component({
   standalone: true,

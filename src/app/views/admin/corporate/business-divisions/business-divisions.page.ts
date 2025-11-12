@@ -1,17 +1,34 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { isUndefined } from '../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { BusinessDivisionDialogComponent } from './business-division-dialog/business-division-dialog.component';
 import { BusinessDivision, BusinessDivisionsBll } from './business-divisions.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-business-divisions',
   templateUrl: './business-divisions.page.html',
   styleUrls: ['./business-divisions.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatIconModule,
+    MatTableModule,
+    MatTooltipModule,
+    NoDataFoundComponent
+  ],
   providers: [BusinessDivisionsBll]
 })
 export class BusinessDivisionsPage extends BasePage implements OnInit {

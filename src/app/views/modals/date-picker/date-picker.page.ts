@@ -8,9 +8,9 @@ import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { DeviceService } from '../../../services/device/device.service';
-import { DatePickerBll } from './date-picker.bll';
 import { LocalizedDateAdapter } from '../../../services/i18n/localized-date-adapter';
-import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from '../../../services/i18n/mat-datepicker-intl.service';
+import { DatePickerBll } from './date-picker.bll';
 
 @Component({
   standalone: true,
@@ -26,7 +26,7 @@ import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat
   ],
   providers: [
     { provide: DateAdapter, useClass: LocalizedDateAdapter },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
     { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl },
     DatePickerBll
   ]

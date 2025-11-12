@@ -1,19 +1,32 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { LoadingController } from '@ionic/angular';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule, LoadingController } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { fromEvent } from 'rxjs';
 import { HeatMapService } from '../../../services/heat-map/heatmap.service';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { BaseReport } from '../base.report';
 import { HeatMapBll, TIME_USED } from './heatmap.bll';
+import { MaterialModule } from './material.module';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-heat-map',
   templateUrl: './heatmap.page.html',
   styleUrls: ['./heatmap.page.scss'],
   encapsulation: ViewEncapsulation.None,
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MaterialModule,
+    MultiSelectComponent,
+    MatDateRangeModule
+  ],
   providers: [HeatMapService, HeatMapBll]
 })
 export class HeatMapPage extends BaseReport implements OnInit {

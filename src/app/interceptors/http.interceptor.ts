@@ -39,7 +39,7 @@ export class HttpRequestInterceptor implements HttpInterceptor {
   }
 
   private async handle(req: HttpRequest<any>, next: HttpHandler) {
-    const user = await this.storage.getUser();
+    const user: any = await this.storage.getUser();
     if (!user && req.url.includes('access-roles')) {
       return;
     }

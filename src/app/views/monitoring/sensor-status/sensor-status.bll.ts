@@ -1,5 +1,5 @@
 import { Injectable, Injector } from '@angular/core';
-import { BehaviorSubject, Observable, take } from 'rxjs';
+import { BehaviorSubject, finalize, Observable, take } from 'rxjs';
 import { guid } from '../../../utils/utils';
 import { BaseReportBll } from '../../reports/base.report.bll';
 
@@ -7,13 +7,28 @@ import { BaseReportBll } from '../../reports/base.report.bll';
 export class SensorStatusdBll extends BaseReportBll {
 
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+
   private isNotesLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
-  readonly displayedColumns: string[] = ['name', 'vuai', 'VUAI_SENSOR', 'OCCUPANCY_SENSOR', 'pir', 'MONNIT_PIR'];
+  readonly displayedColumns: string[] = [
+    'name',
+    'vuai',
+    'VUAI_SENSOR',
+    'OCCUPANCY_SENSOR',
+    'pir',
+    'MONNIT_PIR'
+  ];
 
-  readonly notesColumns: string[] = ['sensorId', 'location', 'sensorNoteTs', 'note', 'lastLogTs'];
+  readonly notesColumns: string[] = [
+    'sensorId',
+    'location',
+    'sensorNoteTs',
+    'note',
+    'lastLogTs'
+  ];
 
   rawData: any = {};
+
   sensorTable: any = {
     sensorData: [],
     sensors: [],
@@ -21,88 +36,83 @@ export class SensorStatusdBll extends BaseReportBll {
     gateways: [],
     sensorTotalData: []
   };
+
   downSensorTableData: [];
+
   downGatewayTableData: [];
+
   sensorNotesTableData: any[] = [];
 
-
-
   start: string;
+
   end: string;
 
   constructor(injector: Injector) {
     super(injector);
   }
 
-  async getSensorStatus() {
+  loadSensorStatus(): void {
     this.isLoading.next(true);
-    return new Promise(async (resolve, reject) => {
-      let url: string = 'admin/sensor-status';
-      this.addSubscription(this.api.get(url)
-        .pipe(take(1))
-        .subscribe({
-          next: (res: any) => {
-            if (this.isDestroyed) {
-              return;
-            }
-            let data = res.items;
-            data.sensor.forEach(item => {
-              if (item.sensorType == 'XOVIS_SENSOR') {
-                item.sensorType = 'OCCUPANCY_SENSOR'
-              }
-            });
-            this.rawData = data;
-            this.sensorTable.sensorData = [...data.sensor];
-            let groupBySensorType = data.sensor.reduce((acc, d) => {
-              if (Object.keys(acc).includes(d.sensorType)) return acc;
-              acc[d.sensorType] = data.sensor.filter(g => g.sensorType === d.sensorType);
-              return acc;
-            }, {});
-
-            this.sensorTable.gatewayData = [...data.gateway];
-            let groupByGatewayType = data.gateway.reduce((acc, d) => {
-              if (Object.keys(acc).includes(d.gatewayType)) return acc;
-              acc[d.gatewayType] = data.sensor.filter(g => g.gatewayType === d.gatewayType);
-              return acc;
-            }, {});
-
-            this.sensorTable.sensors = [...Object.keys(groupBySensorType)];
-            this.sensorTable.gateways = [...Object.keys(groupByGatewayType)];
-
-            this.sensorTable.sensorTotalData = this.countDataByType([{ uid: guid(), id: 'client', name: 'All Locations', level: 1, hasChildren: true }]);
-
-            this.sensorTable = { ...this.sensorTable };
-
-            this.isLoading.next(false);
-            resolve(true);
-          },
-          error: (error) => {
-            switch (error.error?.statusCode) {
-              case 400:
-                this.toast.presentToast(error.error?.message);
-                this.isLoading.next(false);
-                reject(error)
-                break;
-              default:
-                this.toast.presentToast('Errors.issue-connecting-to-server');
-                this.isLoading.next(false);
-                reject(error)
-                break;
-            }
+    let url: string = 'admin/sensor-status';
+    this.addSubscription(this.api.get(url)
+      .pipe(take(1), finalize(() => this.isLoading.next(false)))
+      .subscribe({
+        next: (res: any) => {
+          if (this.isDestroyed) {
+            return;
           }
-        }));
-      //this.isLoading.next(false);
-    })
+          let data = res?.items || [];
+          if (!data.length) {
+            this.toast.presentToast('No data found', 4000, 'info');
+          }
+          data.sensor.forEach((x: any) => {
+            if (x.sensorType == 'XOVIS_SENSOR') {
+              x.sensorType = 'OCCUPANCY_SENSOR'
+            }
+          });
+          this.rawData = data;
+          this.sensorTable.sensorData = [...data.sensor];
+          let groupBySensorType = data.sensor.reduce((acc, d) => {
+            if (Object.keys(acc).includes(d.sensorType)) return acc;
+            acc[d.sensorType] = data.sensor.filter(g => g.sensorType === d.sensorType);
+            return acc;
+          }, {});
+
+          this.sensorTable.gatewayData = [...data.gateway];
+          let groupByGatewayType = data.gateway.reduce((acc, d) => {
+            if (Object.keys(acc).includes(d.gatewayType)) return acc;
+            acc[d.gatewayType] = data.sensor.filter(g => g.gatewayType === d.gatewayType);
+            return acc;
+          }, {});
+
+          this.sensorTable.sensors = [...Object.keys(groupBySensorType)];
+          this.sensorTable.gateways = [...Object.keys(groupByGatewayType)];
+
+          this.sensorTable.sensorTotalData = this.countDataByType([{ uid: guid(), id: 'client', name: 'All Locations', level: 1, hasChildren: true }]);
+
+          this.sensorTable = { ...this.sensorTable };
+        },
+        error: (error) => {
+          switch (error.error?.statusCode) {
+            case 400:
+              this.toast.presentToast(error.error?.message);
+              break;
+            default:
+              this.toast.presentToast('Errors.issue-connecting-to-server');
+              break;
+          }
+        }
+      }));
   }
 
   countDataByType(rowData, currentField = '', filterField = '', filterValue = '', level = 1) {
-
-
-    var sensorData = [], gatewayData = [];
+    let sensorData = [], gatewayData = [];
     if (currentField) {
       this.rawData.sensor.forEach((item) => {
 
-        if (filterField && item[filterField] != filterValue) return;
+        if (filterField && item[filterField] != filterValue) {
+          return;
+        }
 
         if (!rowData.find(itm => itm.id == item[currentField])) {
           rowData.push({ uid: guid(), id: item[currentField], name: item[currentField], FloorId: currentField == 'floorName' ? item.FloorId : '', level: level, hasChildren: level < 4 });
@@ -129,7 +139,7 @@ export class SensorStatusdBll extends BaseReportBll {
 
     let result = [];
     rowData.forEach(function (row) {
-      var countByType = {};
+      const countByType = {};
       sensorData.forEach(function (value) {
         let key = value.sensorType;
         if (currentField && value[currentField] != row.id) return;

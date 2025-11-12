@@ -10,13 +10,13 @@
   <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
-<ion-list class="p-2 pr-5 overflow-y-auto scrollbar" cdkScrollable>
+<ion-list class="pl-2 pr-5 overflow-y-auto scrollbar" cdkScrollable>
 
   <form [formGroup]="form">
 
     <div *ngIf="getControl('isGuestBooking')" class="w-full pl-[18px]">
       <div class="w-full checkbox">
-        <mat-checkbox color="primary" formControlName="isGuestBooking" class="w-full my-6 -ml-[10px]"
+        <mat-checkbox color="primary" formControlName="isGuestBooking" class="w-full mb-4 -ml-[10px]"
           [class.!opacity-75]="fromEditBooking">
           {{'General.guest-booking' | translate}}
         </mat-checkbox>
@@ -115,7 +115,7 @@
     </ion-label>
     <button
       class="text-primary inline-flex items-center rounded border border-primary ring-1 ring-primary mr-0.5 bg-white px-2 py-1 text-xs font-medium shadow-sm disabled:ring-gray-300 disabled:text-gray-300"
-      [disabled]="!floor" (click)="popupDatePicker($event)">
+      [disabled]="isOperationRunning || !isValidForm" (click)="popupDatePicker($event)">
       {{'General.choose-dates' | translate}}
     </button>
   </ion-item>

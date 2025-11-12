@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { MotionZoneMapComponent } from './motion-zone-map.component';
 
 describe('MotionZoneMapComponent', () => {
@@ -9,7 +8,7 @@ describe('MotionZoneMapComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ MotionZoneMapComponent ],
+      declarations: [MotionZoneMapComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

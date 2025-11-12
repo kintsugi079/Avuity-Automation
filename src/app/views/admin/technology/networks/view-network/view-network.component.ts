@@ -6,14 +6,14 @@ import { baseUrl } from '../../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { GatewayDialogComponent } from '../../gateways/gateway-dialog/gateway-dialog.component';
 import { SensorDialogComponent } from '../../sensors/sensor-dialog/sensor-dialog.component';
-import { NetworkBll } from '../network.bll';
-import { Network } from '../network.model';
+import { NetworksBll } from '../networks.bll';
+import { Network } from '../networks.model';
 
 @Component({
   standalone: false,
   selector: 'app-view-network',
   templateUrl: './view-network.component.html',
-  providers: [NetworkBll]
+  providers: [NetworksBll]
 })
 export class ViewNetworkComponent extends BasePage implements OnInit {
 
@@ -33,7 +33,7 @@ export class ViewNetworkComponent extends BasePage implements OnInit {
     private dialogRef: MatDialogRef<ViewNetworkComponent>,
     @Inject(MAT_DIALOG_DATA) public data: Network,
     private dialog: MatDialog,
-    public bll: NetworkBll
+    public bll: NetworksBll
   ) {
     super();
   }

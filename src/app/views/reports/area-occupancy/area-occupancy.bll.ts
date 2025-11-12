@@ -176,8 +176,11 @@ export class AreaOccupancyBll extends BaseReportBll {
           }
           const data = res.items;
           this.initializeChart(data);
-          this.storage.saveReportsWeekdays(this.weekdays)
-          this.storage.saveReportsData({ location: this.selectedLocation, building: this.selectedBuilding });
+          this.storage.saveReportsWeekdays(this.weekdays);
+          this.storage.saveReportsData({
+            location: this.selectedLocation,
+            building: this.selectedBuilding
+          });
         }, (error) => {
           switch (error.error?.statusCode) {
             case 400:
@@ -210,6 +213,7 @@ export class AreaOccupancyBll extends BaseReportBll {
       barChartData: [],
       areaDataSeries: [],
       legend: {
+        top: 'top',
         data: ['Traffic Flow'],
         selected: { 'Traffic Flow': true }
       },
@@ -220,7 +224,7 @@ export class AreaOccupancyBll extends BaseReportBll {
         const m = this.moment(new Date(params[0].axisValue));
         const date = m.format('MM/DD/YYYY hh:mm A');
         let tooltip = '<div style="margin-left:3px;"><strong>Date:</strong> ' + date + '</div>';
-        params.forEach((item) => {
+        params.forEach((item: any) => {
           let val = item.value;
           if (val >= 0) {
             tooltip += '<span style="font-size:25px;color:' + item.color + '">\u25CF</span><strong>' + item.seriesName + ' :</strong> ' + (isFloat(val) ? val.toFixed(1) : val) + ' <br/>';
@@ -232,8 +236,8 @@ export class AreaOccupancyBll extends BaseReportBll {
         return value;
       }
     }
-    let areaOccupancyData = data
-    let responseData = []
+    let areaOccupancyData = data;
+    let responseData = [];
 
     occupancy.xAxisData = [];
     occupancy.barChartData = [];
@@ -242,6 +246,7 @@ export class AreaOccupancyBll extends BaseReportBll {
     occupancy.interval = this.params.interval;
     occupancy.endTime = this.params.endTime;
     occupancy.legend = {
+      top: 'top',
       data: ['Traffic Flow'],
       selected: { 'Traffic Flow': true }
     };
@@ -326,11 +331,11 @@ export class AreaOccupancyBll extends BaseReportBll {
     })
     series.push(...occupancy.areaDataSeries);
 
-    this.areaOccupancyTableData.next(responseData)
-    this.setAreaOccupancyChart(occupancy, series)
+    this.areaOccupancyTableData.next(responseData);
+    this.setAreaOccupancyChart(occupancy, series);
   }
 
-  setAreaOccupancyChart(occupancy, series) {
+  private setAreaOccupancyChart(occupancy, series) {
 
     let AreaOccupancyChart = {
       xAxis: {
@@ -687,7 +692,7 @@ export class AreaOccupancyBll extends BaseReportBll {
   }
 
   onAreaSelected() {
-    this.params.areas = this.selectedArea
+    this.params.areas = this.selectedArea;
   }
 
   private groupBy(array, key) {

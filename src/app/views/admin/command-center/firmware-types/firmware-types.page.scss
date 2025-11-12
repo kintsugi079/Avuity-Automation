@@ -1,7 +1,11 @@
-.content {
-    overflow-x: hidden;
-    padding-bottom: 48px;
+ion-content {
+    --background: #ececfb;
 }
+
+// .content {
+//     overflow-x: hidden;
+//     padding-bottom: 48px;
+// }
 
 .types-table {
     border: 1px solid #e0e0e0;

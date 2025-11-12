@@ -823,16 +823,15 @@ export class WayFinderRouteBll extends BaseBll {
     })
   }
 
-  getEntryPoint(entryId, type: string = 'entry') {
+  getEntryPoint(entryId: any, type: string = 'entry') {
     this.getPath(this.mapData.getValue().MapId, type).then((paths: any) => {
-      paths.forEach((path) => {
-        if (+path.id === entryId) {
-          this.drawEntryPoint(path)
+      paths.forEach((path: any) => {
+        if (path.id == entryId) {
+          this.drawEntryPoint(path);
         }
-      })
-    })
+      });
+    });
   }
-
 
   async openDestinationModal(buildingId, buildingName, floorId) {
     let opts
@@ -868,7 +867,6 @@ export class WayFinderRouteBll extends BaseBll {
 
     })
     return await modal.present();
-
   }
 
   changeDestination(data) {
@@ -969,7 +967,6 @@ export class WayFinderRouteBll extends BaseBll {
           }
         }
       }
-
     }).catch((err) => {
       if (floorUpdatedId === this.floorId) {
         this.getPath(this.mapData.getValue().MapId, 'entry').then((paths: any) => {
@@ -981,10 +978,7 @@ export class WayFinderRouteBll extends BaseBll {
         })
       }
     })
-
-
   }
-
 
   distance(lat1, lon1, lat2, lon2) {
     lat1 = lat1 * Math.PI / 180;
@@ -1069,7 +1063,6 @@ export class WayFinderRouteBll extends BaseBll {
     }
 
   }
-
 
   public get allAreas$(): Observable<[]> {
     return this.floorAreas.asObservable();

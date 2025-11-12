@@ -1,20 +1,40 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator } from '@angular/material/paginator';
-import { Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { DeleteConfirmationComponent } from '../../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { BookingReminderEmailConfigBll } from './booking-reminder-email-config.bll';
 import { BookingReminder, Location } from './booking-reminder-email-config.model';
 import { CreateEditItemComponent } from './create-edit-item/create-edit-item.component';
-
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-booking-reminder-email-config',
   templateUrl: './booking-reminder-email-config.page.html',
   styleUrls: ['./booking-reminder-email-config.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    // Material
+    MatButtonModule,
+    MatDialogModule,
+    MatIconModule,
+    MatPaginatorModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule
+    // Material
+  ],
   providers: [BookingReminderEmailConfigBll]
 })
 export class BookingReminderEmailConfigPage extends BasePage implements OnInit {
