@@ -108,13 +108,16 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
     if (!floor) {
       return;
     }
+    // Set form controls and invoke BLL handlers to ensure assets and internal state are updated
     this.form.controls['locationId'].setValue(floor.locationId);
+    this.bll.onLocationChanged({ detail: { value: floor.locationId } } as any);
     const t1 = setTimeout(() => {
       if (this.isDestroyed) {
         return;
       }
       clearTimeout(t1);
       this.form.controls['buildingId'].setValue(floor.buildingId);
+      this.bll.onBuildingChanged({ detail: { value: floor.buildingId } } as any);
     }, 500);
     const t2 = setTimeout(() => {
       if (this.isDestroyed) {
@@ -122,6 +125,7 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
       }
       clearTimeout(t2);
       this.form.controls['floorId'].setValue(floor.floorId);
+      this.bll.onFloorChanged({ detail: { value: floor.floorId } } as any);
       this.bll.onSearch();
     }, 1000);
   }
