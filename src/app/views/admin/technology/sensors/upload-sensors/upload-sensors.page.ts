@@ -133,7 +133,7 @@ export class UploadSensorsPage extends BasePage implements OnInit {
         return data;
       });
       this.dataSource.data = this.csvData;
-      this.infoMessage = `Total ${this.csvData.length - 1} items.`
+      this.infoMessage = `Total ${this.csvData.length} items.`
     };
     reader.readAsText(this.selectedFile);
   }
