@@ -2,9 +2,8 @@ import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { MatCalendarCellClassFunction } from '@angular/material/datepicker';
 import { ModalController } from '@ionic/angular';
-import { TranslateService } from '@ngx-translate/core';
 import { extendMoment } from 'moment-range';
-import { BehaviorSubject, catchError, finalize, lastValueFrom, Subject, take, throwError } from 'rxjs';
+import { BehaviorSubject, catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
 import { Language } from '../../../commons/i18n.model';
 import { Organizer } from '../../../commons/organizer';
@@ -57,21 +56,6 @@ export class ReserveBookingBll extends BaseBll {
 
   preSelectedDate: any;
 
-  private monthPickerFormat: string[] = [
-    'Date-picker.months.jan',
-    'Date-picker.months.feb',
-    'Date-picker.months.mar',
-    'Date-picker.months.apr',
-    'Date-picker.months.may',
-    'Date-picker.months.jun',
-    'Date-picker.months.jul',
-    'Date-picker.months.aug',
-    'Date-picker.months.sep',
-    'Date-picker.months.oct',
-    'Date-picker.months.nov',
-    'Date-picker.months.dec'
-  ];
-
   private myBookings: any[]; // My Bookings for around 30 days
 
   private bookingRestrictions: any;
@@ -96,8 +80,7 @@ export class ReserveBookingBll extends BaseBll {
 
   constructor(
     injector: Injector,
-    system: SystemService,
-    private translate: TranslateService
+    system: SystemService
   ) {
     super(injector);
     this.wkstnTypes = system.workstations;
@@ -196,8 +179,6 @@ export class ReserveBookingBll extends BaseBll {
   }
 
   async getDatesAvailability(floorId: string, month: number, dates: string[], areaId: string, isPreSelected?: boolean): Promise<boolean> {
-
-    await this.translateMonths();
 
     this.calendarLoadingSubject.next(true);
 
@@ -411,11 +392,13 @@ export class ReserveBookingBll extends BaseBll {
       if (_weeks.length < 5) {
         _weeks.push(_weeks[_weeks.length - 1].clone().add(7, 'days'));
       }
-
       const userBookedDates: string[] = [];
       brs.userBookedDates.forEach((date: any) => {
-        if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
-          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
+        const found = this.myBookings.find(x => {
+          const ctime = this._moment.tz(x.startDateTime, 'YYYY-MM-DD HH:mm:ss', x.timezone).utc().tz(this.timeZone);
+          return (!x.organizer || x.organizer == this.organizer?.email) && ctime.format('YYYY-MM-DD') == date;
+        });
+        if (found) {
           userBookedDates.push(date);
         }
       });
@@ -427,7 +410,6 @@ export class ReserveBookingBll extends BaseBll {
         ).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDates, isPreSelected);
-        console.log(totalSumw, this.weeklyLimit, userBookedDates)
         if (totalSumw >= this.weeklyLimit) {
           const range: any = [];
           weekRange.forEach((wr) => {
@@ -507,15 +489,6 @@ export class ReserveBookingBll extends BaseBll {
       hiddenDays: this.disableWeekdays
     };
     this.daysConfigSubject.next(_daysConfig);
-  }
-
-  private async translateMonths(): Promise<void> {
-    for (let i = 0; i < 12; i++) {
-      const obs = this.translate.get(this.monthPickerFormat[i]);
-      await lastValueFrom(obs).then((res: string) => {
-        this.monthPickerFormat[i] = res;
-      });
-    }
   }
 
   private generatePreviousMonthDates(month: number): any[] {
