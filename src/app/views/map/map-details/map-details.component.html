@@ -16,8 +16,8 @@
 
     <div *ngIf="getControl('isGuestBooking')" class="w-full pl-[18px]">
       <div class="w-full checkbox">
-        <mat-checkbox color="primary" formControlName="isGuestBooking" class="w-full my-4 -ml-[10px]"
-          [class.!mt-0]="!isMobileDevice" [class.!opacity-75]="fromEditBooking">
+        <mat-checkbox color="primary" formControlName="isGuestBooking" class="w-full mb-4 -ml-[10px]"
+          [class.!opacity-75]="fromEditBooking">
           {{'General.guest-booking' | translate}}
         </mat-checkbox>
       </div>
