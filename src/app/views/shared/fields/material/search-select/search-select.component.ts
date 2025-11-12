@@ -133,21 +133,33 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
 
   ngAfterViewInit(): void {
     if (this.model) {
-      const val = this.value;
-      if (!this.skipEmitInitial && val) {
+      const value = this.value;
+      if (!this.skipEmitInitial && value) {
         const to = setTimeout(() => {
           if (this.isDestroyed) {
             return;
           }
           clearTimeout(to);
-          this.change$.emit(val);
+          this.change$.emit(value);
         });
       }
       this.addSubscription(this.model.valueChanges.subscribe(value => {
+        const isSelection = this.options?.length && this.options.find(x => this.getValue(x) == value);
+        if (isSelection) {
+          return;
+        }
         this.hasSelection = false;
         this.filterFn(value);
+        let errors = this.model.errors;
         if (!value) {
+          if (errors?.invalid) {
+            errors.invalid = undefined;
+          }
           this.change$.emit(null);
+        } else {
+          errors = errors || {};
+          errors.invalid = true;
+          this.model.setErrors(errors);
         }
       }));
       if (this.requireSelection) {
@@ -245,6 +257,7 @@ export class MatSearchSelectComponent extends Base implements OnChanges, AfterVi
 
   selected(event: MatAutocompleteSelectedEvent): void {
     this.hasSelection = true;
+    this.model.setErrors(null); // on selection clear errors
     const value = event.option.value;
     this.change$.emit(value);
   }

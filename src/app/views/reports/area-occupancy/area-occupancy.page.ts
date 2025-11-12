@@ -3,7 +3,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
-import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
+import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
@@ -128,8 +128,8 @@ export class AreaOccupancyPage extends BaseReport implements OnInit {
     });
   }
 
-  private getAreaOccupancyData() {
-    this.addSubscription(this.bll.areaOccupancyTableData$.subscribe((res) => {
+  private getAreaOccupancyData(): void {
+    this.addSubscription(this.bll.areaOccupancyTableData$.subscribe((res: any[]) => {
       if (this.isDestroyed) {
         return;
       }
@@ -185,10 +185,6 @@ export class AreaOccupancyPage extends BaseReport implements OnInit {
       this.showareaOccupancyChart = true;
       this.initChart('AreaOccupancyChart', res);
     }));
-  }
-
-  sortData(_sort: Sort) {
-    this.dataSource.sort = this.sort;
   }
 
   private subscribeData(): void {

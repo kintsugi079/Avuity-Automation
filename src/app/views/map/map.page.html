@@ -94,7 +94,7 @@
         <button mat-menu-item (click)="onEmergencyPersonnel(p)">
           <div class="flex flex-row w-full items-center justify-between min-w-[135px]">
             <span>{{last ? 'Both' : p.type}}</span>
-            <mat-icon *ngIf="isSelected(p)" class="float-right small-icon">check</mat-icon>
+            <mat-icon *ngIf="isSelected(p)" color="primary" class="float-right">check</mat-icon>
           </div>
         </button>
       </ng-container>
@@ -123,7 +123,7 @@
         </svg>
       </button>
     </div>
-    <div *ngIf="!isLoading" (click)="popupMapDetails()"
+    <div [class.invisible]="isLoading" (click)="popupMapDetails()"
       class="{{isMobileDevice ? 'bg-transparent z-1 w-full' : 'bg-transparent z-1 fixed w-2/5 left-2 bottom-1'}}">
 
       <ion-card class="h-fit items-center p-2 !cursor-pointer min-w-[260px]">

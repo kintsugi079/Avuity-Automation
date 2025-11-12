@@ -99,7 +99,7 @@ export class AreaCategoriesPage extends BasePage implements OnInit {
   }
 
   get canExport(): boolean {
-    return !this.isOperationRunning && this.headers?.length && !!this.dataSource;
+    return !this.isOperationRunning && !!this.headers?.length && !!this.dataSource;
   }
 
   constructor(public bll: AreaCategoriesBll, private dialog: MatDialog) {

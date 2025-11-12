@@ -6,7 +6,6 @@ import { IonicModule } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { ChartService } from '../../../services/chart/chart.service';
-import { DeviceService } from '../../../services/device/device.service';
 import { baseUrl } from '../../../utils/utils';
 import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { MultiSelectComponent } from '../../shared/fields/multi-select/multi-select.component';
@@ -30,8 +29,6 @@ import { BuildingStackPlanBll } from './building-stack-plan.bll';
   providers: [ChartService, BuildingStackPlanBll]
 })
 export class BuildingStackPlanPage extends BaseReport implements OnInit {
-
-  isMobileDevice: boolean;
 
   isLoading: boolean;
 
@@ -67,12 +64,10 @@ export class BuildingStackPlanPage extends BaseReport implements OnInit {
   }
 
   constructor(
-    private device: DeviceService,
     protected chart: ChartService,
     public bll: BuildingStackPlanBll
   ) {
     super(bll, chart);
-    this.isMobileDevice = this.device.isMobile();
   }
 
   ngOnInit(): void {

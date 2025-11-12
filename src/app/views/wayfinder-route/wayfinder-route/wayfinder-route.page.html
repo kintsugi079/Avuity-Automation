@@ -81,9 +81,9 @@
       </div>
     </ion-header>
 
-    <ion-content style="height: 95px;" scroll-y="false">
+    <ion-content class="h-[95px]" scroll-y="false">
       <div class="w-full">
-        <div class="w-full flex justify-between flex-row" style="padding: 10px;">
+        <div class="w-full flex flex-row justify-between p-[10px]">
           <mat-single-select [model]="bll.highlightBy" [options]="bll.highlightByList" class="ddl-highlight"
             [ngStyle]="{'width': bll.highlightBy.value == 'temp' ? '82%' : '100%'}" valueKey="value" labelKey="label"
             (modelChange)="bll.onHighlight()" optionLabel hideVoidOption>

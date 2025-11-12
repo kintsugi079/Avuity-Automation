@@ -1,11 +1,15 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
+import { IonicModule, PopoverController } from '@ionic/angular';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'sensor-area-details',
   templateUrl: './sensor-area-details.component.html',
-  styleUrls: ['./sensor-area-details.component.scss']
+  imports: [
+    CommonModule,
+    IonicModule
+  ]
 })
 export class SensorAreaDetailsComponent {
 

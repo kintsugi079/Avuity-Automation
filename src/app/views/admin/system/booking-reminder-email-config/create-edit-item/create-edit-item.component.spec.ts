@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { CreateEditItemComponent } from './create-edit-item.component';
 
 describe('CreateEditItemComponent', () => {
@@ -9,7 +8,7 @@ describe('CreateEditItemComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ CreateEditItemComponent ],
+      declarations: [CreateEditItemComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

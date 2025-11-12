@@ -4,7 +4,7 @@
       Booking Dashboard
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="(isLoading$ | async)" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="(isLoading$ | async)" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content>
@@ -118,7 +118,7 @@
                 </svg>
               </button>
             </div>
-            <div class="border-t border-gray-200 p-4 h-96 overflow-y-scroll">
+            <div class="border-t border-gray-200 p-4 h-96 overflow-y-auto">
               <div class="space-y-1 flex flex-col">
                 <div
                   class="w-full rounded-sm border-b border-gray-200 flex items-center justify-between py-3 pl-3 pr-4 text-sm">

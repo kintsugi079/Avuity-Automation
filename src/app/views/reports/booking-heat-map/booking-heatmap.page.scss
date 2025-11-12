@@ -1,3 +1,7 @@
+ion-content {
+  --background: #ECECFB;
+}
+
 ::ng-deep .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
@@ -40,12 +44,11 @@
   }
 }
 
-
 ::ng-deep .mat-mdc-option {
   .mat-pseudo-checkbox-minimal {
     margin-left: 5px !important;
     margin-right: 5px;
-  } 
+  }
   .mat-pseudo-checkbox::after {
     --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--primary);
   }

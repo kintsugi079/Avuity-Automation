@@ -1,15 +1,27 @@
+import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSelectModule } from '@angular/material/select';
+import { IonicModule } from '@ionic/angular';
 import { BasePage } from '../../../../../commons/base.page';
 import { BookingReminderEmailConfigBll } from '../booking-reminder-email-config.bll';
 import { BookingReminder, Location } from '../booking-reminder-email-config.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-create-edit-item',
   templateUrl: './create-edit-item.component.html',
   styleUrls: ['./create-edit-item.component.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatDialogModule,
+    MatProgressBarModule,
+    MatSelectModule
+  ],
   providers: [BookingReminderEmailConfigBll]
 })
 export class CreateEditItemComponent extends BasePage implements OnInit {

@@ -1,5 +1,11 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatIconModule } from '@angular/material/icon';
+import { IonicModule } from '@ionic/angular';
 import { finalize, take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { ApiService } from '../../../../services/api/api.service';
@@ -7,10 +13,20 @@ import { ToastService } from '../../../../services/toast/toast.service';
 import { SSOConfigBll } from './sso-config.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-sso-config',
   templateUrl: './sso-config.page.html',
   styleUrls: ['./sso-config.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatIconModule
+  ],
   providers: [SSOConfigBll]
 })
 export class SSOConfigPage extends BasePage implements OnInit {

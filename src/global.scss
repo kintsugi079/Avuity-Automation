@@ -190,18 +190,18 @@ button {
 }
 
 .popover-content-mobile {
-  --width: 95% !important;
-  --min-height: auto;
-  --max-height: 522px;
-  --offset-x: 3.75%;
-  --offset-y: -22%;
+  --min-width: 97.5% !important;
+  --height: 522px;
+  --max-height: 542px;
+  --offset-x: 0.5%;
+  --offset-y: -6%;
 }
 
 .popover-content-web {
-  --width: 35% !important;
   --offset-y: -22%;
   --offset-x: -10%;
 
+  --width: 540px;
   --height: auto;
   --max-height: 60%;
 
@@ -326,10 +326,12 @@ button {
 }
 
 ion-chip {
-  font-size: 13px !important;
+  font-size: small !important;
+}
 
-  ion-icon {
-    font-size: 16px !important;
+@media only screen and (max-width: 450px) {
+  ion-chip {
+    font-size: 11px !important;
   }
 }
 
@@ -497,10 +499,6 @@ button.cal-booked-highlight {
   align-items: center !important;
 }
 
-.mat-calendar-body-cell {
-  border: none !important;
-}
-
 .mat-step-icon {
   background-color: var(--primary) !important;
 }
@@ -581,6 +579,7 @@ mat-icon.mat-warn {
 .mat-mdc-chip-remove {
   border-width: 0px !important;
 }
+
 .mat-mdc-standard-chip:not(.mdc-evolution-chip--disabled) .mdc-evolution-chip__action--primary::before {
   border-color: transparent !important;
 }
@@ -718,31 +717,32 @@ ion-popover [popover]:not(:popover-open):not(dialog[open]) {
   white-space: nowrap;
 }
 
-$small-icon-button-size: 26px;
 $small-icon-size: 18px;
+$small-icon-button-size: 26px;
+
+.small-icon {
+  width: $small-icon-size !important;
+  height: $small-icon-size !important;
+  line-height: $small-icon-size !important;
+}
 
 .small-icon-button {
   width: $small-icon-button-size !important;
   height: $small-icon-button-size !important;
-  padding: 0px !important;
+  line-height: $small-icon-button-size !important;
+  padding: 0 !important;
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
 
-  & > *[role="img"] {
-    width: $small-icon-size;
-    height: $small-icon-size;
-    font-size: $small-icon-size;
-
-    svg {
-      width: $small-icon-size;
-      height: $small-icon-size;
-    }
+  .mat-icon {
+    width: $small-icon-size !important;
+    height: $small-icon-size !important;
+    line-height: $small-icon-size !important;
   }
 
-  .mat-mdc-button-touch-target {
-    width: $small-icon-button-size !important;
-    height: $small-icon-button-size !important;
+  .material-icons {
+    font-size: $small-icon-size !important;
   }
 
   ion-icon {
@@ -753,10 +753,8 @@ $small-icon-size: 18px;
   }
 }
 
-.small-icon {
-  width: $small-icon-size !important;
-  height: $small-icon-size !important;
-  line-height: $small-icon-size !important;
+.small-icon-button:not(.mat-button-disabled):hover {
+  opacity: 0.8;
 }
 
 .disabled {
@@ -948,7 +946,7 @@ fieldset {
 
 input {
   --tw-ring-shadow: unset !important;
-  line-height: 1rem !important;
+  // line-height: 1rem !important;
 }
 
 .menu-as-tooltip {
@@ -1060,7 +1058,8 @@ ion-checkbox.checkbox-checked::part(container) {
 }
 
 ion-select::part(container) {
-  margin: -5px 0px 0px;
+  margin-top: -5px;
+  margin-left: 6px;
 }
 
 ion-select::part(placeholder) {
@@ -1069,13 +1068,6 @@ ion-select::part(placeholder) {
 
 ion-select.bg-primary::part(icon) {
   color: #fff;
-}
-
-:host(.select-label-placement-stacked) .native-wrapper,
-:host(.select-label-placement-floating) .native-wrapper {
-  margin: -5px 0px 0px;
-  flex-grow: 1;
-  width: 100%;
 }
 
 .searchbar-input.sc-ion-searchbar-md {
@@ -1100,9 +1092,9 @@ ion-button {
   border-right: none !important; // Or adjust as needed
 }
 
-.border-primary,
 .border,
-.border-2 {
+.border-2,
+.border-primary {
   border-style: solid;
 }
 
@@ -1144,6 +1136,8 @@ ion-button {
 }
 
 .mat-calendar-body-cell {
+  // border: none !important;
+  border-color: white !important;
   position: relative !important;
   height: 30px !important;
   width: 30px !important;

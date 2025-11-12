@@ -24,7 +24,7 @@
               class="items-center border-[1px] rounded-md w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm">
               <ng-container *ngFor="let option of sensorTypes">
                 <mat-option [value]="option.SensorTypeId">
-                  {{option.sensorTypeName}}
+                  {{ option.sensorTypeDisplayName || option.sensorTypeName }}
                 </mat-option>
               </ng-container>
             </mat-select>

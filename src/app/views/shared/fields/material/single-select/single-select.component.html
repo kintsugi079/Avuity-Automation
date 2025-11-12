@@ -1,8 +1,9 @@
 <p *ngIf="label" class="text-gray-800 font-medium text-sm py-1 single-line">
   {{label}} {{required ? '*' : ''}}
 </p>
-<mat-select [formControl]="model" placeholder="{{placeholder}}" [class.rounded-md]="rounded" hideSingleSelectionIndicator
-  class="items-center border-[1px] w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[2px] text-sm"
+<mat-select [formControl]="model" placeholder="{{placeholder}}" [class.rounded-md]="rounded"
+  hideSingleSelectionIndicator
+  class="items-center border-[1px] w-full h-8 shadow-sm border-gray-300 bg-white focus:border-primary focus:ring-primary focus:border-[1px] text-sm"
   [style.border]="styles['border']" [style.padding]="styles['padding']" [style.height]="styles['height']"
   [style.font-size]="styles['font-size']">
   <mat-select-trigger *ngIf="showIcon" class="flex flex-row items-center gap-x-2">

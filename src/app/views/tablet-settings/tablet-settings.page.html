@@ -75,8 +75,9 @@
                 <ion-row>
                   <ion-col>
                     <ion-item lines="none">
-                      <ion-label position="stacked"><span class="text-sm font-semibold">Room Label (to be shown on
-                          Tablet)</span></ion-label>
+                      <ion-label position="stacked">
+                        <span class="text-sm font-semibold">Room Label (to be shown on Tablet)</span>
+                      </ion-label>
                       <input [(ngModel)]="forms[index].roomLabel"
                         class="w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4 ng-untouched ng-valid ng-dirty padding-left-15"
                         placeholder="Room Label" fill="outline" />
@@ -86,8 +87,9 @@
 
                   <ion-col>
                     <ion-item lines="none">
-                      <ion-label position="stacked"><span class="text-sm font-semibold">Office365 Name or Room
-                          ID</span></ion-label>
+                      <ion-label position="stacked">
+                        <span class="text-sm font-semibold">Office365 Name or Room ID</span>
+                      </ion-label>
                       <input [disabled]="true" [(ngModel)]="forms[index].o365Name"
                         class="w-full text-gray-800 h-8 flex text-sm items-center justify-center border-2 border-gray-300 rounded-md gap-x-4 ng-untouched ng-valid ng-dirty padding-left-15"
                         placeholder="Office365 Name" fill="outline" />
@@ -98,10 +100,11 @@
                   <ion-col>
                     <ion-item lines="none" style="--background-hover: none;--background-activated: none;"
                       button="false">
-                      <ion-label position="stacked"><span class="text-sm font-semibold">Accidental Booking (unbook)
-                          Window</span></ion-label>
+                      <ion-label position="stacked">
+                        <span class="text-sm font-semibold">Accidental Booking (unbook) Window</span>
+                      </ion-label>
                       <ion-select mode="md" [(ngModel)]="forms[index].accidentalBooking" interface="popover"
-                        [interfaceOptions]="{size: 'cover'}" placeholder="Select One"
+                        [interfaceOptions]="{size: 'cover'}" placeholder="Select One" label-placement="floating"
                         class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white ng-untouched ng-pristine ng-valid ios hydrated ion-untouched ion-pristine ion-valid padding-left-15">
                         <ion-select-option value="0">Disable Unbook</ion-select-option>
                         <ion-select-option value="5000">5 seconds</ion-select-option>
@@ -115,8 +118,8 @@
                 <ion-row>
                   <ion-col>
                     <ion-item lines="none">
-                      <ion-checkbox color="primary" [(ngModel)]="forms[index].confirmUser"></ion-checkbox>
-                      <ion-label class="pl-1 text-sm"><span class="text-sm">Confirm User on Booking?</span></ion-label>
+                      <ion-label class="text-sm"><span class="text-sm">Confirm User on Booking?</span></ion-label>
+                      <ion-checkbox [(ngModel)]="forms[index].confirmUser" color="primary" slot="start"></ion-checkbox>
                     </ion-item>
                   </ion-col>
 
@@ -126,9 +129,8 @@
                       <ion-checkbox [(ngModel)]="forms[index].showBookedBy" color="primary" slot="start"></ion-checkbox>
                     </ion-item>
                   </ion-col>
-                  <ion-col>
 
-                  </ion-col>
+                  <ion-col></ion-col>
                 </ion-row>
 
                 <ion-row>
@@ -147,9 +149,9 @@
                         slot="start"></ion-checkbox>
                     </ion-item>
                   </ion-col>
-                  <ion-col>
 
-                  </ion-col>
+                  <ion-col></ion-col>
+
                 </ion-row>
 
                 <ion-row>

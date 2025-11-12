@@ -1,9 +1,18 @@
+:host {
+  ::ng-deep .native-input.sc-ion-input-ios {
+    margin-left: 5px !important;
+  }
+}
+
+ion-content {
+  --background: #ECECFB;
+}
+
 .resize_chart {
   height: 300px;
 }
 
 /// time picker ///
-
 .custom-infix-form-field .mat-mdc-form-field-infix {
   width: 106px !important;
   min-width: 75px !important;
@@ -127,10 +136,4 @@
 
 ion-input {
   min-height: auto;
-}
-
-:host {
-  ::ng-deep .native-input.sc-ion-input-ios {
-    margin-left: 5px !important;
-  }
 }

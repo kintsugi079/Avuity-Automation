@@ -1,13 +1,21 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
 import { ChartService } from '../../../services/chart/chart.service';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
 import { BaseReport } from '../base.report';
 import { RealTimeDashboardBll } from './real-time-dashboard.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-real-time-dashboard',
   templateUrl: './real-time-dashboard.page.html',
   styleUrls: ['./real-time-dashboard.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    SingleSelectComponent
+  ],
   providers: [ChartService, RealTimeDashboardBll]
 })
 export class RealTimeDashboardPage extends BaseReport implements OnInit {

@@ -41,8 +41,8 @@ export class TabletSettingsPage extends BasePage implements OnInit {
   }
 
   constructor(
-    public bll: TabletSettingsBll,
     private nav: NavController,
+    public bll: TabletSettingsBll,
     private alert: AlertController
   ) {
     super(bll);

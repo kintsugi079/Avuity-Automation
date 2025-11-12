@@ -12,7 +12,7 @@
         </mat-card-title>
         <mat-card-subtitle [ngStyle]="fontStyle">
           <ion-skeleton-text *ngIf="isLoading" class="skeleton" [animated]="isLoading"></ion-skeleton-text>
-          <span [class.invisible]="isLoading">Current Occupancy:&nbsp;{{bll.currentOccupancy}}</span>
+          <span class="text-sm" [class.invisible]="isLoading">Current Occupancy:&nbsp;{{bll.currentOccupancy}}</span>
         </mat-card-subtitle>
       </mat-card-header>
       <div class="h-[3px]">
@@ -28,7 +28,7 @@
     <mat-card class="card">
       <mat-card-header [ngStyle]="headerStyle">
         <mat-card-title>
-          <span>Popular Times</span>
+          <span class="single-line">Popular Times</span>
           <button class="day-button" matButton="outlined" [matMenuTriggerFor]="dayMenu">
             <span>{{bll.weekday}}</span>
             <mat-icon>expand_more</mat-icon>

@@ -1,15 +1,30 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, QueryList, ViewChildren } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { IonicModule } from '@ionic/angular';
 import { BasePage } from '../../../../commons/base.page';
 import { IFile, ImageFileValidation } from '../../../../commons/file-wrap';
+import { ColorComponent } from '../../../../views/shared/fields/color/color.component';
 import { ImageFileComponent } from '../../../../views/shared/fields/img-file/img-file.component';
 import { BrandInfoBll } from './brand-info.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-brand-info',
   templateUrl: './brand-info.page.html',
   styleUrls: ['./brand-info.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    ColorComponent,
+    MatButtonModule,
+    MatFormFieldModule,
+    ImageFileComponent
+  ],
   providers: [BrandInfoBll]
 })
 export class BrandInfoPage extends BasePage implements OnInit {

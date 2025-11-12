@@ -1,5 +1,8 @@
+import { CommonModule } from '@angular/common';
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { BusinessDivision, BusinessDivisionsBll } from '../business-divisions.bll';
 
 interface DialogData {
@@ -9,10 +12,16 @@ interface DialogData {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-business-division-dialog',
   templateUrl: './business-division-dialog.component.html',
-  styleUrls: ['./business-division-dialog.component.scss']
+  styleUrls: ['./business-division-dialog.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatButtonModule,
+    MatDialogModule
+  ]
 })
 export class BusinessDivisionDialogComponent {
 

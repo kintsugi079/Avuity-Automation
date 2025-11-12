@@ -8,8 +8,7 @@ import { WayFinderRouteBll } from './../wayfinder-route.bll';
 @Component({
   standalone: false,
   selector: 'app-select-destination',
-  templateUrl: './select-destination.component.html',
-  styleUrls: ['./select-destination.component.scss']
+  templateUrl: './select-destination.component.html'
 })
 export class SelectDestinationComponent implements OnInit {
 

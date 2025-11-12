@@ -8,7 +8,7 @@
       <div class="absolute inset-0 overflow-hidden">
         <div class="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
           <div class="pointer-events-auto w-screen max-w-md">
-            <div class="flex h-full flex-col overflow-y-scroll bg-white py-6 shadow-xl">
+            <div class="flex h-full flex-col overflow-y-auto bg-white py-6 shadow-xl">
               <div class="px-4 sm:px-6">
                 <div class="flex items-start justify-between">
                   <h2 class="text-lg font-medium text-gray-900" id="slide-over-title">{{groupName}}</h2>
@@ -57,7 +57,7 @@
 
 
 
-<div *ngIf="!isMobileDevice && !isLoading" class="bg-white h-full w-full p-4 flex flex-col gap-y-4 overflow-y-scroll">
+<div *ngIf="!isMobileDevice && !isLoading" class="bg-white h-full w-full p-4 flex flex-col gap-y-4 overflow-y-auto">
 
   <div class="rounded-md bg-white p-4 border-2 border-gray-100 h-auto">
     <!--Header-->

@@ -38,8 +38,8 @@ export class ViewAlertInstancesComponent extends Base implements OnInit {
 
   cleanlinessFilter = new FormControl();
 
-  get extraHeaderColumns(): string[] { 
-    
+  get extraHeaderColumns(): string[] {
+
     const headerColumns = [
       'header-index',
       'header-alertName',
@@ -50,11 +50,11 @@ export class ViewAlertInstancesComponent extends Base implements OnInit {
       'header-star'
     ];
 
-     // Only show cleanliness column if not an unoccupied alert (type 3)
-     if (this.alert.alertTypeId != 3) {
-      headerColumns.splice(6, 0,  'header-cleanliness');
+    // Only show cleanliness column if not an unoccupied alert (type 3)
+    if (this.alert.alertTypeId != 3) {
+      headerColumns.splice(6, 0, 'header-cleanliness');
     }
-    
+
     return headerColumns;
   }
 
@@ -68,12 +68,12 @@ export class ViewAlertInstancesComponent extends Base implements OnInit {
       'alertCancelled',
       'star'
     ];
-    
+
     // Only show cleanliness column if not an unoccupied alert (type 3)
     if (this.alert.alertTypeId != 3) {
       baseColumns.splice(6, 0, 'cleanliness');
     }
-    
+
     return baseColumns;
   }
 
@@ -132,7 +132,7 @@ export class ViewAlertInstancesComponent extends Base implements OnInit {
   }
 
   get canExport(): boolean {
-    return !this.isOperationRunning && this.headers?.length && this.totalCount > 0;
+    return !this.isOperationRunning && !!this.headers?.length && this.totalCount > 0;
   }
 
   constructor(

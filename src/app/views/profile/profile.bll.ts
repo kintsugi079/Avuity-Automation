@@ -22,7 +22,7 @@ export class ProfileBll extends BaseBll {
     super(injector);
   }
 
-  getUserProfile(): void {
+  loadProfile(): void {
     this.loadingSubject.next(true);
     const url: string = 'user/refresh';
     this.addSubscription(this.api.get(url)
@@ -58,22 +58,22 @@ export class ProfileBll extends BaseBll {
       }), 'loadProfileSub');
   }
 
-  updateUserProfile(group: FormGroup, autoAccept: boolean, image: Blob | string, useCustomDashboard: boolean | null, onComplete: () => void) {
+  saveProfile(form: FormGroup, autoAccept: boolean, image: Blob | string, useCustomDashboard: boolean | null, onComplete: () => void) {
     this.loadingSubject.next(true);
     const formData = new FormData();
-    const username = group.get('userName');
+    const username = form.get('userName');
     if (username?.value) {
       formData.append('userName', username.value);
     }
-    formData.append('firstName', group.get('firstName').value);
-    formData.append('lastName', group.get('lastName').value);
-    formData.append('email', group.get('email').value);
-    formData.append('unitOfTempInF', group.get('unitOfTempInF').value);
+    formData.append('firstName', form.get('firstName').value);
+    formData.append('lastName', form.get('lastName').value);
+    formData.append('email', form.get('email').value);
+    formData.append('unitOfTempInF', form.get('unitOfTempInF').value);
     if (image !== undefined) {
       formData.append('profileImg', image || '');
     }
     if (!isUndefined(autoAccept)) {
-      formData.append('optIn', boolToNumberStr(autoAccept))
+      formData.append('optIn', boolToNumberStr(autoAccept));
     }
     if (!isUndefined(useCustomDashboard)) {
       formData.append('useCustomDash', boolToNumberStr(useCustomDashboard));
@@ -98,8 +98,8 @@ export class ProfileBll extends BaseBll {
           this.storage.setUser(user).then(() => {
             this.storage.emitUser(user);
           });
-          if (group.dirty) {
-            group.markAsPristine();
+          if (form.dirty) {
+            form.markAsPristine();
           }
           if (onComplete) {
             onComplete();

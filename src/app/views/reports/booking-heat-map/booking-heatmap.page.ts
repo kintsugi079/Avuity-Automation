@@ -1,16 +1,36 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
 import { fromEvent } from 'rxjs';
 import { HeatMapService } from '../../../services/heat-map/heatmap.service';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { SingleSelectComponent } from '../../../views/shared/fields/single-select/single-select.component';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { BaseReport } from '../base.report';
 import { BookingHeatMapBll, DAYS_BOOKED, HOURS_BOOKED } from './booking-heatmap.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-booking-heatmap',
   templateUrl: './booking-heatmap.page.html',
   styleUrls: ['./booking-heatmap.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatSelectModule,
+    MatTableModule,
+    SingleSelectComponent,
+    MultiSelectComponent,
+    MatDateRangeModule
+  ],
   providers: [HeatMapService, BookingHeatMapBll]
 })
 export class BookingHeatMapPage extends BaseReport implements OnInit {

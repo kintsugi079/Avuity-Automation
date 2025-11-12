@@ -1,5 +1,8 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { GoogleMapsModule } from '@angular/google-maps';
+import { IonicModule } from '@ionic/angular';
 import { Observable } from 'rxjs';
 import { environment as env } from '../../../../environments/environment';
 import { ChartEvent } from '../../../commons/events/chart.event';
@@ -10,10 +13,17 @@ import { BaseReport } from '../base.report';
 import { BookingDashboardBll } from './booking-dashboard.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-booking-dashboard',
   templateUrl: './booking-dashboard.page.html',
   styleUrls: ['./booking-dashboard.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    GoogleMapsModule
+  ],
   providers: [ChartService, BookingDashboardBll]
 })
 export class BookingDashboardPage extends BaseReport implements OnInit {

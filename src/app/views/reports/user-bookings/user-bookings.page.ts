@@ -125,7 +125,7 @@ export class UserBookingsPage extends BaseReport implements OnInit {
   }
 
   get canExport(): boolean {
-    return !this.isOperationRunning && this.headers?.length && !!this.dataSource;
+    return !this.isOperationRunning && !!this.headers?.length && !!this.dataSource;
   }
 
   constructor(
