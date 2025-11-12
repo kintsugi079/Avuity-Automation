@@ -666,7 +666,7 @@ export class WorkstationUsageBll extends BaseReportBll {
             this.showMap = true;
             this.drawTable();
             this.onHighlight();
-            this.onLabel();
+            this.onLabel(true);
             this.redrawOriginalLayers();
           },
           error: this.errorFn
