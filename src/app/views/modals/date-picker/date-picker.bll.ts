@@ -266,7 +266,6 @@ export class DatePickerBll extends BaseBll {
         ).by('day'));
 
         const totalSumw = this.generateCountForWeeklyLimit(weekRange, userBookedDates, selectedDate, type, isPreSelected);
-        console.log(totalSumw, this.weeklyLimit, userBookedDates)
         if (totalSumw >= this.weeklyLimit) {
           const range: any[] = [];
           weekRange.forEach((wr: any) => {
