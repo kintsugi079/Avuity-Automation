@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BookingAreaDetailsComponent } from './booking-area-details.component';
 
-describe('MapDetailsComponent', () => {
+describe('BookingAreaDetailsComponent', () => {
   let component: BookingAreaDetailsComponent;
   let fixture: ComponentFixture<BookingAreaDetailsComponent>;
 

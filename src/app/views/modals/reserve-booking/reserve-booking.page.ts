@@ -11,9 +11,9 @@ import { BasePage } from '../../../commons/base.page';
 import { Organizer } from '../../../commons/organizer';
 import { AlertService } from '../../../services/alerts/alerts.service';
 import { DeviceService } from '../../../services/device/device.service';
+import { LocalizedDateAdapter } from '../../../services/i18n/localized-date-adapter';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from '../../../services/i18n/mat-datepicker-intl.service';
 import { ReserveBookingBll } from './reserve-booking.bll';
-import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
-import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapter';
 
 interface Times {
   timeValue: string;
@@ -35,9 +35,18 @@ interface Times {
     TranslateModule
   ],
   providers: [
-    { provide: DateAdapter, useClass: LocalizedDateAdapter },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
-    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl },
+    {
+      provide: DateAdapter,
+      useClass: LocalizedDateAdapter
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: DATE_FORMATS
+    },
+    {
+      provide: MatDatepickerIntl,
+      useClass: CustomMatDatepickerIntl
+    },
     ReserveBookingBll
   ]
 })

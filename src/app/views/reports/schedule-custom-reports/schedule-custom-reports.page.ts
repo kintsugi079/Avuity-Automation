@@ -17,6 +17,7 @@ import { CustomReport, ScheduleCustomReportsBll } from './schedule-custom-report
   standalone: true,
   selector: 'app-schedule-custom-reports',
   templateUrl: './schedule-custom-reports.page.html',
+  styleUrls: ['./schedule-custom-reports.page.scss'],
   imports: [
     CommonModule,
     IonicModule,

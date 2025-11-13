@@ -1,6 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { HttpStatusCode } from '@angular/common/http';
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { finalize, take } from 'rxjs';
 import { Base } from '../../../../../commons/base';
 import { ApiService } from '../../../../../services/api/api.service';
@@ -13,10 +17,17 @@ interface DialogData {
 }
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-edit-battery-type-dialog',
   templateUrl: './edit-battery-type-dialog.component.html',
-  styleUrls: ['./edit-battery-type-dialog.component.scss']
+  styleUrls: ['./edit-battery-type-dialog.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatDialogModule,
+    MatButtonModule,
+    MatProgressBarModule
+  ]
 })
 export class EditBatteryTypeDialogComponent extends Base implements OnInit {
 
@@ -85,7 +96,7 @@ export class EditBatteryTypeDialogComponent extends Base implements OnInit {
 
   private save(): void {
     this.busy = true;
-    const url = 'battery-type-management/create-update-battery-type';
+    const url: string = 'battery-type-management/create-update-battery-type';
     const formData = new FormData();
     if (this.isEditFlow) {
       formData.append('BatteryTypeId', `${this.id}`);

@@ -78,10 +78,9 @@
     </div>
 
     <div class="m-4 mt-0 flex flex-col flex-grow" id='current-occ-div' [hidden]="!bll.loadMap">
-      <div class="flex bg-gray-300 h-10 w-full border-white border-r rounded-t-sm items-center justify-between"
-        style="height: 60px;">
+      <div class="flex bg-gray-300 h-[60px] w-full border-white border-r rounded-t-sm items-center justify-between">
 
-        <div class="w-[300px]">
+        <div>
           <mat-single-select [model]="bll.highlightBy" [options]="bll.highlightByList" label="Highlight By"
             class="ddl-highlight" valueKey="value" labelKey="label" (modelChange)="bll.onHighlight()" optionLabel
             hideVoidOption>

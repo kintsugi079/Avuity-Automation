@@ -1,22 +1,39 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { NavController } from '@ionic/angular';
+import { IonicModule, NavController } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { ExportColumn, exportAs } from '../../../utils/export';
 import { baseUrl } from '../../../utils/utils';
 import { ChangeConfirmationComponent, DialogData, Result } from '../../../views/shared/dialogs/change-confirmation/change-confirmation.component';
+import { ChangeConfirmationModule } from '../../../views/shared/dialogs/change-confirmation/change-confirmation.module';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
 import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { GatewayStatusBll } from './gateway-status.bll';
+import { MaterialModule } from './material.module';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-gateway-status',
   templateUrl: './gateway-status.page.html',
   styleUrls: ['./gateway-status.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MaterialModule,
+    PagerComponent,
+    NoDataFoundComponent,
+    ReactiveFormsModule,
+    MultiSelectComponent,
+    ChangeConfirmationModule
+  ],
   providers: [GatewayStatusBll]
 })
 export class GatewayStatusPage extends BasePage implements OnInit {

@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { BatteryStatusPage } from './battery-status.page';
 
 describe('BatteryStatusPage', () => {
@@ -9,7 +8,7 @@ describe('BatteryStatusPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ BatteryStatusPage ],
+      declarations: [BatteryStatusPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

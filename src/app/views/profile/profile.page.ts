@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { InAppBrowser, InAppBrowserOptions } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Device } from '@capacitor/device';
@@ -31,8 +32,9 @@ import { FloorDetails, User } from './profile.model';
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    MatFormFieldModule,
     MatCheckboxModule,
+    MatFormFieldModule,
+    MatIconModule,
     TranslateModule
   ],
   providers: [ProfileBll]
@@ -54,10 +56,6 @@ export class ProfilePage extends BasePage implements OnInit {
   userData: User;
 
   language: string;
-
-  autoAccept: boolean; // 0/1 number
-
-  private autoAcceptSelected: boolean; // 0/1 number
 
   picture: string; // selected image as Base64Image
 
@@ -91,23 +89,28 @@ export class ProfilePage extends BasePage implements OnInit {
     return this.userType == 'internal';
   }
 
+  get autoAccept(): FormControl {
+    const form = this.isMobileDevice ? this.userForm : this.accountForm;
+    return form.get('autoAccept') as FormControl;
+  }
+
   constructor(
-    private actionSheet: ActionSheetController,
-    private formBuilder: FormBuilder,
-    private session: SessionService,
-    private alert: AlertController,
-    private device: DeviceService,
-    private settings: AppSettings,
-    private nav: NavController,
-    private iab: InAppBrowser,
-    private i18n: I18nService,
+    public bll: ProfileBll,
     private dialog: MatDialog,
-    public bll: ProfileBll
+    private i18n: I18nService,
+    private iab: InAppBrowser,
+    private nav: NavController,
+    private settings: AppSettings,
+    private device: DeviceService,
+    private alert: AlertController,
+    private session: SessionService,
+    private formBuilder: FormBuilder,
+    private sheet: ActionSheetController
   ) {
     super(bll);
     this.isMobileDevice = device.isMobile();
     this.createUserForm();
-    this.createAccountDetailsForm();
+    this.createAccountForm();
     this.createDashboardConfigForm();
   }
 
@@ -134,11 +137,11 @@ export class ProfilePage extends BasePage implements OnInit {
   ionViewDidEnter(): void {
     this.bll.storage.getLanguage().then((lang: Language) => {
       if (lang) {
-        this.userForm.controls['language'].setValue(lang.LanguageName);
+        this.userForm.get('language').setValue(lang.LanguageName);
       }
     });
-    this.setProfileDetails();
-    this.initProfile();
+    this.subscribeProfile();
+    this.bll.loadProfile();
   }
 
   private createUserForm(): void {
@@ -156,16 +159,23 @@ export class ProfilePage extends BasePage implements OnInit {
       department: [''],
       unitOfTempInF: ['1', [Validators.required]]
     });
+    if (this.isMobileDevice) {
+      const control = new FormControl();
+      this.userForm.addControl('autoAccept', control);
+    }
     this.userForm.disable();
   }
 
-  private createAccountDetailsForm(): void {
+  private createAccountForm(): void {
     this.accountForm = this.formBuilder.group({
       bookingRestrictionName: [''],
       lastLogin: ['', [Validators.required]],
-      apiAccessToken: [''],
-      auto_accept: []
+      apiAccessToken: ['']
     });
+    if (!this.isMobileDevice) {
+      const control = new FormControl();
+      this.accountForm.addControl('autoAccept', control);
+    }
   }
 
   private async createDashboardConfigForm() {
@@ -182,9 +192,21 @@ export class ProfilePage extends BasePage implements OnInit {
     });
   }
 
-  changeLanguage(lang: any): void {
-    this.userForm.controls['language'].setValue(lang.LanguageName);
-    this.i18n.changeLanguage(lang);
+  onLanguageSelection(lang: any): void {
+    const value = lang.LanguageName;
+    const control = this.userForm.get('language');
+    if (control.value == value) {
+      return;
+    }
+    control.setValue(value);
+    control.markAsDirty();
+    const to = setTimeout(() => {
+      clearTimeout(to);
+      if (this.isDestroyed) {
+        return;
+      }
+      this.i18n.changeLanguage(lang);
+    }, 200);
   }
 
   resetAccessToken(): void {
@@ -255,7 +277,7 @@ export class ProfilePage extends BasePage implements OnInit {
   }
 
   async selectImage(): Promise<void> {
-    const sheet = await this.actionSheet.create({
+    const sheet = await this.sheet.create({
       header: 'Select Image Source',
       buttons: [
         {
@@ -274,19 +296,12 @@ export class ProfilePage extends BasePage implements OnInit {
   }
 
   refreshProfile(): void {
-    this.setProfileDetails();
-    this.initProfile();
+    this.bll.loadProfile();
   }
 
-  private initProfile(): void {
-    this.bll.getUserProfile();
-  }
-
-  private setProfileDetails(): void {
+  private subscribeProfile(): void {
     this.accountForm.disable()
-    if (!this.isMobileDevice) {
-      this.accountForm.get('auto_accept').enable();
-    }
+
     this.addSubscription(this.bll.user$.subscribe((user: User) => {
       this.userData = user;
 
@@ -305,8 +320,6 @@ export class ProfilePage extends BasePage implements OnInit {
         this.userForm.get('unitOfTempInF').enable();
       }
 
-      this.userForm.get('language').enable();
-
       this.userForm.get('userName').setValue(user.username);
       this.userForm.get('firstName').setValue(user.firstName);
       this.userForm.get('lastName').setValue(user.lastName);
@@ -317,6 +330,12 @@ export class ProfilePage extends BasePage implements OnInit {
       const unitOfTempInF = isUndefined(user.unitOfTempInF) ? '0' : `${user.unitOfTempInF}`;
       this.userForm.get('unitOfTempInF').setValue(unitOfTempInF);
 
+      this.userForm.get('language').enable(); // used in mobile only
+
+      const autoAccept = this.autoAccept;
+      autoAccept.enable();
+      autoAccept.setValue(user.optIn);
+
       this.accountForm.get('bookingRestrictionName').setValue(user.bookingRestrictionName);
       const lastLogin = this._moment.utc(user.updated_at).local().format('MMM DD, YYYY hh:mm A');
       this.accountForm.get('lastLogin').setValue(lastLogin);
@@ -326,10 +345,7 @@ export class ProfilePage extends BasePage implements OnInit {
         const value = toBoolean(user.useCustomDash);
         this.dashboardConfigForm.get('useCustomDashboard').setValue(value);
       }
-
-      this.autoAccept = user.optIn;
-      this.autoAcceptSelected = user.optIn;
-    }), 'userSub');
+    }), 'loadUserSub');
 
     if (this.isMobileDevice) {
       this.addSubscription(this.bll.floorDetails$.subscribe((data: FloorDetails) => {
@@ -342,23 +358,17 @@ export class ProfilePage extends BasePage implements OnInit {
     }
   }
 
-  onAutoAcceptChange(e: any): void {
-    this.autoAcceptSelected = e.detail.value;
-    this.accountForm.markAsDirty();
-  }
-
-  updateProfileDetails(): void {
+  updateProfile(): void {
     if (this.isMobileDevice) {
       const blob = base64ToBlob(this.picture);
-      this.updateUserProfile(blob);
+      this.saveProfile(blob);
     } else {
-      this.updateUserProfile();
+      this.saveProfile();
     }
   }
 
-  updateAccountDetails(): void {
-    this.autoAccept = this.autoAcceptSelected;
-    this.updateUserProfile(this.file, () => {
+  updateAccountForm(): void {
+    this.saveProfile(this.file, () => {
       const form = this.accountForm;
       if (form?.dirty) {
         form.markAsPristine();
@@ -450,7 +460,7 @@ export class ProfilePage extends BasePage implements OnInit {
   }
 
   saveDashboardConfig(): void {
-    this.updateUserProfile(this.file, () => {
+    this.saveProfile(this.file, () => {
       const form = this.dashboardConfigForm;
       if (form?.dirty) {
         form.markAsPristine();
@@ -458,10 +468,10 @@ export class ProfilePage extends BasePage implements OnInit {
     });
   }
 
-  private updateUserProfile(image: Blob | string = this.file, onComplete?: () => void): void {
+  private saveProfile(image: Blob | string = this.file, onComplete?: () => void): void {
     const form = this.dashboardConfigForm;
     const useCustomDashboard = form && form.get('useCustomDashboard')?.value;
-    this.bll.updateUserProfile(this.userForm, this.autoAccept, image, useCustomDashboard, onComplete);
+    this.bll.saveProfile(this.userForm, this.autoAccept?.value, image, useCustomDashboard, onComplete);
   }
 
   viewAccessTokens(): void {

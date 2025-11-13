@@ -1,17 +1,33 @@
+import { ClipboardModule } from '@angular/cdk/clipboard';
 import { SelectionModel } from '@angular/cdk/collections';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { PageEvent } from '@angular/material/paginator';
-import { Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Params } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { IonicModule, NavController } from '@ionic/angular';
 import { debounceTime, finalize, take } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
+import { DirectivesModule } from '../../../directives/directives.module';
+import { DomSanitizerPipeModule } from '../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
+import { HighlightPipeModule } from '../../../pipes/highlight/highlight.pipe.module';
 import { ExportColumn, SortColumn, exportAs } from '../../../utils/export';
 import { baseUrl, isNullOrEmpty } from '../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../views/shared/dialogs/delete-confirmation/delete-confirmation.component';
+import { NoDataFoundComponent } from '../../../views/shared/fallback/no-data-found/no-data-found.component';
+import { MultiSelectComponent } from '../../../views/shared/fields/multi-select/multi-select.component';
+import { PagerComponent } from '../../../views/shared/pager/pager.component';
 import { DownSensorBll } from './down-sensor.bll';
 import { DownSensorsBll } from './down-sensors.bll';
 import {
@@ -23,10 +39,35 @@ import {
 } from './down-sensors.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-down-sensors',
   templateUrl: './down-sensors.page.html',
   styleUrls: ['./down-sensors.page.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    // Material
+    ClipboardModule,
+    DragDropModule,
+    MatAutocompleteModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatDialogModule,
+    MatIconModule,
+    MatMenuModule,
+    MatSelectModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    // Material
+    PagerComponent,
+    MultiSelectComponent,
+    NoDataFoundComponent,
+    DirectivesModule,
+    DomSanitizerPipeModule,
+    HighlightPipeModule
+  ],
   providers: [DownSensorsBll, DownSensorBll]
 })
 export class DownSensorPage extends BasePage implements OnInit {
@@ -146,7 +187,7 @@ export class DownSensorPage extends BasePage implements OnInit {
   }
 
   get canExport(): boolean {
-    return !this.isOperationRunning && this.headers?.length && !!this.dataSource;
+    return !this.isOperationRunning && !!this.headers?.length && !!this.dataSource;
   }
 
   get enableTabletSettings(): boolean {

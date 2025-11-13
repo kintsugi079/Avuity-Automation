@@ -1,6 +1,9 @@
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { Router } from '@angular/router';
-import { ModalController } from '@ionic/angular';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { Overlay } from 'ol';
 import { FullScreen, defaults as controlDefaults } from 'ol/control';
 import { getCenter } from 'ol/extent';
@@ -19,13 +22,22 @@ import View from 'ol/View';
 import { ApiService } from '../../../services/api/api.service';
 import { ToastService } from '../../../services/toast/toast.service';
 import { CustomControl, DEFAULT_COLOR_FEATURE, DRAW_CONTROL, OVERLAY, createFeatureLabelStyle, enableEditMode, makeVectorLayerSource } from '../../../utils/map';
+import { MaterialModule } from '../../admin/technology/sensors/material.module';
 import { MotionZoneEditComponent } from '../../monitoring/motion-zone-report/motion-zone-edit/motion-zone-edit.component';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'motion-zone-map',
   templateUrl: './motion-zone-map.component.html',
-  styleUrls: ['./motion-zone-map.component.scss']
+  styleUrls: ['./motion-zone-map.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatFormFieldModule,
+    MatButtonModule
+  ]
 })
 export class MotionZoneMapComponent implements OnInit, AfterViewInit, OnDestroy {
 

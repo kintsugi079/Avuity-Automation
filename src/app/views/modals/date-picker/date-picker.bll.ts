@@ -6,6 +6,7 @@ import { catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
 import { Language } from '../../../commons/i18n.model';
 import { Organizer } from '../../../commons/organizer';
+import { co } from 'node_modules/@fullcalendar/core/internal-common';
 
 @Injectable()
 export class DatePickerBll extends BaseBll {

@@ -2,15 +2,15 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { BasePage } from '../../../../../commons/base.page';
-import { NetworkBll } from '../network.bll';
-import { Network } from '../network.model';
+import { NetworksBll } from '../networks.bll';
+import { Network } from '../networks.model';
 
 @Component({
   standalone: false,
   selector: 'app-create-edit-network',
   templateUrl: './create-edit-network.component.html',
   styleUrls: ['./create-edit-network.component.scss'],
-  providers: [NetworkBll]
+  providers: [NetworksBll]
 })
 export class CreateEditNetworkComponent extends BasePage implements OnInit {
 
@@ -24,7 +24,7 @@ export class CreateEditNetworkComponent extends BasePage implements OnInit {
 
   constructor(
     private dialogRef: MatDialogRef<CreateEditNetworkComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { bll: NetworkBll, item: Network },
+    @Inject(MAT_DIALOG_DATA) public data: { bll: NetworksBll, item: Network },
     private formBuilder: FormBuilder
   ) {
     super();

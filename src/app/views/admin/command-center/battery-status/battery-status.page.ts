@@ -1,12 +1,24 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { BasePage } from '../../../../commons/base.page';
 import { BatteryStatusdBll } from './battery-status.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-battery-status',
   templateUrl: './battery-status.page.html',
   styleUrls: ['./battery-status.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatDividerModule,
+    MatIconModule,
+    MatTableModule
+  ],
   providers: [BatteryStatusdBll]
 })
 export class BatteryStatusPage extends BasePage implements OnInit {

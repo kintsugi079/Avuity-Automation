@@ -1,13 +1,31 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
+import { MatSingleSelectComponent } from '../../../views/shared/fields/material/single-select/single-select.component';
 import { BaseReport } from '../base.report';
 import { CurrentOccupancyBll } from './current-occupancy.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-current-occupancy',
   templateUrl: './current-occupancy.page.html',
   styleUrls: ['./current-occupancy.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatTooltipModule,
+    MatSingleSelectComponent
+  ],
   providers: [CurrentOccupancyBll]
 })
 export class CurrentOccupancyPage extends BaseReport implements OnInit {
@@ -16,7 +34,7 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
 
   form: FormGroup;
 
-  floorId = '';
+  floorId: string = '';
 
   tooltipOccupancy: boolean = false;
 
@@ -90,13 +108,16 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
     if (!floor) {
       return;
     }
+    // Set form controls and invoke BLL handlers to ensure assets and internal state are updated
     this.form.controls['locationId'].setValue(floor.locationId);
+    this.bll.onLocationChanged({ detail: { value: floor.locationId } } as any);
     const t1 = setTimeout(() => {
       if (this.isDestroyed) {
         return;
       }
       clearTimeout(t1);
       this.form.controls['buildingId'].setValue(floor.buildingId);
+      this.bll.onBuildingChanged({ detail: { value: floor.buildingId } } as any);
     }, 500);
     const t2 = setTimeout(() => {
       if (this.isDestroyed) {
@@ -104,6 +125,7 @@ export class CurrentOccupancyPage extends BaseReport implements OnInit {
       }
       clearTimeout(t2);
       this.form.controls['floorId'].setValue(floor.floorId);
+      this.bll.onFloorChanged({ detail: { value: floor.floorId } } as any);
       this.bll.onSearch();
     }, 1000);
   }

@@ -1,4 +1,4 @@
-import { ComponentFactoryResolver, Injectable, Injector, ViewContainerRef } from '@angular/core';
+import { Injectable, Injector, ViewContainerRef } from '@angular/core';
 import { PageEvent } from '@angular/material/paginator';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import { MotionZoneMapComponent } from '../../components/motion-zone-map/motion-zone-map.component';
@@ -63,10 +63,7 @@ export class MotionZoneReportBll extends BaseReportBll {
   private isResponseLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
 
-  constructor(
-    injector: Injector,
-    private componentFactoryResolver: ComponentFactoryResolver
-  ) {
+  constructor(injector: Injector) {
     super(injector);
   }
 
@@ -622,6 +619,6 @@ export class MotionZoneReportBll extends BaseReportBll {
   public get isResponseLoading$(): Observable<boolean> {
     return this.isResponseLoading.asObservable();
   }
-
   //#endregion Observable Getters
+
 }

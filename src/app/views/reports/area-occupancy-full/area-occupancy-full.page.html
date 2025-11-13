@@ -8,265 +8,262 @@
 </ion-header>
 
 <ion-content>
-  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-    <!--Content-->
-    <div id="dataToExport">
-      <div class="bg-white m-4 pt-4 p-6 rounded-md border-2 border-[#EDEDED]">
-        <div class="flex flex-row gap-x-2 w-full">
+  <!-- <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll"> -->
+  <div id="dataToExport">
+    <div class="bg-white m-4 pt-4 p-6 rounded-md border-2 border-[#EDEDED]">
+      <div class="flex flex-row gap-x-2 w-full">
+        <div style="width: 20rem">
+          <single-select [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
+            placeholder="Select Location" labelKey="locationName" valueKey="locationId"
+            (modelChange)="bll.onLocationChanged()">
+          </single-select>
+        </div>
+        <div style="width: 20rem">
+          <single-select [disabled]="!bll.location" [options]="bll.assets?.buildings" [(model)]="bll.building"
+            label="Building" placeholder="Select Building" labelKey="buildingName" valueKey="buildingId"
+            (modelChange)="bll.onBuildingChanged()">
+          </single-select>
+        </div>
+        <div style="width: 20rem">
+          <multi-select [disabled]="!bll.building" [options]="bll.assets?.floors" [model]="bll.selectedFloors"
+            label="Floors" [placeholder]="bll.assets?.floors?.length > 0 ? 'Select Floors' : 'No Floors'"
+            labelKey="floorName" valueKey="floorId" (change)="bll.onFloorsSelected()">
+          </multi-select>
+        </div>
+        <span class="flex-grow"></span>
+        <div class="w-1/10 flex justify-end ml-1">
+          <button [disabled]="isOperationRunning" matButton (click)="exportAsPdf()">
+            <ng-container *ngTemplateOutlet="imageTemp"></ng-container>
+          </button>
+        </div>
+      </div>
+      <div class="w-full flex flex-col gap-x-2">
+        <div class="flex flex-row gap-x-2 mt-2 pb-3">
           <div style="width: 20rem">
-            <single-select [options]="bll.assets?.locations" [(model)]="bll.location" label="Location"
-              placeholder="Select Location" labelKey="locationName" valueKey="locationId"
-              (modelChange)="bll.onLocationChanged()">
-            </single-select>
-          </div>
-          <div style="width: 20rem">
-            <single-select [disabled]="!bll.location" [options]="bll.assets?.buildings" [(model)]="bll.building"
-              label="Building" placeholder="Select Building" labelKey="buildingName" valueKey="buildingId"
-              (modelChange)="bll.onBuildingChanged()">
-            </single-select>
-          </div>
-          <div style="width: 20rem">
-            <multi-select [disabled]="!bll.building" [options]="bll.assets?.floors" [model]="bll.selectedFloors"
-              label="Floors" [placeholder]="bll.assets?.floors?.length > 0 ? 'Select Floors' : 'No Floors'"
-              labelKey="floorName" valueKey="floorId" (change)="bll.onFloorsSelected()">
+            <multi-select [disabled]="!bll.selectedFloors?.length" [options]="bll.allAreaTypes"
+              [placeholder]="bll.allAreaTypes?.length > 0 ? 'Select Area Types' : 'No Area Types'" label="Area Types"
+              [model]="bll.selectedAreaTypes" labelKey="AreaTypeName" valueKey="AreaTypeId"
+              (change)="bll.onAreaTypeSelected()">
             </multi-select>
           </div>
-          <span class="flex-grow"></span>
-          <div class="w-1/10 flex justify-end ml-1">
-            <button [disabled]="isOperationRunning" matButton (click)="exportAsPdf()">
-              <ng-container *ngTemplateOutlet="imageTemp"></ng-container>
-            </button>
+          <div style="width: 20rem">
+            <multi-select [disabled]="!bll.selectedFloors?.length" [options]="bll.areas" label="Areas"
+              [placeholder]="bll.areas?.length > 0 ? 'Select Areas' : 'No Areas'" [model]="bll.selectedAreas"
+              labelKey="name" valueKey="id">
+            </multi-select>
           </div>
         </div>
-        <div class="w-full flex flex-col gap-x-2">
-          <div class="flex flex-row gap-x-2 mt-2 pb-3">
-            <div style="width: 20rem">
-              <multi-select [disabled]="!bll.selectedFloors?.length" [options]="bll.allAreaTypes"
-                [placeholder]="bll.allAreaTypes?.length > 0 ? 'Select Area Types' : 'No Area Types'" label="Area Types"
-                [model]="bll.selectedAreaTypes" labelKey="AreaTypeName" valueKey="AreaTypeId"
-                (change)="bll.onAreaTypeSelected()">
-              </multi-select>
-            </div>
-            <div style="width: 20rem">
-              <multi-select [disabled]="!bll.selectedFloors?.length" [options]="bll.areas" label="Areas"
-                [placeholder]="bll.areas?.length > 0 ? 'Select Areas' : 'No Areas'" [model]="bll.selectedAreas"
-                labelKey="name" valueKey="id">
-              </multi-select>
-            </div>
+
+        <div class="w-full flex items-center gap-x-2">
+
+          <div style="width: 20rem">
+            <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+            </mat-date-range>
           </div>
 
-          <div class="w-full flex items-center gap-x-2">
-
-            <div style="width: 20rem">
-              <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
-                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
-              </mat-date-range>
-            </div>
-
-            <div style="width: 20rem" class="field">
-              <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-              <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
-                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                    [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
-                </div>
-                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                    [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
-                </div>
+          <div style="width: 20rem" class="field">
+            <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
+            <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                  [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
               </div>
-              <ion-text color="danger" *ngIf="bll.timeError">
-                <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                    color="danger" size="small"></ion-icon>
-                  <span>End Time must be greater than Start Time</span>
-                </div>
-              </ion-text>
-            </div>
-            <div style="width: 20rem" class="field">
-              <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
-              <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
-                <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
-                  [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
-                  [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
-                  class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
-                  <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
-                </button>
+              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                  [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
               </div>
             </div>
+            <ion-text color="danger" *ngIf="bll.timeError">
+              <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
+                <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
+                  color="danger" size="small"></ion-icon>
+                <span>End Time must be greater than Start Time</span>
+              </div>
+            </ion-text>
           </div>
-
-          <div class="mt-6">
-            <button [disabled]="!canSearch" (click)="bll.onSearch()" size="large"
-              class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
-              <span class="text-white text-xl font-medium">Search</span>
-              <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate"
-                class="text-white w-5 h-5 ml-2" size="small">
-              </ion-spinner>
-              <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
-                src="./../../../../assets/icon/svg/search-outline.svg">
-              </ion-icon>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!showAreaOccupancyChart">
-        <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-3">
-          <ion-label class="text-md text-black">Area Occupancy</ion-label>
-          <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
-            <div class="mr-2 cursor-pointer">
-              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-              </svg>
-            </div>
-            <div *ngIf="tooltip_Occupancy == 1" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)" role="tooltip"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Area Occcupancy<br></p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                The purpose of this report is to display the sensor data reported from sensors configured as line
-                counters. The filter will only allow you to select Locations, Buildings,
-                and Floors that contain Areas with sensors configured as line counters. The line graph plots a line for
-                each area included in the filter selection, along with a bar for the in count in the last time interval,
-                and a trend line to show the moving average.<br>
-                <br><strong>In Count</strong> - sum of “in” counts for all areas based on the filter in the last time
-                interval indicated.<br>
-                <br><strong>Value shown per Area</strong> - sum of “in” counts minus “out” counts for that area from the
-                beginning of each day up to
-                the given time stamp for that day. Counts are reset at midnight each night. When the date/time selection
-                is large enough that it prevents
-                displaying the data per hour, data is displayed per day instead. Occupancy value per day in this
-                scenario will be the peak occupancy value
-                for that day during the time range selected.<br>
-                <br>The table data is showing the detailed information displayed in the graph by time slot by area. You
-                can export this information to Excel if needed.<br>
-              </p>
+          <div style="width: 20rem" class="field">
+            <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+            <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
+              <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+                [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+                class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+                <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
+              </button>
             </div>
           </div>
-          <!--Code Block for white tooltip ends-->
         </div>
-        <div class="w-full pb-2 pr-3 pt-6">
-          <div class="resize_chart">
-            <div id="AreaOccupancyChart" class="w-full h-full"></div>
-          </div>
+
+        <div class="mt-6">
+          <button [disabled]="!canSearch" (click)="bll.onSearch()" size="large"
+            class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg">
+            <span class="text-white text-xl font-medium">Search</span>
+            <ion-spinner *ngIf="isResponseLoading" name="crescent" type="indeterminate" class="text-white w-5 h-5 ml-2"
+              size="small">
+            </ion-spinner>
+            <ion-icon *ngIf="!isResponseLoading" class="text-white ml-2" size="small"
+              src="./../../../../assets/icon/svg/search-outline.svg">
+            </ion-icon>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="px-4 example-container mat-elevation-z rounded-sm border border-gray-100" [hidden]="!showTable">
-      <div class="flex items-center justify-between border-2 border-b-0 border-white rounded-t-md px-2 py-3 bg-white">
-        <span class="flex-grow"></span>
-        <button [disabled]="isOperationRunning" matButton (click)="exportExcel()">
-          <img src="/assets/logos/exportTable.png" />
-        </button>
+    <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!showAreaOccupancyChart">
+      <div class="flex flex-row items-center space-x-1 border-b-2 border-[#EDEDED] pr-[2rem] pl-8 py-3">
+        <ion-label class="text-md text-black">Area Occupancy</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip_Occupancy == 1" (mouseover)="mouseover(0)" (mouseleave)="mouseleave(0)" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-2 ml-8 shadow-lg bg-white p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Area Occcupancy<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              The purpose of this report is to display the sensor data reported from sensors configured as line
+              counters. The filter will only allow you to select Locations, Buildings,
+              and Floors that contain Areas with sensors configured as line counters. The line graph plots a line for
+              each area included in the filter selection, along with a bar for the in count in the last time interval,
+              and a trend line to show the moving average.<br>
+              <br><strong>In Count</strong> - sum of “in” counts for all areas based on the filter in the last time
+              interval indicated.<br>
+              <br><strong>Value shown per Area</strong> - sum of “in” counts minus “out” counts for that area from the
+              beginning of each day up to
+              the given time stamp for that day. Counts are reset at midnight each night. When the date/time selection
+              is large enough that it prevents
+              displaying the data per hour, data is displayed per day instead. Occupancy value per day in this
+              scenario will be the peak occupancy value
+              for that day during the time range selected.<br>
+              <br>The table data is showing the detailed information displayed in the graph by time slot by area. You
+              can export this information to Excel if needed.<br>
+            </p>
+          </div>
+        </div>
+        <!--Code Block for white tooltip ends-->
       </div>
-
-      <mat-table [dataSource]="dataSource" matSort>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="StartTs">
-          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
-              class="text-gray-800 font-medium text-sm text-center"> Start Ts </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['StartTs']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="EndTs">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> End Ts
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['EndTs']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="LocationName">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Location
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['LocationName']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="BuildingName">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Building
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['BuildingName']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="FloorName">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Floor
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['FloorName']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="AreaName">
-          <mat-header-cell *matHeaderCellDef mat-sort-header> <span
-              class="text-gray-800 font-medium text-sm text-center"> Area </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['AreaName']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="AreaType">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Area Type
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['AreaType']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="AreaCategory">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Area Category
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['AreaCategory']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="InCount">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> In Count
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['InCount']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="OutCount">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Out Count
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['OutCount']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="Occupancy">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center">
-              {{interval=='1d'?'Peak Occupancy':'Occupancy'}}
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['Occupancy']}} </mat-cell>
-        </ng-container>
-
-        <!-- ID Column -->
-        <ng-container matColumnDef="Capacity">
-          <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Capacity
-            </span></mat-header-cell>
-          <mat-cell *matCellDef="let row" class="text-center"> {{row['Capacity']}} </mat-cell>
-        </ng-container>
-
-        <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="displayedColumns"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns;"> </mat-row>
-      </mat-table>
-      <pager [disabled]="isOperationRunning"></pager>
+      <div class="w-full pb-2 pr-3 pt-6">
+        <div class="resize_chart">
+          <div id="AreaOccupancyChart" class="w-full h-full"></div>
+        </div>
+      </div>
     </div>
-    <!--Content-->
   </div>
 
+  <div class="px-4 example-container mat-elevation-z rounded-sm border border-gray-100" [hidden]="!showTable">
+    <div class="flex items-center justify-between border-2 border-b-0 border-white rounded-t-md px-2 py-3 bg-white">
+      <span class="flex-grow"></span>
+      <button [disabled]="isOperationRunning" matButton (click)="exportExcel()">
+        <img src="/assets/logos/exportTable.png" />
+      </button>
+    </div>
+
+    <mat-table [dataSource]="dataSource" matSort>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="StartTs">
+        <mat-header-cell *matHeaderCellDef mat-sort-header> <span class="text-gray-800 font-medium text-sm text-center">
+            Start Ts </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['StartTs']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="EndTs">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> End Ts
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['EndTs']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="LocationName">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Location
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['LocationName']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="BuildingName">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Building
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['BuildingName']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="FloorName">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Floor
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['FloorName']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="AreaName">
+        <mat-header-cell *matHeaderCellDef mat-sort-header> <span class="text-gray-800 font-medium text-sm text-center">
+            Area </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['AreaName']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="AreaType">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Area Type
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['AreaType']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="AreaCategory">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Area Category
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['AreaCategory']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="InCount">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> In Count
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['InCount']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="OutCount">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Out Count
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['OutCount']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="Occupancy">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center">
+            {{interval=='1d'?'Peak Occupancy':'Occupancy'}}
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['Occupancy']}} </mat-cell>
+      </ng-container>
+
+      <!-- ID Column -->
+      <ng-container matColumnDef="Capacity">
+        <mat-header-cell *matHeaderCellDef> <span class="text-gray-800 font-medium text-sm text-center"> Capacity
+          </span></mat-header-cell>
+        <mat-cell *matCellDef="let row" class="text-center"> {{row['Capacity']}} </mat-cell>
+      </ng-container>
+
+      <mat-header-row class="bg-gray-100 border-t-2" *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"> </mat-row>
+    </mat-table>
+    <pager [disabled]="isOperationRunning"></pager>
+  </div>
+  <!-- </div> -->
 </ion-content>
 
 <ng-template #imageTemp>

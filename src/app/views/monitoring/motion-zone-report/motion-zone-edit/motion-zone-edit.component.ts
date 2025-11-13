@@ -1,14 +1,21 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { IonicModule, ModalController } from '@ionic/angular';
 import { BehaviorSubject, take } from 'rxjs';
 import { ApiService } from '../../../../services/api/api.service';
 import { DeviceService } from '../../../../services/device/device.service';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-motion-zone-edit',
   templateUrl: './motion-zone-edit.component.html',
-  styleUrls: ['./motion-zone-edit.component.scss']
+  styleUrls: ['./motion-zone-edit.component.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule
+  ]
 })
 export class MotionZoneEditComponent implements OnInit {
 
@@ -117,13 +124,9 @@ export class MotionZoneEditComponent implements OnInit {
     return A + B === C + D;
   }
 
-  closeModal() {
-    //this.isLoading$.subscribe((res)=>{
-    // if(res==false){
+  closeModal(): void {
     this.areaId = '';
     this.modalController.dismiss(true);
-    // }
-    //})
   }
 
 }

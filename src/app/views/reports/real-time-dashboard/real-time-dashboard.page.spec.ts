@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 import { RealTimeDashboardPage } from './real-time-dashboard.page';
 
-describe('SensorDashboardPage', () => {
+describe('RealTimeDashboardPage', () => {
   let component: RealTimeDashboardPage;
   let fixture: ComponentFixture<RealTimeDashboardPage>;
 

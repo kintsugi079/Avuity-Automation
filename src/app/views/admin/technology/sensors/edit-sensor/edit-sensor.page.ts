@@ -12,7 +12,7 @@ import { IonicModule } from '@ionic/angular';
 import { finalize, Subject, take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { isNullOrWhitespace, isUndefined } from '../../../../../utils/utils';
-import { MotionZoneMapModule } from '../../../../components/motion-zone-map/motion-zone-map.module';
+import { MotionZoneMapComponent } from '../../../../../views/components/motion-zone-map/motion-zone-map.component';
 import { MatSearchMultiSelectComponent } from '../../../../shared/fields/material/search-multi-select/search-multi-select.component';
 import { Option } from '../../../../shared/models/options';
 import { SensorsBll } from '../sensors.bll';
@@ -34,7 +34,7 @@ import { EditSensorBll } from './edit-sensor.bll';
     MatSelectModule,
     MatTabsModule,
     MatSearchMultiSelectComponent,
-    MotionZoneMapModule
+    MotionZoneMapComponent
   ],
   providers: [SensorsBll, EditSensorBll]
 })

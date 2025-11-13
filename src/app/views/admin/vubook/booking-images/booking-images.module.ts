@@ -1,6 +1,14 @@
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSortModule } from '@angular/material/sort';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { IonicModule } from '@ionic/angular';
 import { DirectivesModule } from '../../../../directives/directives.module';
 import { DomSanitizerPipeModule } from '../../../../pipes/dom-sanitizer/dom-sanitizer.pipe.module';
@@ -13,7 +21,6 @@ import { PagerComponent } from '../../../../views/shared/pager/pager.component';
 import { BookingImageDialogComponent } from './booking-image-dialog/booking-image-dialog.component';
 import { BookingImagesRoutingModule } from './booking-images-routing.module';
 import { BookingImagesPage } from './booking-images.page';
-import { MaterialModule } from './material.module';
 import { ViewBookingImageComponent } from './view-booking-image/view-booking-image.component';
 
 @NgModule({
@@ -28,7 +35,14 @@ import { ViewBookingImageComponent } from './view-booking-image/view-booking-ima
     ReactiveFormsModule,
     IonicModule,
     PagerComponent,
-    MaterialModule,
+    DragDropModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
     MatSearchSelectComponent,
     ImageFileComponent,
     AuthImageComponent,

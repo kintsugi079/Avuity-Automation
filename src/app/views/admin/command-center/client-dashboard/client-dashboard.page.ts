@@ -1,13 +1,34 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
+import { MatDateRangeModule } from '../../../../views/shared/fields/material/date-range/date-range.module';
 import { DownGatewaysModalPage } from '../../../components/down-gateways-modal/down-gateways-modal.page';
+import { ModalPanelModule } from '../../../modals/modal-panel/modal-panel.module';
 import { BaseReport } from '../../../reports/base.report';
 import { ClientDashboardBll } from './client-dashboard.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-client-dashboard',
   templateUrl: './client-dashboard.page.html',
   styleUrls: ['./client-dashboard.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatDividerModule,
+    MatIconModule,
+    MatSelectModule,
+    MatTableModule,
+    ModalPanelModule,
+    MatDateRangeModule,
+    DownGatewaysModalPage
+  ],
   providers: [ClientDashboardBll]
 })
 export class ClientDashboardPage extends BaseReport implements OnInit {

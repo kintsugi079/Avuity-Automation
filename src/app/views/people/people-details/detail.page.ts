@@ -6,10 +6,10 @@ import { MatCalendar, MatDatepickerIntl, MatDatepickerModule } from '@angular/ma
 import { IonicModule, ModalController, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
-import { LocalizedDateAdapter } from 'src/app/services/i18n/localized-date-adapter';
-import { CustomMatDatepickerIntl, DATE_FORMATS } from 'src/app/services/i18n/mat-datepicker-intl.service';
 import { BaseMoment } from '../../../commons/base.moment';
 import { DeviceService } from '../../../services/device/device.service';
+import { LocalizedDateAdapter } from '../../../services/i18n/localized-date-adapter';
+import { CustomMatDatepickerIntl, DATE_FORMATS } from '../../../services/i18n/mat-datepicker-intl.service';
 import { StorageService } from '../../../services/storage/storage.service';
 import { DetailBll } from './detail.bll';
 

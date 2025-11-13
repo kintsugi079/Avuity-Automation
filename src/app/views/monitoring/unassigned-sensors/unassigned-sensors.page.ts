@@ -1,15 +1,30 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { PopoverController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { IonicModule, PopoverController } from '@ionic/angular';
 import { BehaviorSubject } from 'rxjs';
-import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
+import { FloorMapComponent } from '../../components/floor-map/floor-map.component';
+import { MotionZoneMapComponent } from '../../components/motion-zone-map/motion-zone-map.component';
 import { BaseReport } from '../../reports/base.report';
+import { NoDataFoundComponent } from '../../shared/fallback/no-data-found/no-data-found.component';
+import { SearchSelectComponent } from '../../shared/fields/search-select/search-select.component';
 import { UnassignedSensorBll } from './unassigned-sensors.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-unassigned-sensors',
   templateUrl: './unassigned-sensors.page.html',
   styleUrls: ['./unassigned-sensors.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatPaginatorModule,
+    FloorMapComponent,
+    MotionZoneMapComponent,
+    NoDataFoundComponent
+  ],
   providers: [UnassignedSensorBll]
 })
 export class UnassignedSensorsPage extends BaseReport implements OnInit {

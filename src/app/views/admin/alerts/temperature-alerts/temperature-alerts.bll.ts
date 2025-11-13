@@ -137,99 +137,6 @@ export class TemperatureAlertsBll extends BaseAlertBll {
         return this.allFloors?.find(x => x.floorId == id)?.floorName || '';
     }
 
-    loadSensorAssets(): void {
-        this.loadingSubject.next(true);
-        const url: string = 'assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0';
-        this.addSubscription(this.api.get(url)
-            .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
-            .subscribe({
-                next: (res: SensorAssets) => {
-                    if (this.isDestroyed) {
-                        return;
-                    }
-                    const assets = { locations: [], buildings: [], floors: [] };
-                    assets.locations = res.data.map((obj) => {
-                        return {
-                            locationId: obj.locationId,
-                            locationName: obj.locationName,
-                        };
-                    });
-                    assets.buildings = res.data.map((obj) => {
-                        return {
-                            locationId: obj.locationId,
-                            buildingId: obj.buildingId,
-                            buildingName: obj.buildingName,
-                        };
-                    });
-                    assets.floors = res.data.map((obj) => {
-                        return {
-                            buildingId: obj.buildingId,
-                            floorId: obj.floorId,
-                            floorName: obj.floorName,
-                        };
-                    });
-
-                    // filter assets to get unique obj
-                    assets.locations = assets.locations.filter((thing, index) => {
-                        const _thing = JSON.stringify(thing);
-                        return (
-                            index ===
-                            assets.locations.findIndex((obj) => {
-                                return JSON.stringify(obj) === _thing;
-                            })
-                        );
-                    });
-
-                    assets.buildings = assets.buildings.filter((thing, index) => {
-                        const _thing = JSON.stringify(thing);
-                        return (
-                            index ===
-                            assets.buildings.findIndex((obj) => {
-                                return JSON.stringify(obj) === _thing;
-                            })
-                        );
-                    });
-
-                    assets.floors = assets.floors.filter((thing, index) => {
-                        const _thing = JSON.stringify(thing);
-                        return (
-                            index ===
-                            assets.floors.findIndex((obj) => {
-                                return JSON.stringify(obj) === _thing;
-                            })
-                        );
-                    });
-
-                    this.allLocations = assets.locations;
-                    this.allBuildings = assets.buildings;
-                    this.allFloors = assets.floors;
-
-                    if (this.location) {
-                        assets.buildings = assets.buildings.filter((x: any) => x.locationId == this.location);
-                    }
-
-                    this.assets = assets;
-                },
-                error: this.errorFn
-            }), 'assetsSub');
-    }
-
-    loadAlerts(): void {
-        this.loadingSubject.next(true);
-        const url: string = 'temperature-alert/get-alerts';
-        this.addSubscription(this.api.get(url)
-            .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
-            .subscribe({
-                next: (res: any) => {
-                    if (this.isDestroyed) {
-                        return;
-                    }
-                    this.table.dataSource = res?.items || [];
-                },
-                error: this.errorFn
-            }), 'alertsSub');
-    }
-
     onLocationChanged(): void {
         if (this.allBuildings) {
             this.assets.buildings = this.allBuildings.filter(
@@ -297,6 +204,99 @@ export class TemperatureAlertsBll extends BaseAlertBll {
         this.resetFields();
     }
 
+    loadSensorAssets(): void {
+        this.loadingSubject.next(true);
+        const url: string = 'assets/get-assets-with-sensors?include_all_locations=2&with_line_counter_sensor=0';
+        this.addSubscription(this.api.get(url)
+            .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
+            .subscribe({
+                next: (res: SensorAssets) => {
+                    if (this.isDestroyed) {
+                        return;
+                    }
+                    const assets = { locations: [], buildings: [], floors: [] };
+                    assets.locations = res.data.map((obj) => {
+                        return {
+                            locationId: obj.locationId,
+                            locationName: obj.locationName
+                        };
+                    });
+                    assets.buildings = res.data.map((obj) => {
+                        return {
+                            locationId: obj.locationId,
+                            buildingId: obj.buildingId,
+                            buildingName: obj.buildingName
+                        };
+                    });
+                    assets.floors = res.data.map((obj) => {
+                        return {
+                            buildingId: obj.buildingId,
+                            floorId: obj.floorId,
+                            floorName: obj.floorName
+                        };
+                    });
+
+                    // filter assets to get unique obj
+                    assets.locations = assets.locations.filter((thing, index) => {
+                        const _thing = JSON.stringify(thing);
+                        return (
+                            index ===
+                            assets.locations.findIndex((obj) => {
+                                return JSON.stringify(obj) === _thing;
+                            })
+                        );
+                    });
+
+                    assets.buildings = assets.buildings.filter((thing, index) => {
+                        const _thing = JSON.stringify(thing);
+                        return (
+                            index ===
+                            assets.buildings.findIndex((obj) => {
+                                return JSON.stringify(obj) === _thing;
+                            })
+                        );
+                    });
+
+                    assets.floors = assets.floors.filter((thing, index) => {
+                        const _thing = JSON.stringify(thing);
+                        return (
+                            index ===
+                            assets.floors.findIndex((obj) => {
+                                return JSON.stringify(obj) === _thing;
+                            })
+                        );
+                    });
+
+                    this.allLocations = assets.locations;
+                    this.allBuildings = assets.buildings;
+                    this.allFloors = assets.floors;
+
+                    if (this.location) {
+                        assets.buildings = assets.buildings.filter((x: any) => x.locationId == this.location);
+                    }
+
+                    this.assets = assets;
+                },
+                error: this.errorFn
+            }), 'assetsSub');
+    }
+
+    loadAlerts(): void {
+        this.loadingSubject.next(true);
+        const url: string = 'temperature-alert/get-alerts';
+        this.addSubscription(this.api.get(url)
+            .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
+            .subscribe({
+                next: (res: any) => {
+                    if (this.isDestroyed) {
+                        return;
+                    }
+                    this.table.dataSource = res?.items || [];
+                },
+                error: this.errorFn
+            }), 'alertsSub');
+    }
+
     editAlert(alert: TemperatureAlert): void {
         this.loadingSubject.next(true);
         const id = alert.id;
@@ -330,28 +330,19 @@ export class TemperatureAlertsBll extends BaseAlertBll {
                         }
                         this.building = `${alert.buildingId}`;
                         const ti = setTimeout(() => {
+                            clearTimeout(ti);
                             if (this.isDestroyed) {
                                 return;
                             }
+                            this.onBuildingChanged();
                             this.floor = alert.floors.split(',')[0];
-                            clearTimeout(ti);
+
                         });
                         clearTimeout(to);
                     });
                 },
                 error: this.errorFn
             }), 'getAlertSub');
-    }
-
-    private scrollToTop(): void {
-        const panel = document.getElementById('formPanel');
-        if (panel) {
-            panel.scrollIntoView({ behavior: 'smooth' });
-        }
-        const field = document.getElementById('titleField');
-        if (field) {
-            field.focus({ preventScroll: true });
-        }
     }
 
     deleteAlert(alert: TemperatureAlert, onDelete: () => void): void {
@@ -377,6 +368,17 @@ export class TemperatureAlertsBll extends BaseAlertBll {
                 },
                 error: this.errorFn
             }), 'alertDeleteSub');
+    }
+
+    private scrollToTop(): void {
+        const panel = document.getElementById('formPanel');
+        if (panel) {
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+        const field = document.getElementById('titleField');
+        if (field) {
+            field.focus({ preventScroll: true });
+        }
     }
 
 }

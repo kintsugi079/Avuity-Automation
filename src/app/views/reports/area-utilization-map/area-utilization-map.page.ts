@@ -1,15 +1,24 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
 import Vector from 'ol/layer/Vector';
 import { GREEN_COLOR_FEATURE, RED_COLOR_FEATURE } from '../../../utils/map';
+import { FloorMapComponent } from '../../components/floor-map/floor-map.component';
 import { BaseReport } from '../base.report';
 import { AreaUtilizationMapBll } from './area-utilization-map.bll';
 
-
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-area-utilization-map',
   templateUrl: './area-utilization-map.page.html',
   styleUrls: ['./area-utilization-map.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    FloorMapComponent
+  ],
   providers: [AreaUtilizationMapBll]
 })
 export class AreaUtilizationMapPage extends BaseReport implements OnInit {

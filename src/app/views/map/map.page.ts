@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { AlertController, IonicModule, NavController } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
-import { CountdownComponent, CountdownModule } from 'ngx-countdown';
+import { CountdownComponent } from 'ngx-countdown';
 import { take } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { TimeRange } from '../../commons/dates';
@@ -29,14 +29,10 @@ import { Amenity, AreaType, Neighborhood } from './map.model';
   imports: [
     CommonModule,
     IonicModule,
-
-    // Material
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
-    // Material
-
-    CountdownModule,
+    CountdownComponent,
     TranslateModule,
     MapPageRoutingModule
   ],

@@ -344,7 +344,7 @@ export class MapBll extends BaseBll {
             this.timeRangeSubject.next({ startTime, endTime });
           }
 
-          const user = await this.storage.getUser();
+          const user: any = await this.storage.getUser();
           if (fromCommunity) {
             this.getCommunityMapAreaColors(date, user, userId, groupId);
           } else {
@@ -754,7 +754,7 @@ export class MapBll extends BaseBll {
   async refreshMap(): Promise<void> {
     this.loadingSubject.next(true);
     this.clearRecentBookings();
-    const user = await this.storage.getUser();
+    const user: any = await this.storage.getUser();
     if (this.fromCommunity) {
       this.getCommunityMapAreaColors(this.date, user, this.userId, this.groupId);
     } else {

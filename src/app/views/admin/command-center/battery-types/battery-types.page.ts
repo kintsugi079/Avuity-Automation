@@ -1,19 +1,37 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { MatSort, Sort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { IonicModule } from '@ionic/angular';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../commons/base.page';
 import { copy } from '../../../../utils/copy';
+import { NoDataFoundComponent } from '../../../../views/shared/fallback/no-data-found/no-data-found.component';
 import { BatteryTypesBll } from './battery-types.bll';
 import { BatteryType } from './battery-types.model';
 import { EditBatteryTypeDialogComponent } from './edit-battery-type-dialog/edit-battery-type-dialog.component';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-battery-types',
   templateUrl: './battery-types.page.html',
   styleUrls: ['./battery-types.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatSortModule,
+    MatTableModule,
+    MatTooltipModule,
+    NoDataFoundComponent,
+  ],
   providers: [BatteryTypesBll]
 })
 export class BatteryTypesPage extends BasePage implements OnInit {

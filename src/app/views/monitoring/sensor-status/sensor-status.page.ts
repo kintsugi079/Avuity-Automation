@@ -1,13 +1,35 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
+import { ModalPanelModule } from '../../modals/modal-panel/modal-panel.module';
 import { BaseReport } from '../../reports/base.report';
+import { MatDateRangeModule } from '../../shared/fields/material/date-range/date-range.module';
 import { DownGatewaysModalPage } from './down-gateways-modal/down-gateways-modal.page';
 import { SensorStatusdBll } from './sensor-status.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-sensor-status',
   templateUrl: './sensor-status.page.html',
   styleUrls: ['./sensor-status.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatDividerModule,
+    MatIconModule,
+    MatSelectModule,
+    MatTableModule,
+    ModalPanelModule,
+    MatDateRangeModule,
+    DownGatewaysModalPage
+  ],
   providers: [SensorStatusdBll]
 })
 export class SensorStatusPage extends BaseReport implements OnInit {
@@ -23,7 +45,7 @@ export class SensorStatusPage extends BaseReport implements OnInit {
   }
 
   ngOnInit(): void {
-    this.bll.getSensorStatus();
+    this.bll.loadSensorStatus();
   }
 
   private merge(a: any, b: any, i: number = 0): any[] {

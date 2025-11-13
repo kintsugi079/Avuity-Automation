@@ -14,885 +14,879 @@
 </ion-header>
 
 <ion-content>
-  <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll">
-    <div id="filter-chart1">
-      <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
-        <div class="w-full flex flex-col">
-          <div class="w-full flex flex-col gap-x-1 gap-y-2">
-            <div class="flex flex-row gap-x-1">
-              <div style="width: 18rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Location</p>
-                <ion-select mode="md" [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
-                  [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  label-placement="floating">
-                  <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
-                    {{location.locationName}}
-                  </ion-select-option>
-                </ion-select>
-              </div>
-              <div style="width: 18rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Building</p>
-                <ion-select mode="md" (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
-                  [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.location" placeholder="Select Building"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  label-placement="floating">
-                  <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
-                    {{building.buildingName}}
-                  </ion-select-option>
-                </ion-select>
-              </div>
-              <div style="width: 18rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
-                <ion-select mode="md" [multiple]="true" (ionChange)="bll.onFloorsSelected()"
-                  [(ngModel)]="bll.selectedFloors" [disabled]="!bll.selectedBuilding" placeholder="Select Floor(s)"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  [interfaceOptions]="{size: 'cover'}" label-placement="floating">
-                  <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
-                    {{floor.floorName}}
-                  </ion-select-option>
-                </ion-select>
-              </div>
-              <div style="width: 18rem;">
-                <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
-                <ion-select mode="md" [(ngModel)]="bll.interval" [interfaceOptions]="{size: 'cover'}"
-                  class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
-                  label-placement="floating">
-                  <ion-select-option *ngFor="let i of intervals" value="{{i.id}}">{{i.name}}</ion-select-option>
-                  <!-- <ion-select-option value="week">Week</ion-select-option>
+  <!-- <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll"> -->
+  <div id="filter-chart1">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
+      <div class="w-full flex flex-col">
+        <div class="w-full flex flex-col gap-x-1 gap-y-2">
+          <div class="flex flex-row gap-x-1">
+            <div style="width: 18rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Location</p>
+              <ion-select mode="md" [(ngModel)]="bll.location" (ionChange)="bll.onLocationChanged()"
+                [interfaceOptions]="{size: 'cover'}" color="primary" placeholder="Select Location"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                label-placement="floating">
+                <ion-select-option *ngFor="let location of bll.assets?.locations" value="{{location.locationId}}">
+                  {{location.locationName}}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            <div style="width: 18rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Building</p>
+              <ion-select mode="md" (ionChange)="bll.onBuildingChanged()" [(ngModel)]="bll.selectedBuilding"
+                [interfaceOptions]="{size: 'cover'}" [disabled]="!bll.location" placeholder="Select Building"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                label-placement="floating">
+                <ion-select-option *ngFor="let building of bll.assets?.buildings" value="{{ building.buildingId}}">
+                  {{building.buildingName}}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            <div style="width: 18rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Floors</p>
+              <ion-select mode="md" [multiple]="true" (ionChange)="bll.onFloorsSelected()"
+                [(ngModel)]="bll.selectedFloors" [disabled]="!bll.selectedBuilding" placeholder="Select Floor(s)"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                [interfaceOptions]="{size: 'cover'}" label-placement="floating">
+                <ion-select-option *ngFor="let floor of bll.assets?.floors" value="{{floor.floorId}}">
+                  {{floor.floorName}}
+                </ion-select-option>
+              </ion-select>
+            </div>
+            <div style="width: 18rem;">
+              <p class="text-gray-800 font-medium text-sm py-1">Interval</p>
+              <ion-select mode="md" [(ngModel)]="bll.interval" [interfaceOptions]="{size: 'cover'}"
+                class="border-2 rounded-md w-full h-8 shadow-sm border-gray-300 bg-white" interface="popover"
+                label-placement="floating">
+                <ion-select-option *ngFor="let i of intervals" value="{{i.id}}">{{i.name}}</ion-select-option>
+                <!-- <ion-select-option value="week">Week</ion-select-option>
                   <ion-select-option value="month">Month</ion-select-option> -->
-                </ion-select>
-              </div>
+              </ion-select>
             </div>
+          </div>
 
-          </div>
         </div>
-        <div class="w-full flex flex-col mt-4">
-          <div class="w-full flex items-center gap-x-1">
-            <div style="width: 18rem;">
-              <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
-                [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
-              </mat-date-range>
-            </div>
-            <div style="width: 18rem;">
-              <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
-              <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
-                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                    [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
-                    <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
-                </div>
-                <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
-                  <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
-                    [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
-                    <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
-                      {{time.timeValue}}
-                    </mat-option>
-                  </mat-select>
-                </div>
-              </div>
-              <ion-text color="danger" *ngIf="bll.timeError">
-                <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
-                  <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
-                    color="danger" size="small"></ion-icon>
-                  <span>End Time must be greater than Start Time</span>
-                </div>
-              </ion-text>
-            </div>
-            <div style="width: 18rem;" class="field">
-              <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
-              <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
-                <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
-                  [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
-                  [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
-                  class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
-                  <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
-                </button>
-              </div>
-            </div>
+      </div>
+      <div class="w-full flex flex-col mt-4">
+        <div class="w-full flex items-center gap-x-1">
+          <div style="width: 18rem;">
+            <mat-date-range [model]="bll.dateRange" [selection]="bll.dateSelection" label="Date Range"
+              [isCustomDate]="bll.isCustomDate" (error)="bll.onDatesSelectionError($event)">
+            </mat-date-range>
           </div>
-          <div class="flex justify-between w-full">
-            <div class="mt-6">
-              <button (click)="onSearch()"
-                class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
-                size="large"
-                [disabled]="(isResponseLoading$|async) || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors?.length == 0 || !bll.selectedBuilding || bll.timeError || bll.dateError">
-                <span class="text-white text-xl font-medium">Search</span>
-                <ion-spinner *ngIf="(isResponseLoading$|async)" name="crescent" type="indeterminate"
-                  class="text-white w-5 h-5 ml-2" size="small">
-                </ion-spinner>
-                <ion-icon *ngIf="!(isResponseLoading$|async)" class="text-white ml-2" size="small"
-                  src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
-              </button>
+          <div style="width: 18rem;">
+            <p class="text-gray-800 font-medium text-sm py-1">Time Range</p>
+            <div class="mat-custom-form-field flex flex-row gap-x-1 items-center justify-start">
+              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                  [(ngModel)]="bll.startTime" (selectionChange)="changeTimeValues()">
+                  <mat-option *ngFor="let time of timeValues" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
+              </div>
+              <div class="custom-infix-form-field flex w-1/2 rounded-md items-center h-8 border-2 border-gray-300">
+                <mat-select class="custom-mat-select" disableOptionCentering panelClass="time-select-panel"
+                  [(ngModel)]="bll.endTime" (selectionChange)="changeTimeValues()">
+                  <mat-option *ngFor="let time of updatedEndTime" [value]="time.timeValue">
+                    {{time.timeValue}}
+                  </mat-option>
+                </mat-select>
+              </div>
             </div>
-            <div class="flex justify-end pt-3">
-              <button (click)="downloadAsPdf()"><svg xmlns="http://www.w3.org/2000/svg" width="55" height="36"
-                  viewBox="0 0 48 27" fill="none">
-                  <path d="M1 24.0421V14.9614" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M11.9629 1H22.0057" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M22.0039 1C22.7323 1 23.3292 1.59927 23.3292 2.32284" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M23.3301 2.32275V20.7447" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M23.3292 20.7446C23.3292 21.4694 22.7299 22.0674 22.0039 22.0674" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M22.0052 22.0674H7.55664" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M7.55721 22.0674C6.83486 22.0674 6.23438 21.4705 6.23438 20.7446" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M6.23438 20.7448V6.29972L11.963 1" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12.2324 1V5.76875" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M12.2316 5.76904C12.2316 6.15766 11.9088 6.47919 11.5215 6.47919" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M11.5232 6.47876H6.23438" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M30.6831 17.0419C31.0984 17.3879 31.3068 17.9238 31.3068 18.6425C31.3068 19.3647 31.0924 19.8946 30.6698 20.2307C30.2458 20.5646 29.5966 20.7351 28.7209 20.7351H27.6624V22.483H26.6562V16.5205H28.7039C29.6087 16.5206 30.2677 16.696 30.6831 17.0419ZM29.9717 19.5049C30.1727 19.2893 30.2725 18.9762 30.2725 18.5633C30.2725 18.1503 30.1458 17.8581 29.89 17.6875C29.6317 17.517 29.2335 17.4317 28.6842 17.4317H27.6622V19.8215H28.8316C29.3883 19.8215 29.7682 19.7143 29.9717 19.5049Z"
-                    fill="#0165C3" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M37.0031 17.3027C37.5781 17.8192 37.8643 18.5452 37.8643 19.4733C37.8643 20.3979 37.5854 21.1323 37.0299 21.6732C36.4721 22.214 35.6195 22.4832 34.4695 22.4832H32.4902V16.5208H34.5377C35.6073 16.5208 36.4295 16.7789 37.0031 17.3027ZM36.8498 19.4977C36.8498 18.1335 36.0665 17.4489 34.5037 17.4489H33.4976V21.5368H34.6145C35.3356 21.5368 35.8898 21.365 36.2747 21.0227C36.6585 20.6767 36.8498 20.1701 36.8498 19.4977Z"
-                    fill="#0165C3" />
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M40.1663 17.4587V19.0969H42.8119V20.0263H40.1663V22.4831H39.1602V16.5208H43.1359L43.1274 17.4587H40.1663Z"
-                    fill="#0165C3" />
-                  <path d="M26.7051 13.0151H44.4546" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M44.4531 13.0151C45.53 13.0151 46.3996 13.8873 46.3996 14.9616" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M46.3984 14.9614V24.0421" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M46.3996 24.042C46.3996 25.1162 45.53 25.986 44.4531 25.986" stroke="#0165C3"
-                    stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M44.4537 25.9858H2.94727" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M2.94642 25.986C1.87217 25.986 1 25.1163 1 24.042" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M1 14.9613C1 13.8871 1.87217 13.0149 2.94642 13.0149" stroke="#0165C3" stroke-width="2"
-                    stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.957 7.12451V18.9081" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.957 18.9078L18.6866 15.1768" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M14.9574 18.9079L10.877 14.825" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+            <ion-text color="danger" *ngIf="bll.timeError">
+              <div class="absolute text-xs gap-x-1 mt-1 -ml-2 flex items-center justify-start">
+                <ion-icon class="text-xs ml-3" src="./../../../../assets/icon/svg/alert-circle-outline.svg"
+                  color="danger" size="small"></ion-icon>
+                <span>End Time must be greater than Start Time</span>
+              </div>
+            </ion-text>
+          </div>
+          <div style="width: 18rem;" class="field">
+            <p class="text-gray-800 font-medium text-sm py-1">Weekdays</p>
+            <div class="flex flex-row text-center items-center justify-start h-8 gap-x-0.5">
+              <button *ngFor="let day of bll.weekdayList" (click)="bll.weekdaysToggles(day)"
+                [ngStyle]="{'background-color': (bll.weekdays.indexOf(day.value) > -1) ? '#DDFFEE' : '#F2F2F2'}"
+                [ngStyle]="{'border-color': (bll.weekdays.indexOf(day.value) > -1) ? '#38E38D' : '#F2F2F2'}"
+                class="w-10 h-5 flex items-center justify-center border-2 rounded-sm">
+                <span class="text-gray-700 font-normal text-center text-sm">{{ day.label }}</span>
               </button>
             </div>
           </div>
         </div>
-
+        <div class="flex justify-between w-full">
+          <div class="mt-6">
+            <button (click)="onSearch()"
+              class="flex items-center justify-center bg-primary disabled:contrast-50 disabled:cursor-not-allowed cursor-pointer text-white w-32 h-9 text-center rounded-lg"
+              size="large"
+              [disabled]="(isResponseLoading$|async) || bll.weekdays?.length == 0 || !bll.location || bll.selectedFloors?.length == 0 || !bll.selectedBuilding || bll.timeError || bll.dateError">
+              <span class="text-white text-xl font-medium">Search</span>
+              <ion-spinner *ngIf="(isResponseLoading$|async)" name="crescent" type="indeterminate"
+                class="text-white w-5 h-5 ml-2" size="small">
+              </ion-spinner>
+              <ion-icon *ngIf="!(isResponseLoading$|async)" class="text-white ml-2" size="small"
+                src="./../../../../assets/icon/svg/search-outline.svg"></ion-icon>
+            </button>
+          </div>
+          <div class="flex justify-end pt-3">
+            <button (click)="downloadAsPdf()"><svg xmlns="http://www.w3.org/2000/svg" width="55" height="36"
+                viewBox="0 0 48 27" fill="none">
+                <path d="M1 24.0421V14.9614" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M11.9629 1H22.0057" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M22.0039 1C22.7323 1 23.3292 1.59927 23.3292 2.32284" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M23.3301 2.32275V20.7447" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M23.3292 20.7446C23.3292 21.4694 22.7299 22.0674 22.0039 22.0674" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M22.0052 22.0674H7.55664" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M7.55721 22.0674C6.83486 22.0674 6.23438 21.4705 6.23438 20.7446" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6.23438 20.7448V6.29972L11.963 1" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12.2324 1V5.76875" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12.2316 5.76904C12.2316 6.15766 11.9088 6.47919 11.5215 6.47919" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M11.5232 6.47876H6.23438" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M30.6831 17.0419C31.0984 17.3879 31.3068 17.9238 31.3068 18.6425C31.3068 19.3647 31.0924 19.8946 30.6698 20.2307C30.2458 20.5646 29.5966 20.7351 28.7209 20.7351H27.6624V22.483H26.6562V16.5205H28.7039C29.6087 16.5206 30.2677 16.696 30.6831 17.0419ZM29.9717 19.5049C30.1727 19.2893 30.2725 18.9762 30.2725 18.5633C30.2725 18.1503 30.1458 17.8581 29.89 17.6875C29.6317 17.517 29.2335 17.4317 28.6842 17.4317H27.6622V19.8215H28.8316C29.3883 19.8215 29.7682 19.7143 29.9717 19.5049Z"
+                  fill="#0165C3" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M37.0031 17.3027C37.5781 17.8192 37.8643 18.5452 37.8643 19.4733C37.8643 20.3979 37.5854 21.1323 37.0299 21.6732C36.4721 22.214 35.6195 22.4832 34.4695 22.4832H32.4902V16.5208H34.5377C35.6073 16.5208 36.4295 16.7789 37.0031 17.3027ZM36.8498 19.4977C36.8498 18.1335 36.0665 17.4489 34.5037 17.4489H33.4976V21.5368H34.6145C35.3356 21.5368 35.8898 21.365 36.2747 21.0227C36.6585 20.6767 36.8498 20.1701 36.8498 19.4977Z"
+                  fill="#0165C3" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M40.1663 17.4587V19.0969H42.8119V20.0263H40.1663V22.4831H39.1602V16.5208H43.1359L43.1274 17.4587H40.1663Z"
+                  fill="#0165C3" />
+                <path d="M26.7051 13.0151H44.4546" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M44.4531 13.0151C45.53 13.0151 46.3996 13.8873 46.3996 14.9616" stroke="#0165C3"
+                  stroke-width="2" stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46.3984 14.9614V24.0421" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46.3996 24.042C46.3996 25.1162 45.53 25.986 44.4531 25.986" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M44.4537 25.9858H2.94727" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M2.94642 25.986C1.87217 25.986 1 25.1163 1 24.042" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M1 14.9613C1 13.8871 1.87217 13.0149 2.94642 13.0149" stroke="#0165C3" stroke-width="2"
+                  stroke-miterlimit="2.6131" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.957 7.12451V18.9081" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.957 18.9078L18.6866 15.1768" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.9574 18.9079L10.877 14.825" stroke="#0165C3" stroke-width="2" stroke-miterlimit="2.6131"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Region: Bookings by Workstation - canvas -->
-      <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bookings_by_workstation_chart">
-        <div
-          class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
-          <ion-label class="text-md text-black">Bookings by Workstation</ion-label>
-          <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0 tooltip-container"
+    </div>
+
+    <!-- Region: Bookings by Workstation - canvas -->
+    <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bookings_by_workstation_chart">
+      <div
+        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+        <ion-label class="text-md text-black">Bookings by Workstation</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0 tooltip-container"
+          (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_workstation_chart')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_workstation_chart')">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+
+          <div *ngIf="tooltip_workstation_chart == 1"
             (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_workstation_chart')"
-            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_workstation_chart')">
-            <div class="mr-2 cursor-pointer">
-              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-              </svg>
-            </div>
-
-            <div *ngIf="tooltip_workstation_chart == 1"
-              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_workstation_chart')"
-              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_workstation_chart')" role="tooltip"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Bookings by Workstation </p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                Only bookable work station areas are considered in this report. <br>
-                <br><strong>Wkstn Booked - </strong>A work station is counted as booked when at least one person has
-                booked
-                it for any given amount on a given day (or interval selected) during the above selected time range.<br>
-                <br><strong>Total Bookable Wkstn - </strong>Total count of bookable work stations in the above selected
-                location(s) and date/time range. <br>
-                <br><strong>People With Bookings - </strong>Total count of people with a booking of any duration during
-                the
-                interval selected in the above selected locations(s) and date/time range<br>
-              </p>
-            </div>
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_workstation_chart')" role="tooltip"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Bookings by Workstation </p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Only bookable work station areas are considered in this report. <br>
+              <br><strong>Wkstn Booked - </strong>A work station is counted as booked when at least one person has
+              booked
+              it for any given amount on a given day (or interval selected) during the above selected time range.<br>
+              <br><strong>Total Bookable Wkstn - </strong>Total count of bookable work stations in the above selected
+              location(s) and date/time range. <br>
+              <br><strong>People With Bookings - </strong>Total count of people with a booking of any duration during
+              the
+              interval selected in the above selected locations(s) and date/time range<br>
+            </p>
           </div>
-
-          <!--Code Block for white tooltip ends-->
-
         </div>
-        <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
-          <div style="text-align:center w-full">
-            <div style="text-align:center;width:100%;">
-              <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
-                select data displayed in bar graph</label>
-            </div>
-            <div class="resize_chart">
-              <div id="workstation_chart" class="w-full h-full"></div>
-            </div>
+
+        <!--Code Block for white tooltip ends-->
+
+      </div>
+      <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
+        <div style="text-align:center w-full">
+          <div style="text-align:center;width:100%;">
+            <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
+              select data displayed in bar graph</label>
+          </div>
+          <div class="resize_chart">
+            <div id="workstation_chart" class="w-full h-full"></div>
           </div>
         </div>
       </div>
-      <!-- EndRegion:  Bookings by Workstation- canvas -->
-
     </div>
-    <div id="charts">
-      <!-- Region: Bookings by Hours - canvas -->
-      <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bkng_by_hours_chart">
-        <div
-          class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
-          <ion-label class="text-md text-black">Bookings by Hours</ion-label>
-          <!--Code Block for white tooltip starts-->
-          <div class="relative md:mt-0 tooltip-container"
+    <!-- EndRegion:  Bookings by Workstation- canvas -->
+
+  </div>
+  <div id="charts">
+    <!-- Region: Bookings by Hours - canvas -->
+    <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bkng_by_hours_chart">
+      <div
+        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+        <ion-label class="text-md text-black">Bookings by Hours</ion-label>
+        <!--Code Block for white tooltip starts-->
+        <div class="relative md:mt-0 tooltip-container"
+          (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_hours_chart')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_hours_chart')">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
+          </div>
+          <div *ngIf="tooltip_bkng_by_hours_chart == 1" role="tooltip"
             (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_hours_chart')"
-            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_hours_chart')">
-            <div class="mr-2 cursor-pointer">
-              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-              </svg>
-            </div>
-            <div *ngIf="tooltip_bkng_by_hours_chart == 1" role="tooltip"
-              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_hours_chart')"
-              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_hours_chart')"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Bookings by Hours</p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                Only bookable work station areas are considered in this report. <br>
-                <br><strong>Hours Booked - </strong>Total hours booked for the above selected location(s) and date/time
-                range.<br>
-                <br><strong>Hours Used - </strong>Total hours used, as detected by a sensor, for areas that were booked
-                <br>
-                <br><strong>Hours Used Without Booking - </strong>Total hours used, as detected by a sensor, for areas
-                that
-                were not booked<br>
-              </p>
-            </div>
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_hours_chart')"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Bookings by Hours</p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Only bookable work station areas are considered in this report. <br>
+              <br><strong>Hours Booked - </strong>Total hours booked for the above selected location(s) and date/time
+              range.<br>
+              <br><strong>Hours Used - </strong>Total hours used, as detected by a sensor, for areas that were booked
+              <br>
+              <br><strong>Hours Used Without Booking - </strong>Total hours used, as detected by a sensor, for areas
+              that
+              were not booked<br>
+            </p>
           </div>
-          <!--Code Block for white tooltip ends-->
-
         </div>
-        <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
-          <div style="text-align:center w-full">
-            <div style="text-align:center;width:100%;">
-              <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
-                select data displayed in bar graph</label>
-            </div>
-            <div class="resize_chart">
-              <div id="bkng_by_hours_chart" class="w-full h-full"></div>
-            </div>
+        <!--Code Block for white tooltip ends-->
+
+      </div>
+      <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
+        <div style="text-align:center w-full">
+          <div style="text-align:center;width:100%;">
+            <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
+              select data displayed in bar graph</label>
+          </div>
+          <div class="resize_chart">
+            <div id="bkng_by_hours_chart" class="w-full h-full"></div>
           </div>
         </div>
       </div>
-      <!-- EndRegion:  Bookings by Hours- canvas -->
-
-
-      <!-- Region: Bookings in Advance - canvas -->
-      <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bkng_in_advance_chart">
-        <div
-          class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
-          <ion-label class="text-md text-black">Days Booked in Advance</ion-label>
-          <!-- Code Block for white tooltip starts -->
-          <div class="relative md:mt-0 tooltip-container"
-            (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_in_advance_chart')"
-            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_in_advance_chart')">
-            <div class="mr-2 cursor-pointer">
-              <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-              </svg>
-            </div>
-            <div *ngIf="tooltip_bkng_in_advance_chart == 1" role="tooltip"
-              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_in_advance_chart')"
-              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_in_advance_chart')"
-              class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
-              <p class="text-base font-bold text-gray-800 pb-1">Days Booked in Advance<br></p>
-              <p class="text-sm font-normal text-gray-800 pb-1">
-                Only bookable work station areas are considered in this report. <br>
-                <br>When a booking is created, the system logs when that booking was created. Days booked in advance is
-                determined by subtracting when the booking was created from when the booking starts. Each dot on the
-                graph
-                indicates the count of people on that day (or other interval selected above) who had a booking that was
-                booked however many days in advance. The number of days in advance is plotted in one of 4 ways: 0 days
-                in
-                advance, 1-2 days in advance, 3-4 days in advance, or 5 or more days in advance.
-                <br>
-              </p>
-            </div>
-          </div>
-          <!-- Code Block for white tooltip ends -->
-
-        </div>
-        <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
-          <div style="text-align:center w-full">
-            <div style="text-align:center;width:100%;">
-              <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
-                select data displayed in line graph</label>
-            </div>
-            <div class="resize_chart">
-              <div id="bkng_in_advance_chart" class="w-full h-full"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- EndRegion:  Bookings in Advance- canvas -->
     </div>
+    <!-- EndRegion:  Bookings by Hours- canvas -->
 
 
-    <!-- Region: with booking (requires sensors) tables -->
-    <div class="rounded-md bg-white shadow-xl m-4"
-      [hidden]="!withBookingByFloorDataSource || !withBookingByAreaDataSource">
-      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
-        <span class="m-2 pl-[18px]"> With Booking (*Requires Sensors) </span>
-      </div>
-      <div>
-
-        <!--Region: with booking - by floors tbl-->
-        <div class="mx-4 border-b-2 border-[#EDEDED]">
-          <div class="flex px-2 py-3 cursor-pointer" (click)="displyBkngFloorTbl = !displyBkngFloorTbl">
-            <div class="flex flex-row items-center w-full space-x-1">
-              <ion-label class="text-md text-black">Show By Floor</ion-label>
-
-              <!--Code Block for white tooltip starts-->
-              <div class="relative md:mt-0 tooltip-container"
-                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_floor')"
-                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_floor')">
-                <div class="mr-2 cursor-pointer">
-                  <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                  </svg>
-                </div>
-                <div role="tooltip" *ngIf="tooltip_bkng_by_floor === 1"
-                  (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_floor')"
-                  (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_floor')"
-                  class="absolute -left-[14px] -mt-8 w-96  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50 p-2 rounded">
-                  <p class="text-base font-bold text-gray-800 pb-1">Show By Floor<br></p>
-                  <p class="text-sm font-normal text-gray-800 pb-1">
-                    Displays the detailed data from the graphs above grouped by Floor and is available for export. This
-                    detailed data only includes work stations that included a booking.
-                  </p>
-                </div>
-              </div>
-              <!--Code Block for white tooltip ends-->
-            </div>
-            <div class="flex justify-end relative right-[15px] cursor-pointer">
-              <ion-icon *ngIf="!displyBkngFloorTbl" slot="end"
-                src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
-              <ion-icon *ngIf="displyBkngFloorTbl" slot="end"
-                src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
-            </div>
-
-
+    <!-- Region: Bookings in Advance - canvas -->
+    <div class="rounded-md bg-white shadow-lg m-4" [hidden]="!show_bkng_in_advance_chart">
+      <div
+        class="flex flex-row items-center space-x-1 border-2 border-b-0 border-[#EDEDED] graph-header rounded-md px-6 py-3">
+        <ion-label class="text-md text-black">Days Booked in Advance</ion-label>
+        <!-- Code Block for white tooltip starts -->
+        <div class="relative md:mt-0 tooltip-container"
+          (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_in_advance_chart')"
+          (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_in_advance_chart')">
+          <div class="mr-2 cursor-pointer">
+            <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="w-5 h-5 text-primary">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+            </svg>
           </div>
-          <div class="ion-padding" slot="content" [hidden]="!displyBkngFloorTbl">
-            <!-- download excel -->
-            <div class="w-full flex flex-start mt-0 m-[10px]">
-              <button (click)="exportExcelForWithBookingByFloorTblData()">
-                <img src="/assets/logos/exportTable.png" />
-              </button>
-            </div>
-            <ion-progress-bar *ngIf="(bll.isLoadingwBkngFloorTblData$|async)" type="indeterminate"></ion-progress-bar>
-
-            <ng-container *ngIf="bll.wBkngFloorTblData$ as wBkngFloorTblData">
-              <!-- table -->
-              <mat-table [dataSource]="withBookingByFloorDataSource" matSort
-                (matSortChange)="sortWithBookingByFloorData()" #matSortBookingByFloorData="matSort" matSortStart="desc">
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="sort" style="visibility: hidden;">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center"> Sort </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['sort']}} </mat-cell>
-                </ng-container>
-
-                <ng-container matColumnDef="date">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center"> Date </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{intervalBreakDowns(row.date)}} </mat-cell>
-                </ng-container>
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="building">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-2"> Building </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-2"> {{row['building']}} </mat-cell>
-                </ng-container>
-
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="floor">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-3"> Floor </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-3"> {{row['floor']}} </mat-cell>
-                </ng-container>
-
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="hrsBooked">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Hrs Booked </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-5"> {{row['hrsBooked']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="hrsUsed">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-2">Hrs Used* </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-1"> {{row['hrsUsed']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="timeUsed">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear>
-                    <span class="text-gray-800 font-medium text-sm text-center">Time Used(%)</span>
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['timeUsed']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="totalBookableHrs">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Total Bookable Hrs</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['totalBookableHrs']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="wkstnBooked">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Wkstn Booked</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['wkstnBooked']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="totalWkstn">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Total Wkstn</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['totalWkstn']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="bookedSameDay">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Booked Same Day</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="justify-center"> {{row['bookedSameDay']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="bookedinAdvance">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Booked in Advance</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="justify-center"> {{row['bookedinAdvance']}} </mat-cell>
-                </ng-container>
-
-
-                <mat-header-row class="bg-gray-100 border-t-2"
-                  *matHeaderRowDef="displayedwithBookingByFloorColumns"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedwithBookingByFloorColumns;"> </mat-row>
-              </mat-table>
-              <mat-paginator #paginatorBookingByFloorData [pageSize]="10"
-                [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
-            </ng-container>
+          <div *ngIf="tooltip_bkng_in_advance_chart == 1" role="tooltip"
+            (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_in_advance_chart')"
+            (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_in_advance_chart')"
+            class="z-10 -mt-8 w-96 absolute transition duration-150 ease-in-out -left-[14px] ml-8 shadow-xl bg-gray-50 p-2 rounded">
+            <p class="text-base font-bold text-gray-800 pb-1">Days Booked in Advance<br></p>
+            <p class="text-sm font-normal text-gray-800 pb-1">
+              Only bookable work station areas are considered in this report. <br>
+              <br>When a booking is created, the system logs when that booking was created. Days booked in advance is
+              determined by subtracting when the booking was created from when the booking starts. Each dot on the
+              graph
+              indicates the count of people on that day (or other interval selected above) who had a booking that was
+              booked however many days in advance. The number of days in advance is plotted in one of 4 ways: 0 days
+              in
+              advance, 1-2 days in advance, 3-4 days in advance, or 5 or more days in advance.
+              <br>
+            </p>
           </div>
         </div>
-        <!--EndRegion: with booking - by floors tbl  -->
+        <!-- Code Block for white tooltip ends -->
 
-        <!--Region: with booking - by area tbl  -->
-        <div class="mx-4">
-          <div class="flex px-2 py-3 cursor-pointer" (click)="displyBkngAreaTbl = !displyBkngAreaTbl">
-            <div class="flex flex-row items-center w-full space-x-1">
-              <!-- <div class="flex items-center"> -->
-              <ion-label class="text-md text-black">Show By Area</ion-label>
-              <!--Code Block for white tooltip starts-->
-              <div class="relative md:mt-0 tooltip-container"
-                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_area')"
-                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_area')">
-                <div class="mr-2 cursor-pointer">
-                  <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                  </svg>
-                </div>
-                <div role="tooltip" *ngIf="tooltip_bkng_by_area === 1"
-                  (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_area')"
-                  (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_area')"
-                  class="absolute -left-[14px] -mt-8 w-96  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50 p-2 rounded">
-                  <p class="text-base font-bold text-gray-800 pb-1">Show By Area<br></p>
-                  <p class="text-sm font-normal text-gray-800 pb-1">
-                    Displays the detailed data from the graphs above by Area and is available for export. This detailed
-                    data only includes work stations that included a booking.
-                  </p>
-                </div>
+      </div>
+      <div class="border-2 border-[#EDEDED] rounded-md px-2 py-1 graph-body" style="width:100%;">
+        <div style="text-align:center w-full">
+          <div style="text-align:center;width:100%;">
+            <label class="label-info" style="font-size: 14px;opacity: 0.4;font-weight: 500;">Click legend items to
+              select data displayed in line graph</label>
+          </div>
+          <div class="resize_chart">
+            <div id="bkng_in_advance_chart" class="w-full h-full"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- EndRegion:  Bookings in Advance- canvas -->
+  </div>
+
+  <!-- Region: with booking (requires sensors) tables -->
+  <div class="rounded-md bg-white shadow-xl m-4"
+    [hidden]="!withBookingByFloorDataSource || !withBookingByAreaDataSource">
+    <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
+      <span class="m-2 pl-[18px]"> With Booking (*Requires Sensors) </span>
+    </div>
+    <div>
+
+      <!--Region: with booking - by floors tbl-->
+      <div class="mx-4 border-b-2 border-[#EDEDED]">
+        <div class="flex px-2 py-3 cursor-pointer" (click)="displyBkngFloorTbl = !displyBkngFloorTbl">
+          <div class="flex flex-row items-center w-full space-x-1">
+            <ion-label class="text-md text-black">Show By Floor</ion-label>
+
+            <!--Code Block for white tooltip starts-->
+            <div class="relative md:mt-0 tooltip-container"
+              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_floor')"
+              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_floor')">
+              <div class="mr-2 cursor-pointer">
+                <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+              </div>
+              <div role="tooltip" *ngIf="tooltip_bkng_by_floor === 1"
+                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_floor')"
+                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_floor')"
+                class="absolute -left-[14px] -mt-8 w-96  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50 p-2 rounded">
+                <p class="text-base font-bold text-gray-800 pb-1">Show By Floor<br></p>
+                <p class="text-sm font-normal text-gray-800 pb-1">
+                  Displays the detailed data from the graphs above grouped by Floor and is available for export. This
+                  detailed data only includes work stations that included a booking.
+                </p>
               </div>
             </div>
             <!--Code Block for white tooltip ends-->
-            <div class="flex justify-end relative right-[15px]">
-              <ion-icon *ngIf="!displyBkngAreaTbl" slot="end"
-                src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
-              <ion-icon *ngIf="displyBkngAreaTbl" slot="end"
-                src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
-            </div>
-
-
-
           </div>
-          <div class="ion-padding" slot="content" [hidden]="!displyBkngAreaTbl">
+          <div class="flex justify-end relative right-[15px] cursor-pointer">
+            <ion-icon *ngIf="!displyBkngFloorTbl" slot="end"
+              src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
+            <ion-icon *ngIf="displyBkngFloorTbl" slot="end"
+              src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
+          </div>
 
-            <!-- download excel -->
-            <div class="w-full flex flex-start mt-0 m-[10px]">
-              <button (click)="exportExcelForWithBookingByAreaTblData()">
-                <img src="/assets/logos/exportTable.png" />
-              </button>
-            </div>
-            <ion-progress-bar *ngIf="(bll.isLoadingwBkngAreaTblData$|async)" type="indeterminate"></ion-progress-bar>
 
+        </div>
+        <div class="ion-padding" slot="content" [hidden]="!displyBkngFloorTbl">
+          <!-- download excel -->
+          <div class="w-full flex flex-start mt-0 m-[10px]">
+            <button (click)="exportExcelForWithBookingByFloorTblData()">
+              <img src="/assets/logos/exportTable.png" />
+            </button>
+          </div>
+          <ion-progress-bar *ngIf="(bll.isLoadingwBkngFloorTblData$|async)" type="indeterminate"></ion-progress-bar>
+
+          <ng-container *ngIf="bll.wBkngFloorTblData$ as wBkngFloorTblData">
             <!-- table -->
-            <ng-container *ngIf="bll.wBkngAreaTblData$ as wBkngAreaTblData">
+            <mat-table [dataSource]="withBookingByFloorDataSource" matSort
+              (matSortChange)="sortWithBookingByFloorData()" #matSortBookingByFloorData="matSort" matSortStart="desc">
 
-              <mat-table [dataSource]="withBookingByAreaDataSource" matSort
-                (matSortChange)="sortWithBookingByAreaData()" #matSortBookingByAreaData="matSort" matSortStart="desc">
+              <!-- ID Column -->
+              <ng-container matColumnDef="sort" style="visibility: hidden;">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center"> Sort </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['sort']}} </mat-cell>
+              </ng-container>
 
-                <ng-container matColumnDef="sort" style="visibility: hidden;">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center"> Sort </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['sort']}} </mat-cell>
-                </ng-container>
+              <ng-container matColumnDef="date">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center"> Date </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{intervalBreakDowns(row.date)}} </mat-cell>
+              </ng-container>
 
-                <!-- ID Column -->
-                <ng-container matColumnDef="date">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center"> Date </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{intervalBreakDowns(row.date)}} </mat-cell>
-                </ng-container>
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="building">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-2"> Building </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-2"> {{row['building']}} </mat-cell>
-                </ng-container>
+              <!-- ID Column -->
+              <ng-container matColumnDef="building">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-2"> Building </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-2"> {{row['building']}} </mat-cell>
+              </ng-container>
 
 
-                <!-- ID Column -->
-                <ng-container matColumnDef="floor">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-2"> Floor </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-2"> {{row['floor']}} </mat-cell>
-                </ng-container>
+              <!-- ID Column -->
+              <ng-container matColumnDef="floor">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-3"> Floor </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-3"> {{row['floor']}} </mat-cell>
+              </ng-container>
 
-                <!-- Progress Column -->
-                <ng-container matColumnDef="areaName">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Area Name</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['areaName']}} </mat-cell>
-                </ng-container>
 
-                <!-- Progress Column -->
-                <ng-container matColumnDef="hrsBooked">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Hrs Booked </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['hrsBooked']}} </mat-cell>
-                </ng-container>
+              <!-- Progress Column -->
+              <ng-container matColumnDef="hrsBooked">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Hrs Booked </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-5"> {{row['hrsBooked']}} </mat-cell>
+              </ng-container>
 
-                <!-- Progress Column -->
-                <ng-container matColumnDef="hrsUsed">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Hrs Used* </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['hrsUsed']}} </mat-cell>
-                </ng-container>
+              <!-- Progress Column -->
+              <ng-container matColumnDef="hrsUsed">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-2">Hrs Used* </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-1"> {{row['hrsUsed']}} </mat-cell>
+              </ng-container>
 
-                <!-- Progress Column -->
-                <ng-container matColumnDef="timeUsed">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear>
-                    <span class="text-gray-800 font-medium text-sm text-center">Time Used(%)</span>
-                  </mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['timeUsed']}} </mat-cell>
-                </ng-container>
+              <!-- Progress Column -->
+              <ng-container matColumnDef="timeUsed">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear>
+                  <span class="text-gray-800 font-medium text-sm text-center">Time Used(%)</span>
+                </mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['timeUsed']}} </mat-cell>
+              </ng-container>
 
-                <!-- Progress Column -->
-                <ng-container matColumnDef="amenities">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Amenities</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['amenities']}} </mat-cell>
-                </ng-container>
+              <!-- Progress Column -->
+              <ng-container matColumnDef="totalBookableHrs">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Total Bookable Hrs</span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['totalBookableHrs']}} </mat-cell>
+              </ng-container>
 
-                <mat-header-row class="bg-gray-100 border-t-2"
-                  *matHeaderRowDef="displayedwithBookingByAreaColumns"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedwithBookingByAreaColumns;"> </mat-row>
-              </mat-table>
-              <mat-paginator #paginatorBookingByAreaData [pageSize]="10" [pageSizeOptions]="[10, 25, 50, 100]">
-              </mat-paginator>
-            </ng-container>
+              <!-- Progress Column -->
+              <ng-container matColumnDef="wkstnBooked">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Wkstn Booked</span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['wkstnBooked']}} </mat-cell>
+              </ng-container>
 
-          </div>
+              <!-- Progress Column -->
+              <ng-container matColumnDef="totalWkstn">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Total Wkstn</span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['totalWkstn']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="bookedSameDay">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Booked Same Day</span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="justify-center"> {{row['bookedSameDay']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="bookedinAdvance">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Booked in Advance</span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="justify-center"> {{row['bookedinAdvance']}} </mat-cell>
+              </ng-container>
+
+
+              <mat-header-row class="bg-gray-100 border-t-2"
+                *matHeaderRowDef="displayedwithBookingByFloorColumns"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedwithBookingByFloorColumns;"> </mat-row>
+            </mat-table>
+            <mat-paginator #paginatorBookingByFloorData [pageSize]="10"
+              [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+          </ng-container>
         </div>
-        <!--EndRegion: with booking - by area tbl  -->
-
       </div>
-    </div>
-    <!-- EndRegion: with booking (requires sensors) tables -->
+      <!--EndRegion: with booking - by floors tbl  -->
 
-    <!-- Region: without booking (requires sensors) tables -->
-    <div class="rounded-md bg-white shadow-xl m-4"
-      [hidden]="!withoutBookingByFloorDataSource || !withoutBookingByAreaDataSource">
-      <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
-        <span class="m-2 pl-[18px]"> Without Booking (*Requires Sensors) </span>
-      </div>
-      <div>
-
-        <!--Region: without booking - by floors tbl -->
-        <div class="mx-4 border-b-2 border-[#EDEDED]">
-          <div class="flex px-2 py-3 cursor-pointer" (click)="displyWoBkngFloorTbl = !displyWoBkngFloorTbl">
-            <div class="flex flex-row items-center w-full space-x-1">
-              <ion-label class="text-md text-black">Show By Floor</ion-label>
-              <!--Code Block for white tooltip starts-->
-              <div class="relative md:mt-0 tooltip-container"
-                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_floor')"
-                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_floor')">
-                <div class="mr-2 cursor-pointer">
-                  <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                  </svg>
-                </div>
-                <div role="tooltip" *ngIf="tooltip_wo_bkng_by_floor === 1"
-                  (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_floor')"
-                  (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_floor')"
-                  class="absolute -left-[14px] -mt-8 w-96  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50 p-2 rounded">
-                  <p class="text-base font-bold text-gray-800 pb-1">Show By Floor<br></p>
-                  <p class="text-sm font-normal text-gray-800 pb-1">
-                    Displays the detailed data from the graphs above grouped by Floor and is available for export. This
-                    detailed data only includes work stations that did not include a booking, but were used as detected
-                    by a sensor.</p>
-                </div>
+      <!--Region: with booking - by area tbl  -->
+      <div class="mx-4">
+        <div class="flex px-2 py-3 cursor-pointer" (click)="displyBkngAreaTbl = !displyBkngAreaTbl">
+          <div class="flex flex-row items-center w-full space-x-1">
+            <!-- <div class="flex items-center"> -->
+            <ion-label class="text-md text-black">Show By Area</ion-label>
+            <!--Code Block for white tooltip starts-->
+            <div class="relative md:mt-0 tooltip-container"
+              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_area')"
+              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_area')">
+              <div class="mr-2 cursor-pointer">
+                <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
               </div>
-              <!--Code Block for white tooltip ends-->
-            </div>
-            <div class="flex justify-end relative right-[15px]">
-              <ion-icon *ngIf="!displyWoBkngFloorTbl" slot="end"
-                src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
-              <ion-icon *ngIf="displyWoBkngFloorTbl" slot="end"
-                src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
-            </div>
-
-          </div>
-          <div class="ion-padding" slot="content" [hidden]="!displyWoBkngFloorTbl">
-
-            <!-- download excel -->
-            <div class="w-full flex flex-start mt-0 m-[10px]">
-              <button (click)="exportExcelForWithoutBookingByFloorTblData()">
-                <img src="/assets/logos/exportTable.png" />
-              </button>
-            </div>
-            <ion-progress-bar *ngIf="(bll.isLoadingwoBkngFloorTblData$|async)" type="indeterminate"></ion-progress-bar>
-
-            <ng-container *ngIf="bll.woBkngFloorTblData$ as woBkngFloorTblData">
-              <!-- table -->
-
-              <mat-table [dataSource]="withoutBookingByFloorDataSource" matSort
-                (matSortChange)="sortwithoutBookingByFloorData()" #matSortWithoutBookingByFloorData="matSort"
-                matSortStart="desc">
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="sort" style="visibility: hidden;">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center"> Sort </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['sort']}} </mat-cell>
-                </ng-container>
-
-                <ng-container matColumnDef="date">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center"> Date </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{intervalBreakDowns(row.date)}} </mat-cell>
-                </ng-container>
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="building">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-2"> Building </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-2"> {{row['building']}} </mat-cell>
-                </ng-container>
-
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="floor">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-2"> Floor </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-2"> {{row['floor']}} </mat-cell>
-                </ng-container>
-
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="hrsBooked">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Hrs Booked </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['hrsBooked']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="hrsUsed">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Hrs Used*</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['hrsUsed']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-
-
-                <mat-header-row class="bg-gray-100 border-t-2"
-                  *matHeaderRowDef="displayedwithoutBookingByFloorColumns"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedwithoutBookingByFloorColumns;"> </mat-row>
-              </mat-table>
-              <mat-paginator #paginatorWithoutBookingByFloorData [pageSize]="10" [pageSizeOptions]="[10, 25, 50, 100]">
-              </mat-paginator>
-            </ng-container>
-          </div>
-        </div>
-        <!--EndRegion: without booking - by floors tbl  -->
-
-        <!--Region: without booking - by area tbl -->
-        <div class="mx-4">
-          <div class="flex px-2 py-3 cursor-pointer" (click)="displyWoBkngAreaTbl = !displyWoBkngAreaTbl">
-            <div class="flex flex-row items-center w-full space-x-1">
-              <ion-label class="text-md text-black">Show By Area</ion-label>
-              <!--Code Block for white tooltip starts-->
-              <div class="relative md:mt-0 tooltip-container"
-                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_area')"
-                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_area')">
-                <div class="mr-2 cursor-pointer">
-                  <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
-                  </svg>
-                </div>
-                <div role="tooltip" *ngIf="tooltip_wo_bkng_by_area === 1"
-                  (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_area')"
-                  (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_area')"
-                  class="absolute -left-[14px] -mt-8 w-96  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50 p-2 rounded">
-                  <p class="text-base font-bold text-gray-800 pb-1">Show By Area<br></p>
-                  <p class="text-sm font-normal text-gray-800 pb-1">
-                    Displays the detailed data from the graphs above by Area and is available for export. This detailed
-                    data only includes work stations that included a booking.
-                  </p>
-                </div>
+              <div role="tooltip" *ngIf="tooltip_bkng_by_area === 1"
+                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_bkng_by_area')"
+                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_bkng_by_area')"
+                class="absolute -left-[14px] -mt-8 w-96  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50 p-2 rounded">
+                <p class="text-base font-bold text-gray-800 pb-1">Show By Area<br></p>
+                <p class="text-sm font-normal text-gray-800 pb-1">
+                  Displays the detailed data from the graphs above by Area and is available for export. This detailed
+                  data only includes work stations that included a booking.
+                </p>
               </div>
-              <!--Code Block for white tooltip ends-->
             </div>
-            <div class="flex justify-end relative right-[15px]">
-              <ion-icon [hidden]="displyWoBkngAreaTbl" slot="end"
-                src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
-              <ion-icon [hidden]="!displyWoBkngAreaTbl" slot="end"
-                src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
-            </div>
-
-
           </div>
-          <div class="ion-padding" slot="content" [hidden]="!displyWoBkngAreaTbl">
-
-            <!-- download excel -->
-            <div class="w-full flex flex-start mt-0 m-[10px]">
-              <button (click)="exportExcelForWithoutBookingByAreaTblData()">
-                <img src="/assets/logos/exportTable.png" />
-              </button>
-            </div>
-
-            <ion-progress-bar *ngIf="(bll.isLoadingwoBkngAreaTblData$|async)" type="indeterminate"></ion-progress-bar>
-
-            <ng-container *ngIf="bll.woBkngAreaTblData$ as woBkngAreaTblData">
-              <mat-table [dataSource]="withoutBookingByAreaDataSource" matSort
-                (matSortChange)="sortwithoutBookingByAreaData()" #matSortWithoutBookingByAreaData="matSort"
-                matSortStart="desc">
-
-                <!-- ID Column -->
-
-                <ng-container matColumnDef="sort" style="visibility: hidden;">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center"> Sort </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['sort']}} </mat-cell>
-                </ng-container>
-
-                <ng-container matColumnDef="date">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center"> Date </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{intervalBreakDowns(row.date)}} </mat-cell>
-                </ng-container>
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="building">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-2"> Building </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-2"> {{row['building']}} </mat-cell>
-                </ng-container>
-
-
-                <!-- ID Column -->
-                <ng-container matColumnDef="floor">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center pl-2"> Floor </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row" class="pl-2"> {{row['floor']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="areaName">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Area Name</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['areaName']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="hrsBooked">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Hrs Booked </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['hrsBooked']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="hrsUsed">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Hrs Used* </span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['hrsUsed']}} </mat-cell>
-                </ng-container>
-
-                <!-- Progress Column -->
-                <ng-container matColumnDef="timeUsed">
-                  <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
-                      class="text-gray-800 font-medium text-sm text-center">Time Used(%)*</span></mat-header-cell>
-                  <mat-cell *matCellDef="let row"> {{row['timeUsed']}} </mat-cell>
-                </ng-container>
-
-                <mat-header-row class="bg-gray-100 border-t-2"
-                  *matHeaderRowDef="displayedwithoutBookingByAreaColumns"></mat-header-row>
-                <mat-row *matRowDef="let row; columns: displayedwithoutBookingByAreaColumns;"> </mat-row>
-              </mat-table>
-              <mat-paginator #paginatorWithoutBookingByAreaData [pageSize]="10"
-                [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
-            </ng-container>
-
+          <!--Code Block for white tooltip ends-->
+          <div class="flex justify-end relative right-[15px]">
+            <ion-icon *ngIf="!displyBkngAreaTbl" slot="end"
+              src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
+            <ion-icon *ngIf="displyBkngAreaTbl" slot="end"
+              src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
           </div>
+
+
+
         </div>
-        <!--EndRegion: without booking - by area tbl  -->
+        <div class="ion-padding" slot="content" [hidden]="!displyBkngAreaTbl">
 
+          <!-- download excel -->
+          <div class="w-full flex flex-start mt-0 m-[10px]">
+            <button (click)="exportExcelForWithBookingByAreaTblData()">
+              <img src="/assets/logos/exportTable.png" />
+            </button>
+          </div>
+          <ion-progress-bar *ngIf="(bll.isLoadingwBkngAreaTblData$|async)" type="indeterminate"></ion-progress-bar>
+
+          <!-- table -->
+          <ng-container *ngIf="bll.wBkngAreaTblData$ as wBkngAreaTblData">
+
+            <mat-table [dataSource]="withBookingByAreaDataSource" matSort (matSortChange)="sortWithBookingByAreaData()"
+              #matSortBookingByAreaData="matSort" matSortStart="desc">
+
+              <ng-container matColumnDef="sort" style="visibility: hidden;">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center"> Sort </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['sort']}} </mat-cell>
+              </ng-container>
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="date">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center"> Date </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{intervalBreakDowns(row.date)}} </mat-cell>
+              </ng-container>
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="building">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-2"> Building </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-2"> {{row['building']}} </mat-cell>
+              </ng-container>
+
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="floor">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-2"> Floor </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-2"> {{row['floor']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="areaName">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Area Name</span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['areaName']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="hrsBooked">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Hrs Booked </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['hrsBooked']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="hrsUsed">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Hrs Used* </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['hrsUsed']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="timeUsed">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear>
+                  <span class="text-gray-800 font-medium text-sm text-center">Time Used(%)</span>
+                </mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['timeUsed']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="amenities">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Amenities</span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['amenities']}} </mat-cell>
+              </ng-container>
+
+              <mat-header-row class="bg-gray-100 border-t-2"
+                *matHeaderRowDef="displayedwithBookingByAreaColumns"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedwithBookingByAreaColumns;"> </mat-row>
+            </mat-table>
+            <mat-paginator #paginatorBookingByAreaData [pageSize]="10" [pageSizeOptions]="[10, 25, 50, 100]">
+            </mat-paginator>
+          </ng-container>
+
+        </div>
       </div>
+      <!--EndRegion: with booking - by area tbl  -->
+
     </div>
-    <!-- Region: without booking (requires sensors) tables -->
-
-
-
-
-    <!--Content-->
   </div>
+  <!-- EndRegion: with booking (requires sensors) tables -->
+
+  <!-- Region: without booking (requires sensors) tables -->
+  <div class="rounded-md bg-white shadow-xl m-4"
+    [hidden]="!withoutBookingByFloorDataSource || !withoutBookingByAreaDataSource">
+    <div class="border-b-2 border-[#EDEDED] my-[10px] p-[10px] mx-0 pl-0">
+      <span class="m-2 pl-[18px]"> Without Booking (*Requires Sensors) </span>
+    </div>
+    <div>
+
+      <!--Region: without booking - by floors tbl -->
+      <div class="mx-4 border-b-2 border-[#EDEDED]">
+        <div class="flex px-2 py-3 cursor-pointer" (click)="displyWoBkngFloorTbl = !displyWoBkngFloorTbl">
+          <div class="flex flex-row items-center w-full space-x-1">
+            <ion-label class="text-md text-black">Show By Floor</ion-label>
+            <!--Code Block for white tooltip starts-->
+            <div class="relative md:mt-0 tooltip-container"
+              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_floor')"
+              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_floor')">
+              <div class="mr-2 cursor-pointer">
+                <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+              </div>
+              <div role="tooltip" *ngIf="tooltip_wo_bkng_by_floor === 1"
+                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_floor')"
+                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_floor')"
+                class="absolute -left-[14px] -mt-8 w-96  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50 p-2 rounded">
+                <p class="text-base font-bold text-gray-800 pb-1">Show By Floor<br></p>
+                <p class="text-sm font-normal text-gray-800 pb-1">
+                  Displays the detailed data from the graphs above grouped by Floor and is available for export. This
+                  detailed data only includes work stations that did not include a booking, but were used as detected
+                  by a sensor.</p>
+              </div>
+            </div>
+            <!--Code Block for white tooltip ends-->
+          </div>
+          <div class="flex justify-end relative right-[15px]">
+            <ion-icon *ngIf="!displyWoBkngFloorTbl" slot="end"
+              src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
+            <ion-icon *ngIf="displyWoBkngFloorTbl" slot="end"
+              src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
+          </div>
+
+        </div>
+        <div class="ion-padding" slot="content" [hidden]="!displyWoBkngFloorTbl">
+
+          <!-- download excel -->
+          <div class="w-full flex flex-start mt-0 m-[10px]">
+            <button (click)="exportExcelForWithoutBookingByFloorTblData()">
+              <img src="/assets/logos/exportTable.png" />
+            </button>
+          </div>
+          <ion-progress-bar *ngIf="(bll.isLoadingwoBkngFloorTblData$|async)" type="indeterminate"></ion-progress-bar>
+
+          <ng-container *ngIf="bll.woBkngFloorTblData$ as woBkngFloorTblData">
+            <!-- table -->
+
+            <mat-table [dataSource]="withoutBookingByFloorDataSource" matSort
+              (matSortChange)="sortwithoutBookingByFloorData()" #matSortWithoutBookingByFloorData="matSort"
+              matSortStart="desc">
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="sort" style="visibility: hidden;">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center"> Sort </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['sort']}} </mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="date">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center"> Date </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{intervalBreakDowns(row.date)}} </mat-cell>
+              </ng-container>
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="building">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-2"> Building </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-2"> {{row['building']}} </mat-cell>
+              </ng-container>
+
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="floor">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-2"> Floor </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-2"> {{row['floor']}} </mat-cell>
+              </ng-container>
+
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="hrsBooked">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Hrs Booked </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['hrsBooked']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="hrsUsed">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Hrs Used*</span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['hrsUsed']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+
+
+              <mat-header-row class="bg-gray-100 border-t-2"
+                *matHeaderRowDef="displayedwithoutBookingByFloorColumns"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedwithoutBookingByFloorColumns;"> </mat-row>
+            </mat-table>
+            <mat-paginator #paginatorWithoutBookingByFloorData [pageSize]="10" [pageSizeOptions]="[10, 25, 50, 100]">
+            </mat-paginator>
+          </ng-container>
+        </div>
+      </div>
+      <!--EndRegion: without booking - by floors tbl  -->
+
+      <!--Region: without booking - by area tbl -->
+      <div class="mx-4">
+        <div class="flex px-2 py-3 cursor-pointer" (click)="displyWoBkngAreaTbl = !displyWoBkngAreaTbl">
+          <div class="flex flex-row items-center w-full space-x-1">
+            <ion-label class="text-md text-black">Show By Area</ion-label>
+            <!--Code Block for white tooltip starts-->
+            <div class="relative md:mt-0 tooltip-container"
+              (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_area')"
+              (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_area')">
+              <div class="mr-2 cursor-pointer">
+                <svg id="Date-popover" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-primary">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                </svg>
+              </div>
+              <div role="tooltip" *ngIf="tooltip_wo_bkng_by_area === 1"
+                (mouseenter)="manageTooltip( 'hoverOn', 'tooltip_wo_bkng_by_area')"
+                (mouseleave)="manageTooltip( 'hoverOut', 'tooltip_wo_bkng_by_area')"
+                class="absolute -left-[14px] -mt-8 w-96  transition duration-150 ease-in-out ml-8 shadow-xl bg-gray-50 p-2 rounded">
+                <p class="text-base font-bold text-gray-800 pb-1">Show By Area<br></p>
+                <p class="text-sm font-normal text-gray-800 pb-1">
+                  Displays the detailed data from the graphs above by Area and is available for export. This detailed
+                  data only includes work stations that included a booking.
+                </p>
+              </div>
+            </div>
+            <!--Code Block for white tooltip ends-->
+          </div>
+          <div class="flex justify-end relative right-[15px]">
+            <ion-icon [hidden]="displyWoBkngAreaTbl" slot="end"
+              src="./../../../../assets/icon/svg/chevron-forward-outline.svg"></ion-icon>
+            <ion-icon [hidden]="!displyWoBkngAreaTbl" slot="end"
+              src="./../../../../assets/icon/svg/chevron-down-outline.svg"></ion-icon>
+          </div>
+
+
+        </div>
+        <div class="ion-padding" slot="content" [hidden]="!displyWoBkngAreaTbl">
+
+          <!-- download excel -->
+          <div class="w-full flex flex-start mt-0 m-[10px]">
+            <button (click)="exportExcelForWithoutBookingByAreaTblData()">
+              <img src="/assets/logos/exportTable.png" />
+            </button>
+          </div>
+
+          <ion-progress-bar *ngIf="(bll.isLoadingwoBkngAreaTblData$|async)" type="indeterminate"></ion-progress-bar>
+
+          <ng-container *ngIf="bll.woBkngAreaTblData$ as woBkngAreaTblData">
+            <mat-table [dataSource]="withoutBookingByAreaDataSource" matSort
+              (matSortChange)="sortwithoutBookingByAreaData()" #matSortWithoutBookingByAreaData="matSort"
+              matSortStart="desc">
+
+              <!-- ID Column -->
+
+              <ng-container matColumnDef="sort" style="visibility: hidden;">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center"> Sort </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['sort']}} </mat-cell>
+              </ng-container>
+
+              <ng-container matColumnDef="date">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center"> Date </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{intervalBreakDowns(row.date)}} </mat-cell>
+              </ng-container>
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="building">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-2"> Building </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-2"> {{row['building']}} </mat-cell>
+              </ng-container>
+
+
+              <!-- ID Column -->
+              <ng-container matColumnDef="floor">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center pl-2"> Floor </span></mat-header-cell>
+                <mat-cell *matCellDef="let row" class="pl-2"> {{row['floor']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="areaName">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Area Name</span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['areaName']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="hrsBooked">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Hrs Booked </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['hrsBooked']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="hrsUsed">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Hrs Used* </span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['hrsUsed']}} </mat-cell>
+              </ng-container>
+
+              <!-- Progress Column -->
+              <ng-container matColumnDef="timeUsed">
+                <mat-header-cell *matHeaderCellDef mat-sort-header disableClear> <span
+                    class="text-gray-800 font-medium text-sm text-center">Time Used(%)*</span></mat-header-cell>
+                <mat-cell *matCellDef="let row"> {{row['timeUsed']}} </mat-cell>
+              </ng-container>
+
+              <mat-header-row class="bg-gray-100 border-t-2"
+                *matHeaderRowDef="displayedwithoutBookingByAreaColumns"></mat-header-row>
+              <mat-row *matRowDef="let row; columns: displayedwithoutBookingByAreaColumns;"> </mat-row>
+            </mat-table>
+            <mat-paginator #paginatorWithoutBookingByAreaData [pageSize]="10"
+              [pageSizeOptions]="[10, 25, 50, 100]"></mat-paginator>
+          </ng-container>
+
+        </div>
+      </div>
+      <!--EndRegion: without booking - by area tbl  -->
+
+    </div>
+  </div>
+  <!-- Region: without booking (requires sensors) tables -->
+  <!-- </div> -->
 </ion-content>

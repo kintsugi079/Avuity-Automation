@@ -31,19 +31,19 @@
       <div class="flex flex-row justify-center items-center gap-1">
         <ion-select mode="md" (ionChange)="bll.followRequest('remove', UserId)"
           *ngIf="!bll.peopleDetail?.followStatus?.includes('request_received') && bll.peopleDetail?.followStatus?.includes('follower')"
-          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover"
+          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#EDEDED]" interface="popover"
           label-placement="floating" placeholder='Follower'>
           <ion-select-option>{{'Community.people.buttons.remove-follower'|translate}}</ion-select-option>
         </ion-select>
         <ion-select mode="md" (ionChange)="bll.followRequest('stop', UserId)"
           *ngIf="bll.peopleDetail?.followStatus?.includes('following')"
-          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#ededed]" interface="popover"
+          class="border-2 rounded-md w-36 h-7 shadow-sm border-gray-200 bg-[#EDEDED]" interface="popover"
           label-placement="floating" placeholder='Following'>
           <ion-select-option>{{'Community.people.buttons.stop-following'|translate}}</ion-select-option>
         </ion-select>
       </div>
       <ion-note type="text" name="fname" id="fname"
-        class="bg-[#ededed] w-36 h-7 rounded-md border-gray-300 shadow-sm font-normal text-gray-400 flex items-center justify-center"
+        class="bg-[#EDEDED] w-36 h-7 rounded-md border-gray-300 shadow-sm font-normal text-gray-400 flex items-center justify-center"
         *ngIf="bll.peopleDetail?.followStatus?.includes('request_sent')">
         {{'Community.people.buttons.request-sent'|translate}}
       </ion-note>

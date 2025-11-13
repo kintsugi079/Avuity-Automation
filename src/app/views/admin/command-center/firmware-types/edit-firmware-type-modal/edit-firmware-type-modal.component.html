@@ -1,6 +1,8 @@
-<h3>{{isEditFlow ? 'Edit' : 'Create'}} Firmware Type</h3>
+<h3 mat-dialog-title>
+  {{isEditFlow ? 'Edit' : 'Create'}} Firmware Type
+</h3>
 
-<ion-progress-bar *ngIf="busy" type="indeterminate"></ion-progress-bar>
+<mat-progress-bar *ngIf="busy" mode="indeterminate"></mat-progress-bar>
 
 <div class="content">
   <div class="w-full mt-4">
