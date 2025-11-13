@@ -1,5 +1,6 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { IonicModule, ModalController } from '@ionic/angular';
 import Feature from 'ol/Feature';
 import { Point } from 'ol/geom';
 import Vector from 'ol/layer/Vector';
@@ -13,10 +14,14 @@ import { WayFinderBll } from './../wayfinder.bll';
 import { mapData } from './../wayfinder.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-attach-entry-elevator',
   templateUrl: './attach-entry-elevator.component.html',
-  styleUrls: ['./attach-entry-elevator.component.scss']
+  // styleUrls: ['./attach-entry-elevator.component.scss'],
+  imports: [
+    CommonModule,
+    IonicModule
+  ]
 })
 export class AttachEntryElevatorComponent implements OnInit {
 
@@ -24,20 +29,21 @@ export class AttachEntryElevatorComponent implements OnInit {
   @Input() accessFloors;
   @Input() type;
   @Input() bll: WayFinderBll;
-  entryId
-  isLoading: boolean = false
+
+  entryId;
+  isLoading: boolean = false;
   floorId;
-  map
-  mapData
-  layers
-  selectedFloors = []
-  pathPoints
+  map;
+  mapData;
+  layers;
+  selectedFloors = [];
+  pathPoints;
 
   constructor(
     private api: ApiService,
+    private alert: AlertService,
     private mapService: MapService,
-    private modalController: ModalController,
-    private alert: AlertService
+    private modalController: ModalController
   ) { }
 
   ngOnInit(): void {
@@ -51,7 +57,6 @@ export class AttachEntryElevatorComponent implements OnInit {
         if (index != -1)
           this.floorList[index].accessFloor = true;
       })
-
     } else {
       this.accessFloors = [];
     }
@@ -325,47 +330,44 @@ export class AttachEntryElevatorComponent implements OnInit {
   }
 
   findFeatureById(id) {
-    return new Promise(async (resolve, reject) => {
-      let layers = this.map.getLayers().getArray()
+    return new Promise((resolve, _reject) => {
+      const layers = this.map.getLayers().getArray();
       layers.forEach(layer => {
         if (layer instanceof Vector) {
-          let src;
           if (layer.getSource() instanceof VectorSource) {
-            src = layer.getSource()
+            const src = layer.getSource();
             let allFeatures = src.getFeatures()
             allFeatures.forEach((f) => {
               if (f.getProperties().id === id) {
-                resolve(f)
+                resolve(f);
               }
-
-            })
+            });
           }
         }
       })
-      resolve(null)
+      resolve(null);
     })
   }
 
-  addLayer(features) {
-    let s = new VectorSource({
+  addLayer(features: any[]): void {
+    const s = new VectorSource({
       features: features,
       useSpatialIndex: false
     });
-    let vectorLayer = new Vector({
-      source: s,
-    })
+    const vectorLayer = new Vector({ source: s });
     this.map.addLayer(vectorLayer);
-
   }
-  closeModal(data) {
-    this.floorList.forEach((floor) => {
-      floor.selected = false
-      floor.accessFloor = false
-    })
-    if (data)
-      this.modalController.dismiss(this.selectedFloors)
-    else
-      this.modalController.dismiss()
+
+  closeModal(data: any): void {
+    this.floorList.forEach((floor: any) => {
+      floor.selected = false;
+      floor.accessFloor = false;
+    });
+    if (data) {
+      this.modalController.dismiss(this.selectedFloors);
+    } else {
+      this.modalController.dismiss();
+    }
   }
 
 }

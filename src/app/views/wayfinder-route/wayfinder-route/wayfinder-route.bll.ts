@@ -769,22 +769,21 @@ export class WayFinderRouteBll extends BaseBll {
   }
 
   // Get all areas based on selected floor
-
   getAreas(buildingId?, floorId?) {
     this.isAreaLoading.next(true)
-    let url = `way-finder/get-areas?`;
-    if (floorId)
-      url += `floorId=${floorId}`
-    else if (buildingId)
-      url += `BuildingId=${buildingId}`
-    return new Promise(async (resolve, reject) => {
+    let url = 'way-finder/get-areas?';
+    if (floorId) {
+      url += `floorId=${floorId}`;
+    } else if (buildingId) {
+      url += `BuildingId=${buildingId}`;
+    }
+    return new Promise(async (resolve, _reject) => {
       this.api.get(url).pipe(take(1)).subscribe((res: any) => {
-        this.floorAreas.next(res.items)
-        this.isAreaLoading.next(false)
-        resolve(true)
-      })
-    })
-
+        this.floorAreas.next(res.items);
+        this.isAreaLoading.next(false);
+        resolve(true);
+      });
+    });
   }
 
   // Get all areas based on selected floor 
@@ -806,7 +805,6 @@ export class WayFinderRouteBll extends BaseBll {
             });
           }
         })
-
 
         this.entryFloorId = res.data.FloorId
         this.buildingId = res.data.BuildingId;
@@ -838,7 +836,7 @@ export class WayFinderRouteBll extends BaseBll {
     if (this.isMobileDevice) {
       opts = {
         breakpoints: [0, 0.5, 0.8, 1.0],
-        initialBreakpoint: 1.0,
+        initialBreakpoint: 1.0
       }
     }
     const modal = await this.modalController.create({
@@ -848,7 +846,8 @@ export class WayFinderRouteBll extends BaseBll {
       componentProps: {
         buildingId: buildingId,
         buildingName: buildingName,
-        floorId: floorId
+        floorId: floorId,
+        bll: this
       }
     });
     modal.onDidDismiss().then((data: any) => {

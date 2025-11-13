@@ -54,17 +54,17 @@ const routes: Routes = [
       },
       {
         path: 'wayfinder-route',
-        loadChildren: () => import('../wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule),
+        loadComponent: () => import('../wayfinder-route/wayfinder-route/wayfinder-route.page').then(m => m.WayfinderRoutePage),
         canActivate: [AuthGuard]
       },
       {
         path: 'wayfinder-route/:entry',
-        loadChildren: () => import('../wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule),
+        loadComponent: () => import('../wayfinder-route/wayfinder-route/wayfinder-route.page').then(m => m.WayfinderRoutePage),
         canActivate: [AuthGuard]
       },
       {
         path: 'wayfinder-route/:entry/:organization',
-        loadChildren: () => import('../wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule),
+        loadComponent: () => import('../wayfinder-route/wayfinder-route/wayfinder-route.page').then(m => m.WayfinderRoutePage),
         canActivate: [AuthGuard]
       },
       {

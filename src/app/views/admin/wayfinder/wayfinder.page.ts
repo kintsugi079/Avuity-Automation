@@ -1,22 +1,36 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
+import { MatSort, MatSortModule } from '@angular/material/sort';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { IonicModule } from '@ionic/angular';
 import { Observable } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { WayFinderBll } from './wayfinder.bll';
 import { UserData } from './wayfinder.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-wayfinder',
   templateUrl: './wayfinder.page.html',
-  styleUrls: ['./wayfinder.page.scss'],
+  // styleUrls: ['./wayfinder.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatFormFieldModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatTableModule
+  ],
   providers: [WayFinderBll]
 })
 export class WayfinderPage extends BasePage implements OnInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
+
   @ViewChild(MatSort) sort: MatSort;
 
   selectedTab: string = 'configure-routes';

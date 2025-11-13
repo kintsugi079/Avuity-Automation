@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { WayfinderPage } from './wayfinder.page';
 
 describe('WayfinderPage', () => {
@@ -9,7 +8,7 @@ describe('WayfinderPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ WayfinderPage ],
+      declarations: [WayfinderPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

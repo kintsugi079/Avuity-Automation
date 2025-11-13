@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { NodeInfoComponent } from './node-info.component';
 
 describe('NodeInfoComponent', () => {
@@ -9,7 +8,7 @@ describe('NodeInfoComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ NodeInfoComponent ],
+      declarations: [NodeInfoComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

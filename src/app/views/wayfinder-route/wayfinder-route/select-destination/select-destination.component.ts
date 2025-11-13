@@ -1,20 +1,32 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { ModalController } from '@ionic/angular';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { IonicModule, ModalController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
+import { FilterPipeModule } from '../../../../pipes/filter/filter.pipe.module';
 import { DeviceService } from '../../../../services/device/device.service';
 import { WayFinderRouteBll } from './../wayfinder-route.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-select-destination',
-  templateUrl: './select-destination.component.html'
+  templateUrl: './select-destination.component.html',
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonicModule,
+    TranslateModule,
+    FilterPipeModule
+  ]
 })
 export class SelectDestinationComponent implements OnInit {
 
   @Input() buildingId: number;
   @Input() buildingName: number;
   @Input() floorId: string;
+  @Input() bll: WayFinderRouteBll;
 
   areas$: Observable<[]>;
   isLoading$: Observable<boolean>;
@@ -34,7 +46,6 @@ export class SelectDestinationComponent implements OnInit {
 
   constructor(
     private device: DeviceService,
-    public bll: WayFinderRouteBll,
     private formBuilder: FormBuilder,
     private modalController: ModalController
   ) {
