@@ -1,7 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
-import { MatCalendar, MatDatepickerIntl } from '@angular/material/datepicker';
-import { ModalController, NavController } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
+import { DateAdapter, MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
+import { MatCalendar, MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
+import { IonicModule, ModalController, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { BaseMoment } from '../../../commons/base.moment';
 import { DeviceService } from '../../../services/device/device.service';
@@ -11,14 +14,31 @@ import { StorageService } from '../../../services/storage/storage.service';
 import { DetailBll } from './detail.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-people-detail',
   templateUrl: './detail.page.html',
   styleUrls: ['./detail.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    TranslateModule
+  ],
   providers: [
-    { provide: DateAdapter, useClass: LocalizedDateAdapter },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
-    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl }
+    {
+      provide: DateAdapter,
+      useClass: LocalizedDateAdapter
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: DATE_FORMATS
+    },
+    {
+      provide: MatDatepickerIntl,
+      useClass: CustomMatDatepickerIntl
+    }
   ]
 })
 export class DetailPage extends BaseMoment implements OnInit {

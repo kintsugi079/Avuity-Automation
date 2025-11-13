@@ -29,7 +29,7 @@ export const AdminGuard: CanActivateFn = (
                 router.navigate(['']);
                 resolve(false);
             } else if (user.adminAccess == 1) {
-                menu.updateMenu(true);
+                menu.update(true);
                 resolve(true);
             } else {
                 toast.presentToast('You don\'t have access to command center.', 2000, 'warn')

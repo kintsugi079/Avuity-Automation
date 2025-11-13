@@ -18,12 +18,12 @@ const routes: Routes = [
         loadComponent: () => import('./../../views/auth/social-login-auth/social-login-auth.page').then(m => m.SocialLoginAuthPage)
       },
       {
-        path: 'home/:location',
+        path: 'home',
         loadComponent: () => import('../home/home.page').then(m => m.HomePage),
         canActivate: [AuthGuard]
       },
       {
-        path: 'home',
+        path: 'home/:location',
         loadComponent: () => import('../home/home.page').then(m => m.HomePage),
         canActivate: [AuthGuard]
       },
@@ -34,7 +34,7 @@ const routes: Routes = [
       },
       {
         path: 'people',
-        loadChildren: () => import('../people/people.module').then(m => m.PeoplePageModule),
+        loadComponent: () => import('../people/people.page').then(m => m.PeoplePage),
         canActivate: [AuthGuard]
       },
       {

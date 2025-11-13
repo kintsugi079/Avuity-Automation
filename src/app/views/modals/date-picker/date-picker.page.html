@@ -15,15 +15,6 @@
 
 <ion-content>
 
-  <!-- <div *ngIf="isLoading">
-    <ion-progress-bar color="primary" type="indeterminate"></ion-progress-bar>
-    <div class="text-center mt-1 py-6">
-      <ion-label class="text-gray-400">
-        {{'General.checking-availibility' | translate}}
-      </ion-label>
-    </div>
-  </div> -->
-
   <mat-calendar [dateClass]="dateClass" [dateFilter]="bll.filterDates" (viewChanged)="onViewChanged($event)"
     (selectedChange)="onDateClick($event)">
   </mat-calendar>

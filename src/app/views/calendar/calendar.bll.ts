@@ -8,9 +8,9 @@ import { ModalController } from '@ionic/angular';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
 import { Language } from '../../commons/i18n.model';
-import { Home } from '../home/home.model';
+import { BookingData } from '../home/home.model';
 import { BookingInfoPage } from '../modals/booking-info/booking-info.page';
-import { BookingPopupPage } from '../modals/booking-popup/bookingpopup.page';
+import { BookingPopupPage } from '../modals/booking-popup/booking-popup.page';
 import { BookingDetails, BuildingDetails, CommunityDetails, Data } from './calendar.model';
 
 @Injectable()
@@ -28,7 +28,7 @@ export class CalendarBll extends BaseBll {
   currentData: any[] = [];
   cal_result: any;
   isLoaded: boolean;
-  isEditBooking: boolean = false;
+  isEditBooking: boolean;
   isMobile: boolean;
   viewType: string;
   timezone = this.zoneName;
@@ -44,7 +44,7 @@ export class CalendarBll extends BaseBll {
   isGeneralAdmission: boolean = true;
 
   private bookingDetails: BehaviorSubject<BookingDetails[]> = new BehaviorSubject<BookingDetails[]>(null);
-  private myBookings: BehaviorSubject<Home> = new BehaviorSubject<Home>(null);
+  private myBookings: BehaviorSubject<BookingData> = new BehaviorSubject<BookingData>(null);
   private isLoading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private buildingDetails: BehaviorSubject<BuildingDetails> = new BehaviorSubject<BuildingDetails>(null);
   private data: BehaviorSubject<Data[]> = new BehaviorSubject<Data[]>([]);
@@ -123,9 +123,9 @@ export class CalendarBll extends BaseBll {
     });
     this.isLoaded = true;
     forwardRef(() => Calendar);
-    let selectedLang = '';
+    // let selectedLang = '';
     this.storage.getLanguage().then((lang: Language) => {
-      selectedLang = lang['FlagCode'];
+      // selectedLang = lang['FlagCode'];
       this.calendarOptions = {
         plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
         editable: true,
@@ -359,7 +359,7 @@ export class CalendarBll extends BaseBll {
     if (!BuildingId && !LocationId) url = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}`;
     else if (BuildingId) url = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}&BuildingId=${BuildingId}`;
     else if (LocationId) url = `booking/my-bookings?start=${start}&end=${end}&timeZone=${timezone}&LocationId=${LocationId}`;
-    this.addSubscription(this.api.get(url).pipe(take(1)).subscribe((res: Home) => {
+    this.addSubscription(this.api.get(url).pipe(take(1)).subscribe((res: BookingData) => {
       this.myBookings.next(res);
       this.bookingList = [];
       for (let [_i, b] of res.data.entries()) {
@@ -395,9 +395,9 @@ export class CalendarBll extends BaseBll {
   }
 
   filterByAllowedFloors(assets, allowedFloors) {
-    if (allowedFloors && allowedFloors.length > 0) {
-      assets = assets.filter((obj) => {
-        return allowedFloors.includes(obj.floorId)
+    if (allowedFloors?.length > 0) {
+      assets = assets.filter((obj: any) => {
+        return allowedFloors.includes(obj.floorId);
       })
     }
     return assets;
@@ -408,19 +408,28 @@ export class CalendarBll extends BaseBll {
       component: BookingPopupPage,
       ...opts,
     });
-    modal.onDidDismiss().then((data) => {
-      if (data.data?.isEditBooking) { this.isEditBooking = data.data?.isEditBooking; }
-      if (data.data && !data.data?.isEditBooking) {
-        if (this.selectedLocation && this.selectedBuilding) { this.onBuildingChange(this.selectedBuilding.buidlingId, this.timezone, this.start, this.end); }
-        else if (this.selectedLocation) { this.onLocationChange(this.selectedLocation.locationId, this.timezone, this.start, this.end); }
-        else { this.loadCalendarBookings(this.timezone, this.start, this.end, null, null); }
+    modal.onDidDismiss().then((data: any) => {
+      const d = data.data;
+      if (!d) {
+        return;
+      }
+      if (d.isEditBooking) {
+        this.isEditBooking = d?.isEditBooking;
+        return;
+      }
+      if (this.selectedLocation && this.selectedBuilding) {
+        this.onBuildingChange(this.selectedBuilding.buidlingId, this.timezone, this.start, this.end);
+      } else if (this.selectedLocation) {
+        this.onLocationChange(this.selectedLocation.locationId, this.timezone, this.start, this.end);
+      } else {
+        this.loadCalendarBookings(this.timezone, this.start, this.end);
       }
     });
     modal.present();
   }
 
-  //Calendar Events
-  async handleDateClick(arg) {
+  // Calendar Events
+  private async handleDateClick(arg: any) {
     this.currentData = [];
     this.currentData.push(arg);
     let _dateString;
@@ -433,6 +442,9 @@ export class CalendarBll extends BaseBll {
         break;
       }
     }
+
+    console.log('_isDataPresent');
+
     if (_isDataPresent) {
       await this.openMyBookingsModal({
         breakpoints: [0, 0.2, 0.5, 1],
@@ -494,7 +506,7 @@ export class CalendarBll extends BaseBll {
     return this.isCalendarInit.asObservable();
   }
 
-  public get myBookings$(): Observable<Home> {
+  public get myBookings$(): Observable<BookingData> {
     return this.myBookings.asObservable();
   }
 

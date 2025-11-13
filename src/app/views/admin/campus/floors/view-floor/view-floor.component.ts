@@ -22,10 +22,20 @@ interface DialogData {
   templateUrl: './view-floor.component.html',
   styleUrls: ['./view-floor.component.scss'],
   providers: [
-    { provide: DateAdapter, useClass: LocalizedDateAdapter },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
-    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl },
-    ViewFloorBll]
+    {
+      provide: DateAdapter,
+      useClass: LocalizedDateAdapter
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: DATE_FORMATS
+    },
+    {
+      provide: MatDatepickerIntl,
+      useClass: CustomMatDatepickerIntl
+    },
+    ViewFloorBll
+  ]
 })
 export class ViewFloorComponent extends BasePage implements OnInit {
 

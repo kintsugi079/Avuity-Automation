@@ -1,8 +1,13 @@
-import { AfterViewInit, Component, DoCheck, ElementRef, ViewChild } from '@angular/core';
-import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
-import { MatCalendar, MatDatepickerIntl } from '@angular/material/datepicker';
-import { MatTabGroup } from '@angular/material/tabs';
-import { ModalController, NavController } from '@ionic/angular';
+import { CommonModule } from '@angular/common';
+import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DateAdapter, MAT_DATE_FORMATS, MatNativeDateModule } from '@angular/material/core';
+import { MatCalendar, MatDatepickerIntl, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatTabGroup, MatTabsModule } from '@angular/material/tabs';
+import { IonicModule, ModalController, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { BasePage } from '../../commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
 import { LocalizedDateAdapter } from '../../services/i18n/localized-date-adapter';
@@ -15,16 +20,40 @@ import { DetailPage } from './people-details/detail.page';
 import { PeopleBll } from './people.bll';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-people',
   templateUrl: './people.page.html',
   styleUrls: ['./people.page.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatProgressSpinnerModule,
+    MatSidenavModule,
+    MatTabsModule,
+    GroupsPage,
+    TranslateModule
+  ],
   providers: [
-    { provide: DateAdapter, useClass: LocalizedDateAdapter },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
-    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl }, DetailBll, PeopleBll]
+    {
+      provide: DateAdapter,
+      useClass: LocalizedDateAdapter
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: DATE_FORMATS
+    },
+    {
+      provide: MatDatepickerIntl,
+      useClass: CustomMatDatepickerIntl
+    },
+    DetailBll,
+    PeopleBll
+  ]
 })
-export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
+export class PeoplePage extends BasePage implements AfterViewInit {
 
   @ViewChild(GroupsPage, { static: true }) child: GroupsPage;
   @ViewChild('searchBar') searchBar: ElementRef;
@@ -35,7 +64,6 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
   isMobileDevice: boolean;
   isLoading: boolean = false;
   isLoadingDetail: boolean = false;
-  private _isLoadingDetail: boolean = false;
   private timeZone: string;
   start: string;
   end: string;
@@ -67,10 +95,6 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
     this.bll.getSearchBar(this.searchBar, this.searchBarMobile);
   }
 
-  ngDoCheck(): void {
-    this.isLoadingDetail = this._isLoadingDetail;
-  }
-
   onDateClick(date: Date, calendar: MatCalendar<Date>): void {
     this.selectedDate = date;
     if (this.dbll?.onDateChange) {
@@ -88,14 +112,14 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
     }
   }
 
-  watchDetailChange() {
+  watchDetailChange(): void {
     this.bll.isDrawerOpen = false;
-    this.detailChangeService.followStatusChangedSubject.subscribe((change) => {
+    this.detailChangeService.followStatusChangedSubject.subscribe((_change) => {
       this.bll.getPeopleList();
     });
   }
 
-  ionViewDidEnter() {
+  ionViewDidEnter(): void {
     if (!this.isMobileDevice) {
       this.onChange();
     }
@@ -105,7 +129,7 @@ export class PeoplePage extends BasePage implements AfterViewInit, DoCheck {
     this.end = this.moment().add(1, 'month').format('YYYY-MM-DDTHH:mm:ss');
     this.timeZone = this.zoneName;
     this.bll.isLoading$.subscribe(x => this.isLoading = x);
-    this.dbll.isLoading$.subscribe(x => this._isLoadingDetail = x);
+    this.dbll.isLoading$.subscribe(x => this.isLoadingDetail = x);
     this.bll.getPeopleList();
   }
 

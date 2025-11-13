@@ -143,7 +143,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     if (this.isMobileDevice) {
       if (url.includes('map/')) {
         const floorId: string = url.split('map/')[1];
-        this.nav.navigateRoot('tabs/map/' + floorId);
+        this.nav.navigateRoot(`tabs/map/${floorId}`);
       }
     }
   }
@@ -152,31 +152,26 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
     Capacitor.addListener('App', 'appUrlOpen', (data: any) => {
       if (data?.url) {
         if (data.url.includes('map/')) {
-          let floorId: string = data.url.split('map/')[1];
+          const floorId: string = data.url.split('map/')[1];
           this.zone.run(() => {
-            const url = 'tabs/map/' + floorId;
-            this.storage.Url = url;
-            this.nav.navigateRoot(url);
+            const route: string = `tabs/map/${floorId}`;
+            this.storage.Url = route;
+            this.nav.navigateRoot(route);
           });
-        }
-        else if (data.url.includes('MQR-')) {
-          let locationId: string = data.url.split('MQR-')[1];
+        } else if (data.url.includes('MQR-')) {
+          const locationId: string = data.url.split('MQR-')[1];
           this.zone.run(() => {
-            this.nav.navigateRoot('tabs/home/' + locationId);
+            this.nav.navigateRoot(`tabs/home/${locationId}`);
           });
-        }
-        else if (data.url.includes('wayfinder-route')) {
-          let entryId: string;
-          let url: string = data.url.split('wayfinder-route/')[1];
-          if (url.includes('/')) {
-            entryId = url.split('/')[0];
-          } else {
-            entryId = url;
-          }
-          this.storage.Url = 'tabs/wayfinder-route/' + entryId;
+        } else if (data.url.includes('wayfinder-route')) {
+          const url: string = data.url.split('wayfinder-route/')[1];
+          const entryId = url.includes('/') ? url.split('/')[0] : url;
+          const route: string = `tabs/wayfinder-route/${entryId}`;
+          this.storage.Url = route;
           this.zone.run(() => {
-            this.router.navigateByUrl('/refresh', { skipLocationChange: true, replaceUrl: true }).then(() =>
-              this.nav.navigateRoot('tabs/wayfinder-route/' + entryId));
+            this.router.navigateByUrl('/refresh', { skipLocationChange: true, replaceUrl: true }).then(() => {
+              this.nav.navigateRoot(route);
+            });
           });
         }
       }
@@ -217,7 +212,7 @@ export class AppComponent extends Destroyer implements OnInit, AfterViewInit {
   }
 
   async openAlerts(event: any) {
-    this.alert.refreshAlertCount();
+    this.alert.resetAlertCount();
     const popover = await this.popoverController.create({
       event,
       component: AlertPage,

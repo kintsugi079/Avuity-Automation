@@ -17,7 +17,7 @@ import { ApiService } from '../../../services/api/api.service';
 import { DeviceService } from '../../../services/device/device.service';
 import { DayMonthTranslateService } from '../../../services/i18n/day-month-translate.service';
 import { StorageService } from '../../../services/storage/storage.service';
-import { equalsIgnoreCase, focusElement, isPositiveNonZero } from '../../../utils/utils';
+import { equalsIgnoreCase, focusElement } from '../../../utils/utils';
 import { DatePickerPage } from '../../../views/modals/date-picker/date-picker.page';
 import { MatSearchSelectComponent } from '../../shared/fields/material/search-select/search-select.component';
 import { MatSingleSelectComponent } from '../../shared/fields/material/single-select/single-select.component';
@@ -30,18 +30,14 @@ import { MapBll } from '../map.bll';
   styleUrls: ['./map-details.component.scss'],
   imports: [
     CommonModule,
-    IonicModule,
     FormsModule,
     ReactiveFormsModule,
-
-    // Material
+    IonicModule,
     ScrollingModule,
     MatButtonModule,
     MatCheckboxModule,
     MatIconModule,
     MatSelectModule,
-    // Material
-
     DirectivesModule,
     MatSearchSelectComponent,
     MatSingleSelectComponent,
@@ -144,7 +140,7 @@ export class MapDetailsComponent extends BasePage implements OnInit {
   }
 
   get isValidForm(): boolean {
-    return this.form.valid && isPositiveNonZero(this.floor);
+    return this.form.valid;
   }
 
   private get organizerId(): string | null {

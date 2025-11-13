@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { EditGroupPage } from './edit-group.page';
 
 describe('EditGroupPage', () => {
@@ -9,7 +8,7 @@ describe('EditGroupPage', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ EditGroupPage ],
+      declarations: [EditGroupPage],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

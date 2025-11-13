@@ -1,5 +1,8 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
+import { ReactiveFormsModule } from '@angular/forms';
+import { IonicModule, ModalController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { take } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
@@ -7,13 +10,19 @@ import { CreateGroupPage } from '../modals/create-group/create-group.page';
 import { EditGroupPage } from '../modals/edit-group/edit-group.page';
 import { ViewGroupMembersPage } from '../modals/view-group-members/view-group-members.page';
 import { GroupsBll } from './groups.bll';
-import { group } from './groups.model';
+import { Group } from './groups.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-groups',
   templateUrl: './groups.page.html',
   styleUrls: ['./groups.page.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    TranslateModule
+  ],
   providers: [GroupsBll]
 })
 export class GroupsPage extends BasePage implements OnInit {
@@ -24,15 +33,15 @@ export class GroupsPage extends BasePage implements OnInit {
 
   isLoading: boolean;
 
-  groupId;
+  members: any[];
 
-  members;
+  groupId: string;
 
-  groupName;
+  groupName: string;
 
   showMembersView: boolean = false;
 
-  groups: group[] = [];
+  groups: Group[] = [];
 
   get baseUrl(): string {
     return this.bll.storage.baseUrl;
@@ -57,7 +66,7 @@ export class GroupsPage extends BasePage implements OnInit {
     this.bll.loadGroupsData();
   }
 
-  showMembers(group) {
+  showMembers(group: any): void {
     this.groupId = group.GroupId;
     this.groupName = group.GroupName;
     this.members = group.members;
@@ -65,11 +74,11 @@ export class GroupsPage extends BasePage implements OnInit {
     this.showMembersView = true;
   }
 
-  closeMembersView() {
+  closeMembersView(): void {
     this.showMembersView = false;
   }
 
-  public async removeMember(member) {
+  async removeMember(member: any) {
     const formData = new FormData();
     formData.append('UserId', member.UserId);
     let url: string = `group/remove-member`;
@@ -99,13 +108,11 @@ export class GroupsPage extends BasePage implements OnInit {
     await modal.present();
   }
 
-  async editGroup(Group) {
+  async editGroup(group: any) {
     const modal = await this.modalController.create({
       component: EditGroupPage,
       cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : 'sc-ion-modal-ga-web',
-      componentProps: {
-        group: Group
-      }
+      componentProps: { group }
     });
     modal.onDidDismiss().then(() => {
       this.initGroups();
@@ -113,13 +120,11 @@ export class GroupsPage extends BasePage implements OnInit {
     await modal.present();
   }
 
-  async viewGroupMembers(Group) {
+  async viewGroupMembers(group: any) {
     const modal = await this.modalController.create({
       component: ViewGroupMembersPage,
-      cssClass: this.isMobileDevice ? "sc-ion-modal-md-h" : "",
-      componentProps: {
-        group: Group
-      }
+      cssClass: this.isMobileDevice ? 'sc-ion-modal-md-h' : '',
+      componentProps: { group }
     });
     modal.onDidDismiss().then(() => {
       this.initGroups();

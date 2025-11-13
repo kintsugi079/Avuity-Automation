@@ -10,7 +10,6 @@ import { take } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { TimeRange } from '../../commons/dates';
 import { Organizer } from '../../commons/organizer';
-import { AlertService } from '../../services/alerts/alerts.service';
 import { DeviceService } from '../../services/device/device.service';
 import { DayMonthTranslateService } from '../../services/i18n/day-month-translate.service';
 import { SystemService } from '../../services/system/system.service';
@@ -146,7 +145,6 @@ export class MapPage extends BasePage {
     private cdr: ChangeDetectorRef,
     private system: SystemService,
     private device: DeviceService,
-    private alert: AlertService,
     private nav: NavController,
     public bll: MapBll
   ) {
@@ -243,7 +241,7 @@ export class MapPage extends BasePage {
           return;
         }
         if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
-          this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
+          this.bll.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
           this.date = date;
           this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container');
         } else {
@@ -266,7 +264,7 @@ export class MapPage extends BasePage {
           return;
         }
         if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
-          this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
+          this.bll.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
           this.date = date;
         }
         this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', this.isFromCommunity, null, this.UID, this.editAreaId, this.gaId);
@@ -285,7 +283,7 @@ export class MapPage extends BasePage {
           return;
         }
         if (date && !this.moment(this.date).startOf('day').isSame(this.moment(date).startOf('day'))) {
-          this.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
+          this.bll.alert.simpleAlert('', '', 'Map.messages.date-adjusted', 'General.ok');
           this.date = date;
         }
         this.bll.getMapData(this.floorId, this.date, this.startTime, this.endTime, 'map-container', false, null, this.UID, null, this.gaId, null, bookings);

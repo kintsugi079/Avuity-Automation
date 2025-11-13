@@ -60,7 +60,7 @@ export class LoginPage extends BasePage implements OnInit, OnDestroy {
 
   private createForm(): void {
     this.form = this.formBuilder.group({
-      username: ['', [Validators.required]],
+      username: ['', Validators.required],
       password: ['', Validators.required]
     });
   }

@@ -1,5 +1,5 @@
 import { HttpStatusCode } from '@angular/common/http';
-import { Injectable, Injector } from '@angular/core';
+import { inject, Injectable, Injector } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { extendMoment } from 'moment-range';
 import { CountdownComponent } from 'ngx-countdown';
@@ -138,12 +138,13 @@ export class MapBll extends BaseBll {
     return this.guest?.email || this.organizer?.UserId;
   }
 
-  constructor(
-    injector: Injector,
-    private alert: AlertService,
-    private mapService: MapService,
-    public modalController: ModalController
-  ) {
+  readonly alert = inject(AlertService);
+
+  readonly modalController = inject(ModalController);
+
+  private readonly mapService = inject(MapService);
+
+  constructor(injector: Injector) {
     super(injector);
     recentBookings$.next([]);
   }

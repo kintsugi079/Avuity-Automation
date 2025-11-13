@@ -1,14 +1,21 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { ModalController, NavController } from '@ionic/angular';
+import { IonicModule, ModalController, NavController } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { BaseMoment } from '../../../commons/base.moment';
 import { DeviceService } from '../../../services/device/device.service';
 import { StorageService } from '../../../services/storage/storage.service';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-view-members',
   templateUrl: './view-members.page.html',
-  styleUrls: ['./view-members.page.scss']
+  styleUrls: ['./view-members.page.scss'],
+  imports: [
+    CommonModule,
+    IonicModule,
+    TranslateModule
+  ]
 })
 export class ViewMembersPage extends BaseMoment {
 

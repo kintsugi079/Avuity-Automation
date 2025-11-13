@@ -33,6 +33,9 @@ export class StorageService {
     await this.storage.remove('LocationBuilding');
     await this.storage.remove('CalendarbuildingFloor');
     await this.storage.remove('user');
+    await this.storage.remove('accessRole');
+    await this.storage.remove('hierarchy');
+    await this.storage.remove('allowedLocations');
     await this.storage.remove('supportLink');
     await this.storage.remove('supportEmail');
   }
