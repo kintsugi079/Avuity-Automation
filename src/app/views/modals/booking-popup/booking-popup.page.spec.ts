@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-import { BookingPopupPage } from './bookingpopup.page';
+import { BookingPopupPage } from './booking-popup.page';
 
 describe('BookingPopupPage', () => {
   let component: BookingPopupPage;

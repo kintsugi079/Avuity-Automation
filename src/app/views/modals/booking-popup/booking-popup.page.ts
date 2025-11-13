@@ -7,13 +7,13 @@ import { Observable } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
 import { DeviceService } from '../../../services/device/device.service';
 import { BookingDetails } from '../../calendar/calendar.model';
-import { BookingPopupBll } from './bookingpopup.bll';
+import { BookingPopupBll } from './booking-popup.bll';
 
 @Component({
   standalone: true,
   selector: 'app-booking-popup',
-  templateUrl: './bookingpopup.page.html',
-  styleUrls: ['./bookingpopup.page.scss'],
+  templateUrl: './booking-popup.page.html',
+  styleUrls: ['./booking-popup.page.scss'],
   imports: [
     CommonModule,
     IonicModule,

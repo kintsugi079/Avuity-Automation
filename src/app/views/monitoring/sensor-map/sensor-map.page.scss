@@ -2,11 +2,6 @@ ion-content {
   --background: #ECECFB;
 }
 
-// .mat-mdc-dialog-content {
-//   display: flex !important;
-//   overflow-x: hidden;
-// }
-
 mat-select {
   display: flex;
   height: 2rem /* 32px */;
@@ -100,10 +95,6 @@ textarea {
 
 ::ng-deep .days-btn.ng-star-inserted.on-selected {
   background: var(--primary) !important;
-}
-
-.primary-svg path {
-  fill: var(--primary);
 }
 
 ion-radio {
