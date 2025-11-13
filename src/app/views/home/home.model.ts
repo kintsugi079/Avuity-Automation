@@ -1,13 +1,13 @@
-export interface Home {
-  data: Booking[];
-  favorites: Favorite[];
-  generalAdmissions: GeneralAdmission[];
-  message: string;
-  statusCode: number;
+export interface BookingData {
+  data?: Booking[];
+  favorites?: Favorite[];
+  generalAdmissions?: GeneralAdmission[];
 }
 
 export interface Booking {
   UID: string;
+  buildingName: string;
+  floorName: string;
   areaId: string;
   areaName: string;
   body: string;
@@ -36,18 +36,20 @@ export interface RemoveFavorite {
 }
 
 export interface Favorite {
+  buildingName: string;
+  floorName: string;
   AreaId: string;
   areaName: string;
 }
 
 export interface CommunityFeed {
-  groups: Group[];
+  groups: CommunityGroup[];
   feed: Feed[];
   message: string;
   statusCode: number;
 }
 
-export interface Group {
+export interface CommunityGroup {
   GroupId: number;
   GroupName: string;
   totalMembers: number;

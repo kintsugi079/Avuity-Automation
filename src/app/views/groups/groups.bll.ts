@@ -2,7 +2,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { finalize, Subject, take } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
-import { group } from './groups.model';
+import { Group } from './groups.model';
 
 @Injectable()
 export class GroupsBll extends BaseBll {
@@ -10,7 +10,7 @@ export class GroupsBll extends BaseBll {
     private loadingSubject = new Subject<boolean>();
     isLoading$ = this.loadingSubject.asObservable();
 
-    private groupsSubject = new Subject<group[]>();
+    private groupsSubject = new Subject<Group[]>();
     groups$ = this.groupsSubject.asObservable();
 
     constructor(injector: Injector) {

@@ -33,8 +33,8 @@ const DEFAULT_PANEL_WIDTH: number = 330;
 const FOLDED_PANEL_WIDTH: number = 21; // 18px folded panel width + 3px resize line width
 const DEFAULT_WIDTH: number = 1024;
 const DEFAULT_HEIGHT: number = 768;
-const MIN_WIDTH: number = 410;
-const MIN_HEIGHT: number = 630;
+// const MIN_WIDTH: number = 410;
+// const MIN_HEIGHT: number = 630;
 
 @Component({
   standalone: false,

@@ -3,9 +3,11 @@
     <!-- HEADER -->
 
     <div class="h-56 bg-primary px-4" [ngStyle]="{'padding-block': (alertCount != '0') ? '20px' : '48px'}">
-      <div class="flex items-center justify-between text-white" *ngIf="!(isLoading$ | async) && recentBookings">
+      <div class="flex items-center justify-between text-white" *ngIf="!isLoading && recentBookings">
         <div class="flex flex-col">
-          <span class="text-lg">{{'Home.header.message.pt1' | translate}} <strong>{{(userName$|async)}}</strong></span>
+          <span class="text-lg">{{'Home.header.message.pt1' | translate}}
+            <strong>{{userName}}</strong>
+          </span>
           <span class="text-sm">{{'Home.header.message.pt2' | translate}}
             <strong>{{recentBookings?.length}} {{'Home.header.message.pt3' | translate}}</strong>
           </span>
@@ -34,21 +36,21 @@
         </div>
       </div>
       <div class="mt-4">
-        <div *ngIf="!(isLoading$ | async)">
+        <div *ngIf="!isLoading">
           <ion-segment class="custom-segment w-fit" [(ngModel)]="selectedSegment">
             <ion-segment-button value="bookings" class="w-fit p-1">
-              <ion-label class="{{selectedSegment === 'bookings' ? 'text-primary' : 'text-white'}}">
+              <ion-label class="{{selectedSegment == 'bookings' ? 'text-primary' : 'text-white'}}">
                 {{'Home.header.card.bookings' | translate}}
               </ion-label>
             </ion-segment-button>
             <ion-segment-button value="favorites" class="w-fit p-1">
-              <ion-label class="{{selectedSegment === 'favorites' ? 'text-primary' : 'text-white'}}">
+              <ion-label class="{{selectedSegment == 'favorites' ? 'text-primary' : 'text-white'}}">
                 {{'Home.header.card.favorites' | translate}}
               </ion-label>
             </ion-segment-button>
           </ion-segment>
         </div>
-        <div *ngIf="(isLoading$ | async)">
+        <div *ngIf="isLoading">
           <div class="flex justify-start gap-x-2">
             <ion-spinner name="crescent" type="indeterminate" color="light"></ion-spinner>
             <span class="text-sm text-white">{{'General.fetching-records' | translate}}</span>
@@ -60,7 +62,7 @@
     <!-- SLIDER -->
     <div class="relative -top-[4.2rem]">
       <!-- BOOKINGS -->
-      <div class="pb-4" *ngIf="!(isLoading$ | async) && recentBookings && selectedSegment === 'bookings'">
+      <div class="pb-4" *ngIf="!isLoading && recentBookings && selectedSegment == 'bookings'">
         <div class="overflow-x-auto w-full flex gap-x-2 p-4" *ngIf="recentBookings?.length">
           <div *ngFor="let b of recentBookings" class="min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
             <div class="flex justify-between">
@@ -83,7 +85,7 @@
               </div>
               <div class="flex gap-2">
                 <span class="text-sm text-gray-500">
-                  {{ $any(b).buildingName }}, {{ $any(b).floorName }}
+                  {{ b.buildingName }}, {{ b.floorName }}
                 </span>
               </div>
             </div>
@@ -124,26 +126,26 @@
       <!-- BOOKINGS -->
 
       <!-- FAVORITES -->
-      <div class="pb-4" *ngIf="!(isLoading$ | async) && selectedSegment === 'favorites'">
-        <div class="overflow-x-auto flex gap-x-2 p-4" *ngIf="(home$ | async).favorites.length > 0">
-          <div *ngFor="let f of favorites" class="min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
+      <div class="pb-4" *ngIf="!isLoading && selectedSegment == 'favorites'">
+        <div class="overflow-x-auto flex gap-x-2 p-4" *ngIf="bookingData?.favorites?.length > 0">
+          <div *ngFor="let fav of favorites" class="min-w-[75%] rounded-xl bg-white py-2 px-4 shadow-lg">
 
             <div class="mt-2 grid">
               <div class="flex justify-between">
-                <span class="text-gray-700 font-medium">{{ $any(f).areaName }}</span>
+                <span class="text-gray-700 font-medium">{{fav.areaName}}</span>
                 <ion-icon src="./../../../assets/icon/svg/heart.svg" class="h-6 w-6 text-primary"
-                  (click)="removeFavorite(f.AreaId)"></ion-icon>
+                  (click)="removeFavorite(fav.AreaId)"></ion-icon>
               </div>
 
               <div class="flex">
                 <span class="text-xs text-gray-700 pb-1">
-                  {{ $any(f).buildingName }}, {{ $any(f).floorName }}</span>
+                  {{ fav.buildingName }}, {{ fav.floorName }}</span>
               </div>
             </div>
 
             <div class="mt-4 flex flex-row items-center justify-between">
               <div class="flex items-center justify-start">
-                <button (click)="reserveFavorite(f)" size="small"
+                <button (click)="reserveFavorite(fav)" size="small"
                   class="bg-primary rounded-md text-sm font-normal text-white p-1">
                   {{'General-admission.buttons.book-now'|translate}}
                 </button>
@@ -155,7 +157,7 @@
                     d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span class="text-xs" (click)="navigateToMapFromFavorites(f)">
+                <span class="text-xs" (click)="navigateToMapFromFavorites(fav)">
                   {{'General.view'|translate}}
                 </span>
               </div>
@@ -163,7 +165,7 @@
           </div>
         </div>
 
-        <div class="flex p-4" *ngIf="(home$ | async).favorites.length < 1">
+        <div class="flex p-4" *ngIf="bookingData?.favorites?.length < 1">
           <div class="h-24 rounded-xl bg-white py-2 px-4 shadow-lg">
             <div class="flex flex-col items-center justify-center h-full">
               <span class="text-gray-500 text-xs font-bold">
@@ -182,10 +184,10 @@
 
   <!-- CONTENT -->
   <ion-content class="-translate-y-20">
-    <div *ngIf="!(isLoading$ | async)">
+    <div *ngIf="!isLoading">
       <div class="bg-primary-background pb-80">
         <div class="p-4">
-          <div class="mt-2" *ngFor="let date of (datesList$ | async)">
+          <div class="mt-2" *ngFor="let date of dates">
             <!--date-->
             <span class="text-sm text-gray-700 font-semibold">
               {{dmts.translateMonth(date | date:'MMM')}} {{ date | date: 'dd, yyyy'}} ({{ dmts.translateDay(date |
@@ -194,12 +196,12 @@
             <!--date-->
 
             <!--My Bookings card-->
-            <div *ngFor="let booking of (allBookings$|async)">
-              <div *ngIf="(booking.startDateTime | date: 'yyyy-MM-dd') === date">
+            <div *ngFor="let booking of allBookings">
+              <div *ngIf="(booking.startDateTime | date: 'yyyy-MM-dd') == date">
                 <div class="bg-white shadow-sm rounded-xl p-4 mt-4" (click)="bookingInfo(booking)">
                   <div class="flex flex-row items-center justify-between">
                     <span class="text-gray-700 font-normal px-2">
-                      <strong>{{$any(booking).areaName}}</strong>
+                      <strong>{{booking.areaName}}</strong>
                     </span>
                     <mat-icon *ngIf="booking.checkinStatus == 'true'" class="checked-in">check_circle</mat-icon>
                   </div>
@@ -207,11 +209,11 @@
                   <div class="flex">
                     <ion-chip class="bg-primary-background-light rounded-md">
                       <ion-icon class="text-primary" src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
-                      <ion-label class="text-primary">{{$any(booking).buildingName}}</ion-label>
+                      <ion-label class="text-primary">{{booking.buildingName}}</ion-label>
                     </ion-chip>
                     <ion-chip class="bg-primary-background-light rounded-md">
                       <ion-icon class="text-primary" src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
-                      <ion-label class="text-primary">{{$any(booking).floorName}}</ion-label>
+                      <ion-label class="text-primary">{{booking.floorName}}</ion-label>
                     </ion-chip>
                   </div>
 
@@ -222,8 +224,8 @@
                         d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span class="pl-1 text-gray-600 font-semibold text-sm">
-                      {{$any(booking).startDateTime | date: 'hh:mm a'}} -
-                      {{$any(booking).endDateTime | date: 'hh:mm a'}}
+                      {{booking.startDateTime | date: 'hh:mm a'}} -
+                      {{booking.endDateTime | date: 'hh:mm a'}}
                     </span>
                   </div>
 
@@ -233,8 +235,8 @@
             <!--My Bookings card-->
             <!-- General Admissions card-->
             <div>
-              <div *ngFor="let g of (generalAdmissions$|async)">
-                <div *ngIf="g.date === date">
+              <div *ngFor="let g of generalAdmissions">
+                <div *ngIf="g.date == date">
                   <div class="bg-white shadow-sm rounded-xl p-4 mt-4" (click)="bookingInfo(g)">
                     <div class="flex flex-row items-center justify-between">
                       <span class="text-gray-700 font-normal px-2">
@@ -274,22 +276,22 @@
 
             <!--Feed cards-->
 
-            <div *ngFor="let feed of (communityFeed$|async).feed|keyvalue">
-              <div *ngIf="feed.key==date">
+            <div *ngFor="let feed of communityFeed?.feed | keyvalue">
+              <div *ngIf="feed.key == date">
                 <!--Individuals-->
-                <div *ngFor="let groupId of $any(feed.value)|keyvalue">
-                  <div *ngIf="groupId.key === 'no_group'">
-                    <div *ngFor="let i of groupId.value|keyvalue">
+                <div *ngFor="let groupId of $any(feed.value) | keyvalue">
+                  <div *ngIf="groupId.key == 'no_group'">
+                    <div *ngFor="let i of groupId.value | keyvalue">
                       <div class="bg-white shadow-sm rounded-xl p-4 mt-4">
                         <div class="flex flex-row items-center">
                           <ion-avatar
-                            class="flex justify-center items-center bg-gray-300 h-8 w-8 font-semibold mr-2 ml-0 self-center text-white"
+                            class="flex justify-center items-center bg-gray-300 size-8 font-semibold mr-2 ml-0 self-center text-white"
                             slot="start" *ngIf="$any(i).value.picture == null">
                             {{ $any(i).value.firstName[0] + $any(i).value.lastName[0] |
                             uppercase }}
                           </ion-avatar>
                           <ion-avatar slot="start" *ngIf="$any(i).value.picture != null">
-                            <img class="h-10 w-10 self-center" [src]="baseUrl + $any(i).value['picture']" />
+                            <img class="size-10 self-center" [src]="baseUrl + $any(i).value['picture']" />
                           </ion-avatar>
                           <span class="text-gray-700 font-normal px-2">{{$any(i).value['firstName']}}
                             {{$any(i).value['lastName']}}</span>
@@ -313,7 +315,7 @@
                           <div *ngIf="!$any(i).value.AreaId" class="flex items-end">
                             <button type="button"
                               class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary"
-                              (click)="navigateToMap(feed.key,$any(i).value)">
+                              (click)="navigateToMap(feed.key, $any(i).value)">
                               {{'General.reserve-slot'|translate}}
                             </button>
                           </div>
@@ -334,7 +336,7 @@
                             <div class="flex items-end">
                               <button type="button"
                                 class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary"
-                                (click)="navigateToMap(feed.key,$any(i).value)">
+                                (click)="navigateToMap(feed.key, $any(i).value)">
                                 {{'General.reserve-slot'|translate}}
                               </button>
                             </div>
@@ -346,16 +348,16 @@
                   <!--Individuals-->
 
                   <!--Groups-->
-                  <div *ngIf="groupId.key !== 'no_group'">
-                    <div *ngFor="let g of (communityGroups$ | async)|keyvalue">
-                      <div *ngIf="groupId.key === g.value['GroupId']">
+                  <div *ngIf="groupId.key != 'no_group'">
+                    <div *ngFor="let g of communityGroups | keyvalue">
+                      <div *ngIf="groupId.key == g.value['GroupId']">
                         <div class="bg-white shadow-sm rounded-xl p-4 mt-4">
                           <div class="flex">
                             <span class="text-gray-700 font-semibold text-lg">{{g.value['GroupName']}}</span>
                           </div>
-                          <div *ngFor="let d of (uniqueFeed$|async) | keyvalue" class="flex">
+                          <div *ngFor="let d of uniqueFeed | keyvalue" class="flex">
                             <div *ngIf="d.key===date" class="flex">
-                              <div *ngFor="let gid of d.value|keyvalue" class="flex">
+                              <div *ngFor="let gid of d.value | keyvalue" class="flex">
                                 <div *ngIf="gid.key== groupId.key" class="flex">
                                   <div>
                                     <p class="text-sm text-gray-500 mb-1">
@@ -365,19 +367,19 @@
                                     </p>
                                     <div class="flex ml-5 items-center">
                                       <div class="flex mb-0"
-                                        *ngFor="let p of (gid.value|keyvalue) | slice:0:5; let i=index">
+                                        *ngFor="let p of (gid.value | keyvalue) | slice:0:5; let i=index">
                                         <ion-avatar
                                           class="flex justify-center items-center bg-gray-300 h-9 w-9 self-center -ml-5 text-white"
                                           slot="start" *ngIf="$any(p).value.picture == null">
-                                          {{ $any(p).value.firstName[0] +
-                                          $any(p).value.lastName[0] | uppercase }}
+                                          {{ $any(p).value.firstName[0] + $any(p).value.lastName[0] | uppercase }}
                                         </ion-avatar>
                                         <ion-avatar class="mt-3 -ml-5" slot="start"
                                           *ngIf="$any(p).value.picture != null">
                                           <img class="h-9 w-9 self-center" [src]="baseUrl + $any(p).value['picture']" />
                                         </ion-avatar>
                                       </div>
-                                      <a *ngIf="gid.value.length>5" class="text-gray-700 text-sm font-normal underline">
+                                      <a *ngIf="gid.value.length > 5"
+                                        class="text-gray-700 text-sm font-normal underline">
                                         +{{ gid.value.length - 5 }} {{'General.members'|translate}}</a>
                                     </div>
                                   </div>
@@ -386,7 +388,7 @@
                             </div>
                           </div>
                           <div class="mt-2 gap-x-2"
-                            *ngFor="let location of (groupId.value|keyvalue) | slice:0:1; let i=index">
+                            *ngFor="let location of (groupId.value | keyvalue) | slice:0:1; let i=index">
                             <div class="flex flex-row justify-between">
                               <div class="w-3/5">
                                 <ion-chip class="bg-primary-background-light rounded-md">
@@ -426,7 +428,7 @@
 
   <!-- LOADER CONTENT -->
 
-  <div class="-mt-20 p-4" *ngIf="(isLoading$ | async)">
+  <div class="-mt-20 p-4" *ngIf="isLoading">
     <div *ngFor="let l of [1,2,3,4,5]" class="bg-white shadow-sm rounded-xl p-4 mt-4">
       <ion-skeleton-text animated></ion-skeleton-text>
       <ion-skeleton-text animated></ion-skeleton-text>
@@ -439,11 +441,9 @@
 </div>
 
 <ng-container *ngIf="!isMobileDevice">
-  <ion-progress-bar *ngIf="(isLoading$ | async) || (isFavoritesLoading$ | async)"
-    type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar *ngIf="isLoading || isFavoritesLoading" type="indeterminate"></ion-progress-bar>
 
-  <div *ngIf="(isLoading$ | async) === false"
-    class="bg-primary-background h-full w-full p-4 flex flex-col gap-y-4 overflow-y-auto">
+  <div *ngIf="!isLoading" class="bg-primary-background h-full w-full p-4 flex flex-col gap-y-4 overflow-y-auto">
     <!-- MAP WIDGET FOR LAST VISITED LOCATION -->
     <div class="rounded-xl bg-white p-4 shadow">
       <div class="flex w-full items-center justify-between">
@@ -467,10 +467,9 @@
       <div *ngIf="!floor" class="mt-4 flex h-80 w-full items-center justify-center bg-gray-400">
         NO RECENTLY VISITED FLOOR
       </div>
-      <div id="home-map-container" class="{{floor ? 'mt-4 flex h-80 w-full' : 'w-0 h-0'}}">
-      </div>
+      <div id="home-map-container" class="{{floor ? 'mt-4 flex w-full h-80' : 'size-0'}}"></div>
       <button matTooltip="Refresh Map" *ngIf="floor" (click)="refreshMap()"
-        class="float-right w-8 h-8 mb-3 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl bg-primary">
+        class="float-right size-8 mb-3 rounded-full drop-shadow-lg flex justify-center items-center text-white text-4xl bg-primary">
         <ion-icon class='text-[16px]' src="./../../../assets/icon/svg/refresh-outline.svg"></ion-icon>
       </button>
 
@@ -516,7 +515,7 @@
         </div>
         <!-- no data found container -->
         <div class="text-gray-400 text-center items-center translate-y-32"
-          *ngIf="!(isLoading$ | async) && ((home$ | async).generalAdmissions.length<1 && selectedSegmentWeb === 'generalAdmissions') || ((home$ | async).data.length<1 && selectedSegmentWeb === 'upcomingBookings') || ((home$ | async).data.length<1 && (home$ | async).generalAdmissions.length<1 && selectedSegmentWeb === 'all' )">
+          *ngIf="!isLoading && (bookingData?.generalAdmissions?.length < 1 && selectedSegmentWeb == 'generalAdmissions') || (bookingData?.data?.length < 1 && selectedSegmentWeb == 'upcomingBookings') || (bookingData?.data?.length < 1 && bookingData?.generalAdmissions?.length < 1 && selectedSegmentWeb == 'all' )">
           <ion-icon class="text-gray-400 text-3xl"
             src="./../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
           <div>
@@ -527,14 +526,14 @@
         <!-- no data found container -->
         <div class="h-full w-full overflow-auto pb-10">
           <!--card-->
-          <div *ngIf="!(isLoading$ | async)">
+          <div *ngIf="!isLoading">
             <!-- Upcoming Bookings -->
-            <div *ngIf="selectedSegmentWeb === 'upcomingBookings' || selectedSegmentWeb === 'all'">
-              <div *ngIf="selectedSegmentWeb === 'all' && (home$ | async).data.length > 0"
+            <div *ngIf="selectedSegmentWeb == 'upcomingBookings' || selectedSegmentWeb == 'all'">
+              <div *ngIf="selectedSegmentWeb == 'all' && bookingData?.data?.length > 0"
                 class="m-2 text-gray-700 text-xs font-semibold">
                 Upcoming Bookings
               </div>
-              <div *ngFor="let b of (home$ | async).data"
+              <div *ngFor="let b of bookingData?.data"
                 class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
                 <div class="flex justify-between">
                   <div class="mt-2 flex items-center gap-x-2">
@@ -562,11 +561,11 @@
                   <div class="cursor-pointer -ml-1">
                     <ion-chip class="bg-primary-background-light rounded-md">
                       <ion-icon class="text-primary" src="./../../../assets/icon/svg/business-outline.svg"></ion-icon>
-                      <ion-label class="text-primary">{{$any(b).buildingName}}</ion-label>
+                      <ion-label class="text-primary">{{b.buildingName}}</ion-label>
                     </ion-chip>
                     <ion-chip class="bg-primary-background-light rounded-md">
                       <ion-icon class="text-primary" src="./../../../assets/icon/svg/layers-outline.svg"></ion-icon>
-                      <ion-label class="text-primary">{{$any(b).floorName}}</ion-label>
+                      <ion-label class="text-primary">{{b.floorName}}</ion-label>
                     </ion-chip>
                   </div>
                 </div>
@@ -600,12 +599,12 @@
 
             <!-- General Admissions -->
 
-            <div *ngIf="(selectedSegmentWeb === 'generalAdmissions' || selectedSegmentWeb === 'all')">
-              <div *ngIf="selectedSegmentWeb === 'all' && (home$ | async).generalAdmissions.length > 0"
+            <div *ngIf="(selectedSegmentWeb == 'generalAdmissions' || selectedSegmentWeb == 'all')">
+              <div *ngIf="selectedSegmentWeb == 'all' && bookingData?.generalAdmissions?.length > 0"
                 class="m-2 text-gray-700 text-xs font-semibold">
                 General Admissions
               </div>
-              <div *ngFor="let g of (home$ | async).generalAdmissions"
+              <div *ngFor="let g of bookingData?.generalAdmissions"
                 class="mt-2 bg-white p-4 rounded-md shadow-sm border-2 border-gray-100 overflow-y-auto">
                 <div class="flex justify-between">
                   <div class="mt-2 flex items-center gap-x-2">
@@ -653,7 +652,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                       </svg>
                       <span class="text-xs font-normal self-center cursor-pointer"
-                        (click)="navigateToMapfromViewMap(g)">View Map</span>
+                        (click)="navigateToMapFromViewMap(g)">View Map</span>
                     </div>
                   </div>
                 </div>
@@ -673,8 +672,7 @@
           </div>
         </div>
         <!-- no data found container -->
-        <div class="text-gray-400 text-center items-center translate-y-32 h-72"
-          *ngIf="(communityFeed$ | async).feed.length<1">
+        <div class="text-gray-400 text-center items-center translate-y-32 h-72" *ngIf="communityFeed?.feed?.length < 1">
           <ion-icon class="text-gray-400 text-3xl"
             src="./../../../assets/icon/svg/document-text-outline.svg"></ion-icon>
           <div>
@@ -684,9 +682,9 @@
         <!-- no data found container -->
         <div class="h-full w-full overflow-auto pb-10">
           <!--card-->
-          <div *ngFor="let feeditem of (communityFeed$ | async).feed | keyvalue">
-            <div *ngFor="let item of $any(feeditem.value) | keyvalue">
-              <div *ngIf="$any(item).key !== 'no_group'"
+          <div *ngFor="let feedItem of communityFeed?.feed | keyvalue">
+            <div *ngFor="let item of $any(feedItem.value) | keyvalue">
+              <div *ngIf="item.key != 'no_group'"
                 class="mt-4 rounded-md bg-white p-4 shadow-sm border-2 border-gray-100">
                 <div class="flex flex-row gap-x-2">
                   <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -698,23 +696,23 @@
                       fill="#AEB5C2" />
                   </svg>
                   <span class="text-gray-500 font-normal text-sm">
-                    {{feeditem.key | date: 'MMM d, y'}}
+                    {{feedItem.key | date: 'MMM d, y'}}
                   </span>
                 </div>
-                <div *ngFor="let g of (communityGroups$ | async)|keyvalue">
-                  <div *ngIf="item.key === g.value['GroupId']">
+                <div *ngFor="let g of communityGroups | keyvalue">
+                  <div *ngIf="item.key == g.value['GroupId']">
                     <div class="bg-white rounded-xl mt-1">
                       <span class="text-gray-700 font-semibold text-lg">
                         {{g.value['GroupName']}}
                       </span>
-                      <div *ngFor="let d of (uniqueFeed$|async) | keyvalue" class="flex">
-                        <div *ngIf="d.key===feeditem.key" class="flex">
-                          <div *ngFor="let gid of d.value|keyvalue" class="flex">
-                            <div *ngIf="gid.key== item.key" class="flex">
+                      <div *ngFor="let d of uniqueFeed | keyvalue" class="flex">
+                        <div *ngIf="d.key == feedItem.key" class="flex">
+                          <div *ngFor="let gid of d.value | keyvalue" class="flex">
+                            <div *ngIf="gid.key == item.key" class="flex">
                               <div>
                                 <div class="flex ml-5 items-center">
                                   <div class="flex mb-0"
-                                    *ngFor="let p of (gid.value|keyvalue) | slice:0:5; let i=index">
+                                    *ngFor="let p of (gid.value | keyvalue) | slice:0:5; let i=index">
                                     <ion-avatar
                                       class="flex justify-center items-center bg-gray-300 h-9 w-9 self-center -ml-5 text-white"
                                       slot="start" *ngIf="$any(p).value.picture == null">
@@ -725,7 +723,7 @@
                                       <img class="h-9 w-9 self-center" [src]="baseUrl + $any(p).value['picture']" />
                                     </ion-avatar>
                                   </div>
-                                  <a *ngIf="gid.value.length>5" class="text-gray-700 text-sm font-normal underline">
+                                  <a *ngIf="gid.value.length > 5" class="text-gray-700 text-sm font-normal underline">
                                     +{{ gid.value.length - 5 }} members</a>
                                 </div>
                               </div>
@@ -733,7 +731,7 @@
                           </div>
                         </div>
                       </div>
-                      <div *ngFor="let location of (item.value|keyvalue) | slice:0:1; let i=index">
+                      <div *ngFor="let location of (item.value | keyvalue) | slice:0:1; let i=index">
 
                         <div class="flex items-center justify-between">
                           <div class="ml-1">
@@ -772,7 +770,7 @@
                           fill="#AEB5C2" />
                       </svg>
                       <span class="text-gray-500 font-normal text-sm">
-                        {{feeditem.key | date: 'MMM d, y'}}
+                        {{feedItem.key | date: 'MMM d, y'}}
                       </span>
                     </div>
 
@@ -816,7 +814,7 @@
                     </div>
                     <button type="button"
                       class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md shadow-sm text-white bg-primary"
-                      (click)="navigateToMap(feeditem.key,booking)">Reserve Slot</button>
+                      (click)="navigateToMap(feedItem.key, booking)">Reserve Slot</button>
                   </div>
                 </div>
               </div>
@@ -825,14 +823,14 @@
         </div>
       </div>
     </div>
-    <div *ngIf="favorites.length > 0">
+    <div *ngIf="favorites?.length > 0">
       <div>
         <span class="ml-2 mb-1 text-sm font-semibold text-gray-700">Favorites</span>
       </div>
-      <div class="flex flex-row gap-x-3 overflow-x-auto" *ngIf="!(isFavoritesLoading$ | async)">
-        <div *ngFor="let f of favorites" class="bg-white min-w-[23%] max-h-48 rounded-xl shadow p-4">
+      <div class="flex flex-row gap-x-3 overflow-x-auto" *ngIf="!isFavoritesLoading">
+        <div *ngFor="let fav of favorites" class="bg-white min-w-[23%] max-h-48 rounded-xl shadow p-4">
           <div class="flex flex-col w-full self-center">
-            <ion-icon (click)="removeFavorite(f.AreaId)" class="self-end h-6 w-6 text-primary"
+            <ion-icon (click)="removeFavorite(fav.AreaId)" class="self-end h-6 w-6 text-primary"
               src="./../../../assets/icon/svg/heart.svg">
             </ion-icon>
             <div class="flex justify-center mt-2">
@@ -847,16 +845,16 @@
 
             </div>
             <span class="text-primary text-base font-bold text-center mt-2">
-              {{ f.areaName }}
+              {{ fav.areaName }}
             </span>
 
             <span class="text-gray-800 text-xs font-normal text-center mb-4">
-              {{ $any(f).buildingName }}, {{ $any(f).floorName }}
+              {{ fav.buildingName }}, {{ fav.floorName }}
             </span>
 
             <div class="flex flex-row items-center justify-between">
               <div class="flex items-center justify-start">
-                <button (click)="reserveFavorite(f)" size="small"
+                <button (click)="reserveFavorite(fav)" size="small"
                   class="bg-primary rounded-md text-sm font-normal text-white py-1 px-2">
                   Book Now
                 </button>
@@ -868,7 +866,7 @@
                         0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span class="text-xs font-normal self-center cursor-pointer" (click)="navigateToMapFromFavorites(f)">
+                <span class="text-xs font-normal self-center cursor-pointer" (click)="navigateToMapFromFavorites(fav)">
                   View Map
                 </span>
               </div>

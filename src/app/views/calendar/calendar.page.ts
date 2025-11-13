@@ -7,7 +7,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Observable, skipWhile } from 'rxjs';
 import { BasePage } from '../../commons/base.page';
 import { DeviceService } from '../../services/device/device.service';
-import { Home } from '../home/home.model';
+import { BookingData } from '../home/home.model';
 import { DatePickerPage } from '../modals/date-picker/date-picker.page';
 import { CalendarBll } from './calendar.bll';
 import { BookingDetails, BuildingDetails, CommunityDetails, Data } from './calendar.model';
@@ -43,7 +43,7 @@ export class CalendarPage extends BasePage {
   isCalendarInit$: Observable<boolean>;
   isLoading$: Observable<boolean>;
   bookingDetails$: Observable<BookingDetails[]>;
-  myBookings$: Observable<Home>;
+  myBookings$: Observable<BookingData>;
   buildingDetails$: Observable<BuildingDetails>;
   data$: Observable<Data[]>;
   communityDetails$: Observable<CommunityDetails>;

@@ -19,6 +19,8 @@ export class MenuService extends Base {
 
   private selection: string;
 
+  private accessRoles: any;
+
   private _authPages: PageView[] = [];
 
   get authPages(): PageView[] {
@@ -43,6 +45,11 @@ export class MenuService extends Base {
           const noMenu = this.has('noMenu');
           this.enable(!noMenu);
         } else if (event instanceof NavigationEnd) {
+          if (this.has('noAuth')) {
+            delete this.accessRoles;
+            this._authPages.length = 0;
+            return;
+          }
           this.updateSelection();
         }
       }));
@@ -87,7 +94,27 @@ export class MenuService extends Base {
     this.router.navigate([url], { replaceUrl: true });
   }
 
-  updateMenu(commandCenter?: boolean): void {
+  async loadAccessRoles(): Promise<any> {
+    if (this.accessRoles) {
+      return this.accessRoles;
+    }
+    this.accessRoles = await this.storage.getAccessRole();
+    if (this.accessRoles) {
+      return this.accessRoles;
+    }
+    return new Promise((resolve, _reject) => {
+      const url: string = 'user/access-roles';
+      this.addSubscription(this.api.get(url).pipe(take(1)).subscribe((res: any) => {
+        this.accessRoles = res.access_roles;
+        this.storage.setUserHierarchy(res.hierarchy);
+        this.storage.setAccessRole(this.accessRoles);
+        this.storage.setAllowedLocations(res.allowed_locations);
+        resolve(this.accessRoles);
+      }), 'accessRolesSub');
+    });
+  }
+
+  update(commandCenter?: boolean): void {
 
     if (this.initializing) {
       return;
@@ -120,7 +147,14 @@ export class MenuService extends Base {
     } else {
       const p: PageView[] = copy(appPages);
       const url: string = 'user/access-roles';
-      this.addSubscription(this.api.get(url).pipe(take(1)).subscribe((res) => {
+      this.addSubscription(this.api.get(url).pipe(take(1)).subscribe((res: any) => {
+
+        const accessRoles = res.access_roles;
+        this.accessRoles = accessRoles;
+        this.storage.setUserHierarchy(res.hierarchy);
+        this.storage.setAccessRole(accessRoles);
+        this.storage.setAllowedLocations(res.allowed_locations);
+
         const org = this.storage.organization;
         if (org) {
           p.forEach((page: PageView) => {
@@ -131,55 +165,52 @@ export class MenuService extends Base {
                 if (subPage.pages) {
                   subPage.pages.forEach((ssp) => {
                     ssp.url = ssp.url.replace('organization', org);
-                  })
+                  });
                 }
-              })
+              });
             }
           })
         }
-        this.storage.setUserHierarchy(res.hierarchy);
-        this.storage.setAccessRole(res.access_roles);
-        this.storage.setAllowedLocations(res.allowed_locations);
 
-        if (res.access_roles) {
+        if (accessRoles) {
           //#region set admin access
           let count = 0;
           p.forEach((page: PageView) => {
             if (page.id === 'admin') {
-              if (!res.access_roles.ALERT || res.access_roles.ALERT.findIndex(item => item === 'alertView')) {
+              if (!accessRoles.ALERT || accessRoles.ALERT.findIndex(item => item === 'alertView')) {
                 let i = page.pages.findIndex(sub => sub.id === 'alerts');
                 page.pages.splice(i, 1);
                 count++;
               }
               //#region set campus access
-              if (!res.access_roles.CAMPUS) {
+              if (!accessRoles.CAMPUS) {
                 let i = page.pages.findIndex(sub => sub.id === 'campus');
                 page.pages.splice(i, 1);
                 count++;
               } else {
                 let subCount = 0
                 let i = page.pages.findIndex(sub => sub.id === 'campus');
-                if (res.access_roles.CAMPUS.findIndex(c => c.includes('locationView')) == -1) {
+                if (accessRoles.CAMPUS.findIndex((c: any) => c.includes('locationView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'locations');
                   page.pages[i].pages.splice(index, 1);
                   subCount++;
                 }
-                if (res.access_roles.CAMPUS.findIndex(c => c.includes('buildingView')) == -1) {
+                if (accessRoles.CAMPUS.findIndex((c: any) => c.includes('buildingView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'buildings');
                   page.pages[i].pages.splice(index, 1);
                   subCount++;
                 }
-                if (res.access_roles.CAMPUS.findIndex(c => c.includes('floorView')) == -1) {
+                if (accessRoles.CAMPUS.findIndex((c: any) => c.includes('floorView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'floors');
                   page.pages[i].pages.splice(index, 1);
                   subCount++;
                 }
-                if (res.access_roles.CAMPUS.findIndex(c => c.includes('neighborhoodView')) == -1) {
+                if (accessRoles.CAMPUS.findIndex((c: any) => c.includes('neighborhoodView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'neighborhoods');
                   page.pages[i].pages.splice(index, 1);
                   subCount++;
                 }
-                if (res.access_roles.CAMPUS.findIndex(c => c.includes('mapView')) == -1) {
+                if (accessRoles.CAMPUS.findIndex((c: any) => c.includes('mapView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'maps');
                   page.pages[i].pages.splice(index, 1);
                   subCount++;
@@ -191,22 +222,22 @@ export class MenuService extends Base {
               //#endregion set campus access
 
               //#region set corporate access
-              if (!res.access_roles.CORPORATE) {
+              if (!accessRoles.CORPORATE) {
                 let i = page.pages.findIndex(sub => sub.id === 'corporate');
                 page.pages.splice(i, 1);
                 count++;
               }
               else {
                 let i = page.pages.findIndex(sub => sub.id === 'corporate');
-                if (res.access_roles.CORPORATE.findIndex(c => c.includes('businessDivisionView')) == -1) {
+                if (accessRoles.CORPORATE.findIndex((c: any) => c.includes('businessDivisionView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'business-division');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.CORPORATE.findIndex(c => c.includes('availabilityDashboard')) == -1) {
+                if (accessRoles.CORPORATE.findIndex((c: any) => c.includes('availabilityDashboard')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'availability-dashboard-configs');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.CORPORATE.findIndex(c => c.includes('areaView')) == -1) {
+                if (accessRoles.CORPORATE.findIndex((c: any) => c.includes('areaView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'areas');
                   page.pages[i].pages.splice(index, 1);
                   let index2 = page.pages[i].pages.findIndex(sub => sub.id === 'area-types');
@@ -222,53 +253,53 @@ export class MenuService extends Base {
               //#endregion set corporate access
 
               //#region set system access
-              if (!res.access_roles.SYSTEM) {
+              if (!accessRoles.SYSTEM) {
                 let i = page.pages.findIndex(sub => sub.id === 'system');
                 page.pages.splice(i, 1);
                 count++;
               } else {
                 let i = page.pages.findIndex(sub => sub.id === 'system');
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('systemParamView')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('systemParamView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'system-params');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('notificationView')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('notificationView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'notifications');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('webhookConfigView')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('webhookConfigView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'webhooks');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('userManage')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('userManage')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'users');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('userTypeView')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('userTypeView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'user-roles');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('userGroupView')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('userGroupView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'booking-restrictions');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('bookingStandardView')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('bookingStandardView')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'booking-standards');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('bookingReminderConfig')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('bookingReminderConfig')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'booking-reminder-email-config');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('brandUpdate')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('brandUpdate')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'brand-info');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('dataMapper')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('dataMapper')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'data-mapper');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.SYSTEM.findIndex(c => c.includes('vuBookConfig')) == -1) {
+                if (accessRoles.SYSTEM.findIndex((c: any) => c.includes('vuBookConfig')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'sso-config');
                   page.pages[i].pages.splice(index, 1);
                 }
@@ -276,59 +307,59 @@ export class MenuService extends Base {
               //#endregion set system access
 
               //#region set technology access
-              if (!res.access_roles.TECHNOLOGY) {
+              if (!accessRoles.TECHNOLOGY) {
                 let i = page.pages.findIndex(sub => sub.id === 'technology');
                 page.pages.splice(i, 1);
               } else {
                 let i = page.pages.findIndex(sub => sub.id === 'technology');
-                if (res.access_roles.TECHNOLOGY.findIndex(c => c.includes('networkManage')) == -1) {
+                if (accessRoles.TECHNOLOGY.findIndex((c: any) => c.includes('networkManage')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'networks');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.TECHNOLOGY.findIndex(c => c.includes('gatewayManage')) == -1) {
+                if (accessRoles.TECHNOLOGY.findIndex((c: any) => c.includes('gatewayManage')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'gateways');
                   page.pages[i].pages.splice(index, 1);
                 }
-                if (res.access_roles.TECHNOLOGY.findIndex(c => c.includes('sensorManage')) == -1) {
+                if (accessRoles.TECHNOLOGY.findIndex((c: any) => c.includes('sensorManage')) == -1) {
                   let index = page.pages[i].pages.findIndex(sub => sub.id === 'sensors');
                   page.pages[i].pages.splice(index, 1);
                 }
               }
 
-              if (!res.access_roles.TECHNOLOGY || !res.access_roles.TECHNOLOGY.includes('assetManage')) {
+              if (!accessRoles.TECHNOLOGY || !accessRoles.TECHNOLOGY.includes('assetManage')) {
                 let i = p.findIndex(sub => sub.id === 'asset-tracking');
                 p.splice(i, 1);
               }
 
               //#endregion set technology access
 
-              if (!res.access_roles.TEMPERATURE_ALERT) {
+              if (!accessRoles.TEMPERATURE_ALERT) {
                 let i = page.pages.findIndex(sub => sub.id === 'temperature-alerts');
                 page.pages.splice(i, 1);
                 count++;
               }
 
-              if (!res.access_roles.VUBOOK || res.access_roles.VUBOOK.findIndex(item => item === 'configureImage') == -1) {
+              if (!accessRoles.VUBOOK || accessRoles.VUBOOK.findIndex(item => item === 'configureImage') == -1) {
                 let i = page.pages.findIndex(sub => sub.id === 'vubook');
                 page.pages.splice(i, 1);
                 count++;
               }
 
               //#region set wayfinder access
-              if (!res.access_roles.WAYFINDER) {
+              if (!accessRoles.WAYFINDER) {
                 const i = page.pages.findIndex(sub => sub.id === 'wayfinder');
                 page.pages.splice(i, 1);
                 count++;
               } else {
                 const i = page.pages.findIndex(sub => sub.id === 'wayfinder');
-                if (res.access_roles.WAYFINDER.findIndex((c: any) => c.includes('wayfinderConfig')) == -1) {
+                if (accessRoles.WAYFINDER.findIndex((c: any) => c.includes('wayfinderConfig')) == -1) {
                   const index = page.pages[i].pages.findIndex(sub => sub.id == 'wayfinder-configs');
                   page.pages[i].pages.splice(index, 1);
                 }
               }
               //#endregion set wayfinder access
 
-              if (!res.access_roles.GYMOCCUPANCY || res.access_roles.GYMOCCUPANCY.findIndex(item => item === 'gymOccupancy') == -1) {
+              if (!accessRoles.GYMOCCUPANCY || accessRoles.GYMOCCUPANCY.findIndex(item => item === 'gymOccupancy') == -1) {
                 let i = page.pages.findIndex(sub => sub.id === 'gym-occupancy');
                 page.pages.splice(i, 1);
                 count++;
@@ -343,7 +374,7 @@ export class MenuService extends Base {
           }
           //#endregion set admin access
 
-          if (!res.access_roles.CURRENT_OCC_MAP) {
+          if (!accessRoles.CURRENT_OCC_MAP) {
             let i = p.findIndex(sub => sub.id === 'current-occupancy');
             p.splice(i, 1);
           }
@@ -351,128 +382,128 @@ export class MenuService extends Base {
           let subCount = 0
           let i = p.findIndex(sub => sub.id === 'reports');
 
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'executiveDashboard') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'executiveDashboard') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'executive-dashboard');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'heatmap') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'heatmap') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'heat-map');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'workstationUsage') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'workstationUsage') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'workstation-usage');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'sensorDashboard') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'sensorDashboard') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'sensor-dashboard');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'locationPerformance') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'locationPerformance') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'location-performance');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'hotelingDashboard') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'hotelingDashboard') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'booking-dashboard');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'areaCategoryAnalysis') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'areaCategoryAnalysis') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'area-category-analysis');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'hotelingAnalysis') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'hotelingAnalysis') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'booking-analysis');
             p[i].pages.splice(index, 1);
             subCount++;
           }
 
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'realTimeDashboard') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'realTimeDashboard') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'real-time-dashboard-v2');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'buildingOccupancyDashboard') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'buildingOccupancyDashboard') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'building-occupancy-dashboard');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'buildingStackPlan') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'buildingStackPlan') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'building-stack-plan');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'hotelingHeatMap') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'hotelingHeatMap') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'booking-heat-map');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'areaPerformance') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'areaPerformance') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'area-performance');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'temperatureReport') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'temperatureReport') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'temperature-report');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'areaOccupancy') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'areaOccupancy') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'area-occupancy');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.REPORTS || res.access_roles.REPORTS.findIndex(c => c === 'areaOccupancyFull') == -1) {
+          if (!accessRoles.REPORTS || accessRoles.REPORTS.findIndex((c: any) => c === 'areaOccupancyFull') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'area-occupancy-full');
             p[i].pages.splice(index, 1);
             subCount++;
           }
           //#region set SCHEDULED_REPORTS access
-          if (!res.access_roles.SCHEDULED_REPORTS) {
+          if (!accessRoles.SCHEDULED_REPORTS) {
             let j = p[i].pages.findIndex(sub => sub.id === 'scheduled-reports');
             p[i].pages.splice(j, 1);
           } else {
             let j = p[i].pages.findIndex(sub => sub.id === 'scheduled-reports');
 
-            if (!res.access_roles.SCHEDULED_REPORTS || res.access_roles.SCHEDULED_REPORTS.findIndex(c => c === 'areaUsage') == -1) {
+            if (!accessRoles.SCHEDULED_REPORTS || accessRoles.SCHEDULED_REPORTS.findIndex((c: any) => c === 'areaUsage') == -1) {
               let index = p[i].pages[j].pages.findIndex(sub => sub.id === 'daily-area-usage');
               p[i].pages[j].pages.splice(index, 1);
             }
-            if (!res.access_roles.SCHEDULED_REPORTS || res.access_roles.SCHEDULED_REPORTS.findIndex(c => c === 'futureBookingReport') == -1) {
+            if (!accessRoles.SCHEDULED_REPORTS || accessRoles.SCHEDULED_REPORTS.findIndex((c: any) => c === 'futureBookingReport') == -1) {
               let index = p[i].pages[j].pages.findIndex(sub => sub.id === 'future-booking');
               p[i].pages[j].pages.splice(index, 1);
             }
-            if (!res.access_roles.SCHEDULED_REPORTS || res.access_roles.SCHEDULED_REPORTS.findIndex(c => c === 'dailyBooking') == -1) {
+            if (!accessRoles.SCHEDULED_REPORTS || accessRoles.SCHEDULED_REPORTS.findIndex((c: any) => c === 'dailyBooking') == -1) {
               let index = p[i].pages[j].pages.findIndex(sub => sub.id === 'daily-booking');
               p[i].pages[j].pages.splice(index, 1);
             }
-            if (!res.access_roles.SCHEDULED_REPORTS || res.access_roles.SCHEDULED_REPORTS.findIndex(c => c === 'weeklyBooking') == -1) {
+            if (!accessRoles.SCHEDULED_REPORTS || accessRoles.SCHEDULED_REPORTS.findIndex((c: any) => c === 'weeklyBooking') == -1) {
               let index = p[i].pages[j].pages.findIndex(sub => sub.id === 'automated-booking');
               p[i].pages[j].pages.splice(index, 1);
             }
-            if (!res.access_roles.SCHEDULED_REPORTS || res.access_roles.SCHEDULED_REPORTS.findIndex(c => c === 'customReport') == -1) {
+            if (!accessRoles.SCHEDULED_REPORTS || accessRoles.SCHEDULED_REPORTS.findIndex((c: any) => c === 'customReport') == -1) {
               let index = p[i].pages[j].pages.findIndex(sub => sub.id === 'schedule-custom-reports');
               p[i].pages[j].pages.splice(index, 1);
             }
           }
           //#end region set SCHEDULED_REPORTS access
 
-          if (!res.access_roles.BOOKING || res.access_roles.BOOKING.findIndex(b => b === 'manageUserBooking') == -1) {
+          if (!accessRoles.BOOKING || accessRoles.BOOKING.findIndex(b => b === 'manageUserBooking') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'user-bookings');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.BOOKING || res.access_roles.BOOKING.findIndex(b => b === 'bookingReport') == -1) {
+          if (!accessRoles.BOOKING || accessRoles.BOOKING.findIndex(b => b === 'bookingReport') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'booking-report');
             p[i].pages.splice(index, 1);
             subCount++;
           }
-          if (!res.access_roles.BOOKING || res.access_roles.BOOKING.findIndex(b => b === 'siteBookingReport') == -1) {
+          if (!accessRoles.BOOKING || accessRoles.BOOKING.findIndex(b => b === 'siteBookingReport') == -1) {
             let index = p[i].pages.findIndex(sub => sub.id === 'booking-report-anonymous');
             p[i].pages.splice(index, 1);
             subCount++;
@@ -485,7 +516,7 @@ export class MenuService extends Base {
 
           //#endregion set reports access
 
-          if (!res.access_roles.BOOKING || res.access_roles.BOOKING.findIndex(b => b === 'bookWorkstation') == -1) {
+          if (!accessRoles.BOOKING || accessRoles.BOOKING.findIndex(b => b === 'bookWorkstation') == -1) {
             let j = p.findIndex(sub => sub.id === 'calendar');
             p.splice(j, 1);
             let k = p.findIndex(sub => sub.id === 'map');
@@ -493,53 +524,53 @@ export class MenuService extends Base {
           }
 
           i = p.findIndex(sub => sub.id === 'monitoring');
-          if (res.access_roles.MONITORING) {
-            if (res.access_roles.MONITORING.findIndex(c => c === 'sensorMap') == -1) {
+          if (accessRoles.MONITORING) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'sensorMap') == -1) {
               let index = p[i].pages.findIndex(sub => sub.id === 'sensor-map');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'occupancyStatus') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'occupancyStatus') == -1) {
               let index = p[i].pages.findIndex(sub => sub.id === 'sensor-performance');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'downGateways') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'downGateways') == -1) {
               let index = p[i].pages.findIndex(sub => sub.id === 'down-gateways');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'downSensors') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'downSensors') == -1) {
               let index = p[i].pages.findIndex(sub => sub.id === 'down-sensors');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'gatewayStatus') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'gatewayStatus') == -1) {
               let index = p[i].pages.findIndex(sub => sub.id === 'gateway-status');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'sensorStatus') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'sensorStatus') == -1) {
               let index = p[i].pages.findIndex(sub => sub.id === 'sensor-status');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'motionzoneReport') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'motionzoneReport') == -1) {
               let index = p[i].pages.findIndex(sub => sub.id === 'motion-zone-report');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'unassignedSensors') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'unassignedSensors') == -1) {
               let index = p[i].pages.findIndex(sub => sub.id === 'unassigned-sensors');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'downSensorAreasReport') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'downSensorAreasReport') == -1) {
               const index = p[i].pages.findIndex(sub => sub.id === 'down-sensor-areas');
               p[i].pages.splice(index, 1);
             }
 
-            if (res.access_roles.MONITORING.findIndex(c => c === 'motionzoneAnalyzer') == -1) {
+            if (accessRoles.MONITORING.findIndex((c: any) => c === 'motionzoneAnalyzer') == -1) {
               const index = p[i].pages.findIndex(sub => sub.id === 'motion-zone-analyzer');
               p[i].pages.splice(index, 1);
             }

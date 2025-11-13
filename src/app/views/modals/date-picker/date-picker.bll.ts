@@ -6,7 +6,6 @@ import { catchError, finalize, Subject, take, throwError } from 'rxjs';
 import { BaseBll } from '../../../commons/base.bll';
 import { Language } from '../../../commons/i18n.model';
 import { Organizer } from '../../../commons/organizer';
-import { co } from 'node_modules/@fullcalendar/core/internal-common';
 
 @Injectable()
 export class DatePickerBll extends BaseBll {
@@ -22,10 +21,6 @@ export class DatePickerBll extends BaseBll {
   private Moment = extendMoment(this._moment as any);
 
   private myBookings: any[];
-
-  // private dayName: string[] = [];
-
-  // private monthName: string[] = [];
 
   weeklyLimit: number;
 
@@ -288,31 +283,6 @@ export class DatePickerBll extends BaseBll {
     }
 
     //#endregion Disable Dates based on Weekly Limit Check
-
-    // this.dayName = [
-    //   this.translate.instant('Date-picker.weekdays.sun_1'),
-    //   this.translate.instant('Date-picker.weekdays.mon_1'),
-    //   this.translate.instant('Date-picker.weekdays.tue_1'),
-    //   this.translate.instant('Date-picker.weekdays.wed_1'),
-    //   this.translate.instant('Date-picker.weekdays.thu_1'),
-    //   this.translate.instant('Date-picker.weekdays.fri_1'),
-    //   this.translate.instant('Date-picker.weekdays.sat_1')
-    // ];
-
-    // this.monthName = [
-    //   this.translate.instant('Date-picker.months.jan'),
-    //   this.translate.instant('Date-picker.months.feb'),
-    //   this.translate.instant('Date-picker.months.mar'),
-    //   this.translate.instant('Date-picker.months.apr'),
-    //   this.translate.instant('Date-picker.months.may'),
-    //   this.translate.instant('Date-picker.months.jun'),
-    //   this.translate.instant('Date-picker.months.jul'),
-    //   this.translate.instant('Date-picker.months.aug'),
-    //   this.translate.instant('Date-picker.months.sep'),
-    //   this.translate.instant('Date-picker.months.oct'),
-    //   this.translate.instant('Date-picker.months.nov'),
-    //   this.translate.instant('Date-picker.months.dec')
-    // ];
 
     // Store daysConfig in calendarOptions for dateClass function to access
     this.calendarOptions.daysConfig = _daysConfig;

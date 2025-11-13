@@ -34,8 +34,8 @@ export class AlertService extends BaseService {
         }), 'alertCountSub');
   }
 
-  refreshAlertCount(): void {
-    this.alertCount = '0'
+  resetAlertCount(): void {
+    this.alertCount = '0';
   }
 
   async simpleAlert(header: string, subtitle: string, message: string, buttonText: string, onOk?: () => void) {

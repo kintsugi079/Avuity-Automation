@@ -1,7 +1,16 @@
 import { Injectable, Injector } from '@angular/core';
 import { BehaviorSubject, Observable, take } from 'rxjs';
 import { BaseBll } from '../../commons/base.bll';
-import { PeopleList } from './people.model';
+
+interface PeopleList {
+  UserId: string;
+  username: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  followStatus: string;
+  picture: string;
+}
 
 @Injectable()
 export class PeopleBll extends BaseBll {

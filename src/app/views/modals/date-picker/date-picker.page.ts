@@ -25,9 +25,18 @@ import { DatePickerBll } from './date-picker.bll';
     MatDatepickerModule
   ],
   providers: [
-    { provide: DateAdapter, useClass: LocalizedDateAdapter },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
-    { provide: MatDatepickerIntl, useClass: CustomMatDatepickerIntl },
+    {
+      provide: DateAdapter,
+      useClass: LocalizedDateAdapter
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: DATE_FORMATS
+    },
+    {
+      provide: MatDatepickerIntl,
+      useClass: CustomMatDatepickerIntl
+    },
     DatePickerBll
   ]
 })
