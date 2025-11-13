@@ -366,7 +366,7 @@ export class HomePage extends BasePage implements OnInit {
         return;
       }
       this.bll.storage.getBuildingFloor().then((res: any) => {
-        if (res && this.mapBll) {
+        if (res) {
           this.location = res.location;
           this.building = res.building;
           this.floor = res.floor;
@@ -378,6 +378,9 @@ export class HomePage extends BasePage implements OnInit {
             }
             if (date) {
               this.start = date;
+            }
+            if (!this.mapBll) {
+              return;
             }
             const startDate = this.moment(this.start).format('YYYY-MM-DD');
             this.mapBll.getMapData(floorId, startDate, null, null, 'home-map-container');
