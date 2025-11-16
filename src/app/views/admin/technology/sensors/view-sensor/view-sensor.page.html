@@ -1,13 +1,13 @@
 <ion-header>
-  <div *ngIf="sensor?.SensorId" class="flex items-center justify-start bg-white h-12 w-full px-8">
+  <div class="flex items-center justify-start bg-white h-12 w-full px-8">
     <ion-label class="text-center text-lg font-bold text-gray-800 single-line">
-      Sensor View - {{sensor?.SensorId}}
+      Sensor View - {{sensorId}}
     </ion-label>
   </div>
   <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
-<ion-content>
+<ion-content style="--background: #ececfb">
 
   <div *ngIf="bll.notFound" class="bg-red-400 m-4 p-4 rounded-md border-2 border-[#EDEDED]">
     <ion-label class="text-center text-lg text-white single-line">
@@ -16,7 +16,7 @@
   </div>
 
   <div *ngIf="!bll.notFound && !isLoading" class="content w-full flex flex-col bg-[#ECECFB]">
-    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
       <div class="flex flex-col w-full space-y-2">
         <div class="flex space-x-2 items-center pb-4 justify-between">
           <!-- Left-aligned buttons -->
@@ -256,150 +256,154 @@
             </tr>
           </table>
         </section>
-        <div class="flex justify-between items-center pt-4">
-          <h4>Sensor Notes</h4>
-          <div>
-            <button matButton="filled" color="primary" (click)="createNote(sensor?.SensorId)">
-              New Note
-            </button>
-          </div>
-        </div>
-        <section>
-          <table mat-table [dataSource]="dataSourceNotes" matSort (matSortChange)="onSortChange($event)">
-            <!-- Floor id Column -->
-            <ng-container matColumnDef="note">
-              <th mat-header-cell *matHeaderCellDef mat-sort-header>
-                Note
-              </th>
-              <td mat-cell *matCellDef="let a" style="user-select: auto;">
-                {{a.note}}
-              </td>
-            </ng-container>
 
-            <!-- Floor Name Column -->
-            <ng-container matColumnDef="ts">
-              <th mat-header-cell *matHeaderCellDef mat-sort-header>
-                Timestamp
-              </th>
-              <td mat-cell *matCellDef="let a">
-                <span class="cursor-pointer hover:text-primary">{{getTimestamp(a.ts)}}</span>
-              </td>
-            </ng-container>
-
-            <!-- Star Column -->
-            <ng-container matColumnDef="star" stickyEnd>
-              <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
-              <td class="items-center justify-center" mat-cell *matCellDef="let row;">
-
-                <button matIconButton color="primary" class="small-icon-button" (click)="editNote(row)">
-                  <mat-icon>edit</mat-icon>
-                </button>
-
-                <button matIconButton color="warn" class="small-icon-button" (click)="deleteNote(row)">
-                  <mat-icon>delete</mat-icon>
-                </button>
-              </td>
-            </ng-container>
-
-            <tr class="bg-gray-50" mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
-            <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
-              *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
-
-          </table>
-          <div *ngIf="isLoading && !bll.notesData?.length" class="w-full p-3">
-            <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
-          </div>
-
-          <no-data-found *ngIf="!isLoading && bll.notesData?.length == 0"></no-data-found>
-        </section>
-
-        <div id="logs">
+        <ng-container *ngIf="isAvutyAdmin">
           <div class="flex justify-between items-center pt-4">
-            <h4>Last Sensor Messages</h4>
+            <h4>Sensor Notes</h4>
+            <div>
+              <button matButton="filled" color="primary" (click)="createNote(sensor?.SensorId)">
+                New Note
+              </button>
+            </div>
           </div>
-          <section class="table-container">
-            <table aria-describedby="" *ngIf="showTable" mat-table [dataSource]="dataSource" matSort
-              (matSortChange)="onSort($event)">
-
-              <!-- Index Column -->
-              <ng-container matColumnDef="index" sticky>
-                <th mat-header-cell *matHeaderCellDef [class.center-text]="viewTabletSettings"> No. </th>
-                <td mat-cell *matCellDef="let i = index" [class.center-text]="viewTabletSettings"> {{rowIndex(i)}} </td>
-              </ng-container>
-
-              <!-- Sensor ID Column -->
-              <ng-container matColumnDef="SensorId">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Id </th>
-                <td mat-cell *matCellDef="let a">
-                  {{ a.SensorId }}
+          <section>
+            <table mat-table [dataSource]="dataSourceNotes" matSort (matSortChange)="onSortChange($event)">
+              <!-- Floor id Column -->
+              <ng-container matColumnDef="note">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Note
+                </th>
+                <td mat-cell *matCellDef="let a" style="user-select: auto;">
+                  {{a.note}}
                 </td>
               </ng-container>
 
-              <!-- IP Column -->
-              <ng-container matColumnDef="ip">
-                <th mat-header-cell *matHeaderCellDef> IP </th>
-                <td mat-cell *matCellDef="let a">
-                  {{ a.ip ? a.ip : '(not set)' }}
-                </td>
-              </ng-container>
-
-              <!-- Timestamp Column -->
+              <!-- Floor Name Column -->
               <ng-container matColumnDef="ts">
-                <th mat-header-cell *matHeaderCellDef> Timestamp </th>
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Timestamp
+                </th>
                 <td mat-cell *matCellDef="let a">
-                  {{ a.ts ? getTimestamp(a.ts) : '(not set)' }}
+                  <span class="cursor-pointer hover:text-primary">{{getTimestamp(a.ts)}}</span>
                 </td>
               </ng-container>
 
-              <!-- Status Column -->
-              <ng-container matColumnDef="status">
-                <th mat-header-cell *matHeaderCellDef> Status </th>
-                <td mat-cell *matCellDef="let a">
-                  {{ a.status ? a.status : '(not set)' }}
+              <!-- Star Column -->
+              <ng-container matColumnDef="star" stickyEnd>
+                <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+                <td class="items-center justify-center" mat-cell *matCellDef="let row;">
+
+                  <button matIconButton color="primary" class="small-icon-button" (click)="editNote(row)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+
+                  <button matIconButton color="warn" class="small-icon-button" (click)="deleteNote(row)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
                 </td>
               </ng-container>
 
-              <!-- inCount / outCount -->
-              <ng-container matColumnDef="count">
-                <th mat-header-cell *matHeaderCellDef> inCount/outCount </th>
-                <td mat-cell *matCellDef="let a">
-                  {{ a.count ? a.count : '(not set)' }}
-                </td>
-              </ng-container>
+              <tr class="bg-gray-50" mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
+              <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
+                *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
 
-              <!-- Occupancy Column -->
-              <ng-container matColumnDef="occupancy">
-                <th mat-header-cell *matHeaderCellDef> Occupancy </th>
-                <td mat-cell *matCellDef="let a"> {{ a.occupancy ? a.occupancy : '(not set)' }} </td>
-              </ng-container>
-
-              <!-- Up time Column -->
-              <ng-container matColumnDef="uptime">
-                <th mat-header-cell *matHeaderCellDef> Up time </th>
-                <td mat-cell *matCellDef="let a"> {{ a.uptime ? a.uptime : '(not set)' }} </td>
-              </ng-container>
-
-              <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
-              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
             </table>
-
-            <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+            <div *ngIf="isLoading && !bll.notesData?.length" class="w-full p-3">
               <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
             </div>
 
-            <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+            <no-data-found *ngIf="!isLoading && bll.notesData?.length == 0"></no-data-found>
           </section>
-          <span class="flex-grow"></span>
-          <pager *ngIf="!isLoading && totalCount > 0" [disabled]="isLoading" [length]="totalCount || 10"
-            [pageSize]="pageSize" [pageIndex]="pageIndex" (page)="handlePageEvent($event)">
-          </pager>
-        </div>
 
-        <section *ngIf="hasMap">
-          <div class="w-full occupancy-map" id="map-container">
-            <div class="w-full h-full" id="sensor-map"></div>
+          <div id="logs">
+            <div class="flex justify-between items-center pt-4">
+              <h4>Last Sensor Messages</h4>
+            </div>
+            <section class="table-container">
+              <table aria-describedby="" *ngIf="showTable" mat-table [dataSource]="dataSource" matSort
+                (matSortChange)="onSort($event)">
+
+                <!-- Index Column -->
+                <ng-container matColumnDef="index" sticky>
+                  <th mat-header-cell *matHeaderCellDef [class.center-text]="viewTabletSettings"> No. </th>
+                  <td mat-cell *matCellDef="let i = index" [class.center-text]="viewTabletSettings"> {{rowIndex(i)}}
+                  </td>
+                </ng-container>
+
+                <!-- Sensor ID Column -->
+                <ng-container matColumnDef="SensorId">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header> Sensor Id </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.SensorId }}
+                  </td>
+                </ng-container>
+
+                <!-- IP Column -->
+                <ng-container matColumnDef="ip">
+                  <th mat-header-cell *matHeaderCellDef> IP </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.ip ? a.ip : '(not set)' }}
+                  </td>
+                </ng-container>
+
+                <!-- Timestamp Column -->
+                <ng-container matColumnDef="ts">
+                  <th mat-header-cell *matHeaderCellDef> Timestamp </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.ts ? getTimestamp(a.ts) : '(not set)' }}
+                  </td>
+                </ng-container>
+
+                <!-- Status Column -->
+                <ng-container matColumnDef="status">
+                  <th mat-header-cell *matHeaderCellDef> Status </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.status ? a.status : '(not set)' }}
+                  </td>
+                </ng-container>
+
+                <!-- inCount / outCount -->
+                <ng-container matColumnDef="count">
+                  <th mat-header-cell *matHeaderCellDef> inCount/outCount </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.count ? a.count : '(not set)' }}
+                  </td>
+                </ng-container>
+
+                <!-- Occupancy Column -->
+                <ng-container matColumnDef="occupancy">
+                  <th mat-header-cell *matHeaderCellDef> Occupancy </th>
+                  <td mat-cell *matCellDef="let a"> {{ a.occupancy ? a.occupancy : '(not set)' }} </td>
+                </ng-container>
+
+                <!-- Up time Column -->
+                <ng-container matColumnDef="uptime">
+                  <th mat-header-cell *matHeaderCellDef> Up time </th>
+                  <td mat-cell *matCellDef="let a"> {{ a.uptime ? a.uptime : '(not set)' }} </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+
+              <div *ngIf="isLoading && !hasTableData" class="w-full p-3">
+                <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+              </div>
+
+              <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
+            </section>
+            <span class="flex-grow"></span>
+            <pager *ngIf="!isLoading && totalCount > 0" [disabled]="isLoading" [length]="totalCount || 10"
+              [pageSize]="pageSize" [pageIndex]="pageIndex" (page)="handlePageEvent($event)">
+            </pager>
           </div>
-        </section>
+
+          <section *ngIf="hasMap">
+            <div class="w-full occupancy-map" id="map-container">
+              <div class="w-full h-full" id="sensor-map"></div>
+            </div>
+          </section>
+        </ng-container>
       </div>
     </div>
   </div>

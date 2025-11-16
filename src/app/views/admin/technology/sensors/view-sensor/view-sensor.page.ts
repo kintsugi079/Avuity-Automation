@@ -90,6 +90,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   sortColumns: SortColumn[] = [{ name: 'SensorId', key: 'SensorId' }];
 
+  private userRoleName: string;
+
   get hasFilter(): boolean {
     return !!Object.keys(this.filters).length;
   }
@@ -106,6 +108,10 @@ export class ViewSensorPage extends BasePage implements OnInit {
     return this.bll.route.snapshot.paramMap.get('id');
   }
 
+  get isAvutyAdmin(): boolean {
+    return this.userRoleName == 'AVUITY_ADMIN';
+  }
+
   constructor(
     private dialog: MatDialog,
     private datePipe: DatePipe,
@@ -115,6 +121,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
     public bll: ViewSensorBll
   ) {
     super(bll);
+    this.getUserRole();
   }
 
   ngOnInit(): void {
@@ -170,6 +177,14 @@ export class ViewSensorPage extends BasePage implements OnInit {
     this.addSubscription(this.bll.notes$.subscribe(res => {
       this.dataSourceNotes = new MatTableDataSource(res);
     }));
+  }
+
+  private async getUserRole() {
+    await this.bll.storage.getUser().then((res) => {
+      if (res) {
+        this.userRoleName = res.role;
+      }
+    });
   }
 
   onSortChange(sort: Sort): void {
