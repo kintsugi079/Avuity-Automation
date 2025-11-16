@@ -508,8 +508,10 @@ export class LocationPerformanceBll extends BaseReportBll {
     }
     this.prevDateRange = prevDateRange;
 
-    const startDate = this.moment(prevDateRange.from, 'MM-DD-YY').format('YYYY-MM-DD');
-    const endDate = this.moment(prevDateRange.to, 'MM-DD-YY').format('YYYY-MM-DD');
+    const from = this.moment(prevDateRange.from, 'MM-DD-YY');
+    const to = this.moment(prevDateRange.to, 'MM-DD-YY');
+    const startDate = from.format('YYYY-MM-DD');
+    const endDate = to.format('YYYY-MM-DD');
 
     const reportUrl: string = `report-location-performance/avg-peak-people?locationId=${this.location}&groupBy=LocationId&startDate=${startDate}&endDate=${endDate}&startTime=${sTime}&endTime=${eTime}&weekdays[]=${this.weekdays.join(
       '&weekdays[]='
@@ -524,10 +526,6 @@ export class LocationPerformanceBll extends BaseReportBll {
           }
           let avgPeopleData = res.data;
           let totalAvgPeople = 0, dayCount = 0;
-
-          const from = this.moment(prevDateRange.from, 'MM-DD-YY');
-          const to = this.moment(prevDateRange.to, 'MM-DD-YY');
-
           for (const m = from; m.isSameOrBefore(to); m.add(1, 'days')) {
             const util = avgPeopleData.find((x: any) => x.date == m.format('YYYY-MM-DD'));
             const weekday = this.weekdayList.find(day => day.label == m.format('ddd')).value;
