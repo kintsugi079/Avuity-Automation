@@ -55,7 +55,7 @@
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
-                Up Time
+                Uptime
               </th>
               <td class="px-6 py-4 border">
                 {{ sensor?.updatedTs || '(not set)' }}
@@ -66,7 +66,7 @@
                 Sensor Name
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.sensorName || '(not set)' }}
+                {{ $safe(sensor?.sensorName) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -74,7 +74,7 @@
                 IP Address
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.ip || '(not set)' }}
+                {{ $safe(sensor?.ip) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -114,7 +114,7 @@
                 Sensor Code
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.sensorCode || '(not set)' }}
+                {{ $safe(sensor?.sensorCode) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -122,7 +122,7 @@
                 Mapped?
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.isMapped === '1' ? 'Yes' : 'No' }}
+                {{ sensor?.isMapped == '1' ? 'Yes' : 'No' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -218,7 +218,7 @@
                 Parsing Data?
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.isParsing === '1' ? 'Yes' : 'No' }}
+                {{ sensor?.isParsing == '1' ? 'Yes' : 'No' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -226,7 +226,7 @@
                 Monitored?
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.isMonitored === '1' ? 'Yes' : 'No' }}
+                {{ sensor?.isMonitored == '1' ? 'Yes' : 'No' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -319,14 +319,13 @@
             <div class="flex justify-between items-center pt-4">
               <h4>Last Sensor Messages</h4>
             </div>
-            <section class="table-container">
-              <table aria-describedby="" *ngIf="showTable" mat-table [dataSource]="dataSource" matSort
-                (matSortChange)="onSort($event)">
+            <section>
+              <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)">
 
                 <!-- Index Column -->
                 <ng-container matColumnDef="index" sticky>
-                  <th mat-header-cell *matHeaderCellDef [class.center-text]="viewTabletSettings"> No. </th>
-                  <td mat-cell *matCellDef="let i = index" [class.center-text]="viewTabletSettings"> {{rowIndex(i)}}
+                  <th mat-header-cell *matHeaderCellDef> No. </th>
+                  <td mat-cell *matCellDef="let i = index"> {{rowIndex(i)}}
                   </td>
                 </ng-container>
 
@@ -362,9 +361,9 @@
                   </td>
                 </ng-container>
 
-                <!-- inCount / outCount -->
+                <!-- InCount / OutCount -->
                 <ng-container matColumnDef="count">
-                  <th mat-header-cell *matHeaderCellDef> inCount/outCount </th>
+                  <th mat-header-cell *matHeaderCellDef> InCount/OutCount </th>
                   <td mat-cell *matCellDef="let a">
                     {{ a.count ? a.count : '(not set)' }}
                   </td>
@@ -376,9 +375,9 @@
                   <td mat-cell *matCellDef="let a"> {{ a.occupancy ? a.occupancy : '(not set)' }} </td>
                 </ng-container>
 
-                <!-- Up time Column -->
+                <!-- Uptime Column -->
                 <ng-container matColumnDef="uptime">
-                  <th mat-header-cell *matHeaderCellDef> Up time </th>
+                  <th mat-header-cell *matHeaderCellDef> Uptime </th>
                   <td mat-cell *matCellDef="let a"> {{ a.uptime ? a.uptime : '(not set)' }} </td>
                 </ng-container>
 

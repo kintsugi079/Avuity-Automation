@@ -1,5 +1,5 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -41,11 +41,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   isLoading: boolean;
 
-  hasMap: boolean = true;
-
-  showTable: boolean;
-
-  viewTabletSettings: boolean;
+  hasMap: boolean = true; // default must be true
 
   sortColumn: string;
 
@@ -88,7 +84,12 @@ export class ViewSensorPage extends BasePage implements OnInit {
     'uptime'
   ];
 
-  sortColumns: SortColumn[] = [{ name: 'SensorId', key: 'SensorId' }];
+  sortColumns: SortColumn[] = [
+    {
+      name: 'SensorId',
+      key: 'SensorId'
+    }
+  ];
 
   private userRoleName: string;
 
@@ -117,7 +118,6 @@ export class ViewSensorPage extends BasePage implements OnInit {
     private datePipe: DatePipe,
     public sensorsBll: SensorsBll,
     private mapService: MapService,
-    private cdr: ChangeDetectorRef,
     public bll: ViewSensorBll
   ) {
     super(bll);
@@ -133,44 +133,13 @@ export class ViewSensorPage extends BasePage implements OnInit {
       this.bll.loadSensor(id);
     }));
 
+    this.subscribeData();
+
     this.addSubscription(this.bll.sensor$.subscribe((res: any) => {
       if (res) {
         this.sensor = res;
-        this.cdr.detectChanges(); // Trigger change detection
-        this.loadSensorsLastMessage();
-        this.subscribeData();
-        this.loadUserAccessRole();
-      }
-    }));
-
-    this.addSubscription(this.bll.map$.subscribe(res => {
-      if (res?.length > 0) {
-
-        this.hasMap = true;
-
-        this.mapData = res[0];
-
-        this.map = this.mapService.generateMap(this.mapData, 'sensor-map');
-
-        const layerInfoArray: any[] = [];
-
-        const layerInfo: any = {
-          data: {
-            LayerId: this.mapData.LayerId,
-            layerName: this.mapData.layerName,
-            layerType: this.mapData.layerType,
-            layerIcon: this.mapData.layerIcon,
-            layerLatLng: this.mapData.layerLatLng,
-            layerBounds: this.mapData.layerBounds
-          }
-        };
-
-        layerInfoArray.push(layerInfo);
-
-        const features = this.mapService.createFeatures(layerInfoArray);
-        this.map.getLayers().extend([features]);
-      } else {
-        this.hasMap = false;
+        this.loadSensorRecentMessages();
+        this.drawSensorMap(res.map);
       }
     }));
 
@@ -179,7 +148,38 @@ export class ViewSensorPage extends BasePage implements OnInit {
     }));
   }
 
-  private async getUserRole() {
+  private drawSensorMap(res: any): void {
+    if (res?.length > 0) {
+
+      this.hasMap = true;
+
+      this.mapData = res[0];
+
+      this.map = this.mapService.generateMap(this.mapData, 'sensor-map');
+
+      const layerInfoArray: any[] = [];
+
+      const layerInfo: any = {
+        data: {
+          LayerId: this.mapData.LayerId,
+          layerName: this.mapData.layerName,
+          layerType: this.mapData.layerType,
+          layerIcon: this.mapData.layerIcon,
+          layerLatLng: this.mapData.layerLatLng,
+          layerBounds: this.mapData.layerBounds
+        }
+      };
+
+      layerInfoArray.push(layerInfo);
+
+      const features = this.mapService.createFeatures(layerInfoArray);
+      this.map.getLayers().extend([features]);
+    } else {
+      this.hasMap = false;
+    }
+  }
+
+  private async getUserRole(): Promise<void> {
     await this.bll.storage.getUser().then((res) => {
       if (res) {
         this.userRoleName = res.role;
@@ -213,21 +213,11 @@ export class ViewSensorPage extends BasePage implements OnInit {
   onSort(sort: Sort): void {
     this.sortDirection = sort.direction;
     this.sortColumn = this.sortColumns.find(x => x.key == sort.active)?.name;
-    this.loadSensorsLastMessage(true);
+    this.loadSensorRecentMessages(true);
   }
 
   rowIndex(i: number): number {
     return (this.pageIndex * this.pageSize) + (i + 1);
-  }
-
-  private loadUserAccessRole(): void {
-    this.bll.storage.getAccessRole().then((access: any) => {
-      const vubook = access.VUBOOK as string[];
-      if (vubook?.includes('tabletSettings')) {
-        // Handle specific logic here
-      }
-      this.showTable = true;
-    });
   }
 
   private openDialog(data: any): void {
@@ -249,13 +239,13 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   createNote(SensorId: string): void {
     const note = new Note();
-    const data = { sensor: { SensorId }, note, flow: 'create note' };
+    const data = { sensor: { SensorId }, note, flow: 'create-note' };
     this.openDialog(data);
   }
 
   editNote(note: Note): void {
     const SensorId = note.SensorId;
-    const data = { sensor: { SensorId }, note, flow: 'update note' };
+    const data = { sensor: { SensorId }, note, flow: 'update-note' };
     this.openDialog(data);
   }
 
@@ -323,7 +313,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   replaceSensor(SensorId: string): void {
     const note = new Note();
-    const data = { sensor: { SensorId }, note, flow: 'Replace Sensor' };
+    const data = { sensor: { SensorId }, note, flow: 'replace-sensor' };
     this.openDialog(data);
   }
 
@@ -410,10 +400,10 @@ export class ViewSensorPage extends BasePage implements OnInit {
   handlePageEvent(e: PageEvent): void {
     this.pageSize = e.pageSize;
     this.pageIndex = e.pageIndex;
-    this.loadSensorsLastMessage();
+    this.loadSensorRecentMessages();
   }
 
-  private loadSensorsLastMessage(reset?: boolean): void {
+  private loadSensorRecentMessages(reset?: boolean): void {
     const params = new QueryParams();
 
     if (reset) this.pageIndex = 0;

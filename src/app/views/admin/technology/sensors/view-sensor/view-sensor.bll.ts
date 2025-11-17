@@ -21,9 +21,6 @@ export class ViewSensorBll extends BaseBll {
   private sensorSubject = new Subject<any>();
   sensor$ = this.sensorSubject.asObservable();
 
-  private mapSubject = new Subject<any>();
-  map$ = this.mapSubject.asObservable();
-
   private notesSubject = new Subject<Note[]>();
   notes$ = this.notesSubject.asObservable();
 
@@ -52,9 +49,7 @@ export class ViewSensorBll extends BaseBll {
             this.notFound = true;
             return;
           }
-          this.mapData = data.map;
           this.sensorSubject.next(data);
-          this.mapSubject.next(this.mapData);
           this.laodNotes(id);
         },
         error: (error: any) => {

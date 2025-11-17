@@ -559,12 +559,12 @@ export class MapService extends Base {
       geometry: new Point([x, y]),
     });
 
-    const colorIndex = layer.is_down === '1' ? -2 : Number(layer.gatewayChannel);
+    const colorIndex = layer.is_down == '1' ? -2 : Number(layer.gatewayChannel);
 
     // Set the style based on the conditions
     if (layer.gatewayIP == null) {
       feature.setStyle([this.getFeatureImageStyle(-6, '../assets/icon/svg/gateway.svg')]); // Make sure gatewayImage is defined or imported
-    } else if (layer.is_down === '1') {
+    } else if (layer.is_down == '1') {
       feature.setStyle(this.getFeatureImageStyle(colorIndex, '../assets/icon/svg/gateway.svg'));
     } else if (!layer.sensors) {
       feature.setStyle([this.getFeatureImageStyle(colorIndex, '../assets/icon/svg/gateway.svg'), this.getStatusFeatureImageStyle()]);
@@ -583,7 +583,7 @@ export class MapService extends Base {
 
     const sensorChannel = channelIpMap[layer.sensorIP];
 
-    const colorIndex = layer.is_down === '1' ? -2 : sensorChannel || -1;
+    const colorIndex = layer.is_down == '1' ? -2 : sensorChannel || -1;
     const geometry = layer.geometry;
 
     let x: number;
@@ -604,7 +604,7 @@ export class MapService extends Base {
     if ((layer.sensorIP == null || !layer.sensorIP)) {
       this.sensorColorIndexes[layer.SensorId] = -6;
       feature.setStyle(this.getFeatureImageStyle(-6, '../assets/icon/svg/vu-ai-sensor.svg'));
-    } else if (layer.is_down === '1') {
+    } else if (layer.is_down == '1') {
       this.sensorColorIndexes[layer.SensorId] = -2;
       feature.setStyle(this.getFeatureImageStyle(-2, '../assets/icon/svg/vu-ai-sensor.svg'));
     } else if (layer.sensorIP && (!Object.values(gateWayNetworkIdArr).includes(layer.NetworkId) || !Object.values(gateWayIPArr).includes(layer.sensorIP))) {
@@ -625,7 +625,7 @@ export class MapService extends Base {
   createVuSensorFeature(layer: any): Feature {
     const feature = new Feature();
     const numberPattern = /\d+(.\d+)*/g;
-    const colorIndex = layer.is_down === '1' ? -2 : -3;
+    const colorIndex = layer.is_down == '1' ? -2 : -3;
     const geometry = layer.geometry;
 
     let x: number;
@@ -656,7 +656,7 @@ export class MapService extends Base {
     if ((layer.sensorIP == null || !layer.sensorIP)) {
       this.sensorColorIndexes[layer.SensorId] = -6;
       feature.setStyle(this.getFeatureImageStyle(-6, '../assets/icon/svg/vu-sensor.svg'));
-    } else if (layer.is_down === '1') {
+    } else if (layer.is_down == '1') {
       this.sensorColorIndexes[layer.SensorId] = -2;
       feature.setStyle(this.getFeatureImageStyle(-2, '../assets/icon/svg/vu-sensor.svg'));
     } else {
@@ -672,7 +672,7 @@ export class MapService extends Base {
     const feature = new Feature();
     const numberPattern = /\d+(.\d+)*/g;
 
-    const colorIndex = layer.is_down === '1' ? -2 : -3;
+    const colorIndex = layer.is_down == '1' ? -2 : -3;
     const geometry = layer.geometry;
 
     let x: number;
@@ -746,7 +746,7 @@ export class MapService extends Base {
     const numberPattern = /\d+(.\d+)*/g;
     const feature = new Feature();
 
-    const colorIndex = layer.is_down === '1' ? -2 : -3;
+    const colorIndex = layer.is_down == '1' ? -2 : -3;
     const geometry = layer.geometry;
 
     let x: number;

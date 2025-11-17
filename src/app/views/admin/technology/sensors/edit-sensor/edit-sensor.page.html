@@ -259,7 +259,7 @@
           <p class="text-gray-800 font-medium text-sm py-1 group-by">Count Direction</p>
           <ion-segment class="custom-segment" [(ngModel)]="sensor.direction">
             <ion-segment-button value="1" class="p-1">
-              <ion-label class="text-gray-500" [class.text-primary]="sensor.direction === '1'">
+              <ion-label class="text-gray-500" [class.text-primary]="sensor.direction == '1'">
                 Reverse
               </ion-label>
             </ion-segment-button>

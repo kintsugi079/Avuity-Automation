@@ -9,6 +9,10 @@ export abstract class Base extends Destroyer {
         super();
     }
 
+    $safe(value: any): any {
+        return value == 'null' ? null : value;
+    }
+
     stopEvent(event: any): void {
         stopEvent(event);
     }
