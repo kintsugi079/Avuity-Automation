@@ -1,8 +1,6 @@
 .mat-mdc-table {
   width: 100%;
-  border-top: 1px solid #e0e0e0;
-  border-left: 1px solid #e0e0e0;
-  border-collapse: separate;
+  border: 1px solid #e0e0e0;
 
   th {
     font-weight: bold;
@@ -64,10 +62,6 @@
   width: 150px;
   height: 10px;
 }
-
-// span {
-//   white-space: nowrap !important;
-// }
 
 .gateway-map {
   height: 540px;
