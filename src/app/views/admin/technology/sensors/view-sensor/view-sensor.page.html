@@ -15,7 +15,7 @@
     </ion-label>
   </div>
 
-  <div *ngIf="!bll.notFound && !isLoading" class="content w-full flex flex-col bg-[#ECECFB]">
+  <div *ngIf="!bll.notFound" class="content w-full flex flex-col bg-[#ECECFB]">
     <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
       <div class="flex flex-col w-full space-y-2">
         <div class="flex space-x-2 items-center pb-4 justify-between">
@@ -396,13 +396,13 @@
               [pageSize]="pageSize" [pageIndex]="pageIndex" (page)="handlePageEvent($event)">
             </pager>
           </div>
-
-          <section *ngIf="hasMap">
-            <div class="w-full occupancy-map" id="map-container">
-              <div class="w-full h-full" id="sensor-map"></div>
-            </div>
-          </section>
         </ng-container>
+
+        <section>
+          <div class="w-full sensor-map">
+            <div class="w-full h-full" id="sensor-map"></div>
+          </div>
+        </section>
       </div>
     </div>
   </div>

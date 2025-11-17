@@ -17,7 +17,7 @@ import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/
 import { PagerComponent } from '../../../../shared/pager/pager.component';
 import { SensorDialogComponent } from '../sensor-dialog/sensor-dialog.component';
 import { SensorsBll } from '../sensors.bll';
-import { FilterParams, LastSensorMessage, MapData, MessagesResponse, Note, QueryParams, Sensor } from '../sensors.model';
+import { FilterParams, LastSensorMessage, MessagesResponse, Note, QueryParams, Sensor } from '../sensors.model';
 import { ViewSensorBll } from './view-sensor.bll';
 
 @Component({
@@ -52,8 +52,6 @@ export class ViewSensorPage extends BasePage implements OnInit {
   sensor: Sensor;
 
   map: Map;
-
-  mapData: MapData;
 
   notes: Note[] = [];
 
@@ -148,25 +146,42 @@ export class ViewSensorPage extends BasePage implements OnInit {
     }));
   }
 
+  protected onDestroy(): void {
+    this.clearMap();
+    super.onDestroy();
+  }
+
+  private clearMap(): void {
+    const map = this.map;
+    if (!map) return;
+    const mapLayers = [...map.getLayers().getArray()];
+    mapLayers.forEach(layer => {
+      map.removeLayer(layer);
+    });
+    map.setTarget(null);
+    map.dispose();
+    this.map = null;
+  }
+
   private drawSensorMap(res: any): void {
     if (res?.length > 0) {
 
       this.hasMap = true;
 
-      this.mapData = res[0];
+      const mapData = res[0];
 
-      this.map = this.mapService.generateMap(this.mapData, 'sensor-map');
+      this.map = this.mapService.generateMap(mapData, 'sensor-map');
 
       const layerInfoArray: any[] = [];
 
       const layerInfo: any = {
         data: {
-          LayerId: this.mapData.LayerId,
-          layerName: this.mapData.layerName,
-          layerType: this.mapData.layerType,
-          layerIcon: this.mapData.layerIcon,
-          layerLatLng: this.mapData.layerLatLng,
-          layerBounds: this.mapData.layerBounds
+          LayerId: mapData.LayerId,
+          layerName: mapData.layerName,
+          layerType: mapData.layerType,
+          layerIcon: mapData.layerIcon,
+          layerLatLng: mapData.layerLatLng,
+          layerBounds: mapData.layerBounds
         }
       };
 
