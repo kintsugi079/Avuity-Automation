@@ -9,8 +9,9 @@ export abstract class Base extends Destroyer {
         super();
     }
 
+    // for html template use only
     $safe(value: any): any {
-        return value == 'null' ? null : value;
+        return (value == 'null' || value == 'undefined') ? null : value;
     }
 
     stopEvent(event: any): void {

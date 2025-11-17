@@ -58,7 +58,7 @@
                 Uptime
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.updatedTs || '(not set)' }}
+                {{ $safe(sensor?.updatedTs) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -82,7 +82,7 @@
                 Network Name
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.networkName || '(not set)' }}
+                {{ $safe(sensor?.networkName) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -90,7 +90,7 @@
                 Area Name
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.areaName || '(not set)' }}
+                {{ $safe(sensor?.areaName) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -98,7 +98,7 @@
                 Sensor Type Name
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.sensorTypeName || '(not set)' }}
+                {{ $safe(sensor?.sensorTypeName) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -106,7 +106,7 @@
                 VuAI Sensor Type
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.vuaiSensor?.VuAiSensorTypeName || '(not set)' }}
+                {{ $safe(sensor?.vuaiSensor?.VuAiSensorTypeName) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -130,7 +130,7 @@
                 Sensor Status
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.sensorStatusMessages || '(not set)' }}
+                {{ $safe(sensor?.sensorStatusMessages) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -170,7 +170,7 @@
                 Rssi Tolerance
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.rssiTolerance || '(not set)' }}
+                {{ $safe(sensor?.rssiTolerance) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -178,7 +178,7 @@
                 In Count
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.inCnt || '(not set)' }}
+                {{ $safe(sensor?.inCnt) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -186,7 +186,7 @@
                 Out Count
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.outCnt || '(not set)' }}
+                {{ $safe(sensor?.outCnt) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -194,7 +194,7 @@
                 Last Logged Device/room Temperature
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.baseDbs || '(not set)' }}
+                {{ $safe(sensor?.baseDbs) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -202,7 +202,7 @@
                 Last Logged Audio Level
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.dbs || '(not set)' }}
+                {{ $safe(sensor?.dbs) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -210,7 +210,7 @@
                 Last Msg ID
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.lastMsgId || '(not set)' }}
+                {{ $safe(sensor?.lastMsgId) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -234,7 +234,7 @@
                 Firmware Version
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.firmware || '(not set)' }}
+                {{ $safe(sensor?.firmware) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -325,7 +325,8 @@
                 <!-- Index Column -->
                 <ng-container matColumnDef="index" sticky>
                   <th mat-header-cell *matHeaderCellDef> No. </th>
-                  <td mat-cell *matCellDef="let i = index"> {{rowIndex(i)}}
+                  <td mat-cell *matCellDef="let i = index">
+                    {{rowIndex(i)}}
                   </td>
                 </ng-container>
 
@@ -341,7 +342,7 @@
                 <ng-container matColumnDef="ip">
                   <th mat-header-cell *matHeaderCellDef> IP </th>
                   <td mat-cell *matCellDef="let a">
-                    {{ a.ip ? a.ip : '(not set)' }}
+                    {{ a.ip || '(not set)' }}
                   </td>
                 </ng-container>
 
@@ -357,7 +358,7 @@
                 <ng-container matColumnDef="status">
                   <th mat-header-cell *matHeaderCellDef> Status </th>
                   <td mat-cell *matCellDef="let a">
-                    {{ a.status ? a.status : '(not set)' }}
+                    {{ a.status || '(not set)' }}
                   </td>
                 </ng-container>
 
@@ -365,20 +366,24 @@
                 <ng-container matColumnDef="count">
                   <th mat-header-cell *matHeaderCellDef> InCount/OutCount </th>
                   <td mat-cell *matCellDef="let a">
-                    {{ a.count ? a.count : '(not set)' }}
+                    {{ a.count || '(not set)' }}
                   </td>
                 </ng-container>
 
                 <!-- Occupancy Column -->
                 <ng-container matColumnDef="occupancy">
                   <th mat-header-cell *matHeaderCellDef> Occupancy </th>
-                  <td mat-cell *matCellDef="let a"> {{ a.occupancy ? a.occupancy : '(not set)' }} </td>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.occupancy || '(not set)' }}
+                  </td>
                 </ng-container>
 
                 <!-- Uptime Column -->
                 <ng-container matColumnDef="uptime">
                   <th mat-header-cell *matHeaderCellDef> Uptime </th>
-                  <td mat-cell *matCellDef="let a"> {{ a.uptime ? a.uptime : '(not set)' }} </td>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.uptime || '(not set)' }}
+                  </td>
                 </ng-container>
 
                 <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></tr>
