@@ -397,8 +397,8 @@
               <no-data-found *ngIf="!isLoading && totalCount == 0"></no-data-found>
             </section>
             <span class="flex-grow"></span>
-            <pager [disabled]="isLoading" [length]="totalCount || 10" [pageSize]="pageSize" [pageIndex]="pageIndex"
-              (page)="handlePageEvent($event)">
+            <pager *ngIf="!!totalCount" [disabled]="isLoading" [length]="totalCount" [pageSize]="pageSize"
+              [pageIndex]="pageIndex" (page)="handlePageEvent($event)">
             </pager>
           </div>
         </ng-container>
