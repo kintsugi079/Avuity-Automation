@@ -290,7 +290,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
       });
   }
 
-  deleteSensor(sensor: Sensor, _event?: any) {
+  deleteSensor(sensor: Sensor): void {
     const dialogId = 'delete-confirmation-dialog';
     let dialogRef = this.dialog.getDialogById(dialogId);
     if (dialogRef) {

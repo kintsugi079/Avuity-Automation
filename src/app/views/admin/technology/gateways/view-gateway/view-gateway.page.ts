@@ -227,7 +227,7 @@ export class ViewGatewayPage extends BasePage implements OnInit {
       });
   }
 
-  deleteGateway(gateway: Gateway, event?: any) {
+  deleteGateway(gateway: Gateway): void {
     const dialogId = 'delete-confirmation-dialog';
     let dialogRef = this.dialog.getDialogById(dialogId);
     if (dialogRef) {

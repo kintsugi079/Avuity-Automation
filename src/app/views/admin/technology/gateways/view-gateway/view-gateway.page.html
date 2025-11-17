@@ -7,31 +7,29 @@
   <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
-<ion-content>
+<ion-content style="--background: #ececfb">
   <div class="content w-full flex flex-col bg-[#ECECFB]">
-    <div class="bg-white m-4 p-4 mb-0 rounded-md border-2 border-[#EDEDED]">
+    <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
       <div class="flex flex-col w-full space-y-2">
         <div class="flex space-x-2 items-center pb-4 justify-between">
           <!-- Left-aligned buttons -->
           <div class="flex space-x-2 items-center justify-start">
-            <button [disabled]="isLoading" matButton="filled" color="primary" cdkFocusInitial
-              (click)="onUpdate(gateway.GatewayId)">
+            <button [disabled]="isLoading" matButton="filled" color="primary" (click)="onUpdate(gateway.GatewayId)">
               Update
             </button>
-            <button [disabled]="isLoading" matButton="filled" color="primary" cdkFocusInitial
-              (click)="deleteGateway(gateway, $event)">
+            <button [disabled]="isLoading" matButton="filled" color="primary" (click)="deleteGateway(gateway)">
               Delete
             </button>
           </div>
 
           <!-- Right-aligned buttons -->
           <div class="flex space-x-2 items-center justify-end">
-            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading" matButton="filled"
-              color="primary" cdkFocusInitial (click)="reclaimSensor(gateway.vuaiGateway.Id)">
+            <button *ngIf="gateway?.gatewayType == 'vuai'" [disabled]="isLoading" matButton="filled" color="primary"
+              (click)="reclaimSensor(gateway.vuaiGateway.Id)">
               Reclaim Sensors
             </button>
-            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading" matButton="filled"
-              color="primary" cdkFocusInitial (click)="resetSensor(gateway.vuaiGateway.Id)">
+            <button *ngIf="gateway?.gatewayType == 'vuai'" [disabled]="isLoading" matButton="filled" color="primary"
+              (click)="resetSensor(gateway.vuaiGateway.Id)">
               Reset Sensors
             </button>
             <button [disabled]="isLoading" matButton="outlined" color="basic" (click)="onCancel()">
@@ -47,7 +45,7 @@
                 Network
               </th>
               <td class="px-6 py-4 border">
-                {{gateway?.networkName}}
+                {{ $safe(gateway?.networkName) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -55,7 +53,7 @@
                 Gateway Code
               </th>
               <td class="px-6 py-4 border">
-                {{gateway?.gatewayCode}}
+                {{ $safe(gateway?.gatewayCode) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -63,7 +61,7 @@
                 Gateway Name
               </th>
               <td class="px-6 py-4 border">
-                {{gateway?.gatewayName}}
+                {{ $safe(gateway?.gatewayName) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -71,7 +69,8 @@
                 MAC Address
               </th>
               <td class="px-6 py-4 border">
-                {{gateway?.gatewayType === 'vuai'? gateway?.vuaiGateway.mac_address:gateway?.gatewayMAC}}
+                {{ (gateway?.gatewayType == 'vuai' ? gateway?.vuaiGateway?.mac_address
+                : gateway?.gatewayMAC) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -96,12 +95,12 @@
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50"
-              *ngIf="gateway?.gatewayType==='pir' || gateway?.gatewayType==='mspir'">
+              *ngIf="gateway?.gatewayType == 'pir' || gateway?.gatewayType == 'mspir'">
               <th scope="row" class="px-6 py-4 whitespace-nowrap border">
                 Power
               </th>
               <td class="px-6 py-4 border">
-                {{ gateway?.power || '(not set)' }}
+                {{ $safe(gateway?.power) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='vuai'">
@@ -117,7 +116,7 @@
                 IP
               </th>
               <td class="px-6 py-4 border">
-                {{ gateway?.vuaiGateway.ip || '(not set)' }}
+                {{ $safe(gateway?.vuaiGateway?.ip) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='vuai'">
@@ -125,7 +124,7 @@
                 Uptime
               </th>
               <td class="px-6 py-4 border">
-                {{ gateway?.vuaiGateway.uptime || '(not set)' }}
+                {{ $safe(gateway?.vuaiGateway?.uptime) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='vuai'">
@@ -133,7 +132,7 @@
                 Image Processed
               </th>
               <td class="px-6 py-4 border">
-                {{ gateway?.vuaiGateway.img_processed || '(not set)' }}
+                {{ $safe(gateway?.vuaiGateway?.img_processed) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='vuai'">
@@ -141,8 +140,8 @@
                 AVG Process Time
               </th>
               <td class="px-6 py-4 border">
-                {{ (gateway?.vuaiGateway.avg_proc && gateway?.vuaiGateway.avg_proc !== '0') ?
-                gateway?.vuaiGateway.avg_proc : '(not set)' }}
+                {{ (gateway?.vuaiGateway?.avg_proc && gateway?.vuaiGateway?.avg_proc !== '0') ?
+                gateway?.vuaiGateway?.avg_proc : '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='vuai'">
@@ -150,7 +149,7 @@
                 Status
               </th>
               <td class="px-6 py-4 border">
-                {{ gateway?.vuaiGateway.status || '(not set)' }}
+                {{ $safe(gateway?.vuaiGateway?.status) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -158,7 +157,7 @@
                 Last Check-in
               </th>
               <td class="px-6 py-4 border">
-                {{getTimestamp(gateway?.updatedTs)}}
+                {{ gateway?.updatedTs ? getTimestamp(gateway?.updatedTs) : '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='vuai'">
@@ -166,7 +165,7 @@
                 Firmware
               </th>
               <td class="px-6 py-4 border">
-                {{ gateway?.vuaiGateway.firmware || '(not set)' }}
+                {{ $safe(gateway?.vuaiGateway.firmware) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
@@ -174,7 +173,7 @@
                 Switch and Port
               </th>
               <td class="px-6 py-4 border">
-                {{ gateway?.switch_and_port || '(not set)' }}
+                {{ $safe(gateway?.switch_and_port) || '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50 " *ngIf="gateway?.gatewayType==='vuai'">
@@ -185,10 +184,10 @@
                 <span class="bg-green-600 p-1 text-white mr-1" *ngIf="gateway?.vuaiGateway.enable_wifi == '1'">
                   On
                 </span>
-                <span class="bg-red-600 p-1 text-white mr-1" *ngIf="gateway?.vuaiGateway.enable_wifi === '0'">
+                <span class="bg-red-600 p-1 text-white mr-1" *ngIf="gateway?.vuaiGateway.enable_wifi == '0'">
                   Off
                 </span>
-                SSID: {{ gateway?.vuaiGateway.wifi_ssid || '(not set)' }}
+                SSID: {{ $safe(gateway?.vuaiGateway.wifi_ssid) || '(not set)' }}
               </td>
             </tr>
           </table>
@@ -221,7 +220,7 @@
                   Timestamp
                 </th>
                 <td mat-cell *matCellDef="let a">
-                  <span class="cursor-pointer hover:text-primary">{{getTimestamp(a.ts)}}</span>
+                  {{ a.ts ? getTimestamp(a.ts) : '(not set)' }}
                 </td>
               </ng-container>
 
