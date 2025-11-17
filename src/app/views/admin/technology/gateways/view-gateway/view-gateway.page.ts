@@ -14,7 +14,7 @@ import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-c
 import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/no-data-found.component';
 import { GatewayDialogComponent } from '../gateway-dialog/gateway-dialog.component';
 import { GatewaysBll } from '../gateways.bll';
-import { Gateway, GatewayVM, MapData, Note } from '../gateways.model';
+import { Gateway, GatewayVM, Note } from '../gateways.model';
 import { ViewGatewayBll } from './view-gateway.bll';
 
 @Component({
@@ -43,27 +43,27 @@ export class ViewGatewayPage extends BasePage implements OnInit {
 
   map: Map;
 
-  mapData: MapData;
-
   hasMap: boolean = true;
 
   notes: Note[] = [];
 
   dataSourceNotes: MatTableDataSource<any>;
 
+  private userRoleName: string;
+
   get gatewayData(): Gateway {
     return this.gateway;
   }
 
-  get allowed(): boolean {
-    return true;
-  }
-
-  innerDisplayedColumns = [
+  innerDisplayedColumns: string[] = [
     'note',
     'ts',
     'star'
   ];
+
+  get isAvutyAdminRole(): boolean {
+    return this.userRoleName == 'AVUITY_ADMIN';
+  }
 
   constructor(
     private dialog: MatDialog,
@@ -73,6 +73,7 @@ export class ViewGatewayPage extends BasePage implements OnInit {
     public gatewaysBll: GatewaysBll
   ) {
     super(bll);
+    this.getUserRole();
   }
 
   ngOnInit(): void {
@@ -80,41 +81,9 @@ export class ViewGatewayPage extends BasePage implements OnInit {
     this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
     this.addSubscription(this.bll.gateway$.subscribe(res => {
       if (res) {
-        this.gateway = res[0];
+        this.gateway = res.items[0];
       }
-    }));
-
-    this.addSubscription(this.bll.map$.subscribe(res => {
-      if (res && res.length > 0) {
-
-        this.hasMap = true;
-
-        this.mapData = res[0];
-
-        const id: string = 'gateway-map';
-        this.map = this.mapService.generateMap(this.mapData, id);
-
-        const layerInfoArray: any[] = [];
-
-        const layerInfo: any = {
-          data: {
-            LayerId: this.mapData.LayerId,
-            layerName: this.mapData.layerName,
-            layerType: this.mapData.layerType,
-            layerIcon: this.mapData.layerIcon,
-            layerLatLng: this.mapData.layerLatLng,
-            layerBounds: this.mapData.layerBounds
-          }
-        };
-
-        layerInfoArray.push(layerInfo);
-
-        const features = this.mapService.createFeatures(layerInfoArray);
-        this.map.getLayers().extend([features]);
-      }
-      else {
-        this.hasMap = false;
-      }
+      this.drawMap(res?.map);
     }));
 
     this.addSubscription(this.bll.notes$.subscribe(res => {
@@ -123,6 +92,60 @@ export class ViewGatewayPage extends BasePage implements OnInit {
 
     this.id = this.bll.route.snapshot.paramMap.get('id');
     this.bll.loadGateway(this.id);
+  }
+
+  protected onDestroy(): void {
+    this.clearMap();
+    super.onDestroy();
+  }
+
+  private clearMap(): void {
+    const map = this.map;
+    if (!map) return;
+    const mapLayers = [...map.getLayers().getArray()];
+    mapLayers.forEach(layer => {
+      map.removeLayer(layer);
+    });
+    map.setTarget(null);
+    map.dispose();
+    this.map = null;
+  }
+
+  private drawMap(res: any): void {
+    if (res?.length) {
+
+      this.hasMap = true;
+
+      const mapData = res[0];
+
+      this.map = this.mapService.generateMap(mapData, 'gateway-map');
+
+      const layerInfoArray: any[] = [];
+
+      const layerInfo: any = {
+        data: {
+          LayerId: mapData.LayerId,
+          layerName: mapData.layerName,
+          layerType: mapData.layerType,
+          layerIcon: mapData.layerIcon,
+          layerLatLng: mapData.layerLatLng,
+          layerBounds: mapData.layerBounds
+        }
+      };
+
+      layerInfoArray.push(layerInfo);
+
+      const features = this.mapService.createFeatures(layerInfoArray);
+      this.map.getLayers().extend([features]);
+    } else {
+      this.hasMap = false;
+    }
+  }
+
+  private async getUserRole(): Promise<void> {
+    await this.bll.storage.getUser().then((res: any) => {
+      this.userRoleName = res?.role;
+    });
   }
 
   onSortChange(sort: Sort): void {

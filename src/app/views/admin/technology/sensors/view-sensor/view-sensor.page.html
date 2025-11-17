@@ -257,7 +257,7 @@
           </table>
         </section>
 
-        <ng-container *ngIf="isAvutyAdmin">
+        <ng-container *ngIf="isAvutyAdminRole">
           <div class="flex justify-between items-center pt-4">
             <h4>Sensor Notes</h4>
             <div>
@@ -403,7 +403,7 @@
           </div>
         </ng-container>
 
-        <section>
+        <section *ngIf="hasMap">
           <div class="w-full sensor-map mt-6">
             <div class="w-full h-full" id="sensor-map"></div>
           </div>

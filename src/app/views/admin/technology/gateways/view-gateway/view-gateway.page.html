@@ -14,11 +14,11 @@
         <div class="flex space-x-2 items-center pb-4 justify-between">
           <!-- Left-aligned buttons -->
           <div class="flex space-x-2 items-center justify-start">
-            <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
+            <button [disabled]="isLoading" matButton="filled" color="primary" cdkFocusInitial
               (click)="onUpdate(gateway.GatewayId)">
               Update
             </button>
-            <button [disabled]="isLoading || !allowed" matButton="filled" color="primary" cdkFocusInitial
+            <button [disabled]="isLoading" matButton="filled" color="primary" cdkFocusInitial
               (click)="deleteGateway(gateway, $event)">
               Delete
             </button>
@@ -26,11 +26,11 @@
 
           <!-- Right-aligned buttons -->
           <div class="flex space-x-2 items-center justify-end">
-            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading || !allowed" matButton="filled"
+            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading" matButton="filled"
               color="primary" cdkFocusInitial (click)="reclaimSensor(gateway.vuaiGateway.Id)">
               Reclaim Sensors
             </button>
-            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading || !allowed" matButton="filled"
+            <button *ngIf="gateway?.gatewayType==='vuai'" [disabled]="isLoading" matButton="filled"
               color="primary" cdkFocusInitial (click)="resetSensor(gateway.vuaiGateway.Id)">
               Reset Sensors
             </button>
@@ -193,66 +193,68 @@
             </tr>
           </table>
         </section>
-        <div class="flex justify-between items-center pt-4">
-          <h4>Gateway Notes</h4>
-          <div>
-            <button matButton="filled" color="primary" (click)="createNote(gateway?.GatewayId)">
-              New Note
-            </button>
+
+        <ng-container *ngIf="isAvutyAdminRole">
+          <div class="flex justify-between items-center pt-4">
+            <h4>Gateway Notes</h4>
+            <div>
+              <button matButton="filled" color="primary" (click)="createNote(gateway?.GatewayId)">
+                New Note
+              </button>
+            </div>
           </div>
-        </div>
-        <section>
-          <table mat-table [dataSource]="dataSourceNotes" matSort (matSortChange)="onSortChange($event)">
-            <!-- Floor id Column -->
-            <ng-container matColumnDef="note">
-              <th mat-header-cell *matHeaderCellDef mat-sort-header>
-                Note
-              </th>
-              <td mat-cell *matCellDef="let a">
-                {{a.note}}
-              </td>
-            </ng-container>
+          <section>
+            <table mat-table [dataSource]="dataSourceNotes" matSort (matSortChange)="onSortChange($event)">
+              <!-- Floor id Column -->
+              <ng-container matColumnDef="note">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Note
+                </th>
+                <td mat-cell *matCellDef="let a">
+                  {{a.note}}
+                </td>
+              </ng-container>
 
-            <!-- Floor Name Column -->
-            <ng-container matColumnDef="ts">
-              <th mat-header-cell *matHeaderCellDef mat-sort-header>
-                Timestamp
-              </th>
-              <td mat-cell *matCellDef="let a">
-                <span class="cursor-pointer hover:text-primary">{{getTimestamp(a.ts)}}</span>
-              </td>
-            </ng-container>
+              <!-- Floor Name Column -->
+              <ng-container matColumnDef="ts">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                  Timestamp
+                </th>
+                <td mat-cell *matCellDef="let a">
+                  <span class="cursor-pointer hover:text-primary">{{getTimestamp(a.ts)}}</span>
+                </td>
+              </ng-container>
 
-            <!-- Star Column -->
-            <ng-container matColumnDef="star" stickyEnd>
-              <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
-              <td class="items-center justify-center" mat-cell *matCellDef="let row;">
+              <!-- Star Column -->
+              <ng-container matColumnDef="star" stickyEnd>
+                <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+                <td class="items-center justify-center" mat-cell *matCellDef="let row;">
 
-                <button [disabled]="!allowed" matIconButton color="primary" class="small-icon-button"
-                  (click)="editNote(row)">
-                  <mat-icon>edit</mat-icon>
-                </button>
+                  <button matIconButton color="primary" class="small-icon-button" (click)="editNote(row)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
 
-                <button [disabled]="!allowed" id="delete-{{row.FloorId}}" matIconButton color="warn"
-                  class="small-icon-button" (click)="deleteNote(row)">
-                  <mat-icon>delete</mat-icon>
-                </button>
-              </td>
-            </ng-container>
+                  <button matIconButton color="warn" class="small-icon-button" (click)="deleteNote(row)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
 
-            <tr class="bg-gray-50" mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
-            <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
-              *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
+              <tr class="bg-gray-50" mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
+              <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
+                *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
 
-          </table>
-          <div *ngIf="isLoading && !bll.notesData?.length" class="w-full p-3">
-            <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
-          </div>
+            </table>
+            <div *ngIf="isLoading && !bll.notesData?.length" class="w-full p-3">
+              <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
+            </div>
 
-          <no-data-found *ngIf="!isLoading && bll.notesData?.length == 0"></no-data-found>
-        </section>
+            <no-data-found *ngIf="!isLoading && bll.notesData?.length == 0"></no-data-found>
+          </section>
+        </ng-container>
+
         <section *ngIf="hasMap">
-          <div class="w-full occupancy-map" id="map-container">
+          <div class="w-full gateway-map mt-6">
             <div class="w-full h-full" id="gateway-map"></div>
           </div>
         </section>

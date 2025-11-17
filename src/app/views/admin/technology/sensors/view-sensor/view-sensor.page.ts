@@ -107,7 +107,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
     return this.bll.route.snapshot.paramMap.get('id');
   }
 
-  get isAvutyAdmin(): boolean {
+  get isAvutyAdminRole(): boolean {
     return this.userRoleName == 'AVUITY_ADMIN';
   }
 
@@ -137,8 +137,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
       if (res) {
         this.sensor = res;
         this.loadSensorRecentMessages();
-        this.drawSensorMap(res.map);
       }
+      this.drawMap(res?.map);
     }));
 
     this.addSubscription(this.bll.notes$.subscribe(res => {
@@ -163,8 +163,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
     this.map = null;
   }
 
-  private drawSensorMap(res: any): void {
-    if (res?.length > 0) {
+  private drawMap(res: any): void {
+    if (res?.length) {
 
       this.hasMap = true;
 
@@ -195,10 +195,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
   }
 
   private async getUserRole(): Promise<void> {
-    await this.bll.storage.getUser().then((res) => {
-      if (res) {
-        this.userRoleName = res.role;
-      }
+    await this.bll.storage.getUser().then((res: any) => {
+      this.userRoleName = res?.role;
     });
   }
 

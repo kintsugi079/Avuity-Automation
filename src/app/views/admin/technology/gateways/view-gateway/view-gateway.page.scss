@@ -1,9 +1,3 @@
-.mat-mdc-dialog-content {
-  display: flex !important;
-  overflow-x: hidden;
-  min-height: 300px;
-}
-
 .mat-mdc-table {
   width: 100%;
   border-top: 1px solid #e0e0e0;
@@ -71,11 +65,11 @@
   height: 10px;
 }
 
-span {
-  white-space: nowrap !important;
-}
+// span {
+//   white-space: nowrap !important;
+// }
 
-.occupancy-map {
+.gateway-map {
   height: 540px;
 }
 
@@ -116,7 +110,7 @@ mat-icon {
     font-size: 16px;
   }
 
-  .occupancy-map {
+  .gateway-map {
     height: 340px;
   }
 }
@@ -130,7 +124,7 @@ mat-icon {
     margin-top: 18px;
   }
 
-  .occupancy-map {
+  .gateway-map {
     height: 300px;
   }
 }
@@ -148,7 +142,7 @@ mat-icon {
     font-size: 14px;
   }
 
-  .occupancy-map {
+  .gateway-map {
     height: 250px;
   }
 

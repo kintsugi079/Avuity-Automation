@@ -10,8 +10,6 @@ export class ViewGatewayBll extends BaseBll {
 
   gatewayData: any = {};
 
-  mapData: MapData[];
-
   notesData: any = {};
 
   private loadingSubject = new Subject<boolean>();
@@ -19,9 +17,6 @@ export class ViewGatewayBll extends BaseBll {
 
   private gatewaySubject = new Subject<any>();
   public gateway$ = this.gatewaySubject.asObservable();
-
-  private mapSubject = new Subject<any>();
-  public map$ = this.mapSubject.asObservable();
 
   private notesSubject = new Subject<Note[]>();
   public notes$ = this.notesSubject.asObservable();
@@ -42,11 +37,7 @@ export class ViewGatewayBll extends BaseBll {
             return;
           }
           this.gatewayData = res.items;
-          this.mapData = res.map;
-
-          this.gatewaySubject.next(this.gatewayData);
-          this.mapSubject.next(this.mapData);
-
+          this.gatewaySubject.next(res);
           this.loadNotes(id);
         },
         error: this.errorFn
