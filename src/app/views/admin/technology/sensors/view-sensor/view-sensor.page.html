@@ -135,7 +135,7 @@
                 Last Logged Message
               </th>
               <td class="px-6 py-4 border">
-                {{ sensor?.lastLogTs +' ('+ sensor?.lastLogTsDiff+')' || '(not set)' }}
+                {{ sensor?.lastLogTs ? (sensor?.lastLogTs + ' (' + sensor?.lastLogTsDiff + ')') : '(not set)' }}
               </td>
             </tr>
             <tr class="odd:bg-white even:bg-gray-50">
