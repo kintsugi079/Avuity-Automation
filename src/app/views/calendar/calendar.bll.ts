@@ -443,8 +443,6 @@ export class CalendarBll extends BaseBll {
       }
     }
 
-    console.log('_isDataPresent');
-
     if (_isDataPresent) {
       await this.openMyBookingsModal({
         breakpoints: [0, 0.2, 0.5, 1],
