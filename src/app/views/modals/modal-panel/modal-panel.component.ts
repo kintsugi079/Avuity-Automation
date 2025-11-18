@@ -127,7 +127,9 @@ export class ModalPanelComponent extends Base implements AfterViewInit {
   }
 
   private setParentOverflow(overflow: string): void {
-    this.element.parentElement.style.overflow = overflow;
+    if (this.element.parentElement.style) {
+      this.element.parentElement.style.overflow = overflow;
+    }
   }
 
   private isClickedInside(e: Event): boolean {
