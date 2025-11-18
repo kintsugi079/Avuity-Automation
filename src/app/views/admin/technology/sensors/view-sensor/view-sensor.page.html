@@ -4,7 +4,7 @@
       Sensor View - {{sensorId}}
     </ion-label>
   </div>
-  <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content style="--background: #ececfb">
@@ -263,8 +263,9 @@
               </button>
             </div>
           </div>
-          <section>
-            <table mat-table [dataSource]="dataSourceNotes" matSort (matSortChange)="onSortChange($event)">
+          <section class="table-container">
+            <table mat-table [dataSource]="dataSourceNotes" matSort (matSortChange)="onSortChange($event)"
+              [matSortDisabled]="isLoading || !bll.notesData?.length">
               <!-- Floor id Column -->
               <ng-container matColumnDef="note">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>
@@ -300,11 +301,11 @@
                 </td>
               </ng-container>
 
-              <tr class="bg-gray-50" mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
-              <tr class="odd:bg-white even:bg-gray-50 border-b" mat-row
-                *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
+              <tr mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
+              <tr mat-row *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
 
             </table>
+
             <div *ngIf="isLoading && !bll.notesData?.length" class="w-full p-3">
               <ion-skeleton-text [animated]="isLoading" class="w-full table-skeleton"></ion-skeleton-text>
             </div>
@@ -316,8 +317,9 @@
             <div class="flex justify-between items-center pt-4">
               <h4>Last Sensor Messages</h4>
             </div>
-            <section>
-              <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)">
+            <section class="table-container">
+              <table mat-table [dataSource]="dataSource" matSort (matSortChange)="onSort($event)"
+                [matSortDisabled]="isLoading || !totalCount">
 
                 <!-- Index Column -->
                 <ng-container matColumnDef="index" sticky>
