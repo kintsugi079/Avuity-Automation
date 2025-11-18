@@ -195,7 +195,7 @@ export class OrganizationBll extends BaseBll {
     }
 
     const user = await this.getMSALUserInfo(authInfo.accessToken);
-    this.storage.setUser(user); // Navigate user to home after login
+    await this.storage.setUser(user); // Navigate user to home after login
     this.nav.navigateRoot('tabs/home');
   }
 
@@ -247,14 +247,14 @@ export class OrganizationBll extends BaseBll {
       browser.close();
     });
     browser.on('loadstop')?.subscribe((_event: any) => {
-      browser.executeScript({ code: `document.getElementsByTagName('html')[0].innerHTML` }).then((value: string) => {
+      browser.executeScript({ code: `document.getElementsByTagName('html')[0].innerHTML` }).then(async (value: string) => {
         if (value) {
           const html = value[0].split('<body>')[1];
           const body = html.split('</body>')[0];
           const user = JSON.parse(body).user;
           browser.close();
           this.loadingSubject.next(false);
-          this.storage.setUser(user);
+          await this.storage.setUser(user);
           this.nav.navigateRoot('tabs/home');
         } else {
           browser.close();
