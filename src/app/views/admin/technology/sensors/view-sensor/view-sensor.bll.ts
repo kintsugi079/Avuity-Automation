@@ -50,7 +50,7 @@ export class ViewSensorBll extends BaseBll {
             return;
           }
           this.sensorSubject.next(data);
-          this.laodNotes(id);
+          this.loadNotes(id);
         },
         error: (error: any) => {
           switch (error.status) {
@@ -68,7 +68,7 @@ export class ViewSensorBll extends BaseBll {
       }), 'sensorSub');
   }
 
-  laodNotes(id?: string): void {
+  loadNotes(id?: string): void {
     this.loadingSubject.next(true);
     const url: string = `/sensor-note?SensorId=${id}`;
     this.addSubscription(this.api.get(url)
@@ -89,10 +89,10 @@ export class ViewSensorBll extends BaseBll {
     this.loadingSubject.next(true);
     const formData = new FormData();
     formData.append('id', id);
-    const url: string = `sensor-note/delete`;
+    const url: string = 'sensor-note/delete';
     this.addSubscription(this.api.post(url, formData)
       .pipe(take(1), finalize(() => {
-        this.laodNotes(sensorId)
+        this.loadNotes(sensorId)
       }))
       .subscribe({
         next: () => {
@@ -113,7 +113,7 @@ export class ViewSensorBll extends BaseBll {
     this.addSubscription(this.api.post(url, formData)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
-        next: (res: any) => {
+        next: (_res: any) => {
           if (this.isDestroyed) {
             return;
           }
@@ -139,7 +139,7 @@ export class ViewSensorBll extends BaseBll {
       }), 'dataSub');
   }
 
-  loadSensorRecentMessages(params: QueryParams): void {
+  loadRecentMessages(params: QueryParams): void {
     this.loadingSubject.next(true);
     const url = this.appendFilters('sensor/recent-messages?', params);
     this.addSubscription(this.api
