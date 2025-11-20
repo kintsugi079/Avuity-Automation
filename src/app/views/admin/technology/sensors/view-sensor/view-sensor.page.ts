@@ -11,7 +11,7 @@ import Map from 'ol/Map';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { MapService } from '../../../../../services/map/map.service';
-import { equalsIgnoreCase, safeValue } from '../../../../../utils/utils';
+import { equalsIgnoreCase, isUndefined, safeValue } from '../../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/no-data-found.component';
 import { PagerComponent } from '../../../../shared/pager/pager.component';
@@ -573,7 +573,7 @@ function createLogTable(jsonData: any, tableId: string, event: string): void {
     tr.appendChild(th);
 
     const td = document.createElement('td');
-    td.textContent = data || '(not set)'; // Handle missing values
+    td.textContent = !isUndefined(data) ? data : '(not set)'; // Handle missing values
     td.className = 'px-6 py-3 whitespace-nowrap border';
     tr.appendChild(td);
 
