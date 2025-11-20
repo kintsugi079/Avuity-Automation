@@ -78,10 +78,6 @@ export interface SensorsResponse {
   isExport?: boolean;
 }
 
-export interface MessagesResponse {
-  response: any;
-}
-
 export class Note {
   id: string;
   SensorId: string;
@@ -336,6 +332,10 @@ export interface MapItem {
   attachedNodes: string | null;
   PersonnelId: string | null;
   geometry: Geometry;
+}
+
+export interface ActivityLog {
+  id: string;
 }
 
 export interface LastSensorMessage {

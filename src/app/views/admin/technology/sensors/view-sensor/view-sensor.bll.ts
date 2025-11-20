@@ -2,7 +2,7 @@ import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../../commons/base.bll';
-import { MapData, MessagesResponse, Note, QueryParams } from '../sensors.model';
+import { MapData, Note, QueryParams } from '../sensors.model';
 
 @Injectable()
 export class ViewSensorBll extends BaseBll {
@@ -18,13 +18,19 @@ export class ViewSensorBll extends BaseBll {
   private loadingSubject = new Subject<boolean>();
   isLoading$ = this.loadingSubject.asObservable();
 
+  private busySubject = new Subject<boolean>();
+  busy$ = this.busySubject.asObservable();
+
   private sensorSubject = new Subject<any>();
   sensor$ = this.sensorSubject.asObservable();
 
   private notesSubject = new Subject<Note[]>();
   notes$ = this.notesSubject.asObservable();
 
-  private recentMessagesSubject = new Subject<MessagesResponse>();
+  private activityLogsSubject = new Subject<any>();
+  activityLogs$ = this.activityLogsSubject.asObservable();
+
+  private recentMessagesSubject = new Subject<any>();
   recentMessages$ = this.recentMessagesSubject.asObservable();
 
   constructor(injector: Injector) {
@@ -129,7 +135,7 @@ export class ViewSensorBll extends BaseBll {
     this.addSubscription(this.api.get(url)
       .pipe(take(1), finalize(() => this.loadingSubject.next(false)))
       .subscribe({
-        next: (res: any) => {
+        next: (_res: any) => {
           if (this.isDestroyed) {
             return;
           }
@@ -139,9 +145,33 @@ export class ViewSensorBll extends BaseBll {
       }), 'dataSub');
   }
 
+  loadActivityLogs(params: QueryParams): void {
+    this.busySubject.next(true);
+    const url: string = this.appendFilters('sensor/activity-log?', params);
+    this.addSubscription(this.api
+      .get(url)
+      .pipe(take(1), finalize(() => {
+        this.busySubject.next(false);
+      }))
+      .subscribe({
+        next: (response: any) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          const items = response.items || [];
+          if (items?.length) {
+            items.push(...items);
+            response.totalCount = response.totalCount * 2;
+          }
+          this.activityLogsSubject.next(response);
+        },
+        error: this.errorFn
+      }), 'activityLogsSub');
+  }
+
   loadRecentMessages(params: QueryParams): void {
     this.loadingSubject.next(true);
-    const url = this.appendFilters('sensor/recent-messages?', params);
+    const url: string = this.appendFilters('sensor/recent-messages?', params);
     this.addSubscription(this.api
       .get(url)
       .pipe(take(1), finalize(() => {
@@ -152,7 +182,7 @@ export class ViewSensorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          this.recentMessagesSubject.next({ response });
+          this.recentMessagesSubject.next(response);
         },
         error: this.errorFn
       }), 'recentMessagesSub');

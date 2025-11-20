@@ -1,6 +1,7 @@
 .table-container {
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-bottom: none;
+  max-height: 580px;
   overflow: auto;
 
   .mat-mdc-table {
@@ -23,10 +24,12 @@
 
     .mat-mdc-cell,
     .mat-mdc-header-cell {
-      border-right: 1px solid rgba(0, 0, 0, 0.12);
-
+      padding-right: 8px;
+      &:not(:last-child) {
+        border-right: 1px solid rgba(0, 0, 0, 0.12);
+      }
       &:not(:nth-child(1)) {
-        padding: 8px;
+        padding: 0 8px;
       }
     }
   }
@@ -84,10 +87,6 @@
   mat-icon {
     margin-left: 6px;
   }
-}
-
-mat-icon {
-  opacity: 0.7;
 }
 
 .mat-mdc-menu-item {
