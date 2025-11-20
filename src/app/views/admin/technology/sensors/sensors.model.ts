@@ -347,10 +347,10 @@ export enum ActivityEvent {
 
 export interface ActivityLog {
   id: string;
-  log_name: string;
-  event: ActivityEvent;
   email: string;
+  log_name: string;
   ts: string;
+  event: ActivityEvent;
   properties: LogProperties;
 }
 

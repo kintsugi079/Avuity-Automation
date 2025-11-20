@@ -445,8 +445,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
     if (!this.expandedRow) {
       return;
     }
-    createLogTable(row.properties.old, `old-data-${row.id}`, row.event);
-    createLogTable(row.properties.attributes, `new-data-${row.id}`, row.event);
+    createLogTable(row.properties?.old, `old-data-${row.id}`, row.event);
+    createLogTable(row.properties?.attributes, `new-data-${row.id}`, row.event);
   }
 
   private loadActivityLogs(reset?: boolean): void {
