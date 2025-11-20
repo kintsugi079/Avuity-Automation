@@ -339,10 +339,16 @@ interface LogProperties {
   attributes: any; // new data
 }
 
+export enum ActivityEvent {
+  Create = 'created',
+  Update = 'updated',
+  Delete = 'deleted'
+}
+
 export interface ActivityLog {
   id: string;
   log_name: string;
-  event: string;
+  event: ActivityEvent;
   email: string;
   ts: string;
   properties: LogProperties;

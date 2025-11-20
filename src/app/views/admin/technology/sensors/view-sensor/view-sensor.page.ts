@@ -17,7 +17,7 @@ import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/
 import { PagerComponent } from '../../../../shared/pager/pager.component';
 import { SensorDialogComponent } from '../sensor-dialog/sensor-dialog.component';
 import { SensorsBll } from '../sensors.bll';
-import { ActivityLog, FilterParams, LastSensorMessage, Note, QueryParams, Sensor } from '../sensors.model';
+import { ActivityEvent, ActivityLog, FilterParams, LastSensorMessage, Note, QueryParams, Sensor } from '../sensors.model';
 import { ViewSensorBll } from './view-sensor.bll';
 
 @Component({
@@ -537,7 +537,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
 }
 
-function createLogTable(jsonData: any, tableId: string, event: string): void {
+function createLogTable(jsonData: any, tableId: string, event: ActivityEvent): void {
   const tableContainer = document.getElementById(tableId);
   if (!tableContainer) {
     console.error(`Table container with ID '${tableId}' not found.`);
@@ -551,7 +551,7 @@ function createLogTable(jsonData: any, tableId: string, event: string): void {
     return;
   }
 
-  const isUpdateEvent = !event || equalsIgnoreCase(event, 'updated');
+  const isUpdateEvent = !event || equalsIgnoreCase(event, ActivityEvent.Update);
   const table = document.createElement('table');
   table.className = 'w-1/3 text-sm text-left rtl:text-right';
 
