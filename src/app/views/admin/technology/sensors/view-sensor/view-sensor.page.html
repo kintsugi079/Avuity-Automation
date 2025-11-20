@@ -381,7 +381,7 @@
                 <ng-container matColumnDef="expandedDetail">
                   <td mat-cell *matCellDef="let row" [attr.colspan]="activityDisplayedColumns.length">
                     <div class="element-detail-wrapper" [class.element-detail-wrapper-expanded]="isExpanded(row)">
-                      <div class="element-detail" *ngVar="row.properties as p">
+                      <div class="element-detail">
                         <div class="w-full flex flex-row items-center gap-x-4 py-6 text-gray-700 ml-32">
                           <div id="old-data-{{row.id}}"></div>
                           <mat-icon class="opacity-50">arrow_right_alt</mat-icon>

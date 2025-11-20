@@ -9,10 +9,9 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
 import Map from 'ol/Map';
 import { take } from 'rxjs';
-import { VarDirective } from 'src/app/directives/ng-var.directive';
-import { safeValue } from 'src/app/utils/utils';
 import { BasePage } from '../../../../../commons/base.page';
 import { MapService } from '../../../../../services/map/map.service';
+import { equalsIgnoreCase, safeValue } from '../../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/no-data-found.component';
 import { PagerComponent } from '../../../../shared/pager/pager.component';
@@ -34,8 +33,7 @@ import { ViewSensorBll } from './view-sensor.bll';
     MatSortModule,
     MatTableModule,
     PagerComponent,
-    NoDataFoundComponent,
-    VarDirective
+    NoDataFoundComponent
   ],
   providers: [SensorsBll, ViewSensorBll]
 })
@@ -447,8 +445,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
     if (!this.expandedRow) {
       return;
     }
-    createLogTable(row.properties.old, `old-data-${row.id}`);
-    createLogTable(row.properties.attributes, `new-data-${row.id}`);
+    createLogTable(row.properties.old, `old-data-${row.id}`, row.event);
+    createLogTable(row.properties.attributes, `new-data-${row.id}`, row.event);
   }
 
   private loadActivityLogs(reset?: boolean): void {
@@ -539,7 +537,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
 }
 
-function createLogTable(jsonData: any, tableId: string): void {
+function createLogTable(jsonData: any, tableId: string, event: string): void {
   const tableContainer = document.getElementById(tableId);
   if (!tableContainer) {
     console.error(`Table container with ID '${tableId}' not found.`);
@@ -553,10 +551,19 @@ function createLogTable(jsonData: any, tableId: string): void {
     return;
   }
 
+  const isUpdateEvent = !event || equalsIgnoreCase(event, 'updated');
   const table = document.createElement('table');
   table.className = 'w-1/3 text-sm text-left rtl:text-right';
 
-  columns.forEach(col => {
+  for (let i = 0; i < columns.length; i++) {
+    const col = columns[i];
+
+    const data = safeValue(jsonData[col]);
+    if (!isUpdateEvent && !data) {
+      // Skip missing values for create and delete events
+      continue;
+    }
+
     const tr = document.createElement('tr');
     tr.className = 'bg-white';
 
@@ -566,12 +573,12 @@ function createLogTable(jsonData: any, tableId: string): void {
     tr.appendChild(th);
 
     const td = document.createElement('td');
-    td.textContent = safeValue(jsonData[col]) || '(not set)'; // Handle missing values
+    td.textContent = data || '(not set)'; // Handle missing values
     td.className = 'px-6 py-3 whitespace-nowrap border';
     tr.appendChild(td);
 
     table.appendChild(tr);
-  });
+  }
 
   tableContainer.innerHTML = ''; // Clear previous content
   tableContainer.appendChild(table);
