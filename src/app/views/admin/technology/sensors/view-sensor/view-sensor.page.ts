@@ -9,6 +9,8 @@ import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
 import Map from 'ol/Map';
 import { take } from 'rxjs';
+import { VarDirective } from 'src/app/directives/ng-var.directive';
+import { safeValue } from 'src/app/utils/utils';
 import { BasePage } from '../../../../../commons/base.page';
 import { MapService } from '../../../../../services/map/map.service';
 import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
@@ -16,7 +18,7 @@ import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/
 import { PagerComponent } from '../../../../shared/pager/pager.component';
 import { SensorDialogComponent } from '../sensor-dialog/sensor-dialog.component';
 import { SensorsBll } from '../sensors.bll';
-import { FilterParams, LastSensorMessage, Note, QueryParams, Sensor } from '../sensors.model';
+import { ActivityLog, FilterParams, LastSensorMessage, Note, QueryParams, Sensor } from '../sensors.model';
 import { ViewSensorBll } from './view-sensor.bll';
 
 @Component({
@@ -32,7 +34,8 @@ import { ViewSensorBll } from './view-sensor.bll';
     MatSortModule,
     MatTableModule,
     PagerComponent,
-    NoDataFoundComponent
+    NoDataFoundComponent,
+    VarDirective
   ],
   providers: [SensorsBll, ViewSensorBll]
 })
@@ -86,7 +89,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
     'ts',
     'name',
     'event',
-    'user'
+    'user',
+    'expand'
   ];
 
   logsDisplayedColumns: string[] = [
@@ -99,6 +103,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
     'occupancy',
     'uptime'
   ];
+
+  private expandedRow: ActivityLog | null;
 
   private userRoleName: string;
 
@@ -431,6 +437,20 @@ export class ViewSensorPage extends BasePage implements OnInit {
     }
   }
 
+  isExpanded(row: ActivityLog): boolean {
+    return this.expandedRow === row;
+  }
+
+  expandRow(row: ActivityLog, event?: any): void {
+    this.stopEvent(event);
+    this.expandedRow = this.expandedRow === row ? null : row;
+    if (!this.expandedRow) {
+      return;
+    }
+    createLogTable(row.properties.old, `old-data-${row.id}`);
+    createLogTable(row.properties.attributes, `new-data-${row.id}`);
+  }
+
   private loadActivityLogs(reset?: boolean): void {
     const params = new QueryParams();
 
@@ -473,7 +493,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
         if (this.isDestroyed) {
           return;
         }
-        const data: any[] = res?.items || [];
+        const data: ActivityLog[] = res?.items || [];
         this.activityTotalCount = res?.totalCount;
         this.activityDataSource = new MatTableDataSource(data);
       }));
@@ -517,4 +537,49 @@ export class ViewSensorPage extends BasePage implements OnInit {
     }
   }
 
+}
+
+function createLogTable(jsonData: any, tableId: string): void {
+  const tableContainer = document.getElementById(tableId);
+  if (!tableContainer) {
+    console.error(`Table container with ID '${tableId}' not found.`);
+    return;
+  }
+
+  // Ensure jsonData is an array of objects
+  if (!jsonData || !Object.keys(jsonData).length) {
+    tableContainer.innerHTML = '<p>No data to display.</p>';
+    return;
+  }
+
+  const columns = Object.keys(jsonData); // Get keys from the first object for headers
+  const table = document.createElement('table');
+  table.className = 'w-1/3 text-sm text-left rtl:text-right';
+
+  columns.forEach(col => {
+    const tr = document.createElement('tr');
+    tr.className = 'bg-white';
+
+    const th = document.createElement('th');
+    th.textContent = colName(col);
+    th.className = 'px-6 py-3 whitespace-nowrap border capitalize';
+    tr.appendChild(th);
+
+    const td = document.createElement('td');
+    td.textContent = safeValue(jsonData[col]) || '(not set)'; // Handle missing values
+    td.className = 'px-6 py-3 whitespace-nowrap border';
+    tr.appendChild(td);
+
+    table.appendChild(tr);
+  });
+
+  tableContainer.innerHTML = ''; // Clear previous content
+  tableContainer.appendChild(table);
+}
+
+function colName(key: string): string {
+  if (key.includes('.')) {
+    key = key.split('.').pop();
+  }
+  return key.replaceAll('_', ' ').replace(/([a-z](?=[A-Z]))/g, '$1 ');
 }

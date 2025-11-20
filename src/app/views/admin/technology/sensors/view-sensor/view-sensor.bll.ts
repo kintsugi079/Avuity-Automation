@@ -158,11 +158,6 @@ export class ViewSensorBll extends BaseBll {
           if (this.isDestroyed) {
             return;
           }
-          const items = response.items || [];
-          if (items?.length) {
-            items.push(...items);
-            response.totalCount = response.totalCount * 2;
-          }
           this.activityLogsSubject.next(response);
         },
         error: this.errorFn

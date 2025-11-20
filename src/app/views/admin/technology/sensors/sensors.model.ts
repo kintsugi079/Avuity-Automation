@@ -334,8 +334,18 @@ export interface MapItem {
   geometry: Geometry;
 }
 
+interface LogProperties {
+  old: any;
+  attributes: any; // new data
+}
+
 export interface ActivityLog {
   id: string;
+  log_name: string;
+  event: string;
+  email: string;
+  ts: string;
+  properties: LogProperties;
 }
 
 export interface LastSensorMessage {
