@@ -546,13 +546,13 @@ function createLogTable(jsonData: any, tableId: string): void {
     return;
   }
 
-  // Ensure jsonData is an array of objects
-  if (!jsonData || !Object.keys(jsonData).length) {
+  // Ensure jsonData is not null and not empty
+  const columns = Object.keys(jsonData || {}); // Get keys from the first object for headers
+  if (!columns.length) {
     tableContainer.innerHTML = '<p>No data to display.</p>';
     return;
   }
 
-  const columns = Object.keys(jsonData); // Get keys from the first object for headers
   const table = document.createElement('table');
   table.className = 'w-1/3 text-sm text-left rtl:text-right';
 
