@@ -24,18 +24,18 @@
 
           <!-- Search Column -->
           <ng-container matColumnDef="header-id">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
               <mat-icon class="search-icon">search</mat-icon>
             </th>
           </ng-container>
 
           <ng-container matColumnDef="header-floors">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
             </th>
           </ng-container>
 
           <ng-container matColumnDef="select-building">
-            <th mat-header-cell *matHeaderCellDef="let a" [attr.colspan]="1" class="center-text">
+            <th mat-header-cell *matHeaderCellDef="let a" [attr.colspan]="1" class="!text-center">
               <ion-select mode="md" (ionChange)="filter()" [(ngModel)]="selectedBuilding" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
                 style="border-width: thin; color: #666;" interface="popover" placeholder="Search by Building"
@@ -60,8 +60,8 @@
             </th>
           </ng-container>
 
-          <ng-container matColumnDef="header-star" sticky>
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          <ng-container matColumnDef="header-star" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
               <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
@@ -71,8 +71,8 @@
 
           <!-- Id Column -->
           <ng-container matColumnDef="id">
-            <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
-            <td mat-cell *matCellDef="let i = index" class="center-text"> {{rowIndex(i)}} </td>
+            <th mat-header-cell *matHeaderCellDef class="!text-center"> No. </th>
+            <td mat-cell *matCellDef="let i = index" class="!text-center"> {{rowIndex(i)}} </td>
           </ng-container>
 
           <!-- Building Column -->
