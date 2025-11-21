@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { PageEvent } from '@angular/material/paginator';
 import { MatSortModule, Sort } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IonicModule } from '@ionic/angular';
@@ -10,11 +11,14 @@ import Map from 'ol/Map';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { MapService } from '../../../../../services/map/map.service';
+import { PagerComponent } from '../../../../../views/shared/pager/pager.component';
 import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/no-data-found.component';
+import { ActivityLog } from '../../sensors/sensors.model';
+import { createTable } from '../../utils';
 import { GatewayDialogComponent } from '../gateway-dialog/gateway-dialog.component';
 import { GatewaysBll } from '../gateways.bll';
-import { Gateway, GatewayVM, Note } from '../gateways.model';
+import { Gateway, GatewayVM, Note, QueryParams } from '../gateways.model';
 import { ViewGatewayBll } from './view-gateway.bll';
 
 @Component({
@@ -29,15 +33,16 @@ import { ViewGatewayBll } from './view-gateway.bll';
     MatIconModule,
     MatSortModule,
     MatTableModule,
+    PagerComponent,
     NoDataFoundComponent
   ],
   providers: [GatewaysBll, ViewGatewayBll]
 })
 export class ViewGatewayPage extends BasePage implements OnInit {
 
-  id: string | null = null;
-
   isLoading: boolean;
+
+  busy: boolean;
 
   gateway: Gateway;
 
@@ -47,7 +52,17 @@ export class ViewGatewayPage extends BasePage implements OnInit {
 
   notes: Note[] = [];
 
-  dataSourceNotes: MatTableDataSource<any>;
+  notesDataSource: MatTableDataSource<any>;
+
+  activityDataSource: MatTableDataSource<any>;
+
+  activityTotalCount: number = 0; // default 10
+
+  activityPageSize: number = 10; // default 10
+
+  activityPageIndex: number = 0; // 0-based, default 0
+
+  private expandedRow: ActivityLog | null; // For Activity Logs Table
 
   private userRoleName: string;
 
@@ -55,22 +70,40 @@ export class ViewGatewayPage extends BasePage implements OnInit {
     return this.gateway;
   }
 
-  innerDisplayedColumns: string[] = [
+  notesDisplayedColumns: string[] = [
     'note',
     'ts',
     'star'
   ];
 
+  activityDisplayedColumns: string[] = [
+    'index',
+    'id',
+    'ts',
+    'name',
+    'event',
+    'user',
+    'expand'
+  ];
+
+  get gatewayId(): string {
+    return this.bll.route.snapshot.paramMap.get('id');
+  }
+
   get isAvutyAdminRole(): boolean {
     return this.userRoleName == 'AVUITY_ADMIN';
+  }
+
+  get isOperationRunning(): boolean {
+    return this.isLoading || this.busy;
   }
 
   constructor(
     private dialog: MatDialog,
     private datePipe: DatePipe,
-    public bll: ViewGatewayBll,
     private mapService: MapService,
-    public gatewaysBll: GatewaysBll
+    public gatewaysBll: GatewaysBll,
+    public bll: ViewGatewayBll
   ) {
     super(bll);
     this.getUserRole();
@@ -78,7 +111,17 @@ export class ViewGatewayPage extends BasePage implements OnInit {
 
   ngOnInit(): void {
 
-    this.addSubscription(this.bll.isLoading$.subscribe(res => this.isLoading = res));
+    this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.busy$.subscribe(x => this.busy = x));
+
+    this.addSubscription(this.bll.route.params.subscribe(params => {
+      const id = params['id'];
+      this.bll.loadGateway(id);
+      this.loadActivityLogs();
+    }));
+
+    this.subscribeData();
+
     this.addSubscription(this.bll.gateway$.subscribe(res => {
       if (res) {
         this.gateway = res.items[0];
@@ -87,11 +130,8 @@ export class ViewGatewayPage extends BasePage implements OnInit {
     }));
 
     this.addSubscription(this.bll.notes$.subscribe(res => {
-      this.dataSourceNotes = new MatTableDataSource(res);
+      this.notesDataSource = new MatTableDataSource(res);
     }));
-
-    this.id = this.bll.route.snapshot.paramMap.get('id');
-    this.bll.loadGateway(this.id);
   }
 
   protected onDestroy(): void {
@@ -148,8 +188,20 @@ export class ViewGatewayPage extends BasePage implements OnInit {
     });
   }
 
-  onSortChange(sort: Sort): void {
-    this.dataSourceNotes.data = this.dataSourceNotes.data.sort((a: any, b: any) => {
+  private subscribeData(): void {
+    this.addSubscription(this.bll.activityLogs$
+      .subscribe((res: any) => {
+        if (this.isDestroyed) {
+          return;
+        }
+        const data: ActivityLog[] = res?.items || [];
+        this.activityTotalCount = res?.totalCount;
+        this.activityDataSource = new MatTableDataSource(data);
+      }));
+  }
+
+  onSortNotes(sort: Sort): void {
+    this.notesDataSource.data = this.notesDataSource.data.sort((a: any, b: any) => {
       const direction = sort.direction;
       if (sort.active == 'note' && direction) {
         const x = a.note;
@@ -314,6 +366,42 @@ export class ViewGatewayPage extends BasePage implements OnInit {
       return 'signal_none.png';
     }
     return undefined;
+  }
+
+  handlePageEvent(e: PageEvent): void {
+    this.activityPageSize = e.pageSize;
+    this.activityPageIndex = e.pageIndex;
+    this.loadActivityLogs();
+  }
+
+  rowIndex(i: number): number {
+    return (this.activityPageIndex * this.activityPageSize) + (i + 1);
+  }
+
+  isExpanded(row: ActivityLog): boolean {
+    return this.expandedRow === row;
+  }
+
+  expandRow(row: ActivityLog, event?: any): void {
+    this.stopEvent(event);
+    this.expandedRow = this.expandedRow === row ? null : row;
+    if (!this.expandedRow) {
+      return;
+    }
+    createTable(row.properties?.old, `old-data-${row.id}`, row.event);
+    createTable(row.properties?.attributes, `new-data-${row.id}`, row.event);
+  }
+
+  private loadActivityLogs(reset?: boolean): void {
+    const params = new QueryParams();
+
+    if (reset) this.activityPageIndex = 0;
+    params.page = this.activityPageIndex + 1; // page is 1-based
+    params.limit = this.activityPageSize;
+
+    params.filters = { GatewayId: this.gatewayId };
+
+    this.bll.loadActivityLogs(params);
   }
 
 }

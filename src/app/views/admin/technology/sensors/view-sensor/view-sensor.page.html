@@ -266,7 +266,7 @@
           <section class="table-container">
             <table mat-table [dataSource]="notesDataSource" matSort (matSortChange)="onSortNotes($event)"
               [matSortDisabled]="isLoading || !bll.notesData?.length">
-              <!-- Floor id Column -->
+              <!-- Note Column -->
               <ng-container matColumnDef="note">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>
                   Note
@@ -276,7 +276,7 @@
                 </td>
               </ng-container>
 
-              <!-- Floor Name Column -->
+              <!-- Timestamp Column -->
               <ng-container matColumnDef="ts">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>
                   Timestamp
@@ -303,7 +303,6 @@
 
               <tr mat-header-row *matHeaderRowDef="notesDisplayedColumns; sticky: true"></tr>
               <tr mat-row *matRowDef="let floor; columns: notesDisplayedColumns;"></tr>
-
             </table>
 
             <div *ngIf="isLoading && !bll.notesData?.length" class="w-full p-3">
@@ -313,7 +312,7 @@
             <no-data-found *ngIf="!isLoading && bll.notesData?.length == 0"></no-data-found>
           </section>
 
-          <div id="activity-logs" class="pt-12">
+          <div class="pt-12">
             <h5>Activity</h5>
             <section class="table-container">
               <table mat-table [dataSource]="activityDataSource" multiTemplateDataRows>

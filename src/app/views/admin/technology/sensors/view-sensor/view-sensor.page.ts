@@ -11,13 +11,13 @@ import Map from 'ol/Map';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { MapService } from '../../../../../services/map/map.service';
-import { equalsIgnoreCase, isUndefined, safeValue } from '../../../../../utils/utils';
 import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/no-data-found.component';
 import { PagerComponent } from '../../../../shared/pager/pager.component';
+import { createTable } from '../../utils';
 import { SensorDialogComponent } from '../sensor-dialog/sensor-dialog.component';
 import { SensorsBll } from '../sensors.bll';
-import { ActivityEvent, ActivityLog, FilterParams, LastSensorMessage, Note, QueryParams, Sensor } from '../sensors.model';
+import { ActivityLog, LastSensorMessage, Note, QueryParams, Sensor } from '../sensors.model';
 import { ViewSensorBll } from './view-sensor.bll';
 
 @Component({
@@ -49,7 +49,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   sortDirection: string;
 
-  filters: FilterParams = {};
+  // filters: FilterParams = {};
 
   sensor: Sensor;
 
@@ -102,7 +102,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
     'uptime'
   ];
 
-  private expandedRow: ActivityLog | null;
+  private expandedRow: ActivityLog | null; // For Activity Logs Table
 
   private userRoleName: string;
 
@@ -121,8 +121,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
   constructor(
     private dialog: MatDialog,
     private datePipe: DatePipe,
-    public sensorsBll: SensorsBll,
     private mapService: MapService,
+    public sensorsBll: SensorsBll,
     public bll: ViewSensorBll
   ) {
     super(bll);
@@ -445,8 +445,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
     if (!this.expandedRow) {
       return;
     }
-    createLogTable(row.properties?.old, `old-data-${row.id}`, row.event);
-    createLogTable(row.properties?.attributes, `new-data-${row.id}`, row.event);
+    createTable(row.properties?.old, `old-data-${row.id}`, row.event);
+    createTable(row.properties?.attributes, `new-data-${row.id}`, row.event);
   }
 
   private loadActivityLogs(reset?: boolean): void {
@@ -456,13 +456,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
     params.page = this.activityPageIndex + 1; // page is 1-based
     params.limit = this.activityPageSize;
 
-    this.filters['SensorId'] = this.sensorId;
-    params.filters = this.filters;
-
-    if (this.sortColumn && this.sortDirection) {
-      params.sort = this.sortColumn;
-      params.order = this.sortDirection;
-    }
+    params.filters = { SensorId: this.sensorId };
 
     this.bll.loadActivityLogs(params);
   }
@@ -474,8 +468,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
     params.page = this.logsPageIndex + 1; // page is 1-based
     params.limit = this.logsPageSize;
 
-    this.filters['SensorId'] = this.sensorId;
-    params.filters = this.filters;
+    params.filters = { SensorId: this.sensorId };
 
     if (this.sortColumn && this.sortDirection) {
       params.sort = this.sortColumn;
@@ -535,58 +528,4 @@ export class ViewSensorPage extends BasePage implements OnInit {
     }
   }
 
-}
-
-function createLogTable(jsonData: any, tableId: string, event: ActivityEvent): void {
-  const tableContainer = document.getElementById(tableId);
-  if (!tableContainer) {
-    console.error(`Table container with ID '${tableId}' not found.`);
-    return;
-  }
-
-  // Ensure jsonData is not null and not empty
-  const columns = Object.keys(jsonData || {}); // Get keys from the first object for headers
-  if (!columns.length) {
-    tableContainer.innerHTML = '<p>No data to display.</p>';
-    return;
-  }
-
-  const isUpdateEvent = !event || equalsIgnoreCase(event, ActivityEvent.Update);
-  const table = document.createElement('table');
-  table.className = 'w-1/3 text-sm text-left rtl:text-right';
-
-  for (let i = 0; i < columns.length; i++) {
-    const col = columns[i];
-
-    const data = safeValue(jsonData[col]);
-    if (!isUpdateEvent && !data) {
-      // Skip missing values for create and delete events
-      continue;
-    }
-
-    const tr = document.createElement('tr');
-    tr.className = 'bg-white';
-
-    const th = document.createElement('th');
-    th.textContent = colName(col);
-    th.className = 'px-6 py-3 whitespace-nowrap border capitalize';
-    tr.appendChild(th);
-
-    const td = document.createElement('td');
-    td.textContent = !isUndefined(data) ? data : '(not set)'; // Handle missing values
-    td.className = 'px-6 py-3 whitespace-nowrap border';
-    tr.appendChild(td);
-
-    table.appendChild(tr);
-  }
-
-  tableContainer.innerHTML = ''; // Clear previous content
-  tableContainer.appendChild(table);
-}
-
-function colName(key: string): string {
-  if (key.includes('.')) {
-    key = key.split('.').pop();
-  }
-  return key.replaceAll('_', ' ').replace(/([a-z](?=[A-Z]))/g, '$1 ');
 }

@@ -59,8 +59,8 @@
 
           <!-- Index Column -->
           <ng-container matColumnDef="index" sticky>
-            <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
-            <td mat-cell *matCellDef="let i = index" class="center-text"> {{rowIndex(i)}} </td>
+            <th mat-header-cell *matHeaderCellDef class="!text-center"> No. </th>
+            <td mat-cell *matCellDef="let i = index" class="!text-center"> {{rowIndex(i)}} </td>
           </ng-container>
 
           <!-- Sensor ID Column -->
@@ -181,7 +181,7 @@
           </ng-container>
 
           <ng-container matColumnDef="header-index" sticky>
-            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text">
+            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="!text-center">
               <mat-icon class="search-icon">search</mat-icon>
             </th>
           </ng-container>
@@ -303,8 +303,8 @@
             </th>
           </ng-container>
 
-          <ng-container matColumnDef="header-actions" sticky>
-            <th class="custom-border-hide" mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          <ng-container matColumnDef="header-actions" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef class="!text-center custom-border-hide" [attr.colspan]="1">
               <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>

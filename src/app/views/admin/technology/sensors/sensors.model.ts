@@ -1,3 +1,5 @@
+import { ActivityEvent } from '../utils';
+
 export interface LayerInfo {
   LayerId: string;
   layerName: string;
@@ -337,12 +339,6 @@ export interface MapItem {
 interface LogProperties {
   old: any;
   attributes: any; // new data
-}
-
-export enum ActivityEvent {
-  Create = 'created',
-  Update = 'updated',
-  Delete = 'deleted'
 }
 
 export interface ActivityLog {

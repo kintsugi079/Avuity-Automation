@@ -1,7 +1,7 @@
 import { Injectable, Injector } from '@angular/core';
 import { Subject, finalize, take } from 'rxjs';
 import { BaseBll } from '../../../../../commons/base.bll';
-import { MapData, Note } from '../gateways.model';
+import { Note, QueryParams } from '../gateways.model';
 
 @Injectable()
 export class ViewGatewayBll extends BaseBll {
@@ -15,11 +15,17 @@ export class ViewGatewayBll extends BaseBll {
   private loadingSubject = new Subject<boolean>();
   public isLoading$ = this.loadingSubject.asObservable();
 
+  private busySubject = new Subject<boolean>();
+  busy$ = this.busySubject.asObservable();
+
   private gatewaySubject = new Subject<any>();
   public gateway$ = this.gatewaySubject.asObservable();
 
   private notesSubject = new Subject<Note[]>();
   public notes$ = this.notesSubject.asObservable();
+
+  private activityLogsSubject = new Subject<any>();
+  activityLogs$ = this.activityLogsSubject.asObservable();
 
   constructor(injector: Injector) {
     super(injector);
@@ -111,6 +117,25 @@ export class ViewGatewayBll extends BaseBll {
         },
         error: this.errorFn
       }), 'reclaimSensorSub');
+  }
+
+  loadActivityLogs(params: QueryParams): void {
+    this.busySubject.next(true);
+    const url: string = this.appendFilters('gateway/activity-log?', params);
+    this.addSubscription(this.api
+      .get(url)
+      .pipe(take(1), finalize(() => {
+        this.busySubject.next(false);
+      }))
+      .subscribe({
+        next: (response: any) => {
+          if (this.isDestroyed) {
+            return;
+          }
+          this.activityLogsSubject.next(response);
+        },
+        error: this.errorFn
+      }), 'activityLogsSub');
   }
 
 }
