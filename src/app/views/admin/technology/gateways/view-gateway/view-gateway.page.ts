@@ -126,6 +126,7 @@ export class ViewGatewayPage extends BasePage implements OnInit {
       if (res) {
         this.gateway = res.items[0];
       }
+
       this.drawMap(res?.map);
     }));
 
@@ -152,6 +153,7 @@ export class ViewGatewayPage extends BasePage implements OnInit {
   }
 
   private drawMap(res: any): void {
+    this.clearMap();
     if (res?.length) {
 
       this.hasMap = true;

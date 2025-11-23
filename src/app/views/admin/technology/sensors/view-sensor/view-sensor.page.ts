@@ -147,6 +147,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
         this.loadActivityLogs();
         this.loadRecentMessages();
       }
+
       this.drawMap(res?.map);
     }));
 
@@ -173,6 +174,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
   }
 
   private drawMap(res: any): void {
+    this.clearMap();
     if (res?.length) {
 
       this.hasMap = true;
