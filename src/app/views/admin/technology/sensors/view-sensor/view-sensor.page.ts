@@ -49,8 +49,6 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   sortDirection: string;
 
-  // filters: FilterParams = {};
-
   sensor: Sensor;
 
   map: Map;
@@ -85,9 +83,8 @@ export class ViewSensorPage extends BasePage implements OnInit {
     'index',
     'id',
     'ts',
-    'name',
-    'event',
     'user',
+    'event',
     'expand'
   ];
 

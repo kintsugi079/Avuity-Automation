@@ -80,9 +80,8 @@ export class ViewGatewayPage extends BasePage implements OnInit {
     'index',
     'id',
     'ts',
-    'name',
-    'event',
     'user',
+    'event',
     'expand'
   ];
 
