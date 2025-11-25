@@ -102,15 +102,15 @@ export class CalendarBll extends BaseBll {
         }
       });
     });
-    this.bookingList?.forEach(mBooking => {
-      mBooking.startDateTime = this._moment.utc(mBooking.startDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
-      mBooking.endDateTime = this._moment.utc(mBooking.endDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
+    this.bookingList?.forEach(booking => {
+      booking.startDateTime = this._moment.utc(booking.startDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
+      booking.endDateTime = this._moment.utc(booking.endDateTime).tz(this.zoneName).format('YYYY-MM-DDTHH:mm:ss');
       let obj = {
-        start: mBooking.startDateTime, end: mBooking.endDateTime,
-        areaName: mBooking.areaName, bName: mBooking.buildingName, fName: mBooking.floorName, areaId: mBooking.areaId, FloorId: mBooking.FloorId, Id: mBooking.UID, UID: mBooking.UID,
-        startDateTime: this.moment(mBooking.startDateTime).format('MM/DD/YYYY hh:mm a (ddd)'), endDateTime: this.moment(mBooking.endDateTime).format('MM/DD/YYYY hh:mm a (ddd)'), myBooking: true,
-        sDateTime: this.moment(mBooking.startDateTime).format('hh:mm A'), genAd: false, backgroundColor: 'var(--primary)', overlap: true,
-        timeZone: mBooking.timeZone
+        start: booking.startDateTime, end: booking.endDateTime,
+        areaName: booking.areaName, bName: booking.buildingName, fName: booking.floorName, areaId: booking.areaId, FloorId: booking.FloorId, Id: booking.UID, UID: booking.UID,
+        startDateTime: this.moment(booking.startDateTime).format('MM/DD/YYYY hh:mm a (ddd)'), endDateTime: this.moment(booking.endDateTime).format('MM/DD/YYYY hh:mm a (ddd)'), myBooking: true,
+        sDateTime: this.moment(booking.startDateTime).format('hh:mm A'), genAd: false, backgroundColor: 'var(--primary)', overlap: true,
+        timeZone: booking.timeZone
       };
       this.events.push(obj);
     });
