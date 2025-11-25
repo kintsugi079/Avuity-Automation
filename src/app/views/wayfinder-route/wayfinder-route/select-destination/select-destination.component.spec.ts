@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { SelectDestinationComponent } from './select-destination.component';
 
 describe('SelectDestinationComponent', () => {
@@ -9,7 +8,7 @@ describe('SelectDestinationComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SelectDestinationComponent ],
+      declarations: [SelectDestinationComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

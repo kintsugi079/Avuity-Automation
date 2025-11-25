@@ -17,19 +17,8 @@ import { AttachEntryElevatorComponent } from './attach-entry-elevator/attach-ent
 import { NodeInfoComponent } from './node-info/node-info.component';
 import { UserData, layer, map, mapList } from './wayfinder.model';
 
-
 @Injectable()
 export class WayFinderBll extends BaseBll {
-
-  constructor(
-    injector: Injector,
-    private mapService: MapService,
-    private alert: AlertService,
-    private modalController: ModalController,
-    private popoverController: PopoverController
-  ) {
-    super(injector);
-  }
 
   //#region Behavior Subjects
   //private entrys: BehaviorSubject<entry[]> = new BehaviorSubject<entry[]>([]);
@@ -91,7 +80,15 @@ export class WayFinderBll extends BaseBll {
 
   source;
 
-  //#endregion Behavior Subjects
+  constructor(
+    injector: Injector,
+    private alert: AlertService,
+    private mapService: MapService,
+    private modalController: ModalController,
+    private popoverController: PopoverController
+  ) {
+    super(injector);
+  }
 
   //#region Actions/Mutations
   public getStorageMap() {

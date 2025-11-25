@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
-
 import { AttachEntryElevatorComponent } from './attach-entry-elevator.component';
 
 describe('AttachEntryElevatorComponent', () => {
@@ -9,7 +8,7 @@ describe('AttachEntryElevatorComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ AttachEntryElevatorComponent ],
+      declarations: [AttachEntryElevatorComponent],
       imports: [IonicModule.forRoot()]
     }).compileComponents();
 

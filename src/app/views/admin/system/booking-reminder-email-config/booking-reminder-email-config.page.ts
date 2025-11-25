@@ -25,7 +25,6 @@ import { CreateEditItemComponent } from './create-edit-item/create-edit-item.com
     FormsModule,
     ReactiveFormsModule,
     IonicModule,
-    // Material
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
@@ -33,7 +32,6 @@ import { CreateEditItemComponent } from './create-edit-item/create-edit-item.com
     MatSelectModule,
     MatSortModule,
     MatTableModule
-    // Material
   ],
   providers: [BookingReminderEmailConfigBll]
 })
