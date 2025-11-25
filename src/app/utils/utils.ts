@@ -118,6 +118,10 @@ export function toFixed(value: number): any {
     return value ? parseFloat(`${value}`).toFixed(2) : value;
 }
 
+export function safeValue(value: any): any {
+    return (value == 'null' || value == 'undefined') ? null : value;
+}
+
 export function stopEvent(event: any): void {
     if (!event) {
         return;

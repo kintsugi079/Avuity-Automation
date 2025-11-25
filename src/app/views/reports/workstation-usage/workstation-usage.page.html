@@ -233,47 +233,47 @@
             <table mat-table [dataSource]="bll.tableData[floor]">
 
               <ng-container matColumnDef="range">
-                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> % Range </th>
-                <td mat-cell *matCellDef="let row" class="center-text"> {{row.range}} </td>
+                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> % Range </th>
+                <td mat-cell *matCellDef="let row" class="!text-center"> {{row.range}} </td>
               </ng-container>
 
               <ng-container matColumnDef="sun">
-                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Sun </th>
-                <td mat-cell *matCellDef="let row" class="center-text"> {{row.sun}} </td>
+                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Sun </th>
+                <td mat-cell *matCellDef="let row" class="!text-center"> {{row.sun}} </td>
               </ng-container>
 
               <ng-container matColumnDef="mon">
-                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Mon </th>
-                <td mat-cell *matCellDef="let row" class="center-text"> {{row.mon}} </td>
+                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Mon </th>
+                <td mat-cell *matCellDef="let row" class="!text-center"> {{row.mon}} </td>
               </ng-container>
 
               <ng-container matColumnDef="tue">
-                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Tue </th>
-                <td mat-cell *matCellDef="let row" class="center-text"> {{row.tue}} </td>
+                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Tue </th>
+                <td mat-cell *matCellDef="let row" class="!text-center"> {{row.tue}} </td>
               </ng-container>
 
               <ng-container matColumnDef="wed">
-                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Wed </th>
-                <td mat-cell *matCellDef="let row" class="center-text"> {{row.wed}} </td>
+                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Wed </th>
+                <td mat-cell *matCellDef="let row" class="!text-center"> {{row.wed}} </td>
               </ng-container>
 
               <ng-container matColumnDef="thu">
-                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Thu </th>
-                <td mat-cell *matCellDef="let row" class="center-text"> {{row.thu}} </td>
+                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Thu </th>
+                <td mat-cell *matCellDef="let row" class="!text-center"> {{row.thu}} </td>
               </ng-container>
 
               <ng-container matColumnDef="fri">
-                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Fri </th>
-                <td mat-cell *matCellDef="let row" class="center-text"> {{row.fri}} </td>
+                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Fri </th>
+                <td mat-cell *matCellDef="let row" class="!text-center"> {{row.fri}} </td>
               </ng-container>
 
               <ng-container matColumnDef="sat">
-                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Sat </th>
-                <td mat-cell *matCellDef="let row" class="center-text"> {{row.sat}} </td>
+                <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Sat </th>
+                <td mat-cell *matCellDef="let row" class="!text-center"> {{row.sat}} </td>
               </ng-container>
 
               <ng-container matColumnDef="table-header">
-                <th mat-header-cell *matHeaderCellDef colSpan="7" class="th-1 center-text">
+                <th mat-header-cell *matHeaderCellDef colSpan="7" class="th-1 !text-center">
                   # of Areas - % Active
                 </th>
               </ng-container>
@@ -373,36 +373,36 @@
         <table mat-table [dataSource]="bll.wksByFloors">
 
           <ng-container matColumnDef="floor">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Floor </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.floor}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Floor </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.floor}} </td>
           </ng-container>
 
           <ng-container matColumnDef="total">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Total Workstations </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.ttlWrkstns}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Total Workstations </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.ttlWrkstns}} </td>
           </ng-container>
 
           <ng-container matColumnDef="avgPerDay">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Avg. Workstations Used Per Day </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.avgWrkstnsUsedPerDay}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Avg. Workstations Used Per Day </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.avgWrkstnsUsedPerDay}} </td>
           </ng-container>
 
           <ng-container matColumnDef="usage">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> % Used </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.usage}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> % Used </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.usage}} </td>
           </ng-container>
 
           <ng-container matColumnDef="notUsed">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Not Used </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.notUsed}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Not Used </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.notUsed}} </td>
           </ng-container>
 
           <ng-container matColumnDef="peak">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center">
               Single Day Peak
               <ng-container *ngTemplateOutlet="dpSegment; context: {key: 'dpType1'}"></ng-container>
             </th>
-            <td mat-cell *matCellDef="let row" class="center-text">
+            <td mat-cell *matCellDef="let row" class="!text-center">
               <span (delayedHover)="openContextMenu($event, row)"
                 class="cursor-pointer hover:text-primary hover:underline underline-offset-4">
                 {{bll.dpType1 == 'percent' ? row.singleDayPeakInPercent : row.singleDayPeak}}
@@ -411,7 +411,7 @@
           </ng-container>
 
           <ng-container matColumnDef="table-header">
-            <th mat-header-cell *matHeaderCellDef colSpan="7" class="th-1 center-text">
+            <th mat-header-cell *matHeaderCellDef colSpan="7" class="th-1 !text-center">
               Workstation Usage by Floor
             </th>
           </ng-container>
@@ -453,36 +453,36 @@
         <table mat-table [dataSource]="bll.wksByNeighborhoods">
 
           <ng-container matColumnDef="neighborhood">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Neighborhood </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.neighborhood}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Neighborhood </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.neighborhood}} </td>
           </ng-container>
 
           <ng-container matColumnDef="total">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Total Workstations </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.ttlWrkstns}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Total Workstations </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.ttlWrkstns}} </td>
           </ng-container>
 
           <ng-container matColumnDef="avgPerDay">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Avg. Workstations Used Per Day </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.avgWrkstnsUsedPerDay}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Avg. Workstations Used Per Day </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.avgWrkstnsUsedPerDay}} </td>
           </ng-container>
 
           <ng-container matColumnDef="usage">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> % Used </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.usage}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> % Used </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.usage}} </td>
           </ng-container>
 
           <ng-container matColumnDef="notUsed">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text"> Not Used </th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.notUsed}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center"> Not Used </th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.notUsed}} </td>
           </ng-container>
 
           <ng-container matColumnDef="peak">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text">
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center">
               Single Day Peak
               <ng-container *ngTemplateOutlet="dpSegment; context: {key: 'dpType2'}"></ng-container>
             </th>
-            <td mat-cell *matCellDef="let row" class="center-text">
+            <td mat-cell *matCellDef="let row" class="!text-center">
               <span (delayedHover)="openContextMenu($event, row)"
                 class="cursor-pointer hover:text-primary hover:underline underline-offset-4">
                 {{bll.dpType2 == 'percent' ? row.singleDayPeakInPercent : row.singleDayPeak}}
@@ -491,12 +491,12 @@
           </ng-container>
 
           <ng-container matColumnDef="headcount">
-            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 center-text">Head Count</th>
-            <td mat-cell *matCellDef="let row" class="center-text"> {{row.headCount}} </td>
+            <th mat-header-cell *matHeaderCellDef class="bg-gray-100 !text-center">Head Count</th>
+            <td mat-cell *matCellDef="let row" class="!text-center"> {{row.headCount}} </td>
           </ng-container>
 
           <ng-container matColumnDef="table-header">
-            <th mat-header-cell *matHeaderCellDef colSpan="8" class="th-1 center-text">
+            <th mat-header-cell *matHeaderCellDef colSpan="8" class="th-1 !text-center">
               Workstation Usage by Neighborhood
             </th>
           </ng-container>

@@ -258,7 +258,7 @@
         <!-- Star Column -->
         <ng-container matColumnDef="star" stickyEnd>
           <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
-          <td class="items-center center-text" mat-cell *matCellDef="let row">
+          <td class="items-center !text-center" mat-cell *matCellDef="let row">
             <button *ngIf="row.expanded" matIconButton [disabled]="isOperationRunning"
               (click)="stopEvent($event); exportAreaTypes(row)" class="disabled:contrast-50"
               matTooltip="Export as image" matTooltipPosition="above">
@@ -417,7 +417,7 @@
       <!-- Area Name Column -->
       <ng-container matColumnDef="areaName">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Area Name </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.areaName}}
@@ -427,8 +427,8 @@
 
       <!-- Amenities Column -->
       <ng-container matColumnDef="amenities">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Amenities </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Amenities </th>
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.amenities || '(not set)'}}
@@ -438,8 +438,8 @@
 
       <!-- Capacity Column -->
       <ng-container matColumnDef="capacity">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Capacity </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Capacity </th>
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.capacity}}
@@ -449,8 +449,8 @@
 
       <!-- Avg. People Column -->
       <ng-container matColumnDef="avgPeople">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Avg. People </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Avg. People </th>
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.avgPeople}}
@@ -460,8 +460,8 @@
 
       <!-- Peak People Column -->
       <ng-container matColumnDef="peakPeople">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Peak People </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Peak People </th>
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.peakPeople}}
@@ -471,8 +471,8 @@
 
       <!-- Avg. Occupancy Column -->
       <ng-container matColumnDef="avgOccupancy">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Avg. Occupancy </th>
-        <td mat-cell *matCellDef="let a" class="center-text" [style.background]="loading ? '' : a.performanceColor">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Avg. Occupancy </th>
+        <td mat-cell *matCellDef="let a" class="!text-center" [style.background]="loading ? '' : a.performanceColor">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.avgOccupancy}}%
@@ -482,8 +482,8 @@
 
       <!-- Avg. Hours Used Column -->
       <ng-container matColumnDef="avgHrsUsed">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Avg. Hours Used </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Avg. Hours Used </th>
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.avgHrsUsed}}
@@ -493,8 +493,8 @@
 
       <!-- Hours with 1 Occupant Column -->
       <ng-container matColumnDef="hrsWith1Occupant">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Hours with 1 Occupant </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Hours with 1 Occupant </th>
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.hrsWith1Occupant}}
@@ -504,8 +504,8 @@
 
       <!-- Total Hours Used Column -->
       <ng-container matColumnDef="totalHrsUsed">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Total Hours Used </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Total Hours Used </th>
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.totalHrsUsed}}
@@ -515,8 +515,8 @@
 
       <!-- Avg. Temp (°F/°C) Column -->
       <ng-container matColumnDef="avgTemp">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header class="center-text"> Avg. Temp ({{bll.tempUnit}}) </th>
-        <td mat-cell *matCellDef="let a" class="center-text">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="!text-center"> Avg. Temp ({{bll.tempUnit}}) </th>
+        <td mat-cell *matCellDef="let a" class="!text-center">
           <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
           <ng-container *ngIf="!loading">
             {{a.avgTemp}}
@@ -578,12 +578,12 @@
           [class.box-selected]="a.selected" (click)="(nodata || a.skeleton) ? null : onAreaTypeClicked(a, period)"
           *ngVar="!a.avgAreaUsed as nodata">
           <tr>
-            <td colspan="2" class="center-text hd">
+            <td colspan="2" class="!text-center hd">
               {{a.areaTypeName}}
             </td>
           </tr>
           <tr>
-            <td colspan="2" class="center-text hd" [style.background]="a.areaUsageColor">
+            <td colspan="2" class="!text-center hd" [style.background]="a.areaUsageColor">
               <ng-container *ngIf="a.loaded && nodata; else elseBlock">
                 No data found
               </ng-container>
@@ -596,7 +596,7 @@
             </td>
           </tr>
           <tr>
-            <td colspan="2" class="center-text hd">
+            <td colspan="2" class="!text-center hd">
               <ion-skeleton-text *ngIf="nodata" [animated]="!a.loaded" class="w-full h-11"></ion-skeleton-text>
               <ng-container *ngIf="!nodata">
                 Single occupant for {{a.singleOccHour}} of {{a.totalOccHour}} Total occupied hours
@@ -604,40 +604,40 @@
             </td>
           </tr>
           <tr>
-            <td class="center-text w-[64px]" [style.background]="a.timeUsageColor">
+            <td class="!text-center w-[64px]" [style.background]="a.timeUsageColor">
               <ion-skeleton-text *ngIf="nodata" [animated]="!a.loaded" class="w-full h-6"></ion-skeleton-text>
               <ng-container *ngIf="!nodata">
                 {{a.avgUtilization}}%
               </ng-container>
             </td>
-            <td class="center-text">Time Used</td>
+            <td class="!text-center">Time Used</td>
           </tr>
           <tr>
-            <td class="center-text w-[64px] single-line">
+            <td class="!text-center w-[64px] single-line">
               <ion-skeleton-text *ngIf="nodata" [animated]="!a.loaded" class="w-full h-6"></ion-skeleton-text>
               <ng-container *ngIf="!nodata">
                 {{a.avgPeople}}
               </ng-container>
             </td>
-            <td class="center-text">Avg. People</td>
+            <td class="!text-center">Avg. People</td>
           </tr>
           <tr>
-            <td class="center-text w-[64px] single-line">
+            <td class="!text-center w-[64px] single-line">
               <ion-skeleton-text *ngIf="nodata" [animated]="!a.loaded" class="w-full h-6"></ion-skeleton-text>
               <ng-container *ngIf="!nodata">
                 {{a.avgCapacity}}
               </ng-container>
             </td>
-            <td class="center-text">Avg. Capacity</td>
+            <td class="!text-center">Avg. Capacity</td>
           </tr>
           <tr>
-            <td class="center-text w-[64px] single-line" [style.background]="a.occupancyColor">
+            <td class="!text-center w-[64px] single-line" [style.background]="a.occupancyColor">
               <ion-skeleton-text *ngIf="nodata" [animated]="!a.loaded" class="w-full h-6"></ion-skeleton-text>
               <ng-container *ngIf="!nodata">
                 {{a.avgOccupancy}}
               </ng-container>
             </td>
-            <td class="center-text">Avg. Occupancy</td>
+            <td class="!text-center">Avg. Occupancy</td>
           </tr>
         </table>
       </ng-container>
@@ -665,8 +665,8 @@
 
         <!-- Total Areas Column -->
         <ng-container matColumnDef="totalAreas">
-          <th mat-header-cell *matHeaderCellDef class="center-text"> Total Areas </th>
-          <td mat-cell *matCellDef="let a" class="center-text">
+          <th mat-header-cell *matHeaderCellDef class="!text-center"> Total Areas </th>
+          <td mat-cell *matCellDef="let a" class="!text-center">
             <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
             <ng-container *ngIf="!loading">
               {{a.totalAreaCount}}
@@ -676,8 +676,8 @@
 
         <!-- Avg. # Areas Used per Hour Column -->
         <ng-container matColumnDef="areaUsed">
-          <th mat-header-cell *matHeaderCellDef class="center-text"> Avg. # Areas Used per Hour </th>
-          <td mat-cell *matCellDef="let a" class="center-text">
+          <th mat-header-cell *matHeaderCellDef class="!text-center"> Avg. # Areas Used per Hour </th>
+          <td mat-cell *matCellDef="let a" class="!text-center">
             <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
             <ng-container *ngIf="!loading">
               {{a.areaUsedPerHour}}
@@ -687,8 +687,8 @@
 
         <!-- Avg. People per Hour Column -->
         <ng-container matColumnDef="avgPeople">
-          <th mat-header-cell *matHeaderCellDef class="center-text"> Avg. People per Hour </th>
-          <td mat-cell *matCellDef="let a" class="center-text">
+          <th mat-header-cell *matHeaderCellDef class="!text-center"> Avg. People per Hour </th>
+          <td mat-cell *matCellDef="let a" class="!text-center">
             <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
             <ng-container *ngIf="!loading">
               {{a.avgPeoplePerHour}}
@@ -698,8 +698,8 @@
 
         <!-- Avg. Capacity per Used Area Column -->
         <ng-container matColumnDef="avgCapacity">
-          <th mat-header-cell *matHeaderCellDef class="center-text"> Avg. Capacity per Used Area </th>
-          <td mat-cell *matCellDef="let a" class="center-text">
+          <th mat-header-cell *matHeaderCellDef class="!text-center"> Avg. Capacity per Used Area </th>
+          <td mat-cell *matCellDef="let a" class="!text-center">
             <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
             <ng-container *ngIf="!loading">
               {{a.avgCapacity}}
@@ -709,8 +709,8 @@
 
         <!-- % Areas Utilized Column -->
         <ng-container matColumnDef="areasUtilized">
-          <th mat-header-cell *matHeaderCellDef class="center-text"> % Areas Utilized </th>
-          <td mat-cell *matCellDef="let a" class="center-text" [style.background]="a.performanceColor">
+          <th mat-header-cell *matHeaderCellDef class="!text-center"> % Areas Utilized </th>
+          <td mat-cell *matCellDef="let a" class="!text-center" [style.background]="a.performanceColor">
             <ion-skeleton-text *ngIf="loading" animated class="w-full h-6"></ion-skeleton-text>
             <ng-container *ngIf="!loading">
               {{a.utilization}}

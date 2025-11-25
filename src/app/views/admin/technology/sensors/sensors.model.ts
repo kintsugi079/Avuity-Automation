@@ -1,3 +1,5 @@
+import { ActivityEvent } from '../utils';
+
 export interface LayerInfo {
   LayerId: string;
   layerName: string;
@@ -76,10 +78,6 @@ export interface FilterParams {
 export interface SensorsResponse {
   response: any;
   isExport?: boolean;
-}
-
-export interface MessagesResponse {
-  response: any;
 }
 
 export class Note {
@@ -336,6 +334,20 @@ export interface MapItem {
   attachedNodes: string | null;
   PersonnelId: string | null;
   geometry: Geometry;
+}
+
+interface LogProperties {
+  old: any;
+  attributes: any; // new data
+}
+
+export interface ActivityLog {
+  id: string;
+  email: string;
+  log_name: string;
+  ts: string;
+  event: ActivityEvent;
+  properties: LogProperties;
 }
 
 export interface LastSensorMessage {

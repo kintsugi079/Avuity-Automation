@@ -4,7 +4,7 @@
       Gateway View - {{gateway?.GatewayId}}
     </ion-label>
   </div>
-  <ion-progress-bar class="fixed" *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
+  <ion-progress-bar class="fixed" *ngIf="isOperationRunning" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
 <ion-content style="--background: #ececfb">
@@ -203,8 +203,8 @@
             </div>
           </div>
           <section class="table-container">
-            <table mat-table [dataSource]="dataSourceNotes" matSort (matSortChange)="onSortChange($event)">
-              <!-- Floor id Column -->
+            <table mat-table [dataSource]="notesDataSource" matSort (matSortChange)="onSortNotes($event)">
+              <!-- Note Column -->
               <ng-container matColumnDef="note">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>
                   Note
@@ -214,7 +214,7 @@
                 </td>
               </ng-container>
 
-              <!-- Floor Name Column -->
+              <!-- Timestamp Column -->
               <ng-container matColumnDef="ts">
                 <th mat-header-cell *matHeaderCellDef mat-sort-header>
                   Timestamp
@@ -239,8 +239,8 @@
                 </td>
               </ng-container>
 
-              <tr mat-header-row *matHeaderRowDef="innerDisplayedColumns; sticky: true"></tr>
-              <tr mat-row *matRowDef="let floor; columns: innerDisplayedColumns;"></tr>
+              <tr mat-header-row *matHeaderRowDef="notesDisplayedColumns; sticky: true"></tr>
+              <tr mat-row *matRowDef="let floor; columns: notesDisplayedColumns;"></tr>
             </table>
 
             <div *ngIf="isLoading && !bll.notesData?.length" class="w-full p-3">
@@ -249,6 +249,96 @@
 
             <no-data-found *ngIf="!isLoading && bll.notesData?.length == 0"></no-data-found>
           </section>
+
+          <div class="pt-12">
+            <h5>Activity</h5>
+            <section class="table-container">
+              <table mat-table [dataSource]="activityDataSource" multiTemplateDataRows>
+
+                <!-- Index Column -->
+                <ng-container matColumnDef="index" sticky>
+                  <th mat-header-cell *matHeaderCellDef> No. </th>
+                  <td mat-cell *matCellDef="let i = dataIndex">
+                    {{rowIndex(i)}}
+                  </td>
+                </ng-container>
+
+                <!-- ID Column -->
+                <ng-container matColumnDef="id">
+                  <th mat-header-cell *matHeaderCellDef> ID </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.id }}
+                  </td>
+                </ng-container>
+
+                <!-- Timestamp Column -->
+                <ng-container matColumnDef="ts">
+                  <th mat-header-cell *matHeaderCellDef> Timestamp </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.ts ? getTimestamp(a.ts) : '(not set)' }}
+                  </td>
+                </ng-container>
+
+                <!-- User Column -->
+                <ng-container matColumnDef="user">
+                  <th mat-header-cell *matHeaderCellDef> User </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.email || '(not set)' }}
+                  </td>
+                </ng-container>
+
+                <!-- Event Column -->
+                <ng-container matColumnDef="event">
+                  <th mat-header-cell *matHeaderCellDef> Event </th>
+                  <td mat-cell *matCellDef="let a">
+                    {{ a.event ? (a.event | titlecase) : '(not set)' }}
+                  </td>
+                </ng-container>
+
+                <!-- Expand Column -->
+                <ng-container matColumnDef="expand" stickyEnd>
+                  <th mat-header-cell *matHeaderCellDef class="!text-center" aria-label="row actions"> Changes </th>
+                  <td mat-cell *matCellDef="let row" class="!text-center">
+                    <button matIconButton aria-label="expand row" class="toggle-button"
+                      [class.toggle-button-expanded]="isExpanded(row)" (click)="expandRow(row, $event)">
+                      <mat-icon>keyboard_arrow_down</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+                <ng-container matColumnDef="expandedDetail">
+                  <td mat-cell *matCellDef="let row" [attr.colspan]="activityDisplayedColumns.length">
+                    <div class="element-detail-wrapper" [class.element-detail-wrapper-expanded]="isExpanded(row)">
+                      <div class="element-detail">
+                        <div class="w-full flex flex-row items-center gap-x-4 py-6 text-gray-700 ml-32">
+                          <div id="old-data-{{row.id}}"></div>
+                          <mat-icon class="opacity-50">arrow_right_alt</mat-icon>
+                          <div id="new-data-{{row.id}}"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="activityDisplayedColumns; sticky: true;"></tr>
+                <tr mat-row *matRowDef="let row; columns: activityDisplayedColumns;" (click)="expandRow(row)"
+                  class="element-row" [class.expanded-row]="isExpanded(row)">
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="detail-row"></tr>
+              </table>
+
+              <div *ngIf="busy && !activityDataSource?.data" class="w-full p-3">
+                <ion-skeleton-text [animated]="busy" class="w-full table-skeleton"></ion-skeleton-text>
+              </div>
+
+              <no-data-found *ngIf="!busy && activityTotalCount == 0"></no-data-found>
+            </section>
+            <span class="flex-grow"></span>
+            <pager *ngIf="!!activityTotalCount" [disabled]="busy" [length]="activityTotalCount"
+              [pageSize]="activityPageSize" [pageIndex]="activityPageIndex" (page)="handlePageEvent($event)">
+            </pager>
+          </div>
         </ng-container>
 
         <section *ngIf="hasMap">

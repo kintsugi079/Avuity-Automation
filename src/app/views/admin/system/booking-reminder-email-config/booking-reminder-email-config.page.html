@@ -27,17 +27,17 @@
           </ng-container>
 
           <ng-container matColumnDef="header-location">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
             </th>
           </ng-container>
 
           <ng-container matColumnDef="header-language">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
             </th>
           </ng-container>
 
           <ng-container matColumnDef="search-location">
-            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="!text-center justify-start">
               <input type="search"
                 class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
                 [(ngModel)]="search.location" (input)="onSearch()">
@@ -45,7 +45,7 @@
           </ng-container>
 
           <ng-container matColumnDef="search-language">
-            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="!text-center justify-start">
               <input type="search"
                 class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
                 [(ngModel)]="search.language" (input)="onSearch()">
