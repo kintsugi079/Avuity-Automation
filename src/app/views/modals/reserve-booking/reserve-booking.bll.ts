@@ -46,7 +46,7 @@ export class ReserveBookingBll extends BaseBll {
 
   endTime: string = this.moment().set('hour', 17).set('minute', 0).set('seconds', 0).format('HH:mm');
 
-  timeZone: string;
+  areaTimeZone: string;
 
   private disableWeekdays: number[] = [0, 1, 2, 3, 4, 5, 6];
 
@@ -204,7 +204,7 @@ export class ReserveBookingBll extends BaseBll {
               return;
             }
             this.bookingRestrictions = { ...res };
-            const currentMoment = this.moment(this.moment().tz(this.timeZone).format('YYYY-MM-DD'));
+            const currentMoment = this.moment(this.moment().tz(this.areaTimeZone).format('YYYY-MM-DD'));
             this.advanceBookingDate = currentMoment.toDate();
 
             const advanceBookingDays: number = res.building.advanceBookingdays;
@@ -338,8 +338,8 @@ export class ReserveBookingBll extends BaseBll {
     _daysConfig = this.disableDates(_daysConfig, disableDatesList, brs.userBookedDates);
     //#endregion Disable Dates
 
-    if (this.timeZone) {
-      const currentDate = this.moment(this.moment().tz(this.timeZone).format('YYYY-MM-DD'));
+    if (this.areaTimeZone) {
+      const currentDate = this.moment(this.moment().tz(this.areaTimeZone).format('YYYY-MM-DD'));
       if (this.moment().isBefore(currentDate)) {
         this.addToDaysConfig(_daysConfig, [this.moment().format('YYYY-MM-DD')], true, 'cal-limit-highlight');
       }
@@ -392,11 +392,13 @@ export class ReserveBookingBll extends BaseBll {
       if (_weeks.length < 5) {
         _weeks.push(_weeks[_weeks.length - 1].clone().add(7, 'days'));
       }
-
       const userBookedDates: string[] = [];
       brs.userBookedDates.forEach((date: any) => {
-        if (this.myBookings.find(x => (!x.organizer || x.organizer == this.organizer?.email)
-          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
+        const found = this.myBookings.find(x => {
+          const ctime = this._moment.utc(x.startDateTime).tz(this.areaTimeZone);
+          return (!x.organizer || x.organizer == this.organizer?.email) && ctime.format('YYYY-MM-DD') == date;
+        });
+        if (found) {
           userBookedDates.push(date);
         }
       });
@@ -432,8 +434,8 @@ export class ReserveBookingBll extends BaseBll {
           const check2: boolean = this.wkstnTypes.includes(bookingAreaTypeName);
 
           if ((check1 && check2) || areaTypeName == bookingAreaTypeName) {
-            const startMoment = this._moment.utc(booking.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
-            const endMoment = this._moment.utc(booking.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(booking.timeZone);
+            const startMoment = this._moment.utc(booking.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(this.areaTimeZone);
+            const endMoment = this._moment.utc(booking.endDateTime, 'YYYY-MM-DD HH:mm:ss').tz(this.areaTimeZone);
             const d = startMoment.format('YYYY-MM-DD');
             const startTime = startMoment.format('HH:mm');
             const endTime = endMoment.format('HH:mm');

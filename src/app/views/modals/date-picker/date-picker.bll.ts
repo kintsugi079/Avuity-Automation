@@ -247,8 +247,11 @@ export class DatePickerBll extends BaseBll {
 
       const userBookedDates: string[] = [];
       res.userBookedDates.forEach((date: any) => {
-        if (this.myBookings.find((x: any) => (!x.organizer || x.organizer == this.organizer?.email)
-          && this.moment(x.startDateTime, 'YYYY-MM-DD HH:mm:ss').tz(x.timeZone).format('YYYY-MM-DD') == date)) {
+        const found = this.myBookings.find(x => {
+          const ctime = this._moment.utc(x.startDateTime).tz(this.timeZone);
+          return (!x.organizer || x.organizer == this.organizer?.email) && ctime.format('YYYY-MM-DD') == date;
+        });
+        if (found) {
           userBookedDates.push(date);
         }
       });

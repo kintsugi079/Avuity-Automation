@@ -187,23 +187,23 @@ const routes: Routes = [
   },
   {
     path: 'wayfinder',
-    loadChildren: () => import('./views/admin/wayfinder/wayfinder.module').then(m => m.WayfinderPageModule),
+    loadComponent: () => import('./views/admin/wayfinder/wayfinder.page').then(m => m.WayfinderPage),
     canActivate: [AuthGuard]
   },
   {
     path: 'wayfinder-route',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule)
+    loadComponent: () => import('./views/wayfinder-route/wayfinder-route/wayfinder-route.page').then(m => m.WayfinderRoutePage)
   },
   {
     path: 'wayfinder-route/:entry',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule)
+    loadComponent: () => import('./views/wayfinder-route/wayfinder-route/wayfinder-route.page').then(m => m.WayfinderRoutePage)
   },
   {
     path: 'wayfinder-route/:entry/:organization',
     data: { noMenu: true, noAuth: true },
-    loadChildren: () => import('./views/wayfinder-route/wayfinder-route/wayfinder-route.module').then(m => m.WayfinderRoutePageModule)
+    loadComponent: () => import('./views/wayfinder-route/wayfinder-route/wayfinder-route.page').then(m => m.WayfinderRoutePage)
   },
   // Reports start
   {

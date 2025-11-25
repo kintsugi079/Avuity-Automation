@@ -405,17 +405,20 @@
         <ng-container *ngTemplateOutlet="legendTemp"></ng-container>
       </div>
 
-      <div class="w-full py-2 items-center" style="text-align: center;margin-top: 20px;overflow: auto;">
+      <div class="w-full py-2 items-center text-center overflow-y-auto mt-[20px]">
         <mat-button-toggle-group [(ngModel)]="bll.areaCountByNeighborhood" (change)="changeAreaCountByNeighborhood()"
           [disabled]="isLoading" [hideSingleSelectionIndicator]="true">
-          <mat-button-toggle
-            [value]="bll.selectedLocationName"><mat-icon>place</mat-icon>{{bll.selectedLocationName}}</mat-button-toggle>
+          <mat-button-toggle [value]="bll.selectedLocationName"><mat-icon>place</mat-icon>
+            {{bll.selectedLocationName}}
+          </mat-button-toggle>
           <mat-button-toggle *ngFor="let building of bll.buildings"
-            [value]="building.buildingId"><mat-icon>location_city</mat-icon>{{building.buildingName}}</mat-button-toggle>
+            [value]="building.buildingId"><mat-icon>location_city</mat-icon>
+            {{building.buildingName}}
+          </mat-button-toggle>
         </mat-button-toggle-group>
       </div>
 
-      <div class="w-full py-2 items-center" style="text-align: center;max-height: 500px;overflow: auto;">
+      <div class="w-full py-2 items-center text-center overflow-y-auto max-h-[500px]">
         <mat-grid-list cols="4" rowHeight="100px">
           <mat-grid-tile *ngFor="let item of bll.areaCountsByNeighborhood" [colspan]="item.cols" [rowspan]="item.rows"
             [style.background]="getColor(item)">

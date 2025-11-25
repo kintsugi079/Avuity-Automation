@@ -229,7 +229,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     return this.areaDetails?.areaTypeId;
   }
 
-  get areaTimezone(): string {
+  get areaTimeZone(): string {
     return this.areaDetails?.timezone;
   }
 
@@ -321,7 +321,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
   private async onMonthChanged(event: any): Promise<void> {
     const month = event.newMonth.months;
     this.selectedMonth = month;
-    if (this.areaTimezone) {
+    if (this.areaTimeZone) {
       await this.bll.getMyBookings(month).then(async () => {
         await this.bll.getDatesAvailability(this.floorId, month, this.selection, this.areaId);
         this.updateCalendar();
@@ -354,7 +354,7 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
       this.areaDetails = areaDetails;
       this.floorId = areaDetails.FloorId;
       this.bll.areaTypeName = areaDetails.areaTypeName;
-      this.bll.timeZone = areaDetails.timezone;
+      this.bll.areaTimeZone = areaDetails.timezone;
 
       if (!areaDetails.o365_name) {
         this.disableBooking = true;
@@ -437,8 +437,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
         if (datesBooked[0] == this.moment(date).format('YYYY-MM-DD')) {
           datesBooked[1].forEach((timeSlot: any) => {
             // Convert the times to the area's timezone(APD-3838)
-            const startTime = this._moment.tz(datesBooked[0] + 'T' + timeSlot.startTime, this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss')
-            const endTime = this._moment.tz(datesBooked[0] + 'T' + timeSlot.endTime, this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss')
+            const startTime = this._moment.tz(datesBooked[0] + 'T' + timeSlot.startTime, this.areaTimeZone).format('YYYY-MM-DDTHH:mm:ss')
+            const endTime = this._moment.tz(datesBooked[0] + 'T' + timeSlot.endTime, this.areaTimeZone).format('YYYY-MM-DDTHH:mm:ss')
             if (!timeSlot.UID || this.bookingUID != timeSlot.UID) {
               startRT.push(startTime);
               endRT.push(endTime);
@@ -448,10 +448,10 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
       });
     }
 
-    if (this.myBookings) {
+    if (this.myBookings?.length) {
       this.myBookings.forEach((booking: any) => {
-        const startTime = this._moment.utc(booking.startDateTime).tz(this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss');
-        const endTime = this._moment.utc(booking.endDateTime).tz(this.areaTimezone).format('YYYY-MM-DDTHH:mm:ss');
+        const startTime = this._moment.utc(booking.startDateTime).tz(this.areaTimeZone).format('YYYY-MM-DDTHH:mm:ss');
+        const endTime = this._moment.utc(booking.endDateTime).tz(this.areaTimeZone).format('YYYY-MM-DDTHH:mm:ss');
 
         if (!booking.UID || this.bookingUID != booking.UID) {
 
@@ -470,7 +470,8 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
             return;
           }
 
-          const startDate = this.moment(startTime).format('YYYY-MM-DD'), endDate = this.moment(endTime).format('YYYY-MM-DD');
+          const startDate = this.moment(startTime).format('YYYY-MM-DD');
+          const endDate = this.moment(endTime).format('YYYY-MM-DD');
 
           //if start time and end time is on same date
           if (startDate == date && endDate == date) {
@@ -498,23 +499,23 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
       if (this.selection.length > 0) {
         this.timeValuesStart.forEach((time) => {
           for (let k = 0; k < startRT.length; k++) {
-            const date = this.moment(endRT[k]).format('YYYY-MM-DD') + 'T'
+            const date = this.moment(endRT[k]).format('YYYY-MM-DD') + 'T';
             if ((this.moment(date + time.mappedTime).isSameOrAfter(this.moment(startRT[k])) && this.moment(date + time.mappedTime).isBefore(this.moment(endRT[k])))) {
               if (!time.disabled) {
                 time.disabled = true;
               }
             }
           }
-        })
+        });
 
         this.timeValuesEnd.forEach((time) => {
           for (let k = 0; k < startRT.length; k++) {
-            const date = this.moment(endRT[k]).format('YYYY-MM-DD') + 'T'
+            const date = this.moment(endRT[k]).format('YYYY-MM-DD') + 'T';
             if ((this.moment(date + time.mappedTime).isAfter(this.moment(startRT[k])) && this.moment(date + time.mappedTime).isSameOrBefore(this.moment(endRT[k])))) {
               time.disabled = true;
             }
           }
-        })
+        });
       }
     }
     this.resetStartEndTime();
@@ -602,9 +603,9 @@ export class ReserveBookingPage extends BasePage implements OnInit, AfterViewIni
     if (this.moment(date).format('YYYY-MM-DD') == this.moment().format('YYYY-MM-DD')) {
       return true;
     }
-    if (date && time && this.areaTimezone) {
-      const tzTime = this._moment.tz(date + ' ' + time.timeValue, 'YYYY-MM-DD hh:mm A', this.areaTimezone);
-      return tzTime.isAfter(this._moment.tz(new Date(), this.areaTimezone));
+    if (date && time && this.areaTimeZone) {
+      const tzTime = this._moment.tz(date + ' ' + time.timeValue, 'YYYY-MM-DD hh:mm A', this.areaTimeZone);
+      return tzTime.isAfter(this._moment.tz(new Date(), this.areaTimeZone));
     }
     return false;
   }

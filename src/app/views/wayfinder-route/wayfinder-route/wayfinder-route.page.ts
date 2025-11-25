@@ -1,25 +1,42 @@
+import { CommonModule } from '@angular/common';
 import { Component, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { MatDrawer } from '@angular/material/sidenav';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDrawer, MatSidenavModule } from '@angular/material/sidenav';
 import { MatTabGroup } from '@angular/material/tabs';
 import { ActivatedRoute } from '@angular/router';
-import { Platform } from '@ionic/angular';
+import { IonicModule, Platform } from '@ionic/angular';
+import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { BasePage } from '../../../commons/base.page';
+import { FilterPipeModule } from '../../../pipes/filter/filter.pipe.module';
 import { getOrganization } from '../../../utils/utils';
+import { MatSingleSelectComponent } from '../../shared/fields/material/single-select/single-select.component';
 import { WayFinderRouteBll } from './wayfinder-route.bll';
 import { area, building, floor, location } from './wayfinder-route.model';
 
 @Component({
-  standalone: false,
+  standalone: true,
   selector: 'app-wayfinder-route',
   templateUrl: './wayfinder-route.page.html',
-  styleUrls: ['./wayfinder-route.page.scss']
+  styleUrls: ['./wayfinder-route.page.scss'],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    IonicModule,
+    MatButtonModule,
+    MatSidenavModule,
+    MatSingleSelectComponent,
+    TranslateModule,
+    FilterPipeModule
+  ],
+  providers: [WayFinderRouteBll]
 })
 export class WayfinderRoutePage extends BasePage {
 
   @ViewChild(MatTabGroup) mtGroup: MatTabGroup;
   @ViewChild('search') search: any;
+
   isLoading$: Observable<boolean>;
   location$: Observable<location>;
   building$: Observable<building>;
