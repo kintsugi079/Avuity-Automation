@@ -1,4 +1,4 @@
-import { safeValue, stopEvent } from '../utils/utils';
+import { stopEvent } from '../utils/utils';
 import { Destroyer } from './destroyer';
 
 export abstract class Base extends Destroyer {
@@ -11,7 +11,7 @@ export abstract class Base extends Destroyer {
 
     // for html template use only
     $safe(value: any): any {
-        return safeValue(value);
+        return value // safeValue(value);
     }
 
     stopEvent(event: any): void {
