@@ -20,7 +20,7 @@ import { UsageData, automatedBookingReport, frequencyData } from './automated-bo
   standalone: true,
   selector: 'app-automated-booking',
   templateUrl: './automated-booking.page.html',
-  styleUrls: ['./automated-booking.page.scss'],
+  // styleUrls: ['./automated-booking.page.scss'],
   imports: [
     CommonModule,
     FormsModule,

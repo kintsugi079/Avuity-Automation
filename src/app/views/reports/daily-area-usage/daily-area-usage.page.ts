@@ -20,7 +20,7 @@ import { DailyUsageReport, UsageData } from './daily-area-usage.model';
   standalone: true,
   selector: 'app-daily-area-usage',
   templateUrl: './daily-area-usage.page.html',
-  styleUrls: ['./daily-area-usage.page.scss'],
+  // styleUrls: ['./daily-area-usage.page.scss'],
   imports: [
     CommonModule,
     FormsModule,

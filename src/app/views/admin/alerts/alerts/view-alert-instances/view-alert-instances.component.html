@@ -63,8 +63,8 @@
 
             <!-- Total Count Column -->
             <ng-container matColumnDef="inCount">
-                <th mat-header-cell *matHeaderCellDef class="center-text" mat-sort-header> Total Count </th>
-                <td mat-cell *matCellDef="let a" class="center-text">
+                <th mat-header-cell *matHeaderCellDef class="!text-center" mat-sort-header> Total Count </th>
+                <td mat-cell *matCellDef="let a" class="!text-center">
                     <ng-container *ngTemplateOutlet="cellText; context: {value: a.inCount, filter: totalFilter}">
                     </ng-container>
                 </td>
@@ -72,8 +72,8 @@
 
             <!-- Creation Time Column -->
             <ng-container matColumnDef="alertCreated">
-                <th mat-header-cell *matHeaderCellDef class="center-text" mat-sort-header> Created </th>
-                <td mat-cell *matCellDef="let a" class="center-text">
+                <th mat-header-cell *matHeaderCellDef class="!text-center" mat-sort-header> Created </th>
+                <td mat-cell *matCellDef="let a" class="!text-center">
                     <ng-container *ngTemplateOutlet="cellText; context: {value: a.alertCreated, filter: createdFilter}">
                     </ng-container>
                 </td>
@@ -81,8 +81,8 @@
 
             <!-- Completed Time Column -->
             <ng-container matColumnDef="alertCancelled">
-                <th mat-header-cell *matHeaderCellDef class="center-text" mat-sort-header> Completed </th>
-                <td mat-cell *matCellDef="let a" class="center-text">
+                <th mat-header-cell *matHeaderCellDef class="!text-center" mat-sort-header> Completed </th>
+                <td mat-cell *matCellDef="let a" class="!text-center">
                     <ng-container
                         *ngTemplateOutlet="cellText; context: {value: a.alertCancelled, filter: completedFilter}">
                     </ng-container>
@@ -91,8 +91,8 @@
 
             <!-- Cleanliness Column -->
             <ng-container matColumnDef="cleanliness">
-                <th mat-header-cell *matHeaderCellDef class="center-text" mat-sort-header> Cleanliness (Out of 5) </th>
-                <td mat-cell *matCellDef="let a" class="center-text">
+                <th mat-header-cell *matHeaderCellDef class="!text-center" mat-sort-header> Cleanliness (Out of 5) </th>
+                <td mat-cell *matCellDef="let a" class="!text-center">
                     <ng-container
                         *ngTemplateOutlet="cellText; context: {value: a.cleanliness, filter: cleanlinessFilter}">
                     </ng-container>
@@ -163,7 +163,7 @@
             </ng-container>
 
             <ng-container matColumnDef="header-star" stickyEnd>
-                <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+                <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
                     <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                         (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}"
                         matTooltipPosition="above">

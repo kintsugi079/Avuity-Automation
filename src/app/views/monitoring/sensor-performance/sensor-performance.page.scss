@@ -3,10 +3,6 @@
     --content-height: calc(100vh - 52px - 2rem - 144px - 56px - 56px - 42px);
 }
 
-ion-content {
-    --background: #ECECFB;
-}
-
 .table-container {
     max-height: var(--content-height);
     min-height: var(--content-height);

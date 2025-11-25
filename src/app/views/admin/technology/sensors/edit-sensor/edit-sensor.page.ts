@@ -353,17 +353,17 @@ export class EditSensorPage extends BasePage implements OnInit {
           };
 
           this.SensorId = this.sensor?.SensorId ?? '';
-          this.debug = this.vuaiSensor.debug === '1' ? true : false;
-          this.acr = this.vuaiSensor.acr === '1' ? true : false;
-          this.imageUpload = this.vuaiSensor.image_upload === '1' ? true : false;
-          this.mapped = this.sensor.isMapped === '1' ? true : false;
-          this.monitored = this.sensor.isMonitored === '1' ? true : false;
-          this.down = this.sensor.is_down === '1' ? true : false;
-          this.batterySupport = this.sensor.batterySupport === '1' ? true : false;
-          this.reboot = this.sensorConfiguration.reboot === '1' ? true : false;
-          this.enableAudio = this.sensorConfiguration.enable_audio === '1' ? true : false;
-          this.enableWifi = this.sensorConfiguration.enable_wifi === '1' ? true : false;
-          this.debugMode = this.sensorConfiguration.debug === '1' ? true : false;
+          this.debug = this.vuaiSensor.debug == '1' ? true : false;
+          this.acr = this.vuaiSensor.acr == '1' ? true : false;
+          this.imageUpload = this.vuaiSensor.image_upload == '1' ? true : false;
+          this.mapped = this.sensor.isMapped == '1' ? true : false;
+          this.monitored = this.sensor.isMonitored == '1' ? true : false;
+          this.down = this.sensor.is_down == '1' ? true : false;
+          this.batterySupport = this.sensor.batterySupport == '1' ? true : false;
+          this.reboot = this.sensorConfiguration.reboot == '1' ? true : false;
+          this.enableAudio = this.sensorConfiguration.enable_audio == '1' ? true : false;
+          this.enableWifi = this.sensorConfiguration.enable_wifi == '1' ? true : false;
+          this.debugMode = this.sensorConfiguration.debug == '1' ? true : false;
 
           if (this.sensor.issue) {
             this.form.get('issues')?.setValue(this.sensor.issue); // Set the value of the sensors form control

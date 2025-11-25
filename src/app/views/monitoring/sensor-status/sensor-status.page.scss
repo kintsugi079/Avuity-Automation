@@ -1,41 +1,41 @@
-ion-content {
-  --background: #ECECFB;
-}
-
 .table-container {
-  overflow: auto;
   margin-top: 15px;
-  border-left: 1px solid rgba(0, 0, 0, 0.12);
-  border-top: 1px solid rgba(0, 0, 0, 0.12);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-  background: white;
-}
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  overflow: auto;
 
-.mat-mdc-table {
-  width: 100%;
-}
+  .mat-mdc-table {
+    width: 100%;
 
-.mat-mdc-table td,
-.mat-mdc-table th {
-  padding: 10px;
-}
+    th {
+      font-weight: bold;
+      font-size: 14px;
+      color: gray;
+    }
 
-td.mat-mdc-cell,
-th.mat-mdc-header-cell {
-  border-right: 1px solid rgba(0, 0, 0, 0.12);
-  padding: 10px !important;
-}
+    th,
+    td {
+      padding: 10px;
+      white-space: nowrap;
+    }
 
-td.mat-mdc-cell:first-child,
-th.mat-mdc-header-cell:first-child {
-  padding-left: 10px !important;
-  border-left: 0px solid rgba(0, 0, 0, 0.12);
-}
+    td.mat-mdc-cell,
+    th.mat-mdc-header-cell {
+      border-right: 1px solid rgba(0, 0, 0, 0.12);
+      padding: 10px !important;
+    }
 
-.mat-mdc-table th {
-  font-size: 16px;
-  font-weight: 700;
-  top: -1px !important;
+    td.mat-mdc-cell:first-child,
+    th.mat-mdc-header-cell:first-child {
+      padding-left: 10px !important;
+      border-left: 0px solid rgba(0, 0, 0, 0.12);
+    }
+
+    th {
+      font-size: 16px;
+      font-weight: 700;
+      top: -1px !important;
+    }
+  }
 }
 
 /* Removed old button-related CSS rules - now using flexbox layout */

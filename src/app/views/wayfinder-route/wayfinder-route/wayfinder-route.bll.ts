@@ -998,7 +998,7 @@ export class WayFinderRouteBll extends BaseBll {
 
   onHighlight(): void {
     const highlight = this.highlightBy.value;
-    this.tempInF = this.tempUnit.value === '1';
+    this.tempInF = this.tempUnit.value == '1';
     if (this.showLegend && this.colors) {
       const areaIds = Object.keys(this.colors);
       const layers = this.layers.getValue().entries();

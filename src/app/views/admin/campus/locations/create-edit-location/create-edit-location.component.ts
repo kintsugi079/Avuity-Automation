@@ -48,7 +48,7 @@ export class CreateEditLocationComponent extends BasePage implements OnInit {
     if (this.type == 'edit') {
       this.locationForm.patchValue({
         ...this.locationData,
-        anonymizeBookingData: this.locationData.anonymizeBookingData === '1',
+        anonymizeBookingData: this.locationData.anonymizeBookingData == '1',
       })
     }
   }

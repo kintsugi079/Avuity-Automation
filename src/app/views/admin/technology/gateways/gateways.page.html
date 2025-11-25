@@ -59,8 +59,8 @@
 
           <!-- Index Column -->
           <ng-container matColumnDef="index" sticky>
-            <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
-            <td mat-cell *matCellDef="let i = index" class="center-text"> {{rowIndex(i)}} </td>
+            <th mat-header-cell *matHeaderCellDef class="!text-center"> No. </th>
+            <td mat-cell *matCellDef="let i = index" class="!text-center"> {{rowIndex(i)}} </td>
           </ng-container>
 
           <!-- Gateway ID Column -->
@@ -137,9 +137,9 @@
             <td mat-cell *matCellDef="let a"> {{ a.isMonitored }} </td>
           </ng-container>
 
-          <!-- Up Time Column -->
+          <!-- Uptime Column -->
           <ng-container matColumnDef="uptime">
-            <th mat-header-cell *matHeaderCellDef mat-sort-header> Up Time </th>
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Uptime </th>
             <td mat-cell *matCellDef="let a"> {{ a.uptime ? a.uptime : '(not set)' }} </td>
           </ng-container>
 
@@ -167,7 +167,7 @@
             <td mat-cell *matCellDef="let a"> {{ a.updatedTs ? getTimestamp(a.updatedTs) : '(not set)' }} </td>
           </ng-container>
 
-          <!-- Url Process Column -->
+          <!-- URL Process Column -->
           <ng-container matColumnDef="UrlProcess">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Url Process </th>
             <td mat-cell *matCellDef="let a"> {{ a.UrlProcess ? a.UrlProcess : '(not set)' }} </td>
@@ -193,7 +193,7 @@
           </ng-container>
 
           <ng-container matColumnDef="header-index" sticky>
-            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text custom-border-hide">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="!text-center custom-border-hide">
               <mat-icon class="search-icon">search</mat-icon>
             </th>
           </ng-container>
@@ -255,8 +255,6 @@
 
           <ng-container matColumnDef="header-signalLvl">
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
-              <!-- <input type="search" matInput [formControl]="signalLvlFilter" placeholder="Search by Signal"
-                class="text-sm font-medium w-full h-8 border-b rounded-sm border-gray-200 placeholder-gray-300 focus:border-primary focus:ring-primary"> -->
             </th>
           </ng-container>
 
@@ -311,7 +309,8 @@
 
           <ng-container matColumnDef="header-status">
             <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="custom-border-hide">
-              <ion-select mode="md" [formControl]="statusFilter" [interfaceOptions]="{size: 'cover'}" placeholder="Select"
+              <ion-select mode="md" [formControl]="statusFilter" [interfaceOptions]="{size: 'cover'}"
+                placeholder="Select"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white option-width-m"
                 style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
                 <ion-select-option class="text-xs font-small" *ngFor="let option of bll.gatewayStatus"
@@ -334,8 +333,8 @@
             </th>
           </ng-container>
 
-          <ng-container matColumnDef="header-actions" sticky>
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1" class="custom-border-hide">
+          <ng-container matColumnDef="header-actions" stickyEnd>
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="!text-center custom-border-hide">
               <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>

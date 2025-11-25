@@ -54,13 +54,13 @@
 
           <!-- Search Column -->
           <ng-container matColumnDef="header-id">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
               <mat-icon class="search-icon">search</mat-icon>
             </th>
           </ng-container>
 
           <ng-container matColumnDef="header-select">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
             </th>
           </ng-container>
 
@@ -73,22 +73,22 @@
           </ng-container>
 
           <ng-container matColumnDef="header-NetworkID">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
             </th>
           </ng-container>
 
           <ng-container matColumnDef="header-Location/Building/Floor">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
             </th>
           </ng-container>
 
           <ng-container matColumnDef="header-LastMessage">
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
             </th>
           </ng-container>
 
           <ng-container matColumnDef="header-LastLog" sticky>
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
               <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
@@ -98,19 +98,19 @@
 
           <!-- Id Column -->
           <ng-container matColumnDef="id">
-            <th mat-header-cell *matHeaderCellDef class="center-text"> No. </th>
-            <td mat-cell *matCellDef="let i = index" class="center-text"> {{rowIndex(i)}} </td>
+            <th mat-header-cell *matHeaderCellDef class="!text-center"> No. </th>
+            <td mat-cell *matCellDef="let i = index" class="!text-center"> {{rowIndex(i)}} </td>
           </ng-container>
 
           <!-- Select Column -->
           <ng-container matColumnDef="select">
-            <th mat-header-cell *matHeaderCellDef aria-label="row actions" class="center-text">
+            <th mat-header-cell *matHeaderCellDef aria-label="row actions" class="!text-center">
               <mat-checkbox color="primary"
                 [checked]="!(filterData?.length == 0) && (selectedGatewayList?.length == filterData?.length)"
                 (change)="selectAllGateways($event)">
               </mat-checkbox>
             </th>
-            <td class="items-center justify-center" mat-cell *matCellDef="let row;" class="center-text">
+            <td class="items-center justify-center" mat-cell *matCellDef="let row;" class="!text-center">
               <mat-checkbox color="primary"
                 [checked]="allGatewaysSelected || selectedGatewayList.includes(row.GatewayID)" [aria-label]="row"
                 (change)="selectGateway($event)">

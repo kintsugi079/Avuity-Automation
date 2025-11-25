@@ -1,6 +1,6 @@
 <ion-progress-bar *ngIf="(bll.isLoading$|async)" type="indeterminate"></ion-progress-bar>
 
-<ion-content>
+<ion-content style="--background: #ececfb">
   <!-- <div class="w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll"> -->
   <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
     <div class="flex items-center justify-start bg-white h-12 w-full">
@@ -55,7 +55,7 @@
         </ng-container>
 
         <ng-container matColumnDef="vuai">
-          <th mat-header-cell *matHeaderCellDef><span>VuAI Gateway</span></th>
+          <th mat-header-cell *matHeaderCellDef> VuAI Gateway </th>
           <td mat-cell *matCellDef="let node">
             <div *ngIf="node.vuai; else na" (click)="showDownSensors(node,{gatewayType:'vuai'})">
               <div [class]="node.vuai.class">
@@ -71,7 +71,7 @@
         </ng-container>
 
         <ng-container matColumnDef="VUAI_SENSOR">
-          <th mat-header-cell *matHeaderCellDef><span>VuAI Sensor</span></th>
+          <th mat-header-cell *matHeaderCellDef> VuAI Sensor </th>
           <td mat-cell *matCellDef="let node">
             <div *ngIf="node.VUAI_SENSOR; else na" (click)="showDownSensors(node,{sensorType:'VUAI_SENSOR'})">
               <div [class]="node.VUAI_SENSOR.class">
@@ -87,7 +87,7 @@
         </ng-container>
 
         <ng-container matColumnDef="OCCUPANCY_SENSOR">
-          <th mat-header-cell *matHeaderCellDef><span>VuSensor</span></th>
+          <th mat-header-cell *matHeaderCellDef> VuSensor </th>
           <td mat-cell *matCellDef="let node">
             <div *ngIf="node.OCCUPANCY_SENSOR; else na" (click)="showDownSensors(node,{sensorType:'OCCUPANCY_SENSOR'})">
               <div [class]="node.OCCUPANCY_SENSOR.class">
@@ -104,7 +104,7 @@
         </ng-container>
 
         <ng-container matColumnDef="pir">
-          <th mat-header-cell *matHeaderCellDef><span>PIR Gateway</span> </th>
+          <th mat-header-cell *matHeaderCellDef> PIR Gateway </th>
           <td mat-cell *matCellDef="let node">
             <div *ngIf="node.pir; else na" (click)="showDownSensors(node,{gatewayType:'pir'})">
               <div [class]="node.pir.class">
@@ -120,7 +120,7 @@
         </ng-container>
 
         <ng-container matColumnDef="MONNIT_PIR">
-          <th mat-header-cell *matHeaderCellDef><span>PIR Sensor</span></th>
+          <th mat-header-cell *matHeaderCellDef> PIR Sensor </th>
           <td mat-cell *matCellDef="let node">
             <div *ngIf="node.MONNIT_PIR; else na" (click)="showDownSensors(node,{sensorType:'MONNIT_PIR'})">
               <div [class]="node.MONNIT_PIR.class">
@@ -211,36 +211,36 @@
       <table mat-table [dataSource]="bll.sensorNotesTableData">
 
         <ng-container matColumnDef="sensorId">
-          <th mat-header-cell *matHeaderCellDef style="width: 200px;"><span>Sensor Id</span> </th>
+          <th mat-header-cell *matHeaderCellDef style="width: 200px;"> Sensor Id </th>
           <td mat-cell *matCellDef="let node">{{node.SensorId}}</td>
         </ng-container>
 
         <ng-container matColumnDef="location">
-          <th mat-header-cell *matHeaderCellDef><span> Sensor Location</span></th>
+          <th mat-header-cell *matHeaderCellDef> Sensor Location </th>
           <td mat-cell *matCellDef="let node">{{node.locationName}}>{{node.buildingName}}>{{node.floorName}}</td>
         </ng-container>
 
 
         <ng-container matColumnDef="sensorNoteTs">
-          <th mat-header-cell *matHeaderCellDef style="width: 150px;"><span> Last Log Time</span></th>
+          <th mat-header-cell *matHeaderCellDef style="width: 150px;"> Last Log Time </th>
           <td mat-cell *matCellDef="let node">{{formatDate(node.lastLogTs)}}</td>
         </ng-container>
 
         <ng-container matColumnDef="note">
-          <th mat-header-cell *matHeaderCellDef><span> Note</span></th>
+          <th mat-header-cell *matHeaderCellDef> Note </th>
           <td mat-cell *matCellDef="let node">{{node.note}}</td>
         </ng-container>
 
 
         <ng-container matColumnDef="lastLogTs">
-          <th mat-header-cell *matHeaderCellDef> <span>Note Time</span></th>
+          <th mat-header-cell *matHeaderCellDef> Note Time </th>
           <td mat-cell *matCellDef="let node">{{formatNoteDate(node.sensorNoteTs)}}</td>
         </ng-container>
-
 
         <tr mat-header-row *matHeaderRowDef="bll.notesColumns; sticky: true"></tr>
         <tr mat-row *matRowDef="let row; columns: bll.notesColumns;"></tr>
       </table>
+
       <div style="border-right: 1px solid rgba(0,0,0,.12);"
         [ngClass]="bll.sensorNotesTableData.length > 0 ? 'hidden': 'visible'">
         <div style="text-align: center;width: 100%;padding: 10px">No Data</div>

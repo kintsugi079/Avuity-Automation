@@ -121,15 +121,15 @@ export class SensorDialogComponent extends Base implements OnInit {
   }
 
   get isCreateNoteFlow(): boolean {
-    return this.flow == 'create note';
+    return this.flow == 'create-note';
   }
 
   get isUpdateNoteFlow(): boolean {
-    return this.flow == 'update note';
+    return this.flow == 'update-note';
   }
 
   get isReplaceSensor(): boolean {
-    return this.flow == 'Replace Sensor';
+    return this.flow == 'replace-sensor';
   }
 
   get title(): string {

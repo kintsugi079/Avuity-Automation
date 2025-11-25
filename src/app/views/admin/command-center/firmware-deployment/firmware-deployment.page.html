@@ -7,7 +7,7 @@
   <ion-progress-bar *ngIf="isLoading" type="indeterminate"></ion-progress-bar>
 </ion-header>
 
-<ion-content>
+<ion-content style="--background: #ececfb">
   <!-- <div class="content w-full h-full flex bg-[#ECECFB] flex-col overflow-scroll"> -->
   <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
 
@@ -142,7 +142,7 @@
 
 
                 <ng-container matColumnDef="uptime" sticky>
-                  <th mat-header-cell *matHeaderCellDef> Up Time</th>
+                  <th mat-header-cell *matHeaderCellDef> Uptime</th>
                   <td mat-cell *matCellDef="let item"> {{getTimeInWord(item.uptime)}} </td>
                 </ng-container>
 

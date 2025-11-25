@@ -1,5 +1,5 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,13 +11,13 @@ import Map from 'ol/Map';
 import { take } from 'rxjs';
 import { BasePage } from '../../../../../commons/base.page';
 import { MapService } from '../../../../../services/map/map.service';
-import { SortColumn } from '../../../../../utils/export';
 import { DeleteConfirmationComponent } from '../../../../shared/dialogs/delete-confirmation/delete-confirmation.component';
 import { NoDataFoundComponent } from '../../../../shared/fallback/no-data-found/no-data-found.component';
 import { PagerComponent } from '../../../../shared/pager/pager.component';
+import { createTable } from '../../utils';
 import { SensorDialogComponent } from '../sensor-dialog/sensor-dialog.component';
 import { SensorsBll } from '../sensors.bll';
-import { FilterParams, LastSensorMessage, MapData, MessagesResponse, Note, QueryParams, Sensor } from '../sensors.model';
+import { ActivityLog, LastSensorMessage, Note, QueryParams, Sensor } from '../sensors.model';
 import { ViewSensorBll } from './view-sensor.bll';
 
 @Component({
@@ -41,43 +41,54 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   isLoading: boolean;
 
-  hasMap: boolean = true;
+  busy: boolean;
 
-  showTable: boolean;
-
-  viewTabletSettings: boolean;
+  hasMap: boolean = true; // default must be true
 
   sortColumn: string;
 
   sortDirection: string;
 
-  filters: FilterParams = {};
-
   sensor: Sensor;
 
   map: Map;
 
-  mapData: MapData;
-
   notes: Note[] = [];
 
-  dataSourceNotes: MatTableDataSource<any>;
+  notesDataSource: MatTableDataSource<any>;
 
-  dataSource: MatTableDataSource<any>;
+  activityDataSource: MatTableDataSource<any>;
 
-  totalCount: number = 0; // default 10
+  logsDataSource: MatTableDataSource<any>;
 
-  pageSize: number = 10; // default 10
+  activityTotalCount: number = 0; // default 10
 
-  pageIndex: number = 0; // 0-based, default 0
+  activityPageSize: number = 10; // default 10
 
-  innerDisplayedColumns = [
+  activityPageIndex: number = 0; // 0-based, default 0
+
+  logsTotalCount: number = 0; // default 10
+
+  logsPageSize: number = 10; // default 10
+
+  logsPageIndex: number = 0; // 0-based, default 0
+
+  notesDisplayedColumns: string[] = [
     'note',
     'ts',
     'star'
   ];
 
-  displayedColumns: string[] = [
+  activityDisplayedColumns: string[] = [
+    'index',
+    'id',
+    'ts',
+    'user',
+    'event',
+    'expand'
+  ];
+
+  logsDisplayedColumns: string[] = [
     'index',
     'SensorId',
     'ip',
@@ -88,92 +99,117 @@ export class ViewSensorPage extends BasePage implements OnInit {
     'uptime'
   ];
 
-  sortColumns: SortColumn[] = [{ name: 'SensorId', key: 'SensorId' }];
+  private expandedRow: ActivityLog | null; // For Activity Logs Table
 
-  get hasFilter(): boolean {
-    return !!Object.keys(this.filters).length;
-  }
-
-  get tableData(): any[] {
-    return this.dataSource?.data;
-  }
-
-  get hasTableData(): boolean {
-    return !!this.tableData;
-  }
+  private userRoleName: string;
 
   get sensorId(): string {
     return this.bll.route.snapshot.paramMap.get('id');
   }
 
+  get isAvutyAdminRole(): boolean {
+    return this.userRoleName == 'AVUITY_ADMIN';
+  }
+
+  get isOperationRunning(): boolean {
+    return this.isLoading || this.busy;
+  }
+
   constructor(
     private dialog: MatDialog,
     private datePipe: DatePipe,
-    public sensorsBll: SensorsBll,
     private mapService: MapService,
-    private cdr: ChangeDetectorRef,
+    public sensorsBll: SensorsBll,
     public bll: ViewSensorBll
   ) {
     super(bll);
+    this.getUserRole();
   }
 
   ngOnInit(): void {
 
     this.addSubscription(this.bll.isLoading$.subscribe(x => this.isLoading = x));
+    this.addSubscription(this.bll.busy$.subscribe(x => this.busy = x));
 
     this.addSubscription(this.bll.route.params.subscribe(params => {
       const id = params['id'];
       this.bll.loadSensor(id);
     }));
 
+    this.subscribeData();
+
     this.addSubscription(this.bll.sensor$.subscribe((res: any) => {
       if (res) {
         this.sensor = res;
-        this.cdr.detectChanges(); // Trigger change detection
-        this.loadSensorsLastMessage();
-        this.subscribeData();
-        this.loadUserAccessRole();
+        this.loadActivityLogs();
+        this.loadRecentMessages();
       }
-    }));
 
-    this.addSubscription(this.bll.map$.subscribe(res => {
-      if (res?.length > 0) {
-
-        this.hasMap = true;
-
-        this.mapData = res[0];
-
-        this.map = this.mapService.generateMap(this.mapData, 'sensor-map');
-
-        const layerInfoArray: any[] = [];
-
-        const layerInfo: any = {
-          data: {
-            LayerId: this.mapData.LayerId,
-            layerName: this.mapData.layerName,
-            layerType: this.mapData.layerType,
-            layerIcon: this.mapData.layerIcon,
-            layerLatLng: this.mapData.layerLatLng,
-            layerBounds: this.mapData.layerBounds
-          }
-        };
-
-        layerInfoArray.push(layerInfo);
-
-        const features = this.mapService.createFeatures(layerInfoArray);
-        this.map.getLayers().extend([features]);
-      } else {
-        this.hasMap = false;
-      }
+      this.drawMap(res?.map);
     }));
 
     this.addSubscription(this.bll.notes$.subscribe(res => {
-      this.dataSourceNotes = new MatTableDataSource(res);
+      this.notesDataSource = new MatTableDataSource(res);
     }));
   }
 
-  onSortChange(sort: Sort): void {
-    this.dataSourceNotes.data = this.dataSourceNotes.data.sort((a: any, b: any) => {
+  protected onDestroy(): void {
+    this.clearMap();
+    super.onDestroy();
+  }
+
+  private clearMap(): void {
+    const map = this.map;
+    if (!map) return;
+    const mapLayers = [...map.getLayers().getArray()];
+    mapLayers.forEach(layer => {
+      map.removeLayer(layer);
+    });
+    map.setTarget(null);
+    map.dispose();
+    this.map = null;
+  }
+
+  private drawMap(res: any): void {
+    this.clearMap();
+    if (res?.length) {
+
+      this.hasMap = true;
+
+      const mapData = res[0];
+
+      this.map = this.mapService.generateMap(mapData, 'sensor-map');
+
+      const layerInfoArray: any[] = [];
+
+      const layerInfo: any = {
+        data: {
+          LayerId: mapData.LayerId,
+          layerName: mapData.layerName,
+          layerType: mapData.layerType,
+          layerIcon: mapData.layerIcon,
+          layerLatLng: mapData.layerLatLng,
+          layerBounds: mapData.layerBounds
+        }
+      };
+
+      layerInfoArray.push(layerInfo);
+
+      const features = this.mapService.createFeatures(layerInfoArray);
+      this.map.getLayers().extend([features]);
+    } else {
+      this.hasMap = false;
+    }
+  }
+
+  private async getUserRole(): Promise<void> {
+    await this.bll.storage.getUser().then((res: any) => {
+      this.userRoleName = res?.role;
+    });
+  }
+
+  onSortNotes(sort: Sort): void {
+    this.notesDataSource.data = this.notesDataSource.data.sort((a: any, b: any) => {
       const direction = sort.direction;
       if (sort.active == 'note' && direction) {
         const x = a.note;
@@ -195,24 +231,10 @@ export class ViewSensorPage extends BasePage implements OnInit {
     });
   }
 
-  onSort(sort: Sort): void {
+  onSortLogs(sort: Sort): void {
     this.sortDirection = sort.direction;
-    this.sortColumn = this.sortColumns.find(x => x.key == sort.active)?.name;
-    this.loadSensorsLastMessage(true);
-  }
-
-  rowIndex(i: number): number {
-    return (this.pageIndex * this.pageSize) + (i + 1);
-  }
-
-  private loadUserAccessRole(): void {
-    this.bll.storage.getAccessRole().then((access: any) => {
-      const vubook = access.VUBOOK as string[];
-      if (vubook?.includes('tabletSettings')) {
-        // Handle specific logic here
-      }
-      this.showTable = true;
-    });
+    this.sortColumn = sort.active;
+    this.loadRecentMessages(true);
   }
 
   private openDialog(data: any): void {
@@ -228,19 +250,19 @@ export class ViewSensorPage extends BasePage implements OnInit {
         if (!result) {
           return;
         }
-        this.bll.laodNotes(data.sensor.SensorId);
+        this.bll.loadNotes(data.sensor.SensorId);
       });
   }
 
   createNote(SensorId: string): void {
     const note = new Note();
-    const data = { sensor: { SensorId }, note, flow: 'create note' };
+    const data = { sensor: { SensorId }, note, flow: 'create-note' };
     this.openDialog(data);
   }
 
   editNote(note: Note): void {
     const SensorId = note.SensorId;
-    const data = { sensor: { SensorId }, note, flow: 'update note' };
+    const data = { sensor: { SensorId }, note, flow: 'update-note' };
     this.openDialog(data);
   }
 
@@ -272,7 +294,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
       });
   }
 
-  deleteSensor(sensor: Sensor, _event?: any) {
+  deleteSensor(sensor: Sensor): void {
     const dialogId = 'delete-confirmation-dialog';
     let dialogRef = this.dialog.getDialogById(dialogId);
     if (dialogRef) {
@@ -308,7 +330,7 @@ export class ViewSensorPage extends BasePage implements OnInit {
 
   replaceSensor(SensorId: string): void {
     const note = new Note();
-    const data = { sensor: { SensorId }, note, flow: 'Replace Sensor' };
+    const data = { sensor: { SensorId }, note, flow: 'replace-sensor' };
     this.openDialog(data);
   }
 
@@ -392,53 +414,103 @@ export class ViewSensorPage extends BasePage implements OnInit {
     return undefined;
   }
 
-  handlePageEvent(e: PageEvent): void {
-    this.pageSize = e.pageSize;
-    this.pageIndex = e.pageIndex;
-    this.loadSensorsLastMessage();
+  handlePageEvent(e: PageEvent, table: string): void {
+    if (table == 'activity') {
+      this.activityPageSize = e.pageSize;
+      this.activityPageIndex = e.pageIndex;
+      this.loadActivityLogs();
+    } else if (table == 'logs') {
+      this.logsPageSize = e.pageSize;
+      this.logsPageIndex = e.pageIndex;
+      this.loadRecentMessages();
+    }
   }
 
-  private loadSensorsLastMessage(reset?: boolean): void {
+  rowIndex(i: number, table: string): number {
+    if (table == 'activity') {
+      return (this.activityPageIndex * this.activityPageSize) + (i + 1);
+    } else if (table == 'logs') {
+      return (this.logsPageIndex * this.logsPageSize) + (i + 1);
+    }
+  }
+
+  isExpanded(row: ActivityLog): boolean {
+    return this.expandedRow === row;
+  }
+
+  expandRow(row: ActivityLog, event?: any): void {
+    this.stopEvent(event);
+    this.expandedRow = this.expandedRow === row ? null : row;
+    if (!this.expandedRow) {
+      return;
+    }
+    createTable(row.properties?.old, `old-data-${row.id}`, row.event);
+    createTable(row.properties?.attributes, `new-data-${row.id}`, row.event);
+  }
+
+  private loadActivityLogs(reset?: boolean): void {
     const params = new QueryParams();
 
-    if (reset) this.pageIndex = 0;
-    params.page = this.pageIndex + 1; // page is 1-based
-    params.limit = this.pageSize;
+    if (reset) this.activityPageIndex = 0;
+    params.page = this.activityPageIndex + 1; // page is 1-based
+    params.limit = this.activityPageSize;
 
-    this.filters['SensorId'] = this.sensorId;
-    params.filters = this.filters;
+    params.filters = { SensorId: this.sensorId };
+
+    this.bll.loadActivityLogs(params);
+  }
+
+  private loadRecentMessages(reset?: boolean): void {
+    const params = new QueryParams();
+
+    if (reset) this.logsPageIndex = 0;
+    params.page = this.logsPageIndex + 1; // page is 1-based
+    params.limit = this.logsPageSize;
+
+    params.filters = { SensorId: this.sensorId };
 
     if (this.sortColumn && this.sortDirection) {
       params.sort = this.sortColumn;
       params.order = this.sortDirection;
     }
 
-    this.bll.loadSensorRecentMessages(params);
+    this.bll.loadRecentMessages(params);
   }
 
   private subscribeData(): void {
-    this.addSubscription(this.bll.recentMessages$
-      .subscribe((result: MessagesResponse) => {
+    this.addSubscription(this.bll.activityLogs$
+      .subscribe((res: any) => {
         if (this.isDestroyed) {
           return;
         }
-        const response = result.response;
-        const items: LastSensorMessage[] = response?.items || [];
+        const data: ActivityLog[] = res?.items || [];
+        this.activityTotalCount = res?.totalCount;
+        this.activityDataSource = new MatTableDataSource(data);
+      }));
+
+    this.addSubscription(this.bll.recentMessages$
+      .subscribe((res: any) => {
+        if (this.isDestroyed) {
+          return;
+        }
+        const items: LastSensorMessage[] = res?.items || [];
+        const sensorType = this.sensor?.sensorTypeName;
+        const isMonitPIR = sensorType == 'MONNIT_PIR';
         const data = items.map((x: LastSensorMessage) => {
           return {
             SensorId: x.SensorId,
-            ip: this.sensor?.sensorTypeName === 'MONNIT_PIR' ? '' : x.ip,
-            ts: this.sensor?.sensorTypeName === 'MONNIT_PIR' ? x.messageTs : x.ts,
-            status: this.sensor?.sensorTypeName === 'MONNIT_PIR' ? x.sensorStatus : x.status,
-            count: this.sensor?.sensorTypeName === 'MONNIT_PIR' ? '' : x.inCount + '/' + x.outCount,
-            occupancy: this.sensor?.sensorTypeName === 'MONNIT_PIR' ? '' : x.occupancy,
-            uptime: this.sensor?.sensorTypeName === 'MONNIT_PIR' ? '' : x.uptime
+            ip: isMonitPIR ? '' : x.ip,
+            ts: isMonitPIR ? x.messageTs : x.ts,
+            status: isMonitPIR ? x.sensorStatus : x.status,
+            count: isMonitPIR ? '' : x.inCount + '/' + x.outCount,
+            occupancy: isMonitPIR ? '' : x.occupancy,
+            uptime: isMonitPIR ? '' : x.uptime
           };
         });
-        this.totalCount = response?.totalCount;
-        this.dataSource = new MatTableDataSource(data);
+        this.logsTotalCount = res?.totalCount;
+        this.logsDataSource = new MatTableDataSource(data);
         this.scrollToLogs();
-      }), 'subscribeData');
+      }));
   }
 
   private scrollToLogs(): void {

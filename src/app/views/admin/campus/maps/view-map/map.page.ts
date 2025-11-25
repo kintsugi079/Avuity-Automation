@@ -634,7 +634,7 @@ export class MapPage extends RoutePage implements OnInit, IPage {
   requestImages(): void {
     const data: DialogData = {
       title: 'Confirmation',
-      question: 'This will enable image uplaod. Are you sure you want to continue?',
+      question: 'This will enable image upload. Are you sure you want to continue?',
       keepEditingButtonText: 'Not Now',
       saveChangesButtonText: 'Yes, Continue'
     }

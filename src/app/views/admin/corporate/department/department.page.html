@@ -10,7 +10,7 @@
   </div>
 </ion-header>
 
-<ion-content>
+<ion-content style="--background: #ececfb">
   <!-- <div class="w-full h-full flex flex-col bg-[#ECECFB] overflow-scroll"> -->
   <div class="bg-white m-4 p-4 rounded-md border-2 border-[#EDEDED]">
     <div class="flex h-9 space-x-2 my-1 w-full justify-end">
@@ -32,27 +32,27 @@
         </ng-container>
 
         <ng-container matColumnDef="header-capacity">
-          <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
           </th>
         </ng-container>
 
         <ng-container matColumnDef="header-sqft">
-          <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
           </th>
         </ng-container>
 
         <ng-container matColumnDef="header-business-division">
-          <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
           </th>
         </ng-container>
 
         <ng-container matColumnDef="header-actions">
-          <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+          <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
           </th>
         </ng-container>
 
         <ng-container matColumnDef="search-name">
-          <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="!text-center justify-start">
             <input type="search"
               class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
               [(ngModel)]="search.name" (input)="onSearch()">
@@ -60,7 +60,7 @@
         </ng-container>
 
         <ng-container matColumnDef="search-desc">
-          <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text justify-start">
+          <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="!text-center justify-start">
             <input type="search"
               class="text-sm font-medium w-4/5 h-8 border-b rounded-sm border-gray-200 focus:border-primary focus:ring-primary"
               [(ngModel)]="search.desc" (input)="onSearch()">

@@ -97,7 +97,7 @@ export class ViewBuildingBll extends BaseBll {
               break;
           }
         }
-      }), 'laodFloorsSub');
+      }), 'loadFloorsSub');
   }
 
   deleteFloor(floorId: string, buildingId: string): void {

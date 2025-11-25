@@ -49,7 +49,7 @@
           <!-- Role Hierarchy Column -->
           <ng-container matColumnDef="hierarchy">
             <th mat-header-cell *matHeaderCellDef mat-sort-header> Role Hierarchy </th>
-            <td mat-cell *matCellDef="let a" class="center-text"> {{a.hierarchy}} </td>
+            <td mat-cell *matCellDef="let a" class="!text-center"> {{a.hierarchy}} </td>
           </ng-container>
 
           <!-- Star Column -->
@@ -97,7 +97,7 @@
           </ng-container>
 
           <ng-container matColumnDef="header-hierarchy">
-            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="center-text">
+            <th mat-header-cell *matHeaderCellDef [attr.colspan]="1" class="!text-center">
               <ion-select mode="md" [formControl]="hierarchyFilter" [interfaceOptions]="{size: 'cover'}"
                 class="text-sm font-medium rounded-sm w-full h-8 border-gray-300 bg-white"
                 style="border-width: thin; color: #666;" interface="popover" label-placement="floating">
@@ -110,7 +110,7 @@
           </ng-container>
 
           <ng-container matColumnDef="header-star" stickyEnd>
-            <th mat-header-cell *matHeaderCellDef class="center-text" [attr.colspan]="1">
+            <th mat-header-cell *matHeaderCellDef class="!text-center" [attr.colspan]="1">
               <button [disabled]="!hasFilter" matIconButton class="small-icon-button" color="primary"
                 (click)="resetFilters()" matTooltip="{{hasFilter ? 'Clear filters' : ''}}" matTooltipPosition="above">
                 <mat-icon [class.disabled]="!hasFilter">clear_all</mat-icon>
