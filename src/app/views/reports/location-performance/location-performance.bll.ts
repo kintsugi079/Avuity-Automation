@@ -1,3 +1,4 @@
+import { HttpStatusCode } from '@angular/common/http';
 import { Injectable, Injector } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { finalize, Observable, Subject, take } from 'rxjs';
@@ -415,7 +416,7 @@ export class LocationPerformanceBll extends BaseReportBll {
     let sTime = this.moment(this.startTime, 'hh:mm a').format('hh:mm A');
     let eTime = this.moment(this.endTime, 'hh:mm a').format('hh:mm A');
 
-    let url = `report-location-performance/avg-peak-people?locationId=${this.location}&groupBy=LocationId&startDate=${this.moment(
+    const url = `report-location-performance/avg-peak-people?locationId=${this.location}&groupBy=LocationId&startDate=${this.moment(
       this.dateRange.from
     ).format('YYYY-MM-DD')}&endDate=${this.moment(this.dateRange.to).format(
       'YYYY-MM-DD'
@@ -441,11 +442,11 @@ export class LocationPerformanceBll extends BaseReportBll {
             }
           }
           let totalAvgPeople = 0, dayCount = 0;
-          for (var m = this.moment(this.dateRange.from); m.isSameOrBefore(this.moment(this.dateRange.to)); m.add(1, 'days')) {
+          for (const m = this.moment(this.dateRange.from); m.isSameOrBefore(this.moment(this.dateRange.to)); m.add(1, 'days')) {
             let util = avgPeopleData.find((item) => item.date == m.format('YYYY-MM-DD'));
             let weekday = this.weekdayList.find(day => day.label == m.format('ddd')).value;
             if (this.weekdays.includes(weekday)) {
-              var date = m.format('YYYY-MM-DD'), avgPeople = util ? parseFloat(util.avgPeople) : 0, peakPeople = util ? parseInt(util.peakPeople) : 0;
+              const date = m.format('YYYY-MM-DD'), avgPeople = util ? parseFloat(util.avgPeople) : 0, peakPeople = util ? parseInt(util.peakPeople) : 0;
               totalAvgPeople += avgPeople;
               dayCount++;
               locationData.seriesOneData.push([date, avgPeople]);
@@ -480,7 +481,7 @@ export class LocationPerformanceBll extends BaseReportBll {
         },
         error: (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               this.loadingSubject.next(false);
               break;
@@ -493,26 +494,30 @@ export class LocationPerformanceBll extends BaseReportBll {
       }));
 
 
-    var day = this.moment(this.dateRange.to).diff(this.moment(this.dateRange.from), 'days');
+    const prevDateRange: any = {};
+    const day = this.moment(this.dateRange.to).diff(this.moment(this.dateRange.from), 'days');
     if (day < 7) {
-      this.prevDateRange.from = this.moment(this.dateRange.from).subtract(7, 'days').format('MM-DD-YY');
-      this.prevDateRange.to = this.moment(this.prevDateRange.from).add(day, 'days').format('MM-DD-YY');
+      prevDateRange.from = this.moment(this.dateRange.from).subtract(7, 'days').format('MM-DD-YY');
+      prevDateRange.to = this.moment(prevDateRange.from, 'MM-DD-YY').add(day, 'days').format('MM-DD-YY');
     } else if (day >= 30 && day <= 31) {
-      this.prevDateRange.from = this.moment(this.dateRange.from).subtract(1, 'months').startOf('month').format('MM-DD-YY');
-      this.prevDateRange.to = this.moment(this.prevDateRange.from).endOf('month').format('MM-DD-YY');
+      prevDateRange.from = this.moment(this.dateRange.from).subtract(1, 'months').startOf('month').format('MM-DD-YY');
+      prevDateRange.to = this.moment(prevDateRange.from, 'MM-DD-YY').endOf('month').format('MM-DD-YY');
     } else {
-      this.prevDateRange.from = this.moment(this.dateRange.from).subtract(day + 1, 'days').format('MM-DD-YY');
-      this.prevDateRange.to = this.moment(this.dateRange.to).subtract(day + 1, 'days').format('MM-DD-YY');
+      prevDateRange.from = this.moment(this.dateRange.from).subtract(day + 1, 'days').format('MM-DD-YY');
+      prevDateRange.to = this.moment(this.dateRange.to).subtract(day + 1, 'days').format('MM-DD-YY');
     }
-    url = `report-location-performance/avg-peak-people?locationId=${this.location}&groupBy=LocationId&startDate=${this.moment(
-      this.prevDateRange.from
-    ).format('YYYY-MM-DD')}&endDate=${this.moment(this.prevDateRange.to).format(
-      'YYYY-MM-DD'
-    )}&startTime=${sTime}&endTime=${eTime}&weekdays[]=${this.weekdays.join(
+    this.prevDateRange = prevDateRange;
+
+    const from = this.moment(prevDateRange.from, 'MM-DD-YY');
+    const to = this.moment(prevDateRange.to, 'MM-DD-YY');
+    const startDate = from.format('YYYY-MM-DD');
+    const endDate = to.format('YYYY-MM-DD');
+
+    const reportUrl: string = `report-location-performance/avg-peak-people?locationId=${this.location}&groupBy=LocationId&startDate=${startDate}&endDate=${endDate}&startTime=${sTime}&endTime=${eTime}&weekdays[]=${this.weekdays.join(
       '&weekdays[]='
     )}`;
 
-    this.addSubscription(this.api.get(url)
+    this.addSubscription(this.api.get(reportUrl)
       .pipe(take(1))
       .subscribe({
         next: (res) => {
@@ -520,13 +525,12 @@ export class LocationPerformanceBll extends BaseReportBll {
             return;
           }
           let avgPeopleData = res.data;
-
           let totalAvgPeople = 0, dayCount = 0;
-          for (var m = this.moment(this.prevDateRange.from); m.isSameOrBefore(this.moment(this.prevDateRange.to)); m.add(1, 'days')) {
-            let util = avgPeopleData.find((item) => item.date == m.format('YYYY-MM-DD'));
-            let weekday = this.weekdayList.find(day => day.label == m.format('ddd')).value;
+          for (const m = from; m.isSameOrBefore(to); m.add(1, 'days')) {
+            const util = avgPeopleData.find((x: any) => x.date == m.format('YYYY-MM-DD'));
+            const weekday = this.weekdayList.find(day => day.label == m.format('ddd')).value;
             if (this.weekdays.includes(weekday)) {
-              var avgPeople = util ? parseFloat(util.avgPeople) : 0;
+              const avgPeople = util ? parseFloat(util.avgPeople) : 0;
               totalAvgPeople += avgPeople;
               dayCount++;
             }
@@ -535,7 +539,7 @@ export class LocationPerformanceBll extends BaseReportBll {
         },
         error: (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               this.loadingSubject.next(false);
               break;
@@ -597,7 +601,7 @@ export class LocationPerformanceBll extends BaseReportBll {
           }
 
           let dates = [];
-          for (var m = this.moment(this.dateRange.from); m.isSameOrBefore(this.moment(this.dateRange.to)); m.add(1, 'days')) {
+          for (const m = this.moment(this.dateRange.from); m.isSameOrBefore(this.moment(this.dateRange.to)); m.add(1, 'days')) {
             let weekday = this.weekdayList.find(day => day.label == m.format('ddd')).value;
             if (this.weekdays.includes(weekday)) {
               dates.push(m.format('YYYY-MM-DD'));
@@ -659,7 +663,7 @@ export class LocationPerformanceBll extends BaseReportBll {
         },
         error: (error) => {
           switch (error.error?.statusCode) {
-            case 400:
+            case HttpStatusCode.BadRequest:
               this.toast.presentToast(error.error?.message);
               this.loadingSubject.next(false);
               break;
@@ -788,7 +792,7 @@ export class LocationPerformanceBll extends BaseReportBll {
           },
           error: (error) => {
             switch (error.error?.statusCode) {
-              case 400:
+              case HttpStatusCode.BadRequest:
                 reject(error);
                 break;
               default:
@@ -831,7 +835,7 @@ export class LocationPerformanceBll extends BaseReportBll {
           },
           error: (error) => {
             switch (error.error?.statusCode) {
-              case 400:
+              case HttpStatusCode.BadRequest:
                 reject(error);
                 break;
               default:
@@ -863,7 +867,7 @@ export class LocationPerformanceBll extends BaseReportBll {
           },
           error: (error) => {
             switch (error.error?.statusCode) {
-              case 400:
+              case HttpStatusCode.BadRequest:
                 reject(error);
                 break;
               default:
