@@ -67,6 +67,7 @@
     "@ngx-translate/core": "^17.0.0",
     "@tailwindcss/line-clamp": "^0.4.4",
     "@tailwindcss/typography": "^0.5.19",
+    "appium-chromedriver": "^8.0.23",
     "cordova-plugin-inappbrowser": "^6.0.0",
     "css-element-queries": "^1.2.3",
     "echarts": "^6.0.0",
