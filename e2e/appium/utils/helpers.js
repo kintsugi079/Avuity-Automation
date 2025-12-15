@@ -1,0 +1,197 @@
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+
+async function ensureLoggedIn() {
+  await browser.url('#/organization?e2e=1');
+  try {
+    const nativeLogin = await $("//label[contains(., 'Native Login')]");
+    await nativeLogin.waitForExist({ timeout: 30000 });
+    await nativeLogin.click();
+  } catch (_) {
+    await browser.url('/#/login?e2e=1');
+  }
+  let existsDom = (await $$('input[formcontrolname="username"]')).length > 0;
+  if (!existsDom) {
+    await browser.url('/#/login?e2e=1');
+    await browser.waitUntil(async () => (await $$('input[formcontrolname="username"]')).length > 0, { timeout: 60000 });
+    existsDom = true;
+  }
+  if (existsDom) {
+    const uname = process.env.TEST_USERNAME || 'farhad.avuity';
+    const pword = process.env.TEST_PASSWORD || '1111111111111111';
+    try {
+      const username = await $('input[formcontrolname="username"]');
+      const password = await $('input[formcontrolname="password"]');
+      const submit = await $('button[type="submit"]');
+      await username.waitForExist({ timeout: 60000 });
+      await password.waitForExist({ timeout: 60000 });
+      await submit.waitForExist({ timeout: 60000 });
+      await username.setValue(uname);
+      await password.setValue(pword);
+      await submit.click();
+    } catch (_) {}
+    await browser.waitUntil(async () => (await $$('input[formcontrolname="username"]')).length === 0, { timeout: 60000 });
+  }
+}
+
+async function waitForLoadersToDisappear(timeoutMs = 60000) {
+  try {
+    const loader = await $('ion-progress-bar');
+    console.warn('[waitForLoadersToDisappear] ion-progress-bar exists');
+    if (await loader.isExisting()) {
+      try {
+        await loader.waitUntil(async () => await loader.getAttribute('class').then(cls => cls.includes('invisible')), { timeout: timeoutMs, interval: 2000, timeoutMsg: 'ion-progress-bar still visible after timeout' });
+        //await loader.waitForDisplayed({ timeout: timeoutMs, reverse: true });
+      } catch (_) {
+         console.warn('[waitForLoadersToDisappear] ion-progress-bar still visible after timeout');
+      }
+    }
+  } catch (_) {}
+  try {
+    const spinner = await $('mat-progress-spinner');
+    if (await spinner.isExisting()) {
+      try {
+        await spinner.waitForDisplayed({ timeout: timeoutMs, reverse: true });
+      } catch (_) {
+        console.warn('[waitForLoadersToDisappear] mat-progress-spinner still visible after timeout');
+      }
+    }
+  } catch (_) {}
+}
+
+async function findButton(selectors, timeoutMs = 3000, mode = 'displayed') {
+  const list = Array.isArray(selectors)
+    ? selectors
+    : String(selectors).split(',').map(s => s.trim()).filter(Boolean);
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    for (const sel of list) {
+      try {
+        const el = sel.startsWith('//') ? await browser.$(`xpath=${sel}`) : await $(sel);
+        const exists = await el.isExisting();
+        if (!exists) continue;
+        const meetsMode = mode === 'displayed' ? await el.isDisplayed() : true;
+        if (!meetsMode) continue;
+        const remaining = Math.max(0, end - Date.now());
+        try {
+          await browser.waitUntil(async () => (await el.getAttribute('disabled')) === null, { timeout: remaining, interval: 200 });
+          return el;
+        } catch (_) {
+            console.warn('[findButton] element still disabled after timeout, skipping selector:', sel);
+        }
+      } catch (_) {}
+    }
+    await browser.pause(200);
+  }
+  return false;
+}
+
+async function fillField(name, value) {
+  const input = await $(`input[formcontrolname="${name}"]`);
+  if (await input.isExisting() && await input.isEnabled()) {
+    await input.click();
+    await input.setValue(value);
+    return true;
+  }
+  if (await input.isExisting() && !(await input.isEnabled())) {
+    await browser.execute((el, val) => {
+      if (!el) return;
+      const prev = el.disabled;
+      el.disabled = false;
+      el.value = val;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+      el.disabled = prev;
+    }, input, value);
+    const v = await input.getValue();
+    if (String(v || '') === String(value || '')) return true;
+  }
+  const matSelect = await $(`mat-select[formcontrolname="${name}"]`);
+  if (await matSelect.isExisting() && await matSelect.isEnabled()) {
+    await matSelect.click();
+    await browser.waitUntil(async () => (await $$('mat-option')).length > 0, { timeout: 8000, interval: 200 });
+    let option = await browser.$(`xpath=//mat-option//span[contains(., "${value}")]`);
+    if (!(await option.isExisting())) {
+      const opts = await $$('mat-option');
+      if (opts.length) option = opts[0];
+    }
+    if (await option.isExisting()) {
+      await option.click();
+      return true;
+    }
+  }
+  const ionSelect = await $(`ion-select[formcontrolname="${name}"]`);
+  if (await ionSelect.isExisting() && await ionSelect.isEnabled()) {
+    await ionSelect.click();
+    await browser.waitUntil(async () => (await $$('ion-popover')).length > 0 || (await $$('ion-alert')).length > 0, { timeout: 8000, interval: 200 });
+    let chosen = null;
+    const popOpts = await browser.$$(`xpath=//ion-select-popover//ion-item//button | //ion-popover//ion-item//button | //ion-alert//button`);
+    for (const btn of popOpts) {
+      const txt = await btn.getText();
+      if (txt && txt.includes(value)) { chosen = btn; break; }
+    }
+    if (!chosen && popOpts.length) chosen = popOpts[0];
+    if (chosen) {
+      await chosen.click();
+      return true;
+    }
+  }
+  try {
+    const tmpJsonPath = path.join(os.tmpdir(), 'avuity-appium-tabular.json');
+    let rows = [];
+    try {
+      rows = JSON.parse(fs.readFileSync(tmpJsonPath, 'utf-8') || '[]');
+    } catch (_) {
+      rows = [];
+    }
+    rows.push({
+      suite: 'Map booking',
+      test: 'General Admission on map',
+      status: 'NOTE',
+      durationMs: 0,
+      error: `Failed to fill ${name} with ${value}`
+    });
+    fs.writeFileSync(tmpJsonPath, JSON.stringify(rows, null, 2));
+  } catch (_) {}
+  return false;
+}
+
+async function waitForMapRenderedCompletely(timeoutMs = 120000) {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    try {
+      const viewport = await $('.ol-viewport');
+      if (!(await viewport.isExisting())) { await browser.pause(500); continue; }
+      if (!(await viewport.isDisplayed())) { await browser.pause(500); continue; }
+      const canvases = await $$('div.ol-viewport canvas');
+      if (!canvases || canvases.length === 0) { await browser.pause(500); continue; }
+      let nonZero = true;
+      for (const c of canvases) {
+        const size = await c.getSize();
+        if ((size.width || 0) === 0 || (size.height || 0) === 0) { nonZero = false; break; }
+      }
+      if (!nonZero) { await browser.pause(500); continue; }
+      try {
+        const ionBar = await $('ion-progress-bar');
+        if (await ionBar.isExisting() && await ionBar.isDisplayed()) { await browser.pause(500); continue; }
+      } catch (_) {}
+      try {
+        const matSpin = await $('mat-progress-spinner');
+        if (await matSpin.isExisting() && await matSpin.isDisplayed()) { await browser.pause(500); continue; }
+      } catch (_) {}
+      return true;
+    } catch (_) {
+      await browser.pause(500);
+    }
+  }
+  return false;
+}
+
+module.exports = {
+  ensureLoggedIn,
+  waitForLoadersToDisappear,
+  findButton,
+  fillField,
+  waitForMapRenderedCompletely
+};

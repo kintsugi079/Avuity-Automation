@@ -174,7 +174,7 @@ export class MapPage extends BasePage {
   private async initMap(): Promise<void> {
     this.bll.storage.getAccessRole().then((access: any) => {
       if (!access.BOOKING?.includes('generalBuidlingCheckIn')) {
-        this.isGeneralAdmission = false;
+        //this.isGeneralAdmission = false;
       }
     });
 

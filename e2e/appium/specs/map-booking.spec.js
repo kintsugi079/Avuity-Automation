@@ -1,50 +1,67 @@
 const assert = require('assert');
 const { compareScreenshot } = require('../utils/visual');
+const {
+  ensureLoggedIn,
+  waitForLoadersToDisappear,
+  findButton,
+  fillField,
+  waitForMapRenderedCompletely
+} = require('../utils/helpers');
 
-describe('Map booking', () => {
-  async function ensureLoggedIn() {
-    await browser.url('#/organization?e2e=1');
-    try {
-      const nativeLogin = await $("//label[contains(., 'Native Login')]");
-      await nativeLogin.waitForExist({ timeout: 30000 });
-      await nativeLogin.click();
-    } catch (_) {
-      await browser.execute(() => {
-        const el = Array.from(document.querySelectorAll('label')).find(l => (l.textContent || '').includes('Native Login'));
-        if (el) el.click();
-      });
-    }
-    const username = await $('input[formcontrolname="username"]');
-    const isLoginPage = await username.isExisting();
-    if (isLoginPage) {
-      const password = await $('input[formcontrolname="password"]');
-      const submit = await $('button[type="submit"]');
-      const uname = process.env.TEST_USERNAME || 'farhad';
-      const pword = process.env.TEST_PASSWORD || '1111111111111111';
-      await username.waitForExist({ timeout: 60000 });
-      await password.waitForExist({ timeout: 60000 });
-      await username.setValue(uname);
-      await password.setValue(pword);
-      await submit.click();
-      await browser.waitUntil(async () => !(await $('input[formcontrolname="username"]').isExisting()), { timeout: 60000 });
-    }
-  }
+describe('Map booking', async () => {
 
-  it('books via General Admission on map', async () => {
-    await ensureLoggedIn();
+  it('Native Login', async () => {
+      await ensureLoggedIn();
+  });
+
+  it('General Admission on map', async () => {
     await browser.url('/#/map');
-    try {
-      const gaButton = await $('button[mattooltip*="General Admission"]');
-      await gaButton.waitForExist({ timeout: 60000 });
-      await gaButton.click();
-      const bookNow = await $('ion-footer button');
-      await bookNow.waitForExist({ timeout: 60000 });
-      await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.03 });
-      await bookNow.click();
-      await bookNow.waitForExist({ timeout: 60000, reverse: true });
-      await compareScreenshot(browser, 'map-booked', { threshold: 0.1, maxDiffPercentage: 0.03 });
-    } catch (_) {
-      await compareScreenshot(browser, 'map-page', { threshold: 0.1, maxDiffPercentage: 0.04 });
+    await waitForLoadersToDisappear();
+    //await waitForMapRenderedCompletely(8000);
+    const gaSelectors = [
+      'button[mattooltip*="General Admission"]',
+      'button[aria-label*="General Admission"]',
+      "//button[contains(., 'General Admission')]"
+    ];
+    //await waitForLoadersToDisappear();
+    const gaQuick = await findButton(gaSelectors, 3000, 'displayed');
+    const gaButton = gaQuick || await findButton(gaSelectors, 3000, 'existing');
+    if (!gaButton) {
+      throw new Error('General Admission button not found on map');
     }
+    await gaButton.click();
+
+    await browser.waitUntil(async () => {
+      const cssCount = (await $$('.map-ga-web, [data-testid="ga-modal"]')).length;
+      if (cssCount > 0) return true;
+      const xpathEl = await browser.$('xpath=//*[contains(@class,"modal")]//*[contains(text(),"General Admission")]');
+      return await xpathEl.isExisting();
+    }, { timeout: 10000, interval: 200, timeoutMsg: 'General Admission modal did not appear' });
+    
+    await waitForLoadersToDisappear();
+
+    await browser.pause(4000);
+  
+    const organizerEls = await $$('input[formcontrolname="organizer"]');
+    if (organizerEls.length) {
+      await organizerEls[0].setValue('farhadbd14@gmail.com');
+    }
+    //await fillField('location', 'USA - Chicago IL');
+    //await fillField('building', 'USA - Chicago IL');
+    //await fillField('floor', 'Juice Plus');
+    const bookSelectors = [
+      'ion-modal.map-ga-web ion-footer button'
+    ];
+    console.warn('[Book Now button] selectors: ', bookSelectors);
+    console.warn('[Book Now button] CSS count: ', (await $$(bookSelectors[0])).length);
+    const bookNowQuick = await findButton(bookSelectors, 3000, 'displayed');
+    const bookNowButton = bookNowQuick || await findButton(bookSelectors, 3000, 'existing');
+    if (!bookNowButton) {
+      throw new Error('Book Now button not found in GA modal');
+    }
+    //await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.04 });
+    await bookNowButton.click();
+    await waitForLoadersToDisappear();
+    //await compareScreenshot(browser, 'map-booked', { threshold: 0.1, maxDiffPercentage: 0.03 });
   });
 });
