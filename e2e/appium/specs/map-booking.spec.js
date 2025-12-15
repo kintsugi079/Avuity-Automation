@@ -5,7 +5,8 @@ const {
   waitForLoadersToDisappear,
   findButton,
   fillField,
-  waitForMapRenderedCompletely
+  waitForMapRenderedCompletely,
+  waitForSuccessToast
 } = require('../utils/helpers');
 
 describe('Map booking', async () => {
@@ -61,7 +62,21 @@ describe('Map booking', async () => {
     }
     //await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.04 });
     await bookNowButton.click();
-    await waitForLoadersToDisappear();
+    // Wait for toast message and verify booking success
+    await browser.waitUntil(async () => {
+      const toastEl = await $('.mat-mdc-snack-bar-label');
+      const toastText = await toastEl.getText();
+      if (toastText) {
+        return toastText.toLowerCase().includes('successful') || 
+               toastText.toLowerCase().includes('success');
+      }
+    }, { 
+      timeout: 8000, 
+      interval: 1000, 
+      timeoutMsg: 'General admission is not successful'
+    });
+
+    //await waitForLoadersToDisappear();
     //await compareScreenshot(browser, 'map-booked', { threshold: 0.1, maxDiffPercentage: 0.03 });
   });
 });

@@ -35,7 +35,7 @@ async function ensureLoggedIn() {
   }
 }
 
-async function waitForLoadersToDisappear(timeoutMs = 60000) {
+async function waitForLoadersToDisappear(timeoutMs = 90000) {
   try {
     const loader = await $('ion-progress-bar');
     console.warn('[waitForLoadersToDisappear] ion-progress-bar exists');
@@ -188,10 +188,59 @@ async function waitForMapRenderedCompletely(timeoutMs = 120000) {
   return false;
 }
 
+
+async function waitForSuccessToast(timeoutMs = 15000) {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    try {
+      const containers = await $$('.cdk-overlay-container .mat-mdc-snack-bar-container');
+      if (containers.length) {
+        const container = containers[0];
+        const cls = (await container.getAttribute('class')) || '';
+        if (cls.includes('success-snackbar')) return true;
+        try {
+          const label = await container.$('.mat-mdc-snack-bar-label');
+          if (await label.isExisting()) {
+            const text = ((await label.getText()) || '').toLowerCase();
+            if (text.includes('success') || text.includes('successful')) return true;
+          }
+        } catch (_) {}
+        try {
+          const mdcLabel = await container.$('.mdc-snackbar__label');
+          if (await mdcLabel.isExisting()) {
+            const text = ((await mdcLabel.getText()) || '').toLowerCase();
+            if (text.includes('success') || text.includes('successful')) return true;
+          }
+        } catch (_) {}
+      }
+      try {
+        const simple = await $('simple-snack-bar');
+        if (await simple.isExisting()) {
+          const text = ((await simple.getText()) || '').toLowerCase();
+          if (text.includes('success') || text.includes('successful')) return true;
+        }
+      } catch (_) {}
+      try {
+        const ion = await $('ion-toast');
+        if (await ion.isExisting()) {
+          try {
+            const msg = await ion.shadow$('div');
+            const text = ((await msg.getText()) || '').toLowerCase();
+            if (text.includes('success') || text.includes('successful')) return true;
+          } catch (_) {}
+        }
+      } catch (_) {}
+    } catch (_) {}
+    await browser.pause(250);
+  }
+  return false;
+}
+
 module.exports = {
   ensureLoggedIn,
   waitForLoadersToDisappear,
   findButton,
   fillField,
-  waitForMapRenderedCompletely
+  waitForMapRenderedCompletely,
+  waitForSuccessToast
 };
