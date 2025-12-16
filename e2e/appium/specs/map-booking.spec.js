@@ -19,6 +19,7 @@ describe('Map booking', async () => {
   it('General Admission on map', async () => {
     await browser.url('/#/map');
     await waitForLoadersToDisappear();
+    await compareScreenshot(browser, 'map-page', { threshold: 0.1, maxDiffPercentage: 0.04 });
 
     // 1. CLick on change floor button
     await browser.waitUntil(async () => {
@@ -41,6 +42,7 @@ describe('Map booking', async () => {
     await fillField('buildingName', 'USA - Chicago IL');
     await browser.pause(1000);
     await fillField('floorName', 'Gatorade');
+    await compareScreenshot(browser, 'select-floor', { threshold: 0.1, maxDiffPercentage: 0.04 });
     const chooseDatesBtn = await findButton(['button*=Choose dates'], 5000, 'displayed');
     if (!chooseDatesBtn) {
         throw new Error('"Choose dates" button not found');
@@ -81,7 +83,7 @@ describe('Map booking', async () => {
     }, { timeout: 10000, interval: 200, timeoutMsg: 'General Admission modal did not appear' });
     
     await waitForLoadersToDisappear();
-
+    await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.04 });
     //await browser.pause(4000);
     
     /*const organizerEls = await $$('input[formcontrolname="organizer"]');
@@ -101,7 +103,7 @@ describe('Map booking', async () => {
     if (!bookNowButton) {
       throw new Error('Book Now button not found in GA modal');
     }
-    //await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.04 });
+
     await bookNowButton.click();
     // Wait for toast message and verify booking success
     await browser.waitUntil(async () => {
