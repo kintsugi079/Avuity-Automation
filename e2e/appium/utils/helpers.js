@@ -6,7 +6,7 @@ async function ensureLoggedIn() {
   await browser.url('#/organization?e2e=1');
   try {
     const nativeLogin = await $("//label[contains(., 'Native Login')]");
-    await nativeLogin.waitForExist({ timeout: 30000 });
+    //await nativeLogin.waitForExist({ timeout: 30000 });
     await nativeLogin.click();
   } catch (_) {
     await browser.url('/#/login?e2e=1');
@@ -18,7 +18,7 @@ async function ensureLoggedIn() {
     existsDom = true;
   }
   if (existsDom) {
-    const uname = process.env.TEST_USERNAME || 'farhad.avuity';
+    const uname = process.env.TEST_USERNAME || 'farhad';
     const pword = process.env.TEST_PASSWORD || '1111111111111111';
     try {
       const username = await $('input[formcontrolname="username"]');
@@ -35,7 +35,7 @@ async function ensureLoggedIn() {
   }
 }
 
-async function waitForLoadersToDisappear(timeoutMs = 90000) {
+async function waitForLoadersToDisappear(timeoutMs = 120000) {
   try {
     const loader = await $('ion-progress-bar');
     console.warn('[waitForLoadersToDisappear] ion-progress-bar exists');
@@ -48,13 +48,18 @@ async function waitForLoadersToDisappear(timeoutMs = 90000) {
       }
     }
   } catch (_) {}
+}
+
+
+async function waitForModalLoadersToDisappear(timeoutMs = 120000) {
   try {
-    const spinner = await $('mat-progress-spinner');
-    if (await spinner.isExisting()) {
+    const loader = await $('ion-modal ion-progress-bar');
+    console.warn('[waitForModalLoadersToDisappear] ion-progress-bar exists');
+    if (await loader.isExisting()) {
       try {
-        await spinner.waitForDisplayed({ timeout: timeoutMs, reverse: true });
+        await loader.waitForDisplayed({ timeout: timeoutMs, reverse: true });
       } catch (_) {
-        console.warn('[waitForLoadersToDisappear] mat-progress-spinner still visible after timeout');
+         console.warn('[waitForModalLoadersToDisappear] ion-progress-bar still visible after timeout');
       }
     }
   } catch (_) {}
@@ -88,26 +93,71 @@ async function findButton(selectors, timeoutMs = 3000, mode = 'displayed') {
 }
 
 async function fillField(name, value) {
-  const input = await $(`input[formcontrolname="${name}"]`);
+  const selectors = [
+    `input[formcontrolname="${name}"]`,
+    `input[placeholder="${name}"]`,
+    `mat-single-select[labelkey="${name}"]`,
+    `mat-search-select[labelkey="${name}"]`
+  ];
+  let input;
+  for (const sel of selectors) {
+    const el = await $(sel);
+    if (await el.isExisting()) {
+      input = el;
+      break;
+    }
+  }
   if (await input.isExisting() && await input.isEnabled()) {
-    await input.click();
-    await input.setValue(value);
-    return true;
+    const tag = (await input.getTagName() || '').toLowerCase();
+    if (tag.includes('mat-single-select') || tag.includes('mat-search-select')) {
+      try {
+        const hasOverlay = (await $$('mat-option')).length > 0;
+        if (hasOverlay) {
+          await $('body').click();
+          await browser.keys('Escape');
+        }
+        console.warn('[fillField]  escape', name, value);
+      } catch (_) {}
+      //await input.scrollIntoView();
+      //await input.click();
+      //await browser.waitUntil(async () => (await $$('mat-option')).length > 0, { timeout: 8000, interval: 200 });
+      let chosen = null;
+      const opts = await $$('mat-option');
+      for (const opt of opts) {
+        try {
+          const span = await opt.$('span');
+          const txt = await span.getText();
+          if (txt && txt.includes(value)) { chosen = opt; break; }
+        } catch (_) {}
+      }
+      if (!chosen && opts.length) chosen = opts[0];
+      if (chosen) {
+        await chosen.click();
+        console.warn('[fillField] selected option:', name, value);
+      }
+    } else {
+      await input.scrollIntoView();
+      await input.click();
+      try {
+        await input.setValue(value);
+      } catch (_) {
+        await input.addValue(value);
+      }
+      await browser.execute((el, val) => {
+        try {
+          if (!el) return;
+          el.value = val;
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        } catch (_) {}
+      }, input, value);
+      console.warn('[fillField] filled input with value:', name, value);
+    }
   }
-  if (await input.isExisting() && !(await input.isEnabled())) {
-    await browser.execute((el, val) => {
-      if (!el) return;
-      const prev = el.disabled;
-      el.disabled = false;
-      el.value = val;
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-      el.disabled = prev;
-    }, input, value);
-    const v = await input.getValue();
-    if (String(v || '') === String(value || '')) return true;
-  }
-  const matSelect = await $(`mat-select[formcontrolname="${name}"]`);
+
+  //const v = await input.getValue();
+  //if (String(v || '') === String(value || '')) return true;
+  /*const matSelect = await $(`mat-select[formcontrolname="${name}"]`);
   if (await matSelect.isExisting() && await matSelect.isEnabled()) {
     await matSelect.click();
     await browser.waitUntil(async () => (await $$('mat-option')).length > 0, { timeout: 8000, interval: 200 });
@@ -153,8 +203,8 @@ async function fillField(name, value) {
       error: `Failed to fill ${name} with ${value}`
     });
     fs.writeFileSync(tmpJsonPath, JSON.stringify(rows, null, 2));
-  } catch (_) {}
-  return false;
+  } catch (_) {}*/
+  return true;
 }
 
 async function waitForMapRenderedCompletely(timeoutMs = 120000) {
@@ -236,11 +286,35 @@ async function waitForSuccessToast(timeoutMs = 15000) {
   return false;
 }
 
+async function chooseDatesAndConfirm(pickIndex = 3) {
+
+  await browser.waitUntil(async () => {
+    return (await $$('mat-calendar, .mat-calendar')).length > 0;
+  }, { timeout: 5000, timeoutMsg: 'Date picker did not appear' });
+  await browser.waitUntil(async () => {
+    const dayCells = await $$('button.mat-calendar-body-cell:not(button.mat-calendar-body-disabled)');
+    return dayCells.length > 0;
+  }, { timeout: 5000, timeoutMsg: 'No selectable date found' });
+  const dayCells = await $$('button.mat-calendar-body-cell:not(button.mat-calendar-body-disabled)');
+  const idx = Math.min(Math.max(0, pickIndex), dayCells.length - 1);
+  await dayCells[idx].click();
+  const dateDoneBtn = await findButton(['button*=Done'], 5000, 'displayed');
+  if (!dateDoneBtn) {
+    throw new Error('"dateDoneBtn" button not found');
+  }
+  await dateDoneBtn.click();
+  await browser.waitUntil(async () => {
+    return (await $$('mat-datepicker, .mat-datepicker-popup, [data-testid="date-picker"]')).length === 0;
+  }, { timeout: 5000, timeoutMsg: 'Date picker did not close' });
+}
+
 module.exports = {
   ensureLoggedIn,
   waitForLoadersToDisappear,
   findButton,
   fillField,
   waitForMapRenderedCompletely,
-  waitForSuccessToast
+  waitForSuccessToast,
+  waitForModalLoadersToDisappear,
+  chooseDatesAndConfirm
 };

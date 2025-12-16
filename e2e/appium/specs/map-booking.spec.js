@@ -5,8 +5,9 @@ const {
   waitForLoadersToDisappear,
   findButton,
   fillField,
-  waitForMapRenderedCompletely,
-  waitForSuccessToast
+  waitForModalLoadersToDisappear,
+  waitForSuccessToast,
+  chooseDatesAndConfirm
 } = require('../utils/helpers');
 
 describe('Map booking', async () => {
@@ -18,7 +19,47 @@ describe('Map booking', async () => {
   it('General Admission on map', async () => {
     await browser.url('/#/map');
     await waitForLoadersToDisappear();
-    //await waitForMapRenderedCompletely(8000);
+
+    // 1. CLick on change floor button
+    await browser.waitUntil(async () => {
+      const btn = await browser.$('#main > app-map > ion-content > div > div.fixed.bottom-1.flex.flex-col.w-full > div > ion-card');
+      return btn.isExisting();
+    }, { timeout: 20000, timeoutMsg: 'bottom-1 button did not appear' });
+    await browser.$('#main > app-map > ion-content > div > div.fixed.bottom-1.flex.flex-col.w-full > div > ion-card').click();
+    await browser.pause(2000);
+
+    // 2. Changes floor selection
+   /* await browser.waitUntil(async () => {
+      const btn = await browser.$('button*=Gatorade');
+      return btn.isExisting();
+    }, { timeout: 20000, timeoutMsg: 'Gatorade button did not appear' });
+    await browser.$('button*=Gatorade').click();*/
+    await waitForModalLoadersToDisappear();
+    await browser.pause(1000);
+    await fillField('locationName', 'USA - Chicago IL');
+    await browser.pause(1000);
+    await fillField('buildingName', 'USA - Chicago IL');
+    await browser.pause(1000);
+    await fillField('floorName', 'Gatorade');
+    const chooseDatesBtn = await findButton(['button*=Choose dates'], 5000, 'displayed');
+    if (!chooseDatesBtn) {
+        throw new Error('"Choose dates" button not found');
+    }
+    await chooseDatesBtn.click();
+    await waitForModalLoadersToDisappear();
+    await chooseDatesAndConfirm(2);
+
+    await browser.waitUntil(async () => {
+      const btn = await browser.$('app-map-details > ion-footer > button');
+      return btn.isExisting();
+    }, { timeout: 20000, timeoutMsg: 'app-map-details > ion-footer > button did not appear' });
+    await browser.$('app-map-details > ion-footer > button').click();
+
+    await browser.pause(2000);
+
+    await waitForLoadersToDisappear();
+    await browser.waitUntil(async () => (await $$('ion-modal')).length === 0, { timeout: 15000, interval: 200, timeoutMsg: 'ion-modal did not close after submit' });
+    
     const gaSelectors = [
       'button[mattooltip*="General Admission"]',
       'button[aria-label*="General Admission"]',
@@ -41,12 +82,12 @@ describe('Map booking', async () => {
     
     await waitForLoadersToDisappear();
 
-    await browser.pause(4000);
-  
-    const organizerEls = await $$('input[formcontrolname="organizer"]');
+    //await browser.pause(4000);
+    
+    /*const organizerEls = await $$('input[formcontrolname="organizer"]');
     if (organizerEls.length) {
       await organizerEls[0].setValue('farhadbd14@gmail.com');
-    }
+    }*/
     //await fillField('location', 'USA - Chicago IL');
     //await fillField('building', 'USA - Chicago IL');
     //await fillField('floor', 'Juice Plus');

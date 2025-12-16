@@ -11,7 +11,7 @@ exports.config = {
   waitforTimeout: 30000,
   connectionRetryTimeout: 120000,
   connectionRetryCount: 3,
-  automationProtocol: 'devtools',
+  automationProtocol: 'webdriver',
   framework: 'mocha',
   reporters: ['spec'],
   mochaOpts: { ui: 'bdd', timeout: 240000 },
