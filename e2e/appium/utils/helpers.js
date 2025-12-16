@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const { compareScreenshot } = require('./visual');
 
 async function ensureLoggedIn() {
   await browser.url('#/organization?e2e=1');
@@ -18,8 +19,9 @@ async function ensureLoggedIn() {
     existsDom = true;
   }
   if (existsDom) {
-    const uname = process.env.TEST_USERNAME || 'farhad';
-    const pword = process.env.TEST_PASSWORD || '1111111111111111';
+    const uname = process.env.TEST_USERNAME;
+    const pword = process.env.TEST_PASSWORD;
+    await compareScreenshot(browser, 'native-login', { threshold: 0.1, maxDiffPercentage: 0.04 });
     try {
       const username = await $('input[formcontrolname="username"]');
       const password = await $('input[formcontrolname="password"]');

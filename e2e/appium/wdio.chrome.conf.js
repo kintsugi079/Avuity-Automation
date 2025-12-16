@@ -7,7 +7,7 @@ exports.config = {
   maxInstances: 1,
   logLevel: 'warn',
   outputDir: path.resolve(process.cwd(), 'e2e/appium/logs'),
-  baseUrl: 'http://localhost:4200',
+  baseUrl: process.env.TEST_URL,
   waitforTimeout: 30000,
   connectionRetryTimeout: 120000,
   connectionRetryCount: 3,
@@ -16,8 +16,25 @@ exports.config = {
   reporters: ['spec'],
   mochaOpts: { ui: 'bdd', timeout: 240000 },
   onPrepare() {
+    const envPath = path.resolve(process.cwd(), 'e2e/appium/.env');
+    try {
+      const envStr = fs.readFileSync(envPath, 'utf-8');
+      envStr.split(/\r?\n/).forEach(line => {
+        const i = line.indexOf('=');
+        if (i > 0) {
+          const key = line.slice(0, i).trim();
+          const val = line.slice(i + 1).trim();
+          if (key) process.env[key] = process.env[key] || val;
+        }
+      });
+    } catch (_) {}
+
+    console.log('TEST_URL', process.env.TEST_URL);
+   
+     
     const reportsDir = path.resolve(process.cwd(), 'e2e/appium/reports');
     fs.mkdirSync(reportsDir, { recursive: true });
+
     const tmpJsonPath = path.join(os.tmpdir(), 'avuity-appium-tabular.json');
     try { fs.unlinkSync(tmpJsonPath); } catch (_) {}
     fs.writeFileSync(tmpJsonPath, JSON.stringify([]));
@@ -40,6 +57,7 @@ exports.config = {
     });
     fs.writeFileSync(tmpJsonPath, JSON.stringify(rows, null, 2));
   },
+
   onComplete(exitCode, config, capabilities) {
     const reportsDir = path.resolve(process.cwd(), 'e2e/appium/reports');
     const tmpJsonPath = path.join(os.tmpdir(), 'avuity-appium-tabular.json');
@@ -71,7 +89,7 @@ exports.config = {
         styles: { fontSize: 10, cellPadding: 3 },
         columnStyles: { 4: { cellWidth: 280 } }
       });
-      const pdfPath = path.join(reportsDir, 'tabular.pdf');
+      const pdfPath = path.join(reportsDir, 'test-report.pdf');
       const arr = doc.output('arraybuffer');
       const buf = Buffer.from(arr);
       fs.writeFileSync(pdfPath, buf);

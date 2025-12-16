@@ -7,7 +7,7 @@ exports.config = {
   maxInstances: 1,
   logLevel: 'warn',
   outputDir: path.resolve(process.cwd(), 'e2e/appium/logs'),
-  baseUrl: 'http://localhost:4200',
+  baseUrl: process.env.TEST_URL,
   waitforTimeout: 30000,
   connectionRetryTimeout: 120000,
   connectionRetryCount: 3,
@@ -18,6 +18,20 @@ exports.config = {
   onPrepare() {
     const reportsDir = path.resolve(process.cwd(), 'e2e/appium/reports');
     fs.mkdirSync(reportsDir, { recursive: true });
+    const envPath = path.resolve(process.cwd(), 'e2e/appium/.env');
+    try {
+      const envStr = fs.readFileSync(envPath, 'utf-8');
+      envStr.split(/\r?\n/).forEach(line => {
+        const i = line.indexOf('=');
+        if (i > 0) {
+          const key = line.slice(0, i).trim();
+          const val = line.slice(i + 1).trim();
+          if (key) process.env[key] = process.env[key] || val;
+        }
+      });
+    } catch (_) {}
+    process.env.TEST_USERNAME = process.env.TEST_USERNAME || 'farhad';
+    process.env.TEST_PASSWORD = process.env.TEST_PASSWORD || '1111111111111111';
     const tmpJsonPath = path.join(os.tmpdir(), 'avuity-appium-tabular.json');
     try { fs.unlinkSync(tmpJsonPath); } catch (_) {}
     fs.writeFileSync(tmpJsonPath, JSON.stringify([]));
