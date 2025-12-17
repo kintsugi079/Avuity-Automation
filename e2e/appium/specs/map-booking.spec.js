@@ -116,7 +116,7 @@ describe('Map booking', async () => {
     }, { 
       timeout: 8000, 
       interval: 1000, 
-      timeoutMsg: 'General admission is not successful'
+      timeoutMsg: `${await $('.mat-mdc-snack-bar-label').getText()}`
     });
 
     //await waitForLoadersToDisappear();
