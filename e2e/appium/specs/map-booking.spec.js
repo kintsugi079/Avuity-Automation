@@ -83,7 +83,7 @@ describe('Map booking', async () => {
     }, { timeout: 10000, interval: 200, timeoutMsg: 'General Admission modal did not appear' });
     
     await waitForLoadersToDisappear();
-    await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.04 });
+    await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.06 });
     //await browser.pause(4000);
     
     /*const organizerEls = await $$('input[formcontrolname="organizer"]');

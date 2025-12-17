@@ -39,3 +39,7 @@ resources/android/**/*
 /src/settings/app.settings.dev*.json
 /android/caches
 /android/wrapper
+/e2e/appium/visual-actual
+/e2e/appium/visual-baseline
+/e2e/appium/visual-diff
+/e2e/appium/reports
