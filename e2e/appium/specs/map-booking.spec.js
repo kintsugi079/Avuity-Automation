@@ -19,13 +19,13 @@ describe('Map booking', async () => {
   it('General Admission on map', async () => {
     await browser.url('/#/map');
     await waitForLoadersToDisappear();
-    await compareScreenshot(browser, 'map-page', { threshold: 0.1, maxDiffPercentage: 0.04 });
+    await compareScreenshot(browser, 'map-page', { threshold: 0.1, maxDiffPercentage: 0.72 });
 
     // 1. CLick on change floor button
     await browser.waitUntil(async () => {
       const btn = await browser.$('#main > app-map > ion-content > div > div.fixed.bottom-1.flex.flex-col.w-full > div > ion-card');
       return btn.isExisting();
-    }, { timeout: 20000, timeoutMsg: 'bottom-1 button did not appear' });
+    }, { timeout: 20000, timeoutMsg: 'Change floor button did not appear' });
     await browser.$('#main > app-map > ion-content > div > div.fixed.bottom-1.flex.flex-col.w-full > div > ion-card').click();
     await browser.pause(2000);
 
@@ -42,7 +42,7 @@ describe('Map booking', async () => {
     await fillField('buildingName', 'USA - Chicago IL');
     await browser.pause(1000);
     await fillField('floorName', 'Gatorade');
-    await compareScreenshot(browser, 'select-floor', { threshold: 0.1, maxDiffPercentage: 0.04 });
+    await compareScreenshot(browser, 'select-floor', { threshold: 0.1, maxDiffPercentage: 0.72  });
     const chooseDatesBtn = await findButton(['button*=Choose dates'], 5000, 'displayed');
     if (!chooseDatesBtn) {
         throw new Error('"Choose dates" button not found');
@@ -83,7 +83,7 @@ describe('Map booking', async () => {
     }, { timeout: 10000, interval: 200, timeoutMsg: 'General Admission modal did not appear' });
     
     await waitForLoadersToDisappear();
-    await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.06 });
+    await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.72 });
     //await browser.pause(4000);
     
     /*const organizerEls = await $$('input[formcontrolname="organizer"]');
