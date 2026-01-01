@@ -99,12 +99,16 @@ exports.config = {
     }
     try { fs.unlinkSync(tmpJsonPath); } catch (_) {}
   },
-  capabilities: [
-    {
-      browserName: 'chrome',
-      'goog:chromeOptions': {
-        args: ['--window-size=1366,768']
-      }
-    }
-  ]
+  capabilities: [{
+    browserName: 'chrome',
+    'goog:chromeOptions': {
+      detach: true,
+      args: [
+        '--window-size=1366,868',
+        '--disable-web-security',
+        '--disable-site-isolation-trials'
+      ]
+    },
+    'wdio:enforceWebDriverClassic': true
+  }]
 };

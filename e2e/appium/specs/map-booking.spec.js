@@ -7,8 +7,16 @@ const {
   fillField,
   waitForModalLoadersToDisappear,
   waitForSuccessToast,
-  chooseDatesAndConfirm
+  chooseDatesAndConfirm,
+  chooseDates,
+  addMouseTooltip,
+  clickAtPoint,
+  waitForMapRenderedCompletely,
+  findAndClickGreenPixel,
+  isGreen,
+  isRed
 } = require('../utils/helpers');
+const { constant } = require('lodash');
 
 describe('Map booking', async () => {
 
@@ -16,8 +24,57 @@ describe('Map booking', async () => {
       await ensureLoggedIn();
   });
 
-  it('General Admission on map', async () => {
+  it('Area Booking', async () => {
     await browser.url('/#/map');
+    await waitForLoadersToDisappear();
+
+    // Add mouse tooltip
+    //await addMouseTooltip();
+
+    // Wait for the canvas element to be present and map to be rendered
+    await waitForMapRenderedCompletely();
+    await browser.pause(2000);
+    // Get canvas size and click in the center of a green area
+    const { x: clickX, y: clickY } = await findAndClickGreenPixel(); 
+
+    console.log('Clicking at:', clickX, clickY);
+
+    await clickAtPoint(clickX, clickY);
+  
+    await waitForModalLoadersToDisappear();
+
+    await chooseDates(2);
+
+    const bookSelectors = [
+      'app-reserve-booking.ion-page ion-footer button'
+    ];
+    const bookNowQuick = await findButton(bookSelectors, 3000, 'displayed');
+    const bookNowButton = bookNowQuick || await findButton(bookSelectors, 3000, 'existing');
+    if (!bookNowButton) {
+      throw new Error('Confirm Booking button not found in New Booking modal');
+    }
+    await bookNowButton.click();
+    
+    // Wait for toast message and verify booking success
+    await browser.waitUntil(async () => {
+      const toastEl = await $('.mat-mdc-snack-bar-label');
+      const toastText = await toastEl.getText();
+      if (toastText) {
+        return toastText.toLowerCase().includes('successful') || 
+               toastText.toLowerCase().includes('success');
+      }
+    }, { 
+      timeout: 8000, 
+      interval: 1000, 
+      timeoutMsg: `${await $('.mat-mdc-snack-bar-label').getText()}`
+    });
+
+    // Optional: wait a bit for any reaction
+    //await browser.pause(50000);
+  });
+
+  it('General Admission', async () => {
+    //await browser.url('/#/map');
     await waitForLoadersToDisappear();
     await compareScreenshot(browser, 'map-page', { threshold: 0.1, maxDiffPercentage: 0.72 });
 
