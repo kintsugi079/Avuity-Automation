@@ -38,6 +38,10 @@ exports.config = {
     const tmpJsonPath = path.join(os.tmpdir(), 'avuity-appium-tabular.json');
     try { fs.unlinkSync(tmpJsonPath); } catch (_) {}
     fs.writeFileSync(tmpJsonPath, JSON.stringify([]));
+
+    const visualDiffDir = path.resolve(process.cwd(), 'e2e/appium/visual-diff');
+    fs.rmSync(visualDiffDir, { recursive: true, force: true });
+    fs.mkdirSync(visualDiffDir, { recursive: true });
   },
   afterTest(test, context, result) {
     const tmpJsonPath = path.join(os.tmpdir(), 'avuity-appium-tabular.json');
