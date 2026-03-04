@@ -20,6 +20,7 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "e2e:appium": "wdio run e2e/appium/wdio.conf.js",
+    "e2e:appium:android": "wdio run e2e/appium/wdio.android.conf.js",
     "e2e:appium:update": "UPDATE_BASELINE=1 wdio run e2e/appium/wdio.conf.js",
     "e2e:chrome": "wdio run e2e/appium/wdio.chrome.conf.js",
     "e2e:chrome:update": "UPDATE_BASELINE=1 wdio run e2e/appium/wdio.chrome.conf.js"

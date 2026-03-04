@@ -4,7 +4,8 @@ const os = require('os');
 exports.config = {
   runner: 'local',
   specs: ['./specs/**/*.spec.js'],
-  maxInstances: 1,
+  // Run up to 5 instances in parallel, or configure via MAX_INSTANCES env var
+  maxInstances: process.env.MAX_INSTANCES ? parseInt(process.env.MAX_INSTANCES, 10) : 5,
   logLevel: 'warn',
   outputDir: path.resolve(process.cwd(), 'e2e/appium/logs'),
   baseUrl: process.env.TEST_URL,
@@ -103,6 +104,7 @@ exports.config = {
     }
     try { fs.unlinkSync(tmpJsonPath); } catch (_) {}
   },
+  services: ['selenium-standalone'],
   capabilities: [{
     browserName: 'chrome',
     'goog:chromeOptions': {
@@ -110,8 +112,12 @@ exports.config = {
       args: [
         '--window-size=1366,868',
         '--disable-web-security',
-        '--disable-site-isolation-trials'
-      ]
+        '--disable-site-isolation-trials',
+        process.env.CI ? '--headless' : '',
+        process.env.CI ? '--no-sandbox' : '',
+        process.env.CI ? '--disable-gpu' : '',
+        process.env.CI ? '--disable-dev-shm-usage' : ''
+      ].filter(Boolean)
     },
     'wdio:enforceWebDriverClassic': true
   }]

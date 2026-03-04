@@ -1,0 +1,54 @@
+name: Chrome E2E Tests
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+  workflow_dispatch:
+
+jobs:
+  chrome-test:
+    name: Chrome E2E Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'npm'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Run Chrome Tests
+        run: npm run e2e:chrome
+        env:
+          CI: true
+          # Add other environment variables here if needed
+          # TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
+          # TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+          # TEST_URL: ${{ secrets.TEST_URL }}
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-test-reports
+          path: |
+            e2e/appium/logs/
+            e2e/appium/reports/
+            e2e/appium/visual-diff/
+            allure-results/
+            errorShots/
