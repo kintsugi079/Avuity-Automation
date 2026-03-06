@@ -1,6 +1,21 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+
+// Load env vars before config export
+const envPath = path.resolve(process.cwd(), 'e2e/appium/.env');
+try {
+  const envStr = fs.readFileSync(envPath, 'utf-8');
+  envStr.split(/\r?\n/).forEach(line => {
+    const i = line.indexOf('=');
+    if (i > 0) {
+      const key = line.slice(0, i).trim();
+      const val = line.slice(i + 1).trim();
+      if (key) process.env[key] = process.env[key] || val;
+    }
+  });
+} catch (_) {}
+
 exports.config = {
   runner: 'local',
   specs: ['./specs/**/*.spec.js'],
@@ -104,7 +119,7 @@ exports.config = {
     }
     try { fs.unlinkSync(tmpJsonPath); } catch (_) {}
   },
-  services: ['selenium-standalone'],
+  // services: ['selenium-standalone'],
   capabilities: [{
     browserName: 'chrome',
     'goog:chromeOptions': {
