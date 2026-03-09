@@ -15,7 +15,16 @@ describe('Authentication Flows', () => {
   it('Standard Login: Organization -> Native Login -> Success', async () => {
     // Force logout / clear state
     await browser.url('#/organization?e2e=1');
-    await browser.execute('window.localStorage.clear(); window.sessionStorage.clear();');
+    try {
+        await browser.execute(async () => {
+            window.localStorage.clear();
+            window.sessionStorage.clear();
+            const dbs = await window.indexedDB.databases();
+            dbs.forEach(db => window.indexedDB.deleteDatabase(db.name));
+        });
+    } catch (e) {
+        console.warn('Storage clear failed:', e.message);
+    }
     await browser.deleteCookies();
     await browser.refresh();
     
@@ -24,6 +33,9 @@ describe('Authentication Flows', () => {
 
     // 2. Check we are on Login Page
     await browser.waitUntil(async () => (await browser.getUrl()).includes('login'), { timeout: 10000, timeoutMsg: 'Url did not change to login' });
+    
+    // Allow page to stabilize
+    await browser.pause(2000);
     
     // Ensure app-organization is gone (prevent overlay issues)
     try {
@@ -62,8 +74,9 @@ describe('Authentication Flows', () => {
                 // Try JS fallback if hidden/stale
                 await browser.execute((el, val) => {
                     el.value = val;
-                    el.dispatchEvent(new Event('input'));
-                    el.dispatchEvent(new Event('change'));
+                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                    el.dispatchEvent(new Event('change', { bubbles: true }));
+                    el.dispatchEvent(new Event('blur', { bubbles: true }));
                 }, input, process.env.TEST_USERNAME || 'farhad.avuity');
                 return true;
             }
@@ -90,8 +103,9 @@ describe('Authentication Flows', () => {
             // Fallback JS
             await browser.execute((el, val) => {
                 el.value = val;
-                el.dispatchEvent(new Event('input'));
-                el.dispatchEvent(new Event('change'));
+                el.dispatchEvent(new Event('input', { bubbles: true }));
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+                el.dispatchEvent(new Event('blur', { bubbles: true }));
             }, passwordInput, pword);
             return true;
         } catch (e) {
@@ -108,18 +122,31 @@ describe('Authentication Flows', () => {
             }
             if (!await submitBtn.isExisting()) return false;
             
+            // Check if enabled (Angular disabled attribute)
+            const isEnabled = await submitBtn.isEnabled();
+            if (!isEnabled) {
+                 console.log('Submit button disabled, waiting...');
+                 return false;
+            }
+
             try {
-                await submitBtn.click();
-                return true;
+                if (await submitBtn.isDisplayed()) {
+                    await submitBtn.click();
+                    return true;
+                } else {
+                     // Try JS click
+                    await browser.execute((el) => el.click(), submitBtn);
+                    return true;
+                }
             } catch (e) {
-                 // Try JS click
+                 // Try JS click as fallback
                  await browser.execute((el) => el.click(), submitBtn);
                  return true;
             }
         } catch (e) {
             return false;
         }
-    }, { timeout: 10000, timeoutMsg: 'Failed to click submit button after retries' });
+    }, { timeout: 10000, timeoutMsg: 'Failed to click submit button (or button remained disabled) after retries' });
 
     // 5. Verify Login Success (wait for map or home)
     await waitForLoadersToDisappear();
@@ -149,7 +176,16 @@ describe('Authentication Flows', () => {
   it('Password Reset: Navigate to Forgot Password and submit request', async () => {
     // Force logout / clear state
     await browser.url('#/organization?e2e=1');
-    await browser.execute('window.localStorage.clear(); window.sessionStorage.clear();');
+    try {
+        await browser.execute(async () => {
+            window.localStorage.clear();
+            window.sessionStorage.clear();
+            const dbs = await window.indexedDB.databases();
+            dbs.forEach(db => window.indexedDB.deleteDatabase(db.name));
+        });
+    } catch (e) {
+        console.warn('Storage clear failed:', e.message);
+    }
     await browser.deleteCookies();
     await browser.refresh();
 
@@ -168,45 +204,34 @@ describe('Authentication Flows', () => {
     const usernameInput = await $('input[formcontrolname="username"]');
     await usernameInput.waitForExist({ timeout: 10000 });
 
-    const forgotLinks = await $$("//label[contains(., 'Reset Password') or contains(., 'Forgot Password') or contains(., 'forgot-password') or contains(text(), 'Reset')]");
-     let forgotPassword;
-     for (const link of forgotLinks) {
-         if (await link.isDisplayed()) {
-             forgotPassword = link;
-             break;
-         }
-     }
-     
-     if (!forgotPassword) {
-          const allLabels = await $$('label');
-          const texts = [];
-          for (const l of allLabels) {
-              texts.push(await l.getText());
-              console.log('Label outerHTML:', await l.getHTML());
-          }
-          console.log('Available labels:', texts);
-          // Try a simpler selector for Desktop
-          const desktopReset = await $("//label[contains(text(), 'Reset Password')]");
-          if (await desktopReset.isExisting()) {
-              forgotPassword = desktopReset;
-              console.log('Found Reset Password label (forcing click)');
-          } else {
-              throw new Error('No visible Forgot Password link found');
-          }
-      }
-      
-      if (forgotPassword) {
-         try {
-             await forgotPassword.click();
-         } catch (e) {
-             console.warn('Click failed, trying JS click:', e.message);
-             // Re-find element to avoid stale reference
-             const resetLabel = await $("//label[contains(text(), 'Reset Password')]");
-             if (await resetLabel.isExisting()) {
-                 await browser.execute((el) => el.click(), resetLabel);
-             }
-         }
-      }
+    const forgotLinks = await $$("//label[contains(., 'Reset Password') or contains(., 'Forgot Password')]");
+    let forgotPassword;
+    for (const link of forgotLinks) {
+        if (await link.isDisplayed()) {
+            forgotPassword = link;
+            break;
+        }
+    }
+    
+    if (!forgotPassword || !await forgotPassword.isExisting()) {
+         // Fallback for strict text match
+         forgotPassword = await $("//label[contains(text(), 'Reset Password')]");
+    }
+
+    if (await forgotPassword.isExisting()) {
+        try {
+            await forgotPassword.click();
+        } catch (e) {
+            console.warn('Click failed, trying JS click:', e.message);
+            await browser.execute((el) => el.click(), forgotPassword);
+        }
+    } else {
+        const allLabels = await $$('label');
+        const texts = [];
+        for (const l of allLabels) texts.push(await l.getText());
+        console.log('Available labels:', texts);
+        throw new Error('No visible Forgot/Reset Password link found');
+    }
 
     // Check for modal or new page
     const emailInput = await $('input[formcontrolname="email"]');
@@ -239,7 +264,16 @@ describe('Authentication Flows', () => {
   it('Registration: Navigate to Register and fill form', async () => {
     // Force logout / clear state
     await browser.url('#/organization?e2e=1');
-    await browser.execute('window.localStorage.clear(); window.sessionStorage.clear();');
+    try {
+        await browser.execute(async () => {
+            window.localStorage.clear();
+            window.sessionStorage.clear();
+            const dbs = await window.indexedDB.databases();
+            dbs.forEach(db => window.indexedDB.deleteDatabase(db.name));
+        });
+    } catch (e) {
+        console.warn('Storage clear failed:', e.message);
+    }
     await browser.deleteCookies();
     await browser.refresh();
 
@@ -263,18 +297,28 @@ describe('Authentication Flows', () => {
     const regSelectors = [
       "//label[contains(., 'Register Now')]",
       "//a[contains(., 'Register Now')]",
-      "//a[contains(., 'register-now')]",
-      "label.text-primary",
-      "a.text-primary"
+      "//a[contains(., 'register-now')]"
     ];
-    let regLink = await findButton(regSelectors, 5000, 'displayed');
+    let regLink;
+    for (const sel of regSelectors) {
+        const el = await $(sel);
+        if (await el.isExisting() && await el.isDisplayed()) {
+            regLink = el;
+            break;
+        }
+    }
     
     if (!regLink) {
        console.log('Register link not found. Page source:');
-       console.log(await browser.getPageSource());
+       // console.log(await browser.getPageSource());
        throw new Error('Register link not found');
     }
-    await regLink.click();
+    
+    try {
+        await regLink.click();
+    } catch (e) {
+        await browser.execute((el) => el.click(), regLink);
+    }
 
     // Verify registration page loaded
     // Look for registration form fields

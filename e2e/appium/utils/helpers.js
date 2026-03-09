@@ -12,6 +12,14 @@ async function ensureOrganizationSet(orgName = 'avuity') {
     }
 
     const orgInput = await $('input[formcontrolname="organization"]');
+    
+    // Wait for input to appear
+    try {
+        await orgInput.waitForDisplayed({ timeout: 10000 });
+    } catch (_) {
+        console.log('[ensureOrganizationSet] Organization input did not appear within 10s');
+    }
+
     if (await orgInput.isExisting() && await orgInput.isDisplayed()) {
       console.log(`[ensureOrganizationSet] Found organization input, setting to: ${orgName}`);
       await orgInput.setValue(orgName);
@@ -34,6 +42,27 @@ async function ensureOrganizationSet(orgName = 'avuity') {
 async function navigateToLoginPage() {
   console.log('[navigateToLoginPage] Navigating to Login Page...');
   
+  // Force logout if on home/map/tabs to ensure clean state
+  const currentUrl = await browser.getUrl();
+  if (currentUrl.includes('home') || currentUrl.includes('map') || currentUrl.includes('tabs')) {
+        console.log('[navigateToLoginPage] Detected logged in state, clearing storage...');
+        try {
+            await browser.execute(async () => {
+                window.localStorage.clear();
+                window.sessionStorage.clear();
+                if (window.indexedDB && window.indexedDB.databases) {
+                    const dbs = await window.indexedDB.databases();
+                    dbs.forEach(db => window.indexedDB.deleteDatabase(db.name));
+                }
+            });
+        } catch (e) {
+            console.warn('[navigateToLoginPage] Storage clear failed:', e.message);
+        }
+        await browser.deleteCookies();
+        await browser.url('about:blank');
+        await browser.pause(500);
+    }
+
   // Check if we are already on the login page
   if ((await browser.getUrl()).includes('login')) {
       console.log('[navigateToLoginPage] Already on login page');
