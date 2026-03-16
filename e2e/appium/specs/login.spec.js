@@ -11,7 +11,7 @@ const {
 } = require('../utils/helpers');
 
 describe('Authentication Flows', () => {
-/*
+
   it('Standard Login: Organization -> Native Login -> Success', async () => {
     // Force logout / clear state
     await browser.url('#/organization?e2e=1');
@@ -154,7 +154,7 @@ describe('Authentication Flows', () => {
       const url = await browser.getUrl();
       return !url.includes('login') && !url.includes('organization');
     }, { timeout: 20000, timeoutMsg: 'Did not redirect after login' });
-  });*/
+  });
 
   it('SSO Login: Microsoft Authentication', async () => {
     // Force logout / clear state
