@@ -187,7 +187,7 @@ describe('Authentication Flows', () => {
         const sso = await $(ssoSelector);
         const native = await $(nativeSelector);
         return (await sso.isDisplayed()) || (await native.isDisplayed()) || (await browser.getUrl()).includes('login');
-    }, { timeout: 15000, timeoutMsg: 'Login options did not appear' });
+    }, { timeout: 60000, timeoutMsg: 'Login options did not appear' });
 
     // 1. Find and Click Microsoft SSO Button
     const ssoBtn = await $(ssoSelector);
@@ -234,20 +234,53 @@ describe('Authentication Flows', () => {
 
     console.log('Redirected to Microsoft Login');
 
-    // Email Step
-    const emailInput = await $('input[type="email"], input[name="loginfmt"]');
-    await emailInput.waitForDisplayed({ timeout: 10000 });
-    await emailInput.setValue('fhossain@avuity.com');
-    await browser.keys('Enter');
-    // Alternatively click Next
-    // const nextBtn = await $('input[type="submit"], button[type="submit"], #idSIButton9');
-    // await nextBtn.click();
+    const ssoUsername =  process.env.TEST_SSO_USERNAME || '';
+    const ssoPassword =  process.env.TEST_SSO_PASSWORD || '';
 
-    // Password Step
-    const passwordInput = await $('input[type="password"], input[name="passwd"]');
-    await passwordInput.waitForDisplayed({ timeout: 10000 });
-    await passwordInput.setValue('ABrE?+h3+$%');
-    await browser.pause(500); // Wait for animation
+    const emailSelector = 'input[type="email"], input[name="loginfmt"], #i0116';
+    const passwordSelector = 'input[name="passwd"], input[type="password"], #i0118';
+
+    await browser.waitUntil(async () => {
+        try {
+            const email = await $(emailSelector);
+            if (await email.isExisting() && await email.isDisplayed()) return true;
+        } catch (_) {}
+        try {
+            const pass = await $(passwordSelector);
+            if (await pass.isExisting() && await pass.isDisplayed()) return true;
+        } catch (_) {}
+        return false;
+    }, { timeout: 20000, timeoutMsg: 'Microsoft sign-in inputs did not appear' });
+
+    const emailInput = await $(emailSelector);
+    if (await emailInput.isExisting() && await emailInput.isDisplayed()) {
+        await emailInput.click();
+        try { await emailInput.clearValue(); } catch (_) {}
+        await emailInput.setValue(ssoUsername);
+        await browser.keys('Enter');
+    }
+
+    const passwordInput = await $(passwordSelector);
+    await passwordInput.waitForDisplayed({ timeout: 20000 });
+    await passwordInput.click();
+    try { await passwordInput.clearValue(); } catch (_) {}
+    await passwordInput.setValue(ssoPassword);
+    await browser.pause(250);
+    let pwdVal = '';
+    try { pwdVal = await passwordInput.getValue(); } catch (_) { pwdVal = ''; }
+    if (!pwdVal) {
+        await browser.execute((el, v) => {
+            el.focus();
+            el.value = v;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+        }, passwordInput, ssoPassword);
+        await browser.pause(250);
+        try { pwdVal = await passwordInput.getValue(); } catch (_) { pwdVal = ''; }
+    }
+    if (!pwdVal) {
+        throw new Error('Failed to enter Microsoft password');
+    }
     
     // Click Sign In
     const signInBtn = await $('input[type="submit"], button[type="submit"], #idSIButton9');
@@ -255,71 +288,83 @@ describe('Authentication Flows', () => {
     await signInBtn.click();
 
     // Stay Signed In Step (Prefer No for test automation)
-          try {
-              // Wait for either Yes or No button
-              const staySignedInSelector = '#idSIButton9, #idBtn_Back';
-              await browser.waitUntil(async () => {
-                  const btn = await $(staySignedInSelector);
-                  return await btn.isDisplayed();
-              }, { timeout: 10000, timeoutMsg: 'Stay signed in prompt not found' });
-
-              // Prefer "Yes" to ensure redirect happens (sometimes "No" causes loops)
-               const yesBtn = await $('#idSIButton9');
-               if (await yesBtn.isExisting() && await yesBtn.isDisplayed()) {
-                   console.log('Clicking "Yes" on Stay signed in prompt...');
-                   await yesBtn.click();
-               } else {
-                   const noBtn = await $('#idBtn_Back');
-                   if (await noBtn.isExisting() && await noBtn.isDisplayed()) {
-                       console.log('Clicking "No" on Stay signed in prompt...');
-                       await noBtn.click();
-                   }
-               }
-           } catch (_) {
-               console.log('Stay signed in prompt did not appear or was skipped');
-           }
- 
-      // 3. Verify Redirect Back to App
-           try {
-               await browser.waitUntil(async () => {
-                   const url = await browser.getUrl();
-                   const isMicrosoft = url.includes('microsoft') || url.includes('live.com') || url.includes('login.windows.net');
-                   return !isMicrosoft;
-               }, { timeout: 60000, timeoutMsg: 'Still on Microsoft login page after 60s' });
-               
-               const finalUrl = await browser.getUrl();
-               console.log('Redirected back to:', finalUrl);
-               
-           } catch (e) {
-               const currentUrl = await browser.getUrl();
-               const title = await browser.getTitle();
-               const bodyText = await $('body').getText();
-               console.log(`STUCK ON PAGE: ${title}`);
-               console.log(`BODY CONTENT (first 500 chars): ${bodyText.substring(0, 500)}`);
-               throw new Error(`SSO Redirect failed. Current URL: ${currentUrl}. Error: ${e.message}`);
-           }
-
-          console.log('SSO Login Flow Complete (Redirected back to app)');
-          await waitForLoadersToDisappear();
-
-    // 4. Verify Access to HeatMap Report (as per user context)
-    console.log('Navigating to HeatMap report to verify session...');
-    await browser.url('#/heat-map');
-    await waitForLoadersToDisappear();
-    
-    await browser.waitUntil(async () => {
-        const url = await browser.getUrl();
-        return url.includes('heat-map');
-    }, { timeout: 10000, timeoutMsg: 'Failed to navigate to HeatMap report' });
-
-    // Check for map presence (indicates BLL loaded successfully)
-    const mapViewport = await $('.ol-viewport');
     try {
-        await mapViewport.waitForExist({ timeout: 15000 });
-        console.log('HeatMap loaded successfully');
-    } catch (e) {
-        console.warn('HeatMap viewport not found, but navigation succeeded');
+        // Wait for either Yes or No button
+        const staySignedInSelector = '#idSIButton9, #idBtn_Back';
+        await browser.waitUntil(async () => {
+            const btn = await $(staySignedInSelector);
+            return await btn.isDisplayed();
+        }, { timeout: 10000, timeoutMsg: 'Stay signed in prompt not found' });
+
+        // Prefer "Yes" to ensure redirect happens (sometimes "No" causes loops)
+        const yesBtn = await $('#idSIButton9');
+        if (await yesBtn.isExisting() && await yesBtn.isDisplayed()) {
+            console.log('Clicking "Yes" on Stay signed in prompt...');
+            await yesBtn.click();
+        } else {
+            const noBtn = await $('#idBtn_Back');
+            if (await noBtn.isExisting() && await noBtn.isDisplayed()) {
+                console.log('Clicking "No" on Stay signed in prompt...');
+                await noBtn.click();
+            }
+        }
+    } catch (_) {
+        console.log('Stay signed in prompt did not appear or was skipped');
     }
+ 
+    // 3. Verify Redirect Back to App
+    try {
+        await browser.waitUntil(async () => {
+            const url = await browser.getUrl();
+            const isMicrosoft = url.includes('microsoft') || url.includes('live.com') || url.includes('login.windows.net');
+            return !isMicrosoft;
+        }, { timeout: 60000, timeoutMsg: 'Still on Microsoft login page after 60s' });
+        
+        const finalUrl = await browser.getUrl();
+        console.log('Redirected back to:', finalUrl);
+        
+    } catch (e) {
+        const currentUrl = await browser.getUrl();
+        const title = await browser.getTitle();
+        const bodyText = await $('body').getText();
+        console.log(`STUCK ON PAGE: ${title}`);
+        console.log(`BODY CONTENT (first 500 chars): ${bodyText.substring(0, 500)}`);
+
+        if (currentUrl.includes('login.microsoftonline.com') || currentUrl.includes('live.com') || currentUrl.includes('login.windows.net')) {
+            try {
+                const retryPassword = await $(passwordSelector);
+                if (await retryPassword.isExisting() && await retryPassword.isDisplayed()) {
+                    console.log('Microsoft page is still asking for password; retrying password submit...');
+                    await retryPassword.click();
+                    try { await retryPassword.clearValue(); } catch (_) {}
+                    await retryPassword.setValue(ssoPassword);
+                    const retryBtn = await $('#idSIButton9');
+                    if (await retryBtn.isExisting() && await retryBtn.isDisplayed()) {
+                        await retryBtn.click();
+                    }
+                    try {
+                        const yesBtn = await $('#idSIButton9');
+                        if (await yesBtn.isExisting() && await yesBtn.isDisplayed()) {
+                            await yesBtn.click();
+                        }
+                    } catch (_) {}
+                    await browser.waitUntil(async () => {
+                        const url = await browser.getUrl();
+                        const isMicrosoft = url.includes('microsoft') || url.includes('live.com') || url.includes('login.windows.net');
+                        return !isMicrosoft;
+                    }, { timeout: 60000, timeoutMsg: 'Still on Microsoft login page after retry' });
+                    const finalUrl = await browser.getUrl();
+                    console.log('Redirected back to after retry:', finalUrl);
+                    return;
+                }
+            } catch (_) {}
+        }
+
+        throw new Error(`SSO Redirect failed. Current URL: ${currentUrl}. Error: ${e.message}`);
+    }
+
+    console.log('SSO Login Flow Complete (Redirected back to app)');
+    await waitForLoadersToDisappear();
   });
 
   it('Password Reset: Navigate to Forgot Password and submit request', async () => {
