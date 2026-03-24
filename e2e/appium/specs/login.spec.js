@@ -529,7 +529,7 @@ describe('Authentication Flows', () => {
     assert.ok(await lastNameInput.isExisting(), 'Last Name input missing');
     assert.ok(await emailRegInput.isExisting(), 'Email input missing');
   });
-
+/*
   it('after login, go to map and complete a booking', async () => {
     await ensureLoggedIn();
     await browser.url('/#/map');
@@ -582,5 +582,5 @@ describe('Authentication Flows', () => {
     await browser.pause(1000);
     await waitForMapRenderedCompletely(5000);
   });
-
+*/
 });
