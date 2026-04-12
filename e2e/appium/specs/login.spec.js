@@ -55,7 +55,7 @@ describe('Authentication Flows', () => {
 
     // 3. Fill Credentials
     // Use same defaults as helpers.js to ensure consistency
-    const pword = process.env.TEST_PASSWORD || '1111111111111111';
+    const pword = process.env.TEST_PASSWORD || '123456';
     
     // Retry mechanism for username input to handle re-renders/stale elements
     await browser.waitUntil(async () => {
@@ -67,7 +67,7 @@ describe('Authentication Flows', () => {
                 // Optional: scroll into view if possible
                 try { await input.scrollIntoView(); } catch (_) {}
                 await browser.pause(500);
-                await input.setValue(process.env.TEST_USERNAME || 'farhad.avuity');
+                await input.setValue(process.env.TEST_USERNAME || 'autotest');
                 return true;
             } else {
                 console.warn('Username input not displayed, trying JS set anyway...');
@@ -77,7 +77,7 @@ describe('Authentication Flows', () => {
                     el.dispatchEvent(new Event('input', { bubbles: true }));
                     el.dispatchEvent(new Event('change', { bubbles: true }));
                     el.dispatchEvent(new Event('blur', { bubbles: true }));
-                }, input, process.env.TEST_USERNAME || 'farhad.avuity');
+                }, input, process.env.TEST_USERNAME || 'autotest');
                 return true;
             }
         } catch (e) {
