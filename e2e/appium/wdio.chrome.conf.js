@@ -18,7 +18,12 @@ try {
 
 exports.config = {
   runner: 'local',
-  specs: ['./specs/**/*.spec.js'],
+  specs: [
+    './specs/login.spec.js',
+    './specs/map-booking.spec.js',
+    './specs/regular-booking.spec.js',
+    './specs/favorite-booking.spec.js'
+  ],
   // Run up to 5 instances in parallel, or configure via MAX_INSTANCES env var
   maxInstances: process.env.MAX_INSTANCES ? parseInt(process.env.MAX_INSTANCES, 10) : 5,
   logLevel: 'warn',
