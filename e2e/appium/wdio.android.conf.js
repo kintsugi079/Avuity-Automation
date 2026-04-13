@@ -38,8 +38,8 @@ exports.config = {
         }
       });
     } catch (_) {}
-    process.env.TEST_USERNAME = process.env.TEST_USERNAME || 'farhad';
-    process.env.TEST_PASSWORD = process.env.TEST_PASSWORD || '1111111111111111';
+    process.env.TEST_USERNAME = process.env.TEST_USERNAME || 'seiumbs';
+    process.env.TEST_PASSWORD = process.env.TEST_PASSWORD || 'Binate@#2025';
     const tmpJsonPath = path.join(os.tmpdir(), 'avuity-appium-tabular.json');
     try { fs.unlinkSync(tmpJsonPath); } catch (_) {}
     fs.writeFileSync(tmpJsonPath, JSON.stringify([]));

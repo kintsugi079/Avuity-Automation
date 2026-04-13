@@ -110,8 +110,8 @@ The test suite uses environment variables for credentials and settings. These ca
 | Variable | Description | Default |
 | :--- | :--- | :--- |
 | `TEST_URL` | Base URL of the application under test | `http://localhost:4200` |
-| `TEST_USERNAME` | Username for login flow | `farhad` |
-| `TEST_PASSWORD` | Password for login flow | `1111111111111111` |
+| `TEST_USERNAME` | Username for login flow | `Automation` |
+| `TEST_PASSWORD` | Password for login flow | `Binate@#2025` |
 
 
 ## 5. Running Tests
