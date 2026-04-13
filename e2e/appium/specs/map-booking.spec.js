@@ -1,4 +1,3 @@
-const assert = require('assert');
 const { compareScreenshot } = require('../utils/visual');
 const {
   ensureLoggedIn,
@@ -6,25 +5,19 @@ const {
   findButton,
   fillField,
   waitForModalLoadersToDisappear,
-  waitForSuccessToast,
   chooseDatesAndConfirm,
   chooseDates,
-  addMouseTooltip,
   clickAtPoint,
   waitForMapRenderedCompletely,
-  findAndClickGreenPixel,
-  isGreen,
-  isRed
+  findAndClickGreenPixel
 } = require('../utils/helpers');
 const { constant } = require('lodash');
 
 describe('Map booking', async () => {
 
-  it('Native Login', async () => {
-      await ensureLoggedIn();
-  });
-
   it('Area Booking', async () => {
+
+    await ensureLoggedIn();
     await browser.url('/#/map');
     await waitForLoadersToDisappear();
 
@@ -102,7 +95,12 @@ describe('Map booking', async () => {
   });
 
   it('General Admission', async () => {
-    //await browser.url('/#/map');
+    
+    await ensureLoggedIn();
+
+    await browser.url('/#/map');
+    await browser.pause(5000);
+    await browser.refresh();
     await waitForLoadersToDisappear();
     await compareScreenshot(browser, 'map-page', { threshold: 0.1, maxDiffPercentage: 0.72 });
 
@@ -153,8 +151,8 @@ describe('Map booking', async () => {
       "//button[contains(., 'General Admission')]"
     ];
     //await waitForLoadersToDisappear();
-    const gaQuick = await findButton(gaSelectors, 3000, 'displayed');
-    const gaButton = gaQuick || await findButton(gaSelectors, 3000, 'existing');
+    const gaQuick = await findButton(gaSelectors, 10000, 'displayed');
+    const gaButton = gaQuick || await findButton(gaSelectors, 10000, 'existing');
     if (!gaButton) {
       console.warn('General Admission button not found. Skipping GA flow.');   
       return;

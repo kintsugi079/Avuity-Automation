@@ -7,6 +7,7 @@ const {
   findButton,
   findBookNowButton,
   waitForMapRenderedCompletely,
+  setValueReliable,
   navigateToLoginPage
 } = require('../utils/helpers');
 
@@ -50,69 +51,9 @@ describe('Authentication Flows', () => {
     await $('app-login').waitForExist({ timeout: 20000 });
 
     // Find username input (Robust)
-    const usernameInput = await $('input[formcontrolname="username"]');
-    await usernameInput.waitForExist({ timeout: 20000 });
-
     // 3. Fill Credentials
-    // Use same defaults as helpers.js to ensure consistency
-    const pword = process.env.TEST_PASSWORD || '123456';
-    
-    // Retry mechanism for username input to handle re-renders/stale elements
-    await browser.waitUntil(async () => {
-        try {
-            const input = await $('input[formcontrolname="username"]');
-            const isDisplayed = await input.isDisplayed();
-            
-            if (isDisplayed) {
-                // Optional: scroll into view if possible
-                try { await input.scrollIntoView(); } catch (_) {}
-                await browser.pause(500);
-                await input.setValue(process.env.TEST_USERNAME || 'autotest');
-                return true;
-            } else {
-                console.warn('Username input not displayed, trying JS set anyway...');
-                // Try JS fallback if hidden/stale
-                await browser.execute((el, val) => {
-                    el.value = val;
-                    el.dispatchEvent(new Event('input', { bubbles: true }));
-                    el.dispatchEvent(new Event('change', { bubbles: true }));
-                    el.dispatchEvent(new Event('blur', { bubbles: true }));
-                }, input, process.env.TEST_USERNAME || 'autotest');
-                return true;
-            }
-        } catch (e) {
-            console.warn('Username setValue failed (retrying):', e.message);
-            return false;
-        }
-    }, { timeout: 10000, timeoutMsg: 'Failed to set username after retries' });
-
-    // Retry mechanism for password
-    await browser.waitUntil(async () => {
-        try {
-            const passwordInput = await $('input[formcontrolname="password"]');
-            await passwordInput.waitForExist({ timeout: 5000 });
-            
-            const isDisplayed = await passwordInput.isDisplayed();
-            if (isDisplayed) {
-                try {
-                     await passwordInput.setValue(pword);
-                     return true;
-                } catch (_) {}
-            }
-            
-            // Fallback JS
-            await browser.execute((el, val) => {
-                el.value = val;
-                el.dispatchEvent(new Event('input', { bubbles: true }));
-                el.dispatchEvent(new Event('change', { bubbles: true }));
-                el.dispatchEvent(new Event('blur', { bubbles: true }));
-            }, passwordInput, pword);
-            return true;
-        } catch (e) {
-            return false;
-        }
-    }, { timeout: 10000, timeoutMsg: 'Failed to set password after retries' });
-
+    await setValueReliable('input[formcontrolname="username"]', process.env.TEST_USERNAME || 'farhad.avuity');
+    await setValueReliable('input[formcontrolname="password"]', process.env.TEST_PASSWORD || '1111111111111111');
     // 4. Click Login ButtonSubmit
     await browser.waitUntil(async () => {
         try {
@@ -529,58 +470,5 @@ describe('Authentication Flows', () => {
     assert.ok(await lastNameInput.isExisting(), 'Last Name input missing');
     assert.ok(await emailRegInput.isExisting(), 'Email input missing');
   });
-/*
-  it('after login, go to map and complete a booking', async () => {
-    await ensureLoggedIn();
-    await browser.url('/#/map');
-    await waitForLoadersToDisappear();
-    // Increase threshold for minor rendering differences
-    await compareScreenshot(browser, 'map-page', { threshold: 0.3, maxDiffPercentage: 0.3 });
-    await waitForMapRenderedCompletely(15000);
-    
-    // Look for General Admission button by class specifically for Web
-    const gaButton = await $('button.map-ga-web');
-    if (await gaButton.isExisting()) {
-        console.log('Found General Admission button by class .map-ga-web');
-        await gaButton.click();
-    } else {
-        const gaSelectors = [
-          'button[mattooltip*="General Admission"]',
-          'button[aria-label*="General Admission"]',
-          "//button[contains(., 'General Admission')]",
-          "button.ga-button"
-        ];
-        const gaQuick = await findButton(gaSelectors, 5000, 'displayed');
-        const gaFinal = gaQuick || await findButton(gaSelectors, 10000, 'existing');
-        if (!gaFinal) {
-           await compareScreenshot(browser, 'map-page-fail', { threshold: 0.3, maxDiffPercentage: 0.3 });
-           console.warn('WARNING: General Admission button not found. Skipping booking flow.');
-           
-           // Diagnostic: Check page text
-           const bodyText = await browser.$('body').getText();
-           console.log('Map Page Text Content (first 500 chars):', bodyText.substring(0, 500));
-           
-           // Pass the test but log the warning
-           return;
-         }
-        await gaFinal.click();
-    }
-    
-    await browser.waitUntil(async () => {
-      const cssCount = (await $$('.map-ga-web, [data-testid="ga-modal"]')).length;
-      if (cssCount > 0) return true;
-      const xpathEl = await browser.$('xpath=//*[contains(@class,"modal")]//*[contains(text(),"General Admission")]');
-      return await xpathEl.isExisting();
-    }, { timeout: 15000, interval: 200, timeoutMsg: 'GA modal did not appear' });
-    const bookNow = await findBookNowButton(15000);
-    if (!bookNow) {
-      await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.04 });
-      return;
-    }
-    await compareScreenshot(browser, 'ga-modal', { threshold: 0.1, maxDiffPercentage: 0.04 });
-    await bookNow.click();
-    await browser.pause(1000);
-    await waitForMapRenderedCompletely(5000);
-  });
-*/
+
 });

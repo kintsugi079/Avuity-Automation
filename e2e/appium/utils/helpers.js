@@ -22,7 +22,7 @@ async function ensureOrganizationSet(orgName = 'avuity') {
 
     if (await orgInput.isExisting() && await orgInput.isDisplayed()) {
       console.log(`[ensureOrganizationSet] Found organization input, setting to: ${orgName}`);
-      await orgInput.setValue(orgName);
+      await setValueReliable(orgInput, orgName);
       
       const form = await $('form');
       const submitBtn = await form.$('button');
@@ -72,7 +72,12 @@ async function navigateToLoginPage() {
       }
   }
 
-  await browser.url('#/organization?e2e=1');
+  const current = await browser.getUrl();
+  if (!current || current.startsWith('about:') || current.startsWith('data:') || current.startsWith('chrome:') || current.startsWith('edge:')) {
+      await browser.url('/');
+      await waitForLoadersToDisappear();
+  }
+  await browser.url('/#/organization?e2e=1');
   await waitForLoadersToDisappear();
 
   // Ensure Organization is set
@@ -135,12 +140,60 @@ async function navigateToLoginPage() {
 
   // Wait for Login Page to load
   try {
-      await browser.waitUntil(async () => (await browser.getUrl()).includes('login'), { timeout: 10000 });
+      await browser.waitUntil(async () => (await browser.getUrl()).includes('login'), { timeout: 60000 });
   } catch (_) {
       console.warn('[navigateToLoginPage] URL did not change to login, force navigating...');
       await browser.url('/#/login?e2e=1');
       await waitForLoadersToDisappear();
   }
+}
+
+async function setValueReliable(target, value, opts = {}) {
+  const timeout = opts.timeoutMs ?? 20000;
+  const expected = String(value ?? '');
+  const el = typeof target === 'string' ? await $(target) : target;
+  await el.waitForExist({ timeout });
+  await el.waitForDisplayed({ timeout });
+  try { await el.scrollIntoView(); } catch (_) {}
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { await el.click(); } catch (_) {}
+    try { await el.clearValue(); } catch (_) {}
+    try { await el.setValue(expected); } catch (_) {}
+    try { await browser.keys('Tab'); } catch (_) {}
+    try {
+      const v = await el.getValue();
+      if (String(v ?? '') === expected) return true;
+    } catch (_) {}
+
+    try {
+      try { await el.click(); } catch (_) {}
+      try { await el.clearValue(); } catch (_) {}
+      for (const ch of expected) {
+        await el.addValue(ch);
+        await browser.pause(25);
+      }
+      try { await browser.keys('Tab'); } catch (_) {}
+      const v = await el.getValue();
+      if (String(v ?? '') === expected) return true;
+    } catch (_) {}
+
+    try {
+      await browser.execute((element, val) => {
+        if (!element) return;
+        element.focus();
+        element.value = val;
+        element.dispatchEvent(new Event('input', { bubbles: true }));
+        element.dispatchEvent(new Event('change', { bubbles: true }));
+        element.dispatchEvent(new Event('blur', { bubbles: true }));
+      }, el, expected);
+      const v = await el.getValue();
+      if (String(v ?? '') === expected) return true;
+    } catch (_) {}
+
+    await browser.pause(250);
+  }
+  const got = await el.getValue().catch(() => '');
+  throw new Error(`Failed to set value. expected=${expected} actual=${String(got ?? '')}`);
 }
 
 async function ensureLoggedIn() {
@@ -179,8 +232,8 @@ async function ensureLoggedIn() {
       const submit = await $('button[type="submit"]'); // Adjust selector if needed
       
       console.log(`[ensureLoggedIn] Filling credentials for user: ${uname}`);
-      await usernameInput.setValue(uname);
-      await password.setValue(pword);
+      await setValueReliable(usernameInput, uname);
+      await setValueReliable(password, pword);
       
       // Wait a bit for validation
       await browser.pause(500);
@@ -321,19 +374,7 @@ async function fillField(name, value) {
     } else {
       await input.scrollIntoView();
       await input.click();
-      try {
-        await input.setValue(value);
-      } catch (_) {
-        await input.addValue(value);
-      }
-      await browser.execute((el, val) => {
-        try {
-          if (!el) return;
-          el.value = val;
-          el.dispatchEvent(new Event('input', { bubbles: true }));
-          el.dispatchEvent(new Event('change', { bubbles: true }));
-        } catch (_) {}
-      }, input, value);
+      await setValueReliable(input, value);
       console.warn('[fillField] filled input with value:', name, value);
     }
   }
@@ -660,6 +701,7 @@ module.exports = {
   waitForLoadersToDisappear,
   findButton,
   fillField,
+  setValueReliable,
   waitForMapRenderedCompletely,
   waitForSuccessToast,
   waitForModalLoadersToDisappear,

@@ -10,6 +10,7 @@ on:
 jobs:
   chrome-test:
     name: Chrome E2E Tests
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     
@@ -20,26 +21,75 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
-          cache: 'npm'
+          node-version: 20
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+      # - name: Configure Ionic Enterprise registry
+      #   run: |
+      #     npm config set @ionic-enterprise:registry https://registry.ionicframework.com/
+      #     if [ -n "${IONIC_ENTERPRISE_TOKEN}" ]; then
+      #       npm config set //registry.ionicframework.com/:_authToken "${IONIC_ENTERPRISE_TOKEN}"
+      #       npm config set always-auth true
+      #     else
+      #       echo "IONIC_ENTERPRISE_TOKEN not provided; skipping private registry auth"
+      #     fi
+      #   env:
+      #     IONIC_ENTERPRISE_TOKEN: ${{ secrets.IONIC_ENTERPRISE_TOKEN }}
 
-      - name: Install Dependencies
-        run: npm ci --legacy-peer-deps
+      # - name: Setup Java
+      #   uses: actions/setup-java@v4
+      #   with:
+      #     distribution: 'temurin'
+      #     java-version: '17'
+
+      # - name: Setup Chrome
+      #   uses: browser-actions/setup-chrome@v1
+
+      # - name: Check dependency file changes
+      #   id: changes
+      #   uses: dorny/paths-filter@v3
+      #   with:
+      #     filters: |
+      #       deps:
+      #         - 'package.json'
+      #         - 'package-lock.json'
+
+      # - name: Restore node_modules cache (test-only)
+      #   id: cache-node-modules
+      #   uses: actions/cache@v4
+      #   with:
+      #     path: |
+      #       node_modules
+      #     key: ${{ runner.os }}-node-18-e2e-chrome-minimal-v1
+      #     restore-keys: |
+      #       ${{ runner.os }}-node-18-e2e-chrome-minimal-
 
       - name: Run Chrome Tests
-        run: npm run e2e:chrome
+        run: |
+          npm config set fund false
+          npm config set audit false
+
+          DEPS_DIR="${RUNNER_TEMP}/wdio-deps"
+          mkdir -p "${DEPS_DIR}"
+          cd "${DEPS_DIR}"
+          npm init -y >/dev/null 2>&1
+          npm i --no-save --loglevel=error webdriverio@^9.20.1 @wdio/cli@^9.20.1 @wdio/local-runner@^9.20.1 @wdio/mocha-framework@^9.20.1 @wdio/spec-reporter@^9.20.0 jspdf@^3.0.3 jspdf-autotable@^5.0.2 pixelmatch@^7.1.0 pngjs@^7.0.0
+
+          export NODE_PATH="${DEPS_DIR}/node_modules"
+          cd "${GITHUB_WORKSPACE}"
+          node "${DEPS_DIR}/node_modules/@wdio/cli/bin/wdio.js" run e2e/appium/wdio.chrome.conf.js
         env:
           CI: true
           # Add other environment variables here if needed
           # TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
           # TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
           # TEST_URL: ${{ secrets.TEST_URL }}
+          TEST_URL: "https://ltest.avuity.com/"
+          TEST_USERNAME: farhad.avuity
+          TEST_PASSWORD: "1111111111111111"
+          TEST_SSO_USERNAME: "fhossain@avuity.com"
+          TEST_SSO_PASSWORD: "2C>'CDXv3vAePmb"
+          MAX_INSTANCES: "1"
+
 
       - name: Upload Test Reports
         if: always()
