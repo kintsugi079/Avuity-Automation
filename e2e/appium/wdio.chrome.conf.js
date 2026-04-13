@@ -24,8 +24,8 @@ exports.config = {
     './specs/regular-booking.spec.js',
     './specs/favorite-booking.spec.js'
   ],
-  // Run up to 5 instances in parallel, or configure via MAX_INSTANCES env var
-  maxInstances: process.env.MAX_INSTANCES ? parseInt(process.env.MAX_INSTANCES, 10) : 5,
+  // Run sequentially by default to preserve spec order, override via MAX_INSTANCES if needed
+  maxInstances: process.env.MAX_INSTANCES ? parseInt(process.env.MAX_INSTANCES, 10) : 1,
   logLevel: 'warn',
   outputDir: path.resolve(process.cwd(), 'e2e/appium/logs'),
   baseUrl: process.env.TEST_URL,
