@@ -16,12 +16,13 @@ async function getHeartIcons() {
   return hearts;
 }
 
-describe('Favorite booking', async () => {
-  it('Native Login', async () => {
+describe('Favorite Booking Flow (Home Upcoming Bookings)', async () => {
+  it('should authenticate with native login before favorite actions', async () => {
     await ensureLoggedIn();
   });
 
-  it('Add upcoming booking to favorites', async () => {
+  it('should open an upcoming booking, click heart icon, and verify favorite is added', async () => {
+    // Step 1: navigate to Home and focus upcoming bookings list.
     await browser.url('/#/home');
     await waitForLoadersToDisappear();
 
@@ -50,6 +51,7 @@ describe('Favorite booking', async () => {
       throw new Error('No clickable upcoming booking cards found on Home page');
     }
 
+    // Step 2: open booking details from the first available upcoming booking card.
     await bookingRows[0].click();
     await waitForModalLoadersToDisappear();
 
@@ -80,8 +82,10 @@ describe('Favorite booking', async () => {
       throw new Error('No clickable favorite heart icon available in booking information modal');
     }
 
+    // Step 3: click the heart icon to add booking/space to favorites.
     await addHeartTarget.click();
 
+    // Step 4: assert add-to-favorite outcome via toast and/or filled heart state.
     await browser.waitUntil(async () => {
       const toastEl = await $('.mat-mdc-snack-bar-label');
       if (await toastEl.isExisting()) {

@@ -9,17 +9,20 @@ const {
   findAndClickGreenPixel
 } = require('../utils/helpers');
 
-describe('Regular booking', async () => {
-  it('Native Login', async () => {
+describe('Regular Booking Flow (Map Based)', async () => {
+  it('should authenticate with native login before booking', async () => {
     await ensureLoggedIn();
   });
 
-  it('Regular Booking', async () => {
+  it('should reserve an available space from map and verify booking success toast', async () => {
+    // Step 1: open map page and wait until it is fully ready for interaction.
     await browser.url('/#/map');
     await waitForLoadersToDisappear();
 
     await waitForMapRenderedCompletely();
     await browser.pause(2000);
+
+    // Step 2: select an available (green) space on the map.
     const { x: clickX, y: clickY } = await findAndClickGreenPixel();
 
     console.log('Clicking at:', clickX, clickY);
@@ -43,6 +46,7 @@ describe('Regular booking', async () => {
         await waitForModalLoadersToDisappear();
       }
 
+      // Step 3: open date picker, choose date range, then submit booking.
       const chooseDatesBtn = await findButton(['button*=Choose dates', 'ion-button*=Choose dates', 'button*=Date', 'ion-button*=Date'], 5000, 'displayed');
       if (chooseDatesBtn) {
         await chooseDatesBtn.click();
@@ -61,6 +65,7 @@ describe('Regular booking', async () => {
       }
       await bookNowButton.click();
 
+      // Step 4: assert booking result by waiting for success toast text.
       await browser.waitUntil(async () => {
         const toastEl = await $('.mat-mdc-snack-bar-label');
         const toastText = await toastEl.getText();
