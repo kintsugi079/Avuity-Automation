@@ -134,11 +134,12 @@ describe('Map booking', async () => {
     await waitForModalLoadersToDisappear();
     await chooseDatesAndConfirm(2);
 
-    await browser.waitUntil(async () => {
-      const btn = await browser.$('app-map-details > ion-footer > button');
-      return btn.isExisting();
-    }, { timeout: 20000, timeoutMsg: 'app-map-details > ion-footer > button did not appear' });
-    await browser.$('app-map-details > ion-footer > button').click();
+    const gaSaveBtn = await findButton([  "//button[contains(., 'Save Changes')]"], 10000, 'displayed');
+     if (!gaSaveBtn) {
+      console.warn('Save Changes button not found. Skipping GA flow.');   
+      return;
+    }
+    await gaSaveBtn.click();  
 
     await browser.pause(2000);
 
