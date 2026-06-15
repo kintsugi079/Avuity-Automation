@@ -54,7 +54,7 @@ exports.config = {
     './specs/favorite-booking.spec.js'
   ],
   // Run sequentially by default to preserve spec order, override via MAX_INSTANCES if needed
-  maxInstances: process.env.MAX_INSTANCES ? parseInt(process.env.MAX_INSTANCES, 10) : 1,
+  maxInstances: 1,
   logLevel: 'warn',
   outputDir: path.resolve(process.cwd(), 'e2e/appium/logs'),
   baseUrl: process.env.TEST_URL,
@@ -92,6 +92,15 @@ exports.config = {
     const visualDiffDir = path.resolve(process.cwd(), 'e2e/appium/visual-diff');
     fs.rmSync(visualDiffDir, { recursive: true, force: true });
     fs.mkdirSync(visualDiffDir, { recursive: true });
+  },
+  before: async function (capabilities, specs) {
+    const width = 1350;
+    const height = 721;
+    try {
+      await browser.setWindowRect(0, 0, width, height);
+    } catch (e) {
+      try { await browser.setWindowSize(width, height); } catch (_) {}
+    }
   },
   beforeTest() {
     try {
@@ -170,9 +179,12 @@ exports.config = {
     'goog:chromeOptions': {
       detach: true,
       args: [
-        '--window-size=1366,868',
+        '--window-size=1350,721',
         '--disable-web-security',
         '--disable-site-isolation-trials',
+        '--disable-features=TouchpadAndWheelScrollLatching',
+        '--force-device-scale-factor=1',
+        '--high-dpi-support=1',
         process.env.CI ? '--headless' : '',
         process.env.CI ? '--no-sandbox' : '',
         process.env.CI ? '--disable-gpu' : '',

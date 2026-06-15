@@ -72,7 +72,10 @@ describe('Favorite Booking Flow (Home Upcoming Bookings)', async () => {
     if (filledHeartObj && !outlineHeartObj) {
       await filledHeartObj.icon.click();
       await waitForModalLoadersToDisappear();
-      await browser.pause(700);
+      await browser.waitUntil(async () => {
+        const icons = await getHeartIcons();
+        return icons.some(h => h.src.includes('heart-outline'));
+      }, { timeout: 8000, interval: 250, timeoutMsg: 'Heart outline icon did not appear after un-favoriting' });
       heartIcons = await getHeartIcons();
       outlineHeartObj = heartIcons.find(h => h.src.includes('heart-outline'));
     }
