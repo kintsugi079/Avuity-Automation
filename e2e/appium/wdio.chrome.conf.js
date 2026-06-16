@@ -67,6 +67,7 @@ exports.config = {
     './specs/favorite-book-now.spec.js',
     './specs/general-admission.spec.js',
     './specs/community-booking.spec.js',
+    './specs/community-calendar-booking.spec.js',
   ],
   // Run sequentially by default to preserve spec order, override via MAX_INSTANCES if needed
   maxInstances: 1,
