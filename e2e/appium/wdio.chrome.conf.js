@@ -61,11 +61,11 @@ exports.config = {
   runner: 'local',
   specs: [
     './specs/login.spec.js',
-    './specs/map-booking.spec.js',
-    './specs/general-admission.spec.js',
     './specs/regular-booking.spec.js',
+    './specs/map-booking.spec.js',
     './specs/favorite-booking.spec.js',
-    './specs/community-booking.spec.js'
+    './specs/general-admission.spec.js',
+    './specs/community-booking.spec.js',
   ],
   // Run sequentially by default to preserve spec order, override via MAX_INSTANCES if needed
   maxInstances: 1,
