@@ -2,6 +2,15 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
+const NOISE_PATTERNS = [
+  /favicon\.ico/i,
+  /login\.microsoftonline\.com/i,
+  /live\.com/i,
+  /login\.windows\.net/i,
+  /microsoftonline\.com/i,
+  /404 \(Not Found\)/i,
+];
+
 async function collectBrowserConsoleErrors(sinceMs) {
   try {
     if (!global.browser || typeof browser.getLogs !== 'function') return { count: 0, text: '' };
@@ -11,7 +20,10 @@ async function collectBrowserConsoleErrors(sinceMs) {
       const ts = typeof e.timestamp === 'number' ? e.timestamp : 0;
       if (sinceMs && ts && ts < sinceMs) return false;
       const level = String(e.level || '').toLowerCase();
-      return level.includes('severe') || level.includes('error');
+      if (!level.includes('severe') && !level.includes('error')) return false;
+      const msg = String(e.message || '');
+      if (NOISE_PATTERNS.some(pattern => pattern.test(msg))) return false;
+      return true;
     });
     const lines = filtered
       .map(e => {
@@ -50,8 +62,10 @@ exports.config = {
   specs: [
     './specs/login.spec.js',
     './specs/map-booking.spec.js',
+    './specs/general-admission.spec.js',
     './specs/regular-booking.spec.js',
-    './specs/favorite-booking.spec.js'
+    './specs/favorite-booking.spec.js',
+    './specs/community-booking.spec.js'
   ],
   // Run sequentially by default to preserve spec order, override via MAX_INSTANCES if needed
   maxInstances: 1,
@@ -92,15 +106,6 @@ exports.config = {
     const visualDiffDir = path.resolve(process.cwd(), 'e2e/appium/visual-diff');
     fs.rmSync(visualDiffDir, { recursive: true, force: true });
     fs.mkdirSync(visualDiffDir, { recursive: true });
-  },
-  before: async function (capabilities, specs) {
-    const width = 1350;
-    const height = 721;
-    try {
-      await browser.setWindowRect(0, 0, width, height);
-    } catch (e) {
-      try { await browser.setWindowSize(width, height); } catch (_) {}
-    }
   },
   beforeTest() {
     try {

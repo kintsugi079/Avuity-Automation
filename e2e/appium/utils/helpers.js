@@ -510,27 +510,37 @@ async function waitForSuccessToast(timeoutMs = 15000) {
   return false;
 }
 
+async function safeClick(el) {
+  try {
+    await el.click();
+  } catch (_) {
+    // Fallback: JS click bypasses ion-footer / element click intercepted errors
+    await browser.execute((e) => e.click(), el);
+  }
+}
+
 async function chooseDates(pickIndex = 3) {
   await browser.waitUntil(async () => {
     return (await $$('mat-calendar, .mat-calendar')).length > 0;
   }, { timeout: 5000, timeoutMsg: 'Date picker did not appear' });
-  
+
   await waitForModalLoadersToDisappear();
 
-  // Look for any green-colored cell inside the calendar and click it
+  // Deselect any already-selected cells (calendar may carry over previous selection)
   const greenCells = await $$('button.mat-calendar-body-cell.cal-selected');
   console.log('greenCells', greenCells.length);
   for (const cell of greenCells) {
-      await cell.click();
+    await safeClick(cell);
   }
-  
+
   await browser.waitUntil(async () => {
     const dayCells = await $$('button.mat-calendar-body-cell:not(button.mat-calendar-body-disabled)');
     return dayCells.length > 0;
   }, { timeout: 5000, timeoutMsg: 'No selectable date found' });
   const dayCells = await $$('button.mat-calendar-body-cell:not(button.mat-calendar-body-disabled)');
   const idx = Math.min(Math.max(0, pickIndex), dayCells.length - 1);
-  await dayCells[idx].click();
+  // Use safeClick: ion-footer can intercept clicks at the bottom of the calendar
+  await safeClick(dayCells[idx]);
 }
 
 async function chooseDatesAndConfirm(pickIndex = 3) {
