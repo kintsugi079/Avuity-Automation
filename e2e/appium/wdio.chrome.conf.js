@@ -64,6 +64,7 @@ exports.config = {
     './specs/regular-booking.spec.js',
     './specs/map-booking.spec.js',
     './specs/favorite-booking.spec.js',
+    './specs/favorite-book-now.spec.js',
     './specs/general-admission.spec.js',
     './specs/community-booking.spec.js',
   ],
