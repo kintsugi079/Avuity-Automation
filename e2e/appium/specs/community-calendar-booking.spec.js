@@ -298,43 +298,59 @@ describe('Community Calendar Booking (Calendar Page)', () => {
       await waitForModalLoadersToDisappear();
       await browser.pause(500);
 
+      // Select the colleague's pre-selected date in the calendar.
+      // When opened from community context the app pre-sets the colleague's booking date —
+      // look for the already-selected cell first; only fall back to first available future date.
       let pickedDate = null;
-      const todayDay = new Date().getDate();
 
-      for (let monthAttempt = 0; monthAttempt < 3; monthAttempt++) {
-        if (monthAttempt > 0) {
-          try {
-            const nextBtn = await $('button.mat-calendar-next-button');
-            if (await nextBtn.isExisting() && await nextBtn.isDisplayed()) {
-              await nextBtn.click();
-              await browser.pause(800);
-            } else break;
-          } catch (_) { break; }
+      try {
+        const selectedCell = await $('button.mat-calendar-body-cell.mat-calendar-body-selected');
+        if (await selectedCell.isExisting() && await selectedCell.isDisplayed()) {
+          pickedDate = selectedCell;
+          const txt = await pickedDate.getText().catch(() => '?');
+          console.log('[calendar-community] Using colleague pre-selected date:', txt);
         }
+      } catch (_) {}
 
-        let isCurrentMonth = false;
-        try {
-          const periodBtn = await $('button.mat-calendar-period-button');
-          const periodText = ((await periodBtn.getText()) || '').trim().toUpperCase();
-          const now = new Date();
-          const shortMonth = now.toLocaleString('en-US', { month: 'short' }).toUpperCase();
-          isCurrentMonth = periodText.includes(shortMonth) && periodText.includes(String(now.getFullYear()));
-        } catch (_) {}
+      if (!pickedDate) {
+        console.log('[calendar-community] No pre-selected date — falling back to first available future date');
+        const todayDay = new Date().getDate();
 
-        const cells = await $$('button.mat-calendar-body-cell');
-        for (const cell of cells) {
-          const classes = (await cell.getAttribute('class')) || '';
-          if (classes.includes('mat-calendar-body-disabled')) continue;
-          if (classes.includes('cal-full-highlight')) continue;
-          if (classes.includes('cal-red')) continue;
-          if (classes.includes('mat-calendar-body-out-range')) continue;
-          if (isCurrentMonth) {
-            const dayNum = parseInt((await cell.getText() || '').trim(), 10);
-            if (!isNaN(dayNum) && dayNum <= todayDay) continue;
+        for (let monthAttempt = 0; monthAttempt < 3; monthAttempt++) {
+          if (monthAttempt > 0) {
+            try {
+              const nextBtn = await $('button.mat-calendar-next-button');
+              if (await nextBtn.isExisting() && await nextBtn.isDisplayed()) {
+                await nextBtn.click();
+                await browser.pause(800);
+              } else break;
+            } catch (_) { break; }
           }
-          if (await cell.isDisplayed()) { pickedDate = cell; break; }
+
+          let isCurrentMonth = false;
+          try {
+            const periodBtn = await $('button.mat-calendar-period-button');
+            const periodText = ((await periodBtn.getText()) || '').trim().toUpperCase();
+            const now = new Date();
+            const shortMonth = now.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+            isCurrentMonth = periodText.includes(shortMonth) && periodText.includes(String(now.getFullYear()));
+          } catch (_) {}
+
+          const cells = await $$('button.mat-calendar-body-cell');
+          for (const cell of cells) {
+            const classes = (await cell.getAttribute('class')) || '';
+            if (classes.includes('mat-calendar-body-disabled')) continue;
+            if (classes.includes('cal-full-highlight')) continue;
+            if (classes.includes('cal-red')) continue;
+            if (classes.includes('mat-calendar-body-out-range')) continue;
+            if (isCurrentMonth) {
+              const dayNum = parseInt((await cell.getText() || '').trim(), 10);
+              if (!isNaN(dayNum) && dayNum <= todayDay) continue;
+            }
+            if (await cell.isDisplayed()) { pickedDate = cell; break; }
+          }
+          if (pickedDate) break;
         }
-        if (pickedDate) break;
       }
 
       if (!pickedDate) throw new Error('No available date found in the calendar across 3 months');

@@ -109,6 +109,12 @@ exports.config = {
     fs.rmSync(visualDiffDir, { recursive: true, force: true });
     fs.mkdirSync(visualDiffDir, { recursive: true });
   },
+  async after() {
+    // Give Chrome 1.5 s to flush and shut down cleanly before the next spec
+    // starts a new session. Prevents ChromeDriver from timing out on session
+    // creation when the previous process hasn't fully released its port yet.
+    await new Promise(resolve => setTimeout(resolve, 1500));
+  },
   beforeTest() {
     try {
       if (global.browser) browser.__avuityConsoleSinceMs = Date.now() - 2000;
@@ -184,7 +190,6 @@ exports.config = {
     browserName: 'chrome',
     'goog:loggingPrefs': { browser: 'ALL' },
     'goog:chromeOptions': {
-      detach: true,
       args: [
         '--window-size=1350,721',
         '--disable-web-security',
@@ -192,6 +197,17 @@ exports.config = {
         '--disable-features=TouchpadAndWheelScrollLatching',
         '--force-device-scale-factor=1',
         '--high-dpi-support=1',
+        // Speed up Chrome startup — skip first-run setup, sync, extensions,
+        // background networking (eliminates the GCM DEPRECATED_ENDPOINT noise)
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--disable-extensions',
+        '--disable-background-networking',
+        '--disable-sync',
+        '--disable-translate',
+        '--disable-notifications',
+        '--password-store=basic',
+        '--use-mock-keychain',
         process.env.CI ? '--headless' : '',
         process.env.CI ? '--no-sandbox' : '',
         process.env.CI ? '--disable-gpu' : '',
